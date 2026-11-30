@@ -4,9 +4,8 @@ import { AUDIO_E_VIDEO_LIGADOS } from "@/lib/familia/config";
 import { lerModulo, TOTAL_MODULOS } from "@/lib/familia/conteudo";
 import { buscarFlagsDoCheckin } from "@/lib/familia/checkin-servidor";
 import { buscarPerfil, buscarUltimoDiagnostico } from "@/lib/familia/dados";
-import { moduloChegou } from "@/lib/familia/oferta";
+import { acessoAoModulo } from "@/lib/familia/acesso-modulo";
 import { PRIORIDADE_REACAO } from "@/lib/familia/resultado";
-import { ehTestador } from "@/lib/familia/testadores";
 import type { Contexto } from "@/lib/familia/markdown";
 
 // Áudio de um módulo, na versão da pessoa (fila N13, T05). Gerado no primeiro pedido e reaproveitado
@@ -43,15 +42,10 @@ export async function POST(request: Request) {
   const [perfil, diagnostico, modulo] = await Promise.all([buscarPerfil(supabase, user.id), buscarUltimoDiagnostico(supabase, user.id), lerModulo(numero)]);
   if (!modulo || !modulo.publicado) return Response.json({ error: "modulo_invalido" }, { status: 404 });
 
-  const testador = ehTestador(user.email ?? perfil?.email);
-  if (!testador) {
-    // Mesma regra da página do módulo: acesso liberado, módulo já chegado e, em modo segurança, só os
-    // módulos que não são bloqueados.
-    if (!perfil?.acesso_liberado_em) return Response.json({ error: "sem_acesso" }, { status: 403 });
-    const { data: progresso } = await supabase.from("familia_progresso").select("concluido_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle();
-    if (!moduloChegou(numero, (progresso?.concluido_em as string | null) ?? null)) return Response.json({ error: "modulo_nao_chegou" }, { status: 403 });
-    if (perfil.safety_mode && modulo.bloqueadoEmModoSeguranca) return Response.json({ error: "modulo_bloqueado" }, { status: 403 });
-  }
+  // Mesma regra da rota do módulo (lib/familia/acesso-modulo.ts).
+  const acesso = await acessoAoModulo(supabase, user, modulo);
+  if (!acesso.ok) return Response.json({ error: acesso.erro }, { status: 403 });
+  const testador = acesso.testador;
 
   let contexto: Contexto;
   const doCorpo = testador ? contextoDoCorpo(corpo?.contexto) : null;

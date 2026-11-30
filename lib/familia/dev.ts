@@ -127,6 +127,12 @@ export async function respostaDev(caminho: string, init?: RequestInit): Promise<
     return json({ apoioId: id, qrCode: { payload, imagemBase64, expiraEm: null } });
   }
 
+  // Texto do módulo: a rota só devolve sem token fora de produção, com este cabeçalho.
+  if (caminho.startsWith("/api/familia/modulo/")) {
+    const resposta = await fetch(caminho, { headers: { "x-familia-dev": "1" } });
+    return json(await resposta.json(), resposta.status);
+  }
+
   if (caminho === "/api/familia/gratuidade") return json({ ok: true });
   // Pedido de devolução (briefing 01b): como a gratuidade, nada é gravado.
   if (caminho === "/api/familia/devolucao") return json({ ok: true });

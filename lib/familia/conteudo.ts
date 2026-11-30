@@ -74,6 +74,19 @@ export async function lerModulo(numero: number): Promise<Modulo | null> {
   };
 }
 
+// O que a página do módulo manda no HTML pra qualquer pessoa: número, título e subtítulos. O texto, a
+// régua, o áudio e o vídeo só saem da rota /api/familia/modulo, depois de conferir compra e semana.
+export function soTitulos(modulo: Modulo): Modulo {
+  return {
+    ...modulo,
+    descricao: null,
+    regua: null,
+    audio: null,
+    video: null,
+    blocos: modulo.blocos.filter((bloco) => bloco.tipo === "titulo"),
+  };
+}
+
 // Títulos dos módulos 1 a 8 publicados, na ordem: a lista trancada do banner de oferta. Desde o briefing
 // 01b o módulo 1 também é pago.
 export async function titulosDosModulosPagos() {

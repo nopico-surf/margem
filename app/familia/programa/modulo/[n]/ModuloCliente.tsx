@@ -168,7 +168,7 @@ function Blocos({ blocos, apelido, problemas, contexto, onEscolher, exercicio, r
 // `profissionais`: lista dos carrosséis do módulo ("@profissionais" no texto e ação "profissional" do
 // exercício). `carrosselNoFim`: o carrossel do fim do módulo (só nos módulos 5 e 6, briefing M56).
 export function ModuloCliente({
-  modulo,
+  modulo: moduloBase,
   emRevisao = false,
   enderecos,
   profissionais,
@@ -181,6 +181,10 @@ export function ModuloCliente({
   carrosselNoFim?: boolean;
 }) {
   const router = useRouter();
+  // O HTML traz só o número, o título e os subtítulos. O texto completo chega de /api/familia/modulo,
+  // depois de o servidor conferir compra e semana (lib/familia/acesso-modulo.ts).
+  const [completo, setCompleto] = useState<Modulo | null>(null);
+  const modulo = completo ?? moduloBase;
   const [diagnostico, setDiagnostico] = useState<Diagnostico | null>(null);
   // Data em que o módulo foi concluído (a primeira vez vale), ou null.
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
@@ -223,28 +227,46 @@ export function ModuloCliente({
       const concluidoM1 = modulos[1]?.concluido_em ?? null;
       setAcessoLiberado(liberado);
       setModulo1ConcluidoEm(concluidoM1);
-      setConcluidoEm(modulos[modulo.numero]?.concluido_em ?? null);
+      setConcluidoEm(modulos[moduloBase.numero]?.concluido_em ?? null);
 
       // Todos os módulos só com a compra (briefing 01b), e do 2 ao 8 depois da semana deles. No
       // localhost, como antes, todos abrem pra revisão, a menos que a venda simulada esteja ligada
       // (lib/familia/dev.ts). Em produção, as contas de teste (FAMILIA_TESTADORES) também abrem todos.
       const travar = MODO_DEV_DISPONIVEL ? vendaSimulada() : !lidoPerfil?.testador;
-      const situacao = !travar
+      let situacao: "aberto" | "bloqueado" | "chega_em" = !travar
         ? "aberto"
         : !liberado
           ? "bloqueado"
-          : moduloChegou(modulo.numero, concluidoM1) && !emRevisao
+          : moduloChegou(moduloBase.numero, concluidoM1) && !emRevisao
             ? "aberto"
             : "chega_em";
+
+      // Aberto na tela: o texto vem do servidor, que confere compra e semana de novo. Se ele discordar,
+      // vale a resposta dele.
+      let cheio = moduloBase;
+      if (situacao === "aberto") {
+        const textoDoModulo = await chamarApi(`/api/familia/modulo/${moduloBase.numero}`);
+        if (!textoDoModulo) return router.replace("/familia/entrar");
+        if (textoDoModulo.status === 403) {
+          const { error } = (await textoDoModulo.json().catch(() => ({}))) as { error?: string };
+          if (error === "modulo_bloqueado") return router.replace("/familia/programa");
+          situacao = error === "sem_acesso" ? "bloqueado" : "chega_em";
+        } else if (!textoDoModulo.ok) {
+          return;
+        } else {
+          cheio = ((await textoDoModulo.json()) as { modulo: Modulo }).modulo;
+          setCompleto(cheio);
+        }
+      }
       setAcesso(situacao);
       setDiagnostico(lido);
       if (situacao !== "aberto") return;
 
       // O que o módulo aberto completa depois de aparecer (marcas dos exercícios, contadores, convite e
       // o resumo do módulo 8): cada leitura vai sozinha, ao mesmo tempo, em vez de uma depois da outra.
-      const temAcao = (acao: string) => modulo.blocos.some((bloco) => bloco.tipo === "exercicio" && bloco.acoes.includes(acao));
-      const temEscolhaVersao = modulo.blocos.some((bloco) => bloco.tipo === "escolha" && bloco.id === "versao");
-      const leituras: Promise<void>[] = [carregarEstado(modulo.numero).then(setEstado)];
+      const temAcao = (acao: string) => cheio.blocos.some((bloco) => bloco.tipo === "exercicio" && bloco.acoes.includes(acao));
+      const temEscolhaVersao = cheio.blocos.some((bloco) => bloco.tipo === "escolha" && bloco.id === "versao");
+      const leituras: Promise<void>[] = [carregarEstado(moduloBase.numero).then(setEstado)];
       // Contador "n anotações nesta semana" dos itens do diário.
       if (temAcao("diario")) {
         leituras.push(
@@ -286,7 +308,7 @@ export function ModuloCliente({
         );
       }
       // Encerramento do módulo 8: a escala do módulo 7 ao lado da anterior (as duas últimas), o diário e as frases.
-      if (modulo.blocos.some((bloco) => bloco.tipo === "resumo")) {
+      if (cheio.blocos.some((bloco) => bloco.tipo === "resumo")) {
         leituras.push(
           (async () => {
             const [escalas, diario, frases] = await Promise.all([
@@ -300,10 +322,10 @@ export function ModuloCliente({
         );
       }
       await Promise.all(leituras);
-      track(modulo.numero === 1 ? "modulo1_iniciado" : "modulo_iniciado", { modulo: modulo.numero });
-      void chamarApi("/api/familia/progresso", { method: "POST", body: JSON.stringify({ modulo: modulo.numero, acao: "iniciar" }) });
+      track(moduloBase.numero === 1 ? "modulo1_iniciado" : "modulo_iniciado", { modulo: moduloBase.numero });
+      void chamarApi("/api/familia/progresso", { method: "POST", body: JSON.stringify({ modulo: moduloBase.numero, acao: "iniciar" }) });
     })();
-  }, [modulo.numero, router, emRevisao]);
+  }, [moduloBase.numero, router, emRevisao]);
 
   if (!diagnostico || !acesso) {
     return (

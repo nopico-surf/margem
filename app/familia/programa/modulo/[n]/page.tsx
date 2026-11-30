@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { MOSTRAR_REVISAO_CLINICA } from "@/lib/familia/config";
-import { lerModulo, TOTAL_MODULOS } from "@/lib/familia/conteudo";
+import { lerModulo, soTitulos, TOTAL_MODULOS } from "@/lib/familia/conteudo";
 import { enderecosDosProfissionais } from "@/lib/familia/convite-servidor";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 import { ModuloCliente } from "./ModuloCliente";
@@ -36,10 +36,11 @@ async function Conteudo({ params }: Props) {
   const { n } = await params;
   const modulo = await lerModulo(Number(n));
   if (!modulo || !modulo.publicado) notFound();
-  // Em revisão (hoje não acontece em produção): o texto não sai daqui, só os subtítulos, pra a
-  // página de módulo bloqueado mostrar "O que você vai aprender" em vez de um erro (briefing 01).
+  // O HTML leva só os subtítulos, pra página de módulo bloqueado mostrar "O que você vai ver nesta
+  // semana" (briefing 01). O texto completo vem de /api/familia/modulo, depois de conferir compra e semana.
+  // Em revisão (hoje não acontece em produção): o texto nem sai de lá pela tela.
   const emRevisao = modulo.numero !== 1 && !MOSTRAR_REVISAO_CLINICA;
-  const enviado = emRevisao ? { ...modulo, blocos: modulo.blocos.filter((bloco) => bloco.tipo === "titulo"), audio: null, video: null } : modulo;
+  const enviado = soTitulos(modulo);
   // "Retomar o apoio" (módulo 8, briefing M8): a página do profissional salvo no convite.
   const temRetomar = !emRevisao && modulo.blocos.some((bloco) => bloco.tipo === "exercicio" && bloco.acoes.includes("retomar"));
   const enderecos = temRetomar ? await enderecosDosProfissionais() : undefined;
