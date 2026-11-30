@@ -9,15 +9,15 @@ import { PRIORIDADE_REACAO } from "./resultado";
 export type ItemExercicio = Extract<BlocoMarkdown, { tipo: "exercicio" }>;
 export type EstadoExercicio = Record<string, string>;
 
-type Diagnostico = { problemas: string[]; reacoes: string[]; resultado: { safetyMode: boolean } };
+type Diagnostico = { problemas: string[]; reacoes: string[]; resultado: { safetyMode: boolean }; cautela?: boolean };
 
 export function contextoDo(diagnostico: Diagnostico): Contexto {
   return {
     principal: diagnostico.problemas[0] ?? "alcool",
     problemas: diagnostico.problemas.length ? diagnostico.problemas : ["alcool"],
     seguranca: diagnostico.resultado.safetyMode,
-    // caution_mode: sem regra ainda (ver Contexto em markdown.ts).
-    cautela: false,
+    // caution_mode: o check-in (T12) liga com "Sim, e ficou tenso" na pergunta de adiar; vem da rota do diagnóstico.
+    cautela: Boolean(diagnostico.cautela),
     // A mesma reação que o resultado usa no "Se a pessoa reagir mal".
     reacao: PRIORIDADE_REACAO.find((reacao) => diagnostico.reacoes.includes(reacao)) ?? "ainda_nao_tentei",
   };

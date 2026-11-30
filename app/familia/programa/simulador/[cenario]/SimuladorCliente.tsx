@@ -159,11 +159,13 @@ export function SimuladorCliente({
       if (!resposta || resposta.status === 401) return router.replace("/familia/entrar");
       if (resposta.status === 404) return router.replace("/familia/diagnostico");
       if (resposta.ok) {
-        const dados = (await resposta.json()) as { apelido: string; reacoes: string[]; resultado: { safetyMode: boolean } };
+        const dados = (await resposta.json()) as { apelido: string; reacoes: string[]; resultado: { safetyMode: boolean }; cautela?: boolean };
         setApelido(dados.apelido);
         const preenchidas = dados.reacoes.map((reacao) => REACAO_DO_DIAGNOSTICO[reacao]).filter((reacao): reacao is ReacaoSimulador => Boolean(reacao));
         setReacoes(preenchidas.length ? [...new Set(preenchidas)] : ["nega"]);
         if (dados.resultado.safetyMode && cenario.bloqueadoEmModoSeguranca) setBloqueio("bloqueado_seguranca");
+        // Em caution_mode o cenário do convite também fica fechado (M8b, item 5).
+        if (dados.cautela && cenario.id === "convite-para-ajuda") setBloqueio("bloqueado_seguranca");
       }
       if (soVerRetorno) {
         const anterior = await chamarApi(`/api/familia/simulador?cenario=${cenario.id}`);

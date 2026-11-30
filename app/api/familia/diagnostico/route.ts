@@ -3,6 +3,7 @@ import { buscarPerfil, buscarUltimoDiagnostico } from "@/lib/familia/dados";
 import { calcularSafetyMode, diagnosticoCompleto, sanitizarRespostas } from "@/lib/familia/diagnostico";
 import { lerBlocosDoResultado } from "@/lib/familia/conteudo";
 import { montarResultado } from "@/lib/familia/resultado";
+import { buscarFlagsDoCheckin } from "@/lib/familia/checkin-servidor";
 
 // Grava o diagnóstico e devolve o resultado montado com os blocos fixos (sem IA, briefing seção 6).
 // O resultado não é gravado: é sempre remontado das respostas, pra pegar o texto mais novo dos blocos.
@@ -50,5 +51,7 @@ export async function GET(request: Request) {
   const [diagnostico, perfil] = await Promise.all([buscarUltimoDiagnostico(supabase, user.id), buscarPerfil(supabase, user.id)]);
   if (!diagnostico || !perfil) return Response.json({ error: "sem_diagnostico" }, { status: 404 });
   // O modo vem do perfil: o check-in (Fase 3) pode recalcular sem novo diagnóstico.
-  return Response.json(await resposta(sanitizarRespostas(diagnostico.respostas), perfil.safety_mode));
+  // caution_mode (check-in, T12): as telas leem daqui pra ligar os blocos cautela=sim dos módulos.
+  const flags = await buscarFlagsDoCheckin(supabase, user.id);
+  return Response.json({ ...(await resposta(sanitizarRespostas(diagnostico.respostas), perfil.safety_mode)), cautela: flags.cautela });
 }

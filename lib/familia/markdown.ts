@@ -35,8 +35,8 @@ export type BlocoMarkdown =
 // - problema=alcool: problema marcado na Q3, qualquer posição (conteúdo v2: com mais de um marcado,
 //   aparecem as variações de todos);
 // - seguranca=sim|nao: safety_mode;
-// - cautela=sim|nao: caution_mode. Ainda não existe regra que ligue o modo (itens 14 a 25 do
-//   fundador), então vale sempre "nao": o texto de cautela já fica escrito e não aparece;
+// - cautela=sim|nao: caution_mode. O check-in semanal liga com "Sim, e ficou tenso" na pergunta de adiar e
+//   desliga depois de 2 check-ins seguidos sem essa resposta (lib/familia/checkin.ts);
 // - reacao=vira_briga: reação usada no resultado (a primeira pela prioridade); "!" nega (reacao=!ainda_nao_tentei);
 // - qualquer outra chave: o valor escolhido num ":::escolha" com esse id (sem escolha, não bate).
 export type Contexto = {

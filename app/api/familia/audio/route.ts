@@ -1,6 +1,7 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { gerarAudio, hashDoAudio, textoParaAudio, trechosParaAudio } from "@/lib/familia/audio";
 import { lerModulo, TOTAL_MODULOS } from "@/lib/familia/conteudo";
+import { buscarFlagsDoCheckin } from "@/lib/familia/checkin-servidor";
 import { buscarPerfil, buscarUltimoDiagnostico } from "@/lib/familia/dados";
 import { moduloChegou } from "@/lib/familia/oferta";
 import { PRIORIDADE_REACAO } from "@/lib/familia/resultado";
@@ -60,8 +61,7 @@ export async function POST(request: Request) {
       principal: problemas[0],
       problemas,
       seguranca: Boolean(perfil?.safety_mode),
-      // caution_mode ainda não existe como campo (T12 cria); até lá a cautela vale "não".
-      cautela: false,
+      cautela: (await buscarFlagsDoCheckin(supabase, user.id)).cautela,
       reacao: PRIORIDADE_REACAO.find((reacao) => reacoes.includes(reacao)) ?? "ainda_nao_tentei",
     };
   }

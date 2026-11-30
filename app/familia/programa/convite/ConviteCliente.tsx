@@ -47,16 +47,14 @@ import { track } from "@/lib/mixpanel";
 //
 // Sem agenda nem preço no banco, a lista do passo 1 não filtra por horário, e o bloco "Se
 // você preferir o serviço público" aparece sempre embaixo dela. O banco não guarda o gênero do profissional:
-// a oferta usa "alguém". caution_mode ainda não tem regra (contextoDo, exercicio-cliente.ts), então a
-// opção "Eu tenho feito um programa..." aparece sempre; a constante CAUTELA fica pronta pra quando tiver.
+// a oferta usa "alguém". Em caution_mode (check-in, T12) a opção "Eu tenho feito um programa..." não aparece (item 17).
 //
 // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: não está na especificação. Por ora o botão só volta a
 // ficar disponível. O aviso por e-mail na data do plano B ainda não existe: a data só fica salva.
 
-type Lido = { apelido: string };
+type Lido = { apelido: string; cautela?: boolean };
 type Tela = "intro" | 1 | 2 | 3 | 4 | 5;
 
-const CAUTELA = false;
 
 function emSemanas(semanas: number) {
   const data = new Date();
@@ -275,7 +273,7 @@ export function ConviteCliente({ profissionais, temTreino }: { profissionais: Pr
   // ===== Passo 3: montar a frase =====
   if (tela === 3) {
     const partes: Array<{ id: "abrir" | "sentir" | "oferecer"; rotulo: string; opcoes: string[]; escolhida: string | null }> = [
-      { id: "abrir", rotulo: TEXTOS_CONVITE.parteAbrir, opcoes: PARTE_ABRIR.filter((opcao) => !CAUTELA || opcao !== ABRIR_COM_PROGRAMA), escolhida: abrir },
+      { id: "abrir", rotulo: TEXTOS_CONVITE.parteAbrir, opcoes: PARTE_ABRIR.filter((opcao) => !dados.cautela || opcao !== ABRIR_COM_PROGRAMA), escolhida: abrir },
       { id: "sentir", rotulo: TEXTOS_CONVITE.parteSentir, opcoes: PARTE_SENTIR, escolhida: sentir },
       { id: "oferecer", rotulo: TEXTOS_CONVITE.parteOferecer, opcoes: PARTE_OFERECER, escolhida: oferecer },
     ];

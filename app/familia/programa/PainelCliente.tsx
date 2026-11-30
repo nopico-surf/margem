@@ -21,6 +21,7 @@ import { hrefCentral } from "@/components/familia/EscolherPsicologo";
 import { rotuloDoItemDevolvido, TEXTOS_DEVOLVER, type Devolver } from "@/lib/familia/devolver";
 import { TEXTOS_DINHEIRO, type MedidaDoDinheiro } from "@/lib/familia/dinheiro";
 import { TEXTOS_PROBLEMA } from "@/lib/familia/problema";
+import { TEXTOS_CHECKIN } from "@/lib/familia/checkin";
 import { dataDoModulo, fimDoPrazo, moduloChegou, podeDesistir } from "@/lib/familia/oferta";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -31,7 +32,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // Briefing M7: "A sua rede de apoio" entra nas ferramentas. Briefing M6 (fila N13, T08): "Você vai devolver" e a
 // medida do dinheiro entram em "Esta semana", e "Resolver um problema" nas ferramentas. Fila N13: o card da
 // primeira sessão paga (T07), o plano de segurança (T09) e o link para as configurações e privacidade (T10).
-// Ficam de fora até a ferramenta existir: card de check-in (T12) e "Anotar". Também fora, até haver decisão:
+// O card do check-in (T12) vem logo abaixo do título. Ficam de fora até a ferramenta existir: "Anotar". Também fora, até haver decisão:
 // "Semana X de 8" e "Precisa de ajuda agora?".
 //
 // Compra e liberação semanal (briefing 01): sem compra, o módulo com cadeado (o 1 também, briefing
@@ -75,6 +76,8 @@ type Dados = {
   // Módulo 6 (fila N13, T08): o item escolhido para devolver e a medida do dinheiro da semana.
   devolver: (Devolver & { id: string }) | null;
   dinheiro: (MedidaDoDinheiro & { titulo: string | null }) | null;
+  // Check-in semanal (fila N13, T12): se há um pendente e se o alerta do CVV está ligado.
+  checkin: { pendente: boolean; selfHarmAlert: boolean };
 };
 
 
@@ -100,7 +103,7 @@ export function PainelCliente({
     (async () => {
       // Tudo ao mesmo tempo: cada rota confere o login sozinha, e esperar o diagnóstico antes das
       // outras somava uma ida e volta inteira. Sem sessão ou sem diagnóstico, o resto é descartado.
-      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao, planoSeguranca, devolver, dinheiro] = await Promise.all([
+      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao, planoSeguranca, devolver, dinheiro, checkin] = await Promise.all([
         chamarApi("/api/familia/diagnostico"),
         lerJson<{ modulos: Progresso }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ meta: Meta | null }>("/api/familia/meta", { meta: null }),
@@ -114,6 +117,7 @@ export function PainelCliente({
         lerJson<{ plano: unknown | null }>("/api/familia/plano-seguranca", { plano: null }),
         lerJson<{ devolver: Dados["devolver"] }>("/api/familia/devolver", { devolver: null }),
         lerJson<{ dinheiro: Dados["dinheiro"] }>("/api/familia/dinheiro", { dinheiro: null }),
+        lerJson<Dados["checkin"]>("/api/familia/checkin", { pendente: false, selfHarmAlert: false }),
       ]);
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
@@ -135,6 +139,7 @@ export function PainelCliente({
         temPlanoSeguranca: Boolean(planoSeguranca.plano),
         devolver: devolver.devolver,
         dinheiro: dinheiro.dinheiro,
+        checkin,
       });
     })();
   }, [router]);
@@ -145,7 +150,7 @@ export function PainelCliente({
     );
   }
 
-  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca, devolver, dinheiro } = dados;
+  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca, devolver, dinheiro, checkin } = dados;
   const medidaAberta = dinheiro && !dinheiro.feita_em ? dinheiro : null;
   const mostrarSessao = sessao.temDireito && !sessao.escolha?.realizada;
   const redeConcluidaEm = primeiroPasso(rede);
@@ -199,6 +204,30 @@ export function PainelCliente({
       <section className="familia-secao">
         <h1 className="header-large">Fôlego</h1>
       </section>
+
+      {/* Check-in da semana e alerta do CVV (fila N13, T12). Nunca em vermelho e nunca "atrasado". */}
+      {checkin.selfHarmAlert && (
+        <section className="familia-secao">
+          <div className="familia-cartao familia-cartao-alerta">
+            <h2 className="header-medium">{TEXTOS_CHECKIN.painelAlertaTitulo}</h2>
+            <p className="text-large">{TEXTOS_CHECKIN.painelAlertaTexto}</p>
+            <Button tamanho="small" href="tel:188">
+              {TEXTOS_CHECKIN.painelAlertaBotao}
+            </Button>
+          </div>
+        </section>
+      )}
+      {checkin.pendente && (
+        <section className="familia-secao">
+          <div className="familia-cartao">
+            <h2 className="header-medium">{TEXTOS_CHECKIN.painelTitulo}</h2>
+            <p className="text-medium-regular familia-texto-suave">{TEXTOS_CHECKIN.painelApoio}</p>
+            <Button tamanho="medium" larguraTotal href="/familia/programa/checkin">
+              {TEXTOS_CHECKIN.painelBotao}
+            </Button>
+          </div>
+        </section>
+      )}
 
       {safetyMode && (
         <section className="familia-secao">
