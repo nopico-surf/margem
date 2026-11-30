@@ -5797,8 +5797,10 @@ export const GUIAS: Guia[] = [
           "Conversando num momento em que a pessoa não está sob efeito, falando do que você viu sem acusação e perguntando como pode ajudar. Cuidar de você também importa, com terapia ou grupos de familiares como Nar-Anon e Al-Anon.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt:
+      "Dois homens sentados lado a lado num banco de praça arborizada no começo da manhã. Um deles, de blusa preta, olha pra frente pensativo, e o outro, de jaqueta verde, apoia a mão no ombro dele e o olha com calma. Ao lado, uma calçada segue entre as árvores.",
+    imagemCard: true,
   },
   // Guia "marido alcoólatra" (30/11/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/marido-alcoolatra.md). Formato dos títulos: perguntas (o anterior, recaida, usou afirmativos).
