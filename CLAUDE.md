@@ -177,7 +177,7 @@ Não são preferência de estilo. São critério de aceite.
 - **Conteúdo é aditivo, nunca filtrante.** Responder uma pergunta acrescenta conteúdo na tela. Nada desaparece com base no que a pessoa respondeu. A regra vale para o que some depois de a pessoa interagir, não para o conjunto que entra na montagem inicial da resposta (ex.: sem serviços públicos quando ela não fala de substância, seção 3).
 - **Nunca exibir que o sistema consulta banco, documento ou IA.** Sem "estou buscando", sem "de acordo com nossa base", sem spinner narrado.
 - **WhatsApp usa ícone distinto do telefone.**
-- **Sem notificação push.** É gatilho de recaída documentado.
+- **Sem notificação push.** É gatilho de recaída documentado. No Fôlego (/familia), os únicos avisos são o do acesso liberado e o do módulo da semana, por e-mail e WhatsApp, e nunca WhatsApp em modo segurança. Check-in e datas combinadas ficam só no painel.
 - **Sem bloqueio por idade.** Quem usa e é adolescente é exatamente quem precisa de acesso.
 - **Pessoa antes da situação.** "Pessoas que fazem uso", nunca "usuários de drogas", nunca "viciado" ou "dependente" como rótulo.
 - **Nada que culpe** ("é só procurar ajuda", "basta se organizar") e nada que prometa o que não dá pra garantir.
@@ -204,7 +204,7 @@ Se aparecer alguma dessas, o escopo vazou:
 - motor de regras, rapidfuzz, fuzzy matching, dicionário de gírias
 - Google Maps API (é link de redirect com parâmetros, e só)
 - Gemini como classificador (única exceção: o sinal `fala_de_substancia`, seção 4)
-- login, conta, histórico de longo prazo (exceção, decidida em 09/11/2026: o programa para familiares em `/familia` tem login social, só Google, Apple e Facebook, sem senha; o resto da Margem continua anônimo)
+- login, conta, histórico de longo prazo (exceção, decidida em 09/11/2026: o programa para familiares em `/familia` tem login social, Google e Facebook, e a Apple quando a variável estiver ligada, sem senha; o resto da Margem continua anônimo)
 - embeddings ou busca semântica
 - dashboard de qualquer tipo
 - backend separado do Next.js

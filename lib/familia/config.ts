@@ -27,8 +27,8 @@ export const TEXTO_CONSENTIMENTO_COMUNICACOES = "Quero receber conteúdos e novi
 
 // Liberava os módulos 2 a 8 só fora de produção, enquanto a revisão era de uma psicóloga parceira.
 // A curadoria do conteúdo passou a ser feita pela equipe, então a trava saiu: os 8 módulos valem em
-// produção igual ao servidor local. Não existe revisão clínica externa: os arquivos de conteúdo
-// trazem nivel-1, nivel-2 ou nivel-3 (docs/revisao-conteudo.md), e nada fica escondido por isso. A compra continua sendo o que libera módulo, no painel.
+// produção igual ao servidor local. A revisão clínica é feita pelos psicólogos e psiquiatras da Margem num Google Docs
+// (decisão de nov/2026): os arquivos de conteúdo trazem nivel-1, nivel-2 ou nivel-3 (docs/revisao-conteudo.md), e nada fica escondido por isso. A compra continua sendo o que libera módulo, no painel.
 export const MOSTRAR_REVISAO_CLINICA = true;
 
 // Prazo de acesso depois das 8 semanas. O N2 decidiu acesso sem prazo, então fica nulo. Nulo: a

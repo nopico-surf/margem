@@ -13,15 +13,15 @@ minutos: 5
 
 <!-- nivel-2 Conteúdo v2 de 10/11/2026 (rascunho do Gemini, revisão do Claude).
 
-O check-in ainda não existe. O seletor começa marcado pelo "Contar como foi o convite" do módulo 5
-(Sim: aceitou; Não: recusou); com "Vou pensar" ou sem resposta, começa sem nada marcado e a versão
+O seletor começa marcado pelo "Contar como foi o convite" do módulo 5 ou pela pergunta do convite no check-in
+semanal (Sim: aceitou; Não: recusou); com "Vou pensar" ou sem resposta, começa sem nada marcado e a versão
 aparece quando a pessoa escolhe. O encerramento aparece sempre.
 Cards do exercício (briefing M8, 11/11/2026), todos abrindo uma ferramenta:
 - aceitou: "Planejar como valorizar" (C4) e "Criar minha meta" (C1), com ?modulo=8;
 - recusou: "Rever meu convite" (C6 com o que já foi salvo; conclui ao salvar o passo 5) ou "Escolher a
   data" no próprio card (padrão 4 semanas). Fazer um marca o outro como "Não se aplica". O "Treinar o
-  convite" é o do módulo 5 ("convite-para-ajuda"), que tem arquivo, então aparece. O aviso
-  por e-mail na data ainda não existe: a data só fica salva;
+  convite" é o do módulo 5 ("convite-para-ajuda"), que tem arquivo, então aparece. A data só fica salva: o
+  lembrete é o card no painel, sem e-mail;
 - recaida: "Escolher minha frase" ("Minhas frases", C3; conclui ao copiar uma frase ou salvar uma nova) e
   "Ver o profissional ou serviço de antes" (o salvo no convite; sem nada salvo, o carrossel de profissionais).
 Encerramento (C12): "Oito semanas depois", o resumo (@resumo) e os botões. O "Voltar ao painel" é o do

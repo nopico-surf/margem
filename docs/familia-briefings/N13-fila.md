@@ -26,19 +26,19 @@ Para o Claude Code. Esta fila substitui o briefing N13 de revisão de textos, do
 
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
-| T01 | Correções de texto em todo o programa | | sonnet · medium | a fazer |
-| T02 | Desconto de 20% em todos os valores do plano com acompanhamento | | sonnet · medium | a fazer |
-| T03 | Treino do convite | | sonnet · low | a fazer |
-| T04 | Treinos de dizer não: dinheiro e desculpa para o trabalho | | sonnet · low | a fazer |
-| T05 | Áudio dos 8 módulos | | opus · high | a fazer |
-| T06 | Avisos por e-mail e WhatsApp [CONFIGURAÇÃO EXTERNA] | | opus · high | a fazer |
-| T07 | Primeira sessão paga: escolher o psicólogo e avisar | T06 | sonnet · high | a fazer |
-| T08 | Ferramentas do módulo 6: devolver, 8 passos e dinheiro | T04 | sonnet · high | a fazer |
-| T09 | Plano de segurança | | opus · high | a fazer |
-| T10 | Configurações e privacidade: modo discreto e apagar conta | T06 | opus · high | a fazer |
-| T11 | Login com a Apple [CONFIGURAÇÃO EXTERNA] | T06 | sonnet · medium | a fazer |
-| T12 | Check-in semanal | T08, T09 | opus · high | a fazer |
-| T13 | Fechamento: comentários, revisão de conteúdo e CLAUDE.md | todas | haiku · low | a fazer |
+| T01 | Correções de texto em todo o programa | | sonnet · medium | feito em 30/11 |
+| T02 | Desconto de 20% em todos os valores do plano com acompanhamento | | sonnet · medium | feito em 30/11 |
+| T03 | Treino do convite | | sonnet · low | feito em 30/11 |
+| T04 | Treinos de dizer não: dinheiro e desculpa para o trabalho | | sonnet · low | feito em 30/11 |
+| T05 | Áudio dos 8 módulos | | opus · high | feito em 30/11 (migração 0055 e pré-geração a rodar) |
+| T06 | Avisos por e-mail e WhatsApp [CONFIGURAÇÃO EXTERNA] | | opus · high | feito em 30/11 (código desligado; configuração externa pendente) |
+| T07 | Primeira sessão paga: escolher o psicólogo e avisar | T06 | sonnet · high | feito em 30/11 |
+| T08 | Ferramentas do módulo 6: devolver, 8 passos e dinheiro | T04 | sonnet · high | feito em 30/11 (pergunta do dinheiro no check-in: PENDÊNCIA DO FUNDADOR) |
+| T09 | Plano de segurança | | opus · high | feito em 30/11 |
+| T10 | Configurações e privacidade: modo discreto e apagar conta | T06 | opus · high | feito em 30/11 |
+| T11 | Login com a Apple [CONFIGURAÇÃO EXTERNA] | T06 | sonnet · medium | feito em 30/11 (código desligado; configuração externa pendente) |
+| T12 | Check-in semanal | T08, T09 | opus · high | feito em 30/11 |
+| T13 | Fechamento: comentários, revisão de conteúdo e CLAUDE.md | todas | haiku · low | feito em 30/11 |
 
 ---
 
