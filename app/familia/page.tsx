@@ -19,7 +19,7 @@ import {
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
-import { REVISAO_DO_TREINO_DECIDIDA } from "@/lib/familia/config";
+import { LOGIN_APPLE_ATIVO, REVISAO_DO_TREINO_DECIDIDA } from "@/lib/familia/config";
 import { resumosDosModulos } from "@/lib/familia/conteudo";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
@@ -256,7 +256,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "O que vocês fazem com os meus dados?",
         resposta:
-          "Seus dados não são compartilhados sem a sua autorização. O login é pelo Google ou pelo Facebook, e a Margem não guarda senha. Você não precisa dizer o nome de ninguém: escolhe um apelido para a pessoa.",
+          `Seus dados não são compartilhados sem a sua autorização. O login é pelo ${LOGIN_APPLE_ATIVO ? "Google, pela Apple ou pelo Facebook" : "Google ou pelo Facebook"}, e a Margem não guarda senha. Você não precisa dizer o nome de ninguém: escolhe um apelido para a pessoa.`,
       },
       {
         pergunta: "E se eu tiver medo dentro de casa?",
