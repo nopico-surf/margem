@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { CardPlanoSeguranca } from "@/components/familia/CardPlanoSeguranca";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
@@ -15,6 +16,7 @@ export default function SegurancaPage() {
         title="Sua segurança vem primeiro"
         description="Se você ou alguém da casa está em perigo agora, peça ajuda já. Nenhuma conversa vale mais do que a sua segurança."
       />
+      <CardPlanoSeguranca />
       <Suspense fallback={<ContatosEmergencia />}>
         <Contatos />
       </Suspense>

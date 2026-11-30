@@ -55,7 +55,7 @@ const ROTULO_ACAO: Record<string, string> = {
   resumo: "Ver o resumo da minha semana",
   contar_conversa: "Contar como foi a conversa",
   treinar_roteiro: "Treinar o meu roteiro",
-  plano_seguranca: "Ver os contatos de emergência",
+  plano_seguranca: "Fazer meu plano de segurança",
   roteiro: "Ver o meu roteiro da conversa",
   servicos: "Ver serviços perto de mim",
   seguranca: "Ver o que fazer em caso de risco",
@@ -84,7 +84,7 @@ const HREF_ACAO: Record<string, string> = {
   diario: "/familia/programa/diario?tipo=dificil",
   momento_bom: "/familia/programa/diario?tipo=bom",
   resumo: "/familia/programa/diario/resumo",
-  plano_seguranca: "/familia/seguranca",
+  plano_seguranca: "/familia/seguranca/plano",
   roteiro: "/familia/resultado#primeira-conversa",
   servicos: "/redes-de-apoio?tipo=publicas",
   seguranca: "/familia/seguranca",
@@ -146,6 +146,7 @@ const DEPOIS_DE_CONCLUIDO: Record<string, Array<{ rotulo: string; href: string }
   gosta: [{ rotulo: "Ver e editar a lista", href: "/familia/programa/gosta" }],
   valorizar: [{ rotulo: "Ver e editar o plano", href: "/familia/programa/valorizar" }],
   adiar: [{ rotulo: "Ver e editar", href: "/familia/programa/adiar" }],
+  plano_seguranca: [{ rotulo: "Ver e editar", href: "/familia/seguranca/plano" }],
   convite: [{ rotulo: TEXTOS_CONVITE.verEditar, href: "/familia/programa/convite" }],
   contar_convite: [
     { rotulo: "Ver o que você contou", href: "/familia/programa/convite/contar?ver=1" },
@@ -154,8 +155,8 @@ const DEPOIS_DE_CONCLUIDO: Record<string, Array<{ rotulo: string; href: string }
 };
 
 // Ações que contam o item como feito ao clicar (abrir um perfil no carrossel de psicólogos conta no modo segurança).
-// "Fazer meu plano de segurança" também conta: a ferramenta do plano ainda não existe, e o botão leva à página de segurança.
-const ACAO_MARCA = new Set(["marcar", "profissional", "profissionais_semana", "plano_seguranca", "retomar"]);
+// O plano de segurança não entra aqui: o item conclui quando o plano é salvo, e não no toque (fila N13, T09).
+const ACAO_MARCA = new Set(["marcar", "profissional", "profissionais_semana", "retomar"]);
 
 function emSemanas(semanas: number) {
   const data = new Date();

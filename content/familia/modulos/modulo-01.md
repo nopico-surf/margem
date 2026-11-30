@@ -17,7 +17,7 @@ O título e o "Tempo de leitura" saem do frontmatter (cabeçalho do módulo).
 Blocos ":::se problema=..." aparecem pra cada problema marcado na Q3.
 Itens ":::exercicio" viram cards com botão (components/familia/ExercicioSemana.tsx).
 Os três cards do exercício abrem uma ferramenta (briefing M1, 10/11/2026): escala e meta, diário e "Como foi a conversa":
-- conversa (modo segurança): "Fazer meu plano de segurança"; por enquanto leva à página de segurança.
+- conversa (modo segurança): "Fazer meu plano de segurança"; abre o plano em /familia/seguranca/plano e conclui quando o plano é salvo.
 Rodapé "Próximo módulo chega em DD/MM": espera a liberação semanal (Fase 2). -->
 
 ## Se você chegou até aqui

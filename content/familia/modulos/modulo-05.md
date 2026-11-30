@@ -24,7 +24,7 @@ Você contou que às vezes tem medo. Antes deste passo, pense: isso pode deixar 
 
 @profissionais psicologo
 
-[Ver os contatos de emergência](/familia/seguranca)
+[Ver o meu plano de segurança](/familia/seguranca/plano)
 :::
 
 ## Primeiro, deixe a ajuda pronta

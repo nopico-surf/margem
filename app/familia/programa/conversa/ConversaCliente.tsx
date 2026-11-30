@@ -133,7 +133,7 @@ export function ConversaCliente() {
           </Button>
         )}
         {salvo.reacao === "irritou" && comMedo && (
-          <Button variante="secondary" tamanho="medium" larguraTotal href="/familia/seguranca">
+          <Button variante="secondary" tamanho="medium" larguraTotal href="/familia/seguranca/plano">
             {TEXTOS_CONVERSA.verSeguranca}
           </Button>
         )}

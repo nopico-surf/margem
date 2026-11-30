@@ -66,7 +66,7 @@ export const TEXTOS_DIARIO = {
   salvoDificil: "Anotado. Cada anotação ajuda a ver quando os momentos difíceis com {{apelido}} costumam acontecer.",
   salvoBom: "Guardado. No módulo 4, você vai aprender a valorizar momentos assim.",
   segurancaTexto: "Você contou que precisou sair de perto para se proteger. A sua segurança vem primeiro.",
-  segurancaBotao: "Ver os contatos de emergência",
+  segurancaBotao: "Ver o meu plano de segurança",
 };
 
 export type PerguntaDoDiario = {

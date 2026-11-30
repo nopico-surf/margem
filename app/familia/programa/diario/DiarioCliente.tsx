@@ -365,7 +365,7 @@ export function DiarioCliente({ profissionais }: { profissionais: ProfissionalCa
         <>
           <div className="familia-cartao familia-cartao-alerta">
             <p className="text-large">{TEXTOS_DIARIO.segurancaTexto}</p>
-            <Button tamanho="small" href="/familia/seguranca">
+            <Button tamanho="small" href="/familia/seguranca/plano">
               {TEXTOS_DIARIO.segurancaBotao}
             </Button>
           </div>

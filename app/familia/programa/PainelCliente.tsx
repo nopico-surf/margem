@@ -66,6 +66,8 @@ type Dados = {
   rede: Rede | null;
   // Primeira sessão paga do plano com acompanhamento (fila N13, T07).
   sessao: { temDireito: boolean; escolha: { profissional_id: string; nome: string; realizada: boolean } | null };
+  // Já existe plano de segurança guardado (fila N13, T09).
+  temPlanoSeguranca: boolean;
 };
 
 
@@ -91,7 +93,7 @@ export function PainelCliente({
     (async () => {
       // Tudo ao mesmo tempo: cada rota confere o login sozinha, e esperar o diagnóstico antes das
       // outras somava uma ida e volta inteira. Sem sessão ou sem diagnóstico, o resto é descartado.
-      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao] = await Promise.all([
+      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao, planoSeguranca] = await Promise.all([
         chamarApi("/api/familia/diagnostico"),
         lerJson<{ modulos: Progresso }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ meta: Meta | null }>("/api/familia/meta", { meta: null }),
@@ -102,6 +104,7 @@ export function PainelCliente({
         lerJson<{ convite: Convite | null }>("/api/familia/convite", { convite: null }),
         lerJson<{ rede: Rede | null }>("/api/familia/rede", { rede: null }),
         lerJson<Dados["sessao"]>("/api/familia/sessao", { temDireito: false, escolha: null }),
+        lerJson<{ plano: unknown | null }>("/api/familia/plano-seguranca", { plano: null }),
       ]);
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
@@ -120,6 +123,7 @@ export function PainelCliente({
         convite: convite.convite,
         rede: rede.rede,
         sessao,
+        temPlanoSeguranca: Boolean(planoSeguranca.plano),
       });
     })();
   }, [router]);
@@ -130,7 +134,7 @@ export function PainelCliente({
     );
   }
 
-  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao } = dados;
+  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca } = dados;
   const mostrarSessao = sessao.temDireito && !sessao.escolha?.realizada;
   const redeConcluidaEm = primeiroPasso(rede);
   const temConvite = Boolean(convite && convite.passo > 0);
@@ -185,6 +189,11 @@ export function PainelCliente({
             <Button variante="secondary" tamanho="small" href="/familia/seguranca">
               Ver o que fazer em caso de risco
             </Button>
+            {!temPlanoSeguranca && (
+              <Button variante="secondary" tamanho="small" href="/familia/seguranca/plano">
+                Fazer meu plano de segurança
+              </Button>
+            )}
           </div>
         </section>
       )}

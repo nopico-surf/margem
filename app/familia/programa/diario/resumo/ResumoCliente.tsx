@@ -100,8 +100,8 @@ export function ResumoCliente() {
                 )}
               </p>
               {reacao.seguranca && (
-                <Button variante="transparent" tamanho="small" href="/familia/seguranca">
-                  Ver os contatos de emergência
+                <Button variante="transparent" tamanho="small" href="/familia/seguranca/plano">
+                  Ver o meu plano de segurança
                 </Button>
               )}
             </div>
