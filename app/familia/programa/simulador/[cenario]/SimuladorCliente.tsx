@@ -191,7 +191,8 @@ export function SimuladorCliente({
 
   // O que o navegador oferece só se sabe no cliente.
   useEffect(() => {
-    if (AUDIO_E_VIDEO_LIGADOS) setVozDisponivel({ falar: construtorDeVoz() !== null, ouvir: "speechSynthesis" in window });
+    // O microfone fica sempre; o "Ouvir as respostas" segue a constante do áudio.
+    setVozDisponivel({ falar: construtorDeVoz() !== null, ouvir: AUDIO_E_VIDEO_LIGADOS && "speechSynthesis" in window });
     return () => {
       // Saindo da tela: nada recomeça e nada entra no campo.
       continuarOuvindo.current = false;
