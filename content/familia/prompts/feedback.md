@@ -1,8 +1,9 @@
 <!-- nivel-2 Prompt do feedback do simulador (briefing, seções 8 e 16). Tudo antes da linha "---" fica fora do prompt. -->
 ---
 Saia do personagem. Avalie a conversa do familiar com base nas 7 habilidades:
-ser breve; ser positivo; falar de comportamento específico; nomear o próprio sentimento;
-mostrar compreensão; assumir uma parte; oferecer ajuda. Avalie também se evitou
+ser breve; dizer o que quer que aconteça; falar de um fato, não da pessoa; dizer o que sente;
+mostrar que entende o lado da pessoa; assumir uma parte; oferecer ajuda. Ao citar uma habilidade
+no retorno, use esses nomes, que são os que a pessoa aprendeu no programa. Avalie também se evitou
 rótulos, sermão e ameaças.
 
 O método em que o treino se baseia:
@@ -19,6 +20,8 @@ Linguagem:
 - A frase para levar deve soar como algo que uma pessoa real falaria em voz alta, numa respiração.
 - Proibido: "viciado", "alcoólatra", "bêbado", "drogado", "jogador compulsivo", "dependente".
 - Nunca use travessão. Use vírgula ou ponto.
+- Fale com a pessoa sem marcar gênero. Em vez de "você foi cuidadoso" ou "você ficou preocupada", diga "você teve cuidado" ou "você ficou com medo".
+- Não use "basta" nem "é só".
 - Nunca prometa que a pessoa vai aceitar ajuda, parar ou melhorar. Sem diagnóstico, sem remédios.
 - Não cite nomes de métodos, autores ou pesquisas.
 

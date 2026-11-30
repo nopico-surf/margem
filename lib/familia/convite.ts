@@ -47,7 +47,7 @@ export const PARTE_SENTIR = ["E eu fico com medo de te ver assim.", "E isso tem 
 // quando não há profissional salvo).
 export const PARTE_OFERECER = [
   "Topa conversar uma vez com um psicólogo, só pra ver como é?",
-  "Achei alguém que atende nesta semana. Quer que eu marque?",
+  "Achei alguém que atende on-line. Quer que eu veja um horário?",
   "Quem escolhe o profissional e o que conversar é você. Posso ver um horário?",
   "Se quiser, eu vou junto até lá.",
 ];
@@ -119,7 +119,7 @@ export const TEXTOS_CONVITE = {
   salvoProfissional: "Salvo para o convite",
   passo1Apoio: "{{apelido}} também pode escolher outro profissional depois. O importante é ter uma opção pronta.",
   semHorarioTitulo: "Se você preferir o serviço público",
-  semHorarioTexto: "Se nenhum profissional parceiro tiver horário em até 3 dias, existem outras portas:",
+  semHorarioTexto: "O SUS também tem portas abertas, de graça:",
   servicosPerto: "Ver serviços perto de mim",
 
   passo2Titulo: "A hora certa",
@@ -140,6 +140,8 @@ export const TEXTOS_CONVITE = {
   passo4Texto: "Falar em voz alta uma vez muda muito. No treino, {{apelido}} pode aceitar, pedir um tempo ou dizer não, e você pratica as três.",
   treinar: "Treinar o convite",
   pular: "Pular por agora",
+  passo4TextoSemTreino: "Falar em voz alta uma vez muda muito. Leia a sua frase em voz alta uma ou duas vezes, num lugar tranquilo, e imagine {{apelido}} dizendo sim, pedindo um tempo ou dizendo não.",
+  continuarSemTreino: "Continuar",
 
   passo5Titulo: "E se a resposta for...",
   agendarCom: "Agendar com {{profissional}}",
@@ -184,7 +186,7 @@ export function alvoDoAgendar(salvos: string[], profissionais: ProfissionalDoCon
     const profissional = profissionais.find((opcao) => opcao.id === id);
     const digitos = profissional?.whatsapp_link?.replace(/\D/g, "");
     if (profissional && digitos) {
-      const texto = encodeURIComponent(`Olá! Achei o(a) ${profissional.nome} na Margem e gostaria de agendar uma sessão`);
+      const texto = encodeURIComponent(`Olá! Encontrei o seu perfil na Margem e gostaria de agendar uma sessão.`);
       return { id, nome: profissional.nome, href: `https://wa.me/${digitos}?text=${texto}`, profissional: true };
     }
   }

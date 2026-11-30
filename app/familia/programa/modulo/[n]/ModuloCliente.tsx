@@ -95,7 +95,7 @@ function Blocos({ blocos, apelido, problemas, contexto, onEscolher, exercicio, r
         if (bloco.tipo === "link")
           return (
             <div key={indice} className="familia-exercicio-acoes">
-              <Button variante={bloco.botao ? "secondary" : "transparent"} tamanho="small" href={bloco.href}>
+              <Button variante={bloco.botao ? "secondary" : "transparent"} tamanho="small" href={bloco.href} alvoExterno={bloco.href.startsWith("http")}>
                 {bloco.rotulo}
               </Button>
             </div>

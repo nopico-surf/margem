@@ -60,13 +60,13 @@ export const TEXTOS_DIARIO = {
   continuar: "Continuar",
   quandoPergunta: "Quando foi esse momento?",
   livrePergunta: "Quer acrescentar algo?",
-  livreDica: "Uma frase basta. Só você vê.",
+  livreDica: "Uma frase já ajuda. Só você vê.",
   salvarDificil: "Salvar anotação",
   salvarBom: "Salvar momento bom",
   salvoDificil: "Anotado. Cada anotação ajuda a ver quando os momentos difíceis com {{apelido}} costumam acontecer.",
   salvoBom: "Guardado. No módulo 4, você vai aprender a valorizar momentos assim.",
   segurancaTexto: "Você contou que precisou sair de perto para se proteger. A sua segurança vem primeiro.",
-  segurancaBotao: "Ver meu plano de segurança",
+  segurancaBotao: "Ver os contatos de emergência",
 };
 
 export type PerguntaDoDiario = {

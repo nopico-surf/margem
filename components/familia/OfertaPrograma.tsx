@@ -59,10 +59,10 @@ const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIM
 const APOIO_PRECO = `R$ ${MINIMO} a R$ ${MAXIMO}, você escolhe. Uma vez só, no Pix, com ${DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.`;
 
 const ITENS_INCLUIDOS = [
-  "8 módulos, um por semana, também em áudio",
-  "Diário e escala da sua vida",
+  "8 módulos, um por semana, de 5 a 7 minutos de leitura",
+  "Diário e metas pequenas para cuidar de você",
   "Treino de conversa, para ensaiar antes de falar",
-  "Plano de segurança",
+  "Ferramentas para as suas frases, o convite e a sua rede de apoio",
 ];
 
 // Altura que a barra fixa ocupa no rodapé da tela (padding 16 + botão 48 + padding 16). A área de
@@ -129,7 +129,7 @@ export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca
       `Você já tem o mapa da situação e o roteiro da primeira conversa com ${apelido}. Nas 8 semanas do Fôlego, você aprende e treina o que dizer e o que fazer, um módulo por semana.`,
     ],
     treino: [
-      `No programa, você treina outras conversas com ${apelido}. Você ensaia o que dizer quando ${apelido} nega o problema, como recusar um pedido de dinheiro, como elogiar sem soar como cobrança, e como fazer o convite para aceitar ajuda.`,
+      `No programa, você treina outras conversas com ${apelido}. Você ensaia o que dizer quando ${apelido} nega o problema, como elogiar sem soar como cobrança e como fazer o convite para buscar ajuda.`,
     ],
     bloqueado: [
       "O conteúdo desta semana abre com a compra. Os 8 módulos chegam um por semana, e as ferramentas ficam disponíveis para você.",
@@ -305,7 +305,7 @@ export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca
               pagar menos.
             </p>
             <p>Você escolhe dentro da faixa, sem precisar justificar.</p>
-            <p>Quem pode pagar mais ajuda a manter o programa aberto para quem está sem nada agora.</p>
+            <p>Quem pode pagar mais ajuda a manter o valor mínimo baixo para quem pode menos.</p>
             <p>É um pagamento só, no Pix. Não tem mensalidade e ninguém vai cobrar você de novo depois.</p>
             <p>Se não for para você, peça o dinheiro de volta em até {DIAS_PARA_DESISTIR} dias. Num toque, sem precisar explicar por quê.</p>
             <Button tamanho="medium" larguraTotal onClick={() => lightbox.current?.close()}>

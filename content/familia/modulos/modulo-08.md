@@ -2,7 +2,7 @@
 numero: 8
 titulo: "Depois da resposta"
 descricao: "Depois do convite para buscar ajuda, apoiar sem vigiar se vier um sim, tentar outra vez se vier um não e manter a calma se o uso voltar."
-regua: "Chegar ao fim de um programa com a situação ainda em aberto é frustrante, e provavelmente é o que vai acontecer. Oito semanas mudam o jeito da casa funcionar, raramente mudam o desfecho. O que você construiu continua valendo depois que o programa acaba."
+regua: "Chegar ao fim de um programa com a situação ainda em aberto é frustrante, e acontece com muita gente. Oito semanas mudam o jeito da casa funcionar, mas o desfecho costuma levar mais tempo. O que você construiu continua valendo depois que o programa acaba."
 publicado: true
 bloqueado_em_modo_seguranca: true
 versao_por_checkin: true   # aceitou | recusou | recaida; se não houver check-in, mostrar o seletor "Como estão as coisas agora?"
@@ -20,7 +20,7 @@ Cards do exercício (briefing M8, 11/11/2026), todos abrindo uma ferramenta:
 - aceitou: "Planejar como valorizar" (C4) e "Criar minha meta" (C1), com ?modulo=8;
 - recusou: "Rever meu convite" (C6 com o que já foi salvo; conclui ao salvar o passo 5) ou "Escolher a
   data" no próprio card (padrão 4 semanas). Fazer um marca o outro como "Não se aplica". O "Treinar o
-  convite" é o do módulo 5 ("convite-para-ajuda"), que ainda não tem arquivo, então não aparece. O aviso
+  convite" é o do módulo 5 ("convite-para-ajuda"), que tem arquivo, então aparece. O aviso
   por e-mail na data ainda não existe: a data só fica salva;
 - recaida: "Escolher minha frase" ("Minhas frases", C3; conclui ao copiar uma frase ou salvar uma nova) e
   "Ver o profissional ou serviço de antes" (o salvo no convite; sem nada salvo, o carrossel de profissionais).
@@ -122,7 +122,9 @@ Se {{apelido}} tinha um profissional, um grupo ou um serviço, esse é o primeir
 
 ## Oito semanas depois
 
-Você chegou ao fim das 8 semanas. Talvez muita coisa tenha mudado, talvez pouca. De qualquer jeito, você aprendeu a olhar para tudo isso de outro lugar, e a se incluir nessa história. Mudança raramente anda em linha reta, e nada aqui é garantido. Mas cada conversa sem briga e cada cuidado com você deixaram uma porta aberta.
+Você chegou ao fim das 8 semanas. Talvez muita coisa tenha mudado, talvez pouca. De qualquer jeito, você aprendeu a olhar para tudo isso de outro lugar, e a se incluir nessa história.
+
+Mudança raramente anda em linha reta, e nada aqui é garantido. Mas cada conversa sem briga e cada cuidado com você deixaram uma porta aberta.
 
 @resumo
 

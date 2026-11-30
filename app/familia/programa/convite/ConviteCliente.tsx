@@ -323,7 +323,7 @@ export function ConviteCliente({ profissionais, temTreino }: { profissionais: Pr
         {progresso}
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_CONVITE.passo4Titulo}</h1>
-          <p className="text-large">{t(TEXTOS_CONVITE.passo4Texto)}</p>
+          <p className="text-large">{t(temTreino ? TEXTOS_CONVITE.passo4Texto : TEXTOS_CONVITE.passo4TextoSemTreino)}</p>
         </header>
         <div className="familia-acoes">
           {temTreino && (
@@ -339,7 +339,7 @@ export function ConviteCliente({ profissionais, temTreino }: { profissionais: Pr
             </Button>
           )}
           <Button variante="transparent" tamanho="medium" larguraTotal carregando={salvando && !temTreino} onClick={() => void avancar(4)}>
-            {TEXTOS_CONVITE.pular}
+            {temTreino ? TEXTOS_CONVITE.pular : TEXTOS_CONVITE.continuarSemTreino}
           </Button>
         </div>
       </section>

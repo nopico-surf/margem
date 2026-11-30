@@ -2,7 +2,7 @@
 numero: 3
 titulo: "Conversar sem brigar"
 descricao: "Trocar as frases que viram briga por outras mais curtas e calmas, e treinar o que dizer quando {{apelido}} nega o problema."
-regua: "Na primeira vez que você falar diferente, {{apelido}} pode desconfiar e até debochar: \"tá falando bonito agora\". Isso não quer dizer que não funcionou. Quer dizer que ele notou. Quem muda o jeito de falar depois de anos chama atenção. Siga, sem explicar o que você está fazendo."
+regua: "Na primeira vez que você falar diferente, {{apelido}} pode desconfiar e até debochar: \"tá falando bonito agora\". Isso não quer dizer que não funcionou. Quer dizer que a mudança foi notada. Quem muda o jeito de falar depois de anos chama atenção. Siga, sem explicar o que você está fazendo."
 publicado: true
 cenario_simulador: "nega-o-problema"
 bloqueado_em_modo_seguranca: true
@@ -78,7 +78,7 @@ Em vez de: "Você precisa se tratar."
 
 Tente: "Se quiser conversar sobre isso, eu tô aqui. Do jeito que for melhor pra você."
 
-## Tudo junto, numa frase só
+## Tudo junto, numa fala curta
 
 "Eu sei que a semana tá difícil. Quando você chegou às 3h ontem, eu fiquei com medo. Queria muito que você jantasse com a gente no sábado."
 

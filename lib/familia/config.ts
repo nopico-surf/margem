@@ -29,7 +29,7 @@ export const TEXTO_CONSENTIMENTO_COMUNICACOES = "Quero receber conteúdos e novi
 // trazem nivel-1, nivel-2 ou nivel-3 (docs/revisao-conteudo.md), e nada fica escondido por isso. A compra continua sendo o que libera módulo, no painel.
 export const MOSTRAR_REVISAO_CLINICA = true;
 
-// [PENDÊNCIA DO FUNDADOR] Prazo de acesso depois das 8 semanas (FAQ da LP), ex.: "12 meses". Nulo: a
+// Prazo de acesso depois das 8 semanas. O N2 decidiu acesso sem prazo, então fica nulo. Nulo: a
 // pergunta "O que acontece depois das 8 semanas?" não aparece.
 export const PRAZO_ACESSO: string | null = null;
 // [PENDÊNCIA DO FUNDADOR + revisão jurídica] Revisão de parte das conversas do treino pela equipe.

@@ -16,8 +16,7 @@ minutos: 6
 Os dois cards do exercício abrem uma ferramenta (briefing M5, 10/11/2026):
 - preparar: "Preparar meu convite", 5 passos (conclui ao salvar o passo 5);
 - contar: "Contar como foi o convite" (conclui ao contar a resposta).
-O cenário "convite-para-ajuda" ainda não tem arquivo em content/familia/cenarios: até ter, o
-"Treinar o convite" não aparece (nem aqui nem no passo 4).
+O cenário "convite-para-ajuda" tem arquivo em content/familia/cenarios, e o "Treinar o convite" aparece aqui e no passo 4.
 No topo, o [CARD_CAUTELA] do conteúdo v2, em caution_mode. -->
 
 :::se cautela=sim
@@ -25,7 +24,7 @@ Você contou que às vezes tem medo. Antes deste passo, pense: isso pode deixar 
 
 @profissionais psicologo
 
-[Ver meu plano de segurança](/familia/seguranca)
+[Ver os contatos de emergência](/familia/seguranca)
 :::
 
 ## Primeiro, deixe a ajuda pronta
@@ -61,11 +60,11 @@ Se fizer sentido, conte que você está fazendo um programa para lidar melhor co
 
 Escolha a que tem mais a ver com vocês e ajuste com as suas palavras:
 
-"Sei que eu cobrei muito. Eu tô fazendo um programa e me ajudou. Topa conversar uma vez com alguém, só pra ver como é?"
+"Sei que eu cobrei muito. Comecei um programa pra mim, e ele tem me ajudado. Topa conversar uma vez com alguém, só pra ver como é?"
 
 "Fico com o coração apertado vendo você assim. Ninguém precisa dar conta disso sem ajuda. Posso ver um horário pra você?"
 
-"Eu vi que você ficou mal com o que aconteceu ontem. Encontrei uma psicóloga que atende nesta semana. Quer que eu marque pra você?"
+"Eu vi que você ficou mal com o que aconteceu ontem. Encontrei uma psicóloga que atende on-line. Quer que eu veja um horário pra você?"
 
 "Quem decide o que fazer é você. Eu só queria que você tivesse alguém pra conversar. Posso ver um horário?"
 
@@ -85,7 +84,7 @@ Se {{apelido}} quiser, você pode ajudar com o que for prático: marcar, lembrar
 
 ## Se você preferir o serviço público
 
-Se nenhum profissional parceiro tiver horário em até 3 dias, existem outras portas:
+O SUS também tem portas abertas, de graça:
 
 - **CAPS AD da sua cidade:** atendimento gratuito pelo SUS para quem tem problema com álcool e outras drogas. Em muitos lugares, dá para ir direto, sem encaminhamento.
 - **Unidade Básica de Saúde (UBS):** o primeiro atendimento pelo SUS, que pode encaminhar para outros serviços.

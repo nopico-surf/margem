@@ -47,7 +47,7 @@ export const TEXTOS_CONVERSA = {
   reacaoRotulo: "Como {{apelido}} reagiu?",
   salvar: "Salvar",
   treinar: "Treinar o meu roteiro",
-  verSeguranca: "Ver meu plano de segurança",
+  verSeguranca: "Ver os contatos de emergência",
   contouTitulo: "O que você contou",
   contarDeNovo: "Contar de novo",
   voltar: "Voltar ao módulo",

@@ -26,6 +26,8 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 | 2026-11-24 | 2 | Bloco de amostra da LP ("O que você vai aprender, na prática") | `app/familia/page.tsx` |
 | 2026-11-24 | 2 | FAQ nova da LP | `app/familia/page.tsx` |
 | 2026-11-24 | 2 | Trecho de apostas no módulo 7 (Jogadores Anônimos) | `content/familia/modulos/modulo-07.md` |
+| 2026-11-30 | 1 | Textos de segurança do N13 (botões "Ver os contatos de emergência", exercício do módulo 1, FAQ da LP sobre segurança) | briefing N13 |
+| 2026-11-30 | 2 | Demais textos do N13 (módulos 1, 3 a 8, resultado, cenários, prompt do retorno, FAQ, oferta e checkout) | briefing N13 |
 
 ## Publicado e não lido
 

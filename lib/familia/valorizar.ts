@@ -173,11 +173,10 @@ export const TEXTOS_ADIAR = {
   voltarAoModulo: "Voltar ao módulo",
   intro: "Se vocês combinaram algo bom e {{apelido}} chegar depois de usar, o programa fica para outro dia. Com calma, sem bronca e sem discussão.",
   doPlano: "Uma das coisas que você planejou para valorizar pode ser a escolhida aqui.",
-  // [PENDÊNCIA DO FUNDADOR] Rótulo do campo da situação: o briefing 00d tira o "Outro" e não traz o texto.
-  situacaoRotulo: "Situação",
+  situacaoRotulo: "O que vocês tinham combinado",
   naHora: "Na hora",
   naHoraDica: "Diga uma vez, com voz calma, e vá fazer outra coisa. Sem sermão e sem cara feia.",
-  depois: "No dia seguinte, num momento sem efeito",
+  depois: "No dia seguinte, num momento calmo",
   salvar: "Salvar",
   salvo: "Combinado. Se acontecer, você já sabe o que dizer.",
   deixadoParaDepois: "Deixado para depois",

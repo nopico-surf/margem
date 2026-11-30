@@ -59,7 +59,7 @@ const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   },
   {
     titulo: "Um passo por semana",
-    texto: "Uma leitura curta, também em áudio, com exercícios para encaixar no dia a dia.",
+    texto: "Uma leitura curta por semana, com exercícios para encaixar no dia a dia.",
     icone: <GlifoCalendarToday className="pathway-icon" color={COR_DO_ICONE} />,
   },
   {
@@ -69,7 +69,7 @@ const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   },
   {
     titulo: "Profissionais por perto",
-    texto: "Psicólogos e psiquiatras da Margem, para você ou para quem você ama, quando precisar.",
+    texto: "Psicólogos e psiquiatras parceiros da Margem, para você ou para quem você ama, quando precisar.",
     icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
   },
 ];
@@ -116,7 +116,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "O que é o Fôlego?",
         resposta:
-          "É um programa de 8 semanas da Margem para quem convive com alguém que tem problema com álcool, outras drogas ou apostas. Uma leitura curta por semana, também em áudio, com ferramentas para usar no dia a dia e um treino onde você ensaia as conversas difíceis antes de ter que fazer de verdade.",
+          "É um programa de 8 semanas da Margem para quem convive com alguém que tem problema com álcool, outras drogas ou apostas. Uma leitura curta por semana, com ferramentas para usar no dia a dia e um treino onde você ensaia as conversas difíceis antes de ter que fazer de verdade.",
       },
       {
         pergunta: "Isso é terapia?",
@@ -126,7 +126,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Isso funciona mesmo?",
         resposta:
-          "O Fôlego junta duas abordagens estudadas há décadas, e elas prometem coisas diferentes. Uma trabalha o que a família pode fazer para que a mudança fique mais atraente: nos estudos, quando o familiar teve apoio de um terapeuta, cerca de 2 em cada 3 pessoas acabaram buscando tratamento. A outra trabalha você, por direito próprio, e o que ela melhora é medido em você: menos sobrecarga, menos ansiedade, mais apoio por perto, aconteça o que acontecer com quem você ama.\nCom material sem acompanhamento, os números são menores nas duas. Por isso a gente recomenda combinar o programa com um profissional.\nSe você quiser procurar por conta própria: a primeira abordagem se chama treinamento de reforço comunitário e familiar, conhecida pela sigla CRAFT. A segunda é o método de cinco passos para familiares, construído sobre o modelo de estresse, tensão, enfrentamento e apoio.",
+          "O Fôlego junta duas abordagens estudadas há décadas, e elas prometem coisas diferentes. Uma trabalha o que a família pode fazer para que a mudança fique mais atraente: nos estudos, quando a família teve apoio de um terapeuta, cerca de 2 em cada 3 pessoas acabaram buscando tratamento. A outra cuida de você, e o que ela melhora é medido em você: menos sobrecarga, menos ansiedade, mais apoio por perto, aconteça o que acontecer com quem você ama.\nCom material sem acompanhamento, os números são menores nas duas. Por isso a gente recomenda combinar o programa com um profissional.\nSe você quiser procurar por conta própria: a primeira abordagem se chama treinamento de reforço comunitário e familiar, conhecida pela sigla CRAFT. A segunda é o método de cinco passos para familiares, construído sobre o modelo de estresse, tensão, enfrentamento e apoio.",
       },
       {
         pergunta: "Já tentei de tudo. O que tem de diferente aqui?",
@@ -136,12 +136,12 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "O que eu consigo ver antes de pagar?",
         resposta:
-          "O diagnóstico, o resultado inteiro com o roteiro e as frases para a sua situação, e um treino de conversa completo, com retorno no fim. A página de segurança, o plano de segurança e os telefones de emergência são abertos para qualquer pessoa, sempre, com ou sem compra.",
+          "O diagnóstico, o resultado inteiro com o roteiro e as frases para a sua situação, e um treino de conversa completo, com retorno no fim. A página de segurança, com os telefones de emergência, é aberta para qualquer pessoa, sempre, com ou sem compra.",
       },
       {
         pergunta: "Eu não tenho tempo. Dá para fazer?",
         resposta:
-          "Dá. Cada semana tem uma leitura de 5 a 7 minutos, que você também pode ouvir, e alguns exercícios para encaixar no dia a dia. Você faz no seu ritmo, pelo celular.",
+          "Dá. Cada semana tem uma leitura de 5 a 7 minutos e alguns exercícios para encaixar no dia a dia. Você faz no seu ritmo, pelo celular.",
       },
       {
         pergunta: "Já existe grupo de apoio de graça. Por que fazer o Fôlego?",
@@ -166,7 +166,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Garante que a pessoa vai aceitar ajuda?",
         resposta:
-          "Não, e desconfie de quem garante. O que o programa faz é aumentar as chances e te ajudar a ficar melhor, qualquer que seja a decisão da pessoa. Nos estudos, os melhores resultados aparecem quando o familiar tem apoio de um profissional.",
+          "Não, e desconfie de quem garante. O que o programa faz é aumentar as chances e te ajudar a ficar melhor, qualquer que seja a decisão da pessoa. Nos estudos, os melhores resultados aparecem quando quem convive tem apoio de um profissional.",
       },
       {
         pergunta: "A culpa é minha?",
@@ -181,7 +181,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Não moramos juntos. Serve para mim?",
         resposta:
-          "Serve. O programa é para quem convive ou se preocupa com alguém: mãe, pai, parceiro ou parceira, filho ou filha, irmão, amigo. As conversas e o cuidado com você funcionam mesmo à distância.",
+          "Serve. O programa é para quem convive ou se preocupa com alguém: mãe, pai, parceiro ou parceira, filho ou filha, irmão ou irmã, amigo ou amiga. As conversas e o cuidado com você funcionam mesmo à distância.",
       },
       {
         pergunta: "A pessoa já está em tratamento, ou voltou a usar depois de parar. Faz sentido?",
@@ -196,7 +196,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Funciona para apostas?",
         resposta:
-          "Sim. O programa tem conteúdo específico para apostas, inclusive sobre proteger o dinheiro da casa. Com uma diferença que vale dizer: a parte que trabalha o convite para tratamento tem menos estudo em apostas do que em álcool e outras drogas. A parte que cuida de você foi estudada também com familiares de quem aposta. De qualquer jeito, em apostas o apoio de um profissional faz ainda mais diferença.",
+          "Sim. O programa tem conteúdo específico para apostas, inclusive sobre proteger o dinheiro da casa. Com uma diferença que vale dizer: a parte que trabalha o convite para tratamento tem menos estudo em apostas do que em álcool e outras drogas.\nA parte que cuida de você foi estudada também com familiares de quem aposta. De qualquer jeito, em apostas o apoio de um profissional faz ainda mais diferença.",
       },
     ],
   },
@@ -221,7 +221,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Como falo com um profissional?",
         resposta:
-          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala direto com quem escolher, pelo WhatsApp, para combinar o atendimento. Pode ser para você ou para quem você ama, quando a pessoa topar. As sessões são pagas à parte, direto com o profissional, no valor social que você escolher dentro da faixa dele.",
+          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala direto com quem escolher, pelo WhatsApp, para combinar o atendimento. Pode ser para você ou para quem você ama, quando a pessoa topar.\nAs sessões são pagas direto ao profissional, no valor social que você escolher dentro da faixa de cada um. A exceção é a primeira sessão do Fôlego com acompanhamento, que entra no mesmo Pix do programa.",
       },
     ],
   },
@@ -236,7 +236,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "O que é o Fôlego com acompanhamento?",
         resposta:
-          "É o programa com a primeira sessão de um profissional parceiro combinada junto. Levando a sessão, o programa começa 20% mais barato, a partir de R$ 37, e a sessão é escolhida e paga por você, no valor da faixa social do profissional. O total aparece somado antes de pagar, num Pix só. É o jeito que mais ajuda, segundo os estudos.",
+          "É o programa com a primeira sessão com um psicólogo parceiro já incluída. Levando a sessão, o programa começa 20% mais barato, a partir de R$ 37, e você escolhe quanto paga pela sessão, dentro da faixa social dos psicólogos.\nO total aparece somado antes de pagar, num Pix só. Nos estudos, os melhores resultados aparecem quando quem convive tem apoio de um profissional.",
       },
       {
         pergunta: "E se eu me arrepender?",
@@ -251,17 +251,17 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Alguém vai ver isso no meu celular?",
         resposta:
-          "O programa se chama Fôlego justamente para não denunciar o assunto na tela. Você também pode usar o modo discreto e o botão \"Sair rápido\", que fecha a página na hora. E pode apagar tudo quando quiser.",
+          "O programa se chama Fôlego justamente para não denunciar o assunto na tela. E o botão \"Sair rápido\", no topo da tela, troca a página por um site comum na hora.",
       },
       {
         pergunta: "O que vocês fazem com os meus dados?",
         resposta:
-          "Seus dados não são compartilhados sem a sua autorização. O login é pelo Google, Apple ou Facebook, e a Margem não guarda senha. Você não precisa dizer o nome de ninguém: escolhe um apelido para a pessoa.",
+          "Seus dados não são compartilhados sem a sua autorização. O login é pelo Google ou pelo Facebook, e a Margem não guarda senha. Você não precisa dizer o nome de ninguém: escolhe um apelido para a pessoa.",
       },
       {
         pergunta: "E se eu tiver medo dentro de casa?",
         resposta:
-          "A sua segurança vem antes de tudo. Se houver violência ou medo, o programa muda: o foco vira um plano de segurança e os contatos de emergência, e algumas partes ficam guardadas até você conversar com um profissional. Se estiver em perigo agora, ligue 190.",
+          "A sua segurança vem antes de tudo. Se houver violência ou medo, o programa muda: o foco vira a sua segurança e os contatos de emergência, e algumas partes ficam guardadas até você conversar com um profissional. Se estiver em perigo agora, ligue 190.",
         link: { rotulo: "Ver o que fazer em caso de risco", href: "/familia/seguranca" },
       },
     ],

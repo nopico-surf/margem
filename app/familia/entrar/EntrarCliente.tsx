@@ -16,7 +16,7 @@ type Estado = "verificando" | "login" | "dados" | "email" | "erro";
 
 // Textos da tela de dados (primeiro login). Rascunho a confirmar.
 const DADOS_TITULO = "Confirme seus dados";
-const DADOS_DESCRICAO = "A gente usa seu WhatsApp só pra te mandar o acesso ao programa e os lembretes, com mensagem discreta.";
+const DADOS_DESCRICAO = "A gente usa o seu WhatsApp só para falar com você sobre o programa, sempre com mensagem discreta.";
 const DADOS_BOTAO = "Salvar dados e continuar";
 const WHATSAPP_EXEMPLO = "(11) 91234-5678";
 const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
@@ -116,7 +116,7 @@ export function EntrarCliente({ retorno = false }: { retorno?: boolean }) {
         <CardHeader
           as="h1"
           title="Qual é o seu e-mail?"
-          description="Sua conta não mandou um e-mail. A gente usa ele só pra te mandar o acesso ao programa, com assunto discreto."
+          description="O login não trouxe o seu e-mail. A gente só usa o e-mail para falar com você sobre o programa, com assunto discreto."
         />
         <InputText id="familia-email" rotulo="E-mail" tipo="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} />
         <Button tamanho="medium" larguraTotal disabled={!valido} carregando={salvando} onClick={() => seguir({ email: email.trim() })}>

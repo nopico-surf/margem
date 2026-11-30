@@ -13,8 +13,7 @@ minutos: 6
 
 <!-- nivel-2 Conteúdo v2 de 10/11/2026 (rascunho do Gemini, revisão do Claude).
 
-O cenário "elogiar-sem-ironia" ainda não tem arquivo em content/familia/cenarios: até ter, o
-"Treinar um elogio" não aparece.
+O cenário "elogiar-sem-ironia" tem arquivo em content/familia/cenarios, e o "Treinar um elogio" aparece.
 Os três cards do exercício abrem uma ferramenta (briefing M4, 10/11/2026):
 - lista: "Fazer a lista do que {{apelido}} gosta" (conclui com 1 item ou mais);
 - planejar: "Planejar como valorizar" (conclui ao salvar o plano);
@@ -49,7 +48,7 @@ Para valorizar na hora certa, você precisa saber se houve uso. Isso não é vig
 
 É notar o que você já vê no dia a dia: a fala, o humor, o jeito de agir. A vigilância constante cansa você e afasta {{apelido}}.
 
-## Quando houve uso: tirar a recompensa, sem briga
+## Quando houve uso: o programa fica para outro dia
 
 Se vocês combinaram algo bom e {{apelido}} chega depois de usar, o programa não acontece. Sem sermão, sem cara feia, sem discussão.
 

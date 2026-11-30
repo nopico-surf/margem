@@ -55,7 +55,7 @@ const ROTULO_ACAO: Record<string, string> = {
   resumo: "Ver o resumo da minha semana",
   contar_conversa: "Contar como foi a conversa",
   treinar_roteiro: "Treinar o meu roteiro",
-  plano_seguranca: "Fazer meu plano de segurança",
+  plano_seguranca: "Ver os contatos de emergência",
   roteiro: "Ver o meu roteiro da conversa",
   servicos: "Ver serviços perto de mim",
   seguranca: "Ver o que fazer em caso de risco",
@@ -112,7 +112,7 @@ const SEM_TREINO_DEPOIS = new Set(["4:planejar", "5:preparar"]);
 const DEPOIS_DE_CONCLUIDO: Record<string, Array<{ rotulo: string; href: string }>> = {
   escala: [
     { rotulo: "Ver e editar minha meta", href: "/familia/programa/escala?origem=modulo1&etapa=editar" },
-    { rotulo: "Fazer a escala de novo", href: "/familia/programa/escala?origem=modulo1" },
+    { rotulo: "Dar notas de novo", href: "/familia/programa/escala?origem=modulo1" },
   ],
   diario: [
     { rotulo: "Anotar outro momento", href: "/familia/programa/diario?tipo=dificil" },

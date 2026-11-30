@@ -379,7 +379,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
           <CardHeader
             as="h1"
             title="Quanto você quer pagar"
-            description="O conteúdo do programa é igual em qualquer valor que você escolher. Quem pode pagar mais ajuda a manter o programa aberto para quem não pode pagar agora."
+            description="O conteúdo do programa é igual em qualquer valor que você escolher. Quem pode pagar mais ajuda a manter o valor mínimo baixo para quem pode menos."
           />
           <div className="familia-chips familia-valores" role="group" aria-label="Valor do programa">
             {valoresDoPrograma(plano).map((opcao) => (
@@ -398,7 +398,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
           </div>
           {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o valor do programa começa 20% menor.</p>}
           {/* Os 14 dias ficam no selo logo abaixo: a nota não repete (uma vez por tela). */}
-          {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · 8 semanas de acesso.</p>}
+          {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · acesso sem prazo.</p>}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
             Continuar para o pagamento
@@ -411,7 +411,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
           <CardHeader
             as="h1"
             title="Quanto você quer pagar na sessão"
-            description="A sessão é igual em qualquer valor que você escolher: o mesmo tempo e o mesmo cuidado do psicólogo parceiro. Quem pode pagar mais ajuda a manter os atendimentos abertos para quem não pode pagar agora."
+            description="A sessão é igual em qualquer valor que você escolher: o mesmo tempo e o mesmo cuidado do psicólogo parceiro. Quem pode pagar mais ajuda o profissional a manter valores baixos para quem pode menos."
           />
           <div className="familia-chips familia-valores" role="group" aria-label="Valor da sessão">
             {VALORES_SESSAO.map((opcao) => (
@@ -482,7 +482,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
             </div>
           </section>
           <div className="plano-resumo-acoes">
-            <p className="plano-nota">Pagamento único no Pix · 8 semanas de acesso · {DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.</p>
+            <p className="plano-nota">Pagamento único no Pix · acesso sem prazo · {DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.</p>
             <Button tamanho="medium" onClick={continuarDoResumo}>
               Continuar para o pagamento
             </Button>

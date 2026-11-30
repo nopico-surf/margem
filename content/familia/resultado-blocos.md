@@ -43,7 +43,7 @@ Você percebeu cedo: quanto antes a família muda o jeito de reagir, mais fácil
 Às vezes {{apelido}} reconhece o problema: esses momentos são janelas, e você vai aprender a aproveitar cada uma.
 
 [FAVOR_QUER_MUDAR]
-{{apelido}} quer mudar: a parte mais difícil, que é querer, já existe. Agora é ajudar no primeiro passo.
+{{apelido}} quer mudar: esse desejo é um bom ponto de partida. Agora é ajudar no primeiro passo.
 
 [FAVOR_EM_TRATAMENTO]
 Já existe acompanhamento: {{apelido}} tem apoio profissional, e o seu jeito de agir em casa pode somar a ele.
@@ -167,7 +167,7 @@ Puxar o assunto de volta à força: a conversa vira cobrança.
 Cobrar a promessa ou contar os dias: a promessa vira teste, e a próxima escorregada vira briga.
 
 [EVITE_REACAO_AINDA_NAO_TENTEI]
-Esperar o momento perfeito: ele não existe. Um momento calmo, com a pessoa fora do efeito, já basta.
+Esperar o momento perfeito: ele não existe. Um momento calmo e sem pressa já serve.
 
 [EVITE_PROBLEMA_ALCOOL]
 - Resolver por {{apelido}} os problemas causados pela bebida, como dar desculpas no trabalho ou arrumar a bagunça: assim fica mais difícil perceber o impacto.
@@ -204,7 +204,7 @@ Você contou que {{apelido}} costuma prometer que vai parar. Receba a promessa c
 "Que bom ouvir isso. E se ficar difícil, você não precisa dar conta só: eu te ajudo a achar apoio."
 
 [REAGIR_AINDA_NAO_TENTEI]
-Você contou que ainda não tentou conversar. Sentir receio é normal. Comece pequeno: a meta é só abrir o assunto e terminar bem.
+Você contou que ainda não tentou conversar. Sentir receio é normal. Comece pequeno: na primeira vez, a meta é abrir o assunto e terminar bem.
 "Tudo bem. Eu só queria que você soubesse que eu me preocupo e que pode contar comigo."
 
 ---
@@ -212,7 +212,7 @@ Você contou que ainda não tentou conversar. Sentir receio é normal. Comece pe
 ## Um passo para você
 
 [PASSO_ESGOTADO]
-Você contou que o cansaço tem aparecido na maior parte dos dias. Escolha um momento desta semana só seu, fora de casa se puder: uma caminhada, um café, uma conversa com alguém de confiança. Pode ser curto. O importante é ser seu, sem falar de {{apelido}}.
+Você contou que o cansaço tem aparecido na maior parte dos dias. Escolha um momento desta semana só seu, fora de casa se puder: uma caminhada, um café, uma conversa com alguém de confiança. Pode ser curto: o importante é ser seu, sem falar de {{apelido}}.
 
 [PASSO_MODERADO]
 Retome nesta semana algo que você gostava de fazer e deixou de lado. No módulo 1, você monta uma meta do seu tamanho.

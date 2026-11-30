@@ -88,5 +88,7 @@ O Nar-Anon e o Amor-Exigente têm grupos em muitas cidades. O CAPS AD também po
 :::se problema=apostas
 ## Para apostas
 
-O Meu SUS Digital oferece atendimento on-line gratuito em saúde mental para quem tem problema com apostas, e também para familiares. Para famílias de quem aposta ainda não existe um grupo com encontros em todo o país. O Amor-Exigente recebe famílias de qualquer compulsão, inclusive apostas, e o CAPS da sua cidade atende de graça. Se quem aposta quiser um grupo, Jogadores Anônimos é o caminho, e é para a pessoa que aposta, não para você.
+O Meu SUS Digital oferece atendimento on-line gratuito em saúde mental para quem tem problema com apostas, e também para familiares. Para famílias de quem aposta ainda não existe um grupo com encontros em todo o país.
+
+O Amor-Exigente recebe famílias de qualquer compulsão, inclusive apostas, e o CAPS da sua cidade atende de graça. Se quem aposta quiser um grupo, Jogadores Anônimos é o caminho, e é para a pessoa que aposta, não para você.
 :::

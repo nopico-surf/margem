@@ -73,7 +73,7 @@ A sua vida tem valor por si só, qualquer que seja a decisão de {{apelido}}. E,
 ## O que vem pela frente
 
 :::se seguranca=nao
-Em 8 semanas, um passo por vez:
+Nas próximas semanas, um passo por vez:
 
 1. Entender o padrão.
 2. Conversar sem brigar.
@@ -85,7 +85,7 @@ Em 8 semanas, um passo por vez:
 :::
 
 :::se seguranca=sim
-Em 8 semanas, um passo por vez:
+Nas próximas semanas, um passo por vez:
 
 1. Entender o padrão.
 2. Cuidar da sua vida e da sua rede.
@@ -114,7 +114,7 @@ Se surgir um momento calmo com {{apelido}}, use o roteiro que você recebeu no d
 :::
 
 :::exercicio id=conversa acao=plano_seguranca seguranca=sim
-**Seu plano de segurança**
+**Sua segurança antes de tudo**
 
-Antes de qualquer conversa difícil, monte um plano para os momentos de risco.
+Antes de qualquer conversa difícil, veja os contatos de emergência e salve no celular os números que fazem sentido para você.
 :::
