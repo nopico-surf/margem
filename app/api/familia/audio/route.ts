@@ -1,5 +1,6 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { gerarAudio, hashDoAudio, textoParaAudio, trechosParaAudio } from "@/lib/familia/audio";
+import { AUDIO_E_VIDEO_LIGADOS } from "@/lib/familia/config";
 import { lerModulo, TOTAL_MODULOS } from "@/lib/familia/conteudo";
 import { buscarFlagsDoCheckin } from "@/lib/familia/checkin-servidor";
 import { buscarPerfil, buscarUltimoDiagnostico } from "@/lib/familia/dados";
@@ -30,6 +31,7 @@ function contextoDoCorpo(entrada: unknown): Contexto | null {
 }
 
 export async function POST(request: Request) {
+  if (!AUDIO_E_VIDEO_LIGADOS) return Response.json({ error: "audio_desligado" }, { status: 404 });
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
   const { user, supabase } = sessao;

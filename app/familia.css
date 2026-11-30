@@ -225,6 +225,23 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   margin-top: var(--spacing-8);
 }
 
+/* CTA do programa: no celular ocupa a linha (fácil de tocar); a partir do tablet fica do tamanho do
+   texto, alinhado à esquerda, em vez de esticar a coluna de 1080 inteira (pedido do fundador em
+   30/11/2026). Listas de escolha (respostas, chips, login) continuam com a largura toda. */
+@media (min-width: 48em) {
+  .familia .btn[data-largura="total"] {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .familia .familia-opcoes .btn[data-largura="total"],
+  .familia .familia-chips .btn[data-largura="total"],
+  .familia .familia-login-botoes .btn[data-largura="total"] {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
 .familia-cartao-destaque {
   background: var(--colors-brand-primary-50);
 }
@@ -852,7 +869,7 @@ a.painel-modulo:focus-visible {
   margin-top: 0;
 }
 
-/* Status: "Concluído em DD/MM" com check verde, ou "Ainda não" e cadeado em cinza neutro, nunca em
+/* Status: "Concluído em DD/MM" com check verde, ou "Não iniciado" e cadeado em cinza neutro, nunca em
    vermelho. O mesmo em exercício, módulo, painel e ferramentas. */
 .familia-status {
   display: inline-flex;
@@ -1013,6 +1030,18 @@ a.painel-modulo:focus-visible {
 .familia-osso-botao-pequeno {
   width: 60%;
   height: calc(var(--size-32) + var(--size-4));
+}
+
+/* A partir do tablet o botão de verdade fica do tamanho do texto (regra do CTA lá em cima), então o
+   osso também: perto de "Continuar o módulo" no medium e de "Ver e editar minha meta" no small. */
+@media (min-width: 48em) {
+  .familia-osso-botao {
+    width: 12rem;
+  }
+
+  .familia-osso-botao-pequeno {
+    width: 15rem;
+  }
 }
 
 /* Opção, campo ou cartão de escolha: o bloco branco das telas de exercício. */

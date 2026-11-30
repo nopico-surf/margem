@@ -29,7 +29,7 @@ Nenhum item de exercício pode ter só "Marcar como feito". Cada item tem um bot
 
 ## 4. Status de concluído: um padrão só
 Use em todo o programa o mesmo componente: ícone de check em círculo verde + **"Concluído em DD/MM"** (o modelo é o que já aparece como "Concluído em 10/11"). Remova "Feito em", "Feito ✓ em", "Feito" e variações.
-- Item ainda não feito: "Ainda não", em cinza neutro. Nunca vermelho, nunca "atrasado".
+- Item ainda não feito: "Não iniciado", em cinza neutro. Nunca vermelho, nunca "atrasado".
 - Dias da meta: o próprio dia ganha o check; abaixo, "2 de 3 dias concluídos".
 
 ## 5. Concluído não é fim: sempre dá para ver, editar ou refazer

@@ -7,7 +7,7 @@ import { AudioDoModulo } from "@/components/familia/AudioDoModulo";
 import { Button } from "@/components/ui/Button";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
-import { CHAVE_POSICAO_AUDIO } from "@/lib/familia/config";
+import { AUDIO_E_VIDEO_LIGADOS, CHAVE_POSICAO_AUDIO } from "@/lib/familia/config";
 import { MODO_DEV_DISPONIVEL, vendaSimulada } from "@/lib/familia/dev";
 import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
 import { OfertaPrograma } from "@/components/familia/OfertaPrograma";
@@ -420,11 +420,11 @@ export function ModuloCliente({
         </section>
       )}
 
-      {modulo.video && (
+      {AUDIO_E_VIDEO_LIGADOS && modulo.video && (
         // Vídeo vertical, no formato dos reels da Margem. Sem vídeo, nada aparece.
         <video className="familia-video" src={modulo.video} controls playsInline preload="metadata" />
       )}
-      {!emRevisao && <AudioDoModulo modulo={modulo.numero} minutos={modulo.minutos} chavePosicao={`${CHAVE_POSICAO_AUDIO}-${modulo.numero}`} />}
+      {AUDIO_E_VIDEO_LIGADOS && !emRevisao && <AudioDoModulo modulo={modulo.numero} minutos={modulo.minutos} chavePosicao={`${CHAVE_POSICAO_AUDIO}-${modulo.numero}`} />}
 
       <Blocos
         blocos={modulo.blocos}

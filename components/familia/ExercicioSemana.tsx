@@ -43,7 +43,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // Na versão "disse não", fazer um dos dois cards mostra o outro como "Não se aplica". "Retomar o apoio"
 // leva ao profissional ou serviço salvo no convite; sem nada salvo, vira o carrossel de profissionais.
 //
-// Padrões do briefing 00 (10/11/2026): status "Concluído em DD/MM" com check verde, ou "Ainda não"
+// Padrões do briefing 00 (10/11/2026): status "Concluído em DD/MM" com check verde, ou "Não iniciado"
 // em cinza (item 4); concluído, o item mostra ações secundárias pra ver, editar ou refazer (item 5);
 // o botão do treino diz o que vai ser treinado (item 7). Os botões de ferramentas que ainda não
 // existem (listas, plano B, frases, convite...) ficam como "Marcar como feito" até a ferramenta existir.
@@ -365,7 +365,7 @@ export function ExercicioSemana({
             ) : naoSeAplica ? (
               <span className="familia-status label-small-medium">{TEXTOS_M8.naoSeAplica}</span>
             ) : (
-              <span className="familia-status label-small-medium">Ainda não</span>
+              <span className="familia-status label-small-medium">Não iniciado</span>
             )}
             {acoes.length > 0 && (
             <div className="familia-exercicio-acoes">

@@ -57,3 +57,7 @@ export const URL_SAIR_RAPIDO = "https://www.climatempo.com.br";
 export const CHAVE_RESPOSTAS = "margem-familia-respostas";
 export const CHAVE_CONSENTIMENTO_PENDENTE = "margem-familia-consentimento";
 export const CHAVE_POSICAO_AUDIO = "margem-familia-audio";
+
+// Áudio e vídeo do programa escondidos por enquanto (30/11/2026): player do módulo, vídeo, rota
+// /api/familia/audio e os botões de voz do treino de conversa. O código fica; true religa tudo.
+export const AUDIO_E_VIDEO_LIGADOS = false;

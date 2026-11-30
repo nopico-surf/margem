@@ -13,7 +13,7 @@ import { UserMessage } from "@/components/conversa/UserMessage";
 import { Button } from "@/components/ui/Button";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
-import { SIMULADOR_MAX_CARACTERES, SIMULADOR_MAX_MENSAGENS } from "@/lib/familia/config";
+import { AUDIO_E_VIDEO_LIGADOS, SIMULADOR_MAX_CARACTERES, SIMULADOR_MAX_MENSAGENS } from "@/lib/familia/config";
 import type { Cenario } from "@/lib/familia/conteudo";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
@@ -191,7 +191,7 @@ export function SimuladorCliente({
 
   // O que o navegador oferece só se sabe no cliente.
   useEffect(() => {
-    setVozDisponivel({ falar: construtorDeVoz() !== null, ouvir: "speechSynthesis" in window });
+    if (AUDIO_E_VIDEO_LIGADOS) setVozDisponivel({ falar: construtorDeVoz() !== null, ouvir: "speechSynthesis" in window });
     return () => {
       // Saindo da tela: nada recomeça e nada entra no campo.
       continuarOuvindo.current = false;

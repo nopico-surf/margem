@@ -209,7 +209,7 @@ export async function avisarModuloNovo(perfil: PerfilDeAviso, numero: number) {
       await enviarUmaVez(perfil, "modulo", `modulo-${numero}`, "email", () =>
         mandarEmail(perfil, {
           assunto: "O seu módulo da semana chegou",
-          paragrafos: [`O módulo ${numero} do Fôlego já está liberado. Leva de 5 a 7 minutos, para ler ou ouvir.`],
+          paragrafos: [`O módulo ${numero} do Fôlego já está liberado. Leva de 5 a 7 minutos, para ler.`],
           botao: { rotulo: `Abrir o módulo ${numero}`, href: link },
         }),
       );
