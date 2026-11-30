@@ -10,9 +10,14 @@ export const VALOR_SUGERIDO = 97;
 // Com acompanhamento: o programa mais a primeira sessão com um profissional parceiro, pagos no mesmo
 // Pix. A sessão segue a faixa do valor social dos psicólogos (ValorSessaoPsicologos): cinco atalhos de
 // R$ 60 a R$ 200 e "Outro valor" dentro da faixa.
-// Com acompanhamento, a régua começa 20% mais barata (R$ 37 no lugar de R$ 47) e vai até o
-// valor cheio. O recomendado continua R$ 97 nos dois planos (briefing 01c).
-export const VALORES_PROGRAMA_COM_ACOMPANHAMENTO = [37, 67, 97, 127, 147] as const;
+// Com acompanhamento, cada degrau custa 20% menos que o do programa (47, 67, 97, 127 e 147),
+// arredondado para baixo (N13, T02). O sugerido é o degrau do meio.
+export const VALORES_PROGRAMA_COM_ACOMPANHAMENTO = [37, 53, 77, 101, 117] as const;
+export const VALOR_SUGERIDO_COM_ACOMPANHAMENTO = 77;
+
+export function valorSugerido(plano: PlanoFamilia): number {
+  return plano === "acompanhamento" ? VALOR_SUGERIDO_COM_ACOMPANHAMENTO : VALOR_SUGERIDO;
+}
 
 export function valoresDoPrograma(plano: PlanoFamilia): readonly number[] {
   return plano === "acompanhamento" ? VALORES_PROGRAMA_COM_ACOMPANHAMENTO : VALORES_PROGRAMA;

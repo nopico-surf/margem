@@ -37,7 +37,7 @@ import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import {
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
-  VALOR_SUGERIDO,
+  valorSugerido,
   VALORES_PROGRAMA,
   VALORES_SESSAO,
   DIAS_PARA_DESISTIR,
@@ -72,7 +72,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
     e === "carregando" || e === "plano" ? null : e,
   );
   const [plano, setPlano] = useState<PlanoFamilia>("programa");
-  const [valor, setValor] = useState<number>(VALOR_SUGERIDO);
+  const [valor, setValor] = useState<number>(valorSugerido("programa"));
   const [sessao, setSessao] = useState<number | null>(null);
   const [outroValorAberto, setOutroValorAberto] = useState(false);
   const [outroValor, setOutroValor] = useState("");
@@ -174,7 +174,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
     setPlano(escolhido);
     // R$ 47 só existe na régua do programa e R$ 37 só na do acompanhamento: trocando de plano, o valor
     // que não existe na régua nova cai no recomendado, nunca fica sem seleção (briefing 01c).
-    if (!valoresDoPrograma(escolhido).includes(valor)) setValor(VALOR_SUGERIDO);
+    if (!valoresDoPrograma(escolhido).includes(valor)) setValor(valorSugerido(escolhido));
     track("plano_escolhido", { plano: escolhido });
     // Os dois planos escolhem o valor do programa; o com acompanhamento segue depois pra sessão.
     irPara("valor");
@@ -182,7 +182,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
 
   function escolherValor(escolhido: number) {
     setValor(escolhido);
-    track("valor_escolhido", { plano, valor: escolhido, sugerido: escolhido === VALOR_SUGERIDO });
+    track("valor_escolhido", { plano, valor: escolhido, sugerido: escolhido === valorSugerido(plano) });
   }
 
   function escolherSessao(escolhido: number) {
@@ -388,15 +388,15 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
                 tamanho="medium"
                 redondo
                 variante={valor === opcao ? "primary" : "secondary"}
-                aria-label={opcao === VALOR_SUGERIDO ? `R$ ${opcao}, sugerido` : `R$ ${opcao}`}
+                aria-label={opcao === valorSugerido(plano) ? `R$ ${opcao}, sugerido` : `R$ ${opcao}`}
                 onClick={() => escolherValor(opcao)}
               >
                 R$ {opcao}
-                {opcao === VALOR_SUGERIDO && <small> (sugerido)</small>}
+                {opcao === valorSugerido(plano) && <small> (sugerido)</small>}
               </Button>
             ))}
           </div>
-          {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o valor do programa começa 20% menor.</p>}
+          {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o programa fica 20% mais barato, em qualquer valor que você escolher.</p>}
           {/* Os 14 dias ficam no selo logo abaixo: a nota não repete (uma vez por tela). */}
           {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · acesso sem prazo.</p>}
           <SeloDevolucao />

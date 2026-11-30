@@ -13,10 +13,7 @@ minutos: 7
 
 <!-- nivel-2 Conteúdo v2 de 10/11/2026 (rascunho do Gemini, revisão do Claude).
 
-Este módulo não tem "Ensaiar no treino" no exercício, e os dois cenários ainda não têm arquivo.
-Botões que ainda não têm ferramenta ficam como "Marcar como feito":
-- devolver: "Escolher o que deixar acontecer"; problema: "Resolver um problema";
-  dinheiro: "Escolher meu cuidado". -->
+Os cards deste módulo viram ferramentas na T08 da fila N13. -->
 
 ## Devolver o que é da pessoa
 

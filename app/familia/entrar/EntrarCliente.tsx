@@ -116,7 +116,7 @@ export function EntrarCliente({ retorno = false }: { retorno?: boolean }) {
         <CardHeader
           as="h1"
           title="Qual é o seu e-mail?"
-          description="O login não trouxe o seu e-mail. A gente só usa o e-mail para falar com você sobre o programa, com assunto discreto."
+          description="O login não trouxe o seu e-mail. A gente só usa o e-mail para mandar o acesso ao programa e os avisos, com assunto discreto."
         />
         <InputText id="familia-email" rotulo="E-mail" tipo="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} />
         <Button tamanho="medium" larguraTotal disabled={!valido} carregando={salvando} onClick={() => seguir({ email: email.trim() })}>

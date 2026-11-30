@@ -221,7 +221,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Como falo com um profissional?",
         resposta:
-          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala direto com quem escolher, pelo WhatsApp, para combinar o atendimento. Pode ser para você ou para quem você ama, quando a pessoa topar.\nAs sessões são pagas direto ao profissional, no valor social que você escolher dentro da faixa de cada um. A exceção é a primeira sessão do Fôlego com acompanhamento, que entra no mesmo Pix do programa.",
+          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala com quem escolher pelo WhatsApp, para combinar o atendimento. Pode ser para você ou para quem você ama, quando a pessoa topar.\nAs sessões são pagas direto ao profissional, no valor social que você escolher dentro da faixa de cada um. A exceção é a primeira sessão do Fôlego com acompanhamento, que entra no mesmo Pix do programa.",
       },
     ],
   },
@@ -236,7 +236,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "O que é o Fôlego com acompanhamento?",
         resposta:
-          "É o programa com a primeira sessão com um psicólogo parceiro já incluída. Levando a sessão, o programa começa 20% mais barato, a partir de R$ 37, e você escolhe quanto paga pela sessão, dentro da faixa social dos psicólogos.\nO total aparece somado antes de pagar, num Pix só. Nos estudos, os melhores resultados aparecem quando quem convive tem apoio de um profissional.",
+          "É o programa com a primeira sessão com um psicólogo parceiro já incluída. Levando a sessão, o programa fica 20% mais barato em qualquer valor, de R$ 37 a R$ 117, e você escolhe quanto paga pela sessão, dentro da faixa social dos psicólogos.\nO total aparece somado antes de pagar, num Pix só. Nos estudos, os melhores resultados aparecem quando quem convive tem apoio de um profissional.",
       },
       {
         pergunta: "E se eu me arrepender?",

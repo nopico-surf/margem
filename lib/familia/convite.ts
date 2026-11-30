@@ -186,7 +186,7 @@ export function alvoDoAgendar(salvos: string[], profissionais: ProfissionalDoCon
     const profissional = profissionais.find((opcao) => opcao.id === id);
     const digitos = profissional?.whatsapp_link?.replace(/\D/g, "");
     if (profissional && digitos) {
-      const texto = encodeURIComponent(`Olá! Encontrei o seu perfil na Margem e gostaria de agendar uma sessão.`);
+      const texto = encodeURIComponent(`Olá! Vi o perfil de ${profissional.nome} na Margem e gostaria de agendar uma sessão.`);
       return { id, nome: profissional.nome, href: `https://wa.me/${digitos}?text=${texto}`, profissional: true };
     }
   }
