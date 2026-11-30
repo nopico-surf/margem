@@ -251,7 +251,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Array<Pergunta | false> }> 
       {
         pergunta: "Alguém vai ver isso no meu celular?",
         resposta:
-          "O programa se chama Fôlego justamente para não denunciar o assunto na tela. E o botão \"Sair rápido\", no topo da tela, troca a página por um site comum na hora.",
+          "O programa se chama Fôlego justamente para não denunciar o assunto na tela. Você também pode ligar o modo discreto, em Configurações e privacidade, e usar o botão \"Sair rápido\", que troca a página por um site comum na hora. E pode apagar a sua conta e tudo o que guardou quando quiser, no mesmo lugar.",
       },
       {
         pergunta: "O que vocês fazem com os meus dados?",

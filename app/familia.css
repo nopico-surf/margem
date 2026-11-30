@@ -1040,3 +1040,25 @@ a.painel-modulo:focus-visible {
   border-radius: var(--radius-lg);
   background: var(--colors-neutral-50);
 }
+
+/* ===== Modo discreto (fila N13, T10) ===== */
+/* Fundo liso e claro, sem logo, sem as cores da Margem e sem ilustração: precisa passar por um aplicativo de notas. */
+.modo-discreto-capa {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+  background: var(--colors-neutral-0);
+  color: var(--colors-neutral-800);
+}
+
+.modo-discreto-titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--colors-neutral-800);
+}

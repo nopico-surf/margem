@@ -430,6 +430,15 @@ export function PainelCliente({
           </p>
         </section>
       )}
+
+      {/* Fila N13, T10: modo discreto, avisos e apagar a conta. */}
+      <section className="familia-secao painel-reembolso">
+        <p className="text-medium-regular familia-texto-suave">
+          <Link className="painel-reembolso-link" href="/familia/programa/configuracoes">
+            Abrir configurações e privacidade
+          </Link>
+        </p>
+      </section>
     </>
   );
 }
