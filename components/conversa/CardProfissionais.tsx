@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ContainerConteudo } from "./ContainerConteudo";
 import { ActionRow } from "./ActionRow";
 import { CardHeader } from "./CardHeader";
-import { CardProfissionaisCompleto } from "./CardProfissionaisCompleto";
+import { CardProfissionaisCompleto, type EscolhaDeProfissional } from "./CardProfissionaisCompleto";
 import { CardProfissionalSkeleton } from "./CardProfissionalSkeleton";
 import { FiltroEspecialidade, OPCOES_ESPECIALIDADE, type Especialidade } from "./FiltroEspecialidade";
 import { ValorSessaoPsicologos } from "@/components/ui/ValorSessaoPsicologos";
@@ -36,6 +36,7 @@ export function CardProfissionais({
   origem,
   id = "figma-section-professionals",
   titulo = "Profissionais que podem ajudar",
+  escolha,
 }: {
   profissionais: ProfissionalCadastrado[];
   isLoading?: boolean;
@@ -44,6 +45,8 @@ export function CardProfissionais({
   origem?: string;
   id?: string;
   titulo?: string;
+  // Modo de escolha (fila N13, T07): no lugar do WhatsApp, o botão "Escolher {primeiro nome}".
+  escolha?: EscolhaDeProfissional;
 }) {
   const naHome = variante === "home";
   const noGuia = variante === "guia";
@@ -171,11 +174,11 @@ export function CardProfissionais({
         {profissionaisFiltrados.length === 0 ? (
           <CardProfissionaisCompleto estado="in-construction" />
         ) : profissionaisFiltrados.length === 1 ? (
-          <CardProfissionaisCompleto profissional={profissionaisFiltrados[0]} posicao={1} origem={origem} />
+          <CardProfissionaisCompleto profissional={profissionaisFiltrados[0]} posicao={1} origem={origem} escolha={escolha} />
         ) : (
           <ActionRow className="figma-professionals-row" origem="profissionais">
             {profissionaisFiltrados.map((profissional, index) => (
-              <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} origem={origem} key={profissional.id} />
+              <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} origem={origem} escolha={escolha} key={profissional.id} />
             ))}
           </ActionRow>
         )}
@@ -196,11 +199,11 @@ export function CardProfissionais({
       {profissionaisFiltrados.length === 0 ? (
         <CardProfissionaisCompleto estado="in-construction" />
       ) : profissionaisFiltrados.length === 1 ? (
-        <CardProfissionaisCompleto profissional={profissionaisFiltrados[0]} posicao={1} origem={origem} />
+        <CardProfissionaisCompleto profissional={profissionaisFiltrados[0]} posicao={1} origem={origem} escolha={escolha} />
       ) : (
         <ActionRow className={naHome ? "figma-professionals-row figma-professionals-row--esquerda" : "figma-professionals-row"} origem="profissionais">
           {profissionaisFiltrados.map((profissional, index) => (
-            <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} origem={origem} key={profissional.id} />
+            <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} origem={origem} escolha={escolha} key={profissional.id} />
           ))}
         </ActionRow>
       )}

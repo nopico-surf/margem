@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { fotoPequena } from "@/lib/foto-pequena";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
+import { Button } from "@/components/ui/Button";
 import { track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { slugDoNome } from "@/lib/slug-profissional";
@@ -47,6 +48,15 @@ export function hrefWhatsappProfissional(profissional: ProfissionalCadastrado, o
   return `https://wa.me/${digitos}?text=${encodeURIComponent(mensagem)}`;
 }
 
+// Modo de escolha (fila N13, T07): o card oferece "Escolher {primeiro nome}" no lugar do WhatsApp.
+export type EscolhaDeProfissional = {
+  onEscolher: (profissional: ProfissionalCadastrado) => void;
+  // O profissional que está sendo gravado agora (botão em carregamento).
+  carregandoId?: string | null;
+  // O já escolhido: o botão mostra a escolha e não repete.
+  escolhidoId?: string | null;
+};
+
 type CardProfissionaisCompletoProps = {
   profissional?: ProfissionalCadastrado;
   estado?: "default" | "in-construction";
@@ -57,9 +67,10 @@ type CardProfissionaisCompletoProps = {
   // Vem do servidor quando o card entra no prerender (/profissionais): ler o relógio no render tira
   // a página do HTML (ver lib/anos-experiencia.ts). Montado só no navegador, pode faltar.
   anoAtual?: number;
+  escolha?: EscolhaDeProfissional;
 };
 
-export function CardProfissionaisCompleto({ profissional, estado = "default", posicao, origem, anoAtual }: CardProfissionaisCompletoProps) {
+export function CardProfissionaisCompleto({ profissional, estado = "default", posicao, origem, anoAtual, escolha }: CardProfissionaisCompletoProps) {
   const pathname = usePathname();
   const tagsRef = useTagsPreenchendo<HTMLDivElement>(profissional?.tags.join("|") ?? "");
 
@@ -121,6 +132,16 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
         </div>
       )}
       {profissional.bio && <p>{profissional.bio}</p>}
+      {escolha ? (
+        <Button
+          larguraTotal
+          carregando={escolha.carregandoId === profissional.id}
+          disabled={escolha.escolhidoId === profissional.id}
+          onClick={() => escolha.onEscolher(profissional)}
+        >
+          Escolher {profissional.nome.split(" ")[0]}
+        </Button>
+      ) : (
       <BotaoAgendar
         label="Agendar por WhatsApp"
         href={whatsappHref}
@@ -140,6 +161,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
           window.dataLayer.push({ event: "agendar_whatsapp" });
         }}
       />
+      )}
     </article>
   );
 }

@@ -8,7 +8,7 @@ import { FormularioDadosPix } from "@/components/apoio/FormularioDadosPix";
 import { TelaPix } from "@/components/apoio/TelaPix";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
-import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { EscolherPsicologo } from "@/components/familia/EscolherPsicologo";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { IconeConfirmado, IconeEditar } from "@/components/icons";
@@ -535,12 +535,8 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
             {devolucaoAte && (
               <p className="text-medium-regular">Até {devolucaoAte} você pode pedir o seu dinheiro de volta, num toque, sem precisar explicar o motivo.</p>
             )}
-            {plano === "acompanhamento" && (
-              <p className="text-medium-regular">
-                A gente avisa quem você escolheu para a sua primeira sessão. Essa pessoa entra em contato com você pelo WhatsApp para combinar o horário.
-              </p>
-            )}
           </div>
+          {plano === "acompanhamento" && <EscolherPsicologo profissionais={profissionais} origem="programa-checkout" id="familia-profissionais" />}
           <div className="familia-acoes">
             {temDiagnostico ? (
               <Button tamanho="medium" larguraTotal href="/familia/programa">
@@ -552,17 +548,6 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
               </Button>
             )}
           </div>
-          {/* Plano com acompanhamento: a primeira sessão já está paga e segue o valor dos psicólogos. */}
-          {plano === "acompanhamento" && (
-            <CardProfissionais
-              profissionais={profissionais}
-              variante="home"
-              especialidades={["psicologo"]}
-              id="familia-profissionais"
-              origem="programa-checkout"
-              titulo="Profissionais que podem atender você"
-            />
-          )}
         </ContainerConteudo>
       )}
 

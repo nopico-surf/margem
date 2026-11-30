@@ -17,6 +17,7 @@ import { TEXTOS_VALORIZAR, type PlanoValorizar } from "@/lib/familia/valorizar";
 import { nomeDoSalvo, PLANOS_B, TEXTOS_CONVITE, type Convite, type ProfissionalDoConvite } from "@/lib/familia/convite";
 import { MODO_DEV_DISPONIVEL, vendaSimulada } from "@/lib/familia/dev";
 import { primeiroPasso, TEXTOS_REDE, type Rede } from "@/lib/familia/rede";
+import { hrefCentral } from "@/components/familia/EscolherPsicologo";
 import { dataDoModulo, fimDoPrazo, moduloChegou, podeDesistir } from "@/lib/familia/oferta";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -63,6 +64,8 @@ type Dados = {
   convite: Convite | null;
   // Rede de apoio do módulo 7 (briefing M7).
   rede: Rede | null;
+  // Primeira sessão paga do plano com acompanhamento (fila N13, T07).
+  sessao: { temDireito: boolean; escolha: { profissional_id: string; nome: string; realizada: boolean } | null };
 };
 
 
@@ -88,7 +91,7 @@ export function PainelCliente({
     (async () => {
       // Tudo ao mesmo tempo: cada rota confere o login sozinha, e esperar o diagnóstico antes das
       // outras somava uma ida e volta inteira. Sem sessão ou sem diagnóstico, o resto é descartado.
-      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede] = await Promise.all([
+      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao] = await Promise.all([
         chamarApi("/api/familia/diagnostico"),
         lerJson<{ modulos: Progresso }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ meta: Meta | null }>("/api/familia/meta", { meta: null }),
@@ -98,6 +101,7 @@ export function PainelCliente({
         lerJson<{ frases: FraseSalva[] }>("/api/familia/frases", { frases: [] }),
         lerJson<{ convite: Convite | null }>("/api/familia/convite", { convite: null }),
         lerJson<{ rede: Rede | null }>("/api/familia/rede", { rede: null }),
+        lerJson<Dados["sessao"]>("/api/familia/sessao", { temDireito: false, escolha: null }),
       ]);
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
@@ -115,6 +119,7 @@ export function PainelCliente({
         frases: frases.frases.length,
         convite: convite.convite,
         rede: rede.rede,
+        sessao,
       });
     })();
   }, [router]);
@@ -125,7 +130,8 @@ export function PainelCliente({
     );
   }
 
-  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede } = dados;
+  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao } = dados;
+  const mostrarSessao = sessao.temDireito && !sessao.escolha?.realizada;
   const redeConcluidaEm = primeiroPasso(rede);
   const temConvite = Boolean(convite && convite.passo > 0);
   const hoje = dataLocal();
@@ -183,7 +189,7 @@ export function PainelCliente({
         </section>
       )}
 
-      {(atual || meta || plano || temConvite) && (
+      {(atual || meta || plano || temConvite || mostrarSessao) && (
         <section className="familia-secao">
           <h2 className="header-medium">Esta semana</h2>
           {atual && (
@@ -193,6 +199,30 @@ export function PainelCliente({
               <Button tamanho="medium" larguraTotal href={`/familia/programa/modulo/${atual.numero}`}>
                 Continuar o módulo
               </Button>
+            </div>
+          )}
+          {mostrarSessao && (
+            <div className="familia-cartao">
+              {sessao.escolha ? (
+                <>
+                  <h3 className="header-small">Sua primeira sessão: {sessao.escolha.nome}</h3>
+                  <p className="text-large">A central de agendamento da Margem chama você no WhatsApp para combinar o horário.</p>
+                  <Button variante="secondary" tamanho="small" href={hrefCentral(sessao.escolha.nome)} alvoExterno>
+                    Chamar a central no WhatsApp
+                  </Button>
+                  <Button variante="transparent" tamanho="small" href="/familia/programa/sessao">
+                    Trocar de psicólogo
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <h3 className="header-small">Sua primeira sessão já está paga</h3>
+                  <p className="text-large">Escolha o psicólogo parceiro que vai atender você.</p>
+                  <Button variante="secondary" tamanho="small" href="/familia/programa/sessao">
+                    Escolher o psicólogo
+                  </Button>
+                </>
+              )}
             </div>
           )}
           {meta && (

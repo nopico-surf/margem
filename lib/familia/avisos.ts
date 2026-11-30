@@ -263,3 +263,35 @@ export async function pararAvisos(token: string, canal: Canal) {
   }
   return (data ?? []).length > 0;
 }
+
+// E-mail interno ou para o profissional (T07): só texto, sem botão e sem link de parar, porque não é
+// aviso do programa para a pessoa. Respeita AVISOS_EMAIL_ATIVO. Devolve se mandou.
+export async function enviarEmailSimples(para: string | null | undefined, assunto: string, paragrafos: string[]): Promise<boolean> {
+  if (!emailAtivo()) {
+    console.log("[familia] avisos por e-mail desligados, e-mail não enviado");
+    return false;
+  }
+  const chave = process.env.RESEND_API_KEY;
+  const remetente = process.env.AVISOS_EMAIL_REMETENTE;
+  if (!chave || !remetente || !para) {
+    console.error("[familia] e-mail simples sem configuração completa");
+    return false;
+  }
+  const html =
+    `<!doctype html><html lang="pt-BR"><body><div style="${estilo.corpo}">` +
+    paragrafos.map((texto) => `<p style="${estilo.paragrafo}">${escapar(texto)}</p>`).join("") +
+    `</div></body></html>`;
+  try {
+    const resposta = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` },
+      body: JSON.stringify({ from: remetente, to: [para], subject: assunto, html, text: paragrafos.join("\n\n") }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resposta.ok) console.error("[familia] resend respondeu", resposta.status);
+    return resposta.ok;
+  } catch (erro) {
+    console.error("[familia] resend falhou:", erro instanceof Error ? erro.message : "erro");
+    return false;
+  }
+}
