@@ -1,0 +1,13 @@
+{
+  "_comentario": "Estilos inline do e-mail e da página de parar os avisos. E-mail e página avulsa não leem as variáveis de app/tokens.css, então os valores ficam aqui, num JSON, e o primary-800 do design system (#055c40) é o do botão.",
+  "corpo": "max-width:520px;margin:0 auto;padding:24px;font-family:Arial,Helvetica,sans-serif",
+  "paragrafo": "margin:0 0 16px;font-size:16px;line-height:1.5;color:#1b1b1b",
+  "botaoLinha": "margin:24px 0",
+  "botao": "display:inline-block;padding:14px 24px;border-radius:999px;background:#055c40;color:#ffffff;font-size:16px;text-decoration:none",
+  "rodape": "margin:32px 0 0;font-size:13px;line-height:1.5;color:#6b6b6b",
+  "rodapeLink": "color:#6b6b6b",
+  "paginaCorpo": "margin:0;font-family:Arial,Helvetica,sans-serif;color:#1b1b1b",
+  "paginaMiolo": "max-width:480px;margin:0 auto;padding:48px 24px",
+  "paginaTitulo": "font-size:24px;margin:0 0 16px",
+  "paginaTexto": "font-size:16px;line-height:1.5;margin:0 0 32px"
+}

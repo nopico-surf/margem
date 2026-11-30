@@ -1,6 +1,7 @@
 import { cancelarCobranca } from "@/lib/asaas";
 import { atualizarApoioSeStatus } from "@/lib/apoio/registro";
 import { getServerClient } from "@/lib/supabase";
+import { avisarAcessoLiberado } from "./avisos";
 import type { PlanoFamilia } from "./oferta";
 
 // Só servidor. A compra do programa para familiares é um apoio com público "familia" (migração 0043):
@@ -37,12 +38,15 @@ export async function cancelarPixPendentesDaFamilia(userId: string) {
 export async function liberarAcessoDaFamilia(userId: string) {
   const supabase = getServerClient();
   if (!supabase) return false;
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("familia_perfis")
     .update({ acesso_liberado_em: new Date().toISOString() })
     .eq("user_id", userId)
-    .is("acesso_liberado_em", null);
+    .is("acesso_liberado_em", null)
+    .select("user_id");
   if (error) console.error("[familia] liberar acesso falhou:", error.message);
+  // Só avisa quando a gravação de fato mudou o valor (era nulo): um segundo webhook não manda de novo.
+  if (!error && (data ?? []).length > 0) await avisarAcessoLiberado(userId);
   return !error;
 }
 
