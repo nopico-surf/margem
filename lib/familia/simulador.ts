@@ -27,18 +27,19 @@ export const REACAO_DO_DIAGNOSTICO: Record<string, ReacaoSimulador> = {
   se_afasta: "se_fecha",
 };
 
-// Botão que abre o treino: diz o que vai ser treinado (briefing 00, item 7).
+// Botão que abre o treino: diz o que vai ser treinado (briefing 00, item 7), em até 4 palavras. O
+// contexto (de quem é o pedido, sobre o quê) fica no texto do cartão (30/11/2026).
 export const ROTULO_TREINO: Record<string, string> = {
   "primeira-conversa": "Treinar a primeira conversa",
-  "nega-o-problema": "Treinar quando {{apelido}} nega o problema",
+  "nega-o-problema": "Treinar quando {{apelido}} nega",
   "elogiar-sem-ironia": "Treinar um elogio",
   "convite-para-ajuda": "Treinar o convite",
-  "pedido-de-dinheiro": "Treinar como dizer não a um pedido de dinheiro",
-  "pedido-de-desculpa-pro-trabalho": "Treinar como dizer não quando {{apelido}} pede uma desculpa para o trabalho",
+  "pedido-de-dinheiro": "Treinar como dizer não",
+  "pedido-de-desculpa-pro-trabalho": "Treinar como dizer não",
 };
 
 // Itens do exercício ("módulo:item") que concluem quando o treino termina e o retorno aparece
-// (briefing M3, card 2: "Treinar quando {{apelido}} nega o problema").
+// (briefing M3, card 2: "Treinar quando {{apelido}} nega").
 export const ITENS_QUE_CONCLUEM_NO_TREINO = new Set(["3:ensaiar"]);
 
 // Cenário que ainda não tem rótulo próprio na tabela do briefing 00.

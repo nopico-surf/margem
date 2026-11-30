@@ -63,7 +63,7 @@ const ROTULO_ACAO: Record<string, string> = {
   refazer_escala: "Dar notas de novo e comparar",
   escolher_meta: "Criar minha meta",
   frases: TEXTOS_FRASES.comecar,
-  gosta: "Fazer a lista do que {{apelido}} gosta",
+  gosta: "Listar o que {{apelido}} gosta",
   valorizar: "Planejar como valorizar",
   adiar: "Escolher o que dizer",
   convite: "Preparar meu convite",
@@ -414,7 +414,14 @@ export function ExercicioSemana({
                     ) : (
                       <Button
                         key={acao}
-                        variante={ACAO_PRINCIPAL.has(acao) || acaoUnica ? "primary" : "secondary"}
+                        variante={
+                          ACAO_PRINCIPAL.has(acao) || acaoUnica
+                            ? "primary"
+                            : // Treino ao lado de uma ação principal: mais leve, pra não competir com ela (30/11/2026).
+                              (acao === "simulador" || acao === "treinar_roteiro") && acoes.some((outra) => ACAO_PRINCIPAL.has(outra))
+                              ? "transparent"
+                              : "secondary"
+                        }
                         tamanho="small"
                         disabled={acao === "simulador" && treinoTravado}
                         href={acao === "simulador" && treinoTravado ? undefined : hrefDaAcao(acao)}

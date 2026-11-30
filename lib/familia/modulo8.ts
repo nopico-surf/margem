@@ -15,5 +15,5 @@ export const TEXTOS_M8 = {
   reverConvite: "Rever meu convite",
   escolherData: "Escolher a data",
   escolherFrase: "Escolher minha frase",
-  retomarAntes: "Ver o profissional ou serviço de antes",
+  retomarAntes: "Retomar o apoio",
 };

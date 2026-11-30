@@ -15,7 +15,7 @@ minutos: 6
 
 O cenário "elogiar-sem-ironia" tem arquivo em content/familia/cenarios, e o "Treinar um elogio" aparece.
 Os três cards do exercício abrem uma ferramenta (briefing M4, 10/11/2026):
-- lista: "Fazer a lista do que {{apelido}} gosta" (conclui com 1 item ou mais);
+- lista: "Listar o que {{apelido}} gosta" (conclui com 1 item ou mais);
 - planejar: "Planejar como valorizar" (conclui ao salvar o plano);
 - situacao: "Escolher o que dizer" (conclui ao salvar; com "Sim" ou "Não sei" na pergunta de segurança
   o item fica "Deixado para depois"). Em caution_mode, o card troca pelo texto e o carrossel de psicólogos. -->

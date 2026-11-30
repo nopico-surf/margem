@@ -57,12 +57,14 @@ Editar não apaga a data de conclusão; refazer cria um novo registro e mantém 
 |---|---|
 | `primeira-conversa` | "Treinar a primeira conversa" |
 | a partir do roteiro do resultado | "Treinar o meu roteiro" |
-| `nega-o-problema` | "Treinar quando {{apelido}} nega o problema" |
+| `nega-o-problema` | "Treinar quando {{apelido}} nega" |
 | uma frase salva | "Treinar esta frase" |
 | `elogiar-sem-ironia` | "Treinar um elogio" |
 | `convite-para-ajuda` | "Treinar o convite" |
-| `pedido-de-dinheiro` | "Treinar como dizer não a um pedido de dinheiro" |
-| `pedido-de-desculpa-pro-trabalho` | "Treinar como dizer não a uma desculpa" |
+| `pedido-de-dinheiro` | "Treinar como dizer não" |
+| `pedido-de-desculpa-pro-trabalho` | "Treinar como dizer não" |
+
+Todo botão tem no máximo 4 palavras: verbo no infinitivo e objeto. O contexto (de quem é o pedido, sobre o quê) fica no texto do cartão, não no botão. Ao lado de uma ação principal, o treino usa a variante `transparent`, pra não competir com ela (30/11/2026).
 
 Na tela do simulador, o título segue o mesmo padrão: "Treino: a primeira conversa".
 

@@ -23,7 +23,7 @@ Cards do exercício (briefing M8, 11/11/2026), todos abrindo uma ferramenta:
   convite" é o do módulo 5 ("convite-para-ajuda"), que tem arquivo, então aparece. A data só fica salva: o
   lembrete é o card no painel, sem e-mail;
 - recaida: "Escolher minha frase" ("Minhas frases", C3; conclui ao copiar uma frase ou salvar uma nova) e
-  "Ver o profissional ou serviço de antes" (o salvo no convite; sem nada salvo, o carrossel de profissionais).
+  "Retomar o apoio" (o salvo no convite; sem nada salvo, o carrossel de profissionais).
 Encerramento (C12): "Oito semanas depois", o resumo (@resumo) e os botões. O "Voltar ao painel" é o do
 rodapé do módulo. -->
 
