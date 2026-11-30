@@ -5596,6 +5596,384 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "recaída drogas" (29/11/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/recaida.md). Formato dos títulos: afirmativo (o anterior, como-saber-se-sou-alcoolatra, usou
+  // perguntas). Fatos conferidos contra os guias de overdose (perda de tolerância depois de um tempo sem usar, não usar
+  // sozinho, SAMU 192), sintomas de abstinência (álcool e calmantes não se param de uma vez sem orientação), como parar
+  // de usar drogas (remédios que ajudam a evitar recaída em álcool, cigarro e opioides) e comunidade terapêutica
+  // (cuidado em liberdade). Lapso e recaída e o "HALT" (fome, raiva, solidão, cansaço) vêm da prevenção de recaída
+  // de Marlatt, usada na terapia cognitivo-comportamental. Mesma exceção de copy dos outros guias.
+  {
+    slug: "recaida",
+    publicadoEm: "2026-11-29",
+    atualizadoEm: "2026-11-29",
+    title: "Recaída nas drogas e no álcool: sinais, o que fazer e como seguir | Margem",
+    descricao:
+      "O que é recaída, a diferença entre lapso e recaída, os sinais que costumam vir antes, o cuidado mais urgente depois de voltar a usar e como retomar sem culpa.",
+    h1: "Recaída nas drogas e no álcool: o que fazer depois e como seguir em frente",
+    abertura:
+      "Se você voltou a usar depois de um tempo sem usar, ou usando menos, pode estar sentindo vergonha, raiva de si ou a sensação de que tudo foi perdido. Não foi. Recaída é comum no caminho de quem muda a relação com álcool e outras drogas, e o que você aprendeu até aqui continua com você.\n\nNeste guia, a gente explica o que é uma recaída, por que ela acontece, quais sinais costumam vir antes, o cuidado mais urgente depois de voltar a usar e o que ajuda a retomar. Tem também uma parte pra quem está preocupado com alguém próximo.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é uma recaída",
+        blocos: [
+          p("Recaída é voltar a usar álcool ou outra droga depois de um período sem usar, ou voltar a um jeito de usar que você tinha decidido deixar. Ela pode acontecer depois de dias, meses ou anos."),
+          p("Muita gente vê a recaída como prova de que o tratamento não funcionou ou de que faltou força de vontade. Não é assim. Mudar a relação com uma substância costuma levar tempo e mais de uma tentativa, como acontece com outras condições de saúde que pedem cuidado contínuo. A recaída mostra que algo precisa ser ajustado no plano, não que você é incapaz."),
+          p("Ela também não depende de a meta ser parar por completo. Se você decidiu diminuir, voltar a usar mais do que queria é um sinal parecido, e vale o mesmo cuidado. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "A diferença entre lapso e recaída",
+        blocos: [
+          p("Os profissionais costumam separar duas coisas. Lapso é um uso pontual: uma noite, uma vez, depois de um tempo sem usar. Recaída é quando esse uso se repete e você volta ao padrão de antes."),
+          p("Essa diferença importa porque um lapso não precisa virar recaída. O pensamento de que já que usou uma vez, tudo foi perdido, é um dos que mais empurram pra continuar. Se você usou uma vez, dá pra parar ali, entender o que aconteceu e seguir."),
+        ],
+      },
+      {
+        titulo: "Por que a recaída acontece",
+        blocos: [
+          p("Não existe um motivo só. Quase sempre é uma soma de coisas, e algumas aparecem com frequência:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Estresse, ansiedade, tristeza ou solidão",
+              "Fissura, aquela vontade forte de usar que vem em ondas",
+              "Lugares, pessoas, horários ou objetos ligados ao uso",
+              "Brigas, perdas e mudanças grandes na vida",
+              "Momentos de comemoração e euforia, não só os difíceis",
+              "Tempo livre sem rotina ou dinheiro na mão",
+              "Achar que agora dá pra controlar e testar só um pouco",
+              "Ansiedade, depressão ou insônia sem tratamento",
+            ],
+          },
+          p("Um jeito simples de lembrar dos momentos de risco é perguntar: estou com fome, com raiva, sozinho ou cansado? Quando duas ou mais dessas coisas aparecem juntas, a vontade de usar costuma ficar mais forte."),
+        ],
+      },
+      {
+        titulo: "Os sinais que costumam vir antes",
+        blocos: [
+          p("A recaída raramente começa no momento do uso. Muitas vezes ela vai se formando antes, em mudanças pequenas no dia a dia:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Se afastar das pessoas e dos lugares que ajudam",
+              "Faltar à terapia, às consultas ou ao grupo",
+              "Ficar mais irritado, ansioso ou sem paciência",
+              "Dormir mal e largar a rotina de comer e se cuidar",
+              "Pensar no uso com saudade, lembrando só das partes boas",
+              "Voltar a lugares ou pessoas ligadas ao uso, mesmo sem intenção de usar",
+              "Esconder o que está sentindo ou o que está fazendo",
+            ],
+          },
+          p("Perceber um ou mais desses sinais não quer dizer que a recaída vai acontecer. Quer dizer que é um bom momento pra pedir apoio e voltar pro que estava funcionando."),
+        ],
+      },
+      {
+        titulo: "O cuidado mais urgente depois de voltar a usar",
+        blocos: [
+          p("Depois de um tempo sem usar, o corpo perde a tolerância. A dose que você usava antes pode ser forte demais agora e causar uma overdose. Isso vale principalmente pra opioides, álcool e calmantes, e fica mais perigoso quando essas substâncias são misturadas."),
+          p("Se você voltou a usar ou acha que vai usar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Comece com bem menos do que usava antes",
+              "Não use sozinho e avise alguém de confiança",
+              "Evite misturar substâncias, principalmente álcool com calmantes ou opioides",
+              "Se alguém não acordar, respirar com dificuldade ou ficar com os lábios roxos, ligue para o SAMU no 192",
+            ],
+          },
+          p("[Ler sobre o que fazer numa overdose](/blog/overdose)"),
+          p("Se você voltou a beber todo dia ou a usar calmantes com frequência, não pare de uma vez por conta própria: a abstinência de álcool e de calmantes pode ser perigosa. Fale com um médico antes. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "O que fazer depois de uma recaída",
+        blocos: [
+          p("Não existe um jeito certo de se sentir. Alguns passos ajudam a retomar:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Cuide da sua segurança primeiro, com os cuidados da seção acima",
+              "Tente olhar pro que aconteceu sem se atacar. Culpa e vergonha costumam aumentar a vontade de usar, não diminuir",
+              "Converse com alguém de confiança ou com quem já acompanha você",
+              "Pense no que veio antes: onde você estava, com quem, o que estava sentindo",
+              "Ajuste o plano com base nisso, com a ajuda de um profissional se puder",
+              "Retome o que estava funcionando, mesmo que seja só uma parte",
+            ],
+          },
+          p("Contar pra quem acompanha você pode dar medo, mas profissionais que trabalham com álcool e outras drogas conhecem a recaída de perto. Falar disso faz parte do cuidado, e o que você conta numa consulta fica em sigilo."),
+        ],
+      },
+      {
+        titulo: "Como diminuir o risco de uma nova recaída",
+        blocos: [
+          p("O que costuma ajudar é ter um plano pensado antes dos momentos difíceis, não na hora. Ele pode ter:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Os gatilhos que você já conhece e o que fazer quando cada um aparecer",
+              "Duas ou três pessoas pra quem dá pra mandar mensagem quando a vontade vier",
+              "Coisas pra fazer enquanto a fissura passa, como sair de casa, tomar um banho, comer, caminhar ou ligar pra alguém",
+              "Uma rotina com horário pra dormir, comer e fazer algo de que você gosta",
+              "Acompanhamento com psicólogo, psiquiatra ou grupo de apoio",
+              "Tratamento pra ansiedade, depressão ou insônia, se for o caso",
+            ],
+          },
+          p("A fissura costuma vir em ondas: sobe, chega num pico e passa, mesmo sem usar. Saber disso ajuda a atravessar o momento."),
+          p("Na terapia, existe uma abordagem específica pra isso, chamada prevenção de recaída. E, pra álcool, cigarro e opioides, existem remédios que ajudam a reduzir a vontade ou a evitar recaídas. Todos pedem receita e acompanhamento médico. [Ler sobre como parar de usar drogas](/blog/como-parar-de-usar-drogas) [Ler sobre como funciona a terapia](/blog/o-que-e-terapia)"),
+        ],
+      },
+      {
+        titulo: "Quando a recaída é de alguém próximo",
+        blocos: [
+          p("Ver alguém que você ama voltar a usar costuma trazer medo, raiva e cansaço. É compreensível. Algumas coisas ajudam mais do que outras:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Conversar num momento em que a pessoa não está sob efeito",
+              "Falar do que você viu e de como se sente, sem acusação e sem ameaça",
+              "Evitar frases como você jogou tudo fora, que reforçam a vergonha",
+              "Perguntar como pode ajudar, em vez de decidir sozinho por ela",
+              "Lembrar que vigiar e controlar o tempo todo cansa os dois e costuma piorar a relação",
+              "Cuidar de você também, com terapia ou grupos de familiares",
+            ],
+          },
+          p("A recaída não é motivo, por si só, pra internação. A Margem acredita no cuidado em liberdade, perto da família e da comunidade, sempre que possível. Se houver risco imediato à vida, o caminho é o SAMU no 192 ou um pronto-socorro. [Ler sobre como lidar quando um filho usa drogas](/blog/filho-usando-drogas) [Ler sobre internação involuntária](/blog/internacao-involuntaria)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Falar de uma recaída não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, inclusive quem voltou a usar, e grupos como Narcóticos Anônimos e Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Nar-Anon e no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "O que é recaída nas drogas?",
+        resposta:
+          "É voltar a usar álcool ou outra droga depois de um período sem usar, ou voltar a um jeito de usar que você tinha decidido deixar. É comum no caminho de quem muda a relação com uma substância e não apaga o que foi construído.",
+      },
+      {
+        pergunta: "Quais são os sintomas de recaída em drogas?",
+        resposta:
+          "Antes do uso, costumam aparecer sinais como se afastar das pessoas, faltar à terapia ou ao grupo, ficar mais irritado, dormir mal, pensar no uso com saudade e voltar a lugares ligados a ele. Perceber esses sinais é um bom momento pra pedir apoio.",
+      },
+      {
+        pergunta: "O que fazer quando tem uma recaída?",
+        resposta:
+          "Primeiro, cuidar da segurança: depois de um tempo sem usar, a tolerância cai e a dose de antes pode causar overdose. Depois, conversar com alguém de confiança ou com quem acompanha você, entender o que veio antes e ajustar o plano, sem se atacar.",
+      },
+      {
+        pergunta: "Quanto tempo dura uma recaída?",
+        resposta:
+          "Não existe um tempo fixo. Um uso pontual, chamado lapso, pode parar ali mesmo. Quanto antes a pessoa busca apoio, mais fácil costuma ser retomar.",
+      },
+      {
+        pergunta: "Quais são os 12 sintomas que antecedem a recaída?",
+        resposta:
+          "Não existe uma lista oficial de doze. Os sinais mais lembrados são isolamento, irritação, ansiedade, insônia, abandono da rotina e do tratamento, saudade do uso, excesso de confiança e reaproximação de lugares e pessoas ligadas ao uso.",
+      },
+      {
+        pergunta: "Recaída significa que o tratamento falhou?",
+        resposta:
+          "Não. Mudar a relação com álcool e outras drogas costuma levar tempo e mais de uma tentativa. A recaída mostra que algo no plano precisa ser ajustado, e falar dela com quem acompanha você faz parte do cuidado.",
+      },
+      {
+        pergunta: "Qual a diferença entre lapso e recaída?",
+        resposta:
+          "Lapso é um uso pontual depois de um tempo sem usar. Recaída é quando o uso se repete e a pessoa volta ao padrão de antes. Um lapso não precisa virar recaída.",
+      },
+      {
+        pergunta: "Como ajudar alguém que teve uma recaída?",
+        resposta:
+          "Conversando num momento em que a pessoa não está sob efeito, falando do que você viu sem acusação e perguntando como pode ajudar. Cuidar de você também importa, com terapia ou grupos de familiares como Nar-Anon e Al-Anon.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
+  // Guia "marido alcoólatra" (30/11/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/marido-alcoolatra.md). Formato dos títulos: perguntas (o anterior, recaida, usou afirmativos).
+  // Fatos conferidos contra os guias de como parar de beber (nunca dar remédio escondido, dissulfiram só com a pessoa
+  // sabendo), sintomas de abstinência (quem bebe muito todo dia não para de repente sem orientação médica), como saber
+  // se sou alcoólatra (leve, moderado e grave, em vez de "fases"), filho usando drogas (conversar sem acusar, Al-Anon)
+  // e internação involuntária. Ligue 180 é a Central de Atendimento à Mulher, gratuita e 24 horas. Mesma exceção de
+  // copy dos outros guias.
+  {
+    slug: "marido-alcoolatra",
+    publicadoEm: "2026-11-30",
+    atualizadoEm: "2026-11-30",
+    title: "Marido alcoólatra: como conversar, o que fazer e onde ter apoio | Margem",
+    descricao:
+      "O que fazer quando o seu marido bebe demais: como conversar sem briga, o que está e o que não está nas suas mãos, sua segurança, a dúvida entre ficar ou sair e onde encontrar apoio.",
+    h1: "Marido alcoólatra: o que fazer quando quem você ama bebe demais",
+    abertura:
+      "Se você chegou aqui, a bebida do seu marido já está pesando na sua vida. Pode ser o dinheiro que some, as promessas de parar que não se cumprem, as brigas do fim de semana ou o cansaço de ficar sempre atenta. Sentir raiva, medo, pena e amor ao mesmo tempo é comum, e nada disso faz de você uma pessoa ruim.\n\nNeste guia, a gente fala do que está ao seu alcance e do que não está, de como conversar sem transformar tudo em briga, da sua segurança e da dos seus filhos, da dúvida entre ficar ou sair e de onde encontrar apoio pra ele e pra você. Vale também pra quem vive isso com uma esposa, um namorado ou uma companheira.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Como saber se a bebida do meu marido virou um problema?",
+        blocos: [
+          p("Não existe uma quantidade exata que separa o beber social do problemático. O que costuma pesar é o efeito da bebida na vida dele e na de vocês. Alguns sinais merecem atenção:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Ele bebe mais ou por mais tempo do que diz que vai beber",
+              "Já prometeu diminuir ou parar e não conseguiu",
+              "Falta ao trabalho, a compromissos ou a momentos da família por causa da bebida",
+              "O dinheiro da casa vai pra bebida ou some sem explicação",
+              "Ele esconde garrafas, mente sobre o quanto bebeu ou se irrita quando alguém toca no assunto",
+              "Fica agressivo, com palavras ou atitudes, quando bebe",
+              "Dirige depois de beber ou se coloca em risco",
+              "Sente tremor, suor ou mal-estar quando fica sem beber, e bebe pra aliviar",
+            ],
+          },
+          p("Os profissionais chamam isso de transtorno por uso de álcool, que pode ser leve, moderado ou grave. Quem fecha essa avaliação é um profissional. A palavra alcoólatra carrega muito peso, e a gente usa aqui porque é como as pessoas procuram. Ela não define quem ele é. [Ler sobre os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Dá pra fazer meu marido parar de beber?",
+        blocos: [
+          p("Essa costuma ser a primeira pergunta, e a resposta é difícil: a decisão de mudar é dele. Você não consegue fazer alguém parar de beber, por mais que ame e por mais que se esforce. Saber disso não é desistir. É tirar dos seus ombros um peso que nunca foi só seu."),
+          p("O que está ao seu alcance é outra coisa: a forma como você conversa, os limites que coloca, a sua segurança e o seu próprio cuidado. Pesquisas com familiares mostram que esse caminho, com conversa calma e sem confronto, costuma aproximar a pessoa do tratamento mais do que brigas, ameaças e cobranças."),
+          p("Nunca coloque remédio escondido na comida ou na bebida dele. O pó que muita gente procura costuma ser o dissulfiram, que faz a pessoa passar muito mal se beber. Dado sem ela saber, pode colocar a vida dela em risco. [Ler sobre remédios e outros caminhos pra parar de beber](/blog/como-parar-de-beber)"),
+        ],
+      },
+      {
+        titulo: "Como conversar com meu marido sobre a bebida?",
+        blocos: [
+          p("Uma conversa não resolve tudo, mas o jeito dela faz diferença. Algumas coisas costumam ajudar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Escolher um momento em que ele não bebeu e vocês dois estão mais calmos",
+              "Falar do que você viu, com exemplos concretos, em vez de rótulos como bêbado ou alcoólatra",
+              "Falar de como você se sente: eu fico com medo quando você dirige depois de beber",
+              "Perguntar como ele enxerga a própria bebida e ouvir a resposta, mesmo que seja negação",
+              "Mostrar os caminhos de cuidado sem exigir que ele escolha na hora",
+              "Reconhecer quando ele bebe menos ou passa um dia sem beber",
+            ],
+          },
+          p("Discutir com ele bêbado, ameaçar sem estar disposta a cumprir, humilhar na frente dos outros ou comparar com outras pessoas costuma aumentar a defesa e afastar."),
+          p("É comum ele negar, minimizar ou ficar bravo nas primeiras vezes. Isso não quer dizer que a conversa foi inútil. Muitas vezes a ideia fica e volta depois. A meta também não precisa ser parar de uma vez: beber menos e com menos risco já é um passo. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "O que fazer no dia a dia?",
+        blocos: [
+          p("Sem perceber, muita gente da família acaba organizando a vida em volta da bebida do outro. Alguns cuidados ajudam a sair desse lugar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Deixar que ele lide com as consequências da bebida, sem inventar desculpas pro chefe ou pra família",
+              "Não pagar dívidas feitas por causa da bebida e proteger o dinheiro da casa, como uma conta só sua pras contas essenciais",
+              "Combinar limites claros e cumprir, como não entrar no carro com ele depois de beber",
+              "Evitar ficar vigiando, contando copos ou procurando garrafas: isso esgota você e não muda o que ele faz",
+              "Manter a sua rotina, os seus amigos e o que é importante pra você",
+              "Conversar com os filhos de um jeito que eles entendam: a bebida do pai não é culpa deles",
+            ],
+          },
+          p("Se ele bebe muito todo dia e decidir parar, vale procurar um médico antes. A abstinência de álcool pode ser perigosa, com tremores, confusão e até convulsões, e parar de repente sem orientação pode trazer risco. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "E se ele fica agressivo quando bebe?",
+        blocos: [
+          p("O álcool não é desculpa pra violência. Xingar, humilhar, ameaçar, controlar o seu dinheiro, quebrar coisas ou machucar é violência, com ou sem bebida, e você não precisa aceitar."),
+          p("Se você está em perigo agora, ligue para a Polícia no 190. Pra conversar sobre o que está acontecendo, entender seus direitos e saber onde buscar ajuda, a Central de Atendimento à Mulher atende no Ligue 180, de graça e 24 horas. A Lei Maria da Penha prevê medidas protetivas, como o afastamento do agressor da casa."),
+          p("Se ele se machucar, tiver uma convulsão ou não conseguir acordar depois de beber, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Devo ficar ou me separar?",
+        blocos: [
+          p("Essa é uma das dúvidas mais pesadas, e só você pode responder. Ficar e apoiar é uma escolha legítima. Se afastar ou se separar também é, e não quer dizer que você abandonou ninguém ou que deixou de amar. Muita gente se sente culpada pelas duas escolhas."),
+          p("Algumas perguntas podem ajudar a pensar: você e seus filhos estão seguros? Você ainda tem espaço pra sua vida? Ele reconhece o problema, mesmo que ainda não consiga mudar? O que você precisa pra se sentir bem, ficando ou saindo?"),
+          p("Não precisa decidir sozinha nem com pressa. Uma terapia pra você ajuda a olhar pra isso com mais calma, sem ninguém dizendo o que é certo."),
+        ],
+      },
+      {
+        titulo: "Quem cuida de quem convive com o alcoolismo?",
+        blocos: [
+          p("Conviver com alguém que bebe demais costuma trazer ansiedade, insônia, vergonha, raiva e a sensação de estar sempre em alerta. Muita gente para de cuidar da própria vida pra tentar controlar a do outro. Você também merece cuidado, mesmo que ele não queira buscar ajuda agora."),
+          p("O Al-Anon reúne familiares e amigos de pessoas que bebem, com reuniões presenciais e online, sem custo. O Alateen é a versão pra adolescentes. Uma terapia individual também é um espaço pra você falar sem precisar proteger ninguém. [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se está pesado demais, o CVV atende 24 horas pelo 188, por telefone ou chat."),
+        ],
+      },
+      {
+        titulo: "Internar meu marido resolve?",
+        blocos: [
+          p("Muitas clínicas apresentam a internação como a saída pra quem bebe demais. A Margem acredita no cuidado em liberdade, perto da família e da comunidade, sempre que possível. Internar alguém contra a vontade é uma medida extrema, pra quando há risco grave à vida, e não costuma resolver sozinha a relação com a bebida."),
+          p("Pra quem decide se cuidar, existem caminhos sem sair de casa: terapia, acompanhamento com psiquiatra, que pode indicar remédios que ajudam a reduzir a vontade de beber, grupos como os Alcoólicos Anônimos e o [CAPS AD](/blog/caps-ad), do SUS. [Ler sobre internação involuntária](/blog/internacao-involuntaria) [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio pra ele e pra você?",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra ele, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento e costuma acolher também familiares. Alcoólicos Anônimos, Al-Anon e Alateen têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "O que fazer quando se tem um marido alcoólatra?",
+        resposta:
+          "Conversar quando ele não bebeu, falando do que você vê sem rótulos, colocar limites que você consiga cumprir, proteger o dinheiro da casa e a sua segurança e buscar apoio pra você também, com terapia ou grupos como o Al-Anon. A decisão de mudar é dele, mas o seu cuidado está ao seu alcance.",
+      },
+      {
+        pergunta: "Como fazer meu marido parar de beber?",
+        resposta:
+          "Não dá pra fazer alguém parar de beber. O que costuma ajudar é conversar com calma, sem ameaça, mostrar os caminhos de cuidado e reconhecer cada passo. Nunca coloque remédio escondido na comida ou na bebida dele: pode colocar a vida dele em risco.",
+      },
+      {
+        pergunta: "Quando o álcool atrapalha o relacionamento?",
+        resposta:
+          "Quando a bebida passa a ocupar o centro da relação: brigas frequentes, promessas quebradas, dinheiro que some, medo de como ele vai chegar em casa ou a sensação de estar sempre vigiando. Se houver agressão, com palavras ou atitudes, é violência, e o Ligue 180 pode orientar você.",
+      },
+      {
+        pergunta: "Quais são as 3 fases do alcoolismo?",
+        resposta:
+          "Não existe uma divisão oficial em três fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais aparecem, como perder o controle, sentir fissura e ter mal-estar quando fica sem beber.",
+      },
+      {
+        pergunta: "Qual a média de vida de um alcoólatra?",
+        resposta:
+          "Não existe um número que valha pra todo mundo. Beber muito por muito tempo aumenta o risco de doenças do fígado, do coração, alguns tipos de câncer e acidentes. Diminuir ou parar reduz esses riscos, em qualquer idade.",
+      },
+      {
+        pergunta: "Devo me separar de um marido alcoólatra?",
+        resposta:
+          "Só você pode decidir. Ficar e apoiar é uma escolha legítima, e se separar também. O que vem primeiro é a sua segurança e a dos seus filhos. Uma terapia ajuda a pensar nisso com calma, sem ninguém dizendo o que é certo.",
+      },
+      {
+        pergunta: "Meu marido bebe todo fim de semana. Isso é alcoolismo?",
+        resposta:
+          "Não necessariamente. O que importa é o efeito da bebida: se ele bebe mais do que planeja, se o fim de semana sempre termina em briga, gasto ou risco, e se ele não consegue diminuir quando tenta. Uma conversa com um profissional ajuda a entender.",
+      },
+      {
+        pergunta: "Existe apoio para esposa de alcoólatra?",
+        resposta:
+          "Sim. O Al-Anon reúne familiares e amigos de pessoas que bebem, sem custo, e o CAPS AD costuma acolher também familiares, pelo SUS. Uma terapia individual é um espaço só seu. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200.",
+      },
+    ],
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Um homem e uma mulher sentados frente a frente numa mesa de madeira da cozinha, com canecas de café, conversando com calma diante de uma janela clara cheia de plantas.",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
