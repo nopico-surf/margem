@@ -76,22 +76,20 @@ Proteger o dinheiro da casa é cuidado, não desconfiança. Algumas medidas ajud
 
 ## Exercício da semana
 
-:::exercicio id=devolver acao=marcar,simulador cenario=pedido-de-desculpa-pro-trabalho cautela=nao
-**Escolher o que devolver:** liste o que você faz hoje por {{apelido}} e escolha uma coisa para parar, usando as 4 perguntas.
+:::exercicio id=devolver acao=devolver,simulador cenario=pedido-de-desculpa-pro-trabalho cautela=nao
+**Devolver o que é de {{apelido}}:** Escolha uma coisa que você faz hoje por {{apelido}} e que é responsabilidade de {{apelido}}, como dar desculpas no trabalho. Você vai deixar de fazer só essa, com segurança.
 :::
 
-:::exercicio id=devolver acao=marcar,profissional cautela=sim
-**Escolher o que devolver:** liste o que você faz hoje por {{apelido}} e escolha uma coisa para parar, usando as 4 perguntas.
-
-Se você tem receio da reação, escolha algo que não envolva conversa direta, ou converse antes com um profissional.
+:::exercicio id=devolver acao=devolver,profissional cautela=sim
+**Devolver o que é de {{apelido}}:** Escolha uma coisa que você faz hoje por {{apelido}} e que é responsabilidade de {{apelido}}, como dar desculpas no trabalho. Você vai deixar de fazer só essa, com segurança.
 :::
 
-:::exercicio id=problema acao=marcar
-**Resolver um problema:** use os 8 passos para um problema pequeno desta semana.
+:::exercicio id=problema acao=problema
+**Resolver um problema em 8 passos:** Escolha um problema pequeno da sua semana, como ficar sem dormir esperando {{apelido}} chegar, e resolva em 8 passos simples.
 :::
 
-:::exercicio id=dinheiro acao=marcar,simulador cenario=pedido-de-dinheiro
-**Cuidar do dinheiro:** escolha uma medida para proteger o dinheiro da casa.
+:::exercicio id=dinheiro acao=dinheiro,simulador cenario=pedido-de-dinheiro
+**Cuidar do dinheiro da casa:** Escolha uma medida para proteger o dinheiro da casa nesta semana, como separar uma conta só sua.
 :::
 
 :::se problema=alcool

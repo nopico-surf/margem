@@ -74,6 +74,9 @@ const ROTULO_ACAO: Record<string, string> = {
   rever_convite: TEXTOS_M8.reverConvite,
   pausa: TEXTOS_M8.escolherData,
   escolher_frase: TEXTOS_M8.escolherFrase,
+  devolver: "Escolher o que devolver",
+  problema: "Resolver um problema",
+  dinheiro: "Escolher uma medida",
 };
 
 // Escala e meta (componentes-parte1, C1): a própria ferramenta marca o item quando a pessoa salva.
@@ -99,10 +102,13 @@ const HREF_ACAO: Record<string, string> = {
   meta_m8: "/familia/programa/escala?etapa=criar&modulo=8",
   rever_convite: "/familia/programa/convite?modulo=8",
   escolher_frase: "/familia/programa/frases?modulo=8&ver=1",
+  devolver: "/familia/programa/devolver",
+  problema: "/familia/programa/problema",
+  dinheiro: "/familia/programa/dinheiro",
 };
 
 // Ferramentas que são o botão principal do cartão, mesmo com um treino ao lado.
-const ACAO_PRINCIPAL = new Set(["marcar", "contar_conversa", "frases", "gosta", "valorizar", "adiar", "convite", "contar_convite", "rever_convite"]);
+const ACAO_PRINCIPAL = new Set(["marcar", "contar_conversa", "frases", "gosta", "valorizar", "adiar", "convite", "contar_convite", "rever_convite", "devolver", "problema", "dinheiro"]);
 
 // Itens que, concluídos, só oferecem o que o briefing lista (sem "Treinar de novo" do treino ao lado).
 const SEM_TREINO_DEPOIS = new Set(["4:planejar", "5:preparar"]);
@@ -146,6 +152,15 @@ const DEPOIS_DE_CONCLUIDO: Record<string, Array<{ rotulo: string; href: string }
   gosta: [{ rotulo: "Ver e editar a lista", href: "/familia/programa/gosta" }],
   valorizar: [{ rotulo: "Ver e editar o plano", href: "/familia/programa/valorizar" }],
   adiar: [{ rotulo: "Ver e editar", href: "/familia/programa/adiar" }],
+  devolver: [
+    { rotulo: "Ver e editar", href: "/familia/programa/devolver" },
+    { rotulo: "Escolher outra", href: "/familia/programa/devolver?nova=1" },
+  ],
+  problema: [
+    { rotulo: "Ver meu plano", href: "/familia/programa/problema" },
+    { rotulo: "Resolver outro problema", href: "/familia/programa/problema?novo=1" },
+  ],
+  dinheiro: [{ rotulo: "Escolher outra medida", href: "/familia/programa/dinheiro" }],
   plano_seguranca: [{ rotulo: "Ver e editar", href: "/familia/seguranca/plano" }],
   convite: [{ rotulo: TEXTOS_CONVITE.verEditar, href: "/familia/programa/convite" }],
   contar_convite: [

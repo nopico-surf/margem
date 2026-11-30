@@ -18,6 +18,9 @@ import { nomeDoSalvo, PLANOS_B, TEXTOS_CONVITE, type Convite, type ProfissionalD
 import { MODO_DEV_DISPONIVEL, vendaSimulada } from "@/lib/familia/dev";
 import { primeiroPasso, TEXTOS_REDE, type Rede } from "@/lib/familia/rede";
 import { hrefCentral } from "@/components/familia/EscolherPsicologo";
+import { rotuloDoItemDevolvido, TEXTOS_DEVOLVER, type Devolver } from "@/lib/familia/devolver";
+import { TEXTOS_DINHEIRO, type MedidaDoDinheiro } from "@/lib/familia/dinheiro";
+import { TEXTOS_PROBLEMA } from "@/lib/familia/problema";
 import { dataDoModulo, fimDoPrazo, moduloChegou, podeDesistir } from "@/lib/familia/oferta";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -25,10 +28,11 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // conteúdo: alertas fixos, "Esta semana" (módulo atual + sua meta), ferramentas, os 8 módulos e
 // profissionais. Briefings M3 e M4: "Minhas frases" entra nas ferramentas e "Valorizar o que é bom" em
 // "Esta semana". Briefing M5: "Meu convite" (profissional salvo, frase, plano B) também em "Esta semana".
-// Briefing M7: "A sua rede de apoio" entra nas ferramentas.
-// Ficam de fora até a ferramenta existir: card de check-in, "Anotar" e os cards de devolver, problema e
-// dinheiro. Também fora, até haver decisão:
-// "Semana X de 8", "Precisa de ajuda agora?" e configurações.
+// Briefing M7: "A sua rede de apoio" entra nas ferramentas. Briefing M6 (fila N13, T08): "Você vai devolver" e a
+// medida do dinheiro entram em "Esta semana", e "Resolver um problema" nas ferramentas. Fila N13: o card da
+// primeira sessão paga (T07), o plano de segurança (T09) e o link para as configurações e privacidade (T10).
+// Ficam de fora até a ferramenta existir: card de check-in (T12) e "Anotar". Também fora, até haver decisão:
+// "Semana X de 8" e "Precisa de ajuda agora?".
 //
 // Compra e liberação semanal (briefing 01): sem compra, o módulo com cadeado (o 1 também, briefing
 // 01b) leva à página de módulo bloqueado (com o banner de oferta); com compra, o módulo cuja semana não
@@ -68,6 +72,9 @@ type Dados = {
   sessao: { temDireito: boolean; escolha: { profissional_id: string; nome: string; realizada: boolean } | null };
   // Já existe plano de segurança guardado (fila N13, T09).
   temPlanoSeguranca: boolean;
+  // Módulo 6 (fila N13, T08): o item escolhido para devolver e a medida do dinheiro da semana.
+  devolver: (Devolver & { id: string }) | null;
+  dinheiro: (MedidaDoDinheiro & { titulo: string | null }) | null;
 };
 
 
@@ -93,7 +100,7 @@ export function PainelCliente({
     (async () => {
       // Tudo ao mesmo tempo: cada rota confere o login sozinha, e esperar o diagnóstico antes das
       // outras somava uma ida e volta inteira. Sem sessão ou sem diagnóstico, o resto é descartado.
-      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao, planoSeguranca] = await Promise.all([
+      const [diagnostico, progresso, meta, escalas, perfil, valorizar, frases, convite, rede, sessao, planoSeguranca, devolver, dinheiro] = await Promise.all([
         chamarApi("/api/familia/diagnostico"),
         lerJson<{ modulos: Progresso }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ meta: Meta | null }>("/api/familia/meta", { meta: null }),
@@ -105,6 +112,8 @@ export function PainelCliente({
         lerJson<{ rede: Rede | null }>("/api/familia/rede", { rede: null }),
         lerJson<Dados["sessao"]>("/api/familia/sessao", { temDireito: false, escolha: null }),
         lerJson<{ plano: unknown | null }>("/api/familia/plano-seguranca", { plano: null }),
+        lerJson<{ devolver: Dados["devolver"] }>("/api/familia/devolver", { devolver: null }),
+        lerJson<{ dinheiro: Dados["dinheiro"] }>("/api/familia/dinheiro", { dinheiro: null }),
       ]);
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
@@ -124,6 +133,8 @@ export function PainelCliente({
         rede: rede.rede,
         sessao,
         temPlanoSeguranca: Boolean(planoSeguranca.plano),
+        devolver: devolver.devolver,
+        dinheiro: dinheiro.dinheiro,
       });
     })();
   }, [router]);
@@ -134,7 +145,8 @@ export function PainelCliente({
     );
   }
 
-  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca } = dados;
+  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca, devolver, dinheiro } = dados;
+  const medidaAberta = dinheiro && !dinheiro.feita_em ? dinheiro : null;
   const mostrarSessao = sessao.temDireito && !sessao.escolha?.realizada;
   const redeConcluidaEm = primeiroPasso(rede);
   const temConvite = Boolean(convite && convite.passo > 0);
@@ -176,6 +188,12 @@ export function PainelCliente({
     setDados((anterior) => (anterior ? { ...anterior, plano: novo } : anterior));
   }
 
+  async function concluirMedida(id: string) {
+    const resposta = await chamarApi("/api/familia/dinheiro", { method: "PATCH", body: JSON.stringify({ id }) });
+    if (!resposta?.ok) return;
+    setDados((anterior) => (anterior && anterior.dinheiro ? { ...anterior, dinheiro: { ...anterior.dinheiro, feita_em: new Date().toISOString() } } : anterior));
+  }
+
   return (
     <>
       <section className="familia-secao">
@@ -198,7 +216,7 @@ export function PainelCliente({
         </section>
       )}
 
-      {(atual || meta || plano || temConvite || mostrarSessao) && (
+      {(atual || meta || plano || temConvite || mostrarSessao || devolver || medidaAberta) && (
         <section className="familia-secao">
           <h2 className="header-medium">Esta semana</h2>
           {atual && (
@@ -232,6 +250,24 @@ export function PainelCliente({
                   </Button>
                 </>
               )}
+            </div>
+          )}
+          {devolver && (
+            <div className="familia-cartao">
+              <span className="label-small-medium familia-texto-suave">{TEXTOS_DEVOLVER.painelRotulo}</span>
+              <h3 className="header-small">{aplicarApelido(rotuloDoItemDevolvido(devolver.item, devolver.item_outro), apelido)}</h3>
+              <Button variante="secondary" tamanho="small" href="/familia/programa/devolver">
+                {TEXTOS_DEVOLVER.verEditar}
+              </Button>
+            </div>
+          )}
+          {medidaAberta && (
+            <div className="familia-cartao">
+              <span className="label-small-medium familia-texto-suave">{TEXTOS_DINHEIRO.painelRotulo}</span>
+              <h3 className="header-small">{medidaAberta.titulo}</h3>
+              <Button variante="secondary" tamanho="small" onClick={() => void concluirMedida(medidaAberta.id)}>
+                {TEXTOS_DINHEIRO.concluir}
+              </Button>
             </div>
           )}
           {meta && (
@@ -299,6 +335,12 @@ export function PainelCliente({
 
       <section className="familia-secao">
         <h2 className="header-medium">Ferramentas</h2>
+        <div className="familia-cartao">
+          <h3 className="header-small">{TEXTOS_PROBLEMA.painelTitulo}</h3>
+          <Button variante="secondary" tamanho="small" href="/familia/programa/problema?novo=1">
+            {TEXTOS_PROBLEMA.painelAbrir}
+          </Button>
+        </div>
         {frases > 0 && (
           <div className="familia-cartao">
             <h3 className="header-small">{TEXTOS_FRASES.tituloLista}</h3>
