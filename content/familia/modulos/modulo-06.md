@@ -76,7 +76,7 @@ Proteger o dinheiro da casa é cuidado, não desconfiança. Algumas medidas ajud
 
 ## Exercício da semana
 
-:::exercicio id=devolver acao=marcar cautela=nao
+:::exercicio id=devolver acao=marcar,simulador cenario=pedido-de-desculpa-pro-trabalho cautela=nao
 **Escolher o que devolver:** liste o que você faz hoje por {{apelido}} e escolha uma coisa para parar, usando as 4 perguntas.
 :::
 
@@ -90,7 +90,7 @@ Se você tem receio da reação, escolha algo que não envolva conversa direta, 
 **Resolver um problema:** use os 8 passos para um problema pequeno desta semana.
 :::
 
-:::exercicio id=dinheiro acao=marcar
+:::exercicio id=dinheiro acao=marcar,simulador cenario=pedido-de-dinheiro
 **Cuidar do dinheiro:** escolha uma medida para proteger o dinheiro da casa.
 :::
 

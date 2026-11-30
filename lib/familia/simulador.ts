@@ -34,7 +34,7 @@ export const ROTULO_TREINO: Record<string, string> = {
   "elogiar-sem-ironia": "Treinar um elogio",
   "convite-para-ajuda": "Treinar o convite",
   "pedido-de-dinheiro": "Treinar como dizer não a um pedido de dinheiro",
-  "pedido-de-desculpa-pro-trabalho": "Treinar como dizer não a uma desculpa",
+  "pedido-de-desculpa-pro-trabalho": "Treinar como dizer não quando {{apelido}} pede uma desculpa para o trabalho",
 };
 
 // Itens do exercício ("módulo:item") que concluem quando o treino termina e o retorno aparece
