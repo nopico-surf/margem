@@ -10,6 +10,7 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "@flags-sdk/growthbook": "^0.3.1",
     "@napi-rs/canvas": "^1.1.0",
     "@supabase/supabase-js": "2.116.0",

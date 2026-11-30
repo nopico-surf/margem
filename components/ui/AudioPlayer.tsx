@@ -9,6 +9,8 @@ type AudioPlayerProps = {
   src: string;
   rotulo: string;
   chave: string;
+  // Começa a tocar assim que carrega (quando a pessoa já tocou antes de o áudio existir).
+  iniciarTocando?: boolean;
 };
 
 function formatar(segundos: number) {
@@ -17,7 +19,7 @@ function formatar(segundos: number) {
   return `${minutos}:${String(Math.floor(segundos % 60)).padStart(2, "0")}`;
 }
 
-export function AudioPlayer({ src, rotulo, chave }: AudioPlayerProps) {
+export function AudioPlayer({ src, rotulo, chave, iniciarTocando = false }: AudioPlayerProps) {
   const audio = useRef<HTMLAudioElement>(null);
   const [tocando, setTocando] = useState(false);
   const [posicao, setPosicao] = useState(0);
@@ -33,10 +35,12 @@ export function AudioPlayer({ src, rotulo, chave }: AudioPlayerProps) {
     const aoCarregar = () => {
       setDuracao(elemento.duration);
       if (salvo > 0 && salvo < elemento.duration - 1) elemento.currentTime = salvo;
+      // O navegador pode recusar o início automático; a pessoa toca de novo.
+      if (iniciarTocando) elemento.play().catch(() => {});
     };
     elemento.addEventListener("loadedmetadata", aoCarregar);
     return () => elemento.removeEventListener("loadedmetadata", aoCarregar);
-  }, [chave]);
+  }, [chave, iniciarTocando]);
 
   function aoAvancar() {
     const elemento = audio.current;

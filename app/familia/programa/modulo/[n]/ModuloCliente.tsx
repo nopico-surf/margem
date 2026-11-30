@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoCheckCircle } from "@/components/icons/glifos";
-import { AudioPlayer } from "@/components/ui/AudioPlayer";
+import { AudioDoModulo } from "@/components/familia/AudioDoModulo";
 import { Button } from "@/components/ui/Button";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
@@ -424,13 +424,7 @@ export function ModuloCliente({
         // Vídeo vertical, no formato dos reels da Margem. Sem vídeo, nada aparece.
         <video className="familia-video" src={modulo.video} controls playsInline preload="metadata" />
       )}
-      {modulo.audio && (
-        <AudioPlayer
-          src={modulo.audio}
-          rotulo={modulo.minutos ? `Ouvir este módulo (${modulo.minutos} min)` : "Prefere ouvir este módulo?"}
-          chave={`${CHAVE_POSICAO_AUDIO}-${modulo.numero}`}
-        />
-      )}
+      {!emRevisao && <AudioDoModulo modulo={modulo.numero} minutos={modulo.minutos} chavePosicao={`${CHAVE_POSICAO_AUDIO}-${modulo.numero}`} />}
 
       <Blocos
         blocos={modulo.blocos}

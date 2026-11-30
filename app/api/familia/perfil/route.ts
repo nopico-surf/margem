@@ -4,17 +4,10 @@ import { buscarPerfil, buscarUltimoDiagnostico, emailValido } from "@/lib/famili
 import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { TEXTO_CONSENTIMENTO_COMUNICACOES, TEXTO_CONSENTIMENTO_DADOS } from "@/lib/familia/config";
 import { buscarCompraDaFamilia } from "@/lib/familia/compra-servidor";
+import { ehTestador } from "@/lib/familia/testadores";
 
 // Perfil do familiar: criado no primeiro login, com os dois consentimentos (briefing, seções 4.1 e 11).
 // O de dados é obrigatório; o de comunicações é opcional e vem desmarcado.
-
-// Contas de teste: abrem os 8 módulos sempre, sem compra e sem esperar a semana, pra testar em produção.
-// E-mails separados por vírgula na variável FAMILIA_TESTADORES (só no servidor).
-function ehTestador(email: string | null | undefined) {
-  if (!email) return false;
-  const lista = (process.env.FAMILIA_TESTADORES ?? "").split(",").map((item) => item.trim().toLowerCase()).filter(Boolean);
-  return lista.includes(email.trim().toLowerCase());
-}
 
 // Nome completo que o provedor mandar (o do próprio familiar, nunca o do ente querido). A tela de dados
 // já vem preenchida com ele e o checkout reaproveita no Pix.
