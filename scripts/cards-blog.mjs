@@ -49,6 +49,7 @@ const RECORTES = {
   overdose: { sujeito: [340, 1750], topo: 15, largura: 1600 },
   "marido-alcoolatra": { sujeito: [250, 1790], topo: 120, largura: 1700 },
   recaida: { sujeito: [410, 1395], topo: 60, largura: 1500 },
+  "clinica-alcoolismo": { sujeito: [180, 1910], topo: 10, largura: 1800 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

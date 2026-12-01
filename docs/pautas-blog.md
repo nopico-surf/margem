@@ -11,7 +11,6 @@ Não entra aqui assunto que já tem guia, nem notícia do momento (essa vai pro 
 - como ajudar uma pessoa alcoólatra
 - amigo alcoólatra
 - alcoólatra funcional
-- clínica para alcoólatra
 
 ## Publicadas
 
@@ -31,3 +30,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-11-28: como saber se sou alcoólatra (/blog/como-saber-se-sou-alcoolatra)
 - 2026-11-29: recaída drogas (/blog/recaida)
 - 2026-11-30: marido alcoólatra (/blog/marido-alcoolatra)
+- 2026-12-01: clínica alcoolismo (/blog/clinica-alcoolismo)

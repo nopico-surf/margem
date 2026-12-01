@@ -5976,6 +5976,238 @@ export const GUIAS: Guia[] = [
     imagemAlt:
       "Um homem e uma mulher sentados frente a frente numa mesa de madeira da cozinha, com canecas de café, conversando com calma diante de uma janela clara cheia de plantas.",
   },
+  // Guia "clínica alcoolismo" (01/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/clinica-alcoolismo.md). Formato dos títulos: afirmativo (o anterior, marido-alcoolatra,
+  // usou perguntas). Fatos conferidos contra os guias de internação involuntária (Lei 10.216, Lei 13.840, prazo de
+  // 90 dias, comunicação ao Ministério Público em 72 horas, leito de hospital geral pelo SUS), comunidade terapêutica
+  // (diferença pra clínica, vagas pagas pelo governo, sinais de alerta), CAPS AD (o III e o IV com acolhimento
+  // noturno), como parar de beber (naltrexona, acamprosato e dissulfiram, sempre com receita e com a pessoa sabendo)
+  // e sintomas de abstinência (álcool todo dia não se para de repente sem orientação médica). Plano de saúde escrito
+  // com cautela: só manda perguntar à operadora. Mesma exceção de copy dos outros guias.
+  {
+    slug: "clinica-alcoolismo",
+    publicadoEm: "2026-12-01",
+    atualizadoEm: "2026-12-01",
+    title: "Clínica para alcoolismo: quando internar, opções gratuitas e o que conferir | Margem",
+    descricao:
+      "Como funciona uma clínica para alcoolismo, quando a internação faz sentido, como tratar sem internar, onde há opções gratuitas pelo SUS e o que conferir antes de escolher.",
+    h1: "Clínica para alcoolismo: quando faz sentido, opções gratuitas e o que conferir antes",
+    abertura:
+      "Se você está procurando uma clínica para alcoolismo, pra você ou pra alguém que você ama, é provável que a situação esteja pesada e que a vontade seja resolver logo. Quem busca por isso no Google encontra quase só anúncios de internação, cada um dizendo que é a melhor saída.\n\nA Margem acredita no cuidado em liberdade, perto da casa, da família e do trabalho, sempre que possível. Neste guia, a gente explica o que uma clínica faz, quando a internação pode ser indicada, como dá pra se tratar sem sair de casa, onde há opções gratuitas pelo SUS e o que conferir antes de assinar qualquer contrato.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é uma clínica para alcoolismo",
+        blocos: [
+          p("Clínica de reabilitação, clínica de recuperação e clínica para alcoólatras são nomes diferentes pra lugares parecidos: serviços onde a pessoa fica internada por um tempo pra parar de beber, com acompanhamento de uma equipe. Por serem serviços de saúde, precisam ter médico responsável e licença da Vigilância Sanitária pra funcionar."),
+          p("Ela é diferente de outros lugares que aparecem na mesma busca:"),
+          {
+            tipo: "tabela",
+            legenda: "Os lugares que costumam aparecer quando se busca clínica para alcoolismo",
+            colunas: ["Lugar", "O que é", "Como a pessoa fica"],
+            linhas: [
+              ["Clínica de reabilitação", "Serviço de saúde particular, com médico responsável", "Internada, por semanas ou meses"],
+              ["Comunidade terapêutica", "Serviço de acolhimento, não é serviço de saúde", "Mora lá por meses, só por vontade própria"],
+              ["Hospital geral ou psiquiátrico", "Serviço de saúde, público ou particular", "Internada por dias, numa situação de risco"],
+              ["CAPS AD", "Serviço do SUS especializado em álcool e outras drogas", "Segue morando em casa, com atendimento perto"],
+            ],
+          },
+          p("[Entender o que é uma comunidade terapêutica](/blog/comunidade-terapeutica) [Entender como funciona o CAPS AD](/blog/caps-ad)"),
+        ],
+      },
+      {
+        titulo: "Quando a internação pode ser indicada",
+        blocos: [
+          p("A maior parte das pessoas que bebem demais não precisa ser internada pra se cuidar. A internação costuma ser considerada em situações mais específicas:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Quando parar de beber traz risco, como em quem bebe muito todo dia há bastante tempo ou já teve convulsão ou confusão mental na abstinência",
+              "Quando há outra doença séria junto, do fígado, do coração ou de saúde mental, que precisa de cuidado médico próximo",
+              "Quando existe risco imediato à vida, da própria pessoa ou de outras",
+              "Quando o cuidado fora do hospital já foi tentado com seriedade e não deu conta naquele momento",
+            ],
+          },
+          p("Mesmo nesses casos, o mais comum é uma internação curta, pra atravessar a abstinência com segurança e estabilizar a saúde. O que vem depois, perto de casa, é o que mais pesa na mudança. Quem ajuda a avaliar isso é um médico, de preferência junto com a pessoa."),
+          p("Se você bebe muito todo dia e decidiu parar, não pare de uma vez por conta própria: a abstinência de álcool pode causar tremores, confusão e convulsões. Converse com um médico antes. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Tratar o alcoolismo sem internação",
+        blocos: [
+          p("Pra muita gente, o cuidado acontece sem sair de casa, mantendo o trabalho, a família e a rotina. Ele pode combinar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Consultas com psiquiatra ou clínico, que acompanham a saúde e podem receitar remédios que ajudam",
+              "Terapia, pra entender o que a bebida faz na sua vida e o que fazer nos momentos difíceis",
+              "O CAPS AD, do SUS, que atende sem encaminhamento e acompanha de perto",
+              "Grupos de apoio, como os Alcoólicos Anônimos, presenciais e online",
+              "Família e amigos por perto, quando isso for seguro pra você",
+            ],
+          },
+          p("Naltrexona, acamprosato e dissulfiram são alguns dos remédios usados pra reduzir a vontade de beber ou ajudar a evitar recaídas. Todos pedem receita e acompanhamento, e o dissulfiram só pode ser usado com a pessoa sabendo. Com um médico acompanhando, muita gente também atravessa a abstinência em casa, quando ela não traz risco."),
+          p("A meta também não precisa ser parar de uma vez. Beber menos e com menos risco já é cuidado, e pode ser o primeiro passo. [Ler sobre como parar de beber](/blog/como-parar-de-beber) [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "Como funciona o tratamento numa clínica",
+        blocos: [
+          p("Cada clínica tem o seu programa, mas o caminho costuma passar por estas etapas:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Avaliação na chegada, com médico, pra entender a saúde, o padrão de uso e os riscos",
+              "Desintoxicação, os primeiros dias sem álcool, com remédios e acompanhamento pra deixar a abstinência mais segura",
+              "Rotina com atendimentos individuais, grupos de conversa e atividades",
+              "Encontros com a família, quando a pessoa concorda",
+              "Preparo da saída, combinando quem vai continuar o cuidado depois",
+            ],
+          },
+          p("O tempo varia muito: algumas internações duram poucos dias, só pra desintoxicação; outras, meses. Mais tempo internado não quer dizer resultado melhor. Vale desconfiar de quem fecha um pacote longo antes de avaliar a pessoa."),
+        ],
+      },
+      {
+        titulo: "Clínica gratuita para alcoolismo pelo SUS",
+        blocos: [
+          p("O SUS não tem clínicas de reabilitação como as particulares, mas tem cuidado gratuito pra quem bebe demais, inclusive quando é preciso ficar uns dias longe de casa:"),
+          {
+            tipo: "lista",
+            itens: [
+              "O CAPS AD atende sem encaminhamento e sem custo. Os CAPS AD III e IV funcionam 24 horas e têm acolhimento noturno, onde a pessoa pode passar alguns dias nos momentos mais difíceis",
+              "Quando é preciso internar, a lei pede que seja de preferência em leito de hospital geral, onde dá pra cuidar também de outros problemas de saúde",
+              "Algumas comunidades terapêuticas têm vagas pagas pelo governo, e nelas nada pode ser cobrado da pessoa nem da família",
+            ],
+          },
+          p("Não existe uma fila em que a família se inscreve. A porta de entrada é o CAPS AD ou a Unidade Básica de Saúde do bairro, que avaliam a pessoa e encaminham se for preciso. Numa crise, o SAMU no 192 ou o pronto-socorro mais perto. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+        ],
+      },
+      {
+        titulo: "Quanto custa uma clínica particular",
+        blocos: [
+          p("Os valores variam muito de uma cidade pra outra e de um lugar pro outro, e costumam ser cobrados por mês. Antes de fechar, vale perguntar por escrito o que está incluído (médico, remédios, terapia, exames), o que é cobrado à parte e o que acontece com o dinheiro se a pessoa decidir sair antes."),
+          p("Se você tem plano de saúde, ligue pra operadora e pergunte o que o seu plano cobre de tratamento pra uso de álcool, em quais lugares e com quais regras. Pagar adiantado vários meses de uma vez, sem avaliação médica, é um sinal pra ir com calma."),
+        ],
+      },
+      {
+        titulo: "O que conferir antes de escolher uma clínica",
+        blocos: [
+          p("Mais do que a estrutura ou a vista, o que protege a pessoa é a clínica cumprir as regras. Vale perguntar e pedir pra ver:"),
+          {
+            tipo: "lista",
+            itens: [
+              "O alvará sanitário, a licença da Vigilância Sanitária pra funcionar",
+              "O nome do médico responsável e o registro dele no CRM",
+              "O cadastro no CNES, o Cadastro Nacional de Estabelecimentos de Saúde, que dá pra consultar na internet",
+              "Quem faz parte da equipe e se há médico e enfermagem nos dias da desintoxicação",
+              "As regras de visita, telefone e saída, entregues por escrito antes da entrada",
+              "Se as atividades religiosas são obrigatórias, caso a pessoa não tenha a mesma fé",
+              "Como funciona o encaminhamento pra um hospital numa emergência",
+              "O que a clínica propõe pra depois da alta",
+            ],
+          },
+          p("Se der, visite antes e converse com quem está lá. Uma clínica séria não se incomoda com perguntas."),
+        ],
+      },
+      {
+        titulo: "Os sinais de alerta numa clínica",
+        blocos: [
+          p("Algumas práticas comuns são ilegais ou desrespeitam a pessoa, mesmo quando são vendidas como solução:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Oferecer buscar a pessoa em casa à força, o chamado resgate, antes de qualquer avaliação médica",
+              "Não deixar a pessoa falar com a família ou com um advogado",
+              "Usar castigo, humilhação, isolamento ou contenção como regra",
+              "Dar remédio controlado sem médico",
+              "Prometer cura ou resultado garantido",
+              "Pressionar pra fechar contrato na hora, por telefone ou WhatsApp",
+            ],
+          },
+          p("Se isso estiver acontecendo, dá pra denunciar à Vigilância Sanitária da cidade, ao Ministério Público ou ao Disque 100, que recebe denúncias de violação de direitos humanos e funciona 24 horas."),
+        ],
+      },
+      {
+        titulo: "Internação contra a vontade tem regras",
+        blocos: [
+          p("A Lei 10.216, de 2001, permite a internação involuntária só em situações específicas: um médico registrado no CRM precisa avaliar e autorizar, e a internação tem que ser comunicada ao Ministério Público em até 72 horas. Quando o motivo é o uso de álcool ou outras drogas, a Lei 13.840, de 2019, pede que fique comprovado que outros tratamentos não podiam ser usados naquele momento, e o prazo máximo é de 90 dias."),
+          p("Beber muito, mesmo todo dia, não basta sozinho pra justificar uma internação contra a vontade. E ela é uma medida de crise, não o tratamento em si. [Ler sobre internação involuntária](/blog/internacao-involuntaria)"),
+        ],
+      },
+      {
+        titulo: "O cuidado depois da alta",
+        blocos: [
+          p("A saída é um momento delicado. Voltar pra mesma casa, os mesmos lugares e as mesmas pressões pode trazer a vontade de beber de volta. Por isso vale combinar antes da alta quem vai continuar o cuidado: CAPS AD, terapia, psiquiatra ou grupo de apoio."),
+          p("Depois de um tempo sem beber, o corpo perde a tolerância, e a quantidade de antes pode fazer muito mais mal agora. Voltar a beber não apaga o que foi construído: recaída é comum e pede ajuste no plano, não culpa. [Ler sobre recaída](/blog/recaida)"),
+        ],
+      },
+      {
+        titulo: "Quando a pessoa não quer ir",
+        blocos: [
+          p("É muito comum a família procurar uma clínica e a pessoa não querer. Pressionar, ameaçar ou enganar pra levar alguém costuma afastar e quebrar a confiança. Conversar num momento em que ela não bebeu, falar do que você vê sem rótulos e mostrar caminhos de cuidado sem exigir resposta na hora costuma aproximar mais."),
+          p("A família pode buscar ajuda mesmo assim. Muitos CAPS AD acolhem familiares, e o Al-Anon reúne familiares e amigos de pessoas que bebem, sem custo. [Ler sobre o que fazer quando o marido bebe demais](/blog/marido-alcoolatra) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se os remédios que ajudam a reduzir a vontade de beber fazem sentido no seu caso. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Alcoólicos Anônimos e o Al-Anon têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Como funciona uma clínica para alcoólatra?",
+        resposta:
+          "A pessoa fica internada por um tempo, com avaliação médica na chegada, desintoxicação acompanhada nos primeiros dias, atendimentos individuais e em grupo e, quando ela concorda, encontros com a família. Uma boa clínica prepara a saída e combina quem vai continuar o cuidado depois.",
+      },
+      {
+        pergunta: "Quanto custa para internar uma pessoa alcoólatra?",
+        resposta:
+          "Em clínicas particulares, os valores variam muito de lugar pra lugar e costumam ser cobrados por mês. Pelo SUS, o cuidado é gratuito: o CAPS AD atende sem encaminhamento, e quando é preciso internar, a lei pede que seja de preferência em hospital geral.",
+      },
+      {
+        pergunta: "O que é preciso para internar uma pessoa alcoólatra?",
+        resposta:
+          "Uma avaliação médica. Se a pessoa concorda, ela assina a internação voluntária. Sem o consentimento dela, a internação involuntária só pode acontecer em serviço de saúde, autorizada por médico registrado no CRM e comunicada ao Ministério Público em até 72 horas.",
+      },
+      {
+        pergunta: "Onde pedir ajuda para parar de beber?",
+        resposta:
+          "No CAPS AD ou na Unidade Básica de Saúde do seu bairro, pelo SUS, com psicólogo ou psiquiatra, e em grupos como os Alcoólicos Anônimos. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200 e a consulta com psiquiatra, de R$ 110 a R$ 290, online.",
+      },
+      {
+        pergunta: "Existe clínica gratuita para alcoolismo?",
+        resposta:
+          "O SUS não tem clínicas de reabilitação como as particulares, mas tem cuidado gratuito: o CAPS AD, os CAPS AD III e IV com acolhimento noturno, leitos em hospital geral quando é preciso internar e vagas pagas pelo governo em algumas comunidades terapêuticas.",
+      },
+      {
+        pergunta: "Precisa internar pra parar de beber?",
+        resposta:
+          "Na maior parte das vezes, não. Muita gente se cuida sem sair de casa, com médico, terapia, CAPS AD e grupos de apoio. A internação costuma ser indicada quando parar traz risco, há outra doença séria junto ou existe risco imediato à vida.",
+      },
+      {
+        pergunta: "Quanto tempo dura o tratamento numa clínica?",
+        resposta:
+          "Varia muito. A desintoxicação costuma levar alguns dias, e algumas clínicas propõem meses de internação. Mais tempo internado não quer dizer resultado melhor: o cuidado depois da alta, perto de casa, é o que mais pesa.",
+      },
+      {
+        pergunta: "Clínica pode internar contra a vontade?",
+        resposta:
+          "Só em situações previstas na lei, com autorização de um médico e comunicação ao Ministério Público. Buscar a pessoa à força em casa sem avaliação médica, trancar ou impedir contato com a família não é permitido e pode ser denunciado.",
+      },
+    ],
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Uma mulher e um homem sentados lado a lado numa sala clara de um serviço de saúde, com plantas e uma janela ao fundo, conversando com uma profissional de jaleco verde que os escuta e anota numa prancheta.",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
