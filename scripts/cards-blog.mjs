@@ -51,6 +51,7 @@ const RECORTES = {
   recaida: { sujeito: [410, 1395], topo: 60, largura: 1500 },
   "clinica-alcoolismo": { sujeito: [180, 1910], topo: 10, largura: 1800 },
   "como-saber-se-sou-alcoolatra": { sujeito: [400, 1790], topo: 0, largura: 1700 },
+  "como-ajudar-alcoolatra": { sujeito: [735, 1550], topo: 120, largura: 1300 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

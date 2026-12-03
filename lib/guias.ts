@@ -6209,6 +6209,213 @@ export const GUIAS: Guia[] = [
     imagemAlt:
       "Uma mulher e um homem sentados lado a lado numa sala clara de um serviço de saúde, com plantas e uma janela ao fundo, conversando com uma profissional de jaleco verde que os escuta e anota numa prancheta.",
   },
+  // Guia "como ajudar uma pessoa alcoólatra" (03/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros
+  // do Google (docs/pesquisas-blog/como-ajudar-alcoolatra.md). Formato dos títulos: perguntas (o anterior,
+  // clinica-alcoolismo, usou afirmativos). Fica geral (amigo, pai, mãe, irmão, filho adulto, colega) e linka pro guia
+  // de marido alcoólatra, que cobre o casal. Fatos conferidos contra os guias de marido alcoólatra (decisão é da
+  // pessoa, conversa sem confronto aproxima do tratamento, nunca remédio escondido, Ligue 180), sintomas de
+  // abstinência (álcool todo dia não se para de repente sem orientação médica), como saber se sou alcoólatra (leve,
+  // moderado e grave em vez de "fases"), internação involuntária e clínica alcoolismo. Disque 100 recebe denúncias de
+  // violência contra crianças, adolescentes e pessoas idosas. Mesma exceção de copy dos outros guias.
+  {
+    slug: "como-ajudar-alcoolatra",
+    publicadoEm: "2026-12-03",
+    atualizadoEm: "2026-12-03",
+    title: "Como ajudar uma pessoa alcoólatra, mesmo quando ela não quer ajuda | Margem",
+    descricao:
+      "Como ajudar alguém que bebe demais: como conversar sem briga, o que fazer quando a pessoa não quer ajuda, o que evitar, quando parar de beber é perigoso e onde encontrar apoio pra ela e pra você.",
+    h1: "Como ajudar uma pessoa alcoólatra: o que dizer, o que evitar e onde ter apoio",
+    abertura:
+      "Ver alguém que você ama bebendo demais costuma doer de um jeito difícil de explicar. Pode ser seu pai, sua mãe, um irmão, um filho adulto, um amigo ou alguém do trabalho. Você quer ajudar, já tentou conversar, e talvez tenha ouvido que está exagerando. Sentir raiva, medo, culpa e carinho ao mesmo tempo é comum.\n\nNeste guia, a gente fala do que está ao seu alcance e do que não está, de como conversar sem transformar tudo em briga, do que fazer quando a pessoa não quer ajuda, de quando parar de beber pode ser perigoso e de onde encontrar apoio pra ela e pra você. Se quem bebe é o seu marido ou a sua esposa, temos um guia só sobre isso: [ler sobre o que fazer quando o marido bebe demais](/blog/marido-alcoolatra).",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Por que é tão difícil ajudar alguém que bebe demais?",
+        blocos: [
+          p("Porque a decisão de mudar é da pessoa, e não sua. Você não consegue fazer alguém parar de beber, por mais que ame e por mais que se esforce. Saber disso não é desistir. É tirar dos seus ombros um peso que nunca foi só seu."),
+          p("Também ajuda entender que a bebida costuma ter uma função na vida de quem bebe: aliviar ansiedade, tristeza, solidão, dor, cansaço ou pressão. Ninguém bebe demais por falta de caráter ou de força de vontade. Muitas vezes, a pessoa quer e não quer parar ao mesmo tempo, e essa dúvida faz parte do caminho."),
+          p("O que está ao seu alcance é outra coisa: o jeito de conversar, os limites que você coloca, a sua segurança e o seu próprio cuidado. Pesquisas com familiares mostram que esse caminho, com conversa calma e sem confronto, costuma aproximar a pessoa do tratamento mais do que brigas, ameaças e cobranças."),
+        ],
+      },
+      {
+        titulo: "Como saber se a pessoa precisa de ajuda?",
+        blocos: [
+          p("Não existe uma quantidade exata que separa o beber social do problemático. O que costuma pesar é o efeito da bebida na vida da pessoa e de quem está perto. Alguns sinais merecem atenção:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Ela bebe mais ou por mais tempo do que pretendia",
+              "Já tentou diminuir ou parar e não conseguiu",
+              "Deixa de lado trabalho, estudo, família ou coisas de que gostava por causa da bebida",
+              "Continua bebendo mesmo quando a bebida traz problemas de saúde, de dinheiro ou nas relações",
+              "Esconde garrafas, mente sobre o quanto bebeu ou se irrita quando alguém toca no assunto",
+              "Sente tremor, suor, enjoo ou ansiedade quando fica sem beber, e bebe pra aliviar",
+            ],
+          },
+          p("Os profissionais chamam isso de transtorno por uso de álcool, que pode ser leve, moderado ou grave. Quem fecha essa avaliação é um profissional. A palavra alcoólatra carrega muito peso, e a gente usa aqui porque é como as pessoas procuram. Ela não define quem a pessoa é. [Ler sobre os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Como conversar com uma pessoa alcoólatra?",
+        blocos: [
+          p("Uma conversa sozinha não resolve tudo, mas o jeito dela faz diferença. Algumas coisas costumam ajudar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Escolher um momento em que ela não bebeu, num lugar reservado, sem plateia",
+              "Começar pelo carinho: eu me preocupo com você, e por isso quero falar disso",
+              "Falar do que você viu, com exemplos concretos, em vez de rótulos como bêbado ou alcoólatra",
+              "Falar de como você se sente: eu fico com medo quando você dirige depois de beber",
+              "Perguntar como ela enxerga a própria bebida e ouvir a resposta até o fim",
+              "Mostrar que existem caminhos de cuidado, sem exigir que ela escolha na hora",
+            ],
+          },
+          p("Discutir com a pessoa bêbada, humilhar na frente dos outros, comparar com outras pessoas ou fazer um sermão longo costuma aumentar a defesa e afastar."),
+          p("Se quem bebe é o seu filho ou a sua filha, o guia sobre isso tem mais detalhes de como abrir a conversa. [Ler sobre o que fazer quando o filho usa drogas](/blog/filho-usando-drogas)"),
+        ],
+      },
+      {
+        titulo: "Como ajudar um alcoólatra que não quer ajuda?",
+        blocos: [
+          p("Essa é a situação mais comum, e também a mais cansativa. Negar, minimizar ou ficar bravo nas primeiras conversas não quer dizer que foi inútil. Muitas vezes a ideia fica e volta depois. Algumas coisas costumam ajudar enquanto a pessoa ainda não está pronta:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Manter o vínculo: continuar presente, convidar pra programas sem bebida, falar de outros assuntos também",
+              "Deixar que ela lide com as consequências da bebida, sem inventar desculpas pro chefe ou pra família",
+              "Reconhecer quando ela bebe menos ou passa um dia sem beber",
+              "Voltar ao assunto de tempos em tempos, com calma, sem transformar cada encontro numa cobrança",
+              "Aceitar passos pequenos: beber menos, não beber antes de dirigir, comer antes de beber, alternar com água",
+              "Deixar à mão informação sobre onde buscar cuidado, pra quando ela quiser",
+            ],
+          },
+          p("A meta não precisa ser parar de uma vez. Beber menos e com menos risco já é um passo, e muitas vezes é o que abre espaço pra uma mudança maior depois. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+          p("Você pode buscar orientação mesmo que a pessoa não aceite. Muitos CAPS AD acolhem familiares, e conversar com um psicólogo ajuda a pensar no que dizer e nos limites que fazem sentido pra você."),
+        ],
+      },
+      {
+        titulo: "O que não fazer?",
+        blocos: [
+          p("Algumas atitudes saem do desespero e são muito comuns, mas costumam piorar a situação:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Colocar remédio escondido na comida ou na bebida. O pó que muita gente procura costuma ser o dissulfiram, que faz a pessoa passar muito mal se beber. Dado sem ela saber, pode colocar a vida dela em risco",
+              "Ameaçar com algo que você não vai cumprir",
+              "Pagar dívidas feitas por causa da bebida ou cobrir faltas no trabalho",
+              "Ficar vigiando, contando copos ou procurando garrafas: isso esgota você e não muda o que ela faz",
+              "Jogar fora toda a bebida de uma pessoa que bebe muito todo dia, sem um plano com orientação médica",
+              "Levar a pessoa à força pra uma clínica, sem avaliação médica",
+            ],
+          },
+          p("[Ler sobre remédios e outros caminhos pra parar de beber](/blog/como-parar-de-beber)"),
+        ],
+      },
+      {
+        titulo: "Como lidar com um alcoólatra dentro de casa?",
+        blocos: [
+          p("Quando a pessoa mora com você, é fácil a casa inteira passar a girar em volta da bebida. Alguns cuidados ajudam a sair desse lugar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Combinar limites claros e cumprir, como não entrar no carro com ela depois de beber ou não aceitar bebida em certos horários e lugares da casa",
+              "Proteger o dinheiro das contas essenciais, por exemplo numa conta só sua",
+              "Manter a sua rotina, os seus amigos e o que é importante pra você",
+              "Dividir o peso com outras pessoas de confiança da família, sem expor a pessoa pra todo mundo",
+              "Conversar com as crianças da casa de um jeito que elas entendam: a bebida de um adulto não é culpa delas",
+            ],
+          },
+          p("Limite não é castigo. É o que você precisa pra continuar perto sem adoecer junto."),
+        ],
+      },
+      {
+        titulo: "Quando parar de beber pode ser perigoso?",
+        blocos: [
+          p("Quem bebe muito todo dia não deve parar de repente sem orientação médica. A abstinência de álcool pode começar algumas horas depois do último copo, com tremor, suor, ansiedade e insônia, e em alguns casos evolui pra alucinações, confusão e convulsões. Por isso, se a pessoa decidir parar, vale procurar um médico, a Unidade Básica de Saúde ou o CAPS AD antes. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Se ela tiver uma convulsão, ficar muito confusa, não conseguir acordar depois de beber ou vomitar desacordada, ligue para o SAMU no 192. Enquanto espera, deixe a pessoa deitada de lado e não dê café, banho frio nem mais bebida."),
+        ],
+      },
+      {
+        titulo: "E se a pessoa fica agressiva ou fala em se machucar?",
+        blocos: [
+          p("O álcool não é desculpa pra violência. Xingar, humilhar, ameaçar, quebrar coisas ou machucar é violência, com ou sem bebida, e você não precisa aceitar. Evite discutir quando ela estiver alterada e, se puder, saia do lugar."),
+          p("Se você ou alguém da casa está em perigo agora, ligue para a Polícia no 190. Mulheres podem pedir orientação na Central de Atendimento à Mulher, no Ligue 180. Violência contra crianças, adolescentes e pessoas idosas pode ser denunciada no Disque 100. Os três atendem de graça, 24 horas."),
+          p("Bebida e tristeza muitas vezes andam juntas. Se a pessoa fala em morrer ou em se machucar, leve a sério e não deixe ela sozinha. O CVV atende 24 horas pelo 188, por telefone ou chat, e numa emergência o SAMU atende no 192."),
+        ],
+      },
+      {
+        titulo: "Quem cuida de quem está ajudando?",
+        blocos: [
+          p("Conviver com alguém que bebe demais costuma trazer ansiedade, insônia, vergonha, raiva e a sensação de estar sempre em alerta. Você também merece cuidado, mesmo que a pessoa não queira buscar ajuda agora."),
+          p("O Al-Anon reúne familiares e amigos de pessoas que bebem, com reuniões presenciais e online, sem custo. O Alateen é a versão pra adolescentes. Uma terapia individual também é um espaço pra você falar sem precisar proteger ninguém. [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+        ],
+      },
+      {
+        titulo: "Internar resolve?",
+        blocos: [
+          p("Muitas clínicas apresentam a internação como a saída pra quem bebe demais. A Margem acredita no cuidado em liberdade, perto da família e da comunidade, sempre que possível. Internar alguém contra a vontade é uma medida extrema, pra quando há risco grave à vida, e não costuma resolver sozinha a relação com a bebida."),
+          p("Pra quem decide se cuidar, existem caminhos sem sair de casa: terapia, acompanhamento com psiquiatra, que pode indicar remédios que ajudam a reduzir a vontade de beber, grupos como os Alcoólicos Anônimos e o [CAPS AD](/blog/caps-ad), do SUS. [Ler sobre internação involuntária](/blog/internacao-involuntaria) [Ler sobre clínicas para alcoolismo](/blog/clinica-alcoolismo)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio pra ela e pra você?",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra pessoa que bebe, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento e costuma acolher também familiares. Alcoólicos Anônimos, Al-Anon e Alateen têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Como ajudar uma pessoa alcoólatra?",
+        resposta:
+          "Conversar quando ela não bebeu, com carinho e exemplos concretos, sem rótulos, ouvir o que ela pensa, colocar limites que você consiga cumprir e mostrar os caminhos de cuidado sem exigir decisão na hora. A decisão de mudar é dela, mas o vínculo e o seu cuidado estão ao seu alcance.",
+      },
+      {
+        pergunta: "Como ajudar um alcoólatra que não quer ajuda?",
+        resposta:
+          "Manter o vínculo, deixar que ela lide com as consequências da bebida, reconhecer cada passo e voltar ao assunto com calma de tempos em tempos. Beber menos e com menos risco já conta. Enquanto isso, você pode buscar orientação pra você no CAPS AD, com um psicólogo ou no Al-Anon.",
+      },
+      {
+        pergunta: "Como lidar com alcoólatra dentro de casa?",
+        resposta:
+          "Combinar limites claros e cumprir, proteger o dinheiro das contas essenciais, manter a sua rotina e não ficar vigiando a bebida. Se houver agressão, com palavras ou atitudes, é violência: em perigo, ligue 190.",
+      },
+      {
+        pergunta: "Como posso ajudar alguém a parar de beber?",
+        resposta:
+          "Não dá pra fazer alguém parar, mas dá pra apoiar quando a pessoa quiser: ajudar a marcar consulta, ir junto ao CAPS AD, evitar programas com bebida. Quem bebe muito todo dia precisa de orientação médica antes de parar, porque a abstinência pode ser perigosa. Nunca dê remédio escondido.",
+      },
+      {
+        pergunta: "O que está por trás do alcoolismo?",
+        resposta:
+          "Uma mistura de fatores: o efeito do álcool no cérebro, histórico na família, ansiedade, depressão, traumas, solidão, pressão no trabalho e o quanto a bebida está presente no dia a dia. Não é falta de caráter nem de força de vontade.",
+      },
+      {
+        pergunta: "Quais são as 3 fases do alcoolismo?",
+        resposta:
+          "Não existe uma divisão oficial em três fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais aparecem, como perder o controle, sentir fissura e ter mal-estar quando fica sem beber.",
+      },
+      {
+        pergunta: "Como ajudar um alcoólatra depressivo?",
+        resposta:
+          "Bebida e depressão costumam andar juntas, e uma piora a outra. Vale buscar um psiquiatra ou o CAPS AD, que podem cuidar das duas ao mesmo tempo. Se a pessoa fala em morrer ou em se machucar, não deixe ela sozinha e ligue para o CVV no 188 ou para o SAMU no 192.",
+      },
+      {
+        pergunta: "Dá pra internar um alcoólatra que não quer ajuda?",
+        resposta:
+          "Só em situações de risco grave à vida, com avaliação e autorização de um médico, em serviço de saúde, e com comunicação ao Ministério Público. Na maior parte das vezes, o cuidado acontece sem internação, com terapia, psiquiatra, CAPS AD e grupos de apoio.",
+      },
+    ],
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Uma jovem e o pai dela, de cabelos grisalhos, caminhando lado a lado numa calçada arborizada de bairro no fim da tarde, ela com a mão no ombro dele, os dois se olhando enquanto conversam.",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
