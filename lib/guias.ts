@@ -5593,8 +5593,9 @@ export const GUIAS: Guia[] = [
           "Muita gente deixa de ter problemas com a bebida, parando ou diminuindo, e existe tratamento. A vontade pode voltar em alguns momentos, e voltar a beber não apaga o caminho feito. Com apoio, dá pra retomar.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Um homem de uns 40 anos, de blusa cinza, sentado à mesa da cozinha de manhã, segura uma caneca e olha pela janela com expressão pensativa. Sobre a mesa há um caderno aberto com uma caneta, e ao fundo, na bancada, algumas garrafas de cerveja vazias.",
+    imagemCard: true,
   },
   // Guia "recaída drogas" (29/11/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/recaida.md). Formato dos títulos: afirmativo (o anterior, como-saber-se-sou-alcoolatra, usou
