@@ -17,6 +17,16 @@ Legenda: *itálico* é nota de formato para o Code, não vai para a tela. `{{nom
 - Mensagem do WhatsApp sem o "o(a)".
 - Saiu a sugestão de linha "Conteúdo revisado por".
 
+## Ajustes de 04/12/2026 (depois da v2)
+
+- A1 sem o rótulo "Como funciona" acima do título.
+- A2 escondido por enquanto: repetia o passo 4 e o grupo "Sobre o valor" do FAQ.
+- A4 (comparativo) desce pra logo acima do A14.
+- A6 com título e texto novos: a Margem também atende quem não usa nada. Sai o dado do NIDA.
+- A8 sem a faixa que corre com as frases.
+- A13: grupo "Sobre a sessão" vira "Sobre o atendimento", com a pergunta nova sobre a duração.
+- A14 vira "De onde vêm esses dados".
+
 ---
 
 # Parte A · Página `/profissionais` (versão completa)
@@ -29,7 +39,7 @@ Entra logo abaixo da lista de cards, com âncora `#como-funciona`. Ordem dos blo
 
 *Rótulo pequeno acima do título, igual ao "Fôlego · um programa da Margem". Quatro blocos com título em negrito e até duas frases, como o "Como funciona" da /familia.*
 
-Rótulo: **Como funciona**
+Rótulo: sem rótulo desde 04/12/2026 (era **Como funciona**)
 
 **H2: Como funciona o atendimento online na Margem**
 
@@ -171,11 +181,9 @@ Se você já usa maconha por conta própria pra dormir ou se acalmar, pode conta
 
 *Título, parágrafo e cinco cards com H3 e descrição curta, no formato "O que você vai aprender" da /familia.*
 
-**H2: A gente também cuida do que vem junto (e do que vem sozinho)**
+**H2: A Margem também atende quem não usa nada**
 
-Uso de substância e sofrimento psíquico andam muito juntos. Cerca de metade das pessoas que têm um problema com álcool ou outras drogas vai ter também outro quadro de saúde mental em algum momento da vida, e o contrário também vale. Às vezes o uso veio pra aliviar uma dor que já estava ali. Às vezes a dor veio depois. Cuidar dos dois ao mesmo tempo costuma funcionar melhor.
-
-E se você não usa nada e só está sofrendo, também é aqui.
+A especialidade da Margem é o cuidado de quem usa álcool e outras drogas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.
 
 **Ansiedade**
 Preocupação que não desliga, coração acelerado, sensação de que algo ruim vai acontecer. Segundo a OMS, o Brasil tem a maior taxa de transtornos de ansiedade do mundo: quase 1 em cada 10 pessoas. A terapia ensina a baixar o volume do alarme. O psiquiatra avalia se um remédio ajuda.
@@ -306,7 +314,7 @@ Link: **Ver redes de apoio públicas**
 
 *Acordeão em seis grupos, como na /familia. As respostas ficam no HTML da página (não carregadas só no clique), por causa de SEO. O mesmo FAQ, inteiro, aparece também na página de cada profissional (Parte B).*
 
-### Sobre a sessão
+### Sobre o atendimento
 
 **Como é a primeira sessão?**
 É uma conversa pra vocês se conhecerem. O profissional pergunta o que te trouxe e como está sua vida, e você pode perguntar como ele trabalha. Você conta só o que quiser, no seu ritmo.
@@ -316,6 +324,9 @@ Funciona. Revisões que juntaram dezenas de estudos encontraram resultados prati
 
 **Como é o agendamento?**
 Você toca em "Agendar pelo WhatsApp" e diz os horários que ficam bons pra você. A equipe da Margem conversa com o profissional e volta com você. Se o horário não der, a gente propõe outro, até achar um que funcione pros dois.
+
+**Quanto tempo dura a sessão?**
+Na psicologia, cada sessão tem 50 minutos. Na psiquiatria, a consulta dura de 30 a 50 minutos, em média. O que define a duração é o que a consulta pede, nunca o valor que você escolheu.
 
 **De quanto em quanto tempo são as sessões?**
 Na psicologia, o mais comum é uma vez por semana. Na psiquiatria, as consultas são mais espaçadas. Em qualquer caso, você combina com o profissional.
@@ -383,11 +394,11 @@ O atendimento com hora marcada não é pra emergência. Se você corre risco ago
 
 ---
 
-## A14 · De onde vêm esses números
+## A14 · De onde vêm esses dados
 
 *Bloco recolhível no fim da seção, fonte pequena. Ajuda quem quer conferir e conta para o Google como página de saúde com fontes (ver Parte C).*
 
-**De onde vêm esses números**
+**De onde vêm esses dados**
 
 1. Terapia cognitivo-comportamental para álcool e outras drogas: Magill e colegas, 2019, revisão de 30 estudos. https://pmc.ncbi.nlm.nih.gov/articles/PMC6856400/
 2. Remédios para álcool: McPheeters e colegas, JAMA, 2023, revisão de 118 estudos. https://pmc.ncbi.nlm.nih.gov/articles/PMC10630900/
@@ -396,16 +407,15 @@ O atendimento com hora marcada não é pra emergência. Se você corre risco ago
 5. O que vem junto com apostas (humor, ansiedade, álcool): dados de Dowling e colegas, 2015, citados em revisão de 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10444908
 6. CRAFT para familiares: Archer e colegas, Addiction, 2020. https://www.pubmed.gov/31770469/
 7. Saúde de familiares: Gallup, pesquisa com famílias; e estudo populacional alemão resumido pelo Recovery Research Institute. https://news.gallup.com/poll/24256/families-drug-alcohol-abusers-pay-emotional-toll.aspx · https://www.recoveryanswers.org/research-post/experiencing-addiction-family-linked-with-poorer-health-greater-depression/
-8. Uso de substâncias e outros quadros de saúde mental: NIDA, Instituto Nacional sobre Abuso de Drogas dos EUA. https://ncbi.nlm.nih.gov/books/NBK571451
-9. Ansiedade e depressão no Brasil: OMS, relatório de estimativas globais de 2017. https://istoe.com.br/brasil-tem-maior-taxa-de-transtorno-de-ansiedade-do-mundo-diz-oms
-10. Regulação emocional e uso: Stellern e colegas, Addiction, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10087816
-11. Terapia por vídeo e presencial: Fernandez e colegas, 2021; Batastini e colegas, Clinical Psychology Review, 2021. https://stanfordhealthcare.org/publications/809/809484.html · https://digitalcommons.memphis.edu/facpubs/10170
-12. Atendimento psicológico online no Brasil: Resolução CFP nº 9/2024. https://www.normasbrasil.com.br/norma/resolucao-9-2024_462577.html
-13. Receita digital de remédio controlado: RDC Anvisa nº 1.000/2025. https://med.estrategia.com/portal/noticias/receita-amarela-azul-eletronica-controlados/
-14. Cannabis medicinal e saúde mental: Wilson e colegas, The Lancet Psychiatry, 2026, revisão de 54 estudos (inclui o resultado para maconha e para cocaína). https://www.eurekalert.org/news-releases/1119717
-15. Canabidiol em epilepsias graves: Silvinato e colegas, Revista da Associação Médica Brasileira, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9683917
-16. Potência do THC, psicose e dependência: Petrilli e colegas, The Lancet Psychiatry, 2022. https://pubmed.ncbi.nlm.nih.gov/35901795/
-17. Regras atuais da cannabis medicinal no Brasil: Anvisa, novas resoluções de 2026. https://agenciagov.ebc.com.br/noticias/202601/conheca-novas-regras-para-producao-e-venda-de-canabidiol-no-brasil
+8. Ansiedade e depressão no Brasil: OMS, relatório de estimativas globais de 2017. https://istoe.com.br/brasil-tem-maior-taxa-de-transtorno-de-ansiedade-do-mundo-diz-oms
+9. Regulação emocional e uso: Stellern e colegas, Addiction, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10087816
+10. Terapia por vídeo e presencial: Fernandez e colegas, 2021; Batastini e colegas, Clinical Psychology Review, 2021. https://stanfordhealthcare.org/publications/809/809484.html · https://digitalcommons.memphis.edu/facpubs/10170
+11. Atendimento psicológico online no Brasil: Resolução CFP nº 9/2024. https://www.normasbrasil.com.br/norma/resolucao-9-2024_462577.html
+12. Receita digital de remédio controlado: RDC Anvisa nº 1.000/2025. https://med.estrategia.com/portal/noticias/receita-amarela-azul-eletronica-controlados/
+13. Cannabis medicinal e saúde mental: Wilson e colegas, The Lancet Psychiatry, 2026, revisão de 54 estudos (inclui o resultado para maconha e para cocaína). https://www.eurekalert.org/news-releases/1119717
+14. Canabidiol em epilepsias graves: Silvinato e colegas, Revista da Associação Médica Brasileira, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9683917
+15. Potência do THC, psicose e dependência: Petrilli e colegas, The Lancet Psychiatry, 2022. https://pubmed.ncbi.nlm.nih.gov/35901795/
+16. Regras atuais da cannabis medicinal no Brasil: Anvisa, novas resoluções de 2026. https://agenciagov.ebc.com.br/noticias/202601/conheca-novas-regras-para-producao-e-venda-de-canabidiol-no-brasil
 
 ---
 

@@ -7,7 +7,6 @@ import { IconeAgendarWhatsapp } from "@/components/icons";
 import { GlifoFactCheck, GlifoForum, GlifoPsychology } from "@/components/icons/glifos";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
-import { Marquee } from "@/components/ui/Marquee";
 import {
   alemDoUsoPara,
   ANTES_DA_PRIMEIRA_SESSAO,
@@ -21,8 +20,6 @@ import {
   NEM_TUDO_E_DOENCA,
   SE_CONHECER,
   TITULO_FONTES,
-  VALOR,
-  valorPara,
   type Especialidade,
   type ItemTexto,
   type Link,
@@ -31,8 +28,9 @@ import { FaqProfissionais } from "./FaqProfissionais";
 
 // "Como funciona" abaixo da lista em /profissionais e /profissionais/psiquiatras. Componente de
 // servidor, pra o texto sair inteiro no HTML. Blocos de docs/profissionais/como-funciona-conteudo.md,
-// recortados por especialidade. Escondidos por enquanto (04/12/2026): "Sem julgamento", "Sua privacidade"
-// e "Se agora nem R$ 60 cabe" (seguem no arquivo de dados). Os textos moram em lib/profissionais/como-funciona.ts.
+// recortados por especialidade. Escondidos por enquanto (04/12/2026): "Sem julgamento", "Sua privacidade",
+// "Se agora nem R$ 60 cabe" e "O valor muda. O cuidado, não." (seguem no arquivo de dados). A faixa
+// que corre de "Terapia também é pra se conhecer" saiu dos profissionais. Os textos moram em lib/profissionais/como-funciona.ts.
 
 // Mesma cor dos ícones dos cards de caminho da home. O do WhatsApp não recebe cor por propriedade: a
 // dele vem do CSS (.profissionais-como-funciona .pathway-icon).
@@ -98,7 +96,6 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
     <section id="como-funciona" className="profissionais-como-funciona">
       {/* A1 */}
       <section className="familia-lp-secao">
-        <p className="text-small-regular">{como.rotulo}</p>
         <h2 className="home-secao-titulo">{como.titulo}</h2>
         <p className="text-medium-regular">{como.texto}</p>
         <ActionRow className="pathway-list">
@@ -117,15 +114,6 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
 
       {/* A13 */}
       <FaqProfissionais grupos={faqPara(especialidade)} />
-
-      {/* A2 */}
-      <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{VALOR.titulo}</h2>
-        <p className="text-large">{VALOR.itens.join(" · ")}</p>
-        <Accordion titulo={VALOR.rotuloLink}>
-          <Paragrafos textos={valorPara(especialidade)} />
-        </Accordion>
-      </section>
 
       {/* A3 */}
       <section className="familia-lp-secao">
@@ -147,27 +135,6 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
             </article>
           ))}
         </div>
-      </section>
-
-      {/* A4 */}
-      <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{COMPARATIVO.titulo}</h2>
-        <div className="familia-lp-grade familia-lp-grade-2">
-          {(["psicologo", "psiquiatra"] as const).map((coluna, indice) => (
-            <article key={coluna} className="cards-lp">
-              <h3 className="header-small">{COMPARATIVO.colunas[indice]}</h3>
-              <dl className="profissionais-como-definicoes">
-                {COMPARATIVO.linhas.map((linha) => (
-                  <div key={linha.rotulo}>
-                    <dt className="text-small-bold">{linha.rotulo}</dt>
-                    <dd className="text-medium-regular">{linha[coluna]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-        </div>
-        <Paragrafos textos={COMPARATIVO.paragrafos} />
       </section>
 
       {/* A5 */}
@@ -201,13 +168,10 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
             />
           </section>
 
-          <section className="familia-lp-aprender">
-            <Marquee frases={SE_CONHECER.faixa} />
-            <div className="familia-lp-secao">
-              <h2 className="home-secao-titulo">{SE_CONHECER.titulo}</h2>
-              <p className="text-medium-regular">{SE_CONHECER.texto}</p>
-              <GradeDeCards cards={SE_CONHECER.cards} />
-            </div>
+          <section className="familia-lp-secao">
+            <h2 className="home-secao-titulo">{SE_CONHECER.titulo}</h2>
+            <p className="text-medium-regular">{SE_CONHECER.texto}</p>
+            <GradeDeCards cards={SE_CONHECER.cards} />
           </section>
         </>
       )}
@@ -220,6 +184,27 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
             <li key={item}>{item}</li>
           ))}
         </ul>
+      </section>
+
+      {/* A4, logo acima das fontes (ajuste de 04/12/2026) */}
+      <section className="familia-lp-secao">
+        <h2 className="home-secao-titulo">{COMPARATIVO.titulo}</h2>
+        <div className="familia-lp-grade familia-lp-grade-2">
+          {(["psicologo", "psiquiatra"] as const).map((coluna, indice) => (
+            <article key={coluna} className="cards-lp">
+              <h3 className="header-small">{COMPARATIVO.colunas[indice]}</h3>
+              <dl className="profissionais-como-definicoes">
+                {COMPARATIVO.linhas.map((linha) => (
+                  <div key={linha.rotulo}>
+                    <dt className="text-small-bold">{linha.rotulo}</dt>
+                    <dd className="text-medium-regular">{linha[coluna]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+        <Paragrafos textos={COMPARATIVO.paragrafos} />
       </section>
 
       {/* A14 */}

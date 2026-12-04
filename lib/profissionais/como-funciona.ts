@@ -29,13 +29,11 @@ export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas
 // A1
 
 export const COMO_FUNCIONA: {
-  rotulo: string;
   titulo: string;
   texto: string;
   passos: ItemTexto[];
   botoes: Link[];
 } = {
-  rotulo: "Como funciona",
   titulo: "Como funciona o atendimento online na Margem",
   texto:
     "Psicólogos e psiquiatras que entendem de álcool, outras drogas e apostas, e que também atendem quem só precisa de um lugar pra se ouvir. Tudo online, com valor social, sem você precisar se explicar pra ninguém.",
@@ -223,10 +221,9 @@ export const CANNABIS: {
 // A6
 
 export const ALEM_DO_USO: { titulo: string; paragrafos: string[]; cards: ItemTexto[] } = {
-  titulo: "A gente também cuida do que vem junto (e do que vem sozinho)",
+  titulo: "A Margem também atende quem não usa nada",
   paragrafos: [
-    "Uso de substância e sofrimento psíquico andam muito juntos. Cerca de metade das pessoas que têm um problema com álcool ou outras drogas vai ter também outro quadro de saúde mental em algum momento da vida, e o contrário também vale. Às vezes o uso veio pra aliviar uma dor que já estava ali. Às vezes a dor veio depois. Cuidar dos dois ao mesmo tempo costuma funcionar melhor.",
-    "E se você não usa nada e só está sofrendo, também é aqui.",
+    "A especialidade da Margem é o cuidado de quem usa álcool e outras drogas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.",
   ],
   cards: [
     {
@@ -386,7 +383,7 @@ export const TITULO_FAQ = "Perguntas frequentes";
 
 export const GRUPOS_FAQ: GrupoFaq[] = [
   {
-    titulo: "Sobre a sessão",
+    titulo: "Sobre o atendimento",
     perguntas: [
       {
         pergunta: "Como é a primeira sessão?",
@@ -402,6 +399,11 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
         pergunta: "Como é o agendamento?",
         resposta:
           'Você toca em "Agendar pelo WhatsApp" e diz os horários que ficam bons pra você. A equipe da Margem conversa com o profissional e volta com você. Se o horário não der, a gente propõe outro, até achar um que funcione pros dois.',
+      },
+      {
+        pergunta: "Quanto tempo dura a sessão?",
+        resposta:
+          "Na psicologia, cada sessão tem 50 minutos. Na psiquiatria, a consulta dura de 30 a 50 minutos, em média. O que define a duração é o que a consulta pede, nunca o valor que você escolheu.",
       },
       {
         pergunta: "De quanto em quanto tempo são as sessões?",
@@ -516,7 +518,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
 
 // A14
 
-export const TITULO_FONTES = "De onde vêm esses números";
+export const TITULO_FONTES = "De onde vêm esses dados";
 
 export const FONTES: Fonte[] = [
   {
@@ -549,10 +551,6 @@ export const FONTES: Fonte[] = [
     rotulo:
       "Saúde de familiares: Gallup, pesquisa com famílias; e estudo populacional alemão resumido pelo Recovery Research Institute. (2)",
     url: "https://www.recoveryanswers.org/research-post/experiencing-addiction-family-linked-with-poorer-health-greater-depression/",
-  },
-  {
-    rotulo: "Uso de substâncias e outros quadros de saúde mental: NIDA, Instituto Nacional sobre Abuso de Drogas dos EUA.",
-    url: "https://ncbi.nlm.nih.gov/books/NBK571451",
   },
   {
     rotulo: "Ansiedade e depressão no Brasil: OMS, relatório de estimativas globais de 2017.",
@@ -729,6 +727,11 @@ function respostaPara(item: Pergunta, especialidade: Especialidade): string {
   const psi = especialidade === "psicologo";
   if (item.pergunta === "Terapia online funciona tão bem quanto a presencial?") {
     return trocar(item.resposta, " e, na medicina, pelas regras de telemedicina do Conselho Federal de Medicina");
+  }
+  if (item.pergunta === "Quanto tempo dura a sessão?") {
+    return psi
+      ? trocar(item.resposta, " Na psiquiatria, a consulta dura de 30 a 50 minutos, em média. O que define a duração é o que a consulta pede, nunca o valor que você escolheu.")
+      : trocar(item.resposta, "Na psicologia, cada sessão tem 50 minutos. ");
   }
   if (item.pergunta === "De quanto em quanto tempo são as sessões?") {
     return trocar(
