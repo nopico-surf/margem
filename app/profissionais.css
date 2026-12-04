@@ -128,6 +128,21 @@
   grid-column: 1 / -1;
 }
 
+/* O botão entre as seções segue a mesma coluna delas. */
+.profissionais-como-funciona .familia-lp-cta-bloco {
+  width: 100%;
+  max-width: var(--layout-content-max-width-page);
+  margin: 0 auto;
+  padding-inline: var(--pagina-padding-lateral);
+}
+
+/* No celular, o rodapé ganha o espaço da barra fixa (padding 16 + botão 48 + padding 16). */
+@media (max-width: 47.99em) {
+  .profissionais-pagina:has(.profissional-agendar-barra) {
+    padding-bottom: calc(var(--spacing-32) + var(--spacing-48) + env(safe-area-inset-bottom));
+  }
+}
+
 @media (min-width: 48em) {
   .profissionais-como-funciona {
     gap: var(--spacing-64);

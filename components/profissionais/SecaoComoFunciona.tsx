@@ -17,6 +17,7 @@ import {
   faqPara,
   fontesPara,
   funcionaPara,
+  ID_LISTA_PROFISSIONAIS,
   NEM_TUDO_E_DOENCA,
   SE_CONHECER,
   TITULO_FONTES,
@@ -91,6 +92,16 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
   const como = comoFuncionaPara(especialidade);
   const funciona = funcionaPara(especialidade);
   const alemDoUso = alemDoUsoPara(especialidade);
+  // Nesta tela o botão volta pro começo da lista, em vez de recarregar a própria rota.
+  const botoes = como.botoes.map((botao) => ({ ...botao, href: `#${ID_LISTA_PROFISSIONAIS}` }));
+  // Só no desktop (.familia-lp-cta-bloco): no celular a BarraVerProfissionais já fica fixa.
+  const botaoEntreSecoes = (
+    <div className="familia-lp-cta-bloco">
+      <Button tamanho="medium" href={botoes[0].href}>
+        {botoes[0].rotulo}
+      </Button>
+    </div>
+  );
 
   return (
     <section id="como-funciona" className="profissionais-como-funciona">
@@ -109,11 +120,12 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
             />
           ))}
         </ActionRow>
-        <Botoes botoes={como.botoes} />
+        <Botoes botoes={botoes} />
       </section>
 
       {/* A13 */}
       <FaqProfissionais grupos={faqPara(especialidade)} />
+      {botaoEntreSecoes}
 
       {/* A3 */}
       <section className="familia-lp-secao">
@@ -136,6 +148,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
           ))}
         </div>
       </section>
+      {botaoEntreSecoes}
 
       {/* A5 */}
       {!psicologia && (
@@ -146,6 +159,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
           <p className="text-medium-regular">{CANNABIS.fecho}</p>
         </section>
       )}
+      {!psicologia && botaoEntreSecoes}
 
       {/* A6 */}
       <section className="familia-lp-secao">
@@ -153,6 +167,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
         <Paragrafos textos={alemDoUso.paragrafos} />
         <GradeDeCards cards={alemDoUso.cards} />
       </section>
+      {botaoEntreSecoes}
 
       {/* A7 e A8, sobre terapia */}
       {psicologia && (
@@ -167,12 +182,14 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
               )}
             />
           </section>
+          {botaoEntreSecoes}
 
           <section className="familia-lp-secao">
             <h2 className="home-secao-titulo">{SE_CONHECER.titulo}</h2>
             <p className="text-medium-regular">{SE_CONHECER.texto}</p>
             <GradeDeCards cards={SE_CONHECER.cards} />
           </section>
+          {botaoEntreSecoes}
         </>
       )}
 
@@ -185,6 +202,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
           ))}
         </ul>
       </section>
+      {botaoEntreSecoes}
 
       {/* A4, logo acima das fontes (ajuste de 04/12/2026) */}
       <section className="familia-lp-secao">
@@ -206,6 +224,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
         </div>
         <Paragrafos textos={COMPARATIVO.paragrafos} />
       </section>
+      {botaoEntreSecoes}
 
       {/* A14 */}
       <div className="familia-lp-secao">

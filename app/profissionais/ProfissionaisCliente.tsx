@@ -23,7 +23,8 @@ import { carregarImagem } from "@/lib/carregar-imagem";
 import { embaralharComSeed } from "@/lib/embaralhar";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
-import { H1_PSICOLOGOS, H1_PSIQUIATRAS, TITULO_PSICOLOGOS, TITULO_PSIQUIATRAS } from "@/lib/profissionais/como-funciona";
+import { BarraVerProfissionais } from "@/components/profissionais/BarraVerProfissionais";
+import { ID_LISTA_PROFISSIONAIS, H1_PSICOLOGOS, H1_PSIQUIATRAS, TITULO_PSICOLOGOS, TITULO_PSIQUIATRAS } from "@/lib/profissionais/como-funciona";
 
 type ProfissionaisClienteProps = {
   profissionais: ProfissionalCadastrado[];
@@ -125,43 +126,47 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
         onSelecionarEspecialidade={trocarEspecialidade}
       />
 
-      <div className="profissionais-cabecalho">
-        <CardHeader as="h1" title={especialidadeSelecionada === "psiquiatra" ? H1_PSIQUIATRAS : H1_PSICOLOGOS} />
-        <FiltroEspecialidade opcoes={OPCOES_ESPECIALIDADE} selecionada={especialidadeSelecionada} onChange={selecionarEspecialidade} />
-        <ValorSessaoPsicologos especialidade={especialidadeSelecionada} />
-      </div>
-
-      {profissionaisFiltrados.length === 0 ? (
-        <ContainerConteudo id="profissionais-sem-resultado">
-          <CardProfissionaisCompleto estado="in-construction" />
-        </ContainerConteudo>
-      ) : !fotosProntas ? (
-        <>
-          <div className="profissionais-grid">
-            {profissionaisFiltrados.map((profissional) => (
-              <CardProfissionalSkeleton key={profissional.id} />
-            ))}
-          </div>
-          {/* Enquanto o skeleton aparece, os cards de verdade (em ordem alfabética, sem o sorteio da
-              sessão) ficam no HTML fora da tela, pros robôs que não rodam JavaScript. Quem usa a tela
-              e o leitor de tela não vê nem alcança: aria-hidden e inert. Some quando os cards entram. */}
-          <div className="profissionais-grid figma-oculto-visual" aria-hidden="true" inert>
-            {profissionaisFiltrados.map((profissional) => (
-              <CardProfissionaisCompleto profissional={profissional} anoAtual={anoAtual} key={profissional.id} />
-            ))}
-          </div>
-        </>
-      ) : (
-        <div className="profissionais-grid">
-          {profissionaisFiltrados.map((profissional, index) => (
-            <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} anoAtual={anoAtual} key={profissional.id} />
-          ))}
+      <div id={ID_LISTA_PROFISSIONAIS}>
+        <div className="profissionais-cabecalho">
+          <CardHeader as="h1" title={especialidadeSelecionada === "psiquiatra" ? H1_PSIQUIATRAS : H1_PSICOLOGOS} />
+          <FiltroEspecialidade opcoes={OPCOES_ESPECIALIDADE} selecionada={especialidadeSelecionada} onChange={selecionarEspecialidade} />
+          <ValorSessaoPsicologos especialidade={especialidadeSelecionada} />
         </div>
-      )}
+
+        {profissionaisFiltrados.length === 0 ? (
+          <ContainerConteudo id="profissionais-sem-resultado">
+            <CardProfissionaisCompleto estado="in-construction" />
+          </ContainerConteudo>
+        ) : !fotosProntas ? (
+          <>
+            <div className="profissionais-grid">
+              {profissionaisFiltrados.map((profissional) => (
+                <CardProfissionalSkeleton key={profissional.id} />
+              ))}
+            </div>
+            {/* Enquanto o skeleton aparece, os cards de verdade (em ordem alfabética, sem o sorteio da
+                sessão) ficam no HTML fora da tela, pros robôs que não rodam JavaScript. Quem usa a tela
+                e o leitor de tela não vê nem alcança: aria-hidden e inert. Some quando os cards entram. */}
+            <div className="profissionais-grid figma-oculto-visual" aria-hidden="true" inert>
+              {profissionaisFiltrados.map((profissional) => (
+                <CardProfissionaisCompleto profissional={profissional} anoAtual={anoAtual} key={profissional.id} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="profissionais-grid">
+            {profissionaisFiltrados.map((profissional, index) => (
+              <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} anoAtual={anoAtual} key={profissional.id} />
+            ))}
+          </div>
+        )}
+      </div>
 
       {secoes[especialidadeSelecionada]}
 
       <Footer />
+
+      <BarraVerProfissionais especialidade={especialidadeSelecionada} />
     </main>
   );
 }

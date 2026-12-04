@@ -23,6 +23,8 @@ export const H1_PSIQUIATRAS = "Médicos e psiquiatras que podem ajudar";
 
 export const LINK_VER_PSICOLOGOS: Link = { rotulo: "Ver psicólogos", href: "/profissionais" };
 export const LINK_VER_PSIQUIATRAS: Link = { rotulo: "Ver psiquiatras", href: "/profissionais/psiquiatras" };
+// Topo da lista em /profissionais: destino dos botões "Ver psicólogos" e "Ver psiquiatras" da própria tela.
+export const ID_LISTA_PROFISSIONAIS = "lista-profissionais";
 export const LINK_CONHECER_FOLEGO: Link = { rotulo: "Conhecer o Fôlego", href: "/familia" };
 export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas", href: "/redes-de-apoio?tipo=publicas" };
 
