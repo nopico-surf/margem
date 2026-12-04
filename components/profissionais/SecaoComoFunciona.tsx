@@ -3,37 +3,36 @@ import { CardHomeHeader } from "@/components/app/CardHomeHeader";
 import { CardsLp } from "@/components/bem-vindo/CardsLp";
 import { ActionRow } from "@/components/conversa/ActionRow";
 import { CardHeader } from "@/components/conversa/CardHeader";
-import { BlocoComImagem } from "@/components/familia/BlocoComImagem";
 import { IconeAgendarWhatsapp } from "@/components/icons";
 import { GlifoFactCheck, GlifoForum, GlifoPsychology } from "@/components/icons/glifos";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
 import {
-  ALEM_DO_USO,
+  alemDoUsoPara,
   ANTES_DA_PRIMEIRA_SESSAO,
+  antesDaPrimeiraSessaoPara,
   CANNABIS,
-  COMO_FUNCIONA,
+  comoFuncionaPara,
   COMPARATIVO,
-  FONTES,
-  FUNCIONA,
+  faqPara,
+  fontesPara,
+  funcionaPara,
   NEM_TUDO_E_DOENCA,
-  PRIVACIDADE,
-  SEM_JULGAMENTO,
-  SEM_PAGAR,
   SE_CONHECER,
-  SUBTITULO_NA_PSICOLOGIA,
-  SUBTITULO_NA_PSIQUIATRIA,
   TITULO_FONTES,
   VALOR,
+  valorPara,
+  type Especialidade,
   type ItemTexto,
   type Link,
 } from "@/lib/profissionais/como-funciona";
 import { FaqProfissionais } from "./FaqProfissionais";
 
 // "Como funciona" abaixo da lista em /profissionais e /profissionais/psiquiatras. Componente de
-// servidor, pra o texto sair inteiro no HTML. Blocos A1 a A14 de docs/profissionais/como-funciona-conteudo.md,
-// no ritmo da LP do Fôlego. Os textos moram em lib/profissionais/como-funciona.ts.
+// servidor, pra o texto sair inteiro no HTML. Blocos de docs/profissionais/como-funciona-conteudo.md,
+// recortados por especialidade. Escondidos por enquanto (04/12/2026): "Sem julgamento", "Sua privacidade"
+// e "Se agora nem R$ 60 cabe" (seguem no arquivo de dados). Os textos moram em lib/profissionais/como-funciona.ts.
 
 // Mesma cor dos ícones dos cards de caminho da home. O do WhatsApp não recebe cor por propriedade: a
 // dele vem do CSS (.profissionais-como-funciona .pathway-icon).
@@ -89,52 +88,55 @@ function ListaComNome({ itens }: { itens: ItemTexto[] }) {
   );
 }
 
-export function SecaoComoFunciona() {
+export function SecaoComoFunciona({ especialidade }: { especialidade: Especialidade }) {
+  const psicologia = especialidade === "psicologo";
+  const como = comoFuncionaPara(especialidade);
+  const funciona = funcionaPara(especialidade);
+  const alemDoUso = alemDoUsoPara(especialidade);
+
   return (
     <section id="como-funciona" className="profissionais-como-funciona">
       {/* A1 */}
-      <section className="familia-lp-faixa-verde">
-        <div className="familia-lp-secao">
-          <div className="familia-lp-modulos-cabecalho">
-            <p className="text-small-regular profissionais-como-claro">{COMO_FUNCIONA.rotulo}</p>
-            <h2 className="home-secao-titulo">{COMO_FUNCIONA.titulo}</h2>
-          </div>
-          <p className="text-medium-regular profissionais-como-claro">{COMO_FUNCIONA.texto}</p>
-          <ActionRow className="pathway-list">
-            {COMO_FUNCIONA.passos.map((passo, indice) => (
-              <CardHomeHeader
-                key={passo.titulo}
-                titulo={passo.titulo}
-                descricao={passo.texto}
-                icone={ICONES_DOS_PASSOS[indice]}
-                acao={null}
-              />
-            ))}
-          </ActionRow>
-          <Botoes botoes={COMO_FUNCIONA.botoes} />
-        </div>
+      <section className="familia-lp-secao">
+        <p className="text-small-regular">{como.rotulo}</p>
+        <h2 className="home-secao-titulo">{como.titulo}</h2>
+        <p className="text-medium-regular">{como.texto}</p>
+        <ActionRow className="pathway-list">
+          {como.passos.map((passo, indice) => (
+            <CardHomeHeader
+              key={passo.titulo}
+              titulo={passo.titulo}
+              descricao={passo.texto}
+              icone={ICONES_DOS_PASSOS[indice]}
+              acao={null}
+            />
+          ))}
+        </ActionRow>
+        <Botoes botoes={como.botoes} />
       </section>
+
+      {/* A13 */}
+      <FaqProfissionais grupos={faqPara(especialidade)} />
 
       {/* A2 */}
       <section className="familia-lp-secao">
         <h2 className="home-secao-titulo">{VALOR.titulo}</h2>
         <p className="text-large">{VALOR.itens.join(" · ")}</p>
         <Accordion titulo={VALOR.rotuloLink}>
-          <Paragrafos textos={VALOR.painel.paragrafos} />
+          <Paragrafos textos={valorPara(especialidade)} />
         </Accordion>
       </section>
 
       {/* A3 */}
       <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{FUNCIONA.titulo}</h2>
-        <p className="text-medium-regular">{FUNCIONA.texto}</p>
+        <h2 className="home-secao-titulo">{funciona.titulo}</h2>
+        <p className="text-medium-regular">{funciona.texto}</p>
         <div className="familia-lp-grade">
-          {FUNCIONA.cards.map((card) => (
+          {funciona.cards.map((card) => (
             <article key={card.titulo} className="profissionais-como-card">
               <h3 className="header-small">{card.titulo}</h3>
               {/* O card-header "cartao" respeita as quebras de linha, então os parágrafos vão juntos. */}
-              <CardHeader variante="cartao" title={SUBTITULO_NA_PSICOLOGIA} description={card.psicologia.join("\n\n")} />
-              <CardHeader variante="cartao" title={SUBTITULO_NA_PSIQUIATRIA} description={card.psiquiatria.join("\n\n")} />
+              <CardHeader variante="cartao" title={funciona.subtitulo} description={card.paragrafos.join("\n\n")} />
               {card.link && (
                 <div className="familia-exercicio-acoes">
                   <Button variante="transparent" href={card.link.href}>
@@ -169,78 +171,62 @@ export function SecaoComoFunciona() {
       </section>
 
       {/* A5 */}
-      <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{CANNABIS.titulo}</h2>
-        <p className="text-medium-regular">{CANNABIS.texto}</p>
-        <GradeDeCards cards={[...CANNABIS.cards, ...CANNABIS.complementos]} />
-        <p className="text-medium-regular">{CANNABIS.fecho}</p>
-      </section>
+      {!psicologia && (
+        <section className="familia-lp-secao">
+          <h2 className="home-secao-titulo">{CANNABIS.titulo}</h2>
+          <p className="text-medium-regular">{CANNABIS.texto}</p>
+          <GradeDeCards cards={[...CANNABIS.cards, ...CANNABIS.complementos]} />
+          <p className="text-medium-regular">{CANNABIS.fecho}</p>
+        </section>
+      )}
 
       {/* A6 */}
       <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{ALEM_DO_USO.titulo}</h2>
-        <Paragrafos textos={ALEM_DO_USO.paragrafos} />
-        <GradeDeCards cards={ALEM_DO_USO.cards} />
+        <h2 className="home-secao-titulo">{alemDoUso.titulo}</h2>
+        <Paragrafos textos={alemDoUso.paragrafos} />
+        <GradeDeCards cards={alemDoUso.cards} />
       </section>
 
-      {/* A7 */}
-      <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{NEM_TUDO_E_DOENCA.titulo}</h2>
-        <p className="text-medium-regular">{NEM_TUDO_E_DOENCA.texto}</p>
-        <ListaComNome itens={NEM_TUDO_E_DOENCA.itens} />
-        <Paragrafos textos={NEM_TUDO_E_DOENCA.paragrafos} />
-      </section>
+      {/* A7 e A8, sobre terapia */}
+      {psicologia && (
+        <>
+          <section className="familia-lp-secao">
+            <h2 className="home-secao-titulo">{NEM_TUDO_E_DOENCA.titulo}</h2>
+            <p className="text-medium-regular">{NEM_TUDO_E_DOENCA.texto}</p>
+            <ListaComNome itens={NEM_TUDO_E_DOENCA.itens} />
+            <Paragrafos
+              textos={NEM_TUDO_E_DOENCA.paragrafos.map((texto) =>
+                texto.replace("o psicólogo ou o psiquiatra ajudam", "o psicólogo ajuda"),
+              )}
+            />
+          </section>
 
-      {/* A8 */}
-      <section className="familia-lp-aprender">
-        <Marquee frases={SE_CONHECER.faixa} />
-        <div className="familia-lp-secao">
-          <h2 className="home-secao-titulo">{SE_CONHECER.titulo}</h2>
-          <p className="text-medium-regular">{SE_CONHECER.texto}</p>
-          <GradeDeCards cards={SE_CONHECER.cards} />
-        </div>
-      </section>
-
-      {/* A9 e A10 */}
-      <section className="familia-lp-secao familia-lp-grade familia-lp-grade-2">
-        <BlocoComImagem variante="bloco">
-          <CardHeader title={SEM_JULGAMENTO.titulo} description={SEM_JULGAMENTO.texto} />
-        </BlocoComImagem>
-        <BlocoComImagem variante="bloco">
-          <CardHeader title={PRIVACIDADE.titulo} description={PRIVACIDADE.texto} />
-        </BlocoComImagem>
-        <Botoes botoes={PRIVACIDADE.botoes} />
-      </section>
-
-      {/* A11 */}
-      <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">{SEM_PAGAR.titulo}</h2>
-        <ListaComNome itens={SEM_PAGAR.itens} />
-        <div className="familia-exercicio-acoes">
-          <Button variante="transparent" href={SEM_PAGAR.link.href}>
-            {SEM_PAGAR.link.rotulo}
-          </Button>
-        </div>
-      </section>
+          <section className="familia-lp-aprender">
+            <Marquee frases={SE_CONHECER.faixa} />
+            <div className="familia-lp-secao">
+              <h2 className="home-secao-titulo">{SE_CONHECER.titulo}</h2>
+              <p className="text-medium-regular">{SE_CONHECER.texto}</p>
+              <GradeDeCards cards={SE_CONHECER.cards} />
+            </div>
+          </section>
+        </>
+      )}
 
       {/* A12 */}
       <section className="familia-lp-secao">
         <h2 className="home-secao-titulo">{ANTES_DA_PRIMEIRA_SESSAO.titulo}</h2>
         <ul className="profissionais-como-lista text-medium-regular">
-          {ANTES_DA_PRIMEIRA_SESSAO.itens.map((item) => (
+          {antesDaPrimeiraSessaoPara(especialidade).map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </section>
 
-      {/* A13 */}
-      <FaqProfissionais />
-
       {/* A14 */}
       <div className="familia-lp-secao">
         <Accordion titulo={TITULO_FONTES}>
           <ol className="profissionais-como-lista text-small-regular">
-            {FONTES.map((fonte) => (
+            {fontesPara(especialidade).map((fonte) => (
               <li key={fonte.url}>
                 <a href={fonte.url} target="_blank" rel="noopener noreferrer">
                   {fonte.rotulo}

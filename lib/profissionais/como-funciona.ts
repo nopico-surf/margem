@@ -25,10 +25,6 @@ export const LINK_VER_PSICOLOGOS: Link = { rotulo: "Ver psicólogos", href: "/pr
 export const LINK_VER_PSIQUIATRAS: Link = { rotulo: "Ver psiquiatras", href: "/profissionais/psiquiatras" };
 export const LINK_CONHECER_FOLEGO: Link = { rotulo: "Conhecer o Fôlego", href: "/familia" };
 export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas", href: "/redes-de-apoio?tipo=publicas" };
-export const LINK_COMO_FUNCIONA: Link = {
-  rotulo: "Entender como funciona o atendimento",
-  href: "/profissionais#como-funciona",
-};
 
 // A1
 
@@ -85,7 +81,7 @@ export const VALOR: {
       "Todo profissional da Margem atende com valor social. Você escolhe quanto pagar dentro da faixa e não precisa explicar o motivo pra ninguém.",
       "O valor não muda nada no atendimento. Quem paga o mínimo e quem paga o máximo recebe o mesmo tempo, a mesma atenção e o mesmo sigilo. Ninguém é atendido com pressa porque pagou menos.",
       "Na psicologia, cada sessão tem 50 minutos. Na psiquiatria, a consulta dura de 30 a 50 minutos, em média. O que define a duração é o que a consulta pede, nunca o valor que você escolheu. Os retornos da psiquiatria também são pagos, dentro da mesma faixa.",
-      "O pagamento é por Pix ou boleto, conforme o profissional, e alguns aceitam convênio. Você combina tudo na hora de agendar.",
+      "O pagamento é por Pix ou cartão, conforme o profissional, e alguns aceitam convênio. Você combina tudo na hora de agendar.",
       "A faixa existe porque dinheiro não deveria decidir quem recebe cuidado. Escolha o que cabe no seu mês de hoje.",
     ],
   },
@@ -433,7 +429,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
       { pergunta: "Preciso comprovar renda?", resposta: "Não. Você escolhe o valor e não precisa justificar." },
       {
         pergunta: "Como eu pago?",
-        resposta: "Por Pix ou boleto, conforme o profissional. Você combina a forma de pagamento na hora de agendar.",
+        resposta: "Por Pix ou cartão, dependendo do profissional. Você combina a forma de pagamento na hora de agendar.",
       },
       {
         pergunta: "Aceita convênio?",
@@ -487,7 +483,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
     ],
   },
   {
-    titulo: "Sobre quem está perto",
+    titulo: "Se você está por perto de quem usa",
     perguntas: [
       {
         pergunta: "Posso fazer terapia por causa do uso de outra pessoa?",
@@ -627,8 +623,8 @@ export function passosComProfissional(nome: string, especialidade: Especialidade
     {
       titulo: "4. Você escolhe o valor",
       texto: psicologo
-        ? "De R$ 60 a R$ 200, sem justificar. O tempo não muda com o valor. Pagamento por Pix ou boleto, combinado no agendamento."
-        : "De R$ 110 a R$ 290, sem justificar, retornos incluídos. O tempo não muda com o valor. Pagamento por Pix ou boleto, combinado no agendamento.",
+        ? "De R$ 60 a R$ 200, sem justificar. O tempo não muda com o valor."
+        : "De R$ 110 a R$ 290, sem justificar, retornos incluídos. O tempo não muda com o valor.",
     },
   ];
 }
@@ -639,4 +635,130 @@ export function papelDoProfissional(nome: string, especialidade: Especialidade):
   return especialidade === "psicologo"
     ? `Psicólogos não receitam remédio. Se fizer sentido, ${nome} pode sugerir uma avaliação com um psiquiatra da Margem.`
     : `${nome} pode avaliar, fazer diagnóstico e, se fizer sentido, receitar, inclusive remédio controlado, com receita digital. Remédio não é obrigatório: a decisão é conversada com você.`;
+}
+
+// Versão por especialidade (ajuste do fundador, 04/12/2026): o que é de psiquiatria aparece só em
+// psiquiatria e o que é de psicologia só em psicologia. Nos textos que misturam as duas, a frase da
+// outra sai, sem reescrever o resto. O comparativo (A4) é igual nas duas.
+
+// Troca um trecho e quebra o build se o trecho mudar, pra o recorte não falhar calado.
+function trocar(texto: string, trecho: string, por = ""): string {
+  if (!texto.includes(trecho)) throw new Error(`Trecho não encontrado: ${trecho}`);
+  return texto.replace(trecho, por).trim();
+}
+
+export function comoFuncionaPara(especialidade: Especialidade) {
+  const psi = especialidade === "psicologo";
+  const [escolher, whatsapp, sessao, valor] = COMO_FUNCIONA.passos;
+  return {
+    ...COMO_FUNCIONA,
+    texto: trocar(COMO_FUNCIONA.texto, "Psicólogos e psiquiatras", psi ? "Psicólogos" : "Psiquiatras"),
+    passos: [
+      escolher,
+      whatsapp,
+      sessao,
+      {
+        ...valor,
+        texto: trocar(valor.texto, psi ? "Psiquiatria de R$ 110 a R$ 290. " : "Psicologia de R$ 60 a R$ 200. "),
+      },
+    ],
+    botoes: [psi ? LINK_VER_PSICOLOGOS : LINK_VER_PSIQUIATRAS],
+  };
+}
+
+export function valorPara(especialidade: Especialidade): string[] {
+  const [faixa, igual, duracao, pagamento, motivo] = VALOR.painel.paragrafos;
+  const corte = duracao.indexOf("Na psiquiatria");
+  const daEspecialidade =
+    especialidade === "psicologo"
+      ? duracao.slice(0, corte).trim()
+      : duracao.slice(corte);
+  return [faixa, igual, daEspecialidade, pagamento, motivo];
+}
+
+export function funcionaPara(especialidade: Especialidade) {
+  const psi = especialidade === "psicologo";
+  return {
+    titulo: trocar(FUNCIONA.titulo, "Terapia e psiquiatria funcionam", psi ? "Terapia funciona" : "Psiquiatria funciona"),
+    texto: trocar(FUNCIONA.texto, "Funcionam,", "Funciona,"),
+    subtitulo: psi ? SUBTITULO_NA_PSICOLOGIA : SUBTITULO_NA_PSIQUIATRIA,
+    cards: FUNCIONA.cards.map((card) => ({
+      titulo: card.titulo,
+      paragrafos: psi ? card.psicologia : card.psiquiatria,
+      link: card.link,
+    })),
+  };
+}
+
+export function alemDoUsoPara(especialidade: Especialidade) {
+  // Frases que saem de cada card quando a aba é a outra.
+  const fora: Record<string, string> =
+    especialidade === "psicologo"
+      ? {
+          Ansiedade: " O psiquiatra avalia se um remédio ajuda.",
+          TDAH: " O diagnóstico é médico, e a terapia ajuda a montar uma rotina que funcione.",
+          "Transtorno bipolar": " Aqui o psiquiatra é peça central, porque o tratamento costuma envolver remédio.",
+        }
+      : {
+          Ansiedade: " A terapia ensina a baixar o volume do alarme.",
+          TDAH: ", e a terapia ajuda a montar uma rotina que funcione",
+          "Transtorno bipolar": " A terapia ajuda a reconhecer os sinais de cada fase.",
+        };
+  const volta: Record<string, string> =
+    especialidade === "psicologo" ? { TDAH: " A terapia ajuda a montar uma rotina que funcione." } : {};
+  return {
+    ...ALEM_DO_USO,
+    cards: ALEM_DO_USO.cards.map((card) =>
+      fora[card.titulo]
+        ? { ...card, texto: trocar(card.texto, fora[card.titulo]) + (volta[card.titulo] ?? "") }
+        : card,
+    ),
+  };
+}
+
+export function antesDaPrimeiraSessaoPara(especialidade: Especialidade): string[] {
+  if (especialidade === "psiquiatra") return ANTES_DA_PRIMEIRA_SESSAO.itens;
+  return ANTES_DA_PRIMEIRA_SESSAO.itens.map((item) => item.replace(" Na psiquiatria, isso faz diferença.", ""));
+}
+
+const GRUPOS_SO_DA_PSIQUIATRIA = ["Sobre psiquiatria", "Sobre cannabis medicinal"];
+const SO_DA_PSIQUIATRIA = ["O retorno da psiquiatria é pago?"];
+const SO_DA_PSICOLOGIA = ["Terapia online funciona tão bem quanto a presencial?", "Posso fazer terapia por causa do uso de outra pessoa?"];
+
+function respostaPara(item: Pergunta, especialidade: Especialidade): string {
+  const psi = especialidade === "psicologo";
+  if (item.pergunta === "Terapia online funciona tão bem quanto a presencial?") {
+    return trocar(item.resposta, " e, na medicina, pelas regras de telemedicina do Conselho Federal de Medicina");
+  }
+  if (item.pergunta === "De quanto em quanto tempo são as sessões?") {
+    return trocar(
+      item.resposta,
+      psi ? " Na psiquiatria, as consultas são mais espaçadas." : "Na psicologia, o mais comum é uma vez por semana. ",
+    );
+  }
+  return item.resposta;
+}
+
+// Sem especialidade (assistente social), vale o FAQ inteiro. `semPagamento` é o perfil, que por
+// enquanto não fala de forma de pagamento.
+export function faqPara(especialidade: Especialidade | null, { semPagamento = false } = {}): GrupoFaq[] {
+  return GRUPOS_FAQ.filter((grupo) => especialidade !== "psicologo" || !GRUPOS_SO_DA_PSIQUIATRIA.includes(grupo.titulo)).map(
+    (grupo) => ({
+      titulo: grupo.titulo,
+      perguntas: grupo.perguntas
+        .filter((item) => !(semPagamento && item.pergunta === "Como eu pago?"))
+        .filter((item) => !(especialidade === "psicologo" && SO_DA_PSIQUIATRIA.includes(item.pergunta)))
+        .filter((item) => !(especialidade === "psiquiatra" && SO_DA_PSICOLOGIA.includes(item.pergunta)))
+        .map((item) => (especialidade ? { ...item, resposta: respostaPara(item, especialidade) } : item)),
+    }),
+  );
+}
+
+// Fontes que sustentam só texto de uma das duas, pelo começo do rótulo.
+const FONTES_DA_PSIQUIATRIA = ["Remédio", "Receita digital", "Cannabis", "Canabidiol", "Potência do THC", "Regras atuais da cannabis"];
+const FONTES_DA_PSICOLOGIA = ["Terapia", "CRAFT", "Regulação emocional", "Atendimento psicológico"];
+
+export function fontesPara(especialidade: Especialidade): Fonte[] {
+  const fora = especialidade === "psicologo" ? FONTES_DA_PSIQUIATRIA : FONTES_DA_PSICOLOGIA;
+  return FONTES.filter((fonte) => !fora.some((comeco) => fonte.rotulo.startsWith(comeco)));
 }

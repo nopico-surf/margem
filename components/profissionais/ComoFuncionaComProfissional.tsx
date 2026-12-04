@@ -1,8 +1,7 @@
 import { CardHomeHeader } from "@/components/app/CardHomeHeader";
 import { ActionRow } from "@/components/conversa/ActionRow";
-import { Button } from "@/components/ui/Button";
 import {
-  LINK_COMO_FUNCIONA,
+  faqPara,
   papelDoProfissional,
   passosComProfissional,
   tituloComoFuncionaCom,
@@ -37,14 +36,9 @@ export function ComoFuncionaComProfissional({ profissional }: { profissional: Pr
             ))}
           </ActionRow>
           <p className="text-medium-regular">{papelDoProfissional(nome, variante)}</p>
-          <div className="familia-exercicio-acoes">
-            <Button variante="transparent" href={LINK_COMO_FUNCIONA.href}>
-              {LINK_COMO_FUNCIONA.rotulo}
-            </Button>
-          </div>
         </section>
       )}
-      <FaqProfissionais />
+      <FaqProfissionais grupos={faqPara(variante, { semPagamento: true })} />
     </div>
   );
 }

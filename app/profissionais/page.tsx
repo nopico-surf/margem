@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProfissionaisPagina } from "./ProfissionaisPagina";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
-import { DESCRICAO_PSICOLOGOS as DESCRICAO, GRUPOS_FAQ, TITULO_PSICOLOGOS as TITULO } from "@/lib/profissionais/como-funciona";
+import { DESCRICAO_PSICOLOGOS as DESCRICAO, faqPara, TITULO_PSICOLOGOS as TITULO } from "@/lib/profissionais/como-funciona";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const JSON_LD_FAQ = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: GRUPOS_FAQ.flatMap((grupo) => grupo.perguntas).map(({ pergunta, resposta }) => ({
+  mainEntity: faqPara("psicologo").flatMap((grupo) => grupo.perguntas).map(({ pergunta, resposta }) => ({
     "@type": "Question",
     name: pergunta,
     acceptedAnswer: { "@type": "Answer", text: resposta },

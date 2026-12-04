@@ -40,6 +40,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Marquee } from "@/components/ui/Marquee";
 import { SecaoComoFunciona } from "@/components/profissionais/SecaoComoFunciona";
 import { FaqProfissionais } from "@/components/profissionais/FaqProfissionais";
+import { faqPara } from "@/lib/profissionais/como-funciona";
 import { ComoFuncionaComProfissional } from "@/components/profissionais/ComoFuncionaComProfissional";
 import "./galeria.css";
 
@@ -609,8 +610,9 @@ export default async function GaleriaDeComponentes() {
           Composição de 03/12/2026, só com componentes que já estão aqui: a seção completa de /profissionais, o FAQ sozinho e a versão da página do profissional (psicologia e psiquiatria; para assistente
           social ela é só o FAQ).
         </p>
-        <SecaoComoFunciona />
-        <FaqProfissionais />
+        <SecaoComoFunciona especialidade="psicologo" />
+        <SecaoComoFunciona especialidade="psiquiatra" />
+        <FaqProfissionais grupos={faqPara(null)} />
         <ComoFuncionaComProfissional profissional={profissionalMock(0)} />
         <ComoFuncionaComProfissional profissional={{ ...profissionalMock(1), especialidade: "psiquiatra" }} />
       </section>

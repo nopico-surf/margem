@@ -1,14 +1,14 @@
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
-import { GRUPOS_FAQ, TITULO_FAQ } from "@/lib/profissionais/como-funciona";
+import { TITULO_FAQ, type GrupoFaq } from "@/lib/profissionais/como-funciona";
 
 // FAQ dos profissionais, no mesmo desenho do FAQ da LP do Fôlego. As respostas ficam no HTML porque o
 // Accordion é um <details>.
-export function FaqProfissionais() {
+export function FaqProfissionais({ grupos }: { grupos: GrupoFaq[] }) {
   return (
     <section className="familia-lp-secao">
       <h2 className="home-secao-titulo">{TITULO_FAQ}</h2>
-      {GRUPOS_FAQ.map((grupo) => (
+      {grupos.map((grupo) => (
         <div key={grupo.titulo} className="familia-lp-faq">
           <h3 className="header-small familia-lp-faq-subtitulo">{grupo.titulo}</h3>
           {grupo.perguntas.map((item) => (

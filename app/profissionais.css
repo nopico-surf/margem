@@ -68,11 +68,6 @@
   margin-bottom: calc(var(--spacing-8) - var(--spacing-12));
 }
 
-/* Texto solto sobre a faixa verde. */
-.profissionais-como-funciona .profissionais-como-claro {
-  color: var(--colors-neutral-0);
-}
-
 .profissionais-como-funciona .pathway-icon {
   color: var(--colors-brand-primary-700);
 }

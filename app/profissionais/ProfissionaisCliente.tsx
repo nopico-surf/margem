@@ -29,11 +29,11 @@ type ProfissionaisClienteProps = {
   profissionais: ProfissionalCadastrado[];
   especialidadeInicial: Especialidade;
   anoAtual: number;
-  // Conteúdo pronto do servidor (a seção "Como funciona"), entre a lista e o rodapé.
-  children?: ReactNode;
+  // A seção "Como funciona" de cada aba, pronta do servidor, entre a lista e o rodapé.
+  secoes: Record<Especialidade, ReactNode>;
 };
 
-export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoAtual, children }: ProfissionaisClienteProps) {
+export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoAtual, secoes }: ProfissionaisClienteProps) {
   // A especialidade continua morando na URL, mas lida depois da hidratação, não com useSearchParams:
   // o hook suspende a árvore do cliente e o HTML que chega a quem não roda JavaScript (robô de IA)
   // fica sem a lista. O primeiro quadro usa a aba da rota, que já vem certa nos dois links do menu.
@@ -159,7 +159,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
         </div>
       )}
 
-      {children}
+      {secoes[especialidadeSelecionada]}
 
       <Footer />
     </main>
