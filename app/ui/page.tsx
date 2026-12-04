@@ -38,6 +38,9 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { DiasDaMetaGaleria, EscalaNotaGaleria } from "./EscalaGaleria";
 import { Accordion } from "@/components/ui/Accordion";
 import { Marquee } from "@/components/ui/Marquee";
+import { SecaoComoFunciona } from "@/components/profissionais/SecaoComoFunciona";
+import { FaqProfissionais } from "@/components/profissionais/FaqProfissionais";
+import { ComoFuncionaComProfissional } from "@/components/profissionais/ComoFuncionaComProfissional";
 import "./galeria.css";
 
 // Mock só pra galeria: nomes e tags iguais ao placeholder do Figma (node 654:4134), repetidos com
@@ -598,6 +601,18 @@ export default async function GaleriaDeComponentes() {
           <DiasDaMeta dias={["seg", "ter", "qui", "sab"]} diasFeitos={["2026-11-09"]} semanaInicio="2026-11-09" hoje="2026-11-11" />
           <DiasDaMetaGaleria />
         </div>
+      </section>
+
+      <section className="galeria-secao">
+        <h2 className="header-medium">Como funciona dos profissionais</h2>
+        <p className="text-small-regular galeria-nota">
+          Composição de 03/12/2026, só com componentes que já estão aqui: a seção completa de /profissionais, o FAQ sozinho e a versão da página do profissional (psicologia e psiquiatria; para assistente
+          social ela é só o FAQ).
+        </p>
+        <SecaoComoFunciona />
+        <FaqProfissionais />
+        <ComoFuncionaComProfissional profissional={profissionalMock(0)} />
+        <ComoFuncionaComProfissional profissional={{ ...profissionalMock(1), especialidade: "psiquiatra" }} />
       </section>
 
       <section className="galeria-secao">

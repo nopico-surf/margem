@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProfissionalDetalhe } from "./ProfissionalDetalhe";
+import { ComoFuncionaComProfissional } from "@/components/profissionais/ComoFuncionaComProfissional";
 import { buscarProfissionalPorSlug, buscarTodosProfissionaisAtivos, type ProfissionalCadastrado } from "@/lib/supabase";
 import { anoAtualCacheado } from "@/lib/ano-atual";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
@@ -105,7 +106,9 @@ export default async function ProfissionalPage({ params }: Props) {
         profissional={profissional}
         rota={`/profissionais/${slug}`}
         anoAtual={await anoAtualCacheado()}
-      />
+      >
+        <ComoFuncionaComProfissional profissional={profissional} />
+      </ProfissionalDetalhe>
     </>
   );
 }

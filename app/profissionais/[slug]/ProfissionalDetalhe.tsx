@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
@@ -71,9 +71,9 @@ function gradienteDoTopo(foto: HTMLImageElement, menu: HTMLElement): string | nu
   }
 }
 
-type ProfissionalDetalheProps = { profissional: ProfissionalCadastrado; rota: string; anoAtual: number };
+type ProfissionalDetalheProps = { profissional: ProfissionalCadastrado; rota: string; anoAtual: number; children?: ReactNode };
 
-export function ProfissionalDetalhe({ profissional, rota, anoAtual }: ProfissionalDetalheProps) {
+export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: ProfissionalDetalheProps) {
   const router = useRouter();
   const paginaRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -209,6 +209,8 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual }: Profission
             <CardFormacoes formacoes={formacoes} />
           </div>
         )}
+
+        {children}
       </div>
 
       <Footer />

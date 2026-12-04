@@ -11,15 +11,20 @@ export const OPCOES_ESPECIALIDADE: OpcaoDoFiltro<Especialidade>[] = [
   { valor: "psiquiatra", rotulo: "Médicos e psiquiatras" },
 ];
 
-// Na URL a aba de psiquiatras aparece como o rótulo dela, "Médicos/Psiquiatras". O valor de dentro
-// continua `psiquiatra`, que é o do banco. `?especialidade=psiquiatra` segue valendo pros links antigos.
+// Link antigo da aba de psiquiatras: `?especialidade=medicos-psiquiatras` (ou `psiquiatra`). Desde
+// 03/12/2026 cada aba tem endereço próprio, e o valor na query só é lido pra abrir link antigo.
 const VALOR_NA_URL: Record<Especialidade, string> = {
   psicologo: "psicologo",
   psiquiatra: "medicos-psiquiatras",
 };
 
+const CAMINHO_DA_ESPECIALIDADE: Record<Especialidade, string> = {
+  psicologo: "/profissionais",
+  psiquiatra: "/profissionais/psiquiatras",
+};
+
 export function urlDaEspecialidade(especialidade: Especialidade) {
-  return `/profissionais?especialidade=${VALOR_NA_URL[especialidade]}`;
+  return CAMINHO_DA_ESPECIALIDADE[especialidade];
 }
 
 export function especialidadeDaUrl(valor: string | null): Especialidade {

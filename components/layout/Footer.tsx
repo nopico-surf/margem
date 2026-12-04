@@ -70,7 +70,7 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
                 <a className="app-footer-item" href="/profissionais">
                   <span>Psicólogos</span>
                 </a>
-                <a className="app-footer-item" href="/profissionais?especialidade=medicos-psiquiatras">
+                <a className="app-footer-item" href="/profissionais/psiquiatras">
                   <span>Psiquiatras</span>
                 </a>
               </div>

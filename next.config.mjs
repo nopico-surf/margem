@@ -33,21 +33,14 @@ const nextConfig = {
       // Os guias de SEO viraram o blog em 01/11/2026, um dia depois de publicados.
       { source: "/guias", destination: "/blog", permanent: true },
       { source: "/guias/:slug", destination: "/blog/:slug", permanent: true },
+      // A aba de psiquiatras virou página própria em 03/12/2026 (fila como-funciona, T02).
+      {
+        source: "/profissionais",
+        has: [{ type: "query", key: "especialidade", value: "(medicos-psiquiatras|psiquiatra)" }],
+        destination: "/profissionais/psiquiatras",
+        permanent: true,
+      },
     ];
-  },
-  // A /profissionais é HTML estático e não conhece a query: sem isso, o link da aba de psiquiatras
-  // nascia com Psicologos marcado até o JavaScript carregar. A URL que a pessoa vê não muda.
-  // beforeFiles porque a /profissionais existe como página e ganharia de um rewrite comum.
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: "/profissionais",
-          has: [{ type: "query", key: "especialidade", value: "(medicos-psiquiatras|psiquiatra)" }],
-          destination: "/profissionais/aba-psiquiatras",
-        },
-      ],
-    };
   },
   async headers() {
     return [

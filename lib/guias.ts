@@ -10,8 +10,8 @@ export type EspecialidadeGuia = "psicologo" | "psiquiatra";
 // Mesmas URLs de urlDaEspecialidade (components/conversa/FiltroEspecialidade.tsx). Copiadas porque
 // aquele arquivo é "use client" e a função não pode ser chamada no servidor.
 export const URL_PROFISSIONAIS: Record<EspecialidadeGuia, string> = {
-  psicologo: "/profissionais?especialidade=psicologo",
-  psiquiatra: "/profissionais?especialidade=medicos-psiquiatras",
+  psicologo: "/profissionais",
+  psiquiatra: "/profissionais/psiquiatras",
 };
 
 export const TEXTO_VER_TODOS: Record<EspecialidadeGuia, string> = {

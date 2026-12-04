@@ -46,3 +46,112 @@
   gap: var(--spacing-12);
   padding: var(--spacing-16) var(--pagina-padding-lateral) var(--spacing-24);
 }
+
+/* "Como funciona", abaixo da grade (components/profissionais/SecaoComoFunciona). O layout dos blocos
+   vem das classes .familia-lp-* (familia-lp.css). O que lá depende do pai .familia-lp é repetido aqui;
+   a própria .familia-lp não serve porque traz o espaço da barra fixa do Fôlego.
+   O perfil (ComoFuncionaComProfissional) usa a mesma classe. */
+.profissionais-como-funciona {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-48);
+  padding-block: var(--spacing-24) var(--spacing-48);
+}
+
+.profissionais-como-funciona h2,
+.profissionais-como-funciona h3,
+.profissionais-como-funciona p {
+  margin: 0;
+}
+
+.profissionais-como-funciona .familia-lp-faq-subtitulo {
+  margin-bottom: calc(var(--spacing-8) - var(--spacing-12));
+}
+
+/* Texto solto sobre a faixa verde. */
+.profissionais-como-funciona .profissionais-como-claro {
+  color: var(--colors-neutral-0);
+}
+
+.profissionais-como-funciona .pathway-icon {
+  color: var(--colors-brand-primary-700);
+}
+
+/* card-header de "Sem julgamento" e "Sua privacidade": o texto vai inteiro (o padrão corta em 3
+   linhas) e o bloco cresce com ele, em vez de cortar no 4:3. Com overflow visible o aspect-ratio do
+   bloco vira o tamanho mínimo, não o máximo (aqui não há foto pra vazar). A largura fixa impede que a
+   altura do texto alargue o bloco pela mesma proporção. */
+.profissionais-como-funciona .figma-section-heading[data-variante="padrao"] p {
+  display: block;
+  margin-top: var(--spacing-8);
+  -webkit-line-clamp: unset;
+}
+
+.profissionais-como-funciona .bloco-imagem[data-variante="bloco"] {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.profissionais-como-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+/* "Na psicologia" e "Na psiquiatria" ficam um degrau abaixo do título do card. */
+.profissionais-como-card .figma-section-heading[data-variante="cartao"] h2 {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-xl);
+}
+
+.profissionais-como-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding-left: var(--spacing-20);
+}
+
+.profissionais-como-definicoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin: 0;
+}
+
+.profissionais-como-definicoes dd {
+  margin: 0;
+}
+
+/* Na grade de "Sem julgamento / Sua privacidade" os botões ocupam a linha toda. */
+.profissionais-como-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48em) {
+  .profissionais-como-funciona {
+    gap: var(--spacing-64);
+    padding-bottom: var(--spacing-64);
+  }
+
+  /* Os 4 passos dividem a largura, sem rolagem, como na LP do Fôlego. */
+  .profissionais-como-funciona .pathway-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: var(--spacing-24);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    cursor: auto;
+  }
+
+  .profissionais-como-funciona .pathway-card {
+    min-width: 0;
+  }
+}

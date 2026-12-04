@@ -1,12 +1,14 @@
 // O endereço da página do profissional vem do nome que está no banco. Se o nome mudar, o endereço
 // muda junto e o antigo deixa de existir (decisão de 30/09/2026, sem coluna de slug).
 export function slugDoNome(nome: string) {
-  return nome
+  const slug = nome
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+  // /profissionais/psiquiatras é a página da aba de psiquiatras e ganharia do perfil com esse slug.
+  return slug === "psiquiatras" ? "psiquiatras-perfil" : slug;
 }
 
 // Dois nomes que gerem o mesmo slug: o segundo em diante ganha sufixo numérico, na ordem recebida.

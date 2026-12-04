@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { ProfissionaisPagina } from "./ProfissionaisPagina";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
-
-const TITULO = "Profissionais que podem ajudar";
-const DESCRICAO = "Psicólogos e psiquiatras parceiros da Margem, disponíveis para sessões com valor social e atendimento acolhedor para quem precisar.";
+import { DESCRICAO_PSICOLOGOS as DESCRICAO, GRUPOS_FAQ, TITULO_PSICOLOGOS as TITULO } from "@/lib/profissionais/como-funciona";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -12,6 +10,23 @@ export const metadata: Metadata = {
   openGraph: { type: "website", title: TITULO, description: DESCRICAO, images: [OG_IMAGE_PADRAO], siteName: OG_SITE_NAME },
 };
 
+// A FAQ da tela no formato que os buscadores leem. Só aqui: nem em /profissionais/psiquiatras nem nos
+// perfis, pra mesma marcação não se repetir em várias URLs.
+const JSON_LD_FAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: GRUPOS_FAQ.flatMap((grupo) => grupo.perguntas).map(({ pergunta, resposta }) => ({
+    "@type": "Question",
+    name: pergunta,
+    acceptedAnswer: { "@type": "Answer", text: resposta },
+  })),
+};
+
 export default function ProfissionaisPage() {
-  return <ProfissionaisPagina especialidadeInicial="psicologo" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_FAQ).replace(/</g, "\\u003c") }} />
+      <ProfissionaisPagina especialidadeInicial="psicologo" />
+    </>
+  );
 }

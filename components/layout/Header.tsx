@@ -83,7 +83,7 @@ export function Header({ onOpenMenu, hrefDoLogo, onLogoClick, onVoltar, onFechar
           <Button variante="transparent" tamanho="x-small" semPadding href="/profissionais">
             Psicólogos
           </Button>
-          <Button variante="transparent" tamanho="x-small" semPadding href="/profissionais?especialidade=medicos-psiquiatras">
+          <Button variante="transparent" tamanho="x-small" semPadding href="/profissionais/psiquiatras">
             Psiquiatras
           </Button>
           <BotaoMenu onClick={onOpenMenu} />

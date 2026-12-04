@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
@@ -23,23 +23,27 @@ import { carregarImagem } from "@/lib/carregar-imagem";
 import { embaralharComSeed } from "@/lib/embaralhar";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { H1_PSICOLOGOS, H1_PSIQUIATRAS, TITULO_PSICOLOGOS, TITULO_PSIQUIATRAS } from "@/lib/profissionais/como-funciona";
 
 type ProfissionaisClienteProps = {
   profissionais: ProfissionalCadastrado[];
   especialidadeInicial: Especialidade;
   anoAtual: number;
+  // Conteúdo pronto do servidor (a seção "Como funciona"), entre a lista e o rodapé.
+  children?: ReactNode;
 };
 
-export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoAtual }: ProfissionaisClienteProps) {
+export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoAtual, children }: ProfissionaisClienteProps) {
   // A especialidade continua morando na URL, mas lida depois da hidratação, não com useSearchParams:
   // o hook suspende a árvore do cliente e o HTML que chega a quem não roda JavaScript (robô de IA)
   // fica sem a lista. O primeiro quadro usa a aba da rota, que já vem certa nos dois links do menu.
   const [especialidadeSelecionada, setEspecialidadeSelecionada] = useState<Especialidade>(especialidadeInicial);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Link antigo (?especialidade=, já redirecionado pra rota da aba): aplica a aba e limpa o endereço.
   useEffect(() => {
     const daUrl = new URLSearchParams(window.location.search).get("especialidade");
-    if (daUrl) setEspecialidadeSelecionada(especialidadeDaUrl(daUrl));
+    if (daUrl) trocarEspecialidade(especialidadeDaUrl(daUrl));
   }, []);
   const [fotosCarregadas, setFotosCarregadas] = useState<string[]>([]);
 
@@ -69,6 +73,12 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
   const fotosProntas =
     sessaoId !== null && (urlsDasFotos.length === 0 || urlsDasFotos.every((url) => fotosCarregadas.includes(url)));
 
+  // Quem chega por #como-funciona (link dos perfis): a lista muda de altura quando os cards entram e o
+  // navegador não acompanha, então a rolagem até a seção é refeita nessa hora, uma vez.
+  useEffect(() => {
+    if (fotosProntas && window.location.hash === "#como-funciona") document.getElementById("como-funciona")?.scrollIntoView();
+  }, [fotosProntas]);
+
   function abrirMenu() {
     setMenuOpen(true);
     track("menu_clicado", { rota: "/profissionais" });
@@ -82,6 +92,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
   function trocarEspecialidade(especialidade: Especialidade) {
     setEspecialidadeSelecionada(especialidade);
     window.history.replaceState(null, "", urlDaEspecialidade(especialidade));
+    document.title = especialidade === "psiquiatra" ? TITULO_PSIQUIATRAS : TITULO_PSICOLOGOS;
   }
 
   function selecionarEspecialidade(especialidade: Especialidade) {
@@ -115,7 +126,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
       />
 
       <div className="profissionais-cabecalho">
-        <CardHeader as="h1" title="Profissionais que podem ajudar" />
+        <CardHeader as="h1" title={especialidadeSelecionada === "psiquiatra" ? H1_PSIQUIATRAS : H1_PSICOLOGOS} />
         <FiltroEspecialidade opcoes={OPCOES_ESPECIALIDADE} selecionada={especialidadeSelecionada} onChange={selecionarEspecialidade} />
         <ValorSessaoPsicologos especialidade={especialidadeSelecionada} />
       </div>
@@ -147,6 +158,8 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
           ))}
         </div>
       )}
+
+      {children}
 
       <Footer />
     </main>
