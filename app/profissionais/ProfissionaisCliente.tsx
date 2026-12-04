@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { rolarAteSecao } from "@/components/ui/SectionJump";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
@@ -103,6 +104,13 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
     });
   }
 
+  // Os botões "Ver psicólogos" e "Ver psiquiatras" que apontam pro topo da lista sobem rolando, sem pulo.
+  function subirAteALista(evento: MouseEvent<HTMLElement>) {
+    if (!(evento.target as Element).closest(`a[href="#${ID_LISTA_PROFISSIONAIS}"]`)) return;
+    evento.preventDefault();
+    rolarAteSecao(ID_LISTA_PROFISSIONAIS);
+  }
+
   const profissionaisOrdenados = sessaoId
     ? embaralharComSeed([...profissionais].sort((a, b) => a.nome.localeCompare(b.nome)), sessaoId)
     : profissionais;
@@ -112,7 +120,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
   );
 
   return (
-    <main className="figma-result-page profissionais-pagina">
+    <main className="figma-result-page profissionais-pagina" onClickCapture={subirAteALista}>
       <Header
         onOpenMenu={abrirMenu}
         hrefDoLogo="/inicio"
