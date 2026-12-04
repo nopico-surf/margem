@@ -136,8 +136,18 @@
   padding-inline: var(--pagina-padding-lateral);
 }
 
+/* Entre os grupos do FAQ o botão já está dentro da coluna da seção. */
+.profissionais-como-funciona .familia-lp-secao .familia-lp-cta-bloco {
+  padding-inline: 0;
+}
+
 /* No celular, o rodapé ganha o espaço da barra fixa (padding 16 + botão 48 + padding 16). */
 @media (max-width: 47.99em) {
+  /* No celular fica só a barra fixa. */
+  .profissionais-como-botoes {
+    display: none;
+  }
+
   .profissionais-pagina:has(.profissional-agendar-barra) {
     padding-bottom: calc(var(--spacing-32) + var(--spacing-48) + env(safe-area-inset-bottom));
   }

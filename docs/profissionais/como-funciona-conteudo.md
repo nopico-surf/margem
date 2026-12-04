@@ -22,7 +22,7 @@ Legenda: *itálico* é nota de formato para o Code, não vai para a tela. `{{nom
 - A1 sem o rótulo "Como funciona" acima do título.
 - A2 escondido por enquanto: repetia o passo 4 e o grupo "Sobre o valor" do FAQ.
 - A4 (comparativo) desce pra logo acima do A14.
-- A6 com título e texto novos: a Margem também atende quem não usa nada. Sai o dado do NIDA.
+- A6 com título e texto novos: a Margem também atende quem não está em uso. Sai o dado do NIDA.
 - A8 sem a faixa que corre com as frases.
 - A13: grupo "Sobre a sessão" vira "Sobre o atendimento", com a pergunta nova sobre a duração.
 - A14 vira "De onde vêm esses dados".
@@ -43,7 +43,7 @@ Rótulo: sem rótulo desde 04/12/2026 (era **Como funciona**)
 
 **H2: Como funciona o atendimento online na Margem**
 
-Psicólogos e psiquiatras que entendem de álcool, outras drogas e apostas, e que também atendem quem só precisa de um lugar pra se ouvir. Tudo online, com valor social, sem você precisar se explicar pra ninguém.
+Psicólogos e psiquiatras especializados no cuidado de quem usa álcool e outras drogas ou faz apostas, e que também atendem quem só precisa de um lugar pra se ouvir, mesmo sem nenhuma relação com substâncias ou apostas. Tudo online, com valor social, sem precisar justificar o valor que você escolhe pagar.
 
 **1. Escolha quem vai te atender**
 Veja a formação, a abordagem e os temas de cada profissional. Não existe escolha errada: se não bater, você pode trocar.
@@ -181,9 +181,9 @@ Se você já usa maconha por conta própria pra dormir ou se acalmar, pode conta
 
 *Título, parágrafo e cinco cards com H3 e descrição curta, no formato "O que você vai aprender" da /familia.*
 
-**H2: A Margem também atende quem não usa nada**
+**H2: A Margem também atende quem não está em uso**
 
-A especialidade da Margem é o cuidado de quem usa álcool e outras drogas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.
+A especialidade da Margem é o cuidado de quem usa álcool e outras drogas ou faz apostas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.
 
 **Ansiedade**
 Preocupação que não desliga, coração acelerado, sensação de que algo ruim vai acontecer. Segundo a OMS, o Brasil tem a maior taxa de transtornos de ansiedade do mundo: quase 1 em cada 10 pessoas. A terapia ensina a baixar o volume do alarme. O psiquiatra avalia se um remédio ajuda.

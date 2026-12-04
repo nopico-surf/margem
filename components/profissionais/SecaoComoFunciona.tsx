@@ -124,7 +124,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
       </section>
 
       {/* A13 */}
-      <FaqProfissionais grupos={faqPara(especialidade)} />
+      <FaqProfissionais grupos={faqPara(especialidade)} entreGrupos={botaoEntreSecoes} />
       {botaoEntreSecoes}
 
       {/* A3 */}

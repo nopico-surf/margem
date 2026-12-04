@@ -38,7 +38,7 @@ export const COMO_FUNCIONA: {
 } = {
   titulo: "Como funciona o atendimento online na Margem",
   texto:
-    "Psicólogos e psiquiatras que entendem de álcool, outras drogas e apostas, e que também atendem quem só precisa de um lugar pra se ouvir. Tudo online, com valor social, sem você precisar se explicar pra ninguém.",
+    "Psicólogos e psiquiatras especializados no cuidado de quem usa álcool e outras drogas ou faz apostas, e que também atendem quem só precisa de um lugar pra se ouvir, mesmo sem nenhuma relação com substâncias ou apostas. Tudo online, com valor social, sem precisar justificar o valor que você escolhe pagar.",
   passos: [
     {
       titulo: "1. Escolha quem vai te atender",
@@ -223,9 +223,9 @@ export const CANNABIS: {
 // A6
 
 export const ALEM_DO_USO: { titulo: string; paragrafos: string[]; cards: ItemTexto[] } = {
-  titulo: "A Margem também atende quem não usa nada",
+  titulo: "A Margem também atende quem não está em uso",
   paragrafos: [
-    "A especialidade da Margem é o cuidado de quem usa álcool e outras drogas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.",
+    "A especialidade da Margem é o cuidado de quem usa álcool e outras drogas ou faz apostas, mas a porta não fecha pra mais ninguém. Se você não usa nada e quer cuidar de ansiedade, tristeza, luto, de um relacionamento ou só entender melhor o que está sentindo, também é aqui. E se o uso vem junto com outro sofrimento, a gente cuida dos dois ao mesmo tempo, que costuma funcionar melhor.",
   ],
   cards: [
     {
