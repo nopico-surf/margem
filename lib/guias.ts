@@ -6416,6 +6416,328 @@ export const GUIAS: Guia[] = [
     imagemAlt:
       "Uma jovem e o pai dela, de cabelos grisalhos, caminhando lado a lado numa calçada arborizada de bairro no fim da tarde, ela com a mão no ombro dele, os dois se olhando enquanto conversam.",
   },
+  // Guia "alcoólatra funcional" (07/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/alcoolatra-funcional.md). Formato dos títulos: afirmativo (o anterior, como-ajudar-alcoolatra,
+  // usou perguntas). Fala com quem se reconhece e com quem convive, e linka pros guias de como saber se sou alcoólatra
+  // e de como ajudar, que cobrem os sinais e a conversa com mais detalhe. Fatos conferidos contra os guias de como
+  // saber se sou alcoólatra (alcoolismo funcional não é diagnóstico; transtorno leve, moderado ou grave em vez de
+  // "fases"), sintomas de abstinência (álcool todo dia não se para de repente sem orientação médica), como parar de
+  // beber (remédios só com receita) e como ajudar alcoólatra (decisão é da pessoa, Al-Anon). Mesma exceção de copy
+  // dos outros guias.
+  {
+    slug: "alcoolatra-funcional",
+    publicadoEm: "2026-12-07",
+    atualizadoEm: "2026-12-07",
+    title: "Alcoólatra funcional: o que é, sinais e como buscar cuidado | Margem",
+    descricao:
+      "O que é o chamado alcoólatra funcional, quem bebe demais e segue trabalhando: sinais que passam despercebidos, riscos, quando parar de beber é perigoso e como buscar cuidado sem largar a rotina.",
+    h1: "Alcoólatra funcional: quando a bebida pesa, mas a vida segue de pé",
+    abertura:
+      "Você trabalha, paga as contas, cuida da casa e cumpre os compromissos. Ninguém diria que a bebida é um problema. Mesmo assim, alguma coisa incomoda: o copo que virou garrafa, a vontade que aparece todo fim de tarde, a ressaca que você já não sente. Ou talvez seja alguém perto de você, que parece bem pra todo mundo, mas que você vê beber de um jeito que preocupa.\n\nNeste guia, a gente explica o que as pessoas chamam de alcoólatra funcional, os sinais que costumam passar despercebidos, os riscos que existem mesmo quando a rotina segue em ordem, quando parar de beber pode ser perigoso e como buscar cuidado sem precisar largar o trabalho nem contar pra todo mundo.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é um alcoólatra funcional",
+        blocos: [
+          p("É como muita gente chama quem bebe de um jeito que já traz prejuízo, mas continua trabalhando, estudando, cuidando da família e cumprindo os compromissos. De fora, tudo parece em ordem. Às vezes, nem a própria pessoa percebe que a bebida passou a ocupar outro lugar."),
+          p("Não é um diagnóstico. Os profissionais falam em transtorno por uso de álcool, que pode ser leve, moderado ou grave, e a pessoa pode estar em qualquer um desses pontos mesmo sem perder o emprego. O que muda é que, enquanto a rotina se sustenta, fica mais fácil adiar a conversa."),
+          p("A palavra alcoólatra carrega muito peso, e a gente usa aqui porque é como as pessoas procuram. Ela não define quem alguém é. Antes do rótulo, existe uma pessoa e uma história com a bebida."),
+        ],
+      },
+      {
+        titulo: "Sinais que costumam passar despercebidos",
+        blocos: [
+          p("Quem segue funcionando raramente bebe na frente de todo mundo de um jeito que chame atenção. Os sinais costumam ser mais discretos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Precisar de mais bebida pra sentir o mesmo efeito e quase não parecer bêbado",
+              "Ter sempre um motivo pra beber: o estresse do trabalho, a comemoração, o dia difícil, o fim de semana",
+              "Combinar consigo mesmo de beber pouco e quase nunca conseguir",
+              "Ver o fim de semana começar cada vez mais cedo, na quinta ou na sexta à tarde",
+              "Beber sozinho, antes de sair ou escondido, e disfarçar o quanto bebeu",
+              "Esquecer pedaços da noite anterior",
+              "Ficar irritado, ansioso ou sem sono quando passa um tempo sem beber",
+              "Mudar de assunto ou se irritar quando alguém comenta sobre a bebida",
+            ],
+          },
+          p("Nenhum sinal sozinho fecha um diagnóstico, e quem faz essa avaliação é um profissional. Mas, se você se reconheceu em vários deles, vale olhar com mais atenção. [Ler sobre os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Dar conta da rotina não quer dizer que está tudo bem",
+        blocos: [
+          p("Manter o emprego e as contas em dia costuma ser usado como prova de que não há problema: eu bebo, mas trabalho. Só que o desgaste da bebida não aparece primeiro no salário. Ele costuma aparecer no sono, na paciência, no humor, na saúde e nas relações, devagar, por baixo da rotina."),
+          p("Também é comum que a pessoa gaste muita energia pra manter tudo de pé: controlar o horário, esconder a ressaca, compensar no trabalho. Esse esforço cansa, e esse cansaço muitas vezes vira mais um motivo pra beber."),
+          p("Não existe uma quantidade exata que separa o beber social do problemático, nem uma regra do tipo quem bebe todo dia ou todo fim de semana é alcoólatra. O que costuma pesar é o efeito da bebida na sua vida e o quanto você consegue escolher quando e quanto beber."),
+        ],
+      },
+      {
+        titulo: "Os riscos de beber muito, mesmo sem perder nada",
+        blocos: [
+          p("Beber muito por anos pesa no corpo, mesmo em quem se sente bem. Com o tempo, o álcool sobrecarrega o fígado, o coração e a pressão, atrapalha o sono, aumenta o risco de alguns tipos de câncer e costuma piorar a ansiedade e a tristeza, ainda que pareça aliviar na hora. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("A tolerância alta engana: quem não parece bêbado pode estar com muito álcool no sangue. Dirigir depois de beber, misturar bebida com remédios, principalmente os calmantes e os pra dormir, e misturar com outras drogas aumentam o risco de acidentes e de intoxicação. [Ler sobre bebida e remédio](/blog/pode-beber-tomando-remedio)"),
+          p("Isso não é pra assustar. É pra lembrar que cuidar da relação com a bebida antes de perder alguma coisa é um bom momento, e não cedo demais."),
+        ],
+      },
+      {
+        titulo: "Parar de repente pode ser perigoso",
+        blocos: [
+          p("Quem bebe muito todo dia não deve parar de uma vez sem orientação médica. A abstinência de álcool pode começar algumas horas depois do último copo, com tremor, suor, ansiedade e insônia, e em alguns casos evolui pra alucinações, confusão e convulsões. Por isso, se você decidir parar, fale antes com um médico, procure a Unidade Básica de Saúde ou o CAPS AD. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Se houver convulsão, confusão forte ou alguém que não acorda depois de beber, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Cuidar da bebida sem largar a rotina",
+        blocos: [
+          p("Muita gente adia o cuidado porque imagina que vai precisar se afastar do trabalho ou ser internada. Na maior parte das vezes, não é assim. Dá pra cuidar da relação com a bebida mantendo a vida que você tem:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Terapia, presencial ou online, num horário que caiba na sua semana",
+              "Acompanhamento com psiquiatra, que pode indicar remédios que ajudam a reduzir a vontade de beber, sempre com receita",
+              "O CAPS AD, do SUS, que atende sem encaminhamento",
+              "Grupos de apoio, como os Alcoólicos Anônimos, com reuniões presenciais e online, inclusive à noite",
+            ],
+          },
+          p("A meta não precisa ser parar de uma vez. Beber menos, combinar dias sem beber, não beber antes de dirigir ou sozinho, comer antes e alternar com água já são passos de cuidado, e podem abrir espaço pra uma mudança maior depois. [Ler sobre redução de danos](/blog/reducao-de-danos) [Ler sobre como parar de beber](/blog/como-parar-de-beber)"),
+          p("O que você conta pra um psicólogo ou psiquiatra fica em sigilo. Ninguém do seu trabalho precisa saber que você está se cuidando."),
+        ],
+      },
+      {
+        titulo: "Quando quem bebe é alguém perto de você",
+        blocos: [
+          p("Conviver com alguém que bebe demais e parece bem pra todo mundo tem um peso próprio. Você pode se sentir exagerando, ouvir que está implicando à toa e ainda ver a pessoa ser elogiada no trabalho. Esse lugar costuma ser solitário."),
+          p("Uma conversa num momento em que a pessoa não bebeu, com carinho e exemplos concretos do que você viu, costuma ajudar mais do que rótulos e cobranças. A decisão de mudar é dela, e não sua. O que está ao seu alcance é o jeito de conversar, os seus limites e o seu próprio cuidado. [Ler sobre como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra) [Ler sobre o que fazer quando o marido bebe demais](/blog/marido-alcoolatra)"),
+          p("O Al-Anon reúne familiares e amigos de pessoas que bebem, com reuniões presenciais e online, sem custo. [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar no horário que cabe na sua rotina, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento. Alcoólicos Anônimos e Al-Anon têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "O que é um alcoólatra funcional?",
+        resposta:
+          "É como muita gente chama quem bebe de um jeito que já traz prejuízo, mas continua trabalhando e cumprindo os compromissos. Não é um diagnóstico: os profissionais falam em transtorno por uso de álcool, que pode ser leve, moderado ou grave, mesmo em quem não perdeu nada.",
+      },
+      {
+        pergunta: "Alcoolismo funcional é alcoolismo?",
+        resposta:
+          "Pode ser. Seguir dando conta da rotina não quer dizer que a bebida não seja um problema. O que pesa é o efeito dela na sua vida e o quanto você consegue escolher quando e quanto beber. Quem fecha essa avaliação é um profissional.",
+      },
+      {
+        pergunta: "Quem bebe todo fim de semana é alcoólatra?",
+        resposta:
+          "Não existe uma regra assim. Beber no fim de semana não quer dizer, por si só, que há um problema. Vale prestar atenção se você não consegue beber pouco quando bebe, se o fim de semana começa cada vez mais cedo ou se a bebida traz prejuízo pra saúde, pro sono ou pras relações.",
+      },
+      {
+        pergunta: "Quais são as fases do alcoolismo?",
+        resposta:
+          "Não existe uma divisão oficial em fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais aparecem, como perder o controle, sentir fissura e ter mal-estar quando fica sem beber.",
+      },
+      {
+        pergunta: "Alcoólatra funcional consegue parar sozinho?",
+        resposta:
+          "Algumas pessoas conseguem diminuir ou parar sem ajuda, mas costuma ser mais fácil e mais seguro com apoio. Quem bebe muito todo dia não deve parar de repente sem orientação médica, porque a abstinência pode ser perigosa.",
+      },
+      {
+        pergunta: "O que corta a vontade de beber?",
+        resposta:
+          "Não existe um alimento ou chá que corte a vontade. Existem remédios que ajudam, mas só com receita e acompanhamento de um médico. Terapia, grupos de apoio e mudanças na rotina, como evitar os horários e lugares em que você costuma beber, também ajudam.",
+      },
+      {
+        pergunta: "O que acontece com 30 dias sem beber?",
+        resposta:
+          "Muita gente percebe o sono melhorando, mais disposição e o humor mais estável, mas isso varia de pessoa pra pessoa. Quem bebia muito todo dia precisa de orientação médica antes de parar, porque os primeiros dias podem trazer abstinência.",
+      },
+      {
+        pergunta: "Preciso me afastar do trabalho pra me tratar?",
+        resposta:
+          "Na maior parte das vezes, não. Terapia e psiquiatra online, o CAPS AD e grupos de apoio cabem na rotina, e o que você conta fica em sigilo. A internação é pra situações de risco grave, com avaliação médica.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
+  // Guia "alcoólico ou alcoólatra" (escrito em 05/12/2026 pela tarefa diária, publicado em 07/12/2026), escrito
+  // depois da pesquisa dos 10 primeiros do Google (docs/pesquisas-blog/alcoolico-ou-alcoolatra.md). Formato dos títulos: afirmativo (o anterior,
+  // como-ajudar-alcoolatra, usou perguntas). Fica na dúvida de palavra e linka pros guias de sinais
+  // (como-saber-se-sou-alcoolatra) e de como ajudar (como-ajudar-alcoolatra). Fatos de língua conferidos em
+  // dicionários (alcoólico é adjetivo e também substantivo, sinônimo de alcoólatra; alcoolista é sinônimo; -latra vem
+  // do grego e quer dizer culto, adoração, como em idólatra; as duas palavras são proparoxítonas com acento agudo no
+  // primeiro "o" depois do "c"). Etilismo e etilista são os termos de prontuário; transtorno por uso de álcool leve,
+  // moderado e grave é o nome do DSM-5, como no guia de como saber se sou alcoólatra. Mesma exceção de copy dos
+  // outros guias.
+  {
+    slug: "alcoolico-ou-alcoolatra",
+    publicadoEm: "2026-12-07",
+    atualizadoEm: "2026-12-07",
+    title: "Alcoólico ou alcoólatra: a diferença e como escrever certo | Margem",
+    descricao:
+      "Qual é a diferença entre alcoólico e alcoólatra, o que querem dizer alcoolista e etilista, como escrever sem erro e por que a palavra escolhida pode aproximar ou afastar alguém do cuidado.",
+    h1: "Alcoólico ou alcoólatra: o que cada palavra quer dizer e qual usar",
+    abertura:
+      "Alcoólico ou alcoólatra? A dúvida parece só de português, mas muitas vezes aparece num momento delicado: na hora de escrever uma mensagem pra alguém da família, de preencher um formulário, de entender o que um médico anotou ou de pensar sobre a própria relação com a bebida.\n\nNeste guia, a gente explica a diferença entre as duas palavras, o que querem dizer alcoolista e etilista, como escrever sem erro e por que muitos profissionais de saúde preferem outros termos. No fim, se a sua pergunta for menos sobre a palavra e mais sobre o que está acontecendo, mostramos por onde seguir.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "A diferença entre alcoólico e alcoólatra",
+        blocos: [
+          p("Alcoólico é, antes de tudo, o que tem álcool ou o que diz respeito ao álcool. É a palavra de bebida alcoólica, teor alcoólico, gel alcoólico e coma alcoólico."),
+          p("Alcoólatra é a palavra que muita gente usa pra falar de uma pessoa que tem uma relação difícil com a bebida, com perda de controle sobre quanto e quando bebe. Ela só se refere a pessoas, nunca a coisas: não existe bebida alcoólatra."),
+          p("Então, quando o assunto é a bebida, a palavra certa é sempre alcoólico. Quando o assunto é uma pessoa, as duas existem, e a próxima seção explica por quê."),
+        ],
+      },
+      {
+        titulo: "Alcoólico também pode falar de uma pessoa",
+        blocos: [
+          p("Os dicionários registram alcoólico também como substantivo, com o mesmo sentido de alcoólatra: a pessoa que tem problemas com o álcool. É por isso que o grupo de apoio se chama Alcoólicos Anônimos, e não alcoólatras anônimos."),
+          p("No dia a dia, muita gente sente alcoólico como uma palavra um pouco mais leve do que alcoólatra. Mesmo assim, as duas continuam sendo rótulos, e falar de alguém só por esse nome reduz a pessoa a uma parte da vida dela. [Ler sobre como funcionam os Alcoólicos Anônimos](/blog/alcoolicos-anonimos)"),
+        ],
+      },
+      {
+        titulo: "Alcoolista, etilista e transtorno por uso de álcool",
+        blocos: [
+          p("Além de alcoólico e alcoólatra, outras palavras aparecem em consultório, exame e notícia. Cada uma tem um uso:"),
+          {
+            tipo: "tabela",
+            legenda: "Palavras ligadas ao álcool e o que cada uma quer dizer",
+            colunas: ["Palavra", "O que quer dizer", "Exemplo"],
+            linhas: [
+              ["Alcoólico (adjetivo)", "Que tem álcool ou diz respeito ao álcool", "Bebida alcoólica, teor alcoólico"],
+              ["Alcoólico (substantivo)", "Pessoa com problemas com a bebida; mesmo sentido de alcoólatra", "Alcoólicos Anônimos"],
+              ["Alcoólatra", "Pessoa com problemas com a bebida; a forma mais conhecida e a mais carregada de peso", "Usada no dia a dia e nas buscas"],
+              ["Alcoolista", "Mesmo sentido, com um tom mais técnico", "Usada por serviços de saúde e pela imprensa"],
+              ["Etilista e etilismo", "Termos de prontuário pra quem bebe e pro uso de álcool", "Etilista social, ex-etilista"],
+              ["Alcoolizado", "Quem está sob efeito do álcool naquele momento", "Ele chegou alcoolizado"],
+              ["Transtorno por uso de álcool", "O nome usado pelos profissionais de saúde, que pode ser leve, moderado ou grave", "Usado no diagnóstico"],
+            ],
+          },
+          p("Alcoolizado descreve um estado passageiro, não a relação de alguém com a bebida: qualquer pessoa que bebeu demais numa noite pode estar alcoolizada. E etilista, numa ficha médica, nem sempre quer dizer um problema grave. Muitas vezes é só o registro de que a pessoa bebe, e o médico costuma detalhar quanto e com que frequência."),
+        ],
+      },
+      {
+        titulo: "Por que muitos profissionais evitam a palavra alcoólatra",
+        blocos: [
+          p("O final -latra vem do grego e quer dizer culto, adoração, o mesmo de idólatra. Ao pé da letra, alcoólatra seria quem adora o álcool. Não é isso que acontece com quem perde o controle da bebida: muitas vezes a pessoa sofre com o próprio jeito de beber e queria que fosse diferente."),
+          p("A palavra também ficou carregada de julgamento ao longo do tempo. Ela costuma vir junto da ideia de fraqueza, falta de caráter ou caso perdido, e nada disso é verdade. Por isso, muitos serviços de saúde preferem alcoolista ou falam em pessoa com transtorno por uso de álcool."),
+          p("Isso importa porque rótulo pesa. Quem tem medo de ser chamado de alcoólatra pode demorar mais pra contar o que está vivendo, pra si mesmo e pros outros, e adiar o cuidado. Nenhuma palavra define uma pessoa inteira."),
+        ],
+      },
+      {
+        titulo: "Como escrever sem erro",
+        blocos: [
+          p("As duas palavras levam acento agudo no mesmo lugar, no primeiro o depois do c, porque a sílaba mais forte é a antepenúltima:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Alcoólico: al-co-ó-li-co",
+              "Alcoólatra: al-co-ó-la-tra",
+              "Alcoolista não tem acento: al-co-o-lis-ta",
+            ],
+          },
+          p("Os erros mais comuns são alcolatra, sem um dos dois o, alcóolatra, com o acento no lugar errado, e alcoolatra, sem acento nenhum. No plural, fica alcoólicos e alcoólatras, com o acento mantido."),
+        ],
+      },
+      {
+        titulo: "A palavra que a Margem usa",
+        blocos: [
+          p("Aqui no blog, a gente escreve alcoólatra em alguns títulos porque é assim que as pessoas procuram no Google, e queremos que quem precisa encontre o texto. Dentro do texto, preferimos falar de pessoas que bebem, de quem tem uma relação difícil com a bebida ou de transtorno por uso de álcool."),
+          p("A ideia é simples: a pessoa vem antes da situação. Uma pessoa que bebe demais continua sendo mãe, filho, colega, amigo, alguém com uma história. Quando a conversa começa por aí, fica mais fácil falar do que está acontecendo sem vergonha."),
+        ],
+      },
+      {
+        titulo: "Como falar com alguém sem rotular",
+        blocos: [
+          p("Se a dúvida surgiu porque você quer conversar com alguém próximo, a palavra escolhida faz diferença. Chamar a pessoa de alcoólatra, mesmo com boa intenção, costuma fechar a conversa antes de ela começar. Funciona melhor:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Falar num momento em que ela não bebeu",
+              "Dizer o que você viu, com fatos, sem diagnóstico: \"ontem você não lembrou da conversa que a gente teve\"",
+              "Contar como aquilo afeta você: \"eu fico preocupado quando você dirige depois de beber\"",
+              "Perguntar como ela está, e ouvir",
+              "Mostrar que existem caminhos de apoio, sem ameaça e sem ultimato",
+            ],
+          },
+          p("[Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra) [Ler o que fazer quando o marido bebe demais](/blog/marido-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Quando a dúvida é sobre a própria bebida",
+        blocos: [
+          p("Às vezes a pergunta sobre a palavra esconde outra: será que isso que eu vivo tem nome? Mais útil do que decidir se você é ou não é alcoólatra é olhar pro que a bebida tem feito na sua vida e se você consegue escolher quando e quanto beber. [Ler os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+          p("E não precisa esperar se reconhecer num rótulo pra procurar cuidado. Diminuir já é um passo, e parar é outro caminho possível. Se você bebe todo dia e sente tremor, suor ou ansiedade quando fica sem beber, fale com um médico antes de parar: a abstinência de álcool pode ser perigosa. [Ler sobre como parar de beber](/blog/como-parar-de-beber) [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Qual é o certo, alcoólico ou alcoólatra?",
+        resposta:
+          "Depende do que você quer dizer. Pra bebida e pra tudo que tem álcool, o certo é alcoólico, como em bebida alcoólica. Pra falar de uma pessoa com problemas com a bebida, as duas palavras existem e estão nos dicionários, mas muitos profissionais preferem alcoolista ou pessoa com transtorno por uso de álcool.",
+      },
+      {
+        pergunta: "Qual é a diferença entre alcoólatra e alcoolista?",
+        resposta:
+          "As duas querem dizer a mesma coisa. Alcoolista tem um tom mais técnico e menos carregado de julgamento, e por isso é a preferida de muitos serviços de saúde e da imprensa.",
+      },
+      {
+        pergunta: "Alcoólatra tem acento?",
+        resposta:
+          "Tem. Alcoólatra leva acento agudo no primeiro o depois do c (al-co-ó-la-tra), assim como alcoólico (al-co-ó-li-co). Alcoolista não tem acento.",
+      },
+      {
+        pergunta: "É alcoólicos anônimos ou alcoólatras anônimos?",
+        resposta:
+          "O nome do grupo é Alcoólicos Anônimos. Ali, alcoólico é usado como substantivo, com o sentido de pessoa que tem problemas com a bebida.",
+      },
+      {
+        pergunta: "O que significa etilista?",
+        resposta:
+          "É um termo usado em prontuários e exames pra registrar que a pessoa bebe. Etilismo é o uso de álcool. Numa ficha médica, etilista nem sempre quer dizer um problema grave: o médico costuma anotar também quanto e com que frequência a pessoa bebe.",
+      },
+      {
+        pergunta: "Chamar alguém de alcoólatra é ofensivo?",
+        resposta:
+          "Muitas pessoas sentem a palavra como ofensa, porque ela costuma vir carregada de julgamento. Numa conversa com alguém próximo, funciona melhor falar do que você viu e de como isso afeta você do que dar um nome pra pessoa.",
+      },
+      {
+        pergunta: "Como é considerado um alcoólatra?",
+        resposta:
+          "Os profissionais olham pra sinais dos últimos 12 meses, como beber mais do que planejou, não conseguir diminuir, sentir vontade forte de beber, precisar de mais pra sentir o efeito, ter mal-estar sem beber e continuar bebendo mesmo com prejuízos. Quanto mais sinais, mais vale conversar com um profissional.",
+      },
+      {
+        pergunta: "Quais são as 3 fases do alcoolismo?",
+        resposta:
+          "Não existe uma divisão oficial em três fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais aparecem, e a relação com a bebida pode mudar com cuidado e apoio.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

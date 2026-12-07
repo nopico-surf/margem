@@ -9,8 +9,8 @@ Não entra aqui assunto que já tem guia, nem notícia do momento (essa vai pro 
 - como parar de usar crack
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
-- alcoólatra funcional
-- alcoólico ou alcoólatra
+- quem bebe todo final de semana é alcoólatra
+- remédio para alcoólatra
 
 ## Publicadas
 
@@ -32,3 +32,5 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-11-30: marido alcoólatra (/blog/marido-alcoolatra)
 - 2026-12-01: clínica alcoolismo (/blog/clinica-alcoolismo)
 - 2026-12-03: como ajudar uma pessoa alcoólatra (/blog/como-ajudar-alcoolatra)
+- 2026-12-07: alcoólatra funcional (/blog/alcoolatra-funcional)
+- 2026-12-07: alcoólico ou alcoólatra (/blog/alcoolico-ou-alcoolatra)
