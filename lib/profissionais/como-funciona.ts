@@ -610,7 +610,7 @@ export function passosComProfissional(nome: string, especialidade: Especialidade
   const psicologo = especialidade === "psicologo";
   return [
     {
-      titulo: "1. Mande o horário que fica bom",
+      titulo: "1. Informe os horários que funcionam para você",
       texto: 'Toque em "Agendar pelo WhatsApp" e diga os dias e horários que você pode.',
     },
     {
