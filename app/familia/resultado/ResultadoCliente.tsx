@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
 import type { Resultado } from "@/lib/familia/resultado";
+import { emModoVagas, sincronizarModoNoMixpanel } from "@/lib/familia/vagas";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { track } from "@/lib/mixpanel";
 import { ResultadoVisao } from "./ResultadoVisao";
@@ -20,6 +21,7 @@ export function ResultadoCliente({ modulosPagos, profissionais }: { modulosPagos
   const [dados, setDados] = useState<Dados | null>(null);
   const [acessoLiberado, setAcessoLiberado] = useState(true);
   const [erro, setErro] = useState(false);
+  const [modoVagas, setModoVagas] = useState(false);
 
   async function carregar() {
     setErro(false);
@@ -31,7 +33,9 @@ export function ResultadoCliente({ modulosPagos, profissionais }: { modulosPagos
     const lido = (await resposta.json()) as Dados;
     // Sem saber se comprou, o banner não aparece: melhor faltar a oferta do que mostrar a quem já pagou.
     if (perfil?.ok) setAcessoLiberado(((await perfil.json()) as { acessoLiberado: boolean }).acessoLiberado);
+    setModoVagas(emModoVagas());
     setDados(lido);
+    sincronizarModoNoMixpanel();
     track("resultado_visualizado", { safety_mode: lido.resultado.safetyMode });
   }
 
@@ -64,6 +68,7 @@ export function ResultadoCliente({ modulosPagos, profissionais }: { modulosPagos
       resultado={dados.resultado}
       apelido={dados.apelido}
       modulosDaOferta={acessoLiberado ? null : modulosPagos}
+      modoVagas={modoVagas}
       profissionais={profissionais}
     />
   );

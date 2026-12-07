@@ -17,6 +17,7 @@ import { InputText } from "@/components/ui/InputText";
 import { Loader } from "@/components/ui/Loader";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
+import { VagasEncerradas } from "@/components/familia/VagasEncerradas";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import {
   CAMPO_DO_ERRO,
@@ -34,6 +35,7 @@ import { devAtivo, statusDoPixDev } from "@/lib/familia/dev";
 import { diaMes } from "@/lib/familia/escala";
 import { guardarDestinoDepoisDoLogin } from "@/lib/familia/fluxo-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { emModoVagas, sincronizarModoNoMixpanel } from "@/lib/familia/vagas";
 import {
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
@@ -57,11 +59,15 @@ import { track } from "@/lib/mixpanel";
 //
 // Nome e CPF ficam só na memória da aba, pra "Gerar um novo" reaproveitar. No Mixpanel entram a etapa,
 // o plano e os valores escolhidos, nunca nome, CPF ou e-mail. Nada daqui vai pro dataLayer (Meta).
+//
+// Vagas encerradas (fila N14): a porta da compra fecha aqui, e a tela mostra o aviso no lugar das etapas.
+// A rota do Pix (app/api/familia/pix) segue aberta de propósito: o time testa a compra com ?vagas=0, e
+// para todo o resto quem fecha é o checkout.
 
 const MINIMO_PROGRAMA = VALORES_PROGRAMA[0];
 const MAXIMO_PROGRAMA = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 
-type Etapa ="carregando" | "plano" | "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
+type Etapa ="carregando" | "vagas" | "plano"| "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
 
 // `profissionais`: carrossel de psicólogos da confirmação do plano com acompanhamento.
 export function CheckoutCliente({ profissionais }: { profissionais: ProfissionalCadastrado[] }) {
@@ -69,7 +75,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
   // Cada etapa tem endereço próprio (?tela=valor, ?tela=dados...). O Pix desfaz as etapas do
   // formulário no histórico: voltar não reabre um Pix já gerado.
   const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar: temEtapaAnterior } = useEtapaNaUrl<Etapa>("carregando", (e) =>
-    e === "carregando" || e === "plano" ? null : e,
+    e === "carregando" || e === "vagas" || e === "plano" ? null : e,
   );
   const [plano, setPlano] = useState<PlanoFamilia>("programa");
   const [valor, setValor] = useState<number>(valorSugerido("programa"));
@@ -111,8 +117,27 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
   });
 
   // Abre no plano. Sem sessão vai pro login e volta pra cá; com acesso já liberado, pro painel.
+  // Com vagas encerradas, só quem já tem acesso passa: o resto lê o aviso aqui, sem precisar entrar.
   useEffect(() => {
     (async () => {
+      sincronizarModoNoMixpanel();
+      const modoVagas = emModoVagas();
+      if (modoVagas) {
+        let diagnosticoFeito = false;
+        // Falha na conferência não abre a compra: cai no aviso.
+        try {
+          const conferencia = await chamarApi("/api/familia/perfil");
+          if (conferencia?.ok) {
+            const perfil = (await conferencia.json()) as { acessoLiberado: boolean; temDiagnostico: boolean };
+            if (perfil.acessoLiberado) return router.replace("/familia/programa");
+            diagnosticoFeito = Boolean(perfil.temDiagnostico);
+          }
+        } catch {}
+        setTemDiagnostico(diagnosticoFeito);
+        trocar("vagas");
+        track("checkout_bloqueado_vagas", { tem_diagnostico: diagnosticoFeito });
+        return;
+      }
       const resposta = await chamarApi("/api/familia/perfil");
       if (!resposta || resposta.status === 401) {
         guardarDestinoDepoisDoLogin("/familia/checkout");
@@ -135,10 +160,10 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
     })();
   }, [router]);
 
-  // Cada troca de tela começa do topo, e cada etapa vista vai pro funil.
+  // Cada troca de tela começa do topo, e cada etapa vista vai pro funil. A tela fechada não é etapa dele.
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (etapa !== "carregando") track("checkout_etapa_vista", { etapa, plano });
+    if (etapa !== "carregando" && etapa !== "vagas")track("checkout_etapa_vista", { etapa, plano });
     // O plano entra como propriedade, mas o evento é da troca de etapa.
   }, [etapa]);
 
@@ -315,6 +340,16 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
   // Abrindo a tela: o esqueleto dos dois planos, a primeira etapa. Gerando o Pix continua o loader,
   // porque é a espera de uma ação, não da página.
   if (etapa === "carregando") return <EsqueletoFamilia variante="checkout" />;
+
+  if (etapa === "vagas") {
+    return (
+      <div className="plano-pagina familia-checkout" data-etapa="vagas">
+        <ContainerConteudo id="familia-vagas">
+          <VagasEncerradas variante="checkout" temDiagnostico={temDiagnostico} />
+        </ContainerConteudo>
+      </div>
+    );
+  }
 
   if (gerando) {
     return (

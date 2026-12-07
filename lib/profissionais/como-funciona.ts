@@ -1,6 +1,8 @@
 // Textos da seção "Como funciona" dos profissionais.
 // Fonte: docs/profissionais/como-funciona-conteudo.md, palavra por palavra.
 
+import { HREF_LP_FOLEGO } from "@/lib/familia/config";
+
 export type Link = { rotulo: string; href: string };
 export type ItemTexto = { titulo: string; texto: string };
 export type Pergunta = { pergunta: string; resposta: string; link?: Link };
@@ -25,7 +27,7 @@ export const LINK_VER_PSICOLOGOS: Link = { rotulo: "Ver psicólogos", href: "/pr
 export const LINK_VER_PSIQUIATRAS: Link = { rotulo: "Ver psiquiatras", href: "/profissionais/psiquiatras" };
 // Topo da lista em /profissionais: destino dos botões "Ver psicólogos" e "Ver psiquiatras" da própria tela.
 export const ID_LISTA_PROFISSIONAIS = "lista-profissionais";
-export const LINK_CONHECER_FOLEGO: Link = { rotulo: "Conhecer o Fôlego", href: "/familia" };
+export const LINK_CONHECER_FOLEGO: Link = { rotulo: "Conhecer o Fôlego", href: HREF_LP_FOLEGO };
 export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas", href: "/redes-de-apoio?tipo=publicas" };
 
 // A1
@@ -498,6 +500,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
         pergunta: "Posso marcar uma consulta pra alguém que não quer ir?",
         resposta:
           "A consulta precisa ser vontade de quem vai. O que você pode fazer é cuidar de você e aprender a conversar de um jeito que aumenta a chance de a pessoa aceitar ajuda. O Fôlego foi feito pra isso.",
+        link: LINK_CONHECER_FOLEGO,
       },
     ],
   },

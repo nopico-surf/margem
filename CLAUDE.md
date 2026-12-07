@@ -37,6 +37,13 @@ proxy.ts                        manda "/" pra /inicio no servidor, sem piscar
   /privacidade/page.tsx       política completa, texto longo
   /ui/page.tsx                galeria de componentes (só dev)
   /familia                    programa de 8 semanas para familiares (briefing em docs/familia-briefing.md), com login social
+  /familia/vagas              Fôlego com vagas encerradas (fila docs/familia-briefings/N14-fila.md). Com VAGAS_ENCERRADAS_LIGADO
+                              (lib/familia/config.ts) em true, o proxy.ts leva /familia para /familia/vagas, e o resultado e o
+                              checkout mostram "Vagas encerradas". ?vagas=0 tira o navegador do modo (volta a LP de hoje e o
+                              checkout), ?vagas=1 devolve. HREF_LP_FOLEGO aponta para a rota certa. Campanha no GTM:
+                              1. Em Acionadores, criar um "Evento personalizado" com nome do evento folego_grupo_whatsapp.
+                              2. Criar uma tag do Meta Pixel (ou do Google Ads) do tipo "Lead" disparada por esse acionador. Não mandar parâmetro nenhum junto.
+                              3. Publicar e testar no modo de visualização do GTM tocando no botão do grupo em /familia/vagas.
 /content/familia              blocos do resultado, módulos e cenários do simulador, em markdown
   /api/orientacao/route.ts    o endpoint que importa
 /components

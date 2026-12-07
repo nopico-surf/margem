@@ -386,6 +386,78 @@
   background: var(--colors-neutral-50);
 }
 
+/* ===== vagas encerradas (components/familia/VagasEncerradas, fila N14) ===== */
+
+/* LP e resultado: a caixa interna do cartão, com o título, o texto e os dois botões. */
+.vagas-encerradas-caixa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-lg);
+  background: var(--colors-neutral-50);
+}
+
+.vagas-encerradas-chamada {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+/* Checkout: um cartão branco só, sem a faixa verde. */
+.vagas-encerradas-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+}
+
+.vagas-encerradas-chamada h3,
+.vagas-encerradas-chamada p,
+.vagas-encerradas-cartao h1,
+.vagas-encerradas-cartao p {
+  margin: 0;
+}
+
+.vagas-encerradas-chamada h3,
+.vagas-encerradas-cartao h1 {
+  color: var(--colors-neutral-950);
+}
+
+.vagas-encerradas-texto {
+  color: var(--colors-alpha-88);
+}
+
+.vagas-encerradas-seguranca {
+  color: var(--colors-neutral-950);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Empilhados no celular, lado a lado quando cabem (280 de cada: 288 menos 8). */
+.vagas-encerradas-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.vagas-encerradas-acoes > .btn {
+  flex: 1 1 calc(var(--size-96) * 3 - var(--spacing-8));
+  min-width: 0;
+}
+
+.vagas-encerradas-cartao .vagas-encerradas-acoes {
+  margin-top: var(--spacing-8);
+}
+
+@media (min-width: 48em) {
+  .vagas-encerradas-caixa,
+  .vagas-encerradas-cartao {
+    padding: var(--spacing-24);
+  }
+}
+
 /* ===== checkout ===== */
 
 /* O checkout usa as faixas de tela cheia do /plano (ContainerConteudo): sem o padding e a largura do

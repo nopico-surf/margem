@@ -6,6 +6,7 @@ import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { OfertaPrograma } from "@/components/familia/OfertaPrograma";
+import { VagasEncerradas } from "@/components/familia/VagasEncerradas";
 import { Button } from "@/components/ui/Button";
 import { aplicarApelido, ROTULO_PROBLEMA } from "@/lib/familia/diagnostico";
 import type { Resultado } from "@/lib/familia/resultado";
@@ -18,15 +19,18 @@ import { track } from "@/lib/mixpanel";
 // depois dos avisos e, em modo de segurança, depois do cartão de segurança, nunca antes. Sem
 // `modulosDaOferta` (quem já comprou, ou a página de exemplo), entra "Começar o módulo 1" no lugar.
 // `profissionais`: lista dos carrosséis (aviso de álcool diário e contatos de emergência).
+// `modoVagas` (fila N14): no lugar da oferta entra "Vagas encerradas".
 export function ResultadoVisao({
   resultado,
   apelido,
   modulosDaOferta = null,
+  modoVagas = false,
   profissionais,
 }: {
   resultado: Resultado;
   apelido: string;
   modulosDaOferta?: string[] | null;
+  modoVagas?: boolean;
   profissionais?: ProfissionalCadastrado[];
 }) {
   const [copiado, setCopiado] = useState(false);
@@ -143,7 +147,11 @@ export function ResultadoVisao({
       {/* Quem não comprou: o banner é o botão principal (briefing 01b). Quem comprou: o módulo 1. */}
       {modulosDaOferta ? (
         <section className="familia-secao">
-          <OfertaPrograma variante="resultado" apelido={apelido} modulos={modulosDaOferta} seguranca={!conversa} />
+          {modoVagas ? (
+            <VagasEncerradas variante="resultado" apelido={apelido} modulos={modulosDaOferta} seguranca={!conversa} />
+          ) : (
+            <OfertaPrograma variante="resultado" apelido={apelido} modulos={modulosDaOferta} seguranca={!conversa} />
+          )}
         </section>
       ) : (
         <section className="familia-secao">

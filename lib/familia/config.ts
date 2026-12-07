@@ -61,3 +61,12 @@ export const CHAVE_POSICAO_AUDIO = "margem-familia-audio";
 // Áudio e vídeo do programa escondidos por enquanto (30/11/2026): player do módulo, vídeo, rota
 // /api/familia/audio e os botões de voz do treino de conversa. O código fica; true religa tudo.
 export const AUDIO_E_VIDEO_LIGADOS = false;
+
+// Fôlego com vagas encerradas (fila N14, 05/12/2026). Ligada, para todo mundo: a /familia leva para a
+// /familia/vagas, e o resultado e o checkout mostram "Vagas encerradas" no lugar da compra. Quem já
+// comprou segue no programa. ?vagas=0 tira um navegador do modo (teste do time); ?vagas=1 devolve.
+// false desliga tudo e a /familia volta como era.
+export const VAGAS_ENCERRADAS_LIGADO = true;
+export const URL_GRUPO_WHATSAPP = "https://chat.whatsapp.com/DIm8X9xBCc2AalzTyxcqmq";
+export const HREF_LP_FOLEGO = VAGAS_ENCERRADAS_LIGADO ? "/familia/vagas" : "/familia";
+export const COOKIE_SAIR_DAS_VAGAS = "margem-folego-vagas-sair";

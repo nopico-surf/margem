@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GlifoCheckCircle, GlifoClose } from "@/components/icons/glifos";
+import { GlifoCheckCircle } from "@/components/icons/glifos";
+import { ComoFuncionaOValor } from "@/components/familia/ComoFuncionaOValor";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
   DIAS_PARA_DESISTIR,
+  MENOR_VALOR_OFERECIDO,
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
   VALOR_SUGERIDO,
@@ -59,7 +61,7 @@ const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PR
 const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIMA;
 const APOIO_PRECO = `R$ ${MINIMO} a R$ ${MAXIMO}, você escolhe. Uma vez só, no Pix, com ${DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.`;
 
-const ITENS_INCLUIDOS = [
+export const ITENS_INCLUIDOS = [
   "8 módulos, um por semana, de 5 a 7 minutos de leitura",
   "Diário e metas pequenas para cuidar de você",
   "Treino de conversa, para ensaiar antes de falar",
@@ -71,7 +73,6 @@ const ITENS_INCLUIDOS = [
 const ALTURA_DA_BARRA = 96;
 
 export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca = false, barraFixa = true }: OfertaProgramaProps) {
-  const lightbox = useRef<HTMLDialogElement>(null);
   const secao = useRef<HTMLElement>(null);
   const acoes = useRef<HTMLDivElement>(null);
   const [barraVisivel, setBarraVisivel] = useState(false);
@@ -137,11 +138,6 @@ export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca
     ],
   }[variante];
 
-  function abrirLightbox() {
-    lightbox.current?.showModal();
-    track("oferta_clicada", { variacao: variante, acao: "saiba_mais" });
-  }
-
   const botaoPrincipal = (
     <Button tamanho="medium" larguraTotal href={`/familia/checkout?origem=${variante}`} onClick={clicar("escolher_valor")}>
       Escolher meu valor e continuar
@@ -157,15 +153,13 @@ export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca
               {titulo}
             </h2>
             <p className="oferta-programa-preco">
-              R$ {MINIMO} a R$ {MAXIMO}
+              R$ {MENOR_VALOR_OFERECIDO} a R$ {MAXIMO}
             </p>
             <p className="oferta-programa-apoio">
               Você escolhe quanto pagar, e o valor sugerido é R$ {VALOR_SUGERIDO}. Uma vez só, no Pix, com {DIAS_PARA_DESISTIR} dias para pedir o dinheiro
               de volta.
             </p>
-            <button type="button" className="oferta-programa-saiba-mais" onClick={abrirLightbox}>
-              Ver como funciona o valor
-            </button>
+            <ComoFuncionaOValor onAbrir={() => track("oferta_clicada", { variacao: variante, acao: "saiba_mais" })} />
           </>
         ) : (
           <h2 id={idTitulo} className="oferta-programa-titulo">
@@ -285,35 +279,6 @@ export function OfertaPrograma({ variante, apelido = "", modulos = [], seguranca
 
       {comBarra && barraVisivel && (
         <div className="familia-lp-cta-barra oferta-programa-barra">{botaoPrincipal}</div>
-      )}
-
-      {variante === "lp" && (
-        <dialog
-          ref={lightbox}
-          className="oferta-programa-lightbox"
-          aria-labelledby="oferta-lightbox-titulo"
-          onClick={(evento) => {
-            if (evento.target === evento.currentTarget) lightbox.current?.close();
-          }}
-        >
-          <div className="oferta-programa-lightbox-conteudo">
-            <button type="button" className="oferta-programa-lightbox-x" aria-label="Fechar" onClick={() => lightbox.current?.close()}>
-              <GlifoClose size={24} />
-            </button>
-            <h2 id="oferta-lightbox-titulo">Como funciona o valor</h2>
-            <p>
-              O programa é o mesmo em qualquer valor que você escolher: os 8 módulos, as ferramentas e os treinos de conversa. Nada fica de fora se você
-              pagar menos.
-            </p>
-            <p>Você escolhe dentro da faixa, sem precisar justificar.</p>
-            <p>Quem pode pagar mais ajuda a manter o valor mínimo baixo para quem pode menos.</p>
-            <p>É um pagamento só, no Pix. Não tem mensalidade e ninguém vai cobrar você de novo depois.</p>
-            <p>Se não for para você, peça o dinheiro de volta em até {DIAS_PARA_DESISTIR} dias. Num toque, sem precisar explicar por quê.</p>
-            <Button tamanho="medium" larguraTotal onClick={() => lightbox.current?.close()}>
-              Fechar
-            </Button>
-          </div>
-        </dialog>
       )}
     </section>
   );

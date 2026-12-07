@@ -15,6 +15,10 @@ export const VALOR_SUGERIDO = 97;
 export const VALORES_PROGRAMA_COM_ACOMPANHAMENTO = [37, 53, 77, 101, 117] as const;
 export const VALOR_SUGERIDO_COM_ACOMPANHAMENTO = 77;
 
+// O menor valor que o Fôlego oferece (o primeiro degrau com acompanhamento): é o começo da faixa onde a
+// tela mostra o preço do Fôlego inteiro ("R$ 37 a R$ 147"), não de um plano só.
+export const MENOR_VALOR_OFERECIDO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[0];
+
 export function valorSugerido(plano: PlanoFamilia): number {
   return plano === "acompanhamento" ? VALOR_SUGERIDO_COM_ACOMPANHAMENTO : VALOR_SUGERIDO;
 }

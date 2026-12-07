@@ -4,18 +4,22 @@ import { useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
+import { HREF_LP_FOLEGO } from "@/lib/familia/config";
 import { temEtapaAnterior } from "@/lib/familia/useEtapaNaUrl";
+// Só pela carga: aplica o ?vagas=0 e o ?vagas=1 em qualquer tela do programa (fila N14).
+import "@/lib/familia/vagas";
 import { SairRapido } from "./SairRapido";
 
 // Pra onde a seta do header leva quando a tela não tem setinha própria. Pela rota, nunca
-// router.back(): quem chegou por link direto sairia do site. Na LP e no painel não tem seta.
+// router.back(): quem chegou por link direto sairia do site. Na LP (a /familia e a /familia/vagas, fila
+// N14) e no painel não tem seta.
 // Setinha da tela sozinha (.familia-voltar sem barra de progresso ao lado) fica escondida pelo CSS
 // (familia.css) e a seta do header clica nela, pra manter o destino de cada tela. Setinha junto da
 // barra fica, e o CSS esconde a do header, pra não aparecerem duas.
 function destinoDoVoltar(rota: string): string | null {
-  if (rota === "/familia" || rota === "/familia/programa") return null;
+  if (rota === "/familia" || rota === "/familia/vagas" || rota === "/familia/programa") return null;
   if (rota.startsWith("/familia/programa/")) return "/familia/programa";
-  if (rota.startsWith("/familia/")) return "/familia";
+  if (rota.startsWith("/familia/")) return HREF_LP_FOLEGO;
   return null;
 }
 
@@ -57,7 +61,7 @@ export function CabecalhoFamilia() {
     <div className="familia-cabecalho">
       <Header
         onOpenMenu={() => setMenuAberto(true)}
-        hrefDoLogo="/familia"
+        hrefDoLogo={HREF_LP_FOLEGO}
         mostrarProfissionais={false}
         antesDoMenu={<SairRapido />}
         onVoltar={conversa ? undefined : voltar}

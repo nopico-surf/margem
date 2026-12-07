@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { LOGIN_GATE } from "@/lib/familia/config";
+import { HREF_LP_FOLEGO, LOGIN_GATE } from "@/lib/familia/config";
 import { aplicarApelido, calcularSafetyMode, perguntasVisiveis, respondida, type Problema, type Respostas } from "@/lib/familia/diagnostico";
 import { lerRespostasLocais, salvarRespostasLocais, temSessao } from "@/lib/familia/fluxo-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
@@ -106,7 +106,7 @@ export function DiagnosticoCliente() {
           className="familia-voltar"
           type="button"
           aria-label="Voltar para a pergunta anterior"
-          onClick={() => (podeVoltar ? voltar() : router.push("/familia"))}
+          onClick={() => (podeVoltar ? voltar() : router.push(HREF_LP_FOLEGO))}
         >
           <GlifoArrowBack size={24} />
         </button>

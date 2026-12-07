@@ -1,4 +1,5 @@
 import { OfertaPrograma } from "@/components/familia/OfertaPrograma";
+import { VagasEncerradas } from "@/components/familia/VagasEncerradas";
 
 // Banner de oferta do programa para familiares (briefing 01), nas quatro variações do canvas "Banner
 // de oferta". Os botões são o Button (hover, pressed, focus e carregando são os dele).
@@ -30,6 +31,21 @@ export function OfertaProgramaGaleria({ modulos }: { modulos: string[] }) {
       </Estado>
       <Estado nome="bloqueado (módulo sem compra)">
         <OfertaPrograma variante="bloqueado" apelido="Lu" />
+      </Estado>
+      <Estado nome="vagas encerradas: lp">
+        <VagasEncerradas variante="lp" />
+      </Estado>
+      <Estado nome="vagas encerradas: resultado">
+        <VagasEncerradas variante="resultado" apelido="Lu" modulos={modulos} />
+      </Estado>
+      <Estado nome="vagas encerradas: resultado em modo de segurança">
+        <VagasEncerradas variante="resultado" apelido="Lu" modulos={modulos} seguranca />
+      </Estado>
+      <Estado nome="vagas encerradas: checkout sem diagnóstico">
+        <VagasEncerradas variante="checkout" />
+      </Estado>
+      <Estado nome="vagas encerradas: checkout com diagnóstico">
+        <VagasEncerradas variante="checkout" temDiagnostico />
       </Estado>
     </div>
   );
