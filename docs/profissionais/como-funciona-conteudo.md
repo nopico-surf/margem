@@ -427,7 +427,7 @@ O atendimento com hora marcada não é pra emergência. Se você corre risco ago
 
 **H2: Como funciona com {{nome}}**
 
-**1. Mande o horário que fica bom**
+**1. Informe os horários que funcionam para você**
 Toque em "Agendar pelo WhatsApp" e diga os dias e horários que você pode.
 
 **2. A Margem combina com {{nome}}**
