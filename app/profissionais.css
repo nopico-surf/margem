@@ -143,7 +143,7 @@
 
 /* A barra da lista entra subindo de baixo. A do "Agendar" do profissional não anima. */
 .profissionais-pagina .profissional-agendar-barra {
-  animation: profissionais-barra-sobe 250ms ease-out;
+  animation: profissionais-barra-sobe var(--duration-260) ease-out;
 }
 
 @keyframes profissionais-barra-sobe {
