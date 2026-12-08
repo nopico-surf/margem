@@ -6738,6 +6738,178 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "remédio para alcoólatra" (escrito e publicado em 08/12/2026 pela tarefa diária), escrito depois da
+  // pesquisa dos 10 primeiros do Google (docs/pesquisas-blog/remedio-para-alcoolatra.md). Formato dos títulos:
+  // perguntas (o anterior, alcoolico-ou-alcoolatra, usou afirmativos). Fatos conferidos contra o guia de como parar
+  // de beber (dissulfiram só com a pessoa sabendo, nunca escondido, produtos sem receita sem evidência) e contra o
+  // CISA (dissulfiram descontinuado no Brasil em 2019 pela fabricante, acamprosato fora do mercado nacional,
+  // naltrexona com receita e de graça em alguns municípios, como São Paulo; efeito modesto e melhor com apoio
+  // psicossocial). Nalmefeno, topiramato, baclofeno, gabapentina e semaglutida escritos com cautela. Sem doses, de
+  // propósito. Mesma exceção de copy dos outros guias.
+  {
+    slug: "remedio-para-alcoolatra",
+    publicadoEm: "2026-12-08",
+    atualizadoEm: "2026-12-08",
+    title: "Remédio para alcoólatra: o que existe no Brasil e como conseguir | Margem",
+    descricao:
+      "Quais remédios ajudam a reduzir a vontade de beber, o que de fato está à venda no Brasil, por que nunca dar escondido, o que dizer de gotas e homeopatia e onde conseguir receita.",
+    h1: "Remédio para alcoólatra: o que funciona, o que não funciona e onde conseguir",
+    abertura:
+      "Quem procura remédio para alcoólatra costuma estar cansado. Às vezes é a própria pessoa, que já tentou parar ou diminuir e não conseguiu. Às vezes é alguém da família, procurando qualquer coisa que faça a bebida perder espaço em casa.\n\nExistem, sim, remédios que ajudam. Mas nem todos que aparecem na internet estão à venda no Brasil, nenhum funciona sozinho e alguns podem ser perigosos se usados do jeito errado. Neste guia, a gente explica quais são, como agem, o que não tem evidência e onde conseguir uma receita, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Existe remédio para alcoolismo?",
+        blocos: [
+          p("Existe. Alguns remédios ajudam a reduzir a vontade de beber, a diminuir a quantidade e a evitar uma recaída depois que a pessoa parou. Eles não apagam a vontade de uma vez nem resolvem tudo, mas podem deixar o caminho mais leve."),
+          p("Todos pedem receita e acompanhamento médico. Quem receita costuma ser um psiquiatra ou um clínico geral, depois de conversar sobre o quanto a pessoa bebe, há quanto tempo, a saúde do fígado e os outros remédios que ela toma."),
+        ],
+      },
+      {
+        titulo: "Quais são os remédios usados?",
+        blocos: [
+          p("Os remédios mais estudados pra quem tem uma relação difícil com a bebida são estes. A última coluna importa: parte do que aparece em sites e vídeos não é vendida no Brasil."),
+          {
+            tipo: "tabela",
+            legenda: "Remédios usados no cuidado com o álcool e a situação de cada um no Brasil",
+            colunas: ["Remédio", "Como age", "No Brasil"],
+            linhas: [
+              ["Naltrexona", "Diminui o prazer que o álcool dá e a vontade de beber", "À venda com receita, e de graça em algumas cidades"],
+              ["Dissulfiram", "Faz a pessoa passar muito mal se beber", "O fabricante parou de produzir em 2019, e ficou difícil de encontrar"],
+              ["Acamprosato", "Ajuda a manter quem já parou, aliviando o desconforto dos primeiros meses", "Não é vendido no Brasil"],
+              ["Nalmefeno", "Parecido com a naltrexona, pensado pra quem quer beber menos", "Usado em alguns países da Europa, não é vendido aqui"],
+              ["Topiramato, baclofeno e gabapentina", "Remédios de outras doenças que alguns médicos usam em casos específicos", "À venda com receita, a critério do médico"],
+            ],
+          },
+          p("Na prática, a naltrexona é a opção que um médico no Brasil mais consegue receitar hoje. Os outros remédios da última linha podem entrar quando ela não serve, sempre com avaliação."),
+        ],
+      },
+      {
+        titulo: "Qual remédio tira a vontade de beber?",
+        blocos: [
+          p("Nenhum tira a vontade por completo, mas a naltrexona é o que mais ajuda nisso. Ela diminui a sensação boa que a bebida dá, e com o tempo muita gente percebe que a vontade fica mais fraca e que fica mais fácil parar depois do primeiro copo."),
+          p("Diferente do dissulfiram, ela não provoca reação se a pessoa beber. Por isso também pode ser usada por quem ainda não quer parar e prefere começar diminuindo."),
+          p("Alguns cuidados importantes:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Não pode ser usada por quem toma remédios opioides, como morfina, codeína e tramadol, nem por quem usa outros opioides",
+              "Pede cuidado com quem tem doença no fígado, e o médico pode pedir exames antes",
+              "Os efeitos mais comuns no começo são enjoo, dor de cabeça, tontura e cansaço, que costumam passar",
+              "A farmácia retém a receita",
+            ],
+          },
+          p("O efeito costuma ser moderado e varia de pessoa pra pessoa. Funciona melhor junto com terapia, grupo de apoio ou outro acompanhamento."),
+        ],
+      },
+      {
+        titulo: "Qual é o nome do pozinho para parar de beber?",
+        blocos: [
+          p("O pó que muita gente procura costuma ser o dissulfiram, que foi vendido no Brasil com o nome de Antietanol. Ele não tira a vontade de beber: faz a pessoa passar muito mal se beber depois de tomar. Os sintomas incluem vermelhidão no rosto, enjoo, vômito, coração acelerado, queda de pressão e falta de ar, e a reação pode ser grave."),
+          p("Ele só faz sentido com a pessoa sabendo, querendo usar e com um médico acompanhando. Hoje ele é difícil de encontrar no Brasil, porque o fabricante parou de produzir em 2019. Desconfie de quem vende o pozinho pela internet ou em manipulação sem receita."),
+        ],
+      },
+      {
+        titulo: "Dá pra dar remédio pra alguém sem a pessoa saber?",
+        blocos: [
+          p("Não. Colocar remédio escondido na comida ou na bebida de alguém é perigoso e pode colocar a vida da pessoa em risco, principalmente com o dissulfiram: se ela beber sem saber que tomou, a reação pode ser forte e ela nem vai entender o que está acontecendo."),
+          p("Também não funciona como a família espera. Remédio pra álcool depende de a pessoa saber o que está tomando e por quê, e de alguém acompanhando de perto. Feito escondido, ainda quebra a confiança justo quando ela mais importa."),
+          p("Se a pessoa que você ama ainda não quer se tratar, dá pra começar pela conversa e por cuidar de você também. [Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra) [Ler o que fazer quando o marido bebe demais](/blog/marido-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Gotas, homeopatia e remédio caseiro funcionam?",
+        blocos: [
+          p("Não há evidência de que gotas \"anti-álcool\", florais, homeopatia, glóbulos, chás ou receitas caseiras ajudem a parar ou diminuir a bebida. Muitos desses produtos aparecem em anúncio, com promessa de resultado em poucos dias e preço alto."),
+          p("O maior risco não é o produto em si: é a pessoa e a família gastarem tempo, dinheiro e esperança numa promessa e adiarem um cuidado que poderia ajudar. Desconfie de qualquer coisa vendida sem receita que promete acabar com a vontade de beber, e mais ainda se ela diz que pode ser dada sem a pessoa saber."),
+          p("Também há pesquisas sobre remédios novos, como a semaglutida, usada pra diabetes e emagrecimento. Os resultados chamam atenção, mas ela ainda não tem indicação aprovada pra álcool e não deve ser usada com esse fim por conta própria."),
+        ],
+      },
+      {
+        titulo: "E os remédios para a abstinência?",
+        blocos: [
+          p("São outra coisa. Quem bebe muito todo dia pode ter abstinência ao parar: tremor, suor, ansiedade, insônia e, nos casos graves, convulsão e confusão. Nesses primeiros dias, o médico pode receitar calmantes por pouco tempo e vitamina B1, que protege o cérebro de quem bebeu muito por anos."),
+          p("Isso precisa ser feito com acompanhamento, e nunca com calmante tomado por conta própria junto com bebida, porque a mistura pode deixar a respiração lenta demais. Se você bebe todo dia e sente tremor ou suor quando fica sem beber, fale com um médico antes de parar. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Tremor muito forte, convulsão, confusão ou alucinação são emergência: ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Remédio sozinho resolve?",
+        blocos: [
+          p("Raramente. Os estudos mostram que esses remédios ajudam, mas o efeito é moderado e fica maior quando vem junto com outros cuidados:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Terapia, pra entender o que a bebida faz por você e o que pode ocupar esse lugar",
+              "Grupo de apoio, como os Alcoólicos Anônimos, pra quem se identifica",
+              "Pessoas de confiança que saibam o que você está vivendo",
+              "Mudanças na rotina, nos lugares e nos horários em que a bebida costuma aparecer",
+            ],
+          },
+          p("Cada pessoa tem seu tempo, e voltar a beber depois de um período sem beber não apaga o que já foi feito. [Ler sobre recaída](/blog/recaida) [Ler sobre como parar de beber](/blog/como-parar-de-beber)"),
+        ],
+      },
+      {
+        titulo: "Dá pra usar remédio pra beber menos, sem parar?",
+        blocos: [
+          p("Dá. Nem todo mundo quer ou consegue parar de uma vez, e diminuir já reduz riscos pro corpo, pras relações e pro trabalho. A naltrexona pode ajudar nesse caminho, e alguns médicos receitam justamente pra isso."),
+          p("Na Margem, a gente acredita que o cuidado começa de onde a pessoa está. Isso tem nome: [redução de danos](/blog/reducao-de-danos). Parar continua sendo um caminho possível, e muita gente chega lá depois de começar diminuindo."),
+        ],
+      },
+      {
+        titulo: "Onde conseguir receita e quanto custa?",
+        blocos: [
+          p("Pelo SUS, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com álcool e outras drogas, sem precisar de encaminhamento. A Unidade Básica de Saúde também pode fazer uma primeira avaliação. Em algumas cidades, como São Paulo, a naltrexona sai de graça na rede pública: vale perguntar no próprio serviço."),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 110 a R$ 290, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se um remédio faz sentido e acompanhar o tratamento. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo, e familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Qual o melhor remédio para tirar o vício do álcool?",
+        resposta:
+          "Não existe um melhor pra todo mundo. No Brasil, a naltrexona é o remédio mais usado pra reduzir a vontade de beber, sempre com receita. O médico escolhe depois de avaliar a sua saúde, e o remédio funciona melhor junto com terapia ou outro apoio.",
+      },
+      {
+        pergunta: "Qual o nome do pozinho para parar de beber?",
+        resposta:
+          "Costuma ser o dissulfiram, vendido antes como Antietanol. Ele faz a pessoa passar muito mal se beber e só pode ser usado com ela sabendo e com acompanhamento médico. O fabricante parou de produzir no Brasil em 2019. Dar escondido coloca a vida da pessoa em risco.",
+      },
+      {
+        pergunta: "Qual medicação tira a vontade de beber?",
+        resposta:
+          "A naltrexona diminui o prazer que a bebida dá e, com o tempo, a vontade de beber. Ela não apaga a vontade por completo e pede receita. Não pode ser usada por quem toma remédios opioides e pede cuidado com quem tem doença no fígado.",
+      },
+      {
+        pergunta: "Remédio para parar de beber pode ser comprado na farmácia sem receita?",
+        resposta:
+          "Os remédios que têm evidência, como a naltrexona, só saem com receita, e a farmácia retém uma via. O que é vendido sem receita com promessa de acabar com a vontade de beber, como gotas, florais e homeopatia, não tem evidência de que funcione.",
+      },
+      {
+        pergunta: "Existe remédio para alcoólatra pelo SUS?",
+        resposta:
+          "O CAPS AD e a Unidade Básica de Saúde atendem sem custo e podem receitar remédio quando faz sentido. Em algumas cidades, como São Paulo, a naltrexona é distribuída de graça na rede pública. Vale perguntar no serviço mais perto de você.",
+      },
+      {
+        pergunta: "Pode tomar naltrexona e beber?",
+        resposta:
+          "A naltrexona não provoca reação forte com álcool, como o dissulfiram, e alguns médicos receitam pra quem quer beber menos. Mesmo assim, como usar e se dá pra beber durante o tratamento é algo pra combinar com quem receitou.",
+      },
+      {
+        pergunta: "O que corta a vontade de beber?",
+        resposta:
+          "Além do remédio, ajudam terapia, ter com quem conversar quando a vontade aperta, comer bem, dormir melhor e mudar a rotina nos horários e lugares em que a bebida costuma aparecer. A vontade vem em ondas e costuma passar em alguns minutos.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
