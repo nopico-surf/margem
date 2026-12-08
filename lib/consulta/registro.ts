@@ -216,6 +216,19 @@ export async function buscarRepassesParaTentar(): Promise<string[]> {
   return (data ?? []).map((linha) => linha.id as string);
 }
 
+// Repasses parados em enviando há mais de 1 hora: resposta incerta do Asaas ou servidor que caiu no meio.
+export async function contarRepassesTravados(): Promise<number> {
+  const supabase = getServerClient();
+  if (!supabase) return 0;
+  const { count, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("id", { count: "exact", head: true })
+    .eq("repasse", "enviando")
+    .lt("atualizado_em", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+  if (error) console.error("[consulta] contarRepassesTravados falhou:", error.message);
+  return count ?? 0;
+}
+
 // Subconta do profissional. A chave de API já chega criptografada.
 export async function salvarSubconta(
   profissionalId: string,

@@ -1,5 +1,5 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { tokenConfere } from "@/lib/token-confere";
 import { encerrarAutorizacoesEmVigor } from "@/lib/apoio/autorizacoes";
 import { buscarAssinaturaDaAutorizacao, cancelarAutorizacao, hojeEmBrasilia, mesSeguinte } from "@/lib/asaas";
 import {
@@ -41,15 +41,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function texto(valor: unknown) {
   return typeof valor === "string" && valor ? valor : null;
-}
-
-// Compara pelo hash pra os dois lados terem o mesmo tamanho e a comparação levar o mesmo tempo
-// acerte ou erre: assim não dá pra descobrir o token medindo quanto a resposta demora.
-function tokenConfere(recebido: string | null, esperado: string) {
-  if (!recebido) return false;
-  const a = createHash("sha256").update(recebido).digest();
-  const b = createHash("sha256").update(esperado).digest();
-  return timingSafeEqual(a, b);
 }
 
 // O contractId da autorização é o id do apoio sem hífens (ver lib/asaas.ts).

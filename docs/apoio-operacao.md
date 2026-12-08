@@ -148,6 +148,22 @@ O link vale uma vez. Depois do cadastro ele mostra que não é mais válido, e q
 update profissionais_cadastrados set chave_pix = '{chave}', chave_pix_tipo = '{CPF|CNPJ|EMAIL|PHONE|EVP}' where id = '{id}';
 ```
 
+### Repasse de consulta parado em `enviando`
+
+Quando o Asaas não responde com certeza ao pedido de transferência (demorou mais de 15 segundos, erro de rede ou erro do lado dele), a transferência pode ter saído mesmo assim. O repasse fica em `enviando` e a rotina diária não tenta de novo, pra não pagar duas vezes. Ela só conta: o resultado do cron traz `travados` e o log da Vercel mostra "repasse(s) em enviando há mais de 1 hora".
+
+```sql
+select p.id, p.pago_em, p.repasse_centavos, pc.nome
+from pagamentos_consulta p join profissionais_cadastrados pc on pc.id = p.profissional_id
+where p.repasse = 'enviando' and p.atualizado_em < now() - interval '1 hour'
+order by p.pago_em;
+```
+
+Para cada um, procurar no painel do Asaas, na subconta do profissional (Transferências), uma transferência com a referência externa igual ao `id` do pagamento.
+
+- Saiu: `update pagamentos_consulta set repasse = 'feito', asaas_transferencia_id = '{id da transferência}' where id = '{id}';`
+- Não saiu: `update pagamentos_consulta set repasse = 'falhou' where id = '{id}';` e a rotina do dia seguinte tenta de novo.
+
 ### Régua: quem pagou e não autorizou o Pix Automático
 
 Essas pessoas saem do ar quando o mês pago acaba, a menos que paguem de novo pelo link ou autorizem. Para lembrar cada uma:

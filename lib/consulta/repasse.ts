@@ -8,7 +8,7 @@ import { atualizarPagamento, buscarDadosDoRepasse, buscarProfissionalQueRecebe, 
 
 const TIPOS: TipoChavePix[] = ["CPF", "CNPJ", "EMAIL", "PHONE", "EVP"];
 
-export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falhou" | "ignorado"> {
+export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falhou" | "incerto" | "ignorado"> {
   // Só um pedido de transferência por pagamento, mesmo com aviso repetido e rotina rodando juntos.
   if (!(await travarRepasse(pagamentoId))) return "ignorado";
 
@@ -29,7 +29,19 @@ export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falh
     referencia: pagamentoId,
   });
   if (!transferencia.ok) {
-    console.error(`[consulta] repasse recusado: ${transferencia.motivo} ${transferencia.status ?? ""} ${(transferencia.codigos ?? []).join(",")}`);
+    // Só uma recusa clara (4xx: saldo insuficiente, chave inválida) garante que a transferência não foi
+    // criada; essa volta pra falhou e a rotina tenta de novo. Tempo esgotado, erro de rede, 5xx ou
+    // resposta sem id podem ter transferido mesmo assim: fica em enviando, que nada tenta de novo, até
+    // alguém conferir no painel do Asaas (docs/apoio-operacao.md). Reenviar aqui pagaria duas vezes.
+    // sem_chave: o pedido nem saiu daqui.
+    const recusado =
+      transferencia.motivo === "sem_chave" || (transferencia.status !== undefined && transferencia.status >= 400 && transferencia.status < 500);
+    const detalhe = `${transferencia.motivo} ${transferencia.status ?? ""} ${(transferencia.codigos ?? []).join(",")}`;
+    if (!recusado) {
+      console.error(`[consulta] repasse incerto, conferir no Asaas (pagamento ${pagamentoId}): ${detalhe}`);
+      return "incerto";
+    }
+    console.error(`[consulta] repasse recusado: ${detalhe}`);
     await atualizarPagamento(pagamentoId, { repasse: "falhou" });
     return "falhou";
   }
