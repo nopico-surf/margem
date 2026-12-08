@@ -1,0 +1,74 @@
+import { nomeDoCliente, transferirParaPix, type TipoChavePix } from "@/lib/asaas";
+import { descriptografar } from "./cripto";
+import { atualizarPagamento, buscarDadosDoRepasse, buscarProfissionalQueRecebe, travarRepasse, type PagamentoEncontrado } from "./registro";
+
+// Repasse: a parte do profissional chega na subconta dele pelo split, e daqui sai pra chave Pix dele.
+// Chamado pelo webhook quando o Pix cai e pela rotina diária (app/api/consulta/repasses/cron) pros que
+// falharam (ex.: subconta ainda sem os documentos aprovados).
+
+const TIPOS: TipoChavePix[] = ["CPF", "CNPJ", "EMAIL", "PHONE", "EVP"];
+
+export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falhou" | "ignorado"> {
+  // Só um pedido de transferência por pagamento, mesmo com aviso repetido e rotina rodando juntos.
+  if (!(await travarRepasse(pagamentoId))) return "ignorado";
+
+  const dados = await buscarDadosDoRepasse(pagamentoId);
+  const chave = dados?.chaveCriptografada ? descriptografar(dados.chaveCriptografada) : null;
+  const tipo = TIPOS.find((t) => t === dados?.tipoChavePix);
+  if (!dados || !chave || !dados.chavePix || !tipo) {
+    console.error("[consulta] repasse sem chave da subconta ou sem chave Pix");
+    await atualizarPagamento(pagamentoId, { repasse: "falhou" });
+    return "falhou";
+  }
+
+  const transferencia = await transferirParaPix({
+    chaveDaSubconta: chave,
+    valor: dados.repasseCentavos / 100,
+    chavePix: dados.chavePix,
+    tipoChavePix: tipo,
+    referencia: pagamentoId,
+  });
+  if (!transferencia.ok) {
+    console.error(`[consulta] repasse recusado: ${transferencia.motivo} ${transferencia.status ?? ""} ${(transferencia.codigos ?? []).join(",")}`);
+    await atualizarPagamento(pagamentoId, { repasse: "falhou" });
+    return "falhou";
+  }
+  await atualizarPagamento(pagamentoId, { repasse: "feito", asaas_transferencia_id: transferencia.dados.transferenciaId });
+  return "feito";
+}
+
+function reais(centavos: number) {
+  return (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// Aviso por e-mail ao profissional de que uma consulta foi paga: quem pagou (nome lido no Asaas, não
+// gravado), o valor e quanto vai pra ele. Falha no aviso não desfaz o pagamento.
+export async function avisarProfissional(pagamento: PagamentoEncontrado) {
+  const chave = process.env.RESEND_API_KEY;
+  const remetente = process.env.AVISOS_EMAIL_REMETENTE;
+  const profissional = await buscarProfissionalQueRecebe(pagamento.profissional_id);
+  if (!chave || !remetente || !profissional?.email) {
+    console.error("[consulta] aviso ao profissional sem configuração completa");
+    return false;
+  }
+  const cliente = pagamento.asaas_cliente_id ? await nomeDoCliente(pagamento.asaas_cliente_id) : null;
+  const quem = cliente?.ok ? cliente.dados.nome : "Um paciente";
+  const texto =
+    `${quem} pagou uma consulta pela Margem.\n\n` +
+    `Valor pago: ${reais(pagamento.valor_centavos)}\n` +
+    `Seu repasse: ${reais(pagamento.repasse_centavos)}, enviado para a sua chave Pix.\n\n` +
+    `Equipe Margem`;
+  try {
+    const resposta = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` },
+      body: JSON.stringify({ from: remetente, to: [profissional.email], subject: `Consulta paga: ${quem}`, text: texto }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resposta.ok) console.error("[consulta] resend respondeu", resposta.status);
+    return resposta.ok;
+  } catch (erro) {
+    console.error("[consulta] resend falhou:", erro instanceof Error ? erro.message : "erro");
+    return false;
+  }
+}

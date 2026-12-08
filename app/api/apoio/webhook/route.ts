@@ -17,6 +17,7 @@ import {
   type StatusProfissional,
 } from "@/lib/apoio/registro";
 import { liberarAcessoDaFamilia, retirarAcessoDaFamilia } from "@/lib/familia/compra-servidor";
+import { tratarEventoConsulta } from "@/lib/consulta/webhook";
 
 // Recebe os avisos do Asaas e atualiza o status dos apoios e, quando o apoio é de um profissional, o
 // status dele (que decide se o perfil aparece no site). O painel do Asaas continua sendo onde se
@@ -209,6 +210,10 @@ export async function POST(request: Request) {
   const eventoId = texto(evento?.id);
   const tipo = texto(evento?.event);
   if (!eventoId || !tipo) return NextResponse.json({ error: "corpo_invalido" }, { status: 400 });
+
+  // Pagamento de consulta pelo link do profissional (lib/consulta/webhook.ts): tratado à parte.
+  const consulta = await tratarEventoConsulta(eventoId, tipo, evento);
+  if (consulta) return consulta;
 
   const apoio = await encontrarApoio(evento);
   const registro = await registrarEvento(eventoId, tipo, apoio?.id ?? null);

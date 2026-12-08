@@ -1,0 +1,259 @@
+import { getServerClient } from "@/lib/supabase";
+import type { Especialidade } from "./valores";
+
+// Gravação dos pagamentos de consulta (tabela pagamentos_consulta) e da subconta do profissional.
+// Nome e CPF do paciente nunca chegam aqui: só o id do cliente no Asaas.
+
+export type StatusPagamento = "aguardando" | "pago" | "expirado" | "cancelado" | "estornado" | "falhou";
+export type Repasse = "pendente" | "enviando" | "feito" | "falhou";
+
+export type AtualizacaoPagamento = {
+  status?: StatusPagamento;
+  repasse?: Repasse | null;
+  asaas_cliente_id?: string;
+  asaas_cobranca_id?: string;
+  asaas_transferencia_id?: string;
+  pago_em?: string;
+};
+
+export type ProfissionalQueRecebe = {
+  id: string;
+  nome: string;
+  email: string | null;
+  especialidade: Especialidade;
+  walletId: string;
+};
+
+// O profissional do link, se ele já recebe pela Margem (subconta criada).
+export async function buscarProfissionalQueRecebe(profissionalId: string): Promise<ProfissionalQueRecebe | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("profissionais_cadastrados")
+    .select("id, nome, email, especialidade, asaas_wallet_id, recebe_pela_margem")
+    .eq("id", profissionalId)
+    .maybeSingle();
+  if (error) console.error("[consulta] buscarProfissionalQueRecebe falhou:", error.message);
+  if (!data || !data.recebe_pela_margem || !data.asaas_wallet_id) return null;
+  return { id: data.id, nome: data.nome, email: data.email, especialidade: data.especialidade, walletId: data.asaas_wallet_id };
+}
+
+// Se esse paciente (cliente no Asaas) já pagou alguma consulta a esse profissional. null quando o banco falha.
+export async function ehPrimeiraConsulta(profissionalId: string, clienteId: string): Promise<boolean | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { count, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("id", { count: "exact", head: true })
+    .eq("profissional_id", profissionalId)
+    .eq("asaas_cliente_id", clienteId)
+    .eq("status", "pago");
+  if (error) {
+    console.error("[consulta] ehPrimeiraConsulta falhou:", error.message);
+    return null;
+  }
+  return (count ?? 0) === 0;
+}
+
+export async function criarPagamento(params: {
+  profissionalId: string;
+  valorCentavos: number;
+  repasseCentavos: number;
+  primeira: boolean;
+  clienteId: string;
+}): Promise<string | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .insert({
+      profissional_id: params.profissionalId,
+      valor_centavos: params.valorCentavos,
+      repasse_centavos: params.repasseCentavos,
+      primeira_consulta: params.primeira,
+      asaas_cliente_id: params.clienteId,
+    })
+    .select("id")
+    .single();
+  if (error) console.error("[consulta] criarPagamento falhou:", error.message);
+  return (data?.id as string | undefined) ?? null;
+}
+
+export async function atualizarPagamento(id: string, campos: AtualizacaoPagamento) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { error } = await supabase.from("pagamentos_consulta").update({ ...campos, atualizado_em: new Date().toISOString() }).eq("id", id);
+  if (error) console.error("[consulta] atualizarPagamento falhou:", error.message);
+  return !error;
+}
+
+// Muda só se o status ainda for o lido (dois avisos juntos não se atropelam). Devolve se mudou.
+export async function atualizarPagamentoSeStatus(id: string, statusAtual: StatusPagamento, campos: AtualizacaoPagamento) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .update({ ...campos, atualizado_em: new Date().toISOString() })
+    .eq("id", id)
+    .eq("status", statusAtual)
+    .select("id");
+  if (error) console.error("[consulta] atualizarPagamentoSeStatus falhou:", error.message);
+  return !error && (data?.length ?? 0) > 0;
+}
+
+// Pix ainda não pagos do mesmo paciente com o mesmo profissional: quem gera um novo invalida os antigos.
+export async function buscarPendentesDoPaciente(profissionalId: string, clienteId: string): Promise<{ id: string; asaas_cobranca_id: string | null }[] | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("id, asaas_cobranca_id")
+    .eq("profissional_id", profissionalId)
+    .eq("asaas_cliente_id", clienteId)
+    .eq("status", "aguardando");
+  if (error) {
+    console.error("[consulta] buscarPendentesDoPaciente falhou:", error.message);
+    return null;
+  }
+  return data ?? [];
+}
+
+export type PagamentoEncontrado = {
+  id: string;
+  status: StatusPagamento;
+  repasse: Repasse | null;
+  profissional_id: string;
+  valor_centavos: number;
+  repasse_centavos: number;
+  asaas_cliente_id: string | null;
+};
+
+const COLUNAS_ENCONTRADO = "id, status, repasse, profissional_id, valor_centavos, repasse_centavos, asaas_cliente_id";
+
+export async function buscarPagamentoPor(campo: "id" | "asaas_cobranca_id", valor: string): Promise<PagamentoEncontrado | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("pagamentos_consulta").select(COLUNAS_ENCONTRADO).eq(campo, valor).maybeSingle();
+  if (error) console.error("[consulta] buscarPagamentoPor falhou:", error.message);
+  return (data as PagamentoEncontrado | null) ?? null;
+}
+
+export async function buscarStatusPagamento(id: string): Promise<{ status: StatusPagamento; pago: boolean } | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("pagamentos_consulta").select("status").eq("id", id).maybeSingle();
+  if (error) console.error("[consulta] buscarStatusPagamento falhou:", error.message);
+  if (!data) return null;
+  return { status: data.status as StatusPagamento, pago: data.status === "pago" };
+}
+
+// Mesmo registro de eventos dos apoios (eventos_asaas), apontando pro pagamento de consulta.
+export async function registrarEventoConsulta(id: string, tipo: string, pagamentoId: string): Promise<"novo" | "repetido" | "erro"> {
+  const supabase = getServerClient();
+  if (!supabase) return "erro";
+  const { error } = await supabase.from("eventos_asaas").insert({ id, tipo, pagamento_consulta_id: pagamentoId });
+  if (!error) return "novo";
+  if (error.code === "23505") return "repetido";
+  console.error("[consulta] registrarEventoConsulta falhou:", error.message);
+  return "erro";
+}
+
+// Trava do repasse (migração 0064): passa pra enviando só se ainda estiver pendente ou falhou.
+export async function travarRepasse(id: string): Promise<boolean> {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .update({ repasse: "enviando", atualizado_em: new Date().toISOString() })
+    .eq("id", id)
+    .eq("status", "pago")
+    .in("repasse", ["pendente", "falhou"])
+    .select("id");
+  if (error) console.error("[consulta] travarRepasse falhou:", error.message);
+  return !error && (data?.length ?? 0) > 0;
+}
+
+export type DadosDoRepasse = {
+  repasseCentavos: number;
+  chaveCriptografada: string | null;
+  chavePix: string | null;
+  tipoChavePix: string | null;
+};
+
+export async function buscarDadosDoRepasse(pagamentoId: string): Promise<DadosDoRepasse | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("repasse_centavos, profissionais_cadastrados (asaas_subconta_chave, chave_pix, chave_pix_tipo)")
+    .eq("id", pagamentoId)
+    .maybeSingle();
+  if (error) console.error("[consulta] buscarDadosDoRepasse falhou:", error.message);
+  if (!data) return null;
+  const profissional = (Array.isArray(data.profissionais_cadastrados) ? data.profissionais_cadastrados[0] : data.profissionais_cadastrados) as
+    | { asaas_subconta_chave: string | null; chave_pix: string | null; chave_pix_tipo: string | null }
+    | null;
+  return {
+    repasseCentavos: data.repasse_centavos,
+    chaveCriptografada: profissional?.asaas_subconta_chave ?? null,
+    chavePix: profissional?.chave_pix ?? null,
+    tipoChavePix: profissional?.chave_pix_tipo ?? null,
+  };
+}
+
+// Repasses pra tentar de novo (rotina diária): pendentes ou que falharam.
+export async function buscarRepassesParaTentar(): Promise<string[]> {
+  const supabase = getServerClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("id")
+    .eq("status", "pago")
+    .in("repasse", ["pendente", "falhou"])
+    .order("pago_em")
+    .limit(50);
+  if (error) console.error("[consulta] buscarRepassesParaTentar falhou:", error.message);
+  return (data ?? []).map((linha) => linha.id as string);
+}
+
+// Subconta do profissional. A chave de API já chega criptografada.
+export async function salvarSubconta(
+  profissionalId: string,
+  campos: { subcontaId: string; walletId: string; chaveCriptografada: string; chavePix: string; tipoChavePix: string },
+) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { error } = await supabase
+    .from("profissionais_cadastrados")
+    .update({
+      asaas_subconta_id: campos.subcontaId,
+      asaas_wallet_id: campos.walletId,
+      asaas_subconta_chave: campos.chaveCriptografada,
+      chave_pix: campos.chavePix,
+      chave_pix_tipo: campos.tipoChavePix,
+      recebe_pela_margem: true,
+    })
+    .eq("id", profissionalId);
+  if (error) console.error("[consulta] salvarSubconta falhou:", error.message);
+  return !error;
+}
+
+export async function trocarChavePix(profissionalId: string, chavePix: string, tipoChavePix: string) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { error } = await supabase
+    .from("profissionais_cadastrados")
+    .update({ chave_pix: chavePix, chave_pix_tipo: tipoChavePix })
+    .eq("id", profissionalId);
+  if (error) console.error("[consulta] trocarChavePix falhou:", error.message);
+  return !error;
+}
+
+export async function situacaoDaSubconta(profissionalId: string): Promise<{ temSubconta: boolean } | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("profissionais_cadastrados").select("asaas_subconta_id").eq("id", profissionalId).maybeSingle();
+  if (error) console.error("[consulta] situacaoDaSubconta falhou:", error.message);
+  if (!data) return null;
+  return { temSubconta: Boolean(data.asaas_subconta_id) };
+}
