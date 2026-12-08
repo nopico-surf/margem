@@ -50,7 +50,9 @@ async function consultarPagamento(id: string): Promise<StatusDoPix | null> {
 export function PagarCliente({ slug, profissional }: { slug: string; profissional: Profissional | null }) {
   const [etapa, setEtapa] = useState<Etapa>(profissional ? "valor" : "link_invalido");
   const [menuAberto, setMenuAberto] = useState(false);
-  const [valor, setValor] = useState<number | null>(null);
+  // O segundo valor da faixa é o sugerido: a tela já abre com ele escolhido.
+  const valorSugerido = profissional?.opcoes[1] ?? null;
+  const [valor, setValor] = useState<number | null>(valorSugerido);
   const [outroValorAberto, setOutroValorAberto] = useState(false);
   const [outroValor, setOutroValor] = useState("");
   const [erroOutroValor, setErroOutroValor] = useState("");
@@ -223,9 +225,11 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
                 tamanho="medium"
                 redondo
                 variante={!outroValorAberto && valor === opcao ? "primary" : "secondary"}
+                aria-label={opcao === valorSugerido ? `R$ ${opcao}, sugerido` : `R$ ${opcao}`}
                 onClick={() => escolherValor(opcao)}
               >
                 R$ {opcao}
+                {opcao === valorSugerido && <small> (sugerido)</small>}
               </Button>
             ))}
             <Button tamanho="medium" redondo variante="transparent" onClick={abrirOutroValor}>
