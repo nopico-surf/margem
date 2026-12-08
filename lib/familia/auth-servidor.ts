@@ -12,6 +12,13 @@ export async function usuarioDaRequisicao(request: Request) {
   return { user: data.user, supabase };
 }
 
+// Conta sem login (login anônimo do Supabase): o e-mail dela foi digitado, ninguém confirmou. Ela vê
+// o resultado, mas não paga, não pede acesso gratuito e não ganha nada pelo e-mail (pré-liberado,
+// testador) até entrar com Google ou Facebook.
+export function semLogin(user: { is_anonymous?: boolean }) {
+  return user.is_anonymous === true;
+}
+
 export function naoAutorizado() {
   return Response.json({ error: "nao_autorizado" }, { status: 401 });
 }

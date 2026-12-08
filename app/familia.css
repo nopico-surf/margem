@@ -319,10 +319,16 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
 /* ===== Login ===== */
 
 .familia-login,
-.familia-login-botoes {
+.familia-login-botoes,
+.familia-login-formulario {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
+}
+
+/* Preenchimento sem login: separado dos botões dos provedores. */
+.familia-login-formulario {
+  margin-top: var(--spacing-16);
 }
 
 .familia-login p {

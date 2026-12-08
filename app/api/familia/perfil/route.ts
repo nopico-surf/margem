@@ -1,5 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { buscarPerfil, buscarUltimoDiagnostico, emailValido } from "@/lib/familia/dados";
 import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { TEXTO_CONSENTIMENTO_COMUNICACOES, TEXTO_CONSENTIMENTO_DADOS } from "@/lib/familia/config";
@@ -48,7 +48,8 @@ export async function GET(request: Request) {
     // Só com acesso valendo: o plano comprado e quando o Pix caiu (o prazo da devolução). Acesso
     // sem compra é acesso gratuito.
     compra: perfil?.acesso_liberado_em ? compra : null,
-    testador: ehTestador(user.email ?? perfil?.email),
+    testador: !semLogin(user) && ehTestador(user.email ?? perfil?.email),
+    semLogin: semLogin(user),
     // O que o provedor mandou, pra tela de dados já vir preenchida.
     sugestao: { nome: nomeDoProvedor(user), email: user.email ?? perfil?.email ?? "" },
   });
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
       const { error } = await supabase.from("familia_perfis").update({ email }).eq("user_id", user.id);
       if (error) console.error("[familia] atualizar e-mail falhou:", error.message);
     }
-    if (!existente.acesso_liberado_em && (await emailPreLiberado(supabase, email))) {
+    if (!existente.acesso_liberado_em && !semLogin(user) && (await emailPreLiberado(supabase, email))) {
       const { error } = await supabase
         .from("familia_perfis")
         .update({ acesso_liberado_em: new Date().toISOString() })
@@ -102,7 +103,7 @@ export async function POST(request: Request) {
   const agora = new Date().toISOString();
   const comunicacoes = corpo.consentimentoComunicacoes === true;
   const nomeInformado = typeof corpo.nome === "string" ? corpo.nome.trim().replace(/\s+/g, " ").slice(0, 100) : "";
-  const preLiberado = await emailPreLiberado(supabase, email);
+  const preLiberado = !semLogin(user) && (await emailPreLiberado(supabase, email));
   const { error } = await supabase.from("familia_perfis").insert({
     user_id: user.id,
     email,

@@ -144,8 +144,16 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
         return router.replace("/familia/entrar");
       }
       if (!resposta.ok) return trocar("plano");
-      const perfil = (await resposta.json()) as { temPerfil: boolean; nome: string | null; safetyMode: boolean; acessoLiberado: boolean; temDiagnostico: boolean };
-      if (!perfil.temPerfil) {
+      const perfil = (await resposta.json()) as {
+        temPerfil: boolean;
+        semLogin: boolean;
+        nome: string | null;
+        safetyMode: boolean;
+        acessoLiberado: boolean;
+        temDiagnostico: boolean;
+      };
+      // Quem viu o resultado sem login entra com Google ou Facebook aqui, na mesma conta, e volta.
+      if (!perfil.temPerfil || perfil.semLogin) {
         guardarDestinoDepoisDoLogin("/familia/checkout");
         return router.replace("/familia/entrar");
       }

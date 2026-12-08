@@ -12,7 +12,8 @@ export type AcessoAoModulo = { ok: true; testador: boolean; safetyMode: boolean 
 export async function acessoAoModulo(supabase: SupabaseClient, user: User, modulo: Modulo): Promise<AcessoAoModulo> {
   const perfil = await buscarPerfil(supabase, user.id);
   const safetyMode = Boolean(perfil?.safety_mode);
-  if (ehTestador(user.email ?? perfil?.email)) return { ok: true, testador: true, safetyMode };
+  // Conta sem login nunca é testadora: o e-mail dela foi só digitado.
+  if (!user.is_anonymous && ehTestador(user.email ?? perfil?.email)) return { ok: true, testador: true, safetyMode };
   if (!perfil?.acesso_liberado_em) return { ok: false, erro: "sem_acesso" };
   const { data: progresso } = await supabase.from("familia_progresso").select("concluido_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle();
   if (!moduloChegou(modulo.numero, (progresso?.concluido_em as string | null) ?? null)) return { ok: false, erro: "modulo_nao_chegou" };

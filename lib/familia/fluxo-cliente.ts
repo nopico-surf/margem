@@ -1,8 +1,8 @@
 "use client";
 
-import { chamarApi, clienteAuth } from "./auth-cliente";
+import { CHAVE_VINCULANDO, chamarApi, clienteAuth, entrarCom, sairLocal } from "./auth-cliente";
 import { devAtivo } from "./dev";
-import { CHAVE_CONSENTIMENTO_PENDENTE, CHAVE_RESPOSTAS } from "./config";
+import { CHAVE_CONSENTIMENTO_PENDENTE, CHAVE_RESPOSTAS, CHAVE_RESPOSTAS_SEM_LOGIN, type Provedor } from "./config";
 import { diagnosticoCompleto, type Respostas } from "./diagnostico";
 
 // O diagnóstico é respondido sem conta: as respostas ficam no localStorage até o login e são
@@ -19,6 +19,12 @@ export function lerRespostasLocais(): Respostas {
 export function salvarRespostasLocais(respostas: Respostas) {
   try {
     window.localStorage.setItem(CHAVE_RESPOSTAS, JSON.stringify(respostas));
+  } catch {}
+}
+
+function guardar(chave: string, valor: string) {
+  try {
+    window.localStorage.setItem(chave, valor);
   } catch {}
 }
 
@@ -55,6 +61,7 @@ export type DepoisDoLogin =
   | { tipo: "precisa_dados"; sugestao: Sugestao }
   | { tipo: "precisa_email" }
   | { tipo: "precisa_consentimento" }
+  | { tipo: "precisa_vincular" }
   | { tipo: "sem_sessao" }
   | { tipo: "erro" };
 
@@ -64,7 +71,13 @@ export async function concluirEntrada(informado?: Informado): Promise<DepoisDoLo
   const perfilResposta = await chamarApi("/api/familia/perfil");
   if (!perfilResposta) return { tipo: "sem_sessao" };
   if (!perfilResposta.ok) return { tipo: "erro" };
-  const perfil = (await perfilResposta.json()) as { temPerfil: boolean; precisaEmail: boolean; temDiagnostico: boolean; sugestao: Sugestao };
+  const perfil = (await perfilResposta.json()) as {
+    temPerfil: boolean;
+    precisaEmail: boolean;
+    temDiagnostico: boolean;
+    semLogin: boolean;
+    sugestao: Sugestao;
+  };
 
   if (!perfil.temPerfil || perfil.precisaEmail) {
     const consentimento = lerConsentimentoPendente();
@@ -92,9 +105,14 @@ export async function concluirEntrada(informado?: Informado): Promise<DepoisDoLo
   if (diagnosticoCompleto(respostas)) {
     const gravado = await chamarApi("/api/familia/diagnostico", { method: "POST", body: JSON.stringify({ respostas }) });
     if (!gravado?.ok) return { tipo: "erro" };
+    // Sem login, uma cópia fica guardada: se o Google ou o Facebook da pessoa já tiver conta na
+    // Margem, o diagnóstico vai pra essa conta quando ela entrar no checkout.
+    if (perfil.semLogin) guardar(CHAVE_RESPOSTAS_SEM_LOGIN, JSON.stringify(respostas));
     apagar(CHAVE_RESPOSTAS);
     if (!destinoGuardado) return { tipo: "ir", destino: "/familia/resultado" };
   }
+  // A tela guardada (checkout, acesso gratuito) exige entrar com Google ou Facebook.
+  if (destinoGuardado && perfil.semLogin) return { tipo: "precisa_vincular" };
   if (destinoGuardado) {
     apagar(CHAVE_DESTINO);
     return { tipo: "ir", destino: destinoGuardado };
@@ -120,4 +138,35 @@ function lerDestinoDepoisDoLogin() {
   } catch {
     return null;
   }
+}
+
+// Volta de um vínculo (Google ou Facebook numa conta sem login). Diz se a conta passou a ter login e,
+// se o provedor já tinha conta na Margem, entra nela levando o diagnóstico e o consentimento deste
+// aparelho (a pessoa já aceitou o mesmo texto).
+export async function conferirVinculo(): Promise<"vinculou" | "conta_existente" | "nada"> {
+  let provedor: string | null = null;
+  try {
+    provedor = window.localStorage.getItem(CHAVE_VINCULANDO);
+  } catch {}
+  if (!provedor) return "nada";
+  apagar(CHAVE_VINCULANDO);
+  const auth = clienteAuth();
+  const { data } = (await auth?.auth.getSession()) ?? { data: { session: null } };
+  if (data.session && data.session.user.is_anonymous !== true) {
+    apagar(CHAVE_RESPOSTAS_SEM_LOGIN);
+    // Confere o e-mail de novo, agora o do provedor (um e-mail pré-liberado, por exemplo).
+    await chamarApi("/api/familia/perfil", { method: "POST", body: "{}" });
+    return "vinculou";
+  }
+  if (!window.location.href.includes("identity_already_exists")) return "nada";
+  let respostas: string | null = null;
+  try {
+    respostas = window.localStorage.getItem(CHAVE_RESPOSTAS_SEM_LOGIN);
+  } catch {}
+  if (respostas) guardar(CHAVE_RESPOSTAS, respostas);
+  apagar(CHAVE_RESPOSTAS_SEM_LOGIN);
+  guardar(CHAVE_CONSENTIMENTO_PENDENTE, JSON.stringify({ dados: true, comunicacoes: false }));
+  await sairLocal();
+  await entrarCom(provedor as Provedor);
+  return "conta_existente";
 }

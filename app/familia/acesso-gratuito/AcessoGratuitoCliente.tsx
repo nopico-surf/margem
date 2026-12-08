@@ -31,11 +31,13 @@ export function AcessoGratuitoCliente() {
     setOrigem(new URLSearchParams(window.location.search).get("origem") ?? "direto");
     (async () => {
       const resposta = await chamarApi("/api/familia/perfil");
-      if (!resposta || resposta.status === 401) {
+      const perfil = resposta?.ok ? ((await resposta.json()) as { acessoLiberado: boolean; semLogin: boolean }) : null;
+      // Sem sessão, ou com a conta sem login: entra com Google ou Facebook e volta pra cá.
+      if (!resposta || resposta.status === 401 || perfil?.semLogin) {
         guardarDestinoDepoisDoLogin(`/familia/acesso-gratuito${window.location.search}`);
         return router.replace("/familia/entrar");
       }
-      if (resposta.ok && ((await resposta.json()) as { acessoLiberado: boolean }).acessoLiberado) return router.replace("/familia/programa");
+      if (perfil?.acessoLiberado) return router.replace("/familia/programa");
       setPronto(true);
     })();
   }, [router]);

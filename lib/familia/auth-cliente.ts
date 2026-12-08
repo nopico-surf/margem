@@ -28,14 +28,44 @@ const ESCOPOS: Record<Provedor, string> = {
   facebook: "email public_profile",
 };
 
+// Provedor tentado num vínculo de conta sem login: a volta (/familia/entrar/retorno) confere se deu certo.
+export const CHAVE_VINCULANDO = "margem-familia-vinculando";
+
+// Com a conta sem login aberta (quem preencheu os dados à mão), o Google ou o Facebook entra na mesma
+// conta (linkIdentity) e nada do que foi salvo se perde. Sem sessão, é o login comum.
 export async function entrarCom(provedor: Provedor) {
   const auth = clienteAuth();
   if (!auth) return { ok: false as const };
-  const { error } = await auth.auth.signInWithOAuth({
-    provider: provedor,
-    options: { redirectTo: `${window.location.origin}/familia/entrar/retorno`, scopes: ESCOPOS[provedor] },
-  });
+  const options = { redirectTo: `${window.location.origin}/familia/entrar/retorno`, scopes: ESCOPOS[provedor] };
+  if (await sessaoSemLogin()) {
+    try {
+      window.localStorage.setItem(CHAVE_VINCULANDO, provedor);
+    } catch {}
+    const { error } = await auth.auth.linkIdentity({ provider: provedor, options });
+    return error ? { ok: false as const } : { ok: true as const };
+  }
+  const { error } = await auth.auth.signInWithOAuth({ provider: provedor, options });
   return error ? { ok: false as const } : { ok: true as const };
+}
+
+// Conta sem login (login anônimo do Supabase): quem não quis usar Google nem Facebook pra ver o
+// resultado. Fica só neste aparelho até a pessoa entrar com um provedor, o que o checkout exige.
+export async function entrarSemLogin() {
+  const auth = clienteAuth();
+  if (!auth) return false;
+  const { error } = await auth.auth.signInAnonymously();
+  return !error;
+}
+
+export async function sessaoSemLogin() {
+  const auth = clienteAuth();
+  const { data } = (await auth?.auth.getSession()) ?? { data: { session: null } };
+  return data.session?.user.is_anonymous === true;
+}
+
+// Saída local, sem avisar o servidor: usada quando o vínculo esbarra numa conta que já existe.
+export async function sairLocal() {
+  await clienteAuth()?.auth.signOut({ scope: "local" });
 }
 
 export async function tokenAtual() {

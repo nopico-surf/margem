@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { DESCRICAO_FAMILIA, buscarOuCriarCliente, criarCobrancaPix, type ResultadoAsaas } from "@/lib/asaas";
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
 import { atualizarApoio, criarApoio } from "@/lib/apoio/registro";
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { cancelarPixPendentesDaFamilia } from "@/lib/familia/compra-servidor";
 import { buscarPerfil } from "@/lib/familia/dados";
 import { validarCompra } from "@/lib/familia/oferta";
@@ -28,7 +28,8 @@ function erroDoAsaas(resultado: Extract<ResultadoAsaas<unknown>, { ok: false }>)
 
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
-  if (!sessao) return naoAutorizado();
+  // Pagar exige entrar com Google ou Facebook: a tela manda pro login e volta pro checkout.
+  if (!sessao || semLogin(sessao.user)) return naoAutorizado();
   const { user, supabase } = sessao;
 
   const corpo = (await request.json().catch(() => null)) as Record<string, unknown> | null;

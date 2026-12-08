@@ -56,6 +56,8 @@ export const URL_SAIR_RAPIDO = "https://www.climatempo.com.br";
 // Chaves do localStorage. As respostas ficam aqui até o login e são apagadas depois de gravadas.
 export const CHAVE_RESPOSTAS = "margem-familia-respostas";
 export const CHAVE_CONSENTIMENTO_PENDENTE = "margem-familia-consentimento";
+// Cópia das respostas de quem viu o resultado sem login, até entrar com Google ou Facebook.
+export const CHAVE_RESPOSTAS_SEM_LOGIN = "margem-familia-respostas-sem-login";
 export const CHAVE_POSICAO_AUDIO = "margem-familia-audio";
 
 // Áudio e vídeo do programa escondidos por enquanto (30/11/2026): player do módulo, vídeo, rota
