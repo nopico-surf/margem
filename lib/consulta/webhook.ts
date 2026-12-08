@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { removerEvento } from "@/lib/apoio/registro";
 import { avisarProfissional, fazerRepasse } from "./repasse";
 import { atualizarPagamentoSeStatus, buscarPagamentoPor, registrarEventoConsulta, type AtualizacaoPagamento, type PagamentoEncontrado, type StatusPagamento } from "./registro";
 
@@ -14,7 +15,7 @@ function texto(valor: unknown) {
   return typeof valor === "string" && valor ? valor : null;
 }
 
-async function encontrar(evento: EventoPagamento): Promise<PagamentoEncontrado | null> {
+async function encontrar(evento: EventoPagamento): Promise<PagamentoEncontrado | null | "erro"> {
   const referencia = texto(evento.payment?.externalReference);
   if (referencia && UUID.test(referencia)) {
     const porReferencia = await buscarPagamentoPor("id", referencia);
@@ -49,6 +50,8 @@ function mudancaPara(tipo: string): { de: StatusPagamento[]; campos: Atualizacao
 export async function tratarEventoConsulta(eventoId: string, tipo: string, evento: EventoPagamento): Promise<NextResponse | null> {
   if (!evento.payment) return null;
   const pagamento = await encontrar(evento);
+  // Banco fora: 503 sem registrar nada, pra o Asaas reentregar (e o aviso não cair nos apoios).
+  if (pagamento === "erro") return NextResponse.json({ error: "indisponivel" }, { status: 503 });
   if (!pagamento) return null;
 
   const registro = await registrarEventoConsulta(eventoId, tipo, pagamento.id);
@@ -59,8 +62,13 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
   if (!mudanca || !mudanca.de.includes(pagamento.status)) return NextResponse.json({ ok: true });
 
   // Mudou ou outro aviso já mudou: os dois casos terminam bem. A trava do repasse impede transferir duas vezes.
-  const mudou = await atualizarPagamentoSeStatus(pagamento.id, pagamento.status, mudanca.campos);
-  if (mudou && mudanca.campos.status === "pago") {
+  const resultado = await atualizarPagamentoSeStatus(pagamento.id, pagamento.status, mudanca.campos);
+  if (resultado === "erro") {
+    // Sem isso o reenvio do Asaas cairia como repetido e a consulta paga ficaria em aguardando pra sempre.
+    await removerEvento(eventoId);
+    return NextResponse.json({ error: "indisponivel" }, { status: 503 });
+  }
+  if (resultado === "mudou" && mudanca.campos.status === "pago") {
     // Falha no repasse fica marcada e a rotina diária tenta de novo; o aviso do Asaas não volta pra fila.
     await fazerRepasse(pagamento.id);
     await avisarProfissional(pagamento);

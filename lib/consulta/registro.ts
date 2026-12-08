@@ -87,18 +87,26 @@ export async function atualizarPagamento(id: string, campos: AtualizacaoPagament
   return !error;
 }
 
-// Muda só se o status ainda for o lido (dois avisos juntos não se atropelam). Devolve se mudou.
-export async function atualizarPagamentoSeStatus(id: string, statusAtual: StatusPagamento, campos: AtualizacaoPagamento) {
+// Muda só se o status ainda for o lido (dois avisos juntos não se atropelam). "nao_mudou" é outro aviso
+// que chegou antes; "erro" é o banco que falhou, e o webhook precisa do Asaas reentregando.
+export async function atualizarPagamentoSeStatus(
+  id: string,
+  statusAtual: StatusPagamento,
+  campos: AtualizacaoPagamento,
+): Promise<"mudou" | "nao_mudou" | "erro"> {
   const supabase = getServerClient();
-  if (!supabase) return false;
+  if (!supabase) return "erro";
   const { data, error } = await supabase
     .from("pagamentos_consulta")
     .update({ ...campos, atualizado_em: new Date().toISOString() })
     .eq("id", id)
     .eq("status", statusAtual)
     .select("id");
-  if (error) console.error("[consulta] atualizarPagamentoSeStatus falhou:", error.message);
-  return !error && (data?.length ?? 0) > 0;
+  if (error) {
+    console.error("[consulta] atualizarPagamentoSeStatus falhou:", error.message);
+    return "erro";
+  }
+  return (data?.length ?? 0) > 0 ? "mudou" : "nao_mudou";
 }
 
 // Pix ainda não pagos do mesmo paciente com o mesmo profissional: quem gera um novo invalida os antigos.
@@ -130,11 +138,16 @@ export type PagamentoEncontrado = {
 
 const COLUNAS_ENCONTRADO = "id, status, repasse, profissional_id, valor_centavos, repasse_centavos, asaas_cliente_id";
 
-export async function buscarPagamentoPor(campo: "id" | "asaas_cobranca_id", valor: string): Promise<PagamentoEncontrado | null> {
+// null é "não é pagamento de consulta"; "erro" é o banco que falhou (o webhook não pode tratar como null,
+// senão o aviso segue pros apoios e se perde).
+export async function buscarPagamentoPor(campo: "id" | "asaas_cobranca_id", valor: string): Promise<PagamentoEncontrado | null | "erro"> {
   const supabase = getServerClient();
-  if (!supabase) return null;
+  if (!supabase) return "erro";
   const { data, error } = await supabase.from("pagamentos_consulta").select(COLUNAS_ENCONTRADO).eq(campo, valor).maybeSingle();
-  if (error) console.error("[consulta] buscarPagamentoPor falhou:", error.message);
+  if (error) {
+    console.error("[consulta] buscarPagamentoPor falhou:", error.message);
+    return "erro";
+  }
   return (data as PagamentoEncontrado | null) ?? null;
 }
 
