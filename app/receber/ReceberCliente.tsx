@@ -6,7 +6,7 @@ import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
-import { IconeConfirmado } from "@/components/icons";
+import { IconeAgendarWhatsapp, IconeConfirmado } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { LoaderTela } from "@/components/ui/LoaderTela";
@@ -15,13 +15,14 @@ import { CONTATOS } from "@/lib/contatos";
 
 // Cadastro do profissional pra receber o pagamento das consultas pela Margem (app/api/consulta/subconta).
 // O token vem depois do "#", como no /plano. Os campos são os que o Asaas exige pra criar a conta do
-// profissional (POST /accounts), mais a chave Pix do repasse. Quem já tem conta só troca a chave Pix.
+// profissional (POST /accounts), mais a chave Pix do repasse. Quem já tem conta vê o link inválido e pede
+// qualquer alteração pelo WhatsApp.
 // Nada daqui fica no navegador depois de enviado. Página sem medição.
 
 const ROTA = "/receber";
 const LINK_WHATSAPP = CONTATOS.find((contato) => contato.tipo === "whatsapp")!.href;
 
-type Etapa = "carregando" | "formulario" | "enviado" | "chave_trocada" | "link_invalido";
+type Etapa = "carregando" | "formulario" | "enviado" | "link_invalido";
 type Campo =
   | "cpfCnpj"
   | "email"
@@ -87,7 +88,6 @@ export function ReceberCliente() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [token, setToken] = useState("");
   const [nome, setNome] = useState("");
-  const [temSubconta, setTemSubconta] = useState(false);
   const [valores, setValores] = useState<Record<Campo, string>>({
     cpfCnpj: "",
     email: "",
@@ -123,13 +123,12 @@ export function ReceberCliente() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: doEndereco, consultar: true }),
         });
-        const corpo = (await resposta.json().catch(() => null)) as { nome?: string; email?: string | null; temSubconta?: boolean } | null;
+        const corpo = (await resposta.json().catch(() => null)) as { nome?: string; email?: string | null } | null;
         if (!resposta.ok || !corpo?.nome) {
           setEtapa("link_invalido");
           return;
         }
         setNome(corpo.nome);
-        setTemSubconta(Boolean(corpo.temSubconta));
         if (corpo.email) setValores((atuais) => ({ ...atuais, email: corpo.email ?? "" }));
         setEtapa("formulario");
       } catch {
@@ -187,9 +186,7 @@ export function ReceberCliente() {
 
   async function enviar() {
     if (enviandoRef.current) return;
-    const campos: Campo[] = temSubconta
-      ? ["chavePix"]
-      : ["cpfCnpj", "email", "nascimento", "tipoEmpresa", "celular", "rendaMensal", "cep", "endereco", "numero", "bairro", "chavePix"];
+    const campos: Campo[] = ["cpfCnpj", "email", "nascimento", "tipoEmpresa", "celular", "rendaMensal", "cep", "endereco", "numero", "bairro", "chavePix"];
     const invalidos = campos.filter((campo) => !conferir(campo));
     if (invalidos.length > 0) {
       setErros(Object.fromEntries(invalidos.map((campo) => [campo, ERROS[campo]])));
@@ -220,9 +217,9 @@ export function ReceberCliente() {
           tipoChavePix: tipoChave,
         }),
       });
-      const corpo = (await resposta.json().catch(() => null)) as { ok?: boolean; chavePixTrocada?: boolean; error?: string; campo?: Campo } | null;
+      const corpo = (await resposta.json().catch(() => null)) as { ok?: boolean; error?: string; campo?: Campo } | null;
       if (resposta.ok && corpo?.ok) {
-        setEtapa(corpo.chavePixTrocada ? "chave_trocada" : "enviado");
+        setEtapa("enviado");
         return;
       }
       if (corpo?.error === "link_invalido") setEtapa("link_invalido");
@@ -258,9 +255,10 @@ export function ReceberCliente() {
 
       {etapa === "link_invalido" && (
         <ContainerConteudo id="receber-aviso">
-          <CardHeader as="h1" title="Esse link não está mais valendo. Fale com a gente pelo WhatsApp para receber um novo." />
+          <CardHeader as="h1" title="Seus dados já estão com a gente e esse link não é mais válido. Caso precise alterar algo, faça a solicitação por WhatsApp" />
           <Button tamanho="medium" larguraTotal href={LINK_WHATSAPP} alvoExterno>
-            Falar com a Margem no WhatsApp
+            <IconeAgendarWhatsapp />
+            Pedir alteração
           </Button>
         </ContainerConteudo>
       )}
@@ -269,16 +267,10 @@ export function ReceberCliente() {
         <ContainerConteudo id="receber-formulario">
           <CardHeader
             as="h1"
-            title={temSubconta ? "Trocar a chave Pix do repasse" : "Seus dados para receber pela Margem"}
-            description={
-              temSubconta
-                ? `${nome}, o repasse das consultas passa a cair na chave Pix nova.`
-                : `${nome}, o pagamento das consultas cai direto no seu Pix. Para isso, criamos uma conta no seu nome no Asaas, o sistema de pagamento da Margem. Depois, o Asaas manda um e-mail para você criar uma senha e enviar um documento com foto.`
-            }
+            title="Seus dados para receber pela Margem"
+            description={`${nome}, o pagamento das consultas cai direto no seu Pix. Para isso, criamos uma conta no seu nome no Asaas, o sistema de pagamento da Margem. Depois, o Asaas manda um e-mail para você criar uma senha e enviar um documento com foto.`}
           />
 
-          {!temSubconta && (
-            <>
               {campo("cpfCnpj", "CPF ou CNPJ", { descricao: "Digite apenas números", inputMode: "numeric", autoComplete: "off", maxLength: 14 })}
               {pessoaJuridica ? (
                 <div className="receber-grupo">
@@ -303,8 +295,6 @@ export function ReceberCliente() {
               {campo("numero", "Número", { autoComplete: "off", maxLength: 20 })}
               {campo("complemento", "Complemento (opcional)", { autoComplete: "address-line2", maxLength: 100 })}
               {campo("bairro", "Bairro", { autoComplete: "off", maxLength: 100 })}
-            </>
-          )}
 
           <div className="receber-grupo">
             <p className="text-medium-regular">Tipo da chave Pix</p>
@@ -333,7 +323,7 @@ export function ReceberCliente() {
             </p>
           )}
           <Button tamanho="medium" larguraTotal onClick={() => void enviar()}>
-            {temSubconta ? "Trocar a chave Pix" : "Enviar meus dados"}
+            Enviar meus dados
           </Button>
         </ContainerConteudo>
       )}
@@ -347,15 +337,6 @@ export function ReceberCliente() {
           <p className="plano-nota">
             Abra o e-mail do Asaas para criar sua senha e enviar o documento. Depois da aprovação, o repasse de cada consulta cai direto na sua chave Pix.
           </p>
-        </ContainerConteudo>
-      )}
-
-      {etapa === "chave_trocada" && (
-        <ContainerConteudo id="receber-chave-trocada">
-          <div className="plano-confirmacao">
-            <IconeConfirmado />
-            <h1>Chave Pix trocada</h1>
-          </div>
         </ContainerConteudo>
       )}
 

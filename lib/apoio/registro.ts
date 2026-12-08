@@ -156,14 +156,15 @@ const STATUS_DO_LINK: StatusProfissional[] = ["aguardando_pagamento", "gratuito"
 // Antecedência com que o link volta a cobrar antes de o mês pago acabar; os mesmos 7 dias de tolerância.
 const DIAS_ANTES_DO_FIM = 7;
 
-export async function buscarProfissionalPorToken(token: string): Promise<ProfissionalDoLink | null> {
+// origem "receber": só o codigo_receber (8 aleatórios, migração 0065), nunca os códigos do /plano.
+export async function buscarProfissionalPorToken(token: string, origem: "plano" | "receber" = "plano"): Promise<ProfissionalDoLink | null> {
   const supabase = getServerClient();
   if (!supabase) return null;
   const { data, error } = await supabase
     .from("profissionais_cadastrados")
     .select("id, status, nome, especialidade, plano_base_escolhido, opcional_escolhido, email, pago_ate")
     // O link longo é hex de 64; o curto tem hífen e nunca bate com o formato do longo.
-    .eq(token.includes("-") ? "codigo_link" : "token_apoio", token)
+    .eq(origem === "receber" ? "codigo_receber" : token.includes("-") ? "codigo_link" : "token_apoio", token)
     .in("status", STATUS_DO_LINK)
     .maybeSingle();
   if (error) console.error("[apoio] buscarProfissionalPorToken falhou:", error.message);

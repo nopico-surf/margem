@@ -3,17 +3,19 @@ import { criarSubconta, type DadosSubconta, type ResultadoAsaas, type TipoChaveP
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
 import { buscarProfissionalPorToken } from "@/lib/apoio/registro";
 import { criptografar } from "@/lib/consulta/cripto";
-import { salvarSubconta, situacaoDaSubconta, trocarChavePix } from "@/lib/consulta/registro";
+import { salvarSubconta, situacaoDaSubconta } from "@/lib/consulta/registro";
 
 // Cadastro do profissional pra receber pagamento de consulta pela Margem: cria a subconta dele no Asaas
 // (pra onde o split manda a parte dele) e guarda a chave Pix pra onde o repasse sai. Só pelo link pessoal
-// do profissional (o mesmo token do /plano). Quem já tem subconta só pode trocar a chave Pix.
+// do profissional (codigo_receber, com 8 aleatórios; não é o código do /plano). Depois do cadastro o link deixa de valer: qualquer alteração,
+// inclusive da chave Pix, é pedida à Margem pelo WhatsApp e feita à mão, nunca por esta rota.
 //
 // CPF, nascimento, endereço e renda só atravessam esta rota a caminho do Asaas: não são gravados nem vão
 // pra log. A chave de API da subconta é gravada criptografada (lib/consulta/cripto.ts).
 
 const SEM_CACHE = { "Cache-Control": "no-store" };
-const TOKEN = /^(?:[0-9a-f]{64}|[a-z]+(?:-[a-z]+)?-[a-km-np-z2-9]{4})$/;
+// Só o codigo_receber (nome + 8 aleatórios, migração 0065). Os códigos do /plano não valem aqui.
+const TOKEN = /^[a-z]+(?:-[a-z]+)?-[a-km-np-z2-9]{8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const EVP = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -75,25 +77,22 @@ export async function POST(request: Request) {
 
   const token = typeof corpo.token === "string" ? corpo.token : "";
   if (!TOKEN.test(token)) return erro("link_invalido", 404);
-  const profissional = await buscarProfissionalPorToken(token);
+  const profissional = await buscarProfissionalPorToken(token, "receber");
   if (!profissional) return erro("link_invalido", 404);
 
-  // Abertura da tela: o nome e o e-mail do cadastro e se ele já tem subconta (aí só troca a chave Pix).
+  // Quem já tem subconta recebe o mesmo "link inválido" de um código errado: sem nome, sem e-mail, sem
+  // gravar nada. Assim o link não serve pra desviar o repasse de quem já está cadastrado.
+  const situacao = await situacaoDaSubconta(profissional.id);
+  if (!situacao) return erro("cadastro_indisponivel", 503, { motivo: "banco" });
+  if (situacao.temSubconta) return erro("link_invalido", 404);
+
+  // Abertura da tela: o nome e o e-mail do cadastro.
   if (corpo.consultar === true) {
-    const atual = await situacaoDaSubconta(profissional.id);
-    if (!atual) return erro("cadastro_indisponivel", 503, { motivo: "banco" });
-    return NextResponse.json({ nome: profissional.nome, email: profissional.email, temSubconta: atual.temSubconta }, { headers: SEM_CACHE });
+    return NextResponse.json({ nome: profissional.nome, email: profissional.email }, { headers: SEM_CACHE });
   }
 
   const pix = normalizarChavePix(corpo.tipoChavePix, corpo.chavePix);
   if (!pix) return erro("chave_pix_invalida", 400, { campo: "chavePix" });
-
-  const situacao = await situacaoDaSubconta(profissional.id);
-  if (!situacao) return erro("cadastro_indisponivel", 503, { motivo: "banco" });
-  if (situacao.temSubconta) {
-    if (!(await trocarChavePix(profissional.id, pix.chave, pix.tipo))) return erro("cadastro_indisponivel", 503, { motivo: "banco" });
-    return NextResponse.json({ ok: true, chavePixTrocada: true }, { headers: SEM_CACHE });
-  }
 
   // Sem a chave de criptografia, a subconta seria criada no Asaas e a chave dela se perderia: nem tenta.
   if (!criptografar("conferencia")) {

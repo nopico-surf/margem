@@ -134,6 +134,20 @@ Quando o pagamento cai, o perfil entra no ar sozinho, mesmo que a pessoa não te
 
 Faltando 7 dias ou menos para o fim do mês pago, o mesmo link pessoal volta a cobrar. Quem tem o Pix Automático autorizado não precisa: o Asaas cobra sozinho.
 
+### Link para receber pelas consultas
+
+```sql
+select nome, telefone, link_receber from profissionais_cadastrados where id = '{id}';
+```
+
+O link do `/receber` é outro, na coluna `link_receber`: o nome seguido de 8 caracteres aleatórios (`codigo_receber`, como `lauany-silva-k7m2x9qp`, migração 0065). Os códigos do `/plano` não abrem essa página. São 8 e não 4 porque é por ela que se cadastra a conta que recebe o dinheiro das consultas: o nome é público e os 8 caracteres são a senha do link. Mandar só para o profissional, em conversa particular.
+
+O link vale uma vez. Depois do cadastro ele mostra que não é mais válido, e qualquer alteração, inclusive da chave Pix, o profissional pede pelo WhatsApp. A troca da chave é feita à mão, depois de confirmar com ele:
+
+```sql
+update profissionais_cadastrados set chave_pix = '{chave}', chave_pix_tipo = '{CPF|CNPJ|EMAIL|PHONE|EVP}' where id = '{id}';
+```
+
 ### Régua: quem pagou e não autorizou o Pix Automático
 
 Essas pessoas saem do ar quando o mês pago acaba, a menos que paguem de novo pelo link ou autorizem. Para lembrar cada uma:

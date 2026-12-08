@@ -238,17 +238,6 @@ export async function salvarSubconta(
   return !error;
 }
 
-export async function trocarChavePix(profissionalId: string, chavePix: string, tipoChavePix: string) {
-  const supabase = getServerClient();
-  if (!supabase) return false;
-  const { error } = await supabase
-    .from("profissionais_cadastrados")
-    .update({ chave_pix: chavePix, chave_pix_tipo: tipoChavePix })
-    .eq("id", profissionalId);
-  if (error) console.error("[consulta] trocarChavePix falhou:", error.message);
-  return !error;
-}
-
 export async function situacaoDaSubconta(profissionalId: string): Promise<{ temSubconta: boolean } | null> {
   const supabase = getServerClient();
   if (!supabase) return null;
