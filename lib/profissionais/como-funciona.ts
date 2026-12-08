@@ -14,10 +14,10 @@ export type Especialidade = "psicologo" | "psiquiatra";
 
 export const TITULO_PSICOLOGOS = "Psicólogos e psiquiatras online com valor social | Margem";
 export const DESCRICAO_PSICOLOGOS =
-  "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 290, e o tempo da sessão é o mesmo.";
+  "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 320, e o tempo da sessão é o mesmo.";
 export const TITULO_PSIQUIATRAS = "Psiquiatras online com valor social | Margem";
 export const DESCRICAO_PSIQUIATRAS =
-  "Consultas online com psiquiatras e médicos que entendem de álcool, outras drogas e apostas. Você escolhe quanto pagar, de R$ 110 a R$ 290.";
+  "Consultas online com psiquiatras e médicos que entendem de álcool, outras drogas e apostas. Você escolhe quanto pagar, de R$ 130 a R$ 320.";
 export const H1_PSICOLOGOS = "Profissionais que podem ajudar";
 export const H1_PSIQUIATRAS = "Médicos e psiquiatras que podem ajudar";
 
@@ -86,7 +86,7 @@ export const COMO_FUNCIONA_MEDICOS: ComoFunciona = {
     {
       titulo: "4. Você escolhe o valor",
       texto:
-        "De R$ 110 a R$ 290, sem precisar justificar, retornos incluídos. O tempo e o cuidado não mudam com o valor.",
+        "De R$ 130 a R$ 320, sem precisar justificar, retornos incluídos. O tempo e o cuidado não mudam com o valor.",
     },
   ],
   botoes: [LINK_VER_PSIQUIATRAS],
@@ -194,7 +194,7 @@ export const COMPARATIVO: {
       psiquiatra: "Consultas mais espaçadas, combinadas com você",
     },
     { rotulo: "Duração", psicologo: "50 minutos", psiquiatra: "De 30 a 50 minutos, em média" },
-    { rotulo: "Valor", psicologo: "R$ 60 a R$ 200", psiquiatra: "R$ 110 a R$ 290, retornos incluídos na mesma faixa" },
+    { rotulo: "Valor", psicologo: "R$ 60 a R$ 200", psiquiatra: "R$ 130 a R$ 320, retornos incluídos na mesma faixa" },
   ],
   paragrafos: [
     "Não precisa escolher um só. Muitas vezes o melhor resultado vem dos dois juntos, e um indica o outro quando precisa. Na dúvida, comece por quem você tiver mais vontade de conversar.",
@@ -471,7 +471,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
       {
         pergunta: "O retorno da psiquiatria é pago?",
         resposta:
-          "É. Cada consulta, inclusive o retorno, é paga, e você escolhe o valor dentro da mesma faixa, de R$ 110 a R$ 290.",
+          "É. Cada consulta, inclusive o retorno, é paga, e você escolhe o valor dentro da mesma faixa, de R$ 130 a R$ 320.",
       },
     ],
   },
@@ -653,7 +653,7 @@ export function passosComProfissional(nome: string, especialidade: Especialidade
       titulo: "4. Você escolhe o valor",
       texto: psicologo
         ? "De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor."
-        : "De R$ 110 a R$ 290, sem justificar, retornos incluídos. O tempo não muda com o valor.",
+        : "De R$ 130 a R$ 320, sem justificar, retornos incluídos. O tempo não muda com o valor.",
     },
   ];
 }

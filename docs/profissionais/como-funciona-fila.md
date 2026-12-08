@@ -48,9 +48,9 @@ Criar `lib/profissionais/como-funciona.ts`, sem `"use client"` (vai ser lido por
 - **Fontes (A14)** como lista `{ rotulo, url }`. Quando a linha do arquivo traz duas URLs separadas por " · ", vira dois itens com o mesmo rótulo seguido de " (1)" e " (2)".
 - **Títulos e H1 das abas**, usados pela T02:
   - `TITULO_PSICOLOGOS = "Psicólogos e psiquiatras online com valor social | Margem"`
-  - `DESCRICAO_PSICOLOGOS = "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 290, e o tempo da sessão é o mesmo."`
+  - `DESCRICAO_PSICOLOGOS = "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 320, e o tempo da sessão é o mesmo."`
   - `TITULO_PSIQUIATRAS = "Psiquiatras online com valor social | Margem"`
-  - `DESCRICAO_PSIQUIATRAS = "Consultas online com psiquiatras e médicos que entendem de álcool, outras drogas e apostas. Você escolhe quanto pagar, de R$ 110 a R$ 290."`
+  - `DESCRICAO_PSIQUIATRAS = "Consultas online com psiquiatras e médicos que entendem de álcool, outras drogas e apostas. Você escolhe quanto pagar, de R$ 130 a R$ 320."`
   - `H1_PSICOLOGOS = "Profissionais que podem ajudar"` (o de hoje, não muda)
   - `H1_PSIQUIATRAS = "Médicos e psiquiatras que podem ajudar"`
 - **Links dos botões:**

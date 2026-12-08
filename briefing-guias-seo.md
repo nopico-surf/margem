@@ -172,8 +172,8 @@ Dá. A porta de entrada é a Unidade Básica de Saúde, e o CAPS atende sem enca
 | Campo | Conteúdo |
 | --- | --- |
 | Slug | psiquiatra-barato |
-| Title | Psiquiatra barato: consulta online a partir de R$ 110 \| Margem |
-| Meta description | Consulta com psiquiatra, de R$ 110 a 290, online e com receita digital, a valor social. Veja como funciona e como conferir o CRM do médico. |
+| Title | Psiquiatra barato: consulta online a partir de R$ 130 \| Margem |
+| Meta description | Consulta com psiquiatra, de R$ 130 a 320, online e com receita digital, a valor social. Veja como funciona e como conferir o CRM do médico. |
 | H1 | Psiquiatra barato: consulta com médico registrado no CRM, a valor social |
 | Carrossel | psiquiatras |
 
@@ -181,7 +181,7 @@ Dá. A porta de entrada é a Unidade Básica de Saúde, e o CAPS atende sem enca
 
 # Psiquiatra barato: consulta com médico registrado no CRM, a valor social
 
-Uma consulta com psiquiatra particular pesa no bolso de muita gente, e a espera pelo SUS pode demorar. No meio disso, muita gente fica sem cuidado justamente quando mais precisa. Na Margem, a consulta com psiquiatra custa de R$ 110 a R$ 290.
+Uma consulta com psiquiatra particular pesa no bolso de muita gente, e a espera pelo SUS pode demorar. No meio disso, muita gente fica sem cuidado justamente quando mais precisa. Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320.
 
 [CARROSSEL TOPO: psiquiatras + link "Ver todos os psiquiatras a valor social"]
 
@@ -234,7 +234,7 @@ Em crise, procure uma UPA ou ligue para o SAMU no 192. Se precisa conversar agor
 ## Perguntas frequentes
 
 **Quanto custa uma consulta com psiquiatra barato na Margem?**
-De R$ 110 a R$ 290 por consulta.
+De R$ 130 a R$ 320 por consulta.
 
 **Precisa de encaminhamento pra ir ao psiquiatra?**
 No particular, não. No SUS, o caminho começa na Unidade Básica de Saúde ou no CAPS.
@@ -290,7 +290,7 @@ Fica. Psicólogos e médicos têm sigilo profissional garantido pelos seus códi
 
 ## Quanto custa?
 
-Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online.
+Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online.
 
 ## Estou aqui por alguém que eu amo. E agora?
 
@@ -325,7 +325,7 @@ Não. Internação é exceção, e a maior parte do cuidado acontece sem sair da
 Não. Psicólogos e médicos têm sigilo profissional. As exceções são raras e envolvem risco sério à vida.
 
 **Quanto custa terapia para dependência química na Margem?**
-De R$ 60 a R$ 200 por sessão com psicólogo e de R$ 110 a R$ 290 por consulta com psiquiatra.
+De R$ 60 a R$ 200 por sessão com psicólogo e de R$ 130 a R$ 320 por consulta com psiquiatra.
 
 ---
 

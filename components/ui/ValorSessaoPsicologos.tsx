@@ -2,7 +2,7 @@ import { Badge } from "./Badge";
 
 const FAIXA: Record<"psicologo" | "psiquiatra", [string, string]> = {
   psicologo: ["R$ 60", "R$ 200"],
-  psiquiatra: ["R$ 110", "R$ 290"],
+  psiquiatra: ["R$ 130", "R$ 320"],
 };
 
 // Figma: `valor sessao psicologos` (1438:341815). A mesma caixa em toda tela, só a faixa muda com a

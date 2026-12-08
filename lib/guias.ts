@@ -191,12 +191,12 @@ export const GUIAS: Guia[] = [
     slug: "psiquiatra-barato",
     publicadoEm: "2026-10-31",
     atualizadoEm: "2026-11-06",
-    title: "Psiquiatra barato: consulta online a partir de R$ 110 | Margem",
+    title: "Psiquiatra barato: consulta online a partir de R$ 130 | Margem",
     descricao:
-      "Consulta com psiquiatra, de R$ 110 a 290, online e com receita digital, a valor social. Veja como funciona e como conferir o CRM do médico.",
+      "Consulta com psiquiatra, de R$ 130 a 320, online e com receita digital, a valor social. Veja como funciona e como conferir o CRM do médico.",
     h1: "Psiquiatra barato: consulta com médico registrado no CRM, a valor social",
     abertura:
-      "Uma consulta com psiquiatra particular pesa no bolso de muita gente, e a espera pelo SUS pode demorar. No meio disso, muita gente fica sem cuidado justamente quando mais precisa. Na Margem, a consulta com psiquiatra custa de R$ 110 a R$ 290. Você escolhe o valor dentro dessa faixa e não precisa explicar por quê: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
+      "Uma consulta com psiquiatra particular pesa no bolso de muita gente, e a espera pelo SUS pode demorar. No meio disso, muita gente fica sem cuidado justamente quando mais precisa. Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320. Você escolhe o valor dentro dessa faixa e não precisa explicar por quê: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
     carrossel: ["psiquiatra"],
     carrosselTopo: true,
     secoes: [
@@ -279,12 +279,12 @@ export const GUIAS: Guia[] = [
       {
         pergunta: "Quanto custa uma consulta com psiquiatra barato na Margem?",
         resposta:
-          "De R$ 110 a R$ 290 por consulta, e você escolhe o valor dentro dessa faixa. Não precisa justificar a escolha: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
+          "De R$ 130 a R$ 320 por consulta, e você escolhe o valor dentro dessa faixa. Não precisa justificar a escolha: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
       },
       {
         pergunta: "Quanto custa em média um psiquiatra?",
         resposta:
-          "No particular, o valor varia muito de cidade pra cidade e costuma ficar acima da faixa da Margem, que vai de R$ 110 a R$ 290. Pelo SUS, a consulta é gratuita, com espera maior.",
+          "No particular, o valor varia muito de cidade pra cidade e costuma ficar acima da faixa da Margem, que vai de R$ 130 a R$ 320. Pelo SUS, a consulta é gratuita, com espera maior.",
       },
       {
         pergunta: "Onde achar psiquiatra gratuito?",
@@ -294,7 +294,7 @@ export const GUIAS: Guia[] = [
       {
         pergunta: "Tem psiquiatra online gratuito?",
         resposta:
-          "O atendimento gratuito com psiquiatra é pelo SUS, em geral presencial, na Unidade Básica de Saúde ou no CAPS. Na Margem, a consulta online custa de R$ 110 a R$ 290, e você escolhe o valor dentro da faixa.",
+          "O atendimento gratuito com psiquiatra é pelo SUS, em geral presencial, na Unidade Básica de Saúde ou no CAPS. Na Margem, a consulta online custa de R$ 130 a R$ 320, e você escolhe o valor dentro da faixa.",
       },
       {
         pergunta: "Atestado de psiquiatra online é válido?",
@@ -395,7 +395,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Quanto custa?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online."),
           p("Você escolhe o valor dentro da faixa e não precisa explicar por quê. A Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas, e a faixa de valores é pensada pra isso."),
         ],
       },
@@ -465,7 +465,7 @@ export const GUIAS: Guia[] = [
       {
         pergunta: "Quanto custa terapia para dependência química na Margem?",
         resposta:
-          "De R$ 60 a R$ 200 por sessão com psicólogo e de R$ 110 a R$ 290 por consulta com psiquiatra. Você escolhe o valor dentro da faixa, sem precisar justificar a escolha: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
+          "De R$ 60 a R$ 200 por sessão com psicólogo e de R$ 130 a R$ 320 por consulta com psiquiatra. Você escolhe o valor dentro da faixa, sem precisar justificar a escolha: a Margem existe pra que pessoas em situação de vulnerabilidade consigam ser atendidas.",
       },
     ],
     imagem: true,
@@ -891,7 +891,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra parar de beber?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Muita gente combina mais de um desses caminhos. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -1090,7 +1090,7 @@ export const GUIAS: Guia[] = [
         titulo: "Voltei a fumar. Perdi tudo?",
         blocos: [
           p("Não. Muita gente tenta mais de uma vez. Voltar a fumar não apaga o que você aprendeu na tentativa anterior. Reparar no que veio antes da recaída pode mostrar onde você vai precisar de mais apoio da próxima vez, se você decidir tentar de novo."),
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -1291,7 +1291,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra parar de fumar maconha?",
         blocos: [
-          p("Na Margem, o valor da sessão com psicólogo vai de R$ 60 a R$ 200, e o da consulta com psiquiatra, de R$ 110 a R$ 290. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, o valor da sessão com psicólogo vai de R$ 60 a R$ 200, e o da consulta com psiquiatra, de R$ 130 a R$ 320. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Pra familiares, existe o Nar-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -1499,7 +1499,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra parar de usar cocaína?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Se quem usa é alguém que você ama, o Nar-Anon reúne familiares, e você também pode buscar uma terapia pra você. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -1721,7 +1721,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Na Margem, você escolhe o valor dentro da faixa e não precisa explicar por quê. A sessão com psicólogo registrado no CRP custa de R$ 60 a R$ 200, e a consulta online com psiquiatra registrado no CRM, de R$ 110 a R$ 290. [Ver como conferir o registro de um profissional](/blog/como-saber-se-o-psicologo-e-registrado)"),
+          p("Na Margem, você escolhe o valor dentro da faixa e não precisa explicar por quê. A sessão com psicólogo registrado no CRP custa de R$ 60 a R$ 200, e a consulta online com psiquiatra registrado no CRM, de R$ 130 a R$ 320. [Ver como conferir o registro de um profissional](/blog/como-saber-se-o-psicologo-e-registrado)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Narcóticos Anônimos e Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Pra familiares, existe o Nar-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -1930,7 +1930,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra parar de usar drogas?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Muita gente combina mais de um desses caminhos. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -2289,7 +2289,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio na abstinência?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo, e conversar sobre o seu uso não leva a internação. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo, e conversar sobre o seu uso não leva a internação. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e ajudar a parar de fumar, e os Alcoólicos Anônimos e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -2496,7 +2496,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -2689,7 +2689,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -2905,7 +2905,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde encontrar apoio",
         blocos: [
           p("Conversar com um profissional sobre o seu uso não leva a internação, e o que você conta fica em sigilo. Você não precisa ter decidido parar pra buscar apoio. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -3101,7 +3101,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde encontrar o CAPS AD e outros apoios?",
         blocos: [
           p("Pra achar o CAPS AD mais perto, pergunte na Unidade Básica de Saúde do seu bairro ou na Secretaria de Saúde da sua cidade. Na Margem, reunimos serviços públicos e grupos de apoio, presenciais e online. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
-          p("A Margem não faz parte do SUS. Se a fila estiver longa ou você preferir um atendimento online, a sessão com psicólogo na Margem custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Você escolhe o valor dentro da faixa, e dá pra combinar com o CAPS AD. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("A Margem não faz parte do SUS. Se a fila estiver longa ou você preferir um atendimento online, a sessão com psicólogo na Margem custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Você escolhe o valor dentro da faixa, e dá pra combinar com o CAPS AD. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -3307,7 +3307,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar com psiquiatra sobre diminuir o clonazepam não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar com psiquiatra sobre diminuir o clonazepam não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
           p("Fora da Margem, a Unidade Básica de Saúde pode acompanhar o uso e a retirada do remédio, e o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quando o uso já está pesando. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -3511,7 +3511,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -3733,7 +3733,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde encontrar apoio",
         blocos: [
           p("Se você está pensando em tratamento com cannabis, o primeiro passo é uma consulta. Na página inicial da Margem, dá pra falar pelo WhatsApp sobre consulta e acesso ao tratamento com cannabis medicinal. [Ver a página inicial da Margem](/inicio)"),
-          p("Se o uso de maconha está pesando na sua vida, ou se a ansiedade e a insônia não dão trégua, conversar com alguém pode ajudar. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se o uso de maconha está pesando na sua vida, ou se a ansiedade e a insônia não dão trégua, conversar com alguém pode ajudar. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
           p("Fora da Margem, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quando o uso de álcool ou outras drogas está pesando. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -3925,7 +3925,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde encontrar apoio?",
         blocos: [
           p("Pra achar o CAPS AD mais perto ou perguntar sobre vagas, procure a Unidade Básica de Saúde do seu bairro ou a Secretaria de Saúde da sua cidade. Na Margem, reunimos serviços públicos e grupos de apoio, presenciais e online. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
-          p("Antes, durante ou depois de uma comunidade terapêutica, conversar com alguém pode ajudar, pra quem usa e pra família. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Antes, durante ou depois de uma comunidade terapêutica, conversar com alguém pode ajudar, pra quem usa e pra família. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o seu uso não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -4115,7 +4115,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Com ou sem AA, conversar com alguém pode ajudar, pra quem bebe e pra família. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Com ou sem AA, conversar com alguém pode ajudar, pra quem bebe e pra família. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, e a Unidade Básica de Saúde pode fazer o primeiro acolhimento. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -4328,7 +4328,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Conversar com alguém pode ajudar, pro seu filho e pra você. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Conversar com alguém pode ajudar, pro seu filho e pra você. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS infantojuvenil e o [CAPS AD](/blog/caps-ad) atendem pelo SUS sem encaminhamento, e a Unidade Básica de Saúde pode fazer o primeiro acolhimento. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ler sobre os caminhos pra parar de usar drogas](/blog/como-parar-de-usar-drogas)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o momento de vocês antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -4539,7 +4539,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Conversar com alguém pode ajudar, pra pessoa que usa e pra você. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Conversar com alguém pode ajudar, pra pessoa que usa e pra você. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, e a Unidade Básica de Saúde pode fazer o primeiro acolhimento. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o momento de vocês antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -4754,7 +4754,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde tirar a dúvida sobre o meu remédio?",
         blocos: [
           p("O farmacêutico, em qualquer farmácia, pode dizer na hora se o seu remédio combina com álcool, sem custo. A bula também traz essa informação, na parte de interações. O médico que receitou ou a Unidade Básica de Saúde do seu bairro podem ajustar o tratamento se você bebe com frequência."),
-          p("Se a dúvida vem junto com uma preocupação com o quanto você bebe, conversar com alguém pode ajudar. Na Margem, a consulta com psiquiatra custa de R$ 110 a R$ 290, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se a dúvida vem junto com uma preocupação com o quanto você bebe, conversar com alguém pode ajudar. Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre o uso não leva a internação, e o que se conta fica em sigilo. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quem quer cuidar da relação com o álcool e outras drogas. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -4950,7 +4950,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
           p("Fora da Margem, a Unidade Básica de Saúde pode fazer o primeiro acolhimento da ansiedade, e o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quem quer cuidar da relação com o álcool. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -5144,7 +5144,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quem quer cuidar da relação com o álcool e a cocaína, e os Narcóticos Anônimos e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -5349,7 +5349,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quem quer cuidar da relação com o álcool e outras drogas, e os Narcóticos Anônimos e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Nar-Anon e no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -5543,7 +5543,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -5748,7 +5748,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Falar de uma recaída não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Falar de uma recaída não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, inclusive quem voltou a usar, e grupos como Narcóticos Anônimos e Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Nar-Anon e no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -5923,7 +5923,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra ele e pra você?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra ele, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra ele, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento e costuma acolher também familiares. Alcoólicos Anônimos, Al-Anon e Alateen têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -6154,7 +6154,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se os remédios que ajudam a reduzir a vontade de beber fazem sentido no seu caso. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se os remédios que ajudam a reduzir a vontade de beber fazem sentido no seu caso. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Alcoólicos Anônimos e o Al-Anon têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -6181,7 +6181,7 @@ export const GUIAS: Guia[] = [
       {
         pergunta: "Onde pedir ajuda para parar de beber?",
         resposta:
-          "No CAPS AD ou na Unidade Básica de Saúde do seu bairro, pelo SUS, com psicólogo ou psiquiatra, e em grupos como os Alcoólicos Anônimos. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200 e a consulta com psiquiatra, de R$ 110 a R$ 290, online.",
+          "No CAPS AD ou na Unidade Básica de Saúde do seu bairro, pelo SUS, com psicólogo ou psiquiatra, e em grupos como os Alcoólicos Anônimos. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200 e a consulta com psiquiatra, de R$ 130 a R$ 320, online.",
       },
       {
         pergunta: "Existe clínica gratuita para alcoolismo?",
@@ -6362,7 +6362,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio pra ela e pra você?",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra pessoa que bebe, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar pra você, pra pessoa que bebe, ou pros dois em atendimentos separados, e o que cada um conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento e costuma acolher também familiares. Alcoólicos Anônimos, Al-Anon e Alateen têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -6517,7 +6517,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar no horário que cabe na sua rotina, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar no horário que cabe na sua rotina, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento. Alcoólicos Anônimos e Al-Anon têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
@@ -6685,7 +6685,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: "Onde encontrar apoio",
         blocos: [
-          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 110 a R$ 290. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
@@ -6862,7 +6862,7 @@ export const GUIAS: Guia[] = [
         titulo: "Onde conseguir receita e quanto custa?",
         blocos: [
           p("Pelo SUS, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com álcool e outras drogas, sem precisar de encaminhamento. A Unidade Básica de Saúde também pode fazer uma primeira avaliação. Em algumas cidades, como São Paulo, a naltrexona sai de graça na rede pública: vale perguntar no próprio serviço."),
-          p("Na Margem, a consulta com psiquiatra custa de R$ 110 a R$ 290, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se um remédio faz sentido e acompanhar o tratamento. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se um remédio faz sentido e acompanhar o tratamento. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo, e familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
