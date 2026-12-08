@@ -18,8 +18,12 @@ export type Respostas = {
   estagio?: Estagio;
   reacoes?: Reacao[];
   mora_junto?: "sim" | "nao";
-  medo?: "nao" | "passado" | "hoje";
-  agressao?: "nao" | "raramente" | "frequente";
+  // As quatro perguntas de segurança (fila N15, T01). Trocaram `medo` e `agressao`, que juntavam três
+  // riscos; diagnósticos antigos são convertidos em sanitizarRespostas.
+  agressao_fisica?: "nunca" | "ja_aconteceu" | "acontece";
+  medo_agressao?: "nao" | "as_vezes" | "sim";
+  ameacas?: "nunca" | "ja_aconteceu" | "acontece";
+  pessoa_autolesao?: "nao" | "passado" | "recente";
   dinheiro?: "nao" | "pouco" | "muito" | "nao_sei";
   // Q11, de 0 a 3. Guardado como texto porque a opção é um botão como as outras.
   esgotamento?: "0" | "1" | "2" | "3";
@@ -137,25 +141,47 @@ export const PERGUNTAS: Pergunta[] = [
     ],
   },
   {
-    chave: "medo",
-    titulo: "Em algum momento você teve medo de que {{apelido}} machucasse você, alguém da casa ou a própria pessoa?",
+    chave: "agressao_fisica",
+    titulo: "{{apelido}} já agrediu fisicamente você ou alguém da casa?",
     tipo: "unica",
     seguranca: true,
     opcoes: [
-      { valor: "nao", rotulo: "Não" },
-      { valor: "passado", rotulo: "Sim, já aconteceu no passado" },
-      { valor: "hoje", rotulo: "Sim, tenho esse medo hoje" },
+      { valor: "nunca", rotulo: "Nunca" },
+      { valor: "ja_aconteceu", rotulo: "Já aconteceu" },
+      { valor: "acontece", rotulo: "Tem acontecido" },
     ],
   },
   {
-    chave: "agressao",
-    titulo: "Já houve agressão física, ameaça ou objetos quebrados durante brigas?",
+    chave: "medo_agressao",
+    titulo: "Você tem medo de que {{apelido}} machuque você ou alguém da casa?",
     tipo: "unica",
     seguranca: true,
     opcoes: [
       { valor: "nao", rotulo: "Não" },
-      { valor: "raramente", rotulo: "Sim, raramente" },
-      { valor: "frequente", rotulo: "Sim, com frequência" },
+      { valor: "as_vezes", rotulo: "Às vezes" },
+      { valor: "sim", rotulo: "Sim" },
+    ],
+  },
+  {
+    chave: "ameacas",
+    titulo: "Durante brigas, {{apelido}} já ameaçou alguém ou quebrou objetos?",
+    tipo: "unica",
+    seguranca: true,
+    opcoes: [
+      { valor: "nunca", rotulo: "Nunca" },
+      { valor: "ja_aconteceu", rotulo: "Já aconteceu" },
+      { valor: "acontece", rotulo: "Tem acontecido" },
+    ],
+  },
+  {
+    chave: "pessoa_autolesao",
+    titulo: "{{apelido}} já falou em se machucar ou em não querer mais viver?",
+    tipo: "unica",
+    seguranca: true,
+    opcoes: [
+      { valor: "nao", rotulo: "Não" },
+      { valor: "passado", rotulo: "Já falou, mas faz tempo" },
+      { valor: "recente", rotulo: "Falou recentemente" },
     ],
   },
   {
@@ -194,9 +220,30 @@ export const PERGUNTAS: Pergunta[] = [
   },
 ];
 
-// Q8 = "tenho esse medo hoje" ou Q9 = "com frequência" (briefing, seção 5).
+// Estados de segurança (fila N15, T01, item 2), calculados no servidor ao salvar o diagnóstico.
+// safety_mode: agressão física que já aconteceu ou tem acontecido, medo de agressão "Sim" ou ameaças que
+// têm acontecido.
 export function calcularSafetyMode(respostas: Respostas) {
-  return respostas.medo === "hoje" || respostas.agressao === "frequente";
+  return (
+    (respostas.agressao_fisica !== undefined && respostas.agressao_fisica !== "nunca") ||
+    respostas.medo_agressao === "sim" ||
+    respostas.ameacas === "acontece"
+  );
+}
+
+// Cautela do diagnóstico (familia_perfis.caution_diagnostico): só sem safety_mode. Não expira com os
+// check-ins, ao contrário do caution_mode; só muda quando o diagnóstico é refeito.
+export function calcularCautelaDiagnostico(respostas: Respostas) {
+  return !calcularSafetyMode(respostas) && (respostas.medo_agressao === "as_vezes" || respostas.ameacas === "ja_aconteceu");
+}
+
+// Risco de a própria pessoa se machucar (pessoa_autolesao_*). Nunca liga o safety_mode: o risco é outro e
+// não deve bloquear o programa. Não confundir com self_harm_*, que é do familiar (check-in).
+export function calcularPessoaAutolesao(respostas: Respostas) {
+  return {
+    alerta: respostas.pessoa_autolesao === "recente",
+    historico: respostas.pessoa_autolesao === "recente" || respostas.pessoa_autolesao === "passado",
+  };
 }
 
 export function perguntaVisivel(pergunta: Pergunta, respostas: Respostas) {
@@ -239,9 +286,35 @@ export function aplicarApelido(texto: string, apelido: string | undefined) {
 }
 
 // Valida o que chega do navegador antes de gravar: só chaves e valores conhecidos.
+// Diagnósticos de antes da fila N15 (com `medo` e `agressao`), na leitura e ao recalcular (T01, item 3).
+// `pessoa_autolesao` fica sem resposta: nenhum alerta (a pergunta semanal do check-in cobre). A mesma
+// conversão está em SQL na migração 0062, no recálculo dos perfis que já existiam.
+const AGRESSAO_ANTIGA = new Map([
+  ["nao", "nunca"],
+  ["raramente", "ja_aconteceu"],
+  ["frequente", "acontece"],
+]);
+const MEDO_ANTIGO = new Map([
+  ["nao", "nao"],
+  ["passado", "as_vezes"],
+  ["hoje", "sim"],
+]);
+
+function converterRespostasAntigas(bruto: Record<string, unknown>) {
+  const convertido = { ...bruto };
+  const agressao = typeof bruto.agressao === "string" ? AGRESSAO_ANTIGA.get(bruto.agressao) : undefined;
+  if (agressao && convertido.agressao_fisica === undefined) {
+    convertido.agressao_fisica = agressao;
+    if (bruto.agressao === "nao" && convertido.ameacas === undefined) convertido.ameacas = "nunca";
+  }
+  const medo = typeof bruto.medo === "string" ? MEDO_ANTIGO.get(bruto.medo) : undefined;
+  if (medo && convertido.medo_agressao === undefined) convertido.medo_agressao = medo;
+  return convertido;
+}
+
 export function sanitizarRespostas(entrada: unknown): Respostas {
   if (!entrada || typeof entrada !== "object") return {};
-  const bruto = entrada as Record<string, unknown>;
+  const bruto = converterRespostasAntigas(entrada as Record<string, unknown>);
   const limpo: Record<string, unknown> = {};
   for (const pergunta of PERGUNTAS) {
     const valor = bruto[pergunta.chave];

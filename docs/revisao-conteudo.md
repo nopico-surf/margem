@@ -36,6 +36,15 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 | 2026-11-30 | 2 | Ferramentas do módulo 6 (T08): devolver, 8 passos e dinheiro | `lib/familia/devolver.ts`, `problema.ts`, `dinheiro.ts` |
 | 2026-11-30 | 2 | Mensagens da T06 (e-mail e WhatsApp) e da T07 (e-mails da primeira sessão paga e telas de escolha) | `lib/familia/avisos.ts`, `app/api/familia/sessao/route.ts`, `components/familia/EscolherPsicologo.tsx` |
 | 2026-11-30 | 2 | Telas da T10: configurações e privacidade, modo discreto e apagar a conta | `app/familia/programa/configuracoes/`, `app/familia/conta-apagada/` |
+| 2026-12-07 | 1 | N15, T01: as 4 perguntas de segurança do diagnóstico e as opções (`agressao_fisica`, `medo_agressao`, `ameacas`, `pessoa_autolesao`). Aguardando leitura do fundador | `lib/familia/diagnostico.ts` |
+| 2026-12-07 | 1 | N15, T01: primeira frase nova do `[SEGURANCA_PRIMEIRO]` ("Quando já houve agressão ou existe medo dela, ..."). Aguardando leitura do fundador | `content/familia/resultado-blocos.md` |
+| 2026-12-07 | 1 | N15, T01: cartão "Um cuidado a mais" do painel (cautela sem `safety_mode`). Aguardando leitura do fundador | `app/familia/programa/PainelCliente.tsx` |
+| 2026-12-07 | 1 | N15, T02: `[ALERTA_AUTOLESAO_PESSOA]` e os botões "Ligar para o 192", "Ligar para o 188" e "Ver psicólogo parceiro" (resultado, painel e devolutiva do check-in). Aguardando leitura do fundador | `content/familia/resultado-blocos.md`, `lib/familia/resultado.ts` (`TEXTOS_AUTOLESAO_PESSOA`) |
+| 2026-12-07 | 1 | N15, T02: título "Um aviso importante" do cartão do painel. Aguardando leitura do fundador | `lib/familia/resultado.ts` (`TEXTOS_AUTOLESAO_PESSOA`), `app/familia/programa/PainelCliente.tsx` |
+| 2026-12-07 | 1 | N15, T02: cartão discreto do painel para quem tem só o histórico ("Se {{apelido}} voltar a falar em se machucar, ..."). Aguardando leitura do fundador | `lib/familia/resultado.ts` (`TEXTOS_AUTOLESAO_PESSOA.painelHistorico`) |
+| 2026-12-07 | 1 | N15, T03: tela "Em casa, nesta semana" do check-in e as 4 perguntas com as opções. Aguardando leitura do fundador | `lib/familia/checkin.ts` (`PERGUNTAS_CASA`), `app/familia/programa/checkin/CheckinCliente.tsx` |
+| 2026-12-07 | 1 | N15, T03: cartão "A sua segurança vem primeiro" da devolutiva do check-in, com os botões. Aguardando leitura do fundador | `lib/familia/checkin.ts` (`casaSeguranca*`), `app/familia/programa/checkin/CheckinCliente.tsx` |
+| 2026-12-07 | 1 | `[PENDÊNCIA DO FUNDADOR]` N15, T01, item 8: desbloquear os módulos em `safety_mode` só por um profissional parceiro. Esse fluxo não existe, e hoje nada desliga o `safety_mode` (nem o check-in, nem refazer o diagnóstico): os módulos 3, 4, 5, 6 e 8 e os treinos ficam fechados para sempre | `lib/familia/acesso-modulo.ts`, `app/api/familia/diagnostico/route.ts`, `app/api/familia/checkin/route.ts` |
 
 ## Para a revisão clínica (psicólogos e psiquiatras da Margem)
 

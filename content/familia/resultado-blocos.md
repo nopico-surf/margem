@@ -24,6 +24,18 @@ Seu cansaço é real, e cuidar de você agora também é parte do caminho.
 
 ---
 
+## Alerta de risco da pessoa
+*(com `pessoa_autolesao_alerta`: logo depois do acolhimento, antes de tudo, também em `safety_mode`. O painel mostra o mesmo texto no cartão "Um aviso importante". Cada linha é um parágrafo. Fila N15, T02)*
+
+[ALERTA_AUTOLESAO_PESSOA]
+Você contou que {{apelido}} falou recentemente em se machucar ou em não querer viver. Leve isso a sério, mesmo que pareça desabafo.
+
+Se você perceber risco agora, fique por perto ou peça para alguém ficar. Afaste o que possa ser usado para se machucar, como remédios em quantidade, e ligue 192.
+
+Para conversar sobre isso, o CVV atende de graça, a qualquer hora, pelo 188. E vale falar com um profissional o quanto antes.
+
+---
+
 ## O que joga a seu favor
 *(o sistema escolhe 3, pela ordem de prioridade da seção 6 do briefing)*
 
@@ -240,4 +252,4 @@ A vontade de "recuperar o que perdeu" faz parte do problema e costuma aumentar o
 *(substitui toda a parte da conversa quando `safety_mode = true`)*
 
 [SEGURANCA_PRIMEIRO]
-Quando há medo de agressão, a sua segurança vem antes de qualquer conversa. Por enquanto, não tente falar sobre o problema nem confrontar {{apelido}}: mudar a dinâmica da casa pode aumentar o risco. O passo mais seguro agora é conversar com um profissional, que pode te ajudar a montar um plano de proteção. Se você estiver em perigo, ligue agora para um dos números abaixo.
+Quando já houve agressão ou existe medo dela, a sua segurança vem antes de qualquer conversa. Por enquanto, não tente falar sobre o problema nem confrontar {{apelido}}: mudar a dinâmica da casa pode aumentar o risco. O passo mais seguro agora é conversar com um profissional, que pode te ajudar a montar um plano de proteção. Se você estiver em perigo, ligue agora para um dos números abaixo.

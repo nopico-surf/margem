@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { lerBlocos, montarResultado, ESTAGIOS, PROBLEMAS, PRIORIDADE_REACAO, PALAVRAS_PROIBIDAS } from "../lib/familia/resultado.ts";
-import { aplicarApelido, calcularSafetyMode, perguntasVisiveis, sanitizarRespostas } from "../lib/familia/diagnostico.ts";
+import { aplicarApelido, calcularCautelaDiagnostico, calcularPessoaAutolesao, calcularSafetyMode, perguntasVisiveis, sanitizarRespostas } from "../lib/familia/diagnostico.ts";
 
 const markdown = readFileSync(fileURLToPath(new URL("../content/familia/resultado-blocos.md", import.meta.url)), "utf8");
 const blocos = lerBlocos(markdown);
@@ -61,8 +61,9 @@ test("toda combinação (problema principal, Q3b, Q5, Q6, Q10, Q11, safety_mode)
                   tempo: "medio",
                   esgotamento,
                   mora_junto: "sim",
-                  medo: safetyMode ? "hoje" : "nao",
-                  agressao: "nao",
+                  agressao_fisica: "nunca",
+                  medo_agressao: safetyMode ? "sim" : "nao",
+                  ameacas: "nunca",
                   dinheiro,
                 };
                 const resultado = montarResultado(respostas, blocos, safetyMode);
@@ -102,7 +103,7 @@ test("todos os blocos sem apelido não têm erro de concordância", () => {
 });
 
 test("avisos: álcool pela Q3b, apostas pela Q10, outras drogas sem card", () => {
-  const base = { estagio: "NAO_RECONHECE", reacoes: ["nega"], tempo: "curto", esgotamento: "0", mora_junto: "sim", medo: "nao", agressao: "nao" };
+  const base = { estagio: "NAO_RECONHECE", reacoes: ["nega"], tempo: "curto", esgotamento: "0", mora_junto: "sim", agressao_fisica: "nunca", medo_agressao: "nao", ameacas: "nunca" };
   const ids = (respostas) => montarResultado({ ...base, ...respostas }, blocos, false).avisos.map((aviso) => aviso.texto);
   const bloco = (id) => blocos.get(id).join(" ");
   assert.deepEqual(ids({ problemas: ["alcool"], frequencia_alcool: "diario", dinheiro: "nao" }), [bloco("AVISO_ALCOOL_DIARIO")]);
@@ -116,7 +117,7 @@ test("avisos: álcool pela Q3b, apostas pela Q10, outras drogas sem card", () =>
 
 test("evite: um item pela reação e um pelo problema principal", () => {
   const resultado = montarResultado(
-    { problemas: ["apostas", "alcool"], frequencia_alcool: "semanal", estagio: "NAO_RECONHECE", reacoes: ["muda_de_assunto", "se_afasta"], tempo: "curto", esgotamento: "0", mora_junto: "sim", medo: "nao", agressao: "nao", dinheiro: "nao" },
+    { problemas: ["apostas", "alcool"], frequencia_alcool: "semanal", estagio: "NAO_RECONHECE", reacoes: ["muda_de_assunto", "se_afasta"], tempo: "curto", esgotamento: "0", mora_junto: "sim", agressao_fisica: "nunca", medo_agressao: "nao", ameacas: "nunca", dinheiro: "nao" },
     blocos,
     false,
   );
@@ -130,10 +131,40 @@ test("pergunta 3b só vale com álcool marcado", () => {
   assert.deepEqual(sanitizarRespostas({ problemas: ["apostas"], frequencia_alcool: "diario" }), { problemas: ["apostas"] });
 });
 
-test("safety_mode liga com medo hoje ou agressão frequente", () => {
-  assert.equal(calcularSafetyMode({ medo: "hoje", agressao: "nao" }), true);
-  assert.equal(calcularSafetyMode({ medo: "nao", agressao: "frequente" }), true);
-  assert.equal(calcularSafetyMode({ medo: "passado", agressao: "raramente" }), false);
+test("safety_mode liga com agressão física, medo 'Sim' ou ameaças que têm acontecido (N15, T01)", () => {
+  const sem = { agressao_fisica: "nunca", medo_agressao: "nao", ameacas: "nunca", pessoa_autolesao: "nao" };
+  assert.equal(calcularSafetyMode(sem), false);
+  assert.equal(calcularSafetyMode({ ...sem, agressao_fisica: "ja_aconteceu" }), true);
+  assert.equal(calcularSafetyMode({ ...sem, medo_agressao: "sim" }), true);
+  assert.equal(calcularSafetyMode({ ...sem, ameacas: "acontece" }), true);
+  // A pessoa falar em se machucar não liga o safety_mode.
+  assert.equal(calcularSafetyMode({ ...sem, pessoa_autolesao: "recente" }), false);
+  assert.equal(calcularCautelaDiagnostico({ ...sem, medo_agressao: "as_vezes" }), true);
+  assert.equal(calcularCautelaDiagnostico({ ...sem, ameacas: "ja_aconteceu" }), true);
+  assert.equal(calcularCautelaDiagnostico({ ...sem, ameacas: "ja_aconteceu", agressao_fisica: "acontece" }), false);
+  assert.deepEqual(calcularPessoaAutolesao({ ...sem, pessoa_autolesao: "recente" }), { alerta: true, historico: true });
+  assert.deepEqual(calcularPessoaAutolesao({ ...sem, pessoa_autolesao: "passado" }), { alerta: false, historico: true });
+});
+
+test("alerta de risco da pessoa: só com o alerta ligado, também em safety_mode (N15, T02)", () => {
+  const respostas = { problemas: ["alcool"], frequencia_alcool: "semanal", estagio: "NAO_RECONHECE", reacoes: ["nega"], tempo: "curto", esgotamento: "0", mora_junto: "sim", agressao_fisica: "nunca", medo_agressao: "nao", ameacas: "nunca", pessoa_autolesao: "recente", dinheiro: "nao" };
+  assert.equal(montarResultado(respostas, blocos, false).alertaAutolesao, null);
+  for (const safetyMode of [false, true]) {
+    const alerta = montarResultado(respostas, blocos, safetyMode, true).alertaAutolesao;
+    assert.deepEqual(alerta, blocos.get("ALERTA_AUTOLESAO_PESSOA"));
+    assert.equal(alerta.length, 3);
+    for (const apelido of ["Lu", ""]) {
+      for (const paragrafo of alerta) assert.ok(!aplicarApelido(paragrafo, apelido).includes("{{"), `variável sobrando: ${paragrafo}`);
+    }
+  }
+});
+
+test("diagnóstico antigo (medo e agressao) é convertido na leitura", () => {
+  assert.deepEqual(sanitizarRespostas({ medo: "nao", agressao: "nao" }), { agressao_fisica: "nunca", medo_agressao: "nao", ameacas: "nunca" });
+  assert.deepEqual(sanitizarRespostas({ medo: "passado", agressao: "raramente" }), { agressao_fisica: "ja_aconteceu", medo_agressao: "as_vezes" });
+  assert.deepEqual(sanitizarRespostas({ medo: "hoje", agressao: "frequente" }), { agressao_fisica: "acontece", medo_agressao: "sim" });
+  // Agressão "raramente" passa a ligar o safety_mode.
+  assert.equal(calcularSafetyMode(sanitizarRespostas({ medo: "nao", agressao: "raramente" })), true);
 });
 
 test("apelido vazio vira 'quem você ama' e o vocativo some", () => {

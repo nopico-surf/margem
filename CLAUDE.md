@@ -37,6 +37,7 @@ proxy.ts                        manda "/" pra /inicio no servidor, sem piscar
   /privacidade/page.tsx       política completa, texto longo
   /ui/page.tsx                galeria de componentes (só dev)
   /familia                    programa de 8 semanas para familiares (briefing em docs/familia-briefing.md), com login social
+                              Segurança (fila N15): 4 perguntas no diagnóstico (agressao_fisica, medo_agressao, ameacas, pessoa_autolesao); duas fontes de cautela, caution_mode (check-in, expira) e caution_diagnostico (só muda refazendo o diagnóstico); self_harm_* é do familiar, pessoa_autolesao_* é da pessoa.
   /familia/vagas              Fôlego com vagas encerradas (fila docs/familia-briefings/N14-fila.md). Com VAGAS_ENCERRADAS_LIGADO
                               (lib/familia/config.ts) em true, o proxy.ts leva /familia para /familia/vagas, e o resultado e o
                               checkout mostram "Vagas encerradas". ?vagas=0 tira o navegador do modo (volta a LP de hoje e o

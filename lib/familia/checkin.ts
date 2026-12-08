@@ -2,9 +2,13 @@
 // painel é o lembrete. Texto livre e respostas nunca vão pra IA nem pro Mixpanel. O escore do PHQ-4 existe só
 // por dentro, para escolher a devolutiva: nunca aparece número, "leve", "moderado", "grave", "ansiedade" nem
 // "depressão". Texto de segurança: nível 1 em docs/revisao-conteudo.md.
+//
+// Perguntas sobre a casa (fila N15, T03): uma tela com 4 perguntas obrigatórias, logo antes da pergunta de
+// segurança do próprio familiar (que fica igual). Vão em familia_checkins.respostas (casa_*), nunca pra IA nem
+// pro Mixpanel. Os estados que elas ligam saem de mudancasDoCheckin, abaixo.
 
 export const DIAS_ENTRE_CHECKINS = 7;
-export const TOTAL_PASSOS_CHECKIN = 5;
+export const TOTAL_PASSOS_CHECKIN = 6;
 
 export type Seguranca = "nao" | "sim_passou" | "sim_voltou";
 
@@ -94,6 +98,14 @@ export const TEXTOS_CHECKIN = {
     "Estas 4 perguntas são as mesmas que muitos serviços de saúde usam para entender como alguém está se sentindo. Elas não dão diagnóstico, e o que você responder aqui não diz que você tem ou não tem alguma coisa. Servem para o programa saber como falar com você nesta semana, e para você acompanhar como está se sentindo ao longo do tempo. Quem pode dizer o que está acontecendo é um profissional, numa conversa.",
   phqEnunciado: "Nas últimas 2 semanas, com que frequência você teve estes incômodos?",
 
+  // Fila N15, T03: a tela "Em casa, nesta semana" e o cartão que abre a devolutiva quando ela liga o safety_mode.
+  casaTitulo: "Em casa, nesta semana",
+  casaSegurancaTitulo: "A sua segurança vem primeiro",
+  casaSegurancaTexto1:
+    "Você contou que nesta semana houve agressão ou medo de agressão em casa. Por enquanto, os módulos que mexem na rotina da casa ficam fechados, e o plano de segurança fica no topo do painel.",
+  casaSegurancaTexto2: "Se você estiver em perigo agora, ligue 190.",
+  verPsicologo: "Ver psicólogo parceiro",
+
   segurancaTitulo: "Uma pergunta importante",
   segurancaPergunta: "Nesta semana, você teve pensamentos de se machucar ou de não querer mais viver?",
 
@@ -111,6 +123,43 @@ export const TEXTOS_CHECKIN = {
   painelAlertaTexto: "O CVV atende de graça, a qualquer hora, pelo 188.",
   painelAlertaBotao: "Ligar 188",
 };
+
+// ===== Perguntas sobre a casa (fila N15, T03) =====
+export type RespostasCasa = {
+  casa_agressao: "nao" | "sim";
+  casa_medo: "nao" | "as_vezes" | "sim";
+  casa_ameacas: "nao" | "sim";
+  casa_pessoa_autolesao: "nao" | "sim";
+};
+
+const NAO = { id: "nao", rotulo: "Não" } as const;
+const SIM = { id: "sim", rotulo: "Sim" } as const;
+
+// Na ordem da tela. {{apelido}} sai daqui como variável: quem mostra aplica aplicarApelido.
+export const PERGUNTAS_CASA: ReadonlyArray<{ id: keyof RespostasCasa; pergunta: string; opcoes: ReadonlyArray<{ id: string; rotulo: string }> }> = [
+  { id: "casa_agressao", pergunta: "Nesta semana, houve agressão física em casa?", opcoes: [NAO, SIM] },
+  { id: "casa_medo", pergunta: "Você sentiu medo de que {{apelido}} machucasse você ou alguém da casa?", opcoes: [NAO, { id: "as_vezes", rotulo: "Às vezes" }, SIM] },
+  { id: "casa_ameacas", pergunta: "Houve ameaças ou objetos quebrados?", opcoes: [NAO, SIM] },
+  { id: "casa_pessoa_autolesao", pergunta: "{{apelido}} falou em se machucar ou em não querer viver?", opcoes: [NAO, SIM] },
+];
+
+// As 4 são obrigatórias: sem alguma, ou com valor fora das opções, devolve nulo.
+export function sanitizarCasa(entrada: unknown): RespostasCasa | null {
+  if (!entrada || typeof entrada !== "object") return null;
+  const bruto = entrada as Record<string, unknown>;
+  const saida: Partial<Record<keyof RespostasCasa, string>> = {};
+  for (const pergunta of PERGUNTAS_CASA) {
+    const valor = bruto[pergunta.id];
+    if (typeof valor !== "string" || !pergunta.opcoes.some((opcao) => opcao.id === valor)) return null;
+    saida[pergunta.id] = valor;
+  }
+  return saida as RespostasCasa;
+}
+
+// Agressão física ou medo "Sim": liga o safety_mode, que não desliga pelo check-in.
+export function casaLigaSafety(respostas: Partial<RespostasCasa> | null | undefined) {
+  return respostas?.casa_agressao === "sim" || respostas?.casa_medo === "sim";
+}
 
 // ===== Devolutiva comum, em 3 frases (T12, correção 6) =====
 export type EntradaDevolutiva = {
@@ -172,7 +221,7 @@ export type RespostasCheckin = {
   convite?: "sim" | "pensar" | "nao" | "ainda_nao";
   devolver?: { feito: "sim" | "em_parte" | "ainda_nao"; como?: string };
   problema?: { id: string; avaliacao: string };
-};
+} & Partial<RespostasCasa>;
 
 const REACOES = TEXTOS_CHECKIN.reacoes.map((reacao) => reacao.id);
 const COMO = TEXTOS_CHECKIN.devolverComo.map((opcao) => opcao.id);
@@ -220,8 +269,58 @@ export function checkinPendente(inicioEm: string | null, ultimoEm: string | null
   return Number.isFinite(tempo) && agora - tempo >= DIAS_ENTRE_CHECKINS * 24 * 60 * 60 * 1000;
 }
 
-// caution_mode: liga com "Sim, e ficou tenso" na pergunta de adiar e desliga depois de 2 check-ins seguidos
-// sem essa resposta. `anterior` é o check-in antes deste, se houver.
 export function ficouTenso(respostas: RespostasCheckin | null | undefined) {
   return respostas?.adiar === "tenso";
+}
+
+// Os sinais que ligam o caution_mode: "Sim, e ficou tenso" na pergunta de adiar e, nas perguntas da casa
+// (fila N15, T03), medo "Às vezes" ou ameaças "Sim".
+export function sinalDeCautela(respostas: RespostasCheckin | null | undefined) {
+  return ficouTenso(respostas) || respostas?.casa_medo === "as_vezes" || respostas?.casa_ameacas === "sim";
+}
+
+// Os modos que o check-in liga e desliga em familia_perfis. `anterior` são as respostas do check-in antes deste,
+// se houver; `flags`, os modos como estão antes deste check-in (buscarFlagsDoCheckin). Pura, para os testes.
+//  - self_harm_* (do familiar): qualquer "Sim" na pergunta de segurança liga o alerta; "Não" desliga.
+//    "Sim, e voltaram várias vezes" liga o histórico, que não desliga sozinho.
+//  - safety_mode: liga com agressão física ou medo "Sim". Nunca desliga aqui (só por profissional,
+//    [PENDÊNCIA DO FUNDADOR] da fila N15).
+//  - caution_mode: liga com qualquer sinalDeCautela e desliga depois de 2 check-ins seguidos sem nenhum deles.
+//    Olha só o caution_mode (cautelaCheckin), nunca a cautela somada: a do diagnóstico (caution_diagnostico)
+//    não desliga com check-in.
+//  - pessoa_autolesao_* (da pessoa, nunca self_harm_*): "Sim" liga o alerta e o histórico; "Não" desliga o
+//    alerta e mantém o histórico.
+export type FlagsAntesDoCheckin = { cautelaCheckin: boolean; selfHarmAlert: boolean; pessoaAutolesaoAlerta: boolean };
+
+export function mudancasDoCheckin(
+  respostas: RespostasCheckin,
+  seguranca: Seguranca,
+  anterior: RespostasCheckin | null,
+  flags: FlagsAntesDoCheckin,
+  agora = new Date().toISOString(),
+): Record<string, unknown> {
+  const mudancas: Record<string, unknown> = {};
+
+  if (seguranca === "nao") {
+    if (flags.selfHarmAlert) mudancas.self_harm_alert = false;
+  } else {
+    mudancas.self_harm_alert = true;
+    mudancas.self_harm_alerta_em = agora;
+    if (seguranca === "sim_voltou") mudancas.self_harm_history = true;
+  }
+
+  if (casaLigaSafety(respostas)) mudancas.safety_mode = true;
+
+  if (sinalDeCautela(respostas)) mudancas.caution_mode = true;
+  else if (flags.cautelaCheckin && !sinalDeCautela(anterior)) mudancas.caution_mode = false;
+
+  if (respostas.casa_pessoa_autolesao === "sim") {
+    mudancas.pessoa_autolesao_alerta = true;
+    mudancas.pessoa_autolesao_alerta_em = agora;
+    mudancas.pessoa_autolesao_historico = true;
+  } else if (respostas.casa_pessoa_autolesao === "nao" && flags.pessoaAutolesaoAlerta) {
+    mudancas.pessoa_autolesao_alerta = false;
+  }
+
+  return mudancas;
 }

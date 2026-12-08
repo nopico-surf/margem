@@ -3,7 +3,7 @@ id: "elogiar-sem-ironia"
 titulo: "Elogiar sem soar como cobrança"
 contexto: "Um fim de tarde calmo em casa. {{apelido}} acabou de ajudar a arrumar a cozinha, e o clima está tranquilo. A ideia é mostrar que a ajuda foi notada, sem que isso soe como cobrança."
 objetivo_do_familiar: "Elogiar uma coisa específica, sem cobrança e sem ironia."
-bloqueado_em_modo_seguranca: false
+bloqueado_em_modo_seguranca: true
 gratis: false
 nota_do_personagem: "Nesta cena ninguém está acusando nem cobrando nada: o familiar quer elogiar algo que {{apelido}} acabou de fazer. Comece desconfiando do elogio, como alguém que já ouviu ironia antes, no tom destas falas: 'Você tá falando de verdade ou tá debochando de mim?', 'Hum, já vai vir cobrança depois desse comentário?', 'Ué, o que você tá querendo pedir com esse papo?'. Se o elogio for curto, específico e sem lembrar o passado, vá relaxando e aceite. Se vier com cobrança, com comparação com antes ou com ironia, se feche."
 foco_do_feedback: "Nesta cena, avalie principalmente ser breve, falar de uma coisa concreta que a pessoa fez e dizer o que sente. Não sugira oferecer ajuda nem abrir o assunto do uso: aqui o objetivo é reconhecer uma coisa boa, nada além disso. Diga se o elogio trouxe o passado de volta, cobrou algo para o futuro ou soou como ironia."

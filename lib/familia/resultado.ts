@@ -26,6 +26,19 @@ export type Resultado = {
   umPasso: string;
   // psiquiatra: o aviso leva o botão "Ver psiquiatra parceiro" (álcool diário, conteúdo v2).
   avisos: Array<{ problema: Problema; texto: string; psiquiatra?: boolean }>;
+  // Alerta de risco da pessoa (fila N15, T02): os parágrafos do [ALERTA_AUTOLESAO_PESSOA] com
+  // `pessoa_autolesao_alerta` ligado, nulo sem ele. Vale também em safety_mode. O painel usa o mesmo texto.
+  alertaAutolesao: string[] | null;
+};
+
+// Os textos do alerta de risco da pessoa que não são o bloco (fila N15, T02): os botões das duas telas, o
+// título do cartão do painel e o cartão discreto do painel para quem tem só o histórico.
+export const TEXTOS_AUTOLESAO_PESSOA = {
+  ligar192: "Ligar para o 192",
+  ligar188: "Ligar para o 188",
+  verPsicologo: "Ver psicólogo parceiro",
+  painelTitulo: "Um aviso importante",
+  painelHistorico: "Se {{apelido}} voltar a falar em se machucar, leve a sério e ligue 188 (CVV) ou 192.",
 };
 
 const SUFIXO_PROBLEMA: Record<Problema, string> = { alcool: "ALCOOL", outras_drogas: "OUTRAS_DROGAS", apostas: "APOSTAS" };
@@ -68,6 +81,11 @@ function linhas(blocos: Blocos, id: string) {
   return conteudo;
 }
 
+// Os parágrafos do [ALERTA_AUTOLESAO_PESSOA]: no resultado, no painel e na devolutiva do check-in (fila N15, T03).
+export function paragrafosDoAlertaAutolesao(blocos: Blocos) {
+  return linhas(blocos, "ALERTA_AUTOLESAO_PESSOA");
+}
+
 function texto(blocos: Blocos, id: string) {
   return linhas(blocos, id).join(" ");
 }
@@ -84,8 +102,8 @@ function favores(respostas: Respostas, safetyMode: boolean) {
     ["FAVOR_RECONHECE_AS_VEZES", respostas.estagio === "RECONHECE_AS_VEZES"],
     ["FAVOR_PERCEBEU_CEDO", respostas.tempo === "curto"],
     ["FAVOR_MORA_JUNTO", respostas.mora_junto === "sim"],
-    // Nunca aparece no modo segurança.
-    ["FAVOR_SEM_VIOLENCIA", !safetyMode && respostas.medo === "nao" && respostas.agressao === "nao"],
+    // Nunca aparece no modo segurança. Só sem nenhum sinal de violência nas perguntas da casa (fila N15, T01).
+    ["FAVOR_SEM_VIOLENCIA", !safetyMode && respostas.agressao_fisica === "nunca" && respostas.medo_agressao === "nao" && respostas.ameacas === "nunca"],
     ["FAVOR_DINHEIRO_POUCO_AFETADO", respostas.dinheiro === "nao" || respostas.dinheiro === "pouco"],
   ];
   const escolhidos = regras.filter(([, aplica]) => aplica).map(([id]) => id).slice(0, 3);
@@ -96,7 +114,8 @@ function favores(respostas: Respostas, safetyMode: boolean) {
   return escolhidos;
 }
 
-export function montarResultado(respostas: Respostas, blocos: Blocos, safetyMode: boolean): Resultado {
+// `alertaAutolesao`: o pessoa_autolesao_alerta do perfil. Não sai das respostas porque desliga só pelo check-in.
+export function montarResultado(respostas: Respostas, blocos: Blocos, safetyMode: boolean, alertaAutolesao = false): Resultado {
   const problemas = respostas.problemas?.length ? respostas.problemas : (["alcool"] as Problema[]);
   const principal = problemas[0];
   const estagio = respostas.estagio ?? "NAO_RECONHECE";
@@ -132,6 +151,7 @@ export function montarResultado(respostas: Respostas, blocos: Blocos, safetyMode
     seguranca: safetyMode ? texto(blocos, "SEGURANCA_PRIMEIRO") : null,
     umPasso: texto(blocos, esgotado ? "PASSO_ESGOTADO" : "PASSO_MODERADO"),
     avisos: avisos(respostas, problemas, blocos),
+    alertaAutolesao: alertaAutolesao ? paragrafosDoAlertaAutolesao(blocos) : null,
   };
 }
 

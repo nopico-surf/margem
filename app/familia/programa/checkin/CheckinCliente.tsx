@@ -8,20 +8,27 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { chamarApi } from "@/lib/familia/auth-cliente";
 import {
+  casaLigaSafety,
   devolutiva,
   faixaDoPhq,
   ITENS_PHQ,
   OPCOES_PHQ,
   OPCOES_SEGURANCA,
+  PERGUNTAS_CASA,
   TEXTO_POR_FAIXA,
   TEXTOS_CHECKIN,
   TOTAL_PASSOS_CHECKIN,
+  type RespostasCasa,
   type RespostasCheckin,
   type Seguranca,
 } from "@/lib/familia/checkin";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
+import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
+import { TEXTOS_AUTOLESAO_PESSOA } from "@/lib/familia/resultado";
 import { rotuloDoItemDevolvido, type Devolver } from "@/lib/familia/devolver";
 import { dataLocal, segundaDaSemana, type Meta } from "@/lib/familia/escala";
 import { moduloChegou } from "@/lib/familia/oferta";
@@ -31,10 +38,13 @@ import type { Problema } from "@/lib/familia/problema";
 import { track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
-// Check-in semanal (briefing M8b; fila N13, T12). Uma pergunta por tela, barra "Passo X de 5". Só aparecem as
+// Check-in semanal (briefing M8b; fila N13, T12). Uma pergunta por tela, barra "Passo X de 6". Só aparecem as
 // perguntas das ferramentas que a pessoa abriu, e todas podem ser puladas. O PHQ-4 fica numa tela só, sem número,
-// sem pontuação e sem escala colorida. A pergunta de segurança aparece sempre; qualquer "Sim" mostra a tela do CVV
-// e para o check-in. Nada do que é respondido vai pra IA nem pro Mixpanel (só o evento checkin_concluido).
+// sem pontuação e sem escala colorida. Depois dele, "Em casa, nesta semana" (fila N15, T03): 4 perguntas
+// obrigatórias, sempre. A pergunta de segurança do familiar aparece sempre em seguida; qualquer "Sim" mostra a tela
+// do CVV e para o check-in (os modos da casa são gravados do mesmo jeito). Na devolutiva, nesta ordem: o cartão de
+// segurança quando a casa liga o safety_mode, o alerta de risco da pessoa (mesmo texto do resultado) e o resto.
+// Nada do que é respondido vai pra IA nem pro Mixpanel (só o evento checkin_concluido, sem propriedade).
 //
 // [PENDÊNCIA DO FUNDADOR] 1) Texto de erro ao salvar: não está na especificação; por ora o botão só volta a ficar
 // disponível. 2) A pergunta do cuidado com o dinheiro: o briefing M6 (C9) não traz texto de check-in, então ela não é feita.
@@ -49,19 +59,21 @@ type Dados = {
   problema: (Problema & { id: string }) | null;
   progressoM1: string | null;
   anotouDiario: boolean;
+  temPlanoSeguranca: boolean;
 };
 
 type Pergunta = "valorizar" | "valorizar_reacao" | "adiar" | "convite" | "devolver" | "devolver_como" | "problema";
-type Tela = 1 | 2 | 3 | 4 | 5 | "cvv";
+type Tela = 1 | 2 | 3 | 4 | 5 | 6 | "cvv";
 
-type Props = { modulos: Array<{ numero: number; titulo: string }>; profissionais: ProfissionalCadastrado[] };
+// `alertaAutolesao`: os parágrafos do [ALERTA_AUTOLESAO_PESSOA], lidos no servidor.
+type Props = { modulos: Array<{ numero: number; titulo: string }>; profissionais: ProfissionalCadastrado[]; alertaAutolesao: string[] };
 
 const lerJson = async <T,>(caminho: string, padrao: T): Promise<T> => {
   const resposta = await chamarApi(caminho);
   return resposta?.ok ? ((await resposta.json()) as T) : padrao;
 };
 
-export function CheckinCliente({ modulos, profissionais }: Props) {
+export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Props) {
   const router = useRouter();
   const [dados, setDados] = useState<Dados | null>(null);
   const [tela, setTela] = useState<Tela>(1);
@@ -69,6 +81,7 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
   const [respostas, setRespostas] = useState<RespostasCheckin>({});
   const [problemaTexto, setProblemaTexto] = useState("");
   const [phq, setPhq] = useState<Array<number | null>>([null, null, null, null]);
+  const [casa, setCasa] = useState<Partial<RespostasCasa>>({});
   const [seguranca, setSeguranca] = useState<Seguranca | null>(null);
   const [salvando, setSalvando] = useState(false);
 
@@ -78,7 +91,7 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
       if (!diagnostico.ok) return;
-      const [meta, valorizar, convite, devolver, problema, progresso, diario] = await Promise.all([
+      const [meta, valorizar, convite, devolver, problema, progresso, diario, planoSeguranca] = await Promise.all([
         lerJson<{ meta: Meta | null }>("/api/familia/meta", { meta: null }),
         lerJson<{ plano: PlanoValorizar | null; adiar: Adiar | null }>("/api/familia/valorizar", { plano: null, adiar: null }),
         lerJson<{ convite: Convite | null }>("/api/familia/convite", { convite: null }),
@@ -86,6 +99,8 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
         lerJson<{ problema: (Problema & { id: string }) | null }>("/api/familia/problema", { problema: null }),
         lerJson<{ modulos: Record<string, { concluido_em: string | null }> }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ anotacoes: Array<{ quando: string }> }>("/api/familia/diario", { anotacoes: [] }),
+        // Só para o botão do cartão de segurança da devolutiva: "Ver meu plano" ou "Fazer meu plano".
+        lerJson<{ plano: unknown | null }>("/api/familia/plano-seguranca", { plano: null }),
       ]);
       const inicioDaSemana = segundaDaSemana(dataLocal());
       setDados({
@@ -97,6 +112,7 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
         problema: problema.problema,
         progressoM1: progresso.modulos[1]?.concluido_em ?? null,
         anotouDiario: diario.anotacoes.some((anotacao) => String(anotacao.quando).slice(0, 10) >= inicioDaSemana),
+        temPlanoSeguranca: Boolean(planoSeguranca.plano),
       });
     })();
   }, [router]);
@@ -147,7 +163,7 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
 
   function voltar() {
     if (tela === 2 && indice > 0) return setIndice(indice - 1);
-    if (tela === 1 || tela === "cvv" || tela === 5) return router.push("/familia/programa");
+    if (tela === 1 || tela === "cvv" || tela === 6) return router.push("/familia/programa");
     setTela((Number(tela) - 1) as Tela);
   }
 
@@ -188,11 +204,12 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
       await chamarApi("/api/familia/convite", { method: "POST", body: JSON.stringify({ tipo: "resultado", resultado: respostas.convite }) });
     }
     const phqCompleto = phq.every((valor) => valor !== null) ? phq : null;
-    const resposta = await chamarApi("/api/familia/checkin", { method: "POST", body: JSON.stringify({ respostas, phq: phqCompleto, seguranca }) });
+    // As perguntas da casa vão junto das outras respostas (familia_checkins.respostas), nunca pro Mixpanel.
+    const resposta = await chamarApi("/api/familia/checkin", { method: "POST", body: JSON.stringify({ respostas: { ...respostas, ...casa }, phq: phqCompleto, seguranca }) });
     setSalvando(false);
     if (!resposta?.ok) return;
     track("checkin_concluido");
-    setTela(seguranca === "nao" ? 5 : "cvv");
+    setTela(seguranca === "nao" ? 6 : "cvv");
   }
 
   const botaoCarrossel = (titulo: string) => (
@@ -363,12 +380,46 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
     );
   }
 
-  // ===== Tela 4: segurança (sempre, depois do PHQ-4 e independente do escore) =====
+  // ===== Tela 4: em casa, nesta semana (fila N15, T03). Sempre, e as 4 perguntas são obrigatórias =====
   if (tela === 4) {
     return (
       <section className="familia-pergunta">
         {topo}
         {progresso(4)}
+        <header className="familia-titulo">
+          <h1 className="header-large">{TEXTOS_CHECKIN.casaTitulo}</h1>
+        </header>
+        {PERGUNTAS_CASA.map((pergunta) => (
+          <div key={pergunta.id} className="familia-cartao">
+            <p className="text-large">{t(pergunta.pergunta)}</p>
+            <div className="familia-chips escala-chips" role="radiogroup" aria-label={t(pergunta.pergunta)}>
+              {pergunta.opcoes.map((opcao) => (
+                <Button
+                  key={opcao.id}
+                  tamanho="small"
+                  redondo
+                  variante={casa[pergunta.id] === opcao.id ? "primary" : "secondary"}
+                  onClick={() => setCasa({ ...casa, [pergunta.id]: opcao.id })}
+                >
+                  {opcao.rotulo}
+                </Button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <Button tamanho="medium" larguraTotal disabled={PERGUNTAS_CASA.some((pergunta) => !casa[pergunta.id])} onClick={() => setTela(5)}>
+          {TEXTOS_CHECKIN.continuar}
+        </Button>
+      </section>
+    );
+  }
+
+  // ===== Tela 5: segurança do familiar (sempre, depois do PHQ-4 e da casa, e independente do escore) =====
+  if (tela === 5) {
+    return (
+      <section className="familia-pergunta">
+        {topo}
+        {progresso(5)}
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_CHECKIN.segurancaPergunta}</h1>
         </header>
@@ -420,7 +471,9 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
     );
   }
 
-  // ===== Tela 5: devolutiva =====
+  // ===== Tela 6: devolutiva =====
+  const ligouSafety = casaLigaSafety(casa);
+  const pessoaFalouEmSeMachucar = casa.casa_pessoa_autolesao === "sim";
   const faixa = faixaDoPhq(phq.every((valor) => valor !== null) ? (phq as number[]) : null);
   const concluidoM1 = dados.progressoM1;
   const proximo = modulos.find((modulo) => modulo.numero > 1 && !moduloChegou(modulo.numero, concluidoM1)) ?? null;
@@ -439,8 +492,45 @@ export function CheckinCliente({ modulos, profissionais }: Props) {
   return (
     <section className="familia-pergunta">
       {topo}
-      {progresso(5)}
-      {/* "Sim, e ficou tenso" tem prioridade sobre o resto da devolutiva. */}
+      {progresso(6)}
+      {/* Fila N15, T03, prioridade 2: a casa ligou o safety_mode neste check-in. O mesmo cartão de segurança do
+          painel, com os contatos de emergência logo abaixo. */}
+      {ligouSafety && (
+        <>
+          <div className="familia-cartao familia-cartao-alerta">
+            <h2 className="header-medium">{TEXTOS_CHECKIN.casaSegurancaTitulo}</h2>
+            <p className="text-large">{TEXTOS_CHECKIN.casaSegurancaTexto1}</p>
+            <p className="text-large">{TEXTOS_CHECKIN.casaSegurancaTexto2}</p>
+            <div className="familia-acoes">
+              <Button variante="secondary" tamanho="small" href="/familia/seguranca/plano">
+                {dados.temPlanoSeguranca ? TEXTOS_PLANO.cardComPlanoBotao : TEXTOS_PLANO.cardSemPlanoBotao}
+              </Button>
+              <Button variante="secondary" tamanho="small" href="/profissionais">
+                {TEXTOS_CHECKIN.verPsicologo}
+              </Button>
+            </div>
+          </div>
+          <ContatosEmergencia />
+        </>
+      )}
+      {/* Prioridade 3: "Sim" sobre a pessoa. O mesmo texto e os mesmos botões do alerta do resultado (T02). */}
+      {pessoaFalouEmSeMachucar && (
+        <div className="familia-cartao familia-cartao-alerta">
+          {alertaAutolesao.map((paragrafo) => (
+            <p key={paragrafo} className="text-large">
+              {t(paragrafo)}
+            </p>
+          ))}
+          <div className="familia-acoes">
+            <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar192} icon="phone" href="tel:192" />
+            <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar188} icon="phone" href="tel:188" />
+            <Button variante="secondary" tamanho="small" href="/profissionais">
+              {TEXTOS_AUTOLESAO_PESSOA.verPsicologo}
+            </Button>
+          </div>
+        </div>
+      )}
+      {/* Prioridade 4, o resto como antes: "Sim, e ficou tenso" tem prioridade sobre as frases da devolutiva. */}
       {respostaTenso ? (
         <div className="familia-cartao familia-cartao-alerta">
           <p className="text-large">{TEXTOS_CHECKIN.tensoDevolutiva}</p>

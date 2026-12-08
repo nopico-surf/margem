@@ -1,4 +1,4 @@
-import { calcularSafetyMode, sanitizarRespostas } from "@/lib/familia/diagnostico";
+import { calcularPessoaAutolesao, calcularSafetyMode, sanitizarRespostas } from "@/lib/familia/diagnostico";
 import { lerBlocosDoResultado } from "@/lib/familia/conteudo";
 import { montarResultado } from "@/lib/familia/resultado";
 
@@ -11,6 +11,8 @@ export async function POST(request: Request) {
   const corpo = (await request.json().catch(() => null)) as { respostas?: unknown } | null;
   const respostas = sanitizarRespostas(corpo?.respostas);
   const blocos = await lerBlocosDoResultado();
+  // Sem perfil, o alerta e o histórico de risco da pessoa (fila N15, T02) saem das próprias respostas.
+  const autolesao = calcularPessoaAutolesao(respostas);
   // Mesmo formato da rota real (/api/familia/diagnostico): o modo sem login (lib/familia/dev.ts) usa
   // esta resposta no resultado, no módulo e no simulador.
   return Response.json({
@@ -18,6 +20,8 @@ export async function POST(request: Request) {
     problemas: respostas.problemas ?? [],
     reacoes: respostas.reacoes ?? [],
     relacao: respostas.relacao ?? null,
-    resultado: montarResultado(respostas, blocos, calcularSafetyMode(respostas)),
+    resultado: montarResultado(respostas, blocos, calcularSafetyMode(respostas), autolesao.alerta),
+    pessoaAutolesaoAlerta: autolesao.alerta,
+    pessoaAutolesaoHistorico: autolesao.historico,
   });
 }

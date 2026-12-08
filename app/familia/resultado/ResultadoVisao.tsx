@@ -7,14 +7,15 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { OfertaPrograma } from "@/components/familia/OfertaPrograma";
 import { VagasEncerradas } from "@/components/familia/VagasEncerradas";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { aplicarApelido, ROTULO_PROBLEMA } from "@/lib/familia/diagnostico";
-import type { Resultado } from "@/lib/familia/resultado";
+import { TEXTOS_AUTOLESAO_PESSOA, type Resultado } from "@/lib/familia/resultado";
 import { track } from "@/lib/mixpanel";
 
 // O desenho da página de resultado (briefing, seção 6), separado de onde os dados vêm: a página real
 // busca o diagnóstico da conta; a de exemplo (só no localhost) monta com as respostas do aparelho.
-// Ordem: acolhimento, a seu favor e ponto de atenção, primeira conversa (ou segurança), um passo
+// Ordem: acolhimento, alerta de risco da pessoa (só com pessoa_autolesao_alerta), a seu favor e ponto de atenção, primeira conversa (ou segurança), um passo
 // pra você, avisos e, no fim, o banner de oferta ou o módulo 1. O banner (briefing 01, variação b) vem
 // depois dos avisos e, em modo de segurança, depois do cartão de segurança, nunca antes. Sem
 // `modulosDaOferta` (quem já comprou, ou a página de exemplo), entra "Começar o módulo 1" no lugar.
@@ -55,6 +56,27 @@ export function ResultadoVisao({
         <h1 className="header-large">Seu mapa da situação</h1>
         <p className="text-large">{resultado.acolhimento.map(t).join(" ")}</p>
       </section>
+
+      {/* Alerta de risco da pessoa (fila N15, T02): antes de tudo, logo depois do acolhimento, também em
+          safety_mode. Os botões de ligar no estilo dos contatos de emergência (ActionButton). */}
+      {resultado.alertaAutolesao && (
+        <section className="familia-secao">
+          <div className="familia-cartao familia-cartao-alerta">
+            {resultado.alertaAutolesao.map((paragrafo) => (
+              <p key={paragrafo} className="text-large">
+                {t(paragrafo)}
+              </p>
+            ))}
+            <div className="familia-acoes">
+              <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar192} icon="phone" href="tel:192" />
+              <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar188} icon="phone" href="tel:188" />
+              <Button variante="secondary" tamanho="small" href="/profissionais">
+                {TEXTOS_AUTOLESAO_PESSOA.verPsicologo}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="familia-secao">
         <h2 className="header-medium">O que joga a seu favor</h2>

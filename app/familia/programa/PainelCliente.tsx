@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { GlifoCheckCircle, GlifoLock } from "@/components/icons/glifos";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
@@ -22,6 +23,8 @@ import { rotuloDoItemDevolvido, TEXTOS_DEVOLVER, type Devolver } from "@/lib/fam
 import { TEXTOS_DINHEIRO, type MedidaDoDinheiro } from "@/lib/familia/dinheiro";
 import { TEXTOS_PROBLEMA } from "@/lib/familia/problema";
 import { TEXTOS_CHECKIN } from "@/lib/familia/checkin";
+import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
+import { TEXTOS_AUTOLESAO_PESSOA } from "@/lib/familia/resultado";
 import { dataDoModulo, fimDoPrazo, moduloChegou, podeDesistir } from "@/lib/familia/oferta";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -57,6 +60,12 @@ type Perfil = { acessoLiberado: boolean; compra: { plano: string; pagoEm: string
 type Dados = {
   apelido: string;
   safetyMode: boolean;
+  // caution_mode do check-in ou caution_diagnostico (fila N15, T01), somados no servidor.
+  cautela: boolean;
+  // Risco da pessoa (fila N15, T02): os parágrafos do alerta (o mesmo bloco do resultado), nulo sem o
+  // pessoa_autolesao_alerta, e o pessoa_autolesao_historico.
+  alertaAutolesao: string[] | null;
+  autolesaoHistorico: boolean;
   progresso: Progresso;
   meta: Meta | null;
   ultimaEscala: string | null;
@@ -122,10 +131,18 @@ export function PainelCliente({
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
       if (!diagnostico.ok) return;
-      const { resultado, apelido } = (await diagnostico.json()) as { resultado: { safetyMode: boolean }; apelido: string };
+      const { resultado, apelido, cautela, pessoaAutolesaoHistorico } = (await diagnostico.json()) as {
+        resultado: { safetyMode: boolean; alertaAutolesao?: string[] | null };
+        apelido: string;
+        cautela?: boolean;
+        pessoaAutolesaoHistorico?: boolean;
+      };
       setDados({
         apelido,
         safetyMode: resultado.safetyMode,
+        cautela: Boolean(cautela),
+        alertaAutolesao: resultado.alertaAutolesao ?? null,
+        autolesaoHistorico: Boolean(pessoaAutolesaoHistorico),
         progresso: progresso.modulos,
         meta: meta.meta,
         ultimaEscala: escalas.escalas[0]?.criado_em ?? null,
@@ -150,13 +167,15 @@ export function PainelCliente({
     );
   }
 
-  const { apelido, safetyMode, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca, devolver, dinheiro, checkin } = dados;
+  const { apelido, safetyMode, cautela, alertaAutolesao, autolesaoHistorico, progresso, meta, ultimaEscala, perfil, travar, plano, frases, convite, rede, sessao, temPlanoSeguranca, devolver, dinheiro, checkin } = dados;
   const medidaAberta = dinheiro && !dinheiro.feita_em ? dinheiro : null;
   const mostrarSessao = sessao.temDireito && !sessao.escolha?.realizada;
   const redeConcluidaEm = primeiroPasso(rede);
   const temConvite = Boolean(convite && convite.passo > 0);
   const hoje = dataLocal();
   const modulo1ConcluidoEm = progresso[1]?.concluido_em ?? null;
+  // Fila N15, T02: o cartão discreto só sem o alerta.
+  const mostrarHistoricoAutolesao = !alertaAutolesao && autolesaoHistorico;
 
   // Em modo de segurança, os módulos marcados como bloqueados ficam guardados.
   const guardado = (modulo: ModuloDoPainel) => safetyMode && modulo.bloqueadoEmModoSeguranca;
@@ -205,6 +224,28 @@ export function PainelCliente({
         <h1 className="header-large">Fôlego</h1>
       </section>
 
+      {/* Alerta de risco da pessoa (fila N15, T02): fixo no topo, acima do check-in, com o mesmo texto e os
+          mesmos botões do resultado. Desliga só pelo check-in (T03). */}
+      {alertaAutolesao && (
+        <section className="familia-secao">
+          <div className="familia-cartao familia-cartao-alerta">
+            <h2 className="header-medium">{TEXTOS_AUTOLESAO_PESSOA.painelTitulo}</h2>
+            {alertaAutolesao.map((paragrafo) => (
+              <p key={paragrafo} className="text-large">
+                {aplicarApelido(paragrafo, apelido)}
+              </p>
+            ))}
+            <div className="familia-acoes">
+              <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar192} icon="phone" href="tel:192" />
+              <ActionButton label={TEXTOS_AUTOLESAO_PESSOA.ligar188} icon="phone" href="tel:188" />
+              <Button variante="secondary" tamanho="small" href="/profissionais">
+                {TEXTOS_AUTOLESAO_PESSOA.verPsicologo}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Check-in da semana e alerta do CVV (fila N13, T12). Nunca em vermelho e nunca "atrasado". */}
       {checkin.selfHarmAlert && (
         <section className="familia-secao">
@@ -229,19 +270,27 @@ export function PainelCliente({
         </section>
       )}
 
-      {safetyMode && (
+      {/* "Sua segurança vem primeiro" só em safety_mode; com cautela (do check-in ou do diagnóstico) e sem
+          safety_mode, o mesmo cartão com o título "Um cuidado a mais" (fila N15, T01, item 7). No fim da seção,
+          só com o histórico de risco da pessoa (sem o alerta), um cartão discreto, sem botão (fila N15, T02). */}
+      {(safetyMode || cautela || mostrarHistoricoAutolesao) && (
         <section className="familia-secao">
-          <div className="familia-cartao familia-cartao-alerta">
-            <h2 className="header-medium">Sua segurança vem primeiro</h2>
-            <Button variante="secondary" tamanho="small" href="/familia/seguranca">
-              Ver o que fazer em caso de risco
-            </Button>
-            {!temPlanoSeguranca && (
-              <Button variante="secondary" tamanho="small" href="/familia/seguranca/plano">
-                Fazer meu plano de segurança
+          {(safetyMode || cautela) && (
+            <div className="familia-cartao familia-cartao-alerta">
+              <h2 className="header-medium">{safetyMode ? "Sua segurança vem primeiro" : "Um cuidado a mais"}</h2>
+              <Button variante="secondary" tamanho="small" href="/familia/seguranca">
+                Ver o que fazer em caso de risco
               </Button>
-            )}
-          </div>
+              <Button variante="secondary" tamanho="small" href="/familia/seguranca/plano">
+                {temPlanoSeguranca ? TEXTOS_PLANO.cardComPlanoBotao : TEXTOS_PLANO.cardSemPlanoBotao}
+              </Button>
+            </div>
+          )}
+          {mostrarHistoricoAutolesao && (
+            <div className="familia-cartao">
+              <p className="text-large">{aplicarApelido(TEXTOS_AUTOLESAO_PESSOA.painelHistorico, apelido)}</p>
+            </div>
+          )}
         </section>
       )}
 
