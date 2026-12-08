@@ -610,23 +610,23 @@ export function passosComProfissional(nome: string, especialidade: Especialidade
   const psicologo = especialidade === "psicologo";
   return [
     {
-      titulo: "1. Mande o horário que fica bom",
-      texto: 'Toque em "Agendar pelo WhatsApp" e diga os dias e horários que você pode.',
+      titulo: "1. Envie os dias e horários que você pode",
+      texto: 'Toque em "Agendar pelo WhatsApp" e conte quais dias e horários funcionam melhor para você.',
     },
     {
-      titulo: `2. A Margem combina com ${nome}`,
-      texto: `A equipe da Margem conversa com ${nome} e volta com você até achar um horário que funcione pros dois.`,
+      titulo: "2. A Margem faz a ponte",
+      texto: `Conversamos com ${nome} e retornamos para você até encontrarmos um horário bom para os dois.`,
     },
     {
       titulo: "3. Sessão online",
       texto: psicologo
-        ? "Por videochamada, de onde você estiver. Cada sessão tem 50 minutos."
+        ? "Por videochamada, de onde você estiver. Cada sessão dura 50 minutos."
         : "Por videochamada, de onde você estiver. A consulta dura de 30 a 50 minutos, em média, conforme o que ela pede.",
     },
     {
       titulo: "4. Você escolhe o valor",
       texto: psicologo
-        ? "De R$ 60 a R$ 200, sem justificar. O tempo não muda com o valor."
+        ? "De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor."
         : "De R$ 110 a R$ 290, sem justificar, retornos incluídos. O tempo não muda com o valor.",
     },
   ];

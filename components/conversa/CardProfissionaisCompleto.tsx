@@ -44,7 +44,7 @@ export function hrefWhatsappProfissional(profissional: ProfissionalCadastrado, o
   if (!digitos) return undefined;
   const mensagem = veioDoPrograma(origem)
     ? `Olá! Achei ${profissional.nome} na Margem. Estou fazendo o programa para familiares e queria agendar uma sessão para mim. Os horários que ficam bons pra mim são: `
-    : `Olá! Achei ${profissional.nome} na Margem e queria agendar uma sessão. Os horários que ficam bons pra mim são: `;
+    : `Oi! Encontrei ${profissional.nome} na Margem e gostaria de agendar uma sessão. Os dias e horários que funcionam melhor pra mim são: `;
   return `https://wa.me/${digitos}?text=${encodeURIComponent(mensagem)}`;
 }
 
