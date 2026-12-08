@@ -37,7 +37,7 @@ import { FaqProfissionais } from "./FaqProfissionais";
 // dele vem do CSS (.profissionais-como-funciona .pathway-icon).
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
-// Um ícone por passo, na ordem de COMO_FUNCIONA.passos. Os passos do perfil usam os mesmos.
+// Um ícone por passo, na ordem dos passos de comoFuncionaPara. Os passos do perfil usam os mesmos.
 export const ICONES_DOS_PASSOS: ReactNode[] = [
   <GlifoPsychology key="escolher" className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
   <IconeAgendarWhatsapp key="whatsapp" className="pathway-icon" />,

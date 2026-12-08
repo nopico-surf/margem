@@ -43,21 +43,43 @@ Rótulo: sem rótulo desde 04/12/2026 (era **Como funciona**)
 
 **H2: Como funciona o atendimento online na Margem**
 
-Psicólogos e psiquiatras especializados no cuidado de quem usa álcool e outras drogas ou faz apostas, e que também atendem quem só precisa de um lugar pra se ouvir, mesmo sem nenhuma relação com substâncias ou apostas. Tudo online, com valor social, sem precisar justificar o valor que você escolhe pagar.
+Desde 08/12/2026, uma versão por aba.
+
+### Aba de psicólogos
+
+Psicólogos parceiros especializados no cuidado de quem usa álcool, outras drogas ou faz apostas, e que também atendem qualquer pessoa que busque um espaço de escuta.
 
 **1. Escolha quem vai te atender**
-Veja a formação, a abordagem e os temas de cada profissional. Não existe escolha errada: se não bater, você pode trocar.
+Veja a formação, a abordagem e os temas de cada profissional. Se não bater, você pode trocar.
 
-**2. Mande pelo WhatsApp o horário que fica bom**
-Toque em "Agendar pelo WhatsApp" e diga quando você pode. A equipe da Margem conversa com o profissional e volta com você até achar um horário que funcione pros dois.
+**2. A Margem faz a ponte**
+Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o profissional até achar um horário bom para os dois.
 
-**3. Sessão online, de onde você estiver**
-Por videochamada, no celular ou no computador. Nem todo mundo tem um cômodo só seu, e tudo bem: dá pra fazer do carro parado, de fone numa praça, de onde você conseguir falar à vontade.
+**3. Sessão online**
+Por videochamada, no celular ou computador, de onde você se sentir à vontade. Cada sessão dura 50 minutos.
 
-**4. Você escolhe quanto pagar**
-Psicologia de R$ 60 a R$ 200. Psiquiatria de R$ 110 a R$ 290. Você escolhe dentro da faixa, sem justificar. O tempo da sessão não muda com o valor.
+**4. Você escolhe o valor**
+De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor.
 
-Botões: **Ver psicólogos** · **Ver psiquiatras**
+Botão: **Ver psicólogos**
+
+### Aba de médicos e psiquiatras
+
+Psiquiatras e médicos parceiros especializados no cuidado de quem usa álcool, outras drogas ou faz apostas, e que também atendem qualquer pessoa que busque cuidado com a saúde mental.
+
+**1. Escolha quem vai te atender**
+Veja a formação, a área e os temas de cada médico. Se não bater, você pode trocar.
+
+**2. A Margem faz a ponte**
+Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o médico até achar um horário bom para os dois.
+
+**3. Consulta online**
+Por videochamada, no celular ou computador, de onde você se sentir à vontade. A consulta dura de 30 a 50 minutos, em média.
+
+**4. Você escolhe o valor**
+De R$ 110 a R$ 290, sem precisar justificar, retornos incluídos. O tempo e o cuidado não mudam com o valor.
+
+Botão: **Ver psiquiatras**
 
 ---
 

@@ -32,38 +32,64 @@ export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas
 
 // A1
 
-export const COMO_FUNCIONA: {
-  titulo: string;
-  texto: string;
-  passos: ItemTexto[];
-  botoes: Link[];
-} = {
-  titulo: "Como funciona o atendimento online na Margem",
+// Uma versão por aba (textos de 08/12/2026): psicólogos e médicos.
+type ComoFunciona = { titulo: string; texto: string; passos: ItemTexto[]; botoes: Link[] };
+
+const TITULO_COMO_FUNCIONA = "Como funciona o atendimento online na Margem";
+
+export const COMO_FUNCIONA_PSICOLOGOS: ComoFunciona = {
+  titulo: TITULO_COMO_FUNCIONA,
   texto:
-    "Psicólogos e psiquiatras especializados no cuidado de quem usa álcool e outras drogas ou faz apostas, e que também atendem quem só precisa de um lugar pra se ouvir, mesmo sem nenhuma relação com substâncias ou apostas. Tudo online, com valor social, sem precisar justificar o valor que você escolhe pagar.",
+    "Psicólogos parceiros especializados no cuidado de quem usa álcool, outras drogas ou faz apostas, e que também atendem qualquer pessoa que busque um espaço de escuta.",
   passos: [
     {
       titulo: "1. Escolha quem vai te atender",
-      texto:
-        "Veja a formação, a abordagem e os temas de cada profissional. Não existe escolha errada: se não bater, você pode trocar.",
+      texto: "Veja a formação, a abordagem e os temas de cada profissional. Se não bater, você pode trocar.",
     },
     {
-      titulo: "2. Mande pelo WhatsApp o horário que fica bom",
+      titulo: "2. A Margem faz a ponte",
       texto:
-        'Toque em "Agendar pelo WhatsApp" e diga quando você pode. A equipe da Margem conversa com o profissional e volta com você até achar um horário que funcione pros dois.',
+        'Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o profissional até achar um horário bom para os dois.',
     },
     {
-      titulo: "3. Sessão online, de onde você estiver",
+      titulo: "3. Sessão online",
       texto:
-        "Por videochamada, no celular ou no computador. Nem todo mundo tem um cômodo só seu, e tudo bem: dá pra fazer do carro parado, de fone numa praça, de onde você conseguir falar à vontade.",
+        "Por videochamada, no celular ou computador, de onde você se sentir à vontade. Cada sessão dura 50 minutos.",
     },
     {
-      titulo: "4. Você escolhe quanto pagar",
-      texto:
-        "Psicologia de R$ 60 a R$ 200. Psiquiatria de R$ 110 a R$ 290. Você escolhe dentro da faixa, sem justificar. O tempo da sessão não muda com o valor.",
+      titulo: "4. Você escolhe o valor",
+      texto: "De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor.",
     },
   ],
-  botoes: [LINK_VER_PSICOLOGOS, LINK_VER_PSIQUIATRAS],
+  botoes: [LINK_VER_PSICOLOGOS],
+};
+
+export const COMO_FUNCIONA_MEDICOS: ComoFunciona = {
+  titulo: TITULO_COMO_FUNCIONA,
+  texto:
+    "Psiquiatras e médicos parceiros especializados no cuidado de quem usa álcool, outras drogas ou faz apostas, e que também atendem qualquer pessoa que busque cuidado com a saúde mental.",
+  passos: [
+    {
+      titulo: "1. Escolha quem vai te atender",
+      texto: "Veja a formação, a área e os temas de cada médico. Se não bater, você pode trocar.",
+    },
+    {
+      titulo: "2. A Margem faz a ponte",
+      texto:
+        'Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o médico até achar um horário bom para os dois.',
+    },
+    {
+      titulo: "3. Consulta online",
+      texto:
+        "Por videochamada, no celular ou computador, de onde você se sentir à vontade. A consulta dura de 30 a 50 minutos, em média.",
+    },
+    {
+      titulo: "4. Você escolhe o valor",
+      texto:
+        "De R$ 110 a R$ 290, sem precisar justificar, retornos incluídos. O tempo e o cuidado não mudam com o valor.",
+    },
+  ],
+  botoes: [LINK_VER_PSIQUIATRAS],
 };
 
 // A2
@@ -650,23 +676,8 @@ function trocar(texto: string, trecho: string, por = ""): string {
   return texto.replace(trecho, por).trim();
 }
 
-export function comoFuncionaPara(especialidade: Especialidade) {
-  const psi = especialidade === "psicologo";
-  const [escolher, whatsapp, sessao, valor] = COMO_FUNCIONA.passos;
-  return {
-    ...COMO_FUNCIONA,
-    texto: trocar(COMO_FUNCIONA.texto, "Psicólogos e psiquiatras", psi ? "Psicólogos" : "Psiquiatras"),
-    passos: [
-      escolher,
-      whatsapp,
-      sessao,
-      {
-        ...valor,
-        texto: trocar(valor.texto, psi ? "Psiquiatria de R$ 110 a R$ 290. " : "Psicologia de R$ 60 a R$ 200. "),
-      },
-    ],
-    botoes: [psi ? LINK_VER_PSICOLOGOS : LINK_VER_PSIQUIATRAS],
-  };
+export function comoFuncionaPara(especialidade: Especialidade): ComoFunciona {
+  return especialidade === "psicologo" ? COMO_FUNCIONA_PSICOLOGOS : COMO_FUNCIONA_MEDICOS;
 }
 
 export function valorPara(especialidade: Especialidade): string[] {
