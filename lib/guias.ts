@@ -6910,6 +6910,180 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "naltrexona" (escrito e publicado em 09/12/2026 pela tarefa diária), escrito depois da pesquisa dos 10
+  // primeiros do Google (docs/pesquisas-blog/naltrexona.md). Formato dos títulos: afirmativo (o anterior,
+  // remedio-para-alcoolatra, usou perguntas). Fatos conferidos contra o guia de remédio para alcoólatra (receita com
+  // retenção, de graça em algumas cidades, como São Paulo, efeito moderado e melhor com apoio, não pode com opioides,
+  // cuidado com o fígado) e contra a bula (7 a 10 dias sem opioides antes de começar, contraindicada em hepatite
+  // aguda e insuficiência do fígado, estudos no álcool com até 12 semanas). O risco de overdose ao tentar vencer o
+  // bloqueio e depois de parar o remédio (perda de tolerância) é aviso da bula e da FDA. Preço pela vitrine das
+  // farmácias do dia da pesquisa. Dose baixa e compulsões escritas com cautela. Sem doses, de propósito. Mesma
+  // exceção de copy dos outros guias.
+  {
+    slug: "naltrexona",
+    publicadoEm: "2026-12-09",
+    atualizadoEm: "2026-12-09",
+    title: "Naltrexona: para que serve, efeitos e cuidados | Margem",
+    descricao:
+      "O que a naltrexona faz no álcool e nos opioides, quanto tempo leva pra agir, efeitos colaterais, se emagrece, o cuidado com overdose, receita, preço e como conseguir pelo SUS.",
+    h1: "Naltrexona: para que serve, como age e os cuidados que importam",
+    abertura:
+      "A naltrexona é um dos remédios mais usados no Brasil por quem quer beber menos ou parar. Muita gente chega até ela por indicação de um médico, por uma conversa com alguém que já tomou ou depois de ler sobre ela em algum lugar, e fica com dúvidas: se funciona, se vicia, se dá pra beber, quanto custa.\n\nNeste guia, a gente explica o que ela faz, pra quem ela é usada, quanto tempo leva pra agir, os efeitos colaterais e um cuidado que quase ninguém conta, sobre opioides e overdose. No fim, mostramos onde conseguir receita, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é a naltrexona",
+        blocos: [
+          p("A naltrexona é um remédio que bloqueia, no cérebro, os pontos onde agem os opioides, como a morfina e a heroína. Esses mesmos pontos participam da sensação boa que o álcool dá. Com eles bloqueados, beber e usar opioides perde parte da graça."),
+          p("No Brasil, ela é vendida em comprimido, com nomes como Uninaltrex e Revia, e só sai com receita. Quem receita costuma ser um psiquiatra ou um clínico geral, depois de uma conversa sobre a sua saúde e os outros remédios que você toma."),
+        ],
+      },
+      {
+        titulo: "Para que serve a naltrexona",
+        blocos: [
+          p("A bula traz dois usos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Álcool: ajuda a reduzir a vontade de beber, a quantidade e o risco de voltar a beber muito depois de um tempo sem beber",
+              "Opioides: ajuda quem já parou de usar opioides a não voltar, porque bloqueia o efeito deles",
+            ],
+          },
+          p("Ela também aparece em outros usos, como emagrecimento junto com outro remédio e algumas compulsões. Esses casos têm seção própria mais abaixo."),
+        ],
+      },
+      {
+        titulo: "Como ela ajuda quem quer beber menos ou parar",
+        blocos: [
+          p("A naltrexona não faz a pessoa passar mal se beber. Ela diminui o prazer que a bebida dá, e com o tempo muita gente percebe que a vontade fica mais fraca e que fica mais fácil parar depois do primeiro copo."),
+          p("Por isso ela serve tanto pra quem quer parar quanto pra quem prefere começar diminuindo. Na Margem, a gente acredita que o cuidado começa de onde a pessoa está, e diminuir já reduz riscos pro corpo, pras relações e pro trabalho. Isso tem nome: [redução de danos](/blog/reducao-de-danos)."),
+          p("O efeito é moderado e varia de pessoa pra pessoa. Ela não apaga a vontade de uma vez, e funciona melhor junto com terapia, grupo de apoio ou outro acompanhamento. Pra ver os outros remédios usados com o álcool e o que de fato existe no Brasil, [ler o guia de remédio para alcoólatra](/blog/remedio-para-alcoolatra)."),
+        ],
+      },
+      {
+        titulo: "O cuidado mais importante: naltrexona e opioides",
+        blocos: [
+          p("Opioides são remédios como morfina, codeína, tramadol e oxicodona, e também drogas como heroína e fentanil. Com eles, a naltrexona pede três cuidados sérios:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Começar a naltrexona tendo usado opioide nos últimos dias pode trazer uma crise forte de abstinência. A bula pede de 7 a 10 dias sem nenhum opioide antes da primeira dose, e isso inclui xaropes e analgésicos com codeína ou tramadol",
+              "Durante o tratamento, usar uma quantidade maior de opioide pra tentar vencer o bloqueio pode levar a uma overdose",
+              "Depois de parar a naltrexona, ou se esquecer doses, o corpo fica mais sensível aos opioides. A quantidade que a pessoa usava antes pode ser demais e causar overdose",
+            ],
+          },
+          p("Se você usa ou já usou opioides, conte isso pro médico antes de começar. E se voltar a usar depois de um tempo, use bem menos do que antes, nunca sozinho, e tenha alguém por perto que saiba o que fazer. [Ler sobre opioides](/blog/opioides) [Ler o que fazer numa overdose](/blog/overdose)"),
+          p("Respiração muito lenta, lábios arroxeados ou a pessoa que não acorda são emergência: ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Quanto tempo a naltrexona leva pra fazer efeito",
+        blocos: [
+          p("O comprimido começa a agir no corpo em cerca de uma hora. Mas a mudança que importa, a vontade de beber ficando mais fraca, costuma aparecer aos poucos, ao longo de dias ou semanas, e muita gente só percebe olhando pra trás."),
+          p("Nos estudos com álcool, ela foi usada por cerca de 12 semanas, e muitos médicos mantêm por mais tempo. Quanto tempo tomar e quando parar é algo pra combinar com quem receitou. Se parecer que não está fazendo nada, vale conversar com o médico antes de desistir."),
+        ],
+      },
+      {
+        titulo: "Efeitos colaterais e quem não pode tomar",
+        blocos: [
+          p("Os efeitos mais comuns aparecem no começo e costumam ser leves e passar com o tempo:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Enjoo, vômito e dor na barriga",
+              "Dor de cabeça e tontura",
+              "Cansaço, insônia, ansiedade ou irritação",
+              "Dor nos músculos e nas juntas",
+            ],
+          },
+          p("Ela não é indicada pra quem:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Está usando opioides, como remédio ou como droga, ou parou há poucos dias",
+              "Tem hepatite aguda ou doença grave no fígado. O médico pode pedir exames antes e durante o tratamento",
+              "Tem alergia à naltrexona",
+            ],
+          },
+          p("Na gravidez e na amamentação, só com avaliação do médico. Se aparecer dor forte na barriga, urina muito escura ou olhos e pele amarelados, procure atendimento."),
+        ],
+      },
+      {
+        titulo: "Naltrexona e emagrecimento",
+        blocos: [
+          p("Sozinha, a naltrexona não é remédio pra emagrecer. O que aparece nas buscas é a combinação dela com a bupropiona, um antidepressivo. Juntos, os dois agem em áreas do cérebro ligadas à fome e à vontade de comer, e em estudos ajudaram parte das pessoas a perder peso."),
+          p("Essa combinação também pede receita e avaliação, e tem cuidados próprios, inclusive os mesmos com opioides. Não é algo pra montar por conta própria juntando dois remédios."),
+        ],
+      },
+      {
+        titulo: "A naltrexona não vicia e não é antidepressivo",
+        blocos: [
+          p("A naltrexona não dá sensação de prazer, não dá barato e não causa dependência. Parar de tomar não traz abstinência. Isso ajuda muita gente que tem medo de trocar uma substância por outra."),
+          p("Ela também não é antidepressivo nem calmante. Se você sente tristeza, ansiedade ou não consegue dormir, isso merece cuidado próprio, e o médico pode tratar junto. Muita gente bebe justamente pra aliviar o que sente. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+        ],
+      },
+      {
+        titulo: "Dose baixa e compulsões ainda estão em estudo",
+        blocos: [
+          p("Na internet, aparecem a naltrexona em dose baixa, manipulada, pra dor crônica e outras condições, e a naltrexona pra compulsões, como jogo e comida. São usos fora da bula, com estudos ainda pequenos. Alguns médicos usam, mas a evidência ainda não é forte."),
+          p("Desconfie de quem promete resultado certo e não tome por conta própria, mesmo em dose baixa, porque o cuidado com opioides vale do mesmo jeito."),
+        ],
+      },
+      {
+        titulo: "Receita, preço e onde conseguir",
+        blocos: [
+          p("A naltrexona é remédio controlado: a receita é especial, em duas vias, e a farmácia fica com uma. No dia em que escrevemos este guia, a caixa com 30 comprimidos custava de cerca de R$ 110 a R$ 150 nas grandes farmácias. Os preços mudam, e vale comparar."),
+          p("Pelo SUS, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com álcool e outras drogas, sem precisar de encaminhamento. A Unidade Básica de Saúde também pode fazer uma primeira avaliação. Em algumas cidades, como São Paulo, a naltrexona sai de graça na rede pública: vale perguntar no próprio serviço."),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode avaliar se a naltrexona faz sentido no seu caso e acompanhar o tratamento. Conversar sobre a bebida ou outras drogas não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Alcoólicos Anônimos e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Para que é indicada a naltrexona?",
+        resposta:
+          "Pela bula, pra ajudar quem tem uma relação difícil com o álcool a beber menos ou parar, e pra ajudar quem já parou de usar opioides a não voltar. Ela pede receita e funciona melhor junto com terapia ou outro apoio.",
+      },
+      {
+        pergunta: "A naltrexona emagrece?",
+        resposta:
+          "Sozinha, não. A perda de peso aparece nos estudos com a combinação de naltrexona e bupropiona, que também pede receita e avaliação médica. Não é algo pra montar por conta própria.",
+      },
+      {
+        pergunta: "Quanto tempo leva para a naltrexona fazer efeito?",
+        resposta:
+          "Ela começa a agir no corpo em cerca de uma hora, mas a vontade de beber costuma diminuir aos poucos, ao longo de dias ou semanas. Quanto tempo tomar é algo pra combinar com quem receitou.",
+      },
+      {
+        pergunta: "A naltrexona é um antidepressivo?",
+        resposta:
+          "Não. Ela bloqueia o efeito dos opioides e parte do prazer que o álcool dá. Não é antidepressivo, não é calmante e não causa dependência.",
+      },
+      {
+        pergunta: "Naltrexona precisa de receita?",
+        resposta:
+          "Precisa. É remédio controlado, com receita especial em duas vias, e a farmácia fica com uma. Pelo SUS, o CAPS AD e a Unidade Básica de Saúde podem avaliar e receitar quando faz sentido.",
+      },
+      {
+        pergunta: "Pode beber tomando naltrexona?",
+        resposta:
+          "A naltrexona não provoca reação forte com álcool, e alguns médicos receitam justamente pra quem quer beber menos. Mesmo assim, como usar e se dá pra beber durante o tratamento é algo pra combinar com quem receitou.",
+      },
+      {
+        pergunta: "Quanto custa a naltrexona?",
+        resposta:
+          "No dia em que escrevemos este guia, a caixa com 30 comprimidos custava de cerca de R$ 110 a R$ 150 nas grandes farmácias. Em algumas cidades, como São Paulo, ela sai de graça na rede pública.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

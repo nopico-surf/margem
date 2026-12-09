@@ -10,7 +10,7 @@ Não entra aqui assunto que já tem guia, nem notícia do momento (essa vai pro 
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
 - quem bebe todo final de semana é alcoólatra
-- naltrexona
+- buprenorfina
 
 ## Publicadas
 
@@ -35,3 +35,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-07: alcoólatra funcional (/blog/alcoolatra-funcional)
 - 2026-12-07: alcoólico ou alcoólatra (/blog/alcoolico-ou-alcoolatra)
 - 2026-12-08: remédio para alcoólatra (/blog/remedio-para-alcoolatra)
+- 2026-12-09: naltrexona (/blog/naltrexona)
