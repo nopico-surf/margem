@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { itensParaMarcar, lerOutro, sanitizarAnotacao, usouOutroEscrito } from "@/lib/familia/diario";
 
@@ -39,6 +40,8 @@ async function concluirItens(sessao: Sessao) {
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const { data, error } = await sessao.supabase.from("familia_diario").select(CAMPOS).eq("user_id", sessao.user.id).order("quando", { ascending: false }).limit(100);
   if (error) console.error("[familia] ler diário falhou:", error.message);
   return Response.json({ anotacoes: (data ?? []).map(normalizar) });
@@ -47,6 +50,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { anotacao?: unknown } | null;
   const anotacao = sanitizarAnotacao(corpo?.anotacao);
   if (!anotacao) return Response.json({ error: "anotacao_invalida" }, { status: 400 });
@@ -62,6 +67,8 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { id?: unknown; anotacao?: unknown } | null;
   const anotacao = sanitizarAnotacao(corpo?.anotacao);
   if (!anotacao || typeof corpo?.id !== "string") return Response.json({ error: "anotacao_invalida" }, { status: 400 });
@@ -77,6 +84,8 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return Response.json({ error: "anotacao_invalida" }, { status: 400 });
   const { error } = await sessao.supabase.from("familia_diario").delete().eq("id", id).eq("user_id", sessao.user.id);

@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { ITEM_PROBLEMA_M6, sanitizarProblema } from "@/lib/familia/problema";
 
@@ -9,6 +10,8 @@ const COLUNAS = "id, problema, ideias, riscadas, escolhida, risco, plano_b, quan
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const { data, error } = await sessao.supabase
     .from("familia_problemas")
     .select(COLUNAS)
@@ -23,6 +26,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { dados?: unknown } | null;
   const dados = sanitizarProblema(corpo?.dados);
   if (!dados) return Response.json({ error: "problema_invalido" }, { status: 400 });
@@ -38,6 +43,8 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { id?: unknown; avaliacao?: unknown } | null;
   const id = typeof corpo?.id === "string" && /^[0-9a-f-]{36}$/i.test(corpo.id) ? corpo.id : null;
   const avaliacao = typeof corpo?.avaliacao === "string" ? corpo.avaliacao.replace(/\s+/g, " ").trim().slice(0, 300) : null;

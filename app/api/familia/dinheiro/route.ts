@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { ITEM_DINHEIRO_M6, medidaValida, tituloDaMedida } from "@/lib/familia/dinheiro";
 
@@ -7,6 +8,8 @@ import { ITEM_DINHEIRO_M6, medidaValida, tituloDaMedida } from "@/lib/familia/di
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const { data, error } = await sessao.supabase
     .from("familia_dinheiro")
     .select("id, medida, escolhida_em, feita_em")
@@ -21,6 +24,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { medida?: unknown } | null;
   if (!medidaValida(corpo?.medida)) return Response.json({ error: "medida_invalida" }, { status: 400 });
   const { error } = await sessao.supabase.from("familia_dinheiro").insert({ user_id: sessao.user.id, medida: corpo.medida });
@@ -34,6 +39,8 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { id?: unknown } | null;
   const id = typeof corpo?.id === "string" && /^[0-9a-f-]{36}$/i.test(corpo.id) ? corpo.id : null;
   if (!id) return Response.json({ error: "pedido_invalido" }, { status: 400 });

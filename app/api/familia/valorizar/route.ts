@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { alternarDiaFeito, dataValida, segundaDaSemana } from "@/lib/familia/escala";
 import {
@@ -45,12 +46,16 @@ async function marcarItem(sessao: Sessao, item: { modulo: number; item: string }
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   return Response.json(await lerTudo(sessao));
 }
 
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { tipo?: unknown; dados?: unknown; hoje?: unknown } | null;
   const usuario = sessao.user.id;
   const agora = new Date().toISOString();
@@ -90,6 +95,8 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { data?: unknown; hoje?: unknown } | null;
   if (!dataValida(corpo?.data) || !dataValida(corpo?.hoje)) return Response.json({ error: "data_invalida" }, { status: 400 });
   const { plano } = await lerTudo(sessao);

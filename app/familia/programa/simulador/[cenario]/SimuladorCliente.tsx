@@ -413,8 +413,8 @@ export function SimuladorCliente({
         </ul>
         <h2 className="header-medium">Uma frase para levar</h2>
         <p className="familia-fala text-large">{t(feedback.frase_para_levar)}</p>
-        <Button tamanho="medium" larguraTotal href={moduloDeOrigem ? `/familia/programa/modulo/${moduloDeOrigem}` : "/familia/programa"}>
-          {moduloDeOrigem ? `Voltar para o módulo ${moduloDeOrigem}` : "Voltar ao painel"}
+        <Button tamanho="medium" larguraTotal href={moduloDeOrigem ? `/familia/programa/modulo/${moduloDeOrigem}` : "/familia/resultado"}>
+          {moduloDeOrigem ? `Voltar para o módulo ${moduloDeOrigem}` : "Voltar ao resultado"}
         </Button>
       </section>
     );

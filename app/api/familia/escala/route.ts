@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { sanitizarNotas, type OrigemEscala } from "@/lib/familia/escala";
 
@@ -10,6 +11,8 @@ const ORIGENS: OrigemEscala[] = ["modulo1", "modulo7", "painel"];
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const { data, error } = await sessao.supabase
     .from("familia_escala_vida")
     .select("id, origem, notas, criado_em")
@@ -23,6 +26,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { origem?: unknown; notas?: unknown } | null;
   const origem = ORIGENS.find((item) => item === corpo?.origem);
   const notas = sanitizarNotas(corpo?.notas);

@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { aplicarRede, ITEM_APOIO_M7, REDE_VAZIA, type Rede } from "@/lib/familia/rede";
 
@@ -18,12 +19,16 @@ async function lerRede(sessao: Sessao) {
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   return Response.json({ rede: await lerRede(sessao) });
 }
 
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = await request.json().catch(() => null);
   const nova = aplicarRede((await lerRede(sessao)) ?? REDE_VAZIA, corpo, new Date().toISOString());
   if (!nova) return Response.json({ error: "passo_invalido" }, { status: 400 });

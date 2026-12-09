@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { FRASES_PARA_CONCLUIR, ITEM_FRASES_M3, LIMITE_DE_FRASES, sanitizarFrase } from "@/lib/familia/frases";
 
@@ -10,6 +11,8 @@ const CAMPOS = "id, frase_antes_id, frase_antes_texto, frase_nova, conferencia, 
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const { data, error } = await sessao.supabase
     .from("familia_frase_reescrita")
     .select(CAMPOS)
@@ -23,6 +26,8 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { frase?: unknown } | null;
   const frase = sanitizarFrase(corpo?.frase);
   if (!frase) return Response.json({ error: "frase_invalida" }, { status: 400 });

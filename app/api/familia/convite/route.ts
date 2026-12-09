@@ -1,3 +1,4 @@
+import { barrarSemAcessoAFerramentas } from "@/lib/familia/acesso-ferramentas";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { aplicarPasso, aplicarPausa, CONVITE_VAZIO, ITEM_CONTAR_M5, ITEM_PREPARAR_M5, PASSOS_DO_CONVITE, sanitizarResultado, type Convite } from "@/lib/familia/convite";
 
@@ -31,12 +32,16 @@ async function marcarItem(sessao: Sessao, item: { modulo: number; item: string }
 export async function GET(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   return Response.json({ convite: await lerConvite(sessao) });
 }
 
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
+  const barrado = await barrarSemAcessoAFerramentas(sessao.supabase, sessao.user);
+  if (barrado) return barrado;
   const corpo = (await request.json().catch(() => null)) as { tipo?: unknown; dados?: unknown; resultado?: unknown } | null;
   const atual = (await lerConvite(sessao)) ?? CONVITE_VAZIO;
   let novo: Convite | null = null;

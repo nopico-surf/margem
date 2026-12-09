@@ -44,6 +44,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // dinheiro de volta e leva à tela do pedido (a devolução é feita à mão no Asaas). No localhost, como
 // antes, todos os módulos abrem pra revisão, a menos que a venda simulada esteja ligada
 // (lib/familia/dev.ts). Em produção, as contas de teste (FAMILIA_TESTADORES) também abrem todos.
+// A seção "Ferramentas" só aparece com a mesma condição dos módulos (compra ou conta de teste).
 
 // liberado: o servidor pode mandar o conteúdo (módulo 1 sempre; 2 a 8 com a liberação semanal).
 export type ModuloDoPainel = {
@@ -131,6 +132,8 @@ export function PainelCliente({
       if (!diagnostico || diagnostico.status === 401) return router.replace("/familia/entrar");
       if (diagnostico.status === 404) return router.replace("/familia/diagnostico");
       if (!diagnostico.ok) return;
+      // Tudo depois do resultado é pago (briefing 01b): sem compra e sem ser conta de teste, o painel não abre.
+      if ((MODO_DEV_DISPONIVEL ? vendaSimulada() : !perfil.testador) && !perfil.acessoLiberado) return router.replace("/familia/resultado");
       const { resultado, apelido, cautela, pessoaAutolesaoHistorico } = (await diagnostico.json()) as {
         resultado: { safetyMode: boolean; alertaAutolesao?: string[] | null };
         apelido: string;
@@ -190,6 +193,8 @@ export function PainelCliente({
     const data = dataDoModulo(modulo.numero, modulo1ConcluidoEm);
     return data ? diaMes(data.toISOString()) : null;
   };
+  // As ferramentas são parte paga do programa (briefings 01b e 01c): sem compra, só os módulos com cadeado.
+  const mostrarFerramentas = !travar || perfil.acessoLiberado;
   const mostrarReembolso = perfil.compra !== null && podeDesistir(perfil.compra.pagoEm);
   const concluido = (modulo: ModuloDoPainel) => Boolean(progresso[modulo.numero]?.concluido_em);
   const atual = modulos.find((modulo) => aberto(modulo) && !concluido(modulo));
@@ -411,11 +416,12 @@ export function PainelCliente({
         </section>
       )}
 
+      {mostrarFerramentas && (
       <section className="familia-secao">
         <h2 className="header-medium">Ferramentas</h2>
         <div className="familia-cartao">
           <h3 className="header-small">{TEXTOS_PROBLEMA.painelTitulo}</h3>
-          <Button variante="secondary" tamanho="small" href="/familia/programa/problema?novo=1">
+          <Button tamanho="small" href="/familia/programa/problema?novo=1">
             {TEXTOS_PROBLEMA.painelAbrir}
           </Button>
         </div>
@@ -480,6 +486,7 @@ export function PainelCliente({
           )}
         </div>
       </section>
+      )}
 
       <section className="familia-secao">
         <h2 className="header-medium">Os 8 módulos</h2>
@@ -489,7 +496,14 @@ export function PainelCliente({
             const iniciado = Boolean(progresso[modulo.numero]);
             const conteudo = (
               <>
-                <span className="label-small-medium familia-texto-suave">Módulo {modulo.numero}</span>
+                <span className="label-small-medium familia-texto-suave" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  {!aberto(modulo) && !chegaEm(modulo) && (
+                    <span role="img" aria-label="Bloqueado" style={{ display: "inline-flex" }}>
+                      <GlifoLock size={16} />
+                    </span>
+                  )}
+                  Módulo {modulo.numero}
+                </span>
                 <span className="header-small painel-modulo-titulo">{modulo.titulo}</span>
                 {modulo.descricao && <span className="text-medium-regular familia-texto-suave">{aplicarApelido(modulo.descricao, apelido)}</span>}
                 {feitoEm && (
@@ -499,14 +513,7 @@ export function PainelCliente({
                   </span>
                 )}
                 {!feitoEm && iniciado && aberto(modulo) && <span className="familia-status label-small-medium">Em andamento</span>}
-                {!aberto(modulo) &&
-                  (chegaEm(modulo) ? (
-                    <span className="familia-status label-small-medium">Chega em {chegaEm(modulo)}</span>
-                  ) : (
-                    <span className="familia-status label-small-medium" role="img" aria-label="Bloqueado">
-                      <GlifoLock size={20} />
-                    </span>
-                  ))}
+                {!aberto(modulo) && chegaEm(modulo) && <span className="familia-status label-small-medium">Chega em {chegaEm(modulo)}</span>}
               </>
             );
             return (
