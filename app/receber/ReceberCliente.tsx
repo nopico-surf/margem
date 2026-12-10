@@ -70,6 +70,21 @@ const ERROS: Record<Campo, string> = {
 const ERRO_INDISPONIVEL = "Não foi possível enviar agora. Tente de novo daqui a alguns minutos.";
 const ERRO_RECUSADO = "O sistema de pagamento não aceitou esses dados. Confira e tente de novo, ou fale com a gente pelo WhatsApp.";
 
+const ERRO_CEP_NAO_ENCONTRADO = "Não encontramos esse CEP. Confira os números e tente de novo.";
+
+// O Asaas recusa CEP que não existe, e só no envio. Aqui o campo confere antes, no ViaCEP (vai só o CEP).
+// Serviço fora do ar ou lento não trava o cadastro: nesses casos vale como existente.
+async function cepExiste(cep: string) {
+  try {
+    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { signal: AbortSignal.timeout(5000) });
+    if (!resposta.ok) return true;
+    const corpo = (await resposta.json()) as { erro?: unknown };
+    return !corpo.erro;
+  } catch {
+    return true;
+  }
+}
+
 // dd/mm/aaaa pra aaaa-mm-dd.
 function dataIso(texto: string) {
   const partes = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
@@ -107,6 +122,8 @@ export function ReceberCliente() {
   const [erroGeral, setErroGeral] = useState("");
   const [enviando, setEnviando] = useState(false);
   const enviandoRef = useRef(false);
+  // O CEP que está no campo agora: a resposta do ViaCEP sobre um CEP já trocado é ignorada.
+  const cepRef = useRef("");
 
   // O token vem depois do "#". Lido uma vez, na abertura.
   useEffect(() => {
@@ -148,6 +165,7 @@ export function ReceberCliente() {
     let valor = texto;
     if (campo === "cpfCnpj" || campo === "celular" || campo === "cep" || campo === "rendaMensal") valor = texto.replace(/\D/g, "");
     if (campo === "nascimento") valor = mascaraData(texto);
+    if (campo === "cep") cepRef.current = valor;
     setValores((atuais) => ({ ...atuais, [campo]: valor }));
     if (erros[campo]) setErros((atuais) => ({ ...atuais, [campo]: undefined }));
     if (erroGeral) setErroGeral("");
@@ -180,8 +198,16 @@ export function ReceberCliente() {
   }
 
   function aoSair(campo: Campo) {
-    if (valores[campo].trim() === "" || conferir(campo)) return;
-    setErros((atuais) => ({ ...atuais, [campo]: ERROS[campo] }));
+    if (valores[campo].trim() === "") return;
+    if (!conferir(campo)) {
+      setErros((atuais) => ({ ...atuais, [campo]: ERROS[campo] }));
+      return;
+    }
+    if (campo !== "cep") return;
+    const cep = valores.cep;
+    cepExiste(cep).then((existe) => {
+      if (!existe && cepRef.current === cep) setErros((atuais) => ({ ...atuais, cep: ERRO_CEP_NAO_ENCONTRADO }));
+    });
   }
 
   async function enviar() {
@@ -197,6 +223,11 @@ export function ReceberCliente() {
     setErros({});
     setErroGeral("");
     try {
+      // Quem toca em enviar direto do campo não espera a conferência da saída.
+      if (!(await cepExiste(valores.cep))) {
+        setErros({ cep: ERRO_CEP_NAO_ENCONTRADO });
+        return;
+      }
       const resposta = await fetch("/api/consulta/subconta", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
