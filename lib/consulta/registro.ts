@@ -2,7 +2,7 @@ import { getServerClient } from "@/lib/supabase";
 import type { Especialidade } from "./valores";
 
 // Gravação dos pagamentos de consulta (tabela pagamentos_consulta) e da subconta do profissional.
-// Nome e CPF do paciente nunca chegam aqui: só o id do cliente no Asaas.
+// Nome e CPF do paciente nunca chegam aqui: só o id do cliente no Asaas e o id do paciente (tabela pacientes).
 
 export type StatusPagamento = "aguardando" | "pago" | "expirado" | "cancelado" | "estornado" | "falhou";
 export type Repasse = "pendente" | "enviando" | "feito" | "falhou";
@@ -61,6 +61,8 @@ export async function criarPagamento(params: {
   repasseCentavos: number;
   primeira: boolean;
   clienteId: string;
+  // Paciente identificado pela página (lib/pacientes/identificar.ts). Sem ele, a linha nasce sem paciente.
+  pacienteId?: string | null;
 }): Promise<string | null> {
   const supabase = getServerClient();
   if (!supabase) return null;
@@ -72,6 +74,7 @@ export async function criarPagamento(params: {
       repasse_centavos: params.repasseCentavos,
       primeira_consulta: params.primeira,
       asaas_cliente_id: params.clienteId,
+      ...(params.pacienteId ? { paciente_id: params.pacienteId } : {}),
     })
     .select("id")
     .single();

@@ -1,0 +1,186 @@
+/* Tela /admin/pacientes (fila docs/pacientes/P1-fila.md, T07). Sem Figma: composta com os componentes que
+   já existem. Aqui só o arranjo: cartões no celular e tabela a partir de 48em. */
+
+.admin-pagina {
+  background: var(--colors-neutral-50);
+}
+
+.admin-pagina .app-header {
+  background: transparent;
+}
+
+.admin-pagina p {
+  margin: 0;
+}
+
+.admin-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.admin-aviso {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-xl);
+}
+
+/* Sem aviso o parágrafo continua no DOM, pro leitor de tela anunciar quando o texto chegar. */
+.admin-aviso:empty {
+  position: absolute;
+}
+
+.admin-abas,
+.admin-botoes,
+.admin-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.admin-contagem {
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-contagem[data-discreta="true"] {
+  font-weight: var(--font-weight-regular);
+  opacity: var(--opacity-muted);
+}
+
+.admin-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.admin-painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-100);
+}
+
+.admin-linha-extra,
+.admin-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.admin-detalhes ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-detalhes li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--spacing-12);
+}
+
+/* Celular: cada paciente é um cartão. */
+.admin-tabela,
+.admin-tabela tbody,
+.admin-tabela tr,
+.admin-tabela td {
+  display: block;
+}
+
+.admin-tabela {
+  width: 100%;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+}
+
+.admin-tabela thead {
+  display: none;
+}
+
+.admin-tabela tbody {
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+}
+
+.admin-tabela tbody + tbody {
+  margin-top: var(--spacing-12);
+}
+
+.admin-tabela td {
+  padding: var(--spacing-2) 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-tabela td:empty {
+  display: none;
+}
+
+.admin-nome {
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.admin-tabela td.admin-rodape-linha {
+  padding-top: var(--spacing-12);
+}
+
+.admin-rotulo {
+  margin-right: var(--spacing-6);
+  color: var(--colors-alpha-64);
+}
+
+@media (min-width: 48em) {
+  .admin-tabela {
+    display: table;
+    border-collapse: collapse;
+    background: var(--colors-neutral-0);
+  }
+
+  .admin-tabela thead {
+    display: table-header-group;
+  }
+
+  .admin-tabela tbody {
+    display: table-row-group;
+    background: none;
+  }
+
+  .admin-tabela tr {
+    display: table-row;
+  }
+
+  .admin-tabela th,
+  .admin-tabela td,
+  .admin-tabela td:empty,
+  .admin-tabela td.admin-rodape-linha {
+    display: table-cell;
+    padding: var(--spacing-8) var(--spacing-12);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .admin-tabela th {
+    color: var(--colors-alpha-64);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .admin-tabela tbody tr:first-child {
+    border-top: var(--border-width-thin) solid var(--colors-neutral-200);
+  }
+
+  .admin-tabela td.admin-rodape-linha {
+    padding-top: 0;
+    padding-bottom: var(--spacing-16);
+  }
+
+  .admin-rotulo {
+    display: none;
+  }
+}

@@ -1,0 +1,70 @@
+/* Tela /admin/painel (fila docs/pacientes/P1-fila.md, T08). Sem Figma: o que é comum às telas de admin
+   vem de ../pacientes/pacientes.css. Aqui só os cartões de número e as listas. */
+
+/* Fecharam, Conversão e Ativos agora: uma linha só, no celular também. */
+.painel-destaques,
+.painel-numeros {
+  display: grid;
+  gap: var(--spacing-8);
+  margin: 0;
+}
+
+.painel-destaques {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.painel-numeros {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.painel-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+}
+
+.painel-destaques .painel-cartao {
+  justify-content: space-between;
+  background: var(--colors-brand-primary-100);
+}
+
+.painel-cartao dt {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+}
+
+.painel-cartao dd {
+  margin: 0;
+}
+
+.painel-valor {
+  font: var(--font-weight-semi-bold) var(--font-size-xl) / var(--line-height-3xl) var(--font-urbanist), sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.painel-destaques .painel-valor {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-5xl);
+}
+
+.painel-detalhe {
+  color: var(--colors-alpha-64);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+}
+
+.painel-lista {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+  list-style: none;
+}

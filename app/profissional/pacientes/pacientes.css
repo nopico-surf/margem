@@ -1,0 +1,103 @@
+/* Tela /profissional/pacientes (fila docs/pacientes/P1-fila.md, T09). Sem Figma: composta com os
+   componentes que já existem. Aqui só o arranjo, pensado primeiro para o celular. */
+
+.prof-pagina p {
+  margin: 0;
+}
+
+/* Resumo e botão do link: o que mais chama atenção na tela. */
+.prof-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+}
+
+.prof-resumo-texto {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-2xl);
+}
+
+.prof-aviso {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-xl);
+}
+
+/* Sem aviso o parágrafo continua no DOM, pro leitor de tela anunciar quando o texto chegar. */
+.prof-aviso:empty {
+  position: absolute;
+}
+
+.prof-vazio {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+}
+
+.prof-grupo,
+.prof-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.prof-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+  color: var(--colors-alpha-88);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+  overflow-wrap: anywhere;
+}
+
+.prof-linha {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.prof-nome {
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.prof-detalhe {
+  color: var(--colors-alpha-64);
+}
+
+.prof-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.prof-confirmacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-100);
+}
+
+/* "Alta e encerrados": dentro da sanfona os cartões precisam de fundo próprio e de menos margem. */
+.prof-pagina .accordion-conteudo {
+  padding: var(--spacing-12);
+}
+
+.prof-pagina .accordion .prof-cartao {
+  background: var(--colors-neutral-50);
+}

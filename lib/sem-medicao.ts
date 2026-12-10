@@ -3,4 +3,6 @@
 // a do profissional cadastrar onde recebe (/receber). O pagamento nunca se liga à sessão da conversa,
 // e o endereço do /pagar leva o nome do profissional: a Meta não pode saber quem paga qual psiquiatra.
 // Ver docs/apoio-telas.md.
-export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|receber)(\/|$)/;
+// Também o admin (/admin) e a área do profissional (/profissional), que mostram nome e contato de
+// pacientes (fila docs/pacientes/P1-fila.md, T06). "/profissionais" (lista pública) continua medida.
+export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|receber|admin|profissional)(\/|$)/;

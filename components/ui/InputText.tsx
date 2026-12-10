@@ -24,7 +24,11 @@ type InputTextProps = {
   erro?: string;
   sucesso?: boolean;
   descricao?: string;
-  tipo?: "text" | "email" | "search";
+  // `date` já mostra a máscara do navegador, então o rótulo fica sempre no alto.
+  tipo?: "text" | "email" | "search" | "date";
+  // Limites do `date`, em "AAAA-MM-DD".
+  min?: string;
+  max?: string;
   inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
   enterKeyHint?: HTMLAttributes<HTMLInputElement>["enterKeyHint"];
   autoComplete?: string;
@@ -49,6 +53,8 @@ export function InputText({
   sucesso = false,
   descricao,
   tipo = "text",
+  min,
+  max,
   inputMode,
   enterKeyHint,
   autoComplete,
@@ -66,7 +72,7 @@ export function InputText({
   return (
     <div
       className="input-text"
-      data-preenchido={value ? "true" : "false"}
+      data-preenchido={value || tipo === "date" ? "true" : "false"}
       {...(erro ? { "data-erro": "true" } : sucesso ? { "data-sucesso": "true" } : {})}
       {...(estadoForcado ? { "data-estado-forcado": estadoForcado } : {})}
     >
@@ -77,6 +83,8 @@ export function InputText({
           <input
             id={id}
             type={tipo}
+            min={min}
+            max={max}
             value={value}
             onChange={(evento) => onChange(evento.target.value)}
             onBlur={onBlur}

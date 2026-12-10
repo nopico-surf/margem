@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { removerEvento } from "@/lib/apoio/registro";
+import { atualizarPacienteDoPagamento, depsDoSupabase, eventoDoPaciente, type EventoDoPaciente } from "@/lib/pacientes/pagamento";
+import { prazoDias } from "@/lib/pacientes/regras";
+import { getServerClient } from "@/lib/supabase";
 import { avisarProfissional, fazerRepasse } from "./repasse";
 import { atualizarPagamentoSeStatus, buscarPagamentoPor, registrarEventoConsulta, type AtualizacaoPagamento, type PagamentoEncontrado, type StatusPagamento } from "./registro";
 
@@ -47,6 +50,12 @@ function mudancaPara(tipo: string): { de: StatusPagamento[]; campos: Atualizacao
   }
 }
 
+// Paciente do pagamento (lib/pacientes/pagamento.ts, fila docs/pacientes/P1-fila.md, T04). Nunca lança:
+// erro no paciente fica no log e o Asaas recebe 200 como antes.
+function atualizarPaciente(pagamentoId: string, evento: EventoDoPaciente) {
+  return atualizarPacienteDoPagamento(depsDoSupabase(getServerClient()), pagamentoId, evento, { prazoDias });
+}
+
 export async function tratarEventoConsulta(eventoId: string, tipo: string, evento: EventoPagamento): Promise<NextResponse | null> {
   if (!evento.payment) return null;
   const pagamento = await encontrar(evento);
@@ -59,7 +68,12 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
   if (registro === "erro") return NextResponse.json({ error: "indisponivel" }, { status: 503 });
 
   const mudanca = mudancaPara(tipo);
-  if (!mudanca || !mudanca.de.includes(pagamento.status)) return NextResponse.json({ ok: true });
+  if (!mudanca || !mudanca.de.includes(pagamento.status)) {
+    // Ex.: RECEIVED depois de CONFIRMED, com o pagamento já pago. O paciente só é conferido.
+    const doPaciente = eventoDoPaciente(mudanca?.campos.status, pagamento.status, null);
+    if (doPaciente) await atualizarPaciente(pagamento.id, doPaciente);
+    return NextResponse.json({ ok: true });
+  }
 
   // Mudou ou outro aviso já mudou: os dois casos terminam bem. A trava do repasse impede transferir duas vezes.
   const resultado = await atualizarPagamentoSeStatus(pagamento.id, pagamento.status, mudanca.campos);
@@ -73,5 +87,8 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
     await fazerRepasse(pagamento.id);
     await avisarProfissional(pagamento);
   }
+  // Depois do pagamento, nunca antes: o paciente não segura o repasse nem muda a resposta ao Asaas.
+  const doPaciente = eventoDoPaciente(mudanca.campos.status, pagamento.status, resultado);
+  if (doPaciente) await atualizarPaciente(pagamento.id, doPaciente);
   return NextResponse.json({ ok: true });
 }

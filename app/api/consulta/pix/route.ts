@@ -10,14 +10,18 @@ import {
   ehPrimeiraConsulta,
 } from "@/lib/consulta/registro";
 import { faixaDaConsulta, repasseEmCentavos, valorValido } from "@/lib/consulta/valores";
-import { buscarProfissionalPorSlug } from "@/lib/supabase";
+import { depsDoSupabase, gravarComPaciente, identificarPaciente } from "@/lib/pacientes/identificar";
+import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
+import { buscarProfissionalPorSlug, getServerClient } from "@/lib/supabase";
 
 // Gera o Pix de uma consulta pelo link do profissional (/pagar/<slug>). O paciente escolhe o valor
 // dentro da faixa (lib/consulta/valores.ts), conferida aqui. Na mesma cobrança, o split manda a parte do
 // profissional pra subconta dele.
 //
-// Nome e CPF só atravessam esta rota a caminho do Asaas: não são gravados, não vão pra log e não voltam
-// na resposta. No extrato do paciente aparece só "Margem" (DESCRICAO_FAMILIA, a mesma discrição do Fôlego:
+// CPF só atravessa esta rota a caminho do Asaas: não é gravado, não vai pra log e não volta na resposta.
+// Nome e WhatsApp vão pro Asaas (só o nome) e pra tabela pacientes (fila docs/pacientes/P1-fila.md, T03),
+// nunca pra log nem pra resposta. O paciente é identificado junto com a criação do cliente no Asaas e
+// nunca impede o Pix: sem WhatsApp válido, com o banco fora ou devagar, a cobrança sai sem paciente_id. No extrato do paciente aparece só "Margem" (DESCRICAO_FAMILIA, a mesma discrição do Fôlego:
 // o extrato pode ser visto por outras pessoas da casa). Nada aqui lê o id de sessão da conversa.
 
 const SEM_CACHE = { "Cache-Control": "no-store" };
@@ -61,6 +65,14 @@ export async function POST(request: Request) {
   if (!primeiraFaixa || !seguintes) return erro("link_invalido", 404);
   if (!valorValido(corpo.valor, primeiraFaixa) && !valorValido(corpo.valor, seguintes)) return erro("valor_invalido", 400);
 
+  // A página só deixa seguir com WhatsApp válido; sem ele (página antiga aberta, pedido fora da página)
+  // o Pix sai do mesmo jeito, sem paciente. identificarPaciente nunca lança.
+  const whatsapp = normalizarWhatsapp(corpo.whatsapp);
+  if (!whatsapp) console.error("[pacientes] Pix sem WhatsApp válido; segue sem paciente");
+  const paciente = whatsapp
+    ? identificarPaciente(depsDoSupabase(getServerClient()), { profissionalId: profissional.id, nome, whatsapp })
+    : Promise.resolve(null);
+
   const cliente = await buscarOuCriarCliente(nome, cpfCnpj);
   if (!cliente.ok) return erroDoAsaas(cliente);
   const clienteId = cliente.dados.id;
@@ -84,7 +96,10 @@ export async function POST(request: Request) {
     await atualizarPagamentoSeStatus(pendente.id, "aguardando", { status: "cancelado" });
   }
 
-  const pagamentoId = await criarPagamento({ profissionalId: profissional.id, valorCentavos, repasseCentavos, primeira, clienteId });
+  const pagamentoId = await gravarComPaciente(
+    (pacienteId) => criarPagamento({ profissionalId: profissional.id, valorCentavos, repasseCentavos, primeira, clienteId, pacienteId }),
+    await paciente,
+  );
   if (!pagamentoId) return erro("pagamento_indisponivel", 503, { motivo: "banco" });
 
   const cobranca = await criarCobrancaPix({

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { COOKIE_SAIR_DAS_VAGAS, VAGAS_ENCERRADAS_LIGADO } from "@/lib/familia/config";
 import { HOST_LOCAL } from "@/lib/host-local";
+import { areaDaRota } from "@/lib/pacientes/acesso";
+import { proxyDaArea } from "@/lib/pacientes/proxy-areas";
 
 const NOVENTA_DIAS_EM_SEGUNDOS = 90 * 24 * 60 * 60;
 
@@ -9,6 +11,11 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/familia") return familia(request);
   if (pathname === "/familia/vagas") return familiaVagas(request);
+
+  // Admin e área do profissional (fila docs/pacientes/P1-fila.md, T06): sessão em cookie só nesses
+  // caminhos. Ver lib/pacientes/proxy-areas.ts.
+  const area = areaDaRota(pathname);
+  if (area) return proxyDaArea(request, area);
 
   // "/" sempre leva pra /inicio, a entrada da Margem desde 07/10/2026 (juntou a /bem-vindo e a
   // /inicio). Redirecionar no servidor evita tela vazia e piscar. A query (UTMs) segue junto: o
@@ -67,5 +74,5 @@ function gravarSaida(request: NextRequest, resposta: NextResponse, maxAge: numbe
 }
 
 export const config = {
-  matcher: ["/", "/familia", "/familia/vagas"],
+  matcher: ["/", "/familia", "/familia/vagas", "/admin", "/admin/:path*", "/profissional", "/profissional/:path*"],
 };
