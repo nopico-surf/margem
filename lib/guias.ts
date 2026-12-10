@@ -7084,6 +7084,181 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia da buprenorfina (10/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/buprenorfina.md). Formato dos títulos: perguntas (o anterior, naltrexona, usou
+  // afirmativos). A busca no Brasil é sobretudo pelo adesivo pra dor, então ele vem primeiro. Fatos conferidos
+  // contra a bula do adesivo (dor moderada a forte, contraindicações, não cortar, cuidado com febre e calor,
+  // 24 horas antes de outro opioide, dependência física e abstinência incomum mas possível, interação com
+  // calmantes, benzodiazepínicos e álcool), contra a Anvisa (RDC 169/2017: receita de controle especial em duas
+  // vias) e contra o guia de opioides (metadona e buprenorfina no tratamento, que ainda não existe em todo lugar
+  // no Brasil). Efeito teto, abstinência ao começar com opioide no corpo e naloxona menos eficaz vêm da
+  // literatura (Wikipédia, com fontes). Preço pela vitrine da Drogasil no dia da pesquisa; nas farmácias só
+  // apareceu adesivo. Sem doses, de propósito. Mesma exceção de copy dos outros guias.
+  {
+    slug: "buprenorfina",
+    publicadoEm: "2026-12-10",
+    atualizadoEm: "2026-12-10",
+    title: "Buprenorfina: para que serve, adesivo, efeitos e cuidados | Margem",
+    descricao:
+      "O que é a buprenorfina, como funciona o adesivo pra dor, a diferença pra morfina, efeitos colaterais, o risco com álcool e calmantes, se vicia, o uso no cuidado com opioides, preço e receita.",
+    h1: "Buprenorfina: para que serve, como usar o adesivo e os cuidados que importam",
+    abertura:
+      "Talvez um médico tenha receitado o adesivo de buprenorfina pra uma dor que não passa, e você queira entender o que está colando na pele. Talvez você use há algum tempo e tenha medo de não conseguir parar. Ou talvez tenha ouvido falar dela como um remédio que ajuda quem quer deixar outros opioides.\n\nNeste guia, a gente explica o que ela é, como funciona o adesivo, a diferença pra morfina, os efeitos colaterais e o cuidado mais sério de todos, que é misturar com álcool ou calmantes. No fim, mostramos quanto custa, como funciona a receita e onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é a buprenorfina?",
+        blocos: [
+          p("A buprenorfina é um remédio da família dos opioides, a mesma da morfina, da codeína e do tramadol. Ela age no cérebro e na medula diminuindo a sensação de dor."),
+          p("No Brasil, ela é vendida principalmente em adesivo que se cola na pele, com nomes como Restiva, Transtec e Lusanda, e só sai com receita especial. Fora daqui, também existe em comprimido que se dissolve embaixo da língua e em injeção. [Ler sobre opioides](/blog/opioides)"),
+        ],
+      },
+      {
+        titulo: "Para que serve a buprenorfina?",
+        blocos: [
+          p("Ela tem dois usos principais:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Dor: o adesivo é indicado pra dor moderada a forte que dura muito tempo e pede um opioide de forma contínua, como algumas dores na coluna, nas articulações ou causadas por câncer",
+              "Cuidado com opioides: em vários países, ela é um dos remédios usados por quem quer parar ou diminuir outros opioides, como heroína, fentanil ou analgésicos fortes",
+            ],
+          },
+          p("Ela não serve pra dor que passa em poucos dias, como a de um machucado ou de uma cirurgia pequena. Pra essas, existem outros remédios."),
+        ],
+      },
+      {
+        titulo: "Como funciona o adesivo de buprenorfina?",
+        blocos: [
+          p("O adesivo solta o remédio aos poucos, pela pele, durante dias. Dependendo da marca e do que o médico orientou, ele é trocado a cada 3 ou 4 dias ou a cada 7 dias. O efeito completo pode levar alguns dias pra aparecer depois do primeiro adesivo."),
+          p("Alguns cuidados que ajudam:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Colar na pele limpa, seca, sem feridas e com pouco pelo, como a parte de cima do braço, do peito ou das costas. Se precisar, cortar os pelos com tesoura, sem raspar",
+              "Trocar o lugar a cada adesivo novo, pra não irritar a pele",
+              "Nunca cortar o adesivo nem usar mais de um sem orientação",
+              "Evitar calor direto em cima dele, como bolsa térmica, sauna e banho muito quente no local. O calor faz o corpo absorver mais remédio de uma vez. Febre também aumenta a absorção: se tiver febre, avise o médico",
+              "Dobrar o adesivo usado com a parte colante pra dentro e guardar longe de crianças e animais antes de jogar fora, porque ainda sobra remédio nele",
+            ],
+          },
+          p("Ele pode deixar a pessoa sonolenta, principalmente no começo e quando a dose muda. Até saber como o seu corpo reage, evite dirigir."),
+        ],
+      },
+      {
+        titulo: "A buprenorfina é morfina?",
+        blocos: [
+          p("Não. As duas são opioides, mas agem de jeitos diferentes. A morfina ativa por completo os pontos do cérebro onde os opioides agem. A buprenorfina ativa só em parte, e a partir de certa dose o efeito para de crescer. Os médicos chamam isso de efeito teto."),
+          p("Por causa disso, ela costuma dar menos euforia e um risco menor de parar a respiração do que a morfina. Menor não quer dizer nenhum: ela continua sendo um opioide forte, que pede receita e cuidado."),
+        ],
+      },
+      {
+        titulo: "Quais são os efeitos colaterais da buprenorfina?",
+        blocos: [
+          p("Os mais comuns costumam aparecer no começo e muitas vezes ficam mais leves com o tempo:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Enjoo, vômito, boca seca e prisão de ventre",
+              "Sono, tontura, cansaço e dor de cabeça",
+              "Coceira, vermelhidão ou irritação onde o adesivo ficou",
+              "Suor e falta de apetite",
+            ],
+          },
+          p("Ela não é indicada pra quem:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Tem a respiração muito comprometida, por doença no pulmão, por exemplo",
+              "Toma ou tomou nas últimas duas semanas um tipo de antidepressivo chamado IMAO",
+              "Tem miastenia gravis, uma doença que enfraquece os músculos",
+              "Está passando por abstinência grave de álcool, com tremores e confusão",
+              "Tem alergia à buprenorfina",
+            ],
+          },
+          p("Na gravidez e na amamentação, só com avaliação do médico. Conte sempre quais outros remédios você toma, inclusive antidepressivos e remédios pra dormir."),
+        ],
+      },
+      {
+        titulo: "Por que não misturar buprenorfina com álcool ou calmantes?",
+        blocos: [
+          p("Esse é o cuidado mais importante. Álcool, calmantes como clonazepam e diazepam, remédios pra dormir e outros opioides também deixam a respiração mais lenta. Juntos com a buprenorfina, esse efeito se soma e pode virar uma overdose, mesmo com o adesivo na dose certa."),
+          p("Se você bebe ou toma calmante, conte isso pro médico antes de começar, sem medo de julgamento: é informação que protege você. Se for beber mesmo assim, beba bem menos do que de costume e não fique sozinho. [Ler sobre clonazepam](/blog/clonazepam) [Ler se pode beber tomando remédio](/blog/pode-beber-tomando-remedio)"),
+          p("Respiração muito lenta ou com ronco estranho, lábios arroxeados, sono tão profundo que a pessoa não acorda: tire o adesivo, se for o caso, e ligue para o SAMU no 192. A naloxona, remédio que reverte overdose de opioides, pode funcionar menos com a buprenorfina, então o atendimento rápido importa ainda mais. [Ler o que fazer numa overdose](/blog/overdose)"),
+        ],
+      },
+      {
+        titulo: "A buprenorfina vicia?",
+        blocos: [
+          p("Usada por muito tempo, ela pode causar dependência física: o corpo se acostuma e sente falta se o remédio sai de repente. Isso pode acontecer com qualquer pessoa que usa um opioide por meses, mesmo seguindo a receita certinho, e não é falta de caráter nem de força de vontade."),
+          p("Como o remédio sai do corpo devagar, a abstinência depois de tirar o adesivo é menos comum do que com outros opioides, mas pode acontecer depois de um uso longo, com ansiedade, suor, diarreia, dor no corpo e insônia. Por isso, parar se faz aos poucos, combinando com o médico. Depois de tirar o último adesivo, outro opioide só deve entrar com orientação, porque ainda sobra remédio no corpo por cerca de um dia. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Se você percebe que está usando mais do que foi receitado, trocando o adesivo antes do tempo ou procurando o remédio por fora, isso merece uma conversa, não vergonha. Contar pro médico ou pra um psiquiatra é o primeiro passo pra ajustar o cuidado."),
+        ],
+      },
+      {
+        titulo: "Como a buprenorfina ajuda quem quer parar outros opioides?",
+        blocos: [
+          p("Em vários países, a buprenorfina, assim como a metadona, é usada por quem tem uma relação difícil com outros opioides. Ela ocupa o lugar deles no cérebro de forma controlada, tira a abstinência e diminui a fissura, e por causa do efeito teto traz um risco menor de overdose. Depois, o médico pode diminuir aos poucos ou manter por um tempo, conforme o que faz sentido pra cada pessoa."),
+          p("Na Margem, a gente acredita que esse tipo de tratamento é uma forma de [redução de danos](/blog/reducao-de-danos): ele não exige parar tudo de uma vez e protege a vida enquanto a pessoa encontra o próprio caminho. Ele também não é trocar uma droga por outra. É um remédio usado com acompanhamento."),
+          p("Um cuidado: começar a buprenorfina com outro opioide ainda agindo no corpo pode trazer uma crise forte de abstinência. Por isso, o começo é sempre orientado por um médico."),
+          p("No Brasil, as farmácias vendem a buprenorfina em adesivo pra dor, e o tratamento com ela pra quem usa outros opioides ainda não está disponível em todo lugar. Quem avalia o melhor caminho no seu caso é o médico. Outro remédio usado depois de parar opioides é a [naltrexona](/blog/naltrexona), que bloqueia o efeito deles."),
+        ],
+      },
+      {
+        titulo: "Quanto custa a buprenorfina e como conseguir a receita?",
+        blocos: [
+          p("O adesivo de buprenorfina é remédio controlado: a receita é de controle especial, em duas vias, e a farmácia fica com uma. No dia em que escrevemos este guia, a caixa com 2 adesivos de dose mais baixa custava a partir de cerca de R$ 110 nas grandes farmácias. Doses maiores e caixas com 4 adesivos passavam de R$ 200 e, em algumas marcas, de R$ 1.000. Os preços mudam, e vale comparar."),
+          p("Pelo SUS, a Unidade Básica de Saúde pode avaliar a dor e encaminhar quando for preciso. Se o uso de opioides, receitados ou não, saiu do controle, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com álcool e outras drogas, sem precisar de encaminhamento."),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode conversar sobre o seu uso de opioides, avaliar os caminhos e acompanhar o tratamento. O que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Para que é indicada a buprenorfina?",
+        resposta:
+          "No Brasil, o adesivo é indicado pra dor moderada a forte que dura muito tempo e pede um opioide contínuo. Em vários países, ela também é usada no tratamento de quem quer parar ou diminuir outros opioides. Nos dois casos, pede receita e acompanhamento médico.",
+      },
+      {
+        pergunta: "Qual a diferença entre morfina e buprenorfina?",
+        resposta:
+          "As duas são opioides, mas a buprenorfina ativa só em parte os pontos onde os opioides agem, e a partir de certa dose o efeito para de crescer. Por isso, costuma dar menos euforia e um risco menor de parar a respiração. Ela continua sendo um remédio forte, que pede cuidado.",
+      },
+      {
+        pergunta: "O adesivo de buprenorfina é morfina?",
+        resposta:
+          "Não. É outro remédio da mesma família, a dos opioides. O adesivo solta a buprenorfina aos poucos pela pele e é trocado a cada 3 ou 4 dias ou a cada 7 dias, conforme a marca.",
+      },
+      {
+        pergunta: "Qual o valor da buprenorfina?",
+        resposta:
+          "No dia em que escrevemos este guia, a caixa com 2 adesivos de dose mais baixa custava a partir de cerca de R$ 110 nas grandes farmácias. Doses maiores e caixas com 4 adesivos passavam de R$ 200 e, em algumas marcas, de R$ 1.000.",
+      },
+      {
+        pergunta: "Buprenorfina precisa de receita?",
+        resposta:
+          "Precisa. O adesivo exige receita de controle especial, em duas vias, e a farmácia fica com uma.",
+      },
+      {
+        pergunta: "Pode beber usando o adesivo de buprenorfina?",
+        resposta:
+          "Não é recomendado. Álcool e buprenorfina deixam a respiração mais lenta, e juntos podem levar a uma overdose. Se for beber mesmo assim, converse antes com o médico, beba bem menos do que de costume e não fique sozinho.",
+      },
+      {
+        pergunta: "Posso dar buprenorfina para o meu gato ou cachorro?",
+        resposta:
+          "Só com receita do veterinário. A buprenorfina também é usada contra dor em animais, mas em apresentação e dose próprias. O adesivo de gente pode intoxicar o animal, e por isso o adesivo usado deve ser dobrado e guardado longe dele antes de ir pro lixo.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
