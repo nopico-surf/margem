@@ -4,7 +4,8 @@
 // existe como apontar uma chave de teste pra produção ou o contrário.
 //
 // Nome, CPF e e-mail (só de profissional) de quem apoia passam por aqui só pra criar o cliente no Asaas. Não são gravados no nosso
-// banco nem escritos em log: os erros registram status HTTP e código do Asaas, nunca o corpo enviado.
+// banco nem escritos em log: os erros registram status HTTP, código e a frase de recusa do Asaas (sem
+// e-mail nem números), nunca o corpo enviado.
 
 export type MotivoFalhaAsaas = "sem_chave" | "tempo_esgotado" | "erro_asaas" | "resposta_invalida" | "erro_inesperado";
 
@@ -45,6 +46,15 @@ export function mesSeguinte(data: string) {
   return proxima.toISOString().slice(0, 10);
 }
 
+// A frase de recusa do Asaas pode citar o que foi enviado: e-mail e sequências de números (CPF, CNPJ,
+// celular, CEP, data) saem antes de ir pro log.
+function semDadoPessoal(frase: string) {
+  return frase
+    .replace(/[^\s@]+@[^\s@]+/g, "[e-mail]")
+    .replace(/\d(?:[\d.\-/() ]*\d)?/g, "[número]")
+    .slice(0, 200);
+}
+
 // chaveDaSubconta: operações feitas em nome da subconta de um profissional (a transferência do repasse).
 async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown, chaveDaSubconta?: string): Promise<ResultadoAsaas<T>> {
   const chave = chaveDaSubconta ?? process.env.ASAAS_API_KEY;
@@ -66,11 +76,12 @@ async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: str
 
     const json = (await resposta.json().catch(() => null)) as Record<string, unknown> | null;
     if (!resposta.ok) {
-      const erros = Array.isArray(json?.errors) ? (json.errors as Array<{ code?: unknown }>) : [];
+      const erros = Array.isArray(json?.errors) ? (json.errors as Array<{ code?: unknown; description?: unknown }>) : [];
       const codigos = erros.map((erro) => String(erro.code ?? "")).filter(Boolean);
       // Só o nome do recurso ("customers", "payments"): a busca de cliente leva o CPF depois do "?".
       const recurso = caminho.split("?")[0].split("/")[1];
-      console.error(`[asaas] ${metodo} ${recurso} falhou: http ${resposta.status}`, codigos.join(","));
+      const motivos = erros.map((erro) => semDadoPessoal(String(erro.description ?? ""))).filter(Boolean);
+      console.error(`[asaas] ${metodo} ${recurso} falhou: http ${resposta.status}`, codigos.join(","), motivos.join(" | "));
       return { ok: false, motivo: "erro_asaas", status: resposta.status, codigos };
     }
     if (!json) return { ok: false, motivo: "resposta_invalida", status: resposta.status };
