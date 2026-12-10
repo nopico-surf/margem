@@ -52,6 +52,11 @@ const RECORTES = {
   "clinica-alcoolismo": { sujeito: [180, 1910], topo: 10, largura: 1800 },
   "como-saber-se-sou-alcoolatra": { sujeito: [400, 1790], topo: 0, largura: 1700 },
   "como-ajudar-alcoolatra": { sujeito: [735, 1550], topo: 120, largura: 1300 },
+  "alcoolatra-funcional": { sujeito: [250, 1640], topo: 20, largura: 1700 },
+  "alcoolico-ou-alcoolatra": { sujeito: [340, 1650], topo: 160, largura: 1600 },
+  "remedio-para-alcoolatra": { sujeito: [270, 1855], topo: 90, largura: 1800 },
+  naltrexona: { sujeito: [400, 1590], topo: 200, largura: 1600 },
+  buprenorfina: { sujeito: [310, 1720], topo: 0, largura: 1700 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

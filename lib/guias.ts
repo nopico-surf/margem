@@ -6566,8 +6566,9 @@ export const GUIAS: Guia[] = [
           "Na maior parte das vezes, não. Terapia e psiquiatra online, o CAPS AD e grupos de apoio cabem na rotina, e o que você conta fica em sigilo. A internação é pra situações de risco grave, com avaliação médica.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Um homem de camisa clara, pensativo, com a mão no rosto, sentado à mesa da cozinha de manhã diante de um notebook, com uma caneca de café e um crachá sobre a mesa e muitas plantas na janela.",
+    imagemCard: true,
   },
   // Guia "alcoólico ou alcoólatra" (escrito em 05/12/2026 pela tarefa diária, publicado em 07/12/2026), escrito
   // depois da pesquisa dos 10 primeiros do Google (docs/pesquisas-blog/alcoolico-ou-alcoolatra.md). Formato dos títulos: afirmativo (o anterior,
@@ -6735,8 +6736,9 @@ export const GUIAS: Guia[] = [
           "Não existe uma divisão oficial em três fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais aparecem, e a relação com a bebida pode mudar com cuidado e apoio.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Duas mulheres sentadas num banco de praça arborizada, viradas uma pra outra: uma, de blusa verde, fala gesticulando, e a outra, de camiseta branca, escuta com atenção.",
+    imagemCard: true,
   },
   // Guia "remédio para alcoólatra" (escrito e publicado em 08/12/2026 pela tarefa diária), escrito depois da
   // pesquisa dos 10 primeiros do Google (docs/pesquisas-blog/remedio-para-alcoolatra.md). Formato dos títulos:
@@ -6907,8 +6909,9 @@ export const GUIAS: Guia[] = [
           "Além do remédio, ajudam terapia, ter com quem conversar quando a vontade aperta, comer bem, dormir melhor e mudar a rotina nos horários e lugares em que a bebida costuma aparecer. A vontade vem em ondas e costuma passar em alguns minutos.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Uma médica de jaleco branco explica uma receita a um homem de cabelos grisalhos e a uma mulher mais jovem, que apoia a mão no braço dele, num consultório claro.",
+    imagemCard: true,
   },
   // Guia "naltrexona" (escrito e publicado em 09/12/2026 pela tarefa diária), escrito depois da pesquisa dos 10
   // primeiros do Google (docs/pesquisas-blog/naltrexona.md). Formato dos títulos: afirmativo (o anterior,
@@ -7081,8 +7084,9 @@ export const GUIAS: Guia[] = [
           "No dia em que escrevemos este guia, a caixa com 30 comprimidos custava de cerca de R$ 110 a R$ 150 nas grandes farmácias. Em algumas cidades, como São Paulo, ela sai de graça na rede pública.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Mão segurando um comprimido branco ao lado de um copo de água, sobre uma mesa de madeira clara, com plantas e a janela da cozinha desfocadas ao fundo.",
+    imagemCard: true,
   },
   // Guia da buprenorfina (10/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/buprenorfina.md). Formato dos títulos: perguntas (o anterior, naltrexona, usou
@@ -7256,8 +7260,9 @@ export const GUIAS: Guia[] = [
           "Só com receita do veterinário. A buprenorfina também é usada contra dor em animais, mas em apresentação e dose próprias. O adesivo de gente pode intoxicar o animal, e por isso o adesivo usado deve ser dobrado e guardado longe dele antes de ir pro lixo.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Um farmacêutico de jaleco branco entrega uma caixinha branca a uma senhora de cabelos grisalhos no balcão de uma farmácia, com prateleiras de remédios e outras pessoas ao fundo.",
+    imagemCard: true,
   },
 ];
 
