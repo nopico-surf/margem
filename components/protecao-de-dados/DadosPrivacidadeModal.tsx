@@ -22,13 +22,20 @@ export function DadosPrivacidadeModal({ onClose }: DadosPrivacidadeModalProps) {
         </ModalSection>
 
         <ModalSection titulo="O que a gente não guarda">
-          <p>Fora do programa para familiares, a gente não guarda seu nome, seu e-mail, seu telefone, seu CPF ou qualquer documento. Sua localização exata ou seu endereço. Nada que permita a gente saber quem você é ou entrar em contato com você depois.</p>
+          <p>Fora do programa para familiares e do atendimento com profissionais, a gente não guarda seu nome, seu e-mail, seu telefone, seu CPF ou qualquer documento. Sua localização exata ou seu endereço. Nada que permita a gente saber quem você é ou entrar em contato com você depois.</p>
           <p>Se você escrever seu nome ou algum dado desses no campo de texto, isso fica guardado junto com o resto do que você escreveu. Por isso a gente pede pra evitar.</p>
         </ModalSection>
 
         <ModalSection titulo="Programa para familiares">
           <p>O programa para familiares é a única parte da Margem com login. Você entra com sua conta do Google ou do Facebook, e a Margem não recebe nem guarda senha. Do provedor, a gente recebe só seu nome e seu e-mail, e o provedor fica sabendo que você entrou na Margem com a conta dele. Você informa também seu WhatsApp, que a gente usa pra mandar o acesso ao programa e os lembretes. Junto da sua conta ficam suas respostas ao diagnóstico, o que você anota e faz ao longo das semanas e o registro do pagamento, quando houver. A pessoa de quem você cuida não é identificada: você escolhe um apelido pra ela.</p>
           <p>No Fôlego, você pode apagar a sua conta e tudo o que guardou nele quando quiser, em Configurações e privacidade, dentro do programa. O registro do pagamento continua guardado, sem ligação com a sua conta, porque a lei pede que pagamentos fiquem registrados.</p>
+        </ModalSection>
+
+        <ModalSection titulo="Atendimento com profissionais">
+          <p>Quando você chama a Margem no WhatsApp pra marcar atendimento com um profissional, ou paga uma consulta pelo link de um profissional, a gente guarda seu nome, seu WhatsApp e, se você mandar, seu e-mail. Junto ficam o profissional que te atende, se você procura psicologia ou psiquiatria, em que ponto está o atendimento (aguardando pagamento, em acompanhamento ou com alta, por exemplo), o histórico dessas mudanças, os pagamentos que você fez e anotações práticas da equipe, como o melhor horário pra falar com você.</p>
+          <p>A gente usa isso só pra organizar o atendimento: saber de quem é cada pagamento, avisar quem te atende e acompanhar quem está em atendimento. Nada de propaganda. O que você conta sobre a sua saúde não fica com a Margem: isso fica entre você e o profissional.</p>
+          <p>O profissional que te atende vê seu nome, seu WhatsApp, em que ponto está o atendimento e os pagamentos feitos pra ele. Ele não vê os pacientes dos outros profissionais. Na Margem, só o responsável pelos dados vê tudo.</p>
+          <p>Pra gerar o Pix, a página de pagamento pede também seu CPF. Ele vai direto, junto com seu nome, pra empresa que processa o pagamento, e a Margem não guarda o CPF. Se você deixar marcado &quot;Lembrar neste aparelho&quot;, seu nome e seu WhatsApp ficam no seu navegador pra virem preenchidos na próxima vez; desmarcando, eles são apagados.</p>
         </ModalSection>
 
         <ModalSection titulo="Se você não aceitar">
@@ -54,16 +61,18 @@ export function DadosPrivacidadeModal({ onClose }: DadosPrivacidadeModalProps) {
 
         <ModalSection titulo="Por quanto tempo">
           <p>O que você escreve fica guardado indefinidamente. Dados de uso do site ficam guardados indefinidamente.</p>
+          <p>Os dados do atendimento com profissionais ficam guardados até você pedir pra apagar. Registros de pagamento ficam pelo prazo que a lei pede.</p>
         </ModalSection>
 
         <ModalSection titulo="Seus direitos">
           <p>A LGPD garante que você possa saber o que a gente tem, corrigir, pedir cópia, pedir exclusão e retirar o consentimento a qualquer momento.</p>
-          <p>Tem um detalhe honesto aqui: fora do programa para familiares, como a gente não pede nenhum dado seu, a gente não tem como achar suas informações depois que você fecha a página. Se quiser pedir exclusão, guarde o código da sua sessão, que aparece no fim da conversa, e mande pra gente. Com ele a gente localiza e apaga.</p>
-          <p>Se você quiser só parar, é só fechar a página. Fora do programa para familiares, não tem cadastro pra cancelar.</p>
+          <p>Tem um detalhe honesto aqui: fora do programa para familiares e do atendimento com profissionais, como a gente não pede nenhum dado seu, a gente não tem como achar suas informações depois que você fecha a página. Se quiser pedir exclusão, guarde o código da sua sessão, que aparece no fim da conversa, e mande pra gente. Com ele a gente localiza e apaga.</p>
+          <p>Se você quiser só parar, é só fechar a página. Fora do programa para familiares e do atendimento com profissionais, não tem cadastro pra cancelar.</p>
         </ModalSection>
 
         <ModalSection titulo="Como pedir a exclusão dos seus dados" id="exclusao">
           <p>Se você entrou no programa para familiares, mande um e-mail pra vitor@somosmargem.com.br com o assunto &quot;Excluir meus dados&quot;, a partir do e-mail da conta que você usou pra entrar. A gente apaga sua conta e tudo que está ligado a ela (nome, e-mail, WhatsApp, respostas, anotações e progresso) em até 15 dias e responde confirmando. Registros que a lei obriga a guardar, como os de pagamento, ficam pelo prazo legal. Se você entrou com o Facebook, também dá pra tirar o acesso da Margem nas configurações do Facebook, em Aplicativos e sites.</p>
+          <p>Se você pagou uma consulta ou chamou a Margem pra marcar atendimento, mande uma mensagem no WhatsApp da Margem, do mesmo número que usou, ou um e-mail pra vitor@somosmargem.com.br com o assunto &quot;Excluir meus dados&quot; e o número do seu WhatsApp. A gente apaga seu nome, seu WhatsApp, seu e-mail e o histórico do atendimento em até 15 dias e responde confirmando. Os registros de pagamento, inclusive os da empresa que processa o pagamento, ficam pelo prazo que a lei pede, sem ligação com o seu cadastro na Margem.</p>
         </ModalSection>
 
         <ModalSection titulo="Cookies e armazenamento">
