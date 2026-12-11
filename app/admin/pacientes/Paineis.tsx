@@ -201,7 +201,7 @@ export function FormularioContato({
           disabled={nome.trim() === "" || !valido || !extras}
           onClick={() => extras && onSalvar({ nome, whatsapp, procura: procura || null, observacao, extras })}
         >
-          {paciente ? "Salvar alterações" : "Cadastrar contato"}
+          {paciente ? "Salvar alterações" : "Cadastrar paciente"}
         </Button>
         <Button tamanho="small" variante="transparent" onClick={onVoltar}>
           Voltar

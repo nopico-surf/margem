@@ -144,7 +144,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
               setAviso("");
             }}
           >
-            Cadastrar contato
+            Cadastrar paciente
           </Button>
         </div>
 
