@@ -20,6 +20,10 @@ export const HREF_LP_PRUMO = "/prumo";
 // As respostas do diagnóstico ficam só no aparelho, nesta chave do localStorage. Nada vai para o servidor.
 export const CHAVE_RESPOSTAS_PRUMO = "margem-prumo-respostas";
 
+// Contagem agregada e anônima do diagnóstico (migração 0071, rota /api/prumo/agregado). Desligada até o
+// aceite estar na tela e o jurídico revisar o texto; desligada, nada é enviado nem gravado.
+export const PRUMO_AGREGADO_LIGADO = false;
+
 // Só servidor (process.env.VERCEL_ENV não chega ao navegador).
 export function prumoVisivel() {
   return PRUMO_NO_AR || process.env.VERCEL_ENV !== "production";

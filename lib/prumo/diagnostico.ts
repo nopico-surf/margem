@@ -272,6 +272,24 @@ export function sanitizarRespostas(entrada: unknown): Respostas {
   return resultado;
 }
 
+// Contagem agregada (migração 0071, rota /api/prumo/agregado). Cada resposta vira itens soltos
+// {dimensao, valor}: a combinação das respostas de uma pessoa nunca é enviada. Ficam de fora as
+// perguntas de segurança (abstinência, passou mal, autolesão).
+export type ItemAgregado = { dimensao: string; valor: string };
+
+export function itensAgregados(entrada: unknown): ItemAgregado[] {
+  const respostas = sanitizarRespostas(entrada);
+  const itens: ItemAgregado[] = [];
+  for (const pergunta of PERGUNTAS) {
+    if (pergunta.seguranca) continue;
+    const valor = respostas[pergunta.chave];
+    const lista = Array.isArray(valor) ? valor : typeof valor === "string" ? [valor] : [];
+    for (const item of lista) itens.push({ dimensao: pergunta.chave, valor: item });
+  }
+  if (itens.length) itens.push({ dimensao: "diagnostico", valor: "concluido" });
+  return itens;
+}
+
 // O primeiro gatilho marcado que não é "Não sei dizer".
 export function gatilhoPrincipal(respostas: Respostas): Gatilho {
   return respostas.gatilhos?.find((gatilho) => gatilho !== "nao_sei") ?? "nao_sei";

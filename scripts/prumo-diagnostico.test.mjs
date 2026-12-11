@@ -130,3 +130,21 @@ test("o GTM não carrega nas telas com respostas, e carrega na LP e na ajuda", a
   for (const rota of ["/prumo/diagnostico", "/prumo/resultado"]) assert.ok(ROTA_COM_RESPOSTAS.test(rota), rota);
   for (const rota of ["/prumo", "/prumo/ajuda-agora", "/familia/diagnostico", "/inicio"]) assert.ok(!ROTA_COM_RESPOSTAS.test(rota), rota);
 });
+
+test("agregado: itens soltos, sem perguntas de segurança e sem a combinação", async () => {
+  const { itensAgregados } = await import("../lib/prumo/diagnostico.ts");
+  const itens = itensAgregados({
+    substancias: ["alcool", "apostas"],
+    frequencia: "diario",
+    abstinencia: "sim",
+    passou_mal: "uma_vez",
+    autolesao: "frequente",
+    texto_livre: "nome da pessoa",
+  });
+  const dimensoes = new Set(itens.map((i) => i.dimensao));
+  assert.ok(!dimensoes.has("abstinencia") && !dimensoes.has("passou_mal") && !dimensoes.has("autolesao"));
+  assert.ok(!dimensoes.has("texto_livre"));
+  assert.deepEqual(itens.filter((i) => i.dimensao === "substancias").map((i) => i.valor), ["alcool", "apostas"]);
+  assert.ok(itens.every((i) => Object.keys(i).length === 2));
+  assert.deepEqual(itensAgregados({}), []);
+});
