@@ -56,9 +56,6 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
           </>
         )}
       </div>
-      {variante === "resultado" && profissionais && (
-        <CardProfissionais profissionais={profissionais} variante="home" id={`prumo-profissionais-vagas${idTitulo}`} origem="prumo-vagas" />
-      )}
       <div className="vagas-encerradas-acoes">
         <Button
           tamanho="medium"
@@ -77,6 +74,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
   );
 
   return (
+    <>
     <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
       <div className="oferta-programa-faixa">
         <h2 id={idTitulo} className="oferta-programa-rotulo">
@@ -136,5 +134,9 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
         )}
       </div>
     </section>
+    {variante === "resultado" && profissionais && (
+      <CardProfissionais profissionais={profissionais} variante="home" id={`prumo-profissionais-vagas${idTitulo}`} origem="prumo-vagas" />
+    )}
+    </>
   );
 }
