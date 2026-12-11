@@ -84,13 +84,10 @@ export function CamposDoCadastro({
   id,
   rascunho,
   onChange,
-  // No cadastro de um contato novo só cabe o motivo: ainda não há sessão.
-  soMotivo = false,
 }: {
   id: string;
   rascunho: RascunhoExtras;
   onChange: (rascunho: RascunhoExtras) => void;
-  soMotivo?: boolean;
 }) {
   const mudar = (parte: Partial<RascunhoExtras>) => onChange({ ...rascunho, ...parte });
   return (
@@ -114,28 +111,24 @@ export function CamposDoCadastro({
           autoComplete="off"
         />
       )}
-      {!soMotivo && (
-        <>
-          <InputText id={`${id}-inicio`} rotulo="Início" tipo="date" value={rascunho.inicioEm} onChange={(inicioEm) => mudar({ inicioEm })} />
-          <InputText
-            id={`${id}-valor`}
-            rotulo="Valor da sessão"
-            inputMode="decimal"
-            value={rascunho.valorSessao}
-            onChange={(valorSessao) => mudar({ valorSessao })}
-            maxLength={12}
-            autoComplete="off"
-          />
-          <div className="admin-grupo">
-            <p className="label-small-medium">Recorrência</p>
-            <FiltroEspecialidade
-              opcoes={OPCOES_RECORRENCIA}
-              selecionada={rascunho.recorrencia as Recorrencia}
-              onChange={(valor) => mudar({ recorrencia: valor === rascunho.recorrencia ? "" : valor })}
-            />
-          </div>
-        </>
-      )}
+      <InputText id={`${id}-inicio`} rotulo="Início" tipo="date" value={rascunho.inicioEm} onChange={(inicioEm) => mudar({ inicioEm })} />
+      <InputText
+        id={`${id}-valor`}
+        rotulo="Valor da sessão"
+        inputMode="decimal"
+        value={rascunho.valorSessao}
+        onChange={(valorSessao) => mudar({ valorSessao })}
+        maxLength={12}
+        autoComplete="off"
+      />
+      <div className="admin-grupo">
+        <p className="label-small-medium">Recorrência</p>
+        <FiltroEspecialidade
+          opcoes={OPCOES_RECORRENCIA}
+          selecionada={rascunho.recorrencia as Recorrencia}
+          onChange={(valor) => mudar({ recorrencia: valor === rascunho.recorrencia ? "" : valor })}
+        />
+      </div>
     </>
   );
 }
@@ -199,7 +192,7 @@ export function FormularioContato({
           onChange={(valor) => setProcura(valor === procura ? "" : valor)}
         />
       </div>
-      <CamposDoCadastro id={id} rascunho={rascunho} onChange={setRascunho} soMotivo={!paciente} />
+      <CamposDoCadastro id={id} rascunho={rascunho} onChange={setRascunho} />
       <Observacao id={`${id}-observacao`} value={observacao} onChange={setObservacao} />
       <div className="admin-botoes">
         <Button
