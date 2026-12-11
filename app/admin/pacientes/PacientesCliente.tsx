@@ -15,9 +15,11 @@ import {
   ABAS,
   AVISO_COPIADA,
   AVISO_REPETIDO,
+  ROTULO_MOTIVO_TERAPIA,
   ROTULO_PAGAMENTO,
   ROTULO_PROCURA,
   ROTULO_QUEM,
+  ROTULO_RECORRENCIA,
   ROTULO_STATUS,
   TEXTO_CONFERIR,
   TEXTO_ESFRIOU,
@@ -25,6 +27,7 @@ import {
   contarPorStatus,
   filtrarPacientes,
   formatarData,
+  formatarDia,
   formatarValor,
   formatarWhatsapp,
   linkDoWhatsapp,
@@ -350,6 +353,18 @@ function Detalhes({ paciente, buscar }: { paciente: PacienteAdmin; buscar: Acoes
     document.getElementById(`paciente-${paciente.id}`)?.scrollIntoView({ block: "nearest" });
   }, [paciente.id]);
 
+  // O que foi preenchido no cadastro vale mais que o que vem dos pagamentos. A lista vem do mais novo.
+  const { extras } = paciente;
+  const termino = paciente.status === "alta" || paciente.status === "encerrou" ? formatarData(paciente.statusDesde) : "";
+  const valor = extras.valorSessaoCentavos ?? detalhes?.pagamentos.find((pagamento) => pagamento.status === "pago")?.valorCentavos;
+  const dados: Array<[string, string]> = [
+    ["Motivo da terapia", extras.motivoTerapia ? (extras.motivoOutro ?? ROTULO_MOTIVO_TERAPIA[extras.motivoTerapia]) : ""],
+    ["Início", extras.inicioEm ? formatarDia(extras.inicioEm) : formatarData(paciente.primeiroPagamentoEm)],
+    ["Término", termino],
+    ["Valor da sessão", valor ? formatarValor(valor) : ""],
+    ["Recorrência", extras.recorrencia ? ROTULO_RECORRENCIA[extras.recorrencia] : ""],
+  ];
+
   return (
     <div className="admin-detalhes">
       {paciente.procura && (
@@ -358,6 +373,14 @@ function Detalhes({ paciente, buscar }: { paciente: PacienteAdmin; buscar: Acoes
           <p>{ROTULO_PROCURA[paciente.procura]}</p>
         </div>
       )}
+      {dados
+        .filter(([, texto]) => texto)
+        .map(([rotulo, texto]) => (
+          <div key={rotulo} className="admin-grupo">
+            <p className="label-small-medium">{rotulo}</p>
+            <p>{texto}</p>
+          </div>
+        ))}
       {paciente.observacao && (
         <div className="admin-grupo">
           <p className="label-small-medium">Observação</p>

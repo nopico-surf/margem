@@ -101,3 +101,10 @@
 .prof-pagina .accordion .prof-cartao {
   background: var(--colors-neutral-50);
 }
+
+/* Grupos de campos do "Editar cadastro", os mesmos do admin. */
+.prof-pagina .admin-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}

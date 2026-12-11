@@ -13,6 +13,7 @@ import {
   depsDoAdmin,
   editarPaciente,
   encaminharPaciente,
+  limparExtras,
   mudarStatusDoPaciente,
   naoFechouPaciente,
   type DepsAdmin,
@@ -57,7 +58,7 @@ function contato(dados: NovoContato): NovoContato | null {
   const whatsapp = normalizarWhatsapp(dados?.whatsapp);
   if (!nome || !whatsapp) return null;
   const procura = PROCURAS.find((valor) => valor === dados.procura) ?? null;
-  return { nome, whatsapp, procura, observacao: texto(dados.observacao) };
+  return { nome, whatsapp, procura, observacao: texto(dados.observacao), extras: dados.extras && limparExtras(dados.extras) };
 }
 
 export async function cadastrarContato(dados: NovoContato): Promise<Resultado> {

@@ -5,8 +5,8 @@
 // porque o cookie da sessão só vai para esse caminho, e usa o cliente da sessão (sem service role).
 
 import { refresh } from "next/cache";
-import { diaDeSaoPaulo } from "@/lib/pacientes/admin";
-import { mudarStatusPeloProfissional, type StatusDoProfissional } from "@/lib/pacientes/profissional";
+import { diaDeSaoPaulo, type DadosExtras } from "@/lib/pacientes/admin";
+import { mudarStatusPeloProfissional, salvarCadastroPeloProfissional, type StatusDoProfissional } from "@/lib/pacientes/profissional";
 import { exigirProfissional } from "@/lib/pacientes/sessao";
 
 export async function mudarStatus(pacienteId: string, status: StatusDoProfissional, pausaAte: string): Promise<boolean> {
@@ -15,4 +15,11 @@ export async function mudarStatus(pacienteId: string, status: StatusDoProfission
   // Mesmo na falha: o que está na tela pode estar velho.
   refresh();
   return mudou;
+}
+
+export async function salvarCadastro(pacienteId: string, extras: DadosExtras): Promise<boolean> {
+  const { supabase } = await exigirProfissional();
+  const salvou = await salvarCadastroPeloProfissional(supabase, pacienteId, extras);
+  refresh();
+  return salvou;
 }

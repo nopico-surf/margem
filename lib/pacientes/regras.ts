@@ -50,3 +50,9 @@ export type Procura = (typeof PROCURAS)[number];
 // Iguais aos limites da migração: check da observação e janela da pausa em mudar_status_paciente.
 export const OBSERVACAO_MAX = 280;
 export const PAUSA_MAX_DIAS = 90;
+
+// Os mesmos valores dos checks da migração 0070.
+export const MOTIVOS_TERAPIA = ["alcool", "outras_drogas", "apostas", "proximo_de_quem_usa", "outros"] as const;
+export type MotivoTerapia = (typeof MOTIVOS_TERAPIA)[number];
+export const RECORRENCIAS = ["semanal", "quinzenal", "mensal", "sem_frequencia"] as const;
+export type Recorrencia = (typeof RECORRENCIAS)[number];

@@ -9,7 +9,7 @@ import { prazoDias } from "@/lib/pacientes/regras";
 import { exigirProfissional } from "@/lib/pacientes/sessao";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
 import { buscarTodosProfissionaisAtivos, getServerClient } from "@/lib/supabase";
-import { mudarStatus } from "./acoes";
+import { mudarStatus, salvarCadastro } from "./acoes";
 import { PacientesProfissionalCliente } from "./PacientesProfissionalCliente";
 
 // Área do profissional: os pacientes e pagamentos dele (fila docs/pacientes/P1-fila.md, T09). A flag
@@ -59,7 +59,7 @@ async function Conteudo() {
       pagamentos={pagamentos}
       link={perfil.link}
       prazoDias={perfil.prazo}
-      acoes={{ mudarStatus }}
+      acoes={{ mudarStatus, salvarCadastro }}
     />
   );
 }

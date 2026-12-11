@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoaderTela } from "@/components/ui/LoaderTela";
-import { diaDeSaoPaulo, type PacienteAdmin, type ProfissionalAdmin } from "@/lib/pacientes/admin";
+import { COLUNAS_EXTRAS, diaDeSaoPaulo, extrasDaLinha, type LinhaExtras, type PacienteAdmin, type ProfissionalAdmin } from "@/lib/pacientes/admin";
 import { prazoDias } from "@/lib/pacientes/regras";
 import { exigirAdmin } from "@/lib/pacientes/sessao";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
@@ -37,6 +37,9 @@ type LinhaPaciente = {
   ultimo_pagamento_em: string | null;
   pausa_ate: string | null;
   observacao: string | null;
+  primeiro_pagamento_em: string | null;
+  // Um por paciente (a chave é o paciente_id), então vem objeto e não lista.
+  pacientes_cadastro: LinhaExtras | null;
 };
 
 // O Supabase devolve no máximo 1000 linhas por pedido.
@@ -53,14 +56,14 @@ async function Conteudo({ searchParams }: Props) {
       const { data, error } = await supabase
         .from("pacientes")
         .select(
-          "id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao",
+          `id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao, primeiro_pagamento_em, pacientes_cadastro (${COLUNAS_EXTRAS})`,
         )
         .order("status_desde", { ascending: false })
         .order("id")
         .range(de, de + LOTE - 1);
       // Lista vazia por engano faria o admin cadastrar de novo quem já está lá: melhor a tela de erro.
       if (error) throw new Error(`[admin] pacientes: ${error.message}`);
-      linhas.push(...((data ?? []) as LinhaPaciente[]));
+      linhas.push(...((data ?? []) as unknown as LinhaPaciente[]));
       if (!data || data.length < LOTE) return linhas;
     }
   }
@@ -91,6 +94,8 @@ async function Conteudo({ searchParams }: Props) {
         ultimoPagamentoEm: linha.ultimo_pagamento_em,
         pausaAte: linha.pausa_ate,
         observacao: linha.observacao,
+        primeiroPagamentoEm: linha.primeiro_pagamento_em,
+        extras: extrasDaLinha(linha.pacientes_cadastro),
       }))}
       profissionais={(profissionais.data ?? []).map((linha) => {
         const especialidade = linha.especialidade as ProfissionalAdmin["especialidade"];

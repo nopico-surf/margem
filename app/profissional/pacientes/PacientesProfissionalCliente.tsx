@@ -12,7 +12,7 @@ import { SideMenu } from "@/components/layout/SideMenu";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { formatarData, formatarValor, linkDoWhatsapp } from "@/lib/pacientes/admin";
+import { formatarData, formatarValor, linkDoWhatsapp, type DadosExtras } from "@/lib/pacientes/admin";
 import {
   ACOES_DO_STATUS,
   AJUDA_PAUSA,
@@ -37,6 +37,7 @@ import {
   type PacienteDoProfissional,
   type PagamentoDoProfissional,
 } from "@/lib/pacientes/profissional";
+import { CamposDoCadastro, extrasDoRascunho, rascunhoDosExtras } from "../../admin/pacientes/Paineis";
 import "./pacientes.css";
 
 // Tela /profissional/pacientes (fila docs/pacientes/P1-fila.md, T09). Tudo chega por props (dados e ações),
@@ -69,6 +70,8 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
   // Um paciente por vez: o menu de ações aberto ou a confirmação de uma ação.
   const [aberto, setAberto] = useState<{ id: string; acao: Acao | null } | null>(null);
   const [enviando, setEnviando] = useState(false);
+  // Paciente com o "Editar cadastro" aberto.
+  const [editando, setEditando] = useState<string | null>(null);
 
   const grupos = agrupar(pacientes);
 
@@ -88,6 +91,20 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
       if (await acoes.mudarStatus(paciente.id, STATUS_DA_ACAO[acao], pausaAte)) setAberto(null);
     } catch (erro) {
       // Sessão vencida: o redirect pro login passa por aqui e precisa seguir.
+      unstable_rethrow(erro);
+      console.error("[profissional] ação sem resposta");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  // Na falha o formulário fica aberto, com o que foi preenchido.
+  async function salvar(paciente: PacienteDoProfissional, extras: DadosExtras) {
+    if (enviando) return;
+    setEnviando(true);
+    try {
+      if (await acoes.salvarCadastro(paciente.id, extras)) setEditando(null);
+    } catch (erro) {
       unstable_rethrow(erro);
       console.error("[profissional] ação sem resposta");
     } finally {
@@ -122,8 +139,19 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
             <IconeAgendarWhatsapp />
             Abrir WhatsApp
           </Button>
+          <Button
+            variante="secondary"
+            tamanho="x-small"
+            aria-expanded={editando === paciente.id}
+            onClick={() => setEditando(editando === paciente.id ? null : paciente.id)}
+          >
+            Editar cadastro
+          </Button>
         </div>
 
+        {editando === paciente.id && (
+          <Cadastro paciente={paciente} enviando={enviando} onSalvar={(extras) => void salvar(paciente, extras)} onVoltar={() => setEditando(null)} />
+        )}
         {deste && deste.acao === null && (
           <div className="prof-botoes">
             {doStatus?.map((acao) => (
@@ -208,6 +236,35 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
 
       <Footer compacto />
     </main>
+  );
+}
+
+function Cadastro({
+  paciente,
+  enviando,
+  onSalvar,
+  onVoltar,
+}: {
+  paciente: PacienteDoProfissional;
+  enviando: boolean;
+  onSalvar: (extras: DadosExtras) => void;
+  onVoltar: () => void;
+}) {
+  const [rascunho, setRascunho] = useState(() => rascunhoDosExtras(paciente.extras));
+  const extras = extrasDoRascunho(rascunho);
+
+  return (
+    <div className="prof-confirmacao">
+      <CamposDoCadastro id={`cadastro-${paciente.id}`} rascunho={rascunho} onChange={setRascunho} />
+      <div className="prof-botoes">
+        <Button tamanho="small" carregando={enviando} disabled={!extras} onClick={() => extras && onSalvar(extras)}>
+          Salvar alterações
+        </Button>
+        <Button tamanho="small" variante="transparent" onClick={onVoltar}>
+          Voltar
+        </Button>
+      </div>
+    </div>
   );
 }
 

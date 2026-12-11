@@ -2,12 +2,22 @@
 // ações por status, textos e as leituras e a escrita do profissional.
 //
 // As leituras usam o cliente da sessão do profissional (RLS da migração 0068), nunca a service role, e
-// pedem as colunas pelo nome (select("*") falha em pagamentos_consulta). A única escrita é a função
-// profissional_mudar_status. Testes em scripts/pacientes-profissional.test.mjs.
+// pedem as colunas pelo nome (select("*") falha em pagamentos_consulta). As escritas são a função
+// profissional_mudar_status e a tabela pacientes_cadastro (RLS da migração 0070). Testes em scripts/pacientes-profissional.test.mjs.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PROFISSIONAL_PODE_PARA } from "./acesso";
-import { diaDeSaoPaulo, formatarDia, formatarValor } from "./admin";
+import {
+  COLUNAS_EXTRAS,
+  diaDeSaoPaulo,
+  extrasDaLinha,
+  formatarDia,
+  formatarValor,
+  limparExtras,
+  linhaDosExtras,
+  type DadosExtras,
+  type LinhaExtras,
+} from "./admin";
 import { PAUSA_MAX_DIAS, type StatusPaciente } from "./regras";
 
 export type PacienteDoProfissional = {
@@ -20,6 +30,7 @@ export type PacienteDoProfissional = {
   pausaAte: string | null;
   primeiroPagamentoEm: string | null;
   ultimoPagamentoEm: string | null;
+  extras: DadosExtras;
 };
 
 // Só pagamentos confirmados (status pago).
@@ -37,6 +48,7 @@ export type StatusDoProfissional = (typeof PROFISSIONAL_PODE_PARA)[number];
 export type AcoesDoProfissional = {
   // pausaAte "AAAA-MM-DD" na pausa e "" nos outros. false quando não mudou.
   mudarStatus: (pacienteId: string, status: StatusDoProfissional, pausaAte: string) => Promise<boolean>;
+  salvarCadastro: (pacienteId: string, extras: DadosExtras) => Promise<boolean>;
 };
 
 /* Grupos e ações */
@@ -203,6 +215,7 @@ type LinhaPaciente = {
   pausa_ate: string | null;
   primeiro_pagamento_em: string | null;
   ultimo_pagamento_em: string | null;
+  pacientes_cadastro?: LinhaExtras | null;
 };
 
 // supabase: o cliente da sessão. O filtro por profissional repete o que a RLS já garante.
@@ -210,7 +223,7 @@ export async function lerPacientes(supabase: SupabaseClient, profissionalId: str
   const linhas = await todasAsLinhas<LinhaPaciente>("pacientes", (de, ate) =>
     supabase
       .from("pacientes")
-      .select("id, nome, whatsapp, status, pausa_ate, primeiro_pagamento_em, ultimo_pagamento_em")
+      .select(`id, nome, whatsapp, status, pausa_ate, primeiro_pagamento_em, ultimo_pagamento_em, pacientes_cadastro (${COLUNAS_EXTRAS})`)
       .eq("profissional_id", profissionalId)
       .order("nome")
       .order("id")
@@ -224,6 +237,7 @@ export async function lerPacientes(supabase: SupabaseClient, profissionalId: str
     pausaAte: linha.pausa_ate,
     primeiroPagamentoEm: linha.primeiro_pagamento_em,
     ultimoPagamentoEm: linha.ultimo_pagamento_em,
+    extras: extrasDaLinha(linha.pacientes_cadastro),
   }));
 }
 
@@ -262,6 +276,14 @@ export async function lerPagamentos(
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// supabase: o cliente da sessão. Quem confere o dono do paciente é a RLS.
+export async function salvarCadastroPeloProfissional(supabase: SupabaseClient, pacienteId: unknown, extras: DadosExtras): Promise<boolean> {
+  if (typeof pacienteId !== "string" || !UUID.test(pacienteId) || !extras) return false;
+  const { error } = await supabase.from("pacientes_cadastro").upsert(linhaDosExtras(pacienteId, limparExtras(extras)));
+  if (error) console.error("[profissional] salvar cadastro falhou:", error.message);
+  return !error;
+}
 
 // supabase: o cliente da sessão. Quem confere o dono do paciente e as mudanças permitidas é a função do
 // banco; aqui só barra o que nem vale mandar.

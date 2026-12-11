@@ -10,7 +10,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Especialidade } from "../consulta/valores";
-import type { MotivoNaoFechou, Procura, QuemMudou, StatusPaciente } from "./regras";
+import type { MotivoNaoFechou, MotivoTerapia, Procura, QuemMudou, Recorrencia, StatusPaciente } from "./regras";
 
 export type PacienteAdmin = {
   id: string;
@@ -26,6 +26,8 @@ export type PacienteAdmin = {
   // "AAAA-MM-DD".
   pausaAte: string | null;
   observacao: string | null;
+  primeiroPagamentoEm: string | null;
+  extras: DadosExtras;
 };
 
 export type ProfissionalAdmin = {
@@ -62,7 +64,7 @@ export type PacienteRepetido = { id: string; status: StatusPaciente };
 // repetido: o WhatsApp já tem cadastro, e a tela abre esse em vez de criar ou ligar outro.
 export type Resultado = { ok: true } | { ok: false; repetido?: PacienteRepetido };
 
-export type NovoContato = { nome: string; whatsapp: string; procura: Procura | null; observacao: string };
+export type NovoContato = { nome: string; whatsapp: string; procura: Procura | null; observacao: string; extras?: DadosExtras };
 
 // As Server Actions da tela (app/admin/pacientes/acoes.ts), recebidas por props.
 export type AcoesPacientes = {
@@ -106,6 +108,88 @@ export const ROTULO_PROCURA: Readonly<Record<Procura, string>> = {
   psiquiatria: "Psiquiatria",
   nao_sabe: "Ainda não sabe",
 };
+
+/* Dados extras do paciente: tabela pacientes_cadastro (migração 0070), do admin e do profissional dele */
+
+export type DadosExtras = {
+  motivoTerapia: MotivoTerapia | null;
+  motivoOutro: string | null;
+  // "AAAA-MM-DD".
+  inicioEm: string | null;
+  valorSessaoCentavos: number | null;
+  recorrencia: Recorrencia | null;
+};
+
+export type LinhaExtras = {
+  motivo_terapia: MotivoTerapia | null;
+  motivo_terapia_outro: string | null;
+  inicio_em: string | null;
+  valor_sessao_centavos: number | null;
+  recorrencia: Recorrencia | null;
+};
+
+// Para o embed do Supabase: select(`..., pacientes_cadastro (${COLUNAS_EXTRAS})`).
+export const COLUNAS_EXTRAS = "motivo_terapia, motivo_terapia_outro, inicio_em, valor_sessao_centavos, recorrencia";
+
+export const ROTULO_MOTIVO_TERAPIA: Readonly<Record<MotivoTerapia, string>> = {
+  alcool: "Álcool",
+  outras_drogas: "Outras drogas",
+  apostas: "Apostas",
+  proximo_de_quem_usa: "Próximo de quem usa",
+  outros: "Outros",
+};
+
+export const ROTULO_RECORRENCIA: Readonly<Record<Recorrencia, string>> = {
+  semanal: "Semanal",
+  quinzenal: "Quinzenal",
+  mensal: "Mensal",
+  sem_frequencia: "Sem frequência fixa",
+};
+
+const VALOR_MAXIMO_CENTAVOS = 100_000_000;
+
+export function extrasDaLinha(linha: LinhaExtras | null | undefined): DadosExtras {
+  return {
+    motivoTerapia: linha?.motivo_terapia ?? null,
+    motivoOutro: linha?.motivo_terapia_outro ?? null,
+    inicioEm: linha?.inicio_em ?? null,
+    valorSessaoCentavos: linha?.valor_sessao_centavos ?? null,
+    recorrencia: linha?.recorrencia ?? null,
+  };
+}
+
+export function linhaDosExtras(pacienteId: string, extras: DadosExtras) {
+  return {
+    paciente_id: pacienteId,
+    motivo_terapia: extras.motivoTerapia,
+    motivo_terapia_outro: extras.motivoOutro,
+    inicio_em: extras.inicioEm,
+    valor_sessao_centavos: extras.valorSessaoCentavos,
+    recorrencia: extras.recorrencia,
+  };
+}
+
+// O que chega do navegador: o que não for válido vira vazio.
+export function limparExtras(extras: DadosExtras): DadosExtras {
+  const motivo = extras.motivoTerapia && Object.hasOwn(ROTULO_MOTIVO_TERAPIA, extras.motivoTerapia) ? extras.motivoTerapia : null;
+  const outro = typeof extras.motivoOutro === "string" ? extras.motivoOutro.trim().slice(0, 280) : "";
+  const valor = extras.valorSessaoCentavos;
+  return {
+    motivoTerapia: motivo,
+    motivoOutro: motivo === "outros" && outro ? outro : null,
+    inicioEm: typeof extras.inicioEm === "string" && /^\d{4}-\d{2}-\d{2}$/.test(extras.inicioEm) ? extras.inicioEm : null,
+    valorSessaoCentavos: typeof valor === "number" && Number.isInteger(valor) && valor > 0 && valor <= VALOR_MAXIMO_CENTAVOS ? valor : null,
+    recorrencia: extras.recorrencia && Object.hasOwn(ROTULO_RECORRENCIA, extras.recorrencia) ? extras.recorrencia : null,
+  };
+}
+
+// "150", "150,50" ou "1.500,00" em centavos; null no que não for um valor acima de zero.
+export function lerValor(texto: string): number | null {
+  const limpo = texto.replace(/R\$|\s/g, "");
+  if (!/^(\d{1,3}(\.\d{3})+|\d{1,6})(,\d{1,2})?$/.test(limpo)) return null;
+  const centavos = Math.round(Number(limpo.replace(/\./g, "").replace(",", ".")) * 100);
+  return centavos > 0 && centavos <= VALOR_MAXIMO_CENTAVOS ? centavos : null;
+}
 
 // Os mesmos nomes dos cards de profissional.
 const ROTULO_ESPECIALIDADE: Readonly<Record<Especialidade, string>> = {
@@ -307,6 +391,7 @@ export type DepsAdmin = {
   // "duplicado": o profissional já tem um paciente com esse número (índice único).
   definirProfissional: (pacienteId: string, profissionalId: string) => Promise<"ok" | "duplicado">;
   salvarObservacao: (pacienteId: string, observacao: string | null) => Promise<void>;
+  salvarExtras: (pacienteId: string, extras: DadosExtras) => Promise<void>;
   // "duplicado": o mesmo índice único de definirProfissional.
   salvarCadastro: (
     pacienteId: string,
@@ -322,11 +407,19 @@ const FEITO: Resultado = { ok: true };
 export async function cadastrarPaciente(
   deps: DepsAdmin,
   usuarioId: string,
-  dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string },
+  { extras, ...dados }: NovoContato,
 ): Promise<Resultado> {
   const repetido = await deps.buscarPorWhatsapp(dados.whatsapp);
   if (repetido) return { ok: false, repetido };
   const id = await deps.criarContato({ ...dados, observacao: dados.observacao || null });
+  if (extras && Object.values(extras).some((valor) => valor !== null)) {
+    try {
+      await deps.salvarExtras(id, extras);
+    } catch (erro) {
+      // Como no histórico: o cadastro já existe, e o que faltou entra por "Editar cadastro".
+      console.error("[admin] dados extras do cadastro não gravaram:", erro instanceof Error ? erro.message : String(erro));
+    }
+  }
   try {
     await deps.registrarCadastro(id, usuarioId);
   } catch (erro) {
@@ -337,7 +430,7 @@ export async function cadastrarPaciente(
 }
 
 // "Editar cadastro", em qualquer status. Não muda status nem grava histórico. whatsapp já normalizado.
-export async function editarPaciente(deps: DepsAdmin, pacienteId: string, dados: NovoContato): Promise<Resultado> {
+export async function editarPaciente(deps: DepsAdmin, pacienteId: string, { extras, ...dados }: NovoContato): Promise<Resultado> {
   const paciente = await deps.buscar(pacienteId);
   if (!paciente) return FALHOU;
   // Só confere repetido quando o número muda: quem já tem dois cadastros continua editável.
@@ -346,6 +439,7 @@ export async function editarPaciente(deps: DepsAdmin, pacienteId: string, dados:
     if (repetido) return { ok: false, repetido };
   }
   if ((await deps.salvarCadastro(pacienteId, { ...dados, observacao: dados.observacao || null })) === "duplicado") return FALHOU;
+  if (extras) await deps.salvarExtras(pacienteId, extras);
   return FEITO;
 }
 
@@ -488,6 +582,10 @@ export function depsDoAdmin(supabase: SupabaseClient): DepsAdmin {
     async salvarObservacao(pacienteId, observacao) {
       const { error } = await supabase.from("pacientes").update({ observacao }).eq("id", pacienteId);
       if (error) falha("salvarObservacao", error);
+    },
+    async salvarExtras(pacienteId, extras) {
+      const { error } = await supabase.from("pacientes_cadastro").upsert(linhaDosExtras(pacienteId, extras));
+      if (error) falha("salvarExtras", error);
     },
     async salvarCadastro(pacienteId, { nome, whatsapp, procura, observacao }) {
       const { error } = await supabase.from("pacientes").update({ nome, whatsapp, procura, observacao }).eq("id", pacienteId);

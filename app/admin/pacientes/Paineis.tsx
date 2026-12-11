@@ -7,10 +7,14 @@ import { InputText } from "@/components/ui/InputText";
 import {
   ABAS,
   ROTULO_MOTIVO,
+  ROTULO_MOTIVO_TERAPIA,
   ROTULO_PROCURA,
+  ROTULO_RECORRENCIA,
   formatarWhatsapp,
+  lerValor,
   profissionaisParaEncaminhar,
   type AcoesPacientes,
+  type DadosExtras,
   type NovoContato,
   type PacienteAdmin,
   type ProfissionalAdmin,
@@ -18,10 +22,14 @@ import {
 } from "@/lib/pacientes/admin";
 import {
   MOTIVOS_NAO_FECHOU,
+  MOTIVOS_TERAPIA,
   OBSERVACAO_MAX,
   PAUSA_MAX_DIAS,
   PROCURAS,
+  RECORRENCIAS,
   type MotivoNaoFechou,
+  type MotivoTerapia,
+  type Recorrencia,
   type Procura,
   type StatusPaciente,
 } from "@/lib/pacientes/regras";
@@ -37,6 +45,100 @@ const ERRO_WHATSAPP = "Confere o número: precisa ter DDD e 8 ou 9 dígitos.";
 const OPCOES_MOTIVO = MOTIVOS_NAO_FECHOU.map((valor) => ({ valor, rotulo: ROTULO_MOTIVO[valor] }));
 const OPCOES_PROCURA = PROCURAS.map((valor) => ({ valor, rotulo: ROTULO_PROCURA[valor] }));
 const OPCOES_STATUS = [...ABAS];
+const OPCOES_MOTIVO_TERAPIA = MOTIVOS_TERAPIA.map((valor) => ({ valor, rotulo: ROTULO_MOTIVO_TERAPIA[valor] }));
+const OPCOES_RECORRENCIA = RECORRENCIAS.map((valor) => ({ valor, rotulo: ROTULO_RECORRENCIA[valor] }));
+
+// Os campos de pacientes_cadastro como estão sendo digitados. Usados aqui e na tela do profissional.
+export type RascunhoExtras = {
+  motivoTerapia: MotivoTerapia | "";
+  motivoOutro: string;
+  inicioEm: string;
+  valorSessao: string;
+  recorrencia: Recorrencia | "";
+};
+
+export function rascunhoDosExtras(extras?: DadosExtras): RascunhoExtras {
+  return {
+    motivoTerapia: extras?.motivoTerapia ?? "",
+    motivoOutro: extras?.motivoOutro ?? "",
+    inicioEm: extras?.inicioEm ?? "",
+    valorSessao: extras?.valorSessaoCentavos ? (extras.valorSessaoCentavos / 100).toFixed(2).replace(".", ",") : "",
+    recorrencia: extras?.recorrencia ?? "",
+  };
+}
+
+// null enquanto o valor digitado não vale: o botão de salvar fica desligado.
+export function extrasDoRascunho(rascunho: RascunhoExtras): DadosExtras | null {
+  const valor = lerValor(rascunho.valorSessao);
+  if (rascunho.valorSessao.trim() !== "" && valor === null) return null;
+  return {
+    motivoTerapia: rascunho.motivoTerapia || null,
+    motivoOutro: rascunho.motivoTerapia === "outros" ? rascunho.motivoOutro.trim() || null : null,
+    inicioEm: rascunho.inicioEm || null,
+    valorSessaoCentavos: valor,
+    recorrencia: rascunho.recorrencia || null,
+  };
+}
+
+export function CamposDoCadastro({
+  id,
+  rascunho,
+  onChange,
+  // No cadastro de um contato novo só cabe o motivo: ainda não há sessão.
+  soMotivo = false,
+}: {
+  id: string;
+  rascunho: RascunhoExtras;
+  onChange: (rascunho: RascunhoExtras) => void;
+  soMotivo?: boolean;
+}) {
+  const mudar = (parte: Partial<RascunhoExtras>) => onChange({ ...rascunho, ...parte });
+  return (
+    <>
+      <div className="admin-grupo">
+        <p className="label-small-medium">Motivo da terapia</p>
+        {/* Tocar de novo no escolhido tira. */}
+        <FiltroEspecialidade
+          opcoes={OPCOES_MOTIVO_TERAPIA}
+          selecionada={rascunho.motivoTerapia as MotivoTerapia}
+          onChange={(valor) => mudar({ motivoTerapia: valor === rascunho.motivoTerapia ? "" : valor })}
+        />
+      </div>
+      {rascunho.motivoTerapia === "outros" && (
+        <InputText
+          id={`${id}-motivo-outro`}
+          rotulo="Outros"
+          value={rascunho.motivoOutro}
+          onChange={(motivoOutro) => mudar({ motivoOutro })}
+          maxLength={OBSERVACAO_MAX}
+          autoComplete="off"
+        />
+      )}
+      {!soMotivo && (
+        <>
+          <InputText id={`${id}-inicio`} rotulo="Início" tipo="date" value={rascunho.inicioEm} onChange={(inicioEm) => mudar({ inicioEm })} />
+          <InputText
+            id={`${id}-valor`}
+            rotulo="Valor da sessão"
+            inputMode="decimal"
+            value={rascunho.valorSessao}
+            onChange={(valorSessao) => mudar({ valorSessao })}
+            maxLength={12}
+            autoComplete="off"
+          />
+          <div className="admin-grupo">
+            <p className="label-small-medium">Recorrência</p>
+            <FiltroEspecialidade
+              opcoes={OPCOES_RECORRENCIA}
+              selecionada={rascunho.recorrencia as Recorrencia}
+              onChange={(valor) => mudar({ recorrencia: valor === rascunho.recorrencia ? "" : valor })}
+            />
+          </div>
+        </>
+      )}
+    </>
+  );
+}
 
 function Observacao({ id, value, onChange }: { id: string; value: string; onChange: (valor: string) => void }) {
   return (
@@ -69,6 +171,8 @@ export function FormularioContato({
   const [saiuDoWhatsapp, setSaiuDoWhatsapp] = useState(false);
   const [procura, setProcura] = useState<Procura | "">(paciente?.procura ?? "");
   const [observacao, setObservacao] = useState(paciente?.observacao ?? "");
+  const [rascunho, setRascunho] = useState(() => rascunhoDosExtras(paciente?.extras));
+  const extras = extrasDoRascunho(rascunho);
   // O cadastro novo e a edição podem estar abertos juntos: ids diferentes.
   const id = paciente ? `admin-editar-${paciente.id}` : "admin-contato";
   const valido = normalizarWhatsapp(whatsapp) !== null;
@@ -95,13 +199,14 @@ export function FormularioContato({
           onChange={(valor) => setProcura(valor === procura ? "" : valor)}
         />
       </div>
+      <CamposDoCadastro id={id} rascunho={rascunho} onChange={setRascunho} soMotivo={!paciente} />
       <Observacao id={`${id}-observacao`} value={observacao} onChange={setObservacao} />
       <div className="admin-botoes">
         <Button
           tamanho="small"
           carregando={enviando}
-          disabled={nome.trim() === "" || !valido}
-          onClick={() => onSalvar({ nome, whatsapp, procura: procura || null, observacao })}
+          disabled={nome.trim() === "" || !valido || !extras}
+          onClick={() => extras && onSalvar({ nome, whatsapp, procura: procura || null, observacao, extras })}
         >
           {paciente ? "Salvar alterações" : "Cadastrar contato"}
         </Button>
