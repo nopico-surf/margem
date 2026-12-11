@@ -7446,8 +7446,9 @@ export const GUIAS: Guia[] = [
           "Uma pesquisa da USP de 2026 encontrou fentanil em cerca de um terço das pessoas atendidas em serviços de São Paulo que tinham usado K2 ou K9, sem que elas soubessem. Não dá pra dizer que todo K9 tem fentanil, mas o risco existe.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Duas socorristas de uniforme azul-marinho e luvas conferem uma maleta de emergência aberta na porta traseira de uma ambulância, estacionada numa rua arborizada.",
+    imagemCard: true,
   },
 ];
 
