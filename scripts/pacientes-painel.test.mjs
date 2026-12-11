@@ -40,6 +40,7 @@ function paciente(id, mais = {}) {
     pausaAte: null,
     criadoEm: dia("2026-12-02"),
     primeiroPagamentoEm: null,
+    procura: null,
     ...mais,
   };
 }
@@ -149,7 +150,25 @@ test("filtro de especialidade vale para os números e para a tabela", () => {
   assert.deepEqual(painel.porProfissional.map((linha) => linha.id), [ANA.id]);
 });
 
-test("contato sem profissional só conta sem filtro, e a tabela só tem quem tem paciente ou pagamento", () => {
+test("contato sem profissional entra na especialidade pelo que procura", () => {
+  const semProfissional = (id, procura) => paciente(id, { profissionalId: null, status: "contato", procura });
+  const dados = {
+    ...EXEMPLO,
+    pacientes: [semProfissional("psi", "psicologia"), semProfissional("psiq", "psiquiatria"), semProfissional("?", "nao_sabe")],
+    mudancas: [],
+    pagamentos: [],
+  };
+  assert.equal(numeros({}, dados).novosContatos, 3);
+  assert.equal(numeros({ especialidade: "psicologo" }, dados).novosContatos, 1);
+  assert.equal(numeros({ especialidade: "psiquiatra" }, dados).novosContatos, 1);
+  assert.equal(numeros({ especialidade: "assistente_social" }, dados).novosContatos, 0);
+  assert.equal(numeros({ especialidade: "psicologo", profissionalId: BIA.id }, dados).novosContatos, 0);
+  // Com profissional, vale a especialidade dele, não a procura.
+  const comAna = { ...dados, pacientes: [paciente("1", { procura: "psicologia" })] };
+  assert.equal(numeros({ especialidade: "psicologo" }, comAna).novosContatos, 0);
+});
+
+test("contato sem profissional nem procura só conta sem filtro, e a tabela só tem quem tem paciente ou pagamento", () => {
   const painel = montarPainel(EXEMPLO, SEM_FILTRO, HOJE);
   assert.deepEqual(painel.porProfissional.map((linha) => linha.id), [ANA.id, BIA.id]);
   assert.equal(painel.porProfissional.reduce((soma, linha) => soma + linha.novosContatos, 0), 4);

@@ -56,11 +56,12 @@ async function Conteudo() {
       pausa_ate: string | null;
       criado_em: string;
       primeiro_pagamento_em: string | null;
+      procura: PacientePainel["procura"];
     }>("pacientes", (de, ate) =>
       supabase
         .from("pacientes")
         .select(
-          "id, nome, profissional_id, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, criado_em, primeiro_pagamento_em",
+          "id, nome, profissional_id, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, criado_em, primeiro_pagamento_em, procura",
         )
         .order("criado_em")
         .order("id")
@@ -106,6 +107,7 @@ async function Conteudo() {
         pausaAte: linha.pausa_ate,
         criadoEm: linha.criado_em,
         primeiroPagamentoEm: linha.primeiro_pagamento_em,
+        procura: linha.procura,
       }))}
       profissionais={profissionais.map((linha) => ({ ...linha, prazoDias: prazoDias(linha.especialidade) }))}
       mudancas={mudancas.map((linha) => ({

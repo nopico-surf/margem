@@ -5,8 +5,9 @@
 // "Conferir" são as marcas de hoje, as mesmas da tela de pacientes: não mudam com o mês.
 //
 // Filtros de profissional e especialidade: olham o profissional do paciente (ou do pagamento). Contato
-// ainda sem profissional só entra na conta quando nenhum dos dois filtros está ligado, e nunca numa linha
-// da tabela por profissional.
+// ainda sem profissional entra no filtro de especialidade pelo que a pessoa procura (a mesma regra da
+// coluna Atendimento), fica de fora do filtro de profissional e nunca entra numa linha da tabela por
+// profissional.
 
 import type { Especialidade } from "../consulta/valores";
 import { diaDeSaoPaulo, marcaConferir, marcaEsfriou } from "./admin";
@@ -15,7 +16,7 @@ import type { MotivoNaoFechou } from "./regras";
 
 export type PacientePainel = Pick<
   PacienteAdmin,
-  "id" | "nome" | "profissionalId" | "status" | "statusDesde" | "statusDefinidoPor" | "ultimoPagamentoEm" | "pausaAte"
+  "id" | "nome" | "profissionalId" | "status" | "statusDesde" | "statusDefinidoPor" | "ultimoPagamentoEm" | "pausaAte" | "procura"
 > & {
   criadoEm: string;
   primeiroPagamentoEm: string | null;
@@ -165,13 +166,15 @@ export function montarPainel(dados: DadosPainel, filtros: FiltrosPainel, hoje: s
   const mesAtual = hoje.slice(0, 7);
   const porId = new Map(dados.profissionais.map((profissional) => [profissional.id, profissional]));
 
-  function passa(id: string | null): boolean {
-    if (!profissionalId && !especialidade) return true;
-    if (!id || (profissionalId && id !== profissionalId)) return false;
-    return !especialidade || porId.get(id)?.especialidade === especialidade;
+  // procura só vale pra quem ainda não tem profissional. "nao_sabe" e vazio não entram em especialidade.
+  function passa(id: string | null, procura: PacientePainel["procura"] = null): boolean {
+    if (profissionalId && id !== profissionalId) return false;
+    if (!especialidade) return true;
+    if (id) return porId.get(id)?.especialidade === especialidade;
+    return (procura === "psicologia" && especialidade === "psicologo") || (procura === "psiquiatria" && especialidade === "psiquiatra");
   }
 
-  const pacientes = dados.pacientes.filter((paciente) => passa(paciente.profissionalId));
+  const pacientes = dados.pacientes.filter((paciente) => passa(paciente.profissionalId, paciente.procura));
   const ids = new Set(pacientes.map((paciente) => paciente.id));
   const mudancas = dados.mudancas.filter((mudanca) => ids.has(mudanca.pacienteId));
   const pagamentos = dados.pagamentos.filter((pagamento) => passa(pagamento.profissionalId));
