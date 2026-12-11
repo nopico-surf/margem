@@ -14,7 +14,7 @@ import { track } from "@/lib/mixpanel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Diagnóstico grátis do Prumo (fila P1, T02), no mesmo jeito do Fôlego: uma pergunta por tela, barra de
-// progresso e botão voltar. Sem login: as respostas ficam só no aparelho e nada vai para o servidor.
+// progresso e botão voltar. As respostas ficam no aparelho; o contato e as respostas vão ao servidor em /prumo/entrar.
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 export function DiagnosticoPrumo() {
   const router = useRouter();
@@ -49,7 +49,7 @@ export function DiagnosticoPrumo() {
       return;
     }
     track("prumo_diagnostico_concluido");
-    router.push("/prumo/resultado");
+    router.push("/prumo/entrar");
   }
 
   function escolher(valor: string) {

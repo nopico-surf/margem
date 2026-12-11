@@ -33,10 +33,10 @@ export const CHAVE_VINCULANDO = "margem-familia-vinculando";
 
 // Com a conta sem login aberta (quem preencheu os dados à mão), o Google ou o Facebook entra na mesma
 // conta (linkIdentity) e nada do que foi salvo se perde. Sem sessão, é o login comum.
-export async function entrarCom(provedor: Provedor) {
+export async function entrarCom(provedor: Provedor, retorno = "/familia/entrar/retorno") {
   const auth = clienteAuth();
   if (!auth) return { ok: false as const };
-  const options = { redirectTo: `${window.location.origin}/familia/entrar/retorno`, scopes: ESCOPOS[provedor] };
+  const options = { redirectTo: `${window.location.origin}${retorno}`, scopes: ESCOPOS[provedor] };
   if (await sessaoSemLogin()) {
     try {
       window.localStorage.setItem(CHAVE_VINCULANDO, provedor);

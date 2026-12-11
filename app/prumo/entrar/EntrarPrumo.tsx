@@ -1,0 +1,154 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { CardHeader } from "@/components/conversa/CardHeader";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { Button } from "@/components/ui/Button";
+import { InputText } from "@/components/ui/InputText";
+import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, sairLocal, sessaoSemLogin } from "@/lib/familia/auth-cliente";
+import { PROVEDORES, type Provedor } from "@/lib/familia/config";
+import { temSessao } from "@/lib/familia/fluxo-cliente";
+import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { track } from "@/lib/mixpanel";
+import { diagnosticoCompleto } from "@/lib/prumo/diagnostico";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// Contato de quem fez o diagnóstico do Prumo, no mesmo jeito da tela do Fôlego (/familia/entrar), mas com o
+// formulário em cima e o login com Google ou Facebook embaixo, só pra preencher mais rápido. Sem aceite. Os
+// textos marcados como rascunho são do Fôlego adaptados à ordem nova [PENDÊNCIA DO FUNDADOR: confirmar].
+const TITULO = "Seu resultado está pronto";
+const DESCRICAO = "Preencha seus dados para ver o resultado.";
+const BOTAO = "Ver meu resultado";
+const LOGIN_CHAMADA = "Ou entre para preencher mais rápido";
+const WHATSAPP_EXEMPLO = "(11) 91234-5678";
+const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
+const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
+const ERRO_LOGIN = "Não foi possível abrir o login agora. Tente novamente.";
+const RETORNO_LOGIN = "/prumo/entrar/retorno";
+
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function IconeProvedor({ provedor }: { provedor: Provedor }) {
+  return <img className="familia-login-icone" src={`/icons/${provedor}.svg`} alt="" width={20} height={20} />;
+}
+
+// Tela entre o diagnóstico e o resultado. Na volta do Google ou do Facebook (retorno), nome e e-mail vêm
+// preenchidos e a pessoa só digita o WhatsApp.
+export function EntrarPrumo() {
+  const router = useRouter();
+  const [pronto, setPronto] = useState(false);
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [whatsappTocado, setWhatsappTocado] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const [entrando, setEntrando] = useState<Provedor | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+
+  const whatsappValido = normalizarWhatsapp(whatsapp) !== null;
+  const completo = nome.trim() !== "" && EMAIL_VALIDO.test(email.trim()) && whatsappValido;
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    // Sem o diagnóstico completo no aparelho, não há o que mostrar: volta pro começo.
+    if (!diagnosticoCompleto(lerRespostasPrumo())) {
+      router.replace("/prumo/diagnostico");
+      return;
+    }
+    let ativo = true;
+    (async () => {
+      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+      const usuario = data.session?.user;
+      if (ativo && usuario && usuario.is_anonymous !== true) {
+        const completo = (usuario.user_metadata?.full_name ?? usuario.user_metadata?.name) as string | undefined;
+        setNome(completo?.trim().replace(/\s+/g, " ").slice(0, 100) ?? "");
+        setEmail(usuario.email ?? "");
+      }
+      if (ativo) setPronto(true);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // O router não muda o que a verificação faz.
+  }, []);
+
+  async function enviar() {
+    setSalvando(true);
+    setErro(null);
+    const sessao = (await temSessao()) || (await entrarSemLogin());
+    const resposta = sessao
+      ? await chamarApi("/api/prumo/diagnostico", {
+          method: "POST",
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, respostas: lerRespostasPrumo() }),
+        })
+      : null;
+    if (!resposta?.ok) {
+      setSalvando(false);
+      setErro(ERRO_SALVAR);
+      return;
+    }
+    track("prumo_contato_enviado");
+    // As respostas continuam no aparelho: o resultado é montado a partir delas.
+    router.replace("/prumo/resultado");
+  }
+
+  async function entrarComProvedor(provedor: Provedor) {
+    setEntrando(provedor);
+    setErro(null);
+    track("prumo_login_solicitado", { provedor });
+    // Uma conta sem login deste aparelho (do Fôlego, por exemplo) não é vinculada: o login vale por si.
+    if (await sessaoSemLogin()) await sairLocal();
+    const resultado = await entrarCom(provedor, RETORNO_LOGIN);
+    if (!resultado.ok) {
+      setEntrando(null);
+      setErro(ERRO_LOGIN);
+    }
+  }
+
+  if (!pronto) return <EsqueletoFamilia />;
+
+  return (
+    <section className="familia-secao">
+      <div className="familia-login">
+        <CardHeader as="h1" title={TITULO} description={DESCRICAO} />
+
+        <div className="familia-login-formulario">
+          <InputText id="prumo-nome" rotulo="Nome completo" autoComplete="name" maxLength={100} value={nome} onChange={setNome} />
+          <InputText id="prumo-email" rotulo="E-mail" tipo="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} />
+          <InputText
+            id="prumo-whatsapp"
+            rotulo="WhatsApp"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder={WHATSAPP_EXEMPLO}
+            value={whatsapp}
+            onChange={(valor) => setWhatsapp(mascararWhatsapp(valor))}
+            onBlur={() => setWhatsappTocado(true)}
+            erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? WHATSAPP_ERRO : undefined}
+          />
+          <Button tamanho="medium" larguraTotal disabled={!completo} carregando={salvando} onClick={enviar}>
+            {BOTAO}
+          </Button>
+        </div>
+
+        <p className="text-medium-semibold">{LOGIN_CHAMADA}</p>
+        <div className="familia-login-botoes">
+          {PROVEDORES.map(({ id, rotulo }) => (
+            <Button key={id} variante="secondary" tamanho="medium" larguraTotal carregando={entrando === id} onClick={() => entrarComProvedor(id)}>
+              <IconeProvedor provedor={id} />
+              {rotulo}
+            </Button>
+          ))}
+        </div>
+
+        {erro && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {erro}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}

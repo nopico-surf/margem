@@ -127,7 +127,7 @@ test("nenhum título ou rótulo das perguntas tem travessão ou palavra proibida
 
 test("o GTM não carrega nas telas com respostas, e carrega na LP e na ajuda", async () => {
   const { ROTA_COM_RESPOSTAS } = await import("../lib/sem-medicao.ts");
-  for (const rota of ["/prumo/diagnostico", "/prumo/resultado"]) assert.ok(ROTA_COM_RESPOSTAS.test(rota), rota);
+  for (const rota of ["/prumo/diagnostico", "/prumo/entrar", "/prumo/entrar/retorno", "/prumo/resultado"]) assert.ok(ROTA_COM_RESPOSTAS.test(rota), rota);
   for (const rota of ["/prumo", "/prumo/ajuda-agora", "/familia/diagnostico", "/inicio"]) assert.ok(!ROTA_COM_RESPOSTAS.test(rota), rota);
 });
 
