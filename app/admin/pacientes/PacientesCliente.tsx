@@ -31,6 +31,7 @@ import {
   marcaConferir,
   marcaEsfriou,
   mensagemComLink,
+  textoDoAtendimento,
   textoDoMotivo,
   type AcoesPacientes,
   type DetalhesPaciente,
@@ -60,7 +61,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
   const [busca, setBusca] = useState("");
   const [profissionalId, setProfissionalId] = useState("");
   const [abertoId, setAbertoId] = useState<string | null>(inicial?.id ?? null);
-  const [painel, setPainel] = useState<{ id: string; tipo: TipoPainel } | null>(null);
+  const [painel, setPainel] = useState<{ id: string; tipo: TipoPainel | "editar" } | null>(null);
   const [cadastrando, setCadastrando] = useState(false);
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -136,7 +137,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
           <FormularioContato
             enviando={enviando}
             onVoltar={() => setCadastrando(false)}
-            onCadastrar={(dados) => {
+            onSalvar={(dados) => {
               setAviso("");
               void executar(
                 () => acoes.cadastrar(dados),
@@ -195,6 +196,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
               <tr>
                 <th scope="col">Nome</th>
                 <th scope="col">WhatsApp</th>
+                <th scope="col">Atendimento</th>
                 <th scope="col">Profissional</th>
                 <th scope="col">Status desde</th>
                 <th scope="col">Último pagamento</th>
@@ -206,6 +208,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
               const conferir = marcaConferir(paciente, profissional?.prazoDias ?? null, hoje);
               const pode = acoesDoStatus(paciente.status);
               const aberto = abertoId === paciente.id;
+              const atendimento = textoDoAtendimento(profissional?.especialidade ?? null, paciente.procura);
               return (
                 <tbody key={paciente.id} id={`paciente-${paciente.id}`}>
                   <tr>
@@ -221,6 +224,10 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                       </Button>
                     </td>
                     <td>
+                      {atendimento && <span className="admin-rotulo">Atendimento</span>}
+                      {atendimento}
+                    </td>
+                    <td>
                       {profissional && <span className="admin-rotulo">Profissional</span>}
                       {profissional?.nome}
                     </td>
@@ -234,7 +241,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                     </td>
                   </tr>
                   <tr>
-                    <td colSpan={5} className="admin-rodape-linha">
+                    <td colSpan={6} className="admin-rodape-linha">
                       <div className="admin-linha-extra">
                         {(esfriou || conferir) && (
                           <div className="admin-marcas">
@@ -243,6 +250,9 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                           </div>
                         )}
                         <div className="admin-botoes">
+                          <Button variante="secondary" tamanho="x-small" onClick={() => setPainel({ id: paciente.id, tipo: "editar" })}>
+                            Editar cadastro
+                          </Button>
                           {pode.encaminhar && (
                             <Button variante="secondary" tamanho="x-small" onClick={() => setPainel({ id: paciente.id, tipo: "encaminhar" })}>
                               Encaminhar
@@ -267,7 +277,21 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                             Mudar status
                           </Button>
                         </div>
-                        {painel?.id === paciente.id && (
+                        {painel?.id === paciente.id && painel.tipo === "editar" && (
+                          <FormularioContato
+                            paciente={paciente}
+                            enviando={enviando}
+                            onVoltar={() => setPainel(null)}
+                            onSalvar={(dados) => {
+                              setAviso("");
+                              void executar(
+                                () => acoes.editar(paciente.id, dados),
+                                () => setPainel(null),
+                              );
+                            }}
+                          />
+                        )}
+                        {painel?.id === paciente.id && painel.tipo !== "editar" && (
                           <PainelAcao
                             key={painel.tipo}
                             tipo={painel.tipo}

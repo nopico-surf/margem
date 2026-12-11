@@ -6,7 +6,7 @@ import { prazoDias } from "@/lib/pacientes/regras";
 import { exigirAdmin } from "@/lib/pacientes/sessao";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
-import { aguardarPagamento, cadastrarContato, detalhesDoPaciente, encaminhar, marcarNaoFechou, mudarStatus } from "./acoes";
+import { aguardarPagamento, cadastrarContato, detalhesDoPaciente, editarCadastro, encaminhar, marcarNaoFechou, mudarStatus } from "./acoes";
 import { PacientesCliente } from "./PacientesCliente";
 
 // Admin: pacientes (fila docs/pacientes/P1-fila.md, T07). ?paciente=<id> abre um paciente direto (as listas
@@ -105,6 +105,7 @@ async function Conteudo({ searchParams }: Props) {
       })}
       acoes={{
         cadastrar: cadastrarContato,
+        editar: editarCadastro,
         encaminhar,
         aguardarPagamento,
         marcarNaoFechou,

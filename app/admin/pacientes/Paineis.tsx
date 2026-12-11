@@ -8,6 +8,7 @@ import {
   ABAS,
   ROTULO_MOTIVO,
   ROTULO_PROCURA,
+  formatarWhatsapp,
   profissionaisParaEncaminhar,
   type AcoesPacientes,
   type NovoContato,
@@ -26,7 +27,7 @@ import {
 } from "@/lib/pacientes/regras";
 import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 
-// Formulários da tela /admin/pacientes (fila docs/pacientes/P1-fila.md, T07): cadastrar contato,
+// Formulários da tela /admin/pacientes (fila docs/pacientes/P1-fila.md, T07): cadastrar e editar contato,
 // encaminhar, marcar como não fechou e mudar status. As escolhas são o `button-select` do Figma.
 
 const PLACEHOLDER_OBSERVACAO = "Só o prático, como horário ou forma de contato. Nada do que a pessoa contou sobre a saúde.";
@@ -51,27 +52,32 @@ function Observacao({ id, value, onChange }: { id: string; value: string; onChan
   );
 }
 
+// Com `paciente`, o mesmo formulário edita o cadastro dele.
 export function FormularioContato({
+  paciente,
   enviando,
-  onCadastrar,
+  onSalvar,
   onVoltar,
 }: {
+  paciente?: PacienteAdmin;
   enviando: boolean;
-  onCadastrar: (dados: NovoContato) => void;
+  onSalvar: (dados: NovoContato) => void;
   onVoltar: () => void;
 }) {
-  const [nome, setNome] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
+  const [nome, setNome] = useState(paciente?.nome ?? "");
+  const [whatsapp, setWhatsapp] = useState(paciente ? formatarWhatsapp(paciente.whatsapp) : "");
   const [saiuDoWhatsapp, setSaiuDoWhatsapp] = useState(false);
-  const [procura, setProcura] = useState<Procura | "">("");
-  const [observacao, setObservacao] = useState("");
+  const [procura, setProcura] = useState<Procura | "">(paciente?.procura ?? "");
+  const [observacao, setObservacao] = useState(paciente?.observacao ?? "");
+  // O cadastro novo e a edição podem estar abertos juntos: ids diferentes.
+  const id = paciente ? `admin-editar-${paciente.id}` : "admin-contato";
   const valido = normalizarWhatsapp(whatsapp) !== null;
 
   return (
     <div className="admin-painel">
-      <InputText id="admin-contato-nome" rotulo="Nome" value={nome} onChange={setNome} maxLength={120} autoComplete="off" />
+      <InputText id={`${id}-nome`} rotulo="Nome" value={nome} onChange={setNome} maxLength={120} autoComplete="off" />
       <InputText
-        id="admin-contato-whatsapp"
+        id={`${id}-whatsapp`}
         rotulo="WhatsApp com DDD"
         inputMode="tel"
         value={whatsapp}
@@ -89,15 +95,15 @@ export function FormularioContato({
           onChange={(valor) => setProcura(valor === procura ? "" : valor)}
         />
       </div>
-      <Observacao id="admin-contato-observacao" value={observacao} onChange={setObservacao} />
+      <Observacao id={`${id}-observacao`} value={observacao} onChange={setObservacao} />
       <div className="admin-botoes">
         <Button
           tamanho="small"
           carregando={enviando}
           disabled={nome.trim() === "" || !valido}
-          onClick={() => onCadastrar({ nome, whatsapp, procura: procura || null, observacao })}
+          onClick={() => onSalvar({ nome, whatsapp, procura: procura || null, observacao })}
         >
-          Cadastrar contato
+          {paciente ? "Salvar alterações" : "Cadastrar contato"}
         </Button>
         <Button tamanho="small" variante="transparent" onClick={onVoltar}>
           Voltar

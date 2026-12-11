@@ -67,6 +67,7 @@ export type NovoContato = { nome: string; whatsapp: string; procura: Procura | n
 // As Server Actions da tela (app/admin/pacientes/acoes.ts), recebidas por props.
 export type AcoesPacientes = {
   cadastrar: (dados: NovoContato) => Promise<Resultado>;
+  editar: (pacienteId: string, dados: NovoContato) => Promise<Resultado>;
   encaminhar: (pacienteId: string, profissionalId: string) => Promise<Resultado>;
   aguardarPagamento: (pacienteId: string) => Promise<Resultado>;
   marcarNaoFechou: (pacienteId: string, motivo: MotivoNaoFechou, observacao: string) => Promise<Resultado>;
@@ -105,6 +106,19 @@ export const ROTULO_PROCURA: Readonly<Record<Procura, string>> = {
   psiquiatria: "Psiquiatria",
   nao_sabe: "Ainda não sabe",
 };
+
+// Os mesmos nomes dos cards de profissional.
+const ROTULO_ESPECIALIDADE: Readonly<Record<Especialidade, string>> = {
+  psicologo: "Psicologia",
+  psiquiatra: "Psiquiatria",
+  assistente_social: "Assistência Social",
+};
+
+// Coluna "Atendimento": com profissional vale a especialidade dele; sem, o que a pessoa procura.
+export function textoDoAtendimento(especialidade: Especialidade | null, procura: Procura | null): string {
+  if (especialidade) return ROTULO_ESPECIALIDADE[especialidade];
+  return procura ? ROTULO_PROCURA[procura] : "";
+}
 
 export const ROTULO_QUEM: Readonly<Record<QuemMudou, string>> = {
   sistema: "Sistema",
@@ -293,6 +307,11 @@ export type DepsAdmin = {
   // "duplicado": o profissional já tem um paciente com esse número (índice único).
   definirProfissional: (pacienteId: string, profissionalId: string) => Promise<"ok" | "duplicado">;
   salvarObservacao: (pacienteId: string, observacao: string | null) => Promise<void>;
+  // "duplicado": o mesmo índice único de definirProfissional.
+  salvarCadastro: (
+    pacienteId: string,
+    dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string | null },
+  ) => Promise<"ok" | "duplicado">;
   mudarStatus: (mudanca: MudancaDeStatus) => Promise<void>;
 };
 
@@ -314,6 +333,19 @@ export async function cadastrarPaciente(
     // O cadastro já existe: devolver erro faria o admin tentar de novo e cair no aviso de repetido.
     console.error("[admin] histórico do cadastro não gravou:", erro instanceof Error ? erro.message : String(erro));
   }
+  return FEITO;
+}
+
+// "Editar cadastro", em qualquer status. Não muda status nem grava histórico. whatsapp já normalizado.
+export async function editarPaciente(deps: DepsAdmin, pacienteId: string, dados: NovoContato): Promise<Resultado> {
+  const paciente = await deps.buscar(pacienteId);
+  if (!paciente) return FALHOU;
+  // Só confere repetido quando o número muda: quem já tem dois cadastros continua editável.
+  if (dados.whatsapp !== paciente.whatsapp) {
+    const repetido = await deps.buscarPorWhatsapp(dados.whatsapp);
+    if (repetido) return { ok: false, repetido };
+  }
+  if ((await deps.salvarCadastro(pacienteId, { ...dados, observacao: dados.observacao || null })) === "duplicado") return FALHOU;
   return FEITO;
 }
 
@@ -456,6 +488,12 @@ export function depsDoAdmin(supabase: SupabaseClient): DepsAdmin {
     async salvarObservacao(pacienteId, observacao) {
       const { error } = await supabase.from("pacientes").update({ observacao }).eq("id", pacienteId);
       if (error) falha("salvarObservacao", error);
+    },
+    async salvarCadastro(pacienteId, { nome, whatsapp, procura, observacao }) {
+      const { error } = await supabase.from("pacientes").update({ nome, whatsapp, procura, observacao }).eq("id", pacienteId);
+      if (error?.code === "23505") return "duplicado";
+      if (error) falha("salvarCadastro", error);
+      return "ok";
     },
     async mudarStatus({ pacienteId, status, usuarioId, motivo, pausaAte }) {
       const { error } = await supabase.rpc("mudar_status_paciente", {

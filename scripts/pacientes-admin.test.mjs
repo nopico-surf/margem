@@ -20,6 +20,7 @@ import {
   aguardarPagamentoDoPaciente,
   cadastrarPaciente,
   contarPorStatus,
+  editarPaciente,
   encaminharPaciente,
   filtrarPacientes,
   formatarData,
@@ -30,6 +31,7 @@ import {
   mudarStatusDoPaciente,
   naoFechouPaciente,
   profissionaisParaEncaminhar,
+  textoDoAtendimento,
 } from "../lib/pacientes/admin.ts";
 import { MOTIVOS_NAO_FECHOU, STATUS_PACIENTE, prazoDias } from "../lib/pacientes/regras.ts";
 import { normalizarWhatsapp } from "../lib/pacientes/whatsapp.ts";
@@ -78,6 +80,10 @@ function bancoFalso() {
     },
     async salvarObservacao(pacienteId, observacao) {
       achar(pacienteId).observacao = observacao;
+    },
+    async salvarCadastro(pacienteId, dados) {
+      Object.assign(achar(pacienteId), dados);
+      return "ok";
     },
     async mudarStatus({ pacienteId, status, usuarioId, motivo, pausaAte }) {
       const p = achar(pacienteId);
@@ -138,6 +144,30 @@ test("WhatsApp repetido abre o cadastro que existe, em vez de criar outro", asyn
   assert.deepEqual(resultado, { ok: false, repetido: { id: pacientes[0].id, status: "contato" } });
   assert.equal(pacientes.length, 1);
   assert.equal(historico.length, 1);
+});
+
+test("editar salva o cadastro sem mudar status nem histórico; número de outro abre o que existe", async () => {
+  const { deps, pacientes, historico } = bancoFalso();
+  await cadastrarPaciente(deps, ADMIN, novo());
+  await cadastrarPaciente(deps, ADMIN, novo({ nome: "Outra", whatsapp: "5521911112222" }));
+  const [maria, outra] = pacientes;
+
+  assert.deepEqual(await editarPaciente(deps, maria.id, novo({ nome: "Maria Souza", procura: "psicologia" })), { ok: true });
+  assert.deepEqual([maria.nome, maria.procura, maria.observacao, maria.status], ["Maria Souza", "psicologia", null, "contato"]);
+  assert.equal(historico.length, 2);
+
+  assert.deepEqual(await editarPaciente(deps, maria.id, novo({ whatsapp: outra.whatsapp })), {
+    ok: false,
+    repetido: { id: outra.id, status: "contato" },
+  });
+  assert.equal(maria.whatsapp, WHATSAPP);
+});
+
+test("atendimento: a especialidade do profissional vence o que a pessoa procura", () => {
+  assert.equal(textoDoAtendimento("psiquiatra", "psicologia"), "Psiquiatria");
+  assert.equal(textoDoAtendimento(null, "psicologia"), "Psicologia");
+  assert.equal(textoDoAtendimento(null, "nao_sabe"), "Ainda não sabe");
+  assert.equal(textoDoAtendimento(null, null), "");
 });
 
 test("encaminhar para quem já tem o número abre o cadastro que existe", async () => {
@@ -271,7 +301,7 @@ test("toda Server Action confere o admin e nenhuma escreve status direto", () =>
   const acoes = ler("app/admin/pacientes/acoes.ts");
   assert.match(acoes, /^"use server";/);
   const exportadas = acoes.split(/^export async function /m).slice(1);
-  assert.equal(exportadas.length, 6);
+  assert.equal(exportadas.length, 7);
   for (const corpo of exportadas) assert.match(corpo, /await exigirAdmin\(\)/, corpo.slice(0, 40));
   assert.match(ler("app/admin/pacientes/page.tsx"), /await exigirAdmin\(\)/);
   const logica = ler("lib/pacientes/admin.ts");

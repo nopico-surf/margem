@@ -11,6 +11,7 @@ import {
   aguardarPagamentoDoPaciente,
   cadastrarPaciente,
   depsDoAdmin,
+  editarPaciente,
   encaminharPaciente,
   mudarStatusDoPaciente,
   naoFechouPaciente,
@@ -50,15 +51,27 @@ async function executar(admin: Admin, nome: string, acao: (deps: DepsAdmin, usua
   return resultado;
 }
 
-export async function cadastrarContato(dados: NovoContato): Promise<Resultado> {
-  const admin = await exigirAdmin();
+// Dados do formulário já limpos, ou null quando falta nome ou o número não vale.
+function contato(dados: NovoContato): NovoContato | null {
   const nome = texto(dados?.nome, 120);
   const whatsapp = normalizarWhatsapp(dados?.whatsapp);
-  if (!nome || !whatsapp) return { ok: false };
+  if (!nome || !whatsapp) return null;
   const procura = PROCURAS.find((valor) => valor === dados.procura) ?? null;
-  return executar(admin, "cadastrar", (deps, usuarioId) =>
-    cadastrarPaciente(deps, usuarioId, { nome, whatsapp, procura, observacao: texto(dados.observacao) }),
-  );
+  return { nome, whatsapp, procura, observacao: texto(dados.observacao) };
+}
+
+export async function cadastrarContato(dados: NovoContato): Promise<Resultado> {
+  const admin = await exigirAdmin();
+  const limpos = contato(dados);
+  if (!limpos) return { ok: false };
+  return executar(admin, "cadastrar", (deps, usuarioId) => cadastrarPaciente(deps, usuarioId, limpos));
+}
+
+export async function editarCadastro(pacienteId: string, dados: NovoContato): Promise<Resultado> {
+  const admin = await exigirAdmin();
+  const limpos = contato(dados);
+  if (!ehId(pacienteId) || !limpos) return { ok: false };
+  return executar(admin, "editar", (deps) => editarPaciente(deps, pacienteId, limpos));
 }
 
 export async function encaminhar(pacienteId: string, profissionalId: string): Promise<Resultado> {
