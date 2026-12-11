@@ -45,6 +45,11 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 | 2026-12-07 | 1 | N15, T03: tela "Em casa, nesta semana" do check-in e as 4 perguntas com as opções. Aguardando leitura do fundador | `lib/familia/checkin.ts` (`PERGUNTAS_CASA`), `app/familia/programa/checkin/CheckinCliente.tsx` |
 | 2026-12-07 | 1 | N15, T03: cartão "A sua segurança vem primeiro" da devolutiva do check-in, com os botões. Aguardando leitura do fundador | `lib/familia/checkin.ts` (`casaSeguranca*`), `app/familia/programa/checkin/CheckinCliente.tsx` |
 | 2026-12-07 | 1 | `[PENDÊNCIA DO FUNDADOR]` N15, T01, item 8: desbloquear os módulos em `safety_mode` só por um profissional parceiro. Esse fluxo não existe, e hoje nada desliga o `safety_mode` (nem o check-in, nem refazer o diagnóstico): os módulos 3, 4, 5, 6 e 8 e os treinos ficam fechados para sempre | `lib/familia/acesso-modulo.ts`, `app/api/familia/diagnostico/route.ts`, `app/api/familia/checkin/route.ts` |
+| 2026-12-10 | 1 | Prumo, P1: as 3 perguntas de segurança do diagnóstico (`abstinencia`, `passou_mal`, `autolesao`) | `lib/prumo/diagnostico.ts` |
+| 2026-12-10 | 1 | Prumo, P1: alertas e avisos do resultado (`ALERTA_AUTOLESAO_*`, `AVISO_*`) | `content/prumo/resultado-blocos.md` |
+| 2026-12-10 | 1 | Prumo, P1: página Precisa de ajuda agora e contatos | `app/prumo/ajuda-agora/page.tsx`, `lib/prumo/ajuda.ts` |
+| 2026-12-10 | 1 | Prumo, P1: redução de danos por substância (`RD_*`) | `content/prumo/resultado-blocos.md` |
+| 2026-12-10 | 2 | Prumo, P1: demais blocos do resultado, LP e FAQ | `content/prumo/resultado-blocos.md`, `components/prumo/LpPrumo.tsx` |
 
 ## Para a revisão clínica (psicólogos e psiquiatras da Margem)
 

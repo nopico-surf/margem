@@ -1,0 +1,42 @@
+// Contatos da página "Precisa de ajuda agora?" do Prumo (fila docs/prumo/P1-fila.md, T05).
+// As ações do CVV repetem as de CONTATOS_EMERGENCIA (components/familia/ContatosEmergencia.tsx): aquele
+// arquivo é de cliente, e a página, que é de servidor, não consegue ler a lista dele. Só o tipo vem de lá.
+import type { Contato } from "@/components/familia/ContatosEmergencia";
+
+const UNIDADES = "Ver unidades perto de mim";
+
+export const CONTATOS_PRUMO: Contato[] = [
+  {
+    numero: "192",
+    nome: "SAMU",
+    descricao: [
+      "Intoxicação, overdose ou outra emergência médica. Ligue se houver dificuldade para respirar, desmaio, convulsão, dor no peito, confusão forte ou agitação extrema.",
+      "Enquanto a ajuda não chega: não deixe a pessoa sem companhia, se houver muita sonolência deite a pessoa de lado e não dê nada para comer ou beber.",
+    ],
+    acoes: [{ kind: "phone", label: "Telefone", value: "192" }],
+  },
+  {
+    numero: "188",
+    nome: "CVV",
+    descricao: ["Para conversar quando estiver difícil, a qualquer hora e de graça. Também se você estiver pensando em se machucar."],
+    acoes: [
+      { kind: "phone", label: "Telefone", value: "188" },
+      { kind: "chat", label: "Chat", value: "https://cvv.org.br/chat/" },
+      { kind: "email", label: "E-mail", value: "https://cvv.org.br/e-mail/" },
+      { kind: "nearby", label: UNIDADES, value: "https://www.google.com/maps/search/?api=1&query=CVV" },
+      { kind: "site", label: "Site", value: "https://www.cvv.org.br/" },
+    ],
+  },
+  {
+    numero: "",
+    nome: "CAPS AD",
+    descricao: ["Serviço público do SUS para quem quer cuidar da relação com álcool e outras drogas, sem custo. Em muitas cidades, dá para chegar sem agendar."],
+    acoes: [{ kind: "nearby", label: UNIDADES, value: "https://www.google.com/maps/search/?api=1&query=CAPS%20AD" }],
+  },
+  {
+    numero: "",
+    nome: "UBS",
+    descricao: ["A unidade de saúde do seu bairro, sem custo. Dá para pedir uma consulta e, se precisar, encaminhamento."],
+    acoes: [{ kind: "nearby", label: UNIDADES, value: "https://www.google.com/maps/search/?api=1&query=UBS" }],
+  },
+];

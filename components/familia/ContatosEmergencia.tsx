@@ -14,7 +14,8 @@ import { track } from "@/lib/mixpanel";
 // esses serviços têm hoje em servicos_publicos (telefone, WhatsApp, chat, site...). O 180 não está no
 // banco: telefone e WhatsApp oficial do Ministério das Mulheres. Sem o "Saiba mais", que aqui não
 // levaria a lugar nenhum.
-type Contato = { numero: string; nome: string; descricao: string[]; acoes: AcaoContato[] };
+// `numero` vazio: serviço sem telefone próprio (CAPS AD, UBS), o título é só o nome.
+export type Contato = { numero: string; nome: string; descricao: string[]; acoes: AcaoContato[] };
 
 const telefone = (numero: string): AcaoContato => ({ kind: "phone", label: "Telefone", value: numero });
 
@@ -62,16 +63,26 @@ export const CONTATOS_EMERGENCIA: Contato[] = [
 ];
 
 // `profissionais`: lista do carrossel do fim (psicólogos e psiquiatras). Sem a lista, não aparece.
-export function ContatosEmergencia({ profissionais }: { profissionais?: ProfissionalCadastrado[] }) {
+// `contatos` e `tipoRecurso`: o Prumo usa a lista dele (lib/prumo/ajuda.ts).
+export function ContatosEmergencia({
+  profissionais,
+  contatos = CONTATOS_EMERGENCIA,
+  tipoRecurso = "emergencia_familia",
+}: {
+  profissionais?: ProfissionalCadastrado[];
+  contatos?: Contato[];
+  tipoRecurso?: string;
+}) {
   const id = useId();
   return (
     <div className="familia-contatos">
       <div className="figma-resource-list">
-        {CONTATOS_EMERGENCIA.map((contato) => {
-          const titulo = `${contato.numero} • ${contato.nome}`;
-          const { actions } = paraCardResource(contato.numero, titulo, null, contato.acoes);
+        {contatos.map((contato) => {
+          const chave = contato.numero || contato.nome;
+          const titulo = contato.numero ? `${contato.numero} • ${contato.nome}` : contato.nome;
+          const { actions } = paraCardResource(chave, titulo, null, contato.acoes);
           return (
-            <article key={contato.numero} className="figma-resource-card">
+            <article key={chave} className="figma-resource-card">
               <div className="figma-resource-heading">
                 <div>
                   <h3>{titulo}</h3>
@@ -87,7 +98,7 @@ export function ContatosEmergencia({ profissionais }: { profissionais?: Profissi
                     {...acao}
                     onClick={() =>
                       track("contato_clicado", {
-                        tipo_recurso: "emergencia_familia",
+                        tipo_recurso: tipoRecurso,
                         recurso_nome: contato.nome,
                         acao_tipo: contato.acoes[indice].kind,
                         acao_label: acao.label,

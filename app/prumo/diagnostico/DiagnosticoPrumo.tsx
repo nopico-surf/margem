@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { GlifoArrowBack } from "@/components/icons/glifos";
+import { Button } from "@/components/ui/Button";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { CardHeader } from "@/components/conversa/CardHeader";
+import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { track } from "@/lib/mixpanel";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// Diagnóstico grátis do Prumo (fila P1, T02), no mesmo jeito do Fôlego: uma pergunta por tela, barra de
+// progresso e botão voltar. Sem login: as respostas ficam só no aparelho e nada vai para o servidor.
+// Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
+export function DiagnosticoPrumo() {
+  const router = useRouter();
+  const [respostas, setRespostas] = useState<Respostas>({});
+  // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
+  const { etapa: indice, irPara, voltar, podeVoltar } = useEtapaNaUrl(0, () => null);
+  const iniciou = useRef(false);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    setRespostas(lerRespostasPrumo());
+  }, []);
+
+  // Só as perguntas que valem pra estas respostas: as de abstinência e de passar mal só entram com
+  // alguma substância marcada (apostas sozinha não conta).
+  const visiveis = perguntasVisiveis(respostas);
+  const total = visiveis.length;
+  const pergunta = visiveis[Math.min(indice, total - 1)];
+
+  function atualizar(novas: Respostas) {
+    setRespostas(novas);
+    salvarRespostasPrumo(novas);
+    if (!iniciou.current) {
+      iniciou.current = true;
+      track("prumo_diagnostico_iniciado");
+    }
+  }
+
+  function avancar(atuais: Respostas) {
+    if (indice < perguntasVisiveis(atuais).length - 1) {
+      irPara(indice + 1);
+      return;
+    }
+    track("prumo_diagnostico_concluido");
+    router.push("/prumo/resultado");
+  }
+
+  function escolher(valor: string) {
+    if (pergunta.tipo === "unica") {
+      const novas = { ...respostas, [pergunta.chave]: valor };
+      atualizar(novas);
+      avancar(novas);
+      return;
+    }
+    const atual = (respostas[pergunta.chave] as string[] | undefined) ?? [];
+    // Na ordem em que foi marcado: o primeiro é o principal.
+    const lista = atual.includes(valor) ? atual.filter((item) => item !== valor) : [...atual, valor];
+    atualizar({ ...respostas, [pergunta.chave]: lista });
+  }
+
+  const valorAtual = respostas[pergunta.chave];
+  const selecionado = (valor: string) => (Array.isArray(valorAtual) ? valorAtual.includes(valor as never) : valorAtual === valor);
+
+  return (
+    <section className="familia-pergunta">
+      <div className="familia-pergunta-topo">
+        <button
+          className="familia-voltar"
+          type="button"
+          aria-label="Voltar para a pergunta anterior"
+          onClick={() => (podeVoltar ? voltar() : router.push(HREF_LP_PRUMO))}
+        >
+          <GlifoArrowBack size={24} />
+        </button>
+        <ProgressBar atual={indice + 1} total={total} rotulo={`Pergunta ${indice + 1} de ${total}`} />
+        <span className="label-x-small familia-texto-suave">
+          {indice + 1}/{total}
+        </span>
+      </div>
+
+      <CardHeader as="h1" title={pergunta.titulo} description={pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined} />
+
+      <div className="familia-opcoes" data-tipo={pergunta.tipo} role={pergunta.tipo === "unica" ? "radiogroup" : "group"}>
+        {pergunta.opcoes.map((opcao) => (
+          <Button
+            key={opcao.valor}
+            variante={selecionado(opcao.valor) ? "primary" : "secondary"}
+            tamanho="medium"
+            // Múltipla escolha é arredondada, pra não parecer que um toque já avança.
+            redondo={pergunta.tipo === "multipla"}
+            larguraTotal
+            aria-label={opcao.rotulo}
+            onClick={() => escolher(opcao.valor)}
+          >
+            {opcao.rotulo}
+          </Button>
+        ))}
+      </div>
+      {pergunta.tipo === "multipla" && (
+        <Button tamanho="medium" larguraTotal disabled={!respondida(pergunta, respostas)} onClick={() => avancar(respostas)}>
+          Ir para a próxima pergunta
+        </Button>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,430 @@
+import type { ReactNode } from "react";
+import { CardsLp } from "@/components/bem-vindo/CardsLp";
+import { CardHomeHeader } from "@/components/app/CardHomeHeader";
+import { CardHeader } from "@/components/conversa/CardHeader";
+import { ActionRow } from "@/components/conversa/ActionRow";
+import { BlocoComImagem } from "@/components/familia/BlocoComImagem";
+import { Rastrear } from "@/components/familia/Rastrear";
+import {
+  GlifoCalendarToday,
+  GlifoCasino,
+  GlifoFactCheck,
+  GlifoForum,
+  GlifoLocalBar,
+  GlifoPsychology,
+  GlifoOfflineBolt,
+} from "@/components/icons/glifos";
+import { BotaoCanalFaq } from "@/components/prumo/BotaoCanalFaq";
+import { VagasPrumo } from "@/components/prumo/VagasPrumo";
+import { Accordion } from "@/components/ui/Accordion";
+import { Button } from "@/components/ui/Button";
+import { Marquee } from "@/components/ui/Marquee";
+import {
+  DIAS_PARA_DESISTIR,
+  MENOR_VALOR_OFERECIDO,
+  VALOR_SUGERIDO,
+  VALORES_PROGRAMA,
+  VALORES_PROGRAMA_COM_ACOMPANHAMENTO,
+} from "@/lib/familia/oferta";
+import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
+import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
+
+// Landing page do Prumo (fila P1, T07): mesma estrutura e classes da LpFolego, só no modo de vagas
+// encerradas. De servidor, usada pela /prumo, que é estática. A medição daqui é só o prumo_lp_vista e os
+// cliques do canal: os cards de caminho não levam onClick nem origem.
+
+const CTA = "Fazer o diagnóstico grátis (3 minutos)";
+const HREF_DIAGNOSTICO = "/prumo/diagnostico";
+// Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
+const COR_DO_ICONE = "var(--colors-brand-primary-700)";
+
+const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
+const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PROGRAMA_COM_ACOMPANHAMENTO.length - 1];
+
+const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: ReactNode }> = [
+  {
+    titulo: "Álcool",
+    texto: "Quando a bebida está ocupando mais espaço do que você queria.",
+    href: HREF_DIAGNOSTICO,
+    icone: <GlifoLocalBar className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+  {
+    titulo: "Outras drogas",
+    texto: "Quando o uso está pesando na saúde, no dinheiro ou nas relações.",
+    href: HREF_DIAGNOSTICO,
+    icone: <GlifoOfflineBolt className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+  {
+    titulo: "Apostas / bets",
+    texto: "Quando as bets estão pesando na vida e no dinheiro.",
+    href: HREF_DIAGNOSTICO,
+    icone: <GlifoCasino className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+];
+
+const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
+  {
+    titulo: "Diagnóstico grátis",
+    texto: "Em 3 minutos, você conta como está o uso e recebe na hora um mapa e um plano para quando a vontade apertar.",
+    icone: <GlifoFactCheck className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+  {
+    titulo: "Um passo por semana",
+    texto: "Uma leitura curta por semana, com exercícios para encaixar no dia a dia.",
+    icone: <GlifoCalendarToday className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+  {
+    titulo: "Treine antes de precisar",
+    texto: "Ensaie como dizer não e como falar do que você está vivendo, antes da hora de verdade.",
+    icone: <GlifoForum className="pathway-icon" color={COR_DO_ICONE} />,
+  },
+  {
+    titulo: "Profissionais por perto",
+    texto: "Psicólogos e psiquiatras parceiros da Margem, quando você quiser ou precisar.",
+    icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
+  },
+];
+
+const APRENDIZADOS = [
+  "Entender o que o uso resolve.",
+  "Escolher a sua meta.",
+  "Atravessar a vontade.",
+  "Dizer não sem se explicar.",
+  "Montar uma vida que valha mais.",
+];
+
+const EIXOS = [
+  {
+    titulo: "Entender o que o uso resolve",
+    texto: "Olhar para o que o uso te dá na hora e o que ele cobra depois, sem rótulo e sem julgamento.",
+  },
+  {
+    titulo: "Escolher a sua meta",
+    texto: "Diminuir, dar um tempo ou parar. Você testa o que cabe na sua vida e ajusta no caminho.",
+  },
+  {
+    titulo: "Atravessar a vontade",
+    texto: "Ter um plano pronto para os minutos em que a vontade aperta, e saber que ela passa.",
+  },
+  {
+    titulo: "Dizer não sem se explicar",
+    texto: "Recusar quando oferecem, pedir apoio a quem importa e ensaiar antes num treino de conversa.",
+  },
+  {
+    titulo: "Montar uma vida que valha mais",
+    texto: "Voltar a ter o que te faz bem, para o uso não ser a única saída do dia.",
+  },
+];
+
+// canal: link do canal do WhatsApp, que abre em aba nova e mede o clique (BotaoCanalFaq).
+type Pergunta = { pergunta: string; resposta: string; link?: { rotulo: string; href: string; canal?: boolean } };
+
+const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
+  {
+    titulo: "Sobre o Prumo",
+    perguntas: [
+      {
+        pergunta: "O que é o Prumo?",
+        resposta:
+          "É um programa de 8 semanas da Margem para quem quer mudar a relação com o álcool, outras drogas ou apostas. Uma leitura curta por semana, com ferramentas para usar no dia a dia e um treino onde você ensaia as conversas difíceis antes de ter que fazer de verdade.",
+      },
+      {
+        pergunta: "Isso é terapia?",
+        resposta:
+          "Não. É um programa de apoio e aprendizado, com coisas práticas para fazer a cada semana. Se você quiser atendimento, a Margem tem psicólogos e psiquiatras parceiros, e o programa te ajuda a chegar até eles.",
+      },
+      {
+        pergunta: "Isso funciona mesmo?",
+        resposta:
+          "O Prumo junta abordagens estudadas há décadas. A principal é a abordagem de reforço comunitário, conhecida pela sigla CRA: em vez de só tirar o uso, ela ajuda a construir uma vida em que o uso faz menos falta. A outra é a terapia cognitivo-comportamental, que ensina a lidar com a vontade, com os pensamentos e com as situações de risco.\nProgramas online com essa base também foram testados. Num estudo da Organização Mundial da Saúde no Brasil, no México, na Índia e em Belarus, com um programa online para álcool, cerca de 1 em cada 4 pessoas que fizeram e responderam ao acompanhamento saiu do padrão de risco em 6 meses, o dobro do grupo que não fez.\nMuita gente parou no meio, e com material sem acompanhamento os resultados costumam ser menores. Por isso a gente recomenda combinar o programa com um profissional.",
+      },
+      {
+        pergunta: "Preciso parar de vez?",
+        resposta:
+          "Não. Diminuir, dar um tempo ou parar são caminhos válidos, e você pode mudar de meta no meio do caminho. Em algumas situações, como beber todos os dias ou usar calmantes há muito tempo, a meta precisa de um médico junto, e o diagnóstico avisa quando for o caso.",
+      },
+      {
+        pergunta: "O que eu consigo ver antes de pagar?",
+        resposta:
+          "O diagnóstico, o resultado inteiro com o mapa do seu uso, o seu plano para quando a vontade apertar e os cuidados para usar com menos risco. A página de ajuda, com os telefones de emergência, é aberta para qualquer pessoa, sempre.",
+      },
+      {
+        pergunta: "Eu não tenho tempo. Dá para fazer?",
+        resposta:
+          "Dá. Cada semana tem uma leitura de 5 a 7 minutos e alguns exercícios para encaixar no dia a dia. Você faz no seu ritmo, pelo celular.",
+      },
+      {
+        pergunta: "Já existe grupo de apoio de graça. Por que fazer o Prumo?",
+        resposta:
+          "Grupos de apoio ajudam muita gente, e o próprio programa indica onde encontrar. A diferença é que aqui o foco é prático e montado para a sua situação: o seu padrão, o seu plano e o que fazer na hora. Dá para fazer os dois.",
+      },
+      {
+        pergunta: "O que acontece depois das 8 semanas?",
+        resposta:
+          "O conteúdo continua disponível para você rever quando precisar, sem prazo. Os profissionais parceiros continuam por perto.",
+      },
+    ],
+  },
+  {
+    titulo: "Sobre o seu uso",
+    perguntas: [
+      {
+        pergunta: "Eu não sei se tenho um problema. Serve para mim?",
+        resposta:
+          "Serve. Você não precisa se encaixar em rótulo nenhum para começar. O primeiro módulo é justamente sobre olhar o que o uso te dá e o que ele cobra, e decidir se quer mudar alguma coisa.",
+      },
+      {
+        pergunta: "Uso todo dia. Posso começar por conta própria?",
+        resposta:
+          "Pode começar o programa, sim. Só não pare de uma vez se você bebe todos os dias ou usa calmantes ou remédios para dor há um tempo: parar de repente pode ser perigoso. Nesse caso, o primeiro passo é falar com um médico, e o diagnóstico já mostra isso.",
+      },
+      {
+        pergunta: "Já tentei parar e voltei. Tem jeito?",
+        resposta:
+          "Tem. Voltar a usar depois de um tempo é comum e não apaga o que você conseguiu. O programa trabalha o que fazer quando isso acontece, sem culpa, e como retomar mais rápido.",
+      },
+      {
+        pergunta: "Já faço tratamento. Faz sentido?",
+        resposta:
+          "Faz. O Prumo pode somar ao que você já faz com o seu profissional ou serviço de saúde, com ferramentas para usar entre uma consulta e outra. Se quiser, mostre o programa para quem te acompanha.",
+      },
+      {
+        pergunta: "Funciona para apostas?",
+        resposta:
+          "Sim. O programa tem conteúdo específico para apostas, inclusive sobre proteger o seu dinheiro. As abordagens do Prumo foram mais estudadas em álcool e outras drogas do que em apostas, e em apostas o apoio de um profissional faz ainda mais diferença.",
+      },
+      {
+        pergunta: "Tenho menos de 18 anos. Posso fazer?",
+        resposta:
+          "Pode fazer o diagnóstico. Se puder, converse com um adulto de confiança. A UBS e o CAPS da sua cidade também atendem adolescentes, sem custo.",
+      },
+    ],
+  },
+  {
+    titulo: "Treino de conversa e profissionais",
+    perguntas: [
+      {
+        pergunta: "Como funciona o treino de conversa?",
+        resposta:
+          "Você conversa por texto com um personagem que oferece bebida ou droga, ou que puxa o assunto do seu uso, e treina como responder. No fim, recebe um retorno sobre o que funcionou e o que tentar da próxima vez. É um treino: não é uma pessoa real e não é um profissional.",
+      },
+      {
+        pergunta: "Tem inteligência artificial no Prumo?",
+        resposta:
+          "Só no treino de conversa. Ela segue regras para não sair do método, sem dar diagnóstico nem orientação médica. O resto do programa é conteúdo fixo, igual para todo mundo na mesma situação.",
+      },
+      {
+        pergunta: "Como falo com um profissional?",
+        resposta:
+          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala com quem escolher pelo WhatsApp, para combinar o atendimento.\nAs sessões são pagas direto ao profissional, no valor social que você escolher dentro da faixa de cada um. A exceção é a primeira sessão do Prumo com acompanhamento, que entra no mesmo Pix do programa.",
+      },
+    ],
+  },
+  {
+    titulo: "Preço e pagamento",
+    perguntas: [
+      {
+        pergunta: "Quando abrem novas vagas?",
+        resposta:
+          "Ainda não tem data. O aviso sai no canal do Prumo no WhatsApp.\nEnquanto isso, o diagnóstico, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.",
+        link: { rotulo: "Seguir o canal no WhatsApp", href: URL_CANAL_WHATSAPP_PRUMO, canal: true },
+      },
+      {
+        pergunta: "Quanto custa?",
+        resposta: `Você escolhe quanto pagar, entre R$ ${MENOR_VALOR_OFERECIDO} e R$ ${MAXIMO}, em pagamento único no Pix. O valor sugerido é R$ ${VALOR_SUGERIDO}, e o conteúdo é o mesmo em qualquer valor.`,
+      },
+      {
+        pergunta: "O que é o Prumo com acompanhamento?",
+        resposta: `É o programa com a primeira sessão com um psicólogo parceiro já incluída. Levando a sessão, o programa fica 20% mais barato em qualquer valor, de R$ ${MENOR_VALOR_OFERECIDO} a R$ ${MAXIMO_COM_ACOMPANHAMENTO}, e você escolhe quanto paga pela sessão, dentro da faixa social dos psicólogos.\nO total aparece somado antes de pagar, num Pix só.`,
+      },
+      {
+        pergunta: "E se eu me arrepender?",
+        resposta: `Você tem ${DIAS_PARA_DESISTIR} dias para pedir o seu dinheiro de volta, num toque, sem precisar explicar por quê.`,
+      },
+    ],
+  },
+  {
+    titulo: "Privacidade e segurança",
+    perguntas: [
+      {
+        pergunta: "Alguém vai ver isso no meu celular?",
+        resposta:
+          "O programa se chama Prumo justamente para não denunciar o assunto na tela. O botão \"Sair rápido\", no topo, troca a página por um site comum na hora. E você pode apagar as respostas do diagnóstico deste aparelho quando quiser, no fim do resultado.",
+      },
+      {
+        pergunta: "O que vocês fazem com as minhas respostas?",
+        resposta:
+          "No diagnóstico grátis, as respostas ficam só no seu aparelho e não vão para a Margem. A Margem mede só como o site é usado, sem guardar o que você respondeu. Quando o programa abrir, o acesso vai ser por login, e você vai poder apagar tudo o que guardar lá quando quiser.",
+      },
+      {
+        pergunta: "Se eu contar que uso, alguém vai ser avisado?",
+        resposta:
+          "Não. A Margem não avisa ninguém: nem família, nem polícia, nem serviço de saúde. As respostas do diagnóstico ficam só no seu aparelho.",
+      },
+      {
+        pergunta: "E se eu estiver mal agora?",
+        resposta:
+          "Se você estiver passando mal ou pensando em se machucar, peça ajuda agora: ligue 192 para emergência médica ou 188 para conversar, a qualquer hora.",
+        link: { rotulo: "Ver o que fazer agora", href: "/prumo/ajuda-agora" },
+      },
+    ],
+  },
+];
+
+export function LpPrumo() {
+  // Repetido no fim dos blocos, só no desktop (no celular o botão já fica fixo no rodapé).
+  const ctaDoBloco = (
+    <div className="familia-lp-cta-bloco">
+      <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
+        {CTA}
+      </Button>
+    </div>
+  );
+  return (
+    <div className="familia-lp">
+      <Rastrear evento="prumo_lp_vista" />
+
+      <BlocoComImagem variante="topo">
+        <p className="text-small-regular familia-lp-rotulo">Prumo · um programa da Margem</p>
+        <h1 className="familia-lp-titulo-topo">Diminuir, dar um tempo ou parar: quem decide o caminho é você.</h1>
+        <p className="text-medium-regular">{DESCRICAO_PRUMO}</p>
+        <div className="familia-lp-cta-topo">
+          <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
+            {CTA}
+          </Button>
+        </div>
+      </BlocoComImagem>
+
+      <section className="familia-lp-secao">
+        <h2 className="home-secao-titulo">O que você quer cuidar hoje?</h2>
+        <ActionRow className="pathway-list">
+          {CAMINHOS.map((caminho) => (
+            <CardHomeHeader
+              key={caminho.titulo}
+              titulo={caminho.titulo}
+              descricao={caminho.texto}
+              icone={caminho.icone}
+              href={caminho.href}
+              acao="Começar o diagnóstico grátis"
+            />
+          ))}
+        </ActionRow>
+      </section>
+
+      <section className="familia-lp-faixa-verde">
+        <div className="familia-lp-secao">
+          <h2 className="home-secao-titulo">Como funciona</h2>
+          <ActionRow className="pathway-list">
+            {PASSOS.map((passo) => (
+              <CardHomeHeader key={passo.titulo} titulo={passo.titulo} descricao={passo.texto} icone={passo.icone} acao={null} />
+            ))}
+          </ActionRow>
+          {ctaDoBloco}
+        </div>
+      </section>
+
+      <section className="familia-lp-aprender">
+        <Marquee frases={APRENDIZADOS} />
+        <div className="familia-lp-secao">
+          <h2 className="home-secao-titulo">O que você vai aprender</h2>
+          <div className="familia-lp-grade familia-lp-grade-eixos">
+            {EIXOS.map((eixo) => (
+              <CardsLp key={eixo.titulo} icone={null} titulo={eixo.titulo} texto={eixo.texto} />
+            ))}
+          </div>
+          {ctaDoBloco}
+        </div>
+      </section>
+
+      {/* Amostra do conteúdo. Sem botão e sem ícone. */}
+      <section className="familia-lp-secao">
+        <h2 className="home-secao-titulo">O que você vai aprender, na prática</h2>
+        <p className="text-medium-regular">O que costuma passar pela cabeça:</p>
+        <p className="text-large familia-lp-amostra-frase">&ldquo;Já usei um pouco mesmo, agora tanto faz. Estraguei tudo.&rdquo;</p>
+        <p className="text-medium-regular">O que você vai aprender a pensar:</p>
+        <p className="text-large familia-lp-amostra-frase familia-lp-amostra-frase-destaque">
+          &ldquo;Usei mais do que queria hoje. Eu paro aqui, e amanhã volto ao meu combinado.&rdquo;
+        </p>
+        <p className="text-medium-regular">
+          O segundo pensamento não é mais bonito. Ele é mais útil: separa uma escorregada de uma derrota e devolve a você o próximo passo.
+        </p>
+        <p className="text-medium-regular">São 8 semanas disso, com o seu jeito de usar e a sua rotina.</p>
+      </section>
+
+      <section className="familia-lp-secao familia-lp-grade familia-lp-grade-2">
+        <BlocoComImagem variante="bloco">
+          <CardHeader
+            title="Sem julgamento"
+            description="Aqui não tem rótulo nem julgamento. Diminuir, dar um tempo ou parar: quem escolhe o caminho é você."
+          />
+        </BlocoComImagem>
+        <BlocoComImagem variante="bloco">
+          <CardHeader
+            title="Sua privacidade"
+            description="Ninguém precisa saber que você está aqui. As respostas do diagnóstico ficam só no seu aparelho, e você apaga quando quiser."
+          />
+        </BlocoComImagem>
+        {ctaDoBloco}
+      </section>
+
+      <section className="familia-lp-secao">
+        <div className="familia-lp-modulos-cabecalho">
+          <h2 className="home-secao-titulo">{`Os ${MODULOS_PRUMO.length} módulos`}</h2>
+          <p className="text-medium-regular">Um módulo por semana, com uma leitura curta e exercícios para encaixar no dia a dia.</p>
+        </div>
+        <div className="familia-lp-grade familia-lp-grade-4 familia-lp-grade-eixos">
+          {MODULOS_PRUMO.map((modulo) => (
+            <CardsLp
+              key={modulo.numero}
+              icone={<span className="label-small-medium familia-texto-suave">Módulo {modulo.numero}</span>}
+              titulo={modulo.titulo}
+              texto={modulo.descricao}
+            />
+          ))}
+        </div>
+        {ctaDoBloco}
+      </section>
+
+      <section className="familia-lp-secao">
+        <VagasPrumo variante="lp" />
+      </section>
+
+      <section className="familia-lp-secao">
+        <h2 className="home-secao-titulo">Perguntas frequentes</h2>
+        {GRUPOS_FAQ.map((grupo) => (
+          <div key={grupo.titulo} className="familia-lp-faq">
+            <h3 className="header-small familia-lp-faq-subtitulo">{grupo.titulo}</h3>
+            {grupo.perguntas.map((item) => (
+              <Accordion key={item.pergunta} titulo={item.pergunta}>
+                {item.resposta.split("\n").map((paragrafo) => (
+                  <p key={paragrafo} className="text-medium-regular">
+                    {paragrafo}
+                  </p>
+                ))}
+                {/* Sem o link do canal ainda, a linha do botão não aparece. */}
+                {item.link?.href && (
+                  <div className="familia-exercicio-acoes">
+                    {item.link.canal ? (
+                      <BotaoCanalFaq href={item.link.href}>{item.link.rotulo}</BotaoCanalFaq>
+                    ) : (
+                      <Button variante="transparent" tamanho="small" href={item.link.href}>
+                        {item.link.rotulo}
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </Accordion>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      {/* Fixo no rodapé no celular; no desktop fica aqui, no fim. */}
+      <div className="familia-lp-cta-barra">
+        <Button tamanho="medium" larguraTotal href={HREF_DIAGNOSTICO}>
+          {CTA}
+        </Button>
+      </div>
+    </div>
+  );
+}

@@ -4,7 +4,7 @@
 import mixpanel from "mixpanel-browser/src/loaders/loader-module-core";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import { HOST_LOCAL } from "@/lib/host-local";
-import { ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
+import { ROTA_COM_RESPOSTAS, ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
 
 type Propriedades = Record<string, string | number | boolean | null | string[]>;
 
@@ -82,6 +82,8 @@ function iniciar() {
 }
 
 export function track(evento: string, propriedades?: Propriedades) {
+  // Nas telas com respostas do Prumo, só os eventos dele: um clique no psiquiatra diria qual aviso apareceu.
+  if (typeof window !== "undefined" && ROTA_COM_RESPOSTAS.test(window.location.pathname) && !evento.startsWith("prumo_")) return;
   if (!iniciar()) return;
   mixpanel.track(evento, propriedades);
 }
