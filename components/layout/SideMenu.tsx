@@ -21,12 +21,14 @@ type SideMenuProps = {
   soContatos?: boolean;
   // Só os links "Pacientes" e "Painel", nas telas do admin. Sem título de grupo e sem contatos.
   admin?: boolean;
+  // Quando vem, o menu termina com "Sair" (áreas do admin e do profissional).
+  onSair?: () => void;
 };
 
 // A saída tem animação, então o painel continua montado por mais 350ms depois de fechar.
 const DURACAO_FECHAMENTO = 350;
 
-export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSelecionarRede, soContatos = false, admin = false }: SideMenuProps) {
+export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSelecionarRede, soContatos = false, admin = false, onSair }: SideMenuProps) {
   const router = useRouter();
   const [mounted, setMounted] = useState(open);
   const [isClosing, setIsClosing] = useState(false);
@@ -138,6 +140,8 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
 
   if (!mounted) return null;
 
+  const botaoSair = onSair && <button type="button" onClick={onSair}>Sair</button>;
+
   return (
     <div
       className={`side-menu ${isClosing ? "side-menu--closing" : "side-menu--open"}`}
@@ -152,6 +156,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
           <div className="side-menu-professionals">
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/pacientes")}>Pacientes</button>
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/painel")}>Painel</button>
+            {botaoSair}
           </div>
         ) : (
           <>
@@ -179,6 +184,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
             <MenuContatos comGrupo={!soContatos} />
           </>
         )}
+        {!admin && onSair && <div className="side-menu-professionals">{botaoSair}</div>}
       </aside>
     </div>
   );

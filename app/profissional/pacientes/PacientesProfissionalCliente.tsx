@@ -190,13 +190,8 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
       <Header
         onOpenMenu={() => setMenuAberto(true)}
         mostrarProfissionais={false}
-        antesDoMenu={
-          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
-            Sair
-          </Button>
-        }
       />
-      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/profissional/pacientes" soContatos />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/profissional/pacientes" soContatos onSair={() => void sair()} />
 
       <ContainerConteudo id="profissional-pacientes">
         <CardHeader as="h1" title={TITULO} />

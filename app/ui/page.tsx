@@ -36,7 +36,7 @@ import { BlocoComImagem } from "@/components/familia/BlocoComImagem";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { DiasDaMetaGaleria, EscalaNotaGaleria } from "./EscalaGaleria";
-import { HeaderSairGaleria } from "./HeaderSairGaleria";
+import { MenuSairGaleria } from "./MenuSairGaleria";
 import { Accordion } from "@/components/ui/Accordion";
 import { Marquee } from "@/components/ui/Marquee";
 import { SecaoComoFunciona } from "@/components/profissionais/SecaoComoFunciona";
@@ -574,7 +574,7 @@ export default async function GaleriaDeComponentes() {
           <AudioPlayer src="/mochila/musica/arrasta.mp3" rotulo="Prefere ouvir? 6 min" chave="galeria-audio" />
           <AvisoIA>Isto é um treino com IA. A IA pode cometer erros, não é a pessoa que você ama e não substitui um profissional.</AvisoIA>
           <SairRapido atalho={false} />
-          <HeaderSairGaleria />
+          <MenuSairGaleria />
           <Accordion titulo="Accordion fechado">
             <p className="text-medium-regular">Conteúdo da resposta.</p>
           </Accordion>

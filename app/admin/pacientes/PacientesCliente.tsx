@@ -126,13 +126,8 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
       <Header
         onOpenMenu={() => setMenuAberto(true)}
         mostrarProfissionais={false}
-        antesDoMenu={
-          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
-            Sair
-          </Button>
-        }
       />
-      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/pacientes" admin />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/pacientes" admin onSair={() => void sair()} />
 
       <ContainerConteudo id="admin-pacientes">
         <div className="admin-topo">

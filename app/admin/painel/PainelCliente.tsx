@@ -51,13 +51,8 @@ export function PainelCliente({ hoje, mesInicial, ...dados }: Props) {
       <Header
         onOpenMenu={() => setMenuAberto(true)}
         mostrarProfissionais={false}
-        antesDoMenu={
-          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
-            Sair
-          </Button>
-        }
       />
-      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/painel" admin />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/painel" admin onSair={() => void sair()} />
 
       <ContainerConteudo id="admin-painel">
         <CardHeader as="h1" title="Painel do mês" />
