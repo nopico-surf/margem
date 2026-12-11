@@ -31,7 +31,7 @@ type HeaderProps = {
   // Sem o menu (Figma: telas do Pix e do código vencido, 1537:36169 e 1542:40036). Sozinho, fica só o logo.
   semMenu?: boolean;
   // Botão ao lado do menu (a Mochila põe o de som aqui), ou ao lado do X quando ele vem. Com semMenu,
-  // fica sozinho à direita ("Sair" do admin).
+  // fica sozinho à direita.
   antesDoMenu?: React.ReactNode;
 };
 

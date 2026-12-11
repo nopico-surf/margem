@@ -7,6 +7,7 @@ import { especialidadeLabel } from "@/components/conversa/CardProfissionaisCompl
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { FiltroEspecialidade } from "@/components/conversa/FiltroEspecialidade";
 import { Header } from "@/components/layout/Header";
+import { SideMenu } from "@/components/layout/SideMenu";
 import { Button } from "@/components/ui/Button";
 import type { Especialidade } from "@/lib/consulta/valores";
 import { ROTULO_MOTIVO, formatarValor } from "@/lib/pacientes/admin";
@@ -31,6 +32,7 @@ export function PainelCliente({ hoje, mesInicial, ...dados }: Props) {
   const [mes, setMes] = useState(mesInicial ?? hoje.slice(0, 7));
   const [profissionalId, setProfissionalId] = useState("");
   const [especialidade, setEspecialidade] = useState<Especialidade | "">("");
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const { numeros, porProfissional, esfriou, conferir } = montarPainel(dados, { mes, profissionalId, especialidade }, hoje);
   const mesAtual = numeros.ativosAgora !== null;
@@ -47,14 +49,15 @@ export function PainelCliente({ hoje, mesInicial, ...dados }: Props) {
   return (
     <main className="figma-result-page admin-pagina">
       <Header
-        onOpenMenu={() => {}}
-        semMenu
+        onOpenMenu={() => setMenuAberto(true)}
+        mostrarProfissionais={false}
         antesDoMenu={
           <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
             Sair
           </Button>
         }
       />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/painel" admin />
 
       <ContainerConteudo id="admin-painel">
         <CardHeader as="h1" title="Painel do mês" />

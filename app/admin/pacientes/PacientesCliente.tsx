@@ -7,6 +7,7 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { FiltroEspecialidade } from "@/components/conversa/FiltroEspecialidade";
 import { IconeAbreFecha, IconeAgendarWhatsapp } from "@/components/icons";
 import { Header } from "@/components/layout/Header";
+import { SideMenu } from "@/components/layout/SideMenu";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
@@ -69,6 +70,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
   const [cadastrando, setCadastrando] = useState(false);
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const filtrados = filtrarPacientes(pacientes, busca, profissionalId);
   const contagem = contarPorStatus(filtrados);
@@ -122,14 +124,15 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
   return (
     <main className="figma-result-page admin-pagina">
       <Header
-        onOpenMenu={() => {}}
-        semMenu
+        onOpenMenu={() => setMenuAberto(true)}
+        mostrarProfissionais={false}
         antesDoMenu={
           <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
             Sair
           </Button>
         }
       />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/pacientes" admin />
 
       <ContainerConteudo id="admin-pacientes">
         <div className="admin-topo">
