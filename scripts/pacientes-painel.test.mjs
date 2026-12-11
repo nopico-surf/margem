@@ -143,6 +143,13 @@ test("filtro de profissional vale para os números e para a tabela", () => {
   assert.deepEqual(painel.porProfissional.map((linha) => linha.id), [BIA.id]);
 });
 
+test("Pacientes por profissional conta todos, menos Não fechou, em qualquer mês", () => {
+  for (const mes of ["2026-12", "2026-11"]) {
+    const linhas = montarPainel(EXEMPLO, { ...SEM_FILTRO, mes }, HOJE).porProfissional;
+    assert.deepEqual(linhas.map((linha) => [linha.id, linha.pacientes]), [[ANA.id, 2], [BIA.id, 1]]);
+  }
+});
+
 test("filtro de especialidade vale para os números e para a tabela", () => {
   const painel = montarPainel(EXEMPLO, { ...SEM_FILTRO, especialidade: "psiquiatra" }, HOJE);
   const n = painel.numeros;

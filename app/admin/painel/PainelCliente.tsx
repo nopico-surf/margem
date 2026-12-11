@@ -139,6 +139,7 @@ function TabelaPorProfissional({ linhas, mesAtual }: { linhas: LinhaProfissional
       <thead>
         <tr>
           <th scope="col">Profissional</th>
+          <th scope="col">Pacientes</th>
           {mesAtual && <th scope="col">Ativos agora</th>}
           <th scope="col">Novos contatos</th>
           <th scope="col">Fecharam</th>
@@ -151,6 +152,10 @@ function TabelaPorProfissional({ linhas, mesAtual }: { linhas: LinhaProfissional
         <tbody key={linha.id}>
           <tr>
             <td className="admin-nome">{linha.nome}</td>
+            <td>
+              <span className="admin-rotulo">Pacientes</span>
+              {linha.pacientes}
+            </td>
             {mesAtual && (
               <td>
                 <span className="admin-rotulo">Ativos agora</span>

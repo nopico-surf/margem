@@ -73,7 +73,8 @@ export type NumerosDoMes = {
   taxaCentavos: number;
 };
 
-export type LinhaProfissional = NumerosDoMes & { id: string; nome: string };
+// pacientes: todos os ligados ao profissional hoje, menos os de "Não fechou". Não depende do mês.
+export type LinhaProfissional = NumerosDoMes & { id: string; nome: string; pacientes: number };
 
 export type Painel = {
   numeros: NumerosDoMes;
@@ -186,7 +187,8 @@ export function montarPainel(dados: DadosPainel, filtros: FiltrosPainel, hoje: s
     if (dele.length === 0 && pagos.length === 0) return [];
     const idsDele = new Set(dele.map((paciente) => paciente.id));
     const recorte = { pacientes: dele, mudancas: mudancas.filter((mudanca) => idsDele.has(mudanca.pacienteId)), pagamentos: pagos };
-    return [{ id, nome, ...contar(recorte, mes, mesAtual) }];
+    const total = dele.filter((paciente) => paciente.status !== "nao_fechou").length;
+    return [{ id, nome, pacientes: total, ...contar(recorte, mes, mesAtual) }];
   });
 
   const linha = ({ id, nome }: PacientePainel) => ({ id, nome });
