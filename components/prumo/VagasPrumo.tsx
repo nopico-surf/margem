@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, type ReactNode } from "react";
+import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { ComoFuncionaOValor } from "@/components/familia/ComoFuncionaOValor";
 import { GlifoCheckCircle, GlifoWhatsapp } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
@@ -23,11 +25,13 @@ type VagasPrumoProps = {
   modulos?: string[];
   // Resultado com alerta ou aviso de segurança: acrescenta a frase sobre ter um profissional junto.
   seguranca?: boolean;
+  // Lista do carrossel de psicólogos e psiquiatras (só no resultado com segurança).
+  profissionais?: ProfissionalCadastrado[];
 };
 
 const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 
-export function VagasPrumo({ variante, modulos = [], seguranca = false }: VagasPrumoProps) {
+export function VagasPrumo({ variante, modulos = [], seguranca = false, profissionais }: VagasPrumoProps) {
   const idTitulo = useId();
 
   useEffect(() => {
@@ -49,12 +53,12 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false }: VagasP
               Na sua situação, ter um profissional junto faz ainda mais diferença. Dá para falar com os psicólogos e psiquiatras parceiros da Margem agora,
               sem esperar o programa.
             </p>
-            <Button variante="secondary" tamanho="medium" larguraTotal href="/profissionais">
-              Ver psicólogo parceiro
-            </Button>
           </>
         )}
       </div>
+      {variante === "resultado" && profissionais && (
+        <CardProfissionais profissionais={profissionais} variante="home" id={`prumo-profissionais-vagas${idTitulo}`} origem="prumo-vagas" />
+      )}
       <div className="vagas-encerradas-acoes">
         <Button
           tamanho="medium"

@@ -64,11 +64,11 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
             <div className="familia-acoes">
               <ActionButton label="Ligar para o 188" icon="phone" href="tel:188" />
               <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />
-              <Button variante="secondary" tamanho="small" href="/profissionais">
-                Ver psicólogo parceiro
-              </Button>
             </div>
           </div>
+          {profissionais && (
+            <CardProfissionais profissionais={profissionais} variante="home" id="prumo-profissionais-alerta" origem="prumo-resultado" />
+          )}
         </section>
       )}
 
@@ -181,6 +181,7 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
           variante="resultado"
           modulos={MODULOS_PRUMO.map((modulo) => modulo.titulo)}
           seguranca={Boolean(alertaAutolesao) || avisos.length > 0}
+          profissionais={profissionais}
         />
       </section>
 
