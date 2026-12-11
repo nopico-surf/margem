@@ -62,3 +62,11 @@ export async function exigirProfissional() {
   if (!sessao.profissionalId) redirect(ACESSO_NEGADO);
   return { ...sessao, profissionalId: sessao.profissionalId };
 }
+
+// Encerra a sessão só neste aparelho (apaga os cookies da área) e volta para a tela de entrar. Só em
+// Server Function ou route handler, onde a gravação de cookie vale.
+export async function sairDaArea(area: Area): Promise<never> {
+  const sessao = await clienteDaPagina(area);
+  await sessao?.auth.signOut({ scope: "local" });
+  redirect(ENTRADA[area]);
+}

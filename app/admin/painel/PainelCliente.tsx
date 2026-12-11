@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import type { Especialidade } from "@/lib/consulta/valores";
 import { ROTULO_MOTIVO, formatarValor } from "@/lib/pacientes/admin";
 import { mesesDoPainel, montarPainel, rotuloDoMes, type DadosPainel, type LinhaProfissional } from "@/lib/pacientes/painel";
+import { sair } from "../sair";
 import "../pacientes/pacientes.css";
 import "./painel.css";
 
@@ -45,7 +46,15 @@ export function PainelCliente({ hoje, mesInicial, ...dados }: Props) {
 
   return (
     <main className="figma-result-page admin-pagina">
-      <Header onOpenMenu={() => {}} semMenu />
+      <Header
+        onOpenMenu={() => {}}
+        semMenu
+        antesDoMenu={
+          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
+            Sair
+          </Button>
+        }
+      />
 
       <ContainerConteudo id="admin-painel">
         <CardHeader as="h1" title="Painel do mês" />

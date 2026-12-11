@@ -38,6 +38,7 @@ import {
   type PagamentoDoProfissional,
 } from "@/lib/pacientes/profissional";
 import { CamposDoCadastro, extrasDoRascunho, rascunhoDosExtras } from "../../admin/pacientes/Paineis";
+import { sair } from "../sair";
 import "./pacientes.css";
 
 // Tela /profissional/pacientes (fila docs/pacientes/P1-fila.md, T09). Tudo chega por props (dados e ações),
@@ -186,7 +187,15 @@ export function PacientesProfissionalCliente({ pacientes, pagamentos, link, praz
 
   return (
     <main className="figma-result-page plano-pagina prof-pagina">
-      <Header onOpenMenu={() => setMenuAberto(true)} mostrarProfissionais={false} />
+      <Header
+        onOpenMenu={() => setMenuAberto(true)}
+        mostrarProfissionais={false}
+        antesDoMenu={
+          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
+            Sair
+          </Button>
+        }
+      />
       <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/profissional/pacientes" soContatos />
 
       <ContainerConteudo id="profissional-pacientes">

@@ -44,6 +44,7 @@ import {
 } from "@/lib/pacientes/admin";
 import type { StatusPaciente } from "@/lib/pacientes/regras";
 import { FormularioContato, PainelAcao, type TipoPainel } from "./Paineis";
+import { sair } from "../sair";
 import "./pacientes.css";
 
 // Tela /admin/pacientes (fila docs/pacientes/P1-fila.md, T07). Tudo chega por props (dados e ações), pra a
@@ -120,7 +121,15 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
 
   return (
     <main className="figma-result-page admin-pagina">
-      <Header onOpenMenu={() => {}} semMenu />
+      <Header
+        onOpenMenu={() => {}}
+        semMenu
+        antesDoMenu={
+          <Button variante="transparent" tamanho="x-small" semPadding onClick={() => void sair()}>
+            Sair
+          </Button>
+        }
+      />
 
       <ContainerConteudo id="admin-pacientes">
         <div className="admin-topo">
