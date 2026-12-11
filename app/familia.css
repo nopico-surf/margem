@@ -236,7 +236,8 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
 
   .familia .familia-opcoes .btn[data-largura="total"],
   .familia .familia-chips .btn[data-largura="total"],
-  .familia .familia-login-botoes .btn[data-largura="total"] {
+  .familia .familia-login-botoes .btn[data-largura="total"],
+  .familia .familia-login-formulario .btn[data-largura="total"] {
     width: 100%;
     align-self: stretch;
   }
