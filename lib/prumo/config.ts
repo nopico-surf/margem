@@ -4,13 +4,12 @@
 // Nome provisório. Trocar aqui e na pasta app/prumo [PENDÊNCIA DO FUNDADOR].
 export const NOME_PRUMO = "Prumo";
 
-// Desligada: em produção, toda rota /prumo dá 404. No localhost e nos previews da Vercel abre normal.
-// Ligar só depois de criar o canal do WhatsApp e colar o link abaixo (fila P1, T08 e T09).
-export const PRUMO_NO_AR = false;
+// Ligada em 11/12/2026. Desligada, toda rota /prumo dá 404 em produção (no localhost e nos previews abre normal).
+export const PRUMO_NO_AR = true;
 
-// Canal do WhatsApp do Prumo, não grupo: no canal, o número de quem segue não aparece para as outras
-// pessoas. Vazio até o fundador criar o canal [CONFIGURAÇÃO EXTERNA].
-export const URL_CANAL_WHATSAPP_PRUMO = "";
+// Grupo do WhatsApp do Prumo (decisão do fundador em 11/12/2026, no lugar do canal da fila). Em grupo, quem
+// entra vê o número das outras pessoas: por isso nenhuma tela promete sigilo do número.
+export const URL_CANAL_WHATSAPP_PRUMO = "https://chat.whatsapp.com/DmU0NSD4D7B2WLvo6A0dyK";
 
 if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
   throw new Error("PRUMO_NO_AR ligado sem URL_CANAL_WHATSAPP_PRUMO: cole o link do canal antes de ligar.");

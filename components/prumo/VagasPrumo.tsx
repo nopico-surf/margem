@@ -41,7 +41,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false }: VagasP
       <div className="vagas-encerradas-chamada">
         <h3 className="header-large">Vagas encerradas</h3>
         <p className="text-large vagas-encerradas-texto">
-          Siga o canal do Prumo no WhatsApp para saber quando vamos liberar novas vagas. No canal, o seu número não aparece para as outras pessoas.
+          Entre no grupo do Prumo no WhatsApp para saber quando vamos liberar novas vagas.
         </p>
         {variante === "resultado" && seguranca && (
           <>
@@ -65,7 +65,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false }: VagasP
           onClick={() => clicarCanalPrumo(variante)}
         >
           <GlifoWhatsapp size={20} />
-          Seguir o canal no WhatsApp
+          Entrar no grupo do WhatsApp
         </Button>
         {secundario}
       </div>

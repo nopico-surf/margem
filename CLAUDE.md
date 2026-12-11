@@ -45,7 +45,7 @@ proxy.ts                        manda "/" pra /inicio no servidor, sem piscar
                               1. Em Acionadores, criar um "Evento personalizado" com nome do evento folego_grupo_whatsapp.
                               2. Criar uma tag do Meta Pixel (ou do Google Ads) do tipo "Lead" disparada por esse acionador. Não mandar parâmetro nenhum junto.
                               3. Publicar e testar no modo de visualização do GTM tocando no botão do grupo em /familia/vagas.
-  /prumo                      programa de 8 semanas para quem usa (desenho em docs/prumo/prumo-desenho.md, fila docs/prumo/P1-fila.md). Fora do ar até PRUMO_NO_AR (lib/prumo/config.ts); fora de produção abre normal. Na validação, sem login: as respostas ficam no localStorage e nenhuma resposta vai para o Mixpanel. No diagnóstico e no resultado o GTM não carrega (nem Clarity, nem pixel) e o Mixpanel só recebe os eventos `prumo_`.
+  /prumo                      programa de 8 semanas para quem usa (desenho em docs/prumo/prumo-desenho.md, fila docs/prumo/P1-fila.md). No ar desde 11/12/2026 (PRUMO_NO_AR em lib/prumo/config.ts; desligado, dá 404 em produção). O aviso de vagas é um grupo do WhatsApp, e nenhuma tela promete sigilo do número. Na validação, sem login: as respostas ficam no localStorage e nenhuma resposta vai para o Mixpanel. No diagnóstico e no resultado o GTM não carrega (nem Clarity, nem pixel) e o Mixpanel só recebe os eventos `prumo_`.
 /content/familia              blocos do resultado, módulos e cenários do simulador, em markdown
   /api/orientacao/route.ts    o endpoint que importa
 /components

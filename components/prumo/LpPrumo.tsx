@@ -226,8 +226,8 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Quando abrem novas vagas?",
         resposta:
-          "Ainda não tem data. O aviso sai no canal do Prumo no WhatsApp.\nEnquanto isso, o diagnóstico, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.",
-        link: { rotulo: "Seguir o canal no WhatsApp", href: URL_CANAL_WHATSAPP_PRUMO, canal: true },
+          "Ainda não tem data. O aviso sai no grupo do Prumo no WhatsApp.\nEnquanto isso, o diagnóstico, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.",
+        link: { rotulo: "Entrar no grupo do WhatsApp", href: URL_CANAL_WHATSAPP_PRUMO, canal: true },
       },
       {
         pergunta: "Quanto custa?",
