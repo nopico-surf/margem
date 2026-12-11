@@ -7264,6 +7264,191 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Um farmacêutico de jaleco branco entrega uma caixinha branca a uma senhora de cabelos grisalhos no balcão de uma farmácia, com prateleiras de remédios e outras pessoas ao fundo.",
     imagemCard: true,
   },
+  // Guia do fentanil (11/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/fentanil.md). Formato dos títulos: afirmativo (o anterior, buprenorfina, usou
+  // perguntas). Fatos conferidos contra o guia de opioides (potência, usos, naloxona com as equipes de
+  // emergência), o de overdose (sinais, de lado, avaliar mesmo que melhore), a Wikipédia e o Tua Saúde (uso em
+  // anestesia, intubação e adesivo de 72 horas, efeitos colaterais), a Portaria 344/1998 (lista A1, receita
+  // amarela), a DEA (cerca de 2 mg podem ser fatais sem tolerância) e o Jornal da USP (fentanil em 32% de 65
+  // pessoas que usaram K2 ou K9 em São Paulo, sem saber). O contato com a pele vai com cautela, pela posição do
+  // American College of Medical Toxicology. Sem doses, de propósito. Mesma exceção de copy dos outros guias.
+  {
+    slug: "fentanil",
+    publicadoEm: "2026-12-11",
+    atualizadoEm: "2026-12-11",
+    title: "Fentanil: o que é, para que serve, riscos e overdose | Margem",
+    descricao:
+      "O que é o fentanil, como ele é usado no hospital, por que é tão perigoso fora dele, a presença no K9 em São Paulo, os sinais de overdose, como reduzir riscos e onde buscar apoio.",
+    h1: "Fentanil: o que é, por que preocupa e como se proteger",
+    abertura:
+      "Se alguém está desacordado, respirando muito devagar ou com os lábios roxos depois de usar alguma droga, ligue agora para o SAMU no 192. O que fazer até o socorro chegar está mais abaixo.\n\nTalvez você tenha ouvido falar do fentanil nas notícias sobre os Estados Unidos e queira entender por que ele assusta tanto. Talvez tenha tomado no hospital, numa cirurgia, e ficou com dúvida. Ou talvez você use K9, outras drogas ou cuide de alguém que usa, e quer saber se corre risco.\n\nNeste guia, a gente explica o que é o fentanil, como ele é usado na medicina, por que é tão perigoso fora do hospital, o que se sabe sobre ele no Brasil, os sinais de overdose e como diminuir os riscos. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é o fentanil",
+        blocos: [
+          p("O fentanil é um remédio da família dos opioides, a mesma da morfina, da codeína e do tramadol. Ele é feito inteiramente em laboratório e age no cérebro e na medula diminuindo a dor. [Ler sobre opioides](/blog/opioides)"),
+          p("A diferença está na força: ele é cerca de 100 vezes mais forte que a morfina e 50 vezes mais forte que a heroína. Por isso, a dose usada na medicina é contada em microgramas, uma fração mínima de um grama."),
+          p("O nome que aparece nas bulas e nas ampolas costuma ser citrato de fentanila ou citrato de fentanil. É o mesmo remédio: citrato é só a forma química em que ele vem pra poder ser dissolvido e injetado."),
+        ],
+      },
+      {
+        titulo: "Para que o fentanil é usado na medicina",
+        blocos: [
+          p("No Brasil, o fentanil é usado principalmente em hospitais, com equipe treinada por perto:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Anestesia: na veia, durante cirurgias e exames, quase sempre junto com outros remédios",
+              "Intubação: alivia a dor e o desconforto de quem precisa respirar com a ajuda de aparelhos na UTI, muitas vezes junto com um sedativo como o midazolam ou o propofol",
+              "Pós-operatório: pra dor forte logo depois da cirurgia",
+              "Dor que não passa: em adesivo que se cola na pele e solta o remédio aos poucos por cerca de 3 dias, pra quem tem dor crônica forte, como a causada por câncer, e já usa outros opioides",
+            ],
+          },
+          p("Ele não é exatamente um sedativo: é um analgésico, que tira a dor. Mas dá sono e deixa a respiração mais lenta, e por isso é usado junto com sedativos, com monitoramento o tempo todo."),
+          p("O fentanil é um dos remédios mais controlados do país. O adesivo só sai da farmácia com a receita amarela, a mesma da morfina. Usado assim, com orientação e acompanhamento, ele é seguro e alivia muito sofrimento."),
+        ],
+      },
+      {
+        titulo: "Por que o fentanil é tão perigoso fora do hospital",
+        blocos: [
+          p("Como ele é muito forte, a distância entre a quantidade que dá efeito e a que para a respiração é pequena. Segundo a agência antidrogas dos Estados Unidos, cerca de 2 miligramas, uma quantidade parecida com a de alguns grãos de sal, podem ser fatais pra quem não tem costume com opioides."),
+          p("O fentanil produzido fora da indústria farmacêutica não tem controle de dose. Ele é misturado em outras drogas, prensado em comprimidos que imitam remédios ou vendido como se fosse outra coisa. Muitas vezes, a pessoa nem sabe que está usando fentanil."),
+          p("Foi assim que ele virou a principal causa das mortes por overdose nos Estados Unidos e no Canadá nos últimos anos. Os riscos crescem quando:"),
+          {
+            tipo: "lista",
+            itens: [
+              "A pessoa não sabe o que está usando",
+              "Mistura com álcool, calmantes como clonazepam e diazepam, remédios pra dormir ou outros opioides, que também deixam a respiração mais lenta",
+              "Usa sozinha, sem ninguém por perto pra chamar ajuda",
+              "Ficou um tempo sem usar opioides, porque o corpo perde a tolerância",
+            ],
+          },
+          p("Existe também o medo de ter overdose só de encostar no fentanil. Segundo especialistas em toxicologia, o contato rápido com a pele dificilmente causa intoxicação. O risco está em engolir, cheirar, fumar ou injetar. Se encostar, lave as mãos com água e sabão, sem álcool em gel."),
+        ],
+      },
+      {
+        titulo: "O fentanil no Brasil",
+        blocos: [
+          p("O Brasil sempre teve pouco uso de opioides fora da medicina, comparado aos Estados Unidos e à Europa. Mas esse cenário pode estar mudando."),
+          p("Em 2026, pesquisadores da Faculdade de Medicina da USP analisaram a saliva de 65 pessoas atendidas em serviços de saúde de São Paulo que tinham usado canabinoides sintéticos, as drogas conhecidas como K2 ou K9. Encontraram fentanil em cerca de um terço delas, e nenhuma tinha dito que usou fentanil. Quem testou positivo teve sintomas mais fortes, como enjoo, vômito e dor muscular intensa, e isso foi mais comum entre pessoas em situação de rua."),
+          p("O estudo não consegue dizer de onde veio o fentanil. Mas ele mostra o que mais preocupa: a pessoa pode estar exposta sem saber. Se você usa K9 ou outras drogas compradas fora da farmácia, vale ter isso em mente e conhecer os cuidados abaixo."),
+        ],
+      },
+      {
+        titulo: "Os sinais de overdose de fentanil",
+        blocos: [
+          p("A overdose de fentanil pode acontecer em poucos minutos. Os sinais mais comuns são:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Sono muito profundo, ou não acordar quando chamada",
+              "Respiração muito lenta, fraca ou parada, às vezes com ronco alto ou barulho de engasgo",
+              "Lábios e pontas dos dedos roxos ou azulados",
+              "Pupilas muito pequenas, como a ponta de um alfinete",
+              "Pele fria, pálida ou suada, e corpo mole",
+            ],
+          },
+          p("Você não precisa ter certeza de que é overdose pra pedir ajuda. Na dúvida, ligue."),
+        ],
+      },
+      {
+        titulo: "O que fazer numa overdose de fentanil",
+        blocos: [
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Ligue para o SAMU no 192 e diga, se souber, o que a pessoa usou",
+              "Chame a pessoa pelo nome e toque no ombro com firmeza, pra ver se ela reage",
+              "Se ela estiver desacordada e respirando, deite de lado, pra não engasgar se vomitar",
+              "Se ela não estiver respirando, siga a orientação da atendente do 192, que pode guiar a massagem no peito",
+              "Se for um adesivo, tire da pele",
+              "Fique com a pessoa até o socorro chegar",
+            ],
+          },
+          p("As equipes de emergência têm a naloxona, um remédio que reverte a overdose de opioides. Com o fentanil, às vezes é preciso mais de uma dose, e por isso ligar rápido faz tanta diferença."),
+          p("Mesmo que a pessoa acorde e diga que está bem, ela precisa ser avaliada: a naloxona age por pouco tempo, e o efeito do opioide pode voltar depois que o dela passa. O objetivo do SAMU é cuidar da saúde, e contar o que foi usado ajuda a equipe a agir. [Ler o que fazer numa overdose](/blog/overdose)"),
+        ],
+      },
+      {
+        titulo: "Como diminuir os riscos",
+        blocos: [
+          p("Não usar é o jeito de não correr risco nenhum. Mas se você vai usar, ou cuida de alguém que usa, alguns cuidados protegem a vida:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Não usar sozinho. Se for usar, avise alguém de confiança, que saiba os sinais de overdose e possa ligar para o 192",
+              "Começar com pouco e esperar antes de usar mais, principalmente com droga de origem nova ou que parece diferente",
+              "Não misturar com álcool, calmantes, remédios pra dormir ou outros opioides",
+              "Ter mais cuidado depois de um tempo sem usar, como depois de uma internação, de uma prisão ou de uma pausa, porque o corpo perde a tolerância",
+              "Quando existir perto de você, usar serviços que testam a substância antes do uso. No Brasil, eles ainda são raros",
+            ],
+          },
+          p("Na Margem, a gente acredita na [redução de danos](/blog/reducao-de-danos): cuidar de quem usa do jeito que a pessoa está, sem exigir que ela pare tudo pra merecer proteção. Isso não é incentivar o uso. É garantir que a pessoa esteja viva e bem pra escolher o próximo passo."),
+        ],
+      },
+      {
+        titulo: "Dependência e abstinência de fentanil",
+        blocos: [
+          p("Usado por muito tempo, o fentanil pode causar dependência física: o corpo se acostuma e sente falta quando o remédio sai. Isso pode acontecer com quem usa o adesivo seguindo a receita certinho, e não é falta de caráter nem de força de vontade."),
+          p("A abstinência de opioides costuma trazer ansiedade, suor, arrepios, nariz escorrendo, diarreia, dor no corpo e insônia. Ela é muito desconfortável e raramente coloca a vida em risco sozinha, mas o maior perigo vem depois: quem volta a usar com a tolerância baixa corre mais risco de overdose. Por isso, parar o adesivo se faz aos poucos, com o médico, e parar outros opioides é melhor com acompanhamento. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Existem tratamentos com remédio pra quem tem uma relação difícil com opioides, como a metadona e a [buprenorfina](/blog/buprenorfina), que diminuem a fissura e protegem contra a overdose. No Brasil, eles ainda não estão disponíveis em todo lugar. Quem avalia o melhor caminho no seu caso é o médico."),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio",
+        blocos: [
+          p("Se você usa fentanil ou outros opioides, receitados ou não, e sente que o uso saiu do controle, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com álcool e outras drogas, pelo SUS, sem precisar de encaminhamento. Se o fentanil foi receitado pra dor, a Unidade Básica de Saúde ou o médico que receitou podem rever o tratamento com você."),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode conversar sobre o seu uso de opioides, avaliar os caminhos e acompanhar o tratamento. O que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Para que o fentanil é indicado?",
+        resposta:
+          "Na medicina, o fentanil é usado pra dor forte e na anestesia: na veia durante cirurgias, na intubação e no pós-operatório, e em adesivo pra dor crônica forte, como a causada por câncer. Sempre com receita e acompanhamento.",
+      },
+      {
+        pergunta: "Fentanil é sedativo?",
+        resposta:
+          "Não exatamente. Ele é um analgésico, que tira a dor, mas dá sono e deixa a respiração mais lenta. Na intubação e nas cirurgias, costuma ser usado junto com sedativos como o midazolam ou o propofol, com a equipe monitorando a respiração o tempo todo.",
+      },
+      {
+        pergunta: "Fentanil mata?",
+        resposta:
+          "Usado no hospital, com dose certa e equipe por perto, ele é seguro. Fora dele, sem controle de dose e muitas vezes misturado em outras drogas sem a pessoa saber, ele pode causar overdose fatal, porque uma quantidade muito pequena já pode parar a respiração.",
+      },
+      {
+        pergunta: "Qual o primeiro sinal de overdose de fentanil?",
+        resposta:
+          "Os primeiros sinais costumam ser sono muito profundo e respiração lenta ou com ronco. Depois vêm lábios roxos, pupilas muito pequenas e a pessoa não acordar quando chamada. Na dúvida, ligue para o SAMU no 192.",
+      },
+      {
+        pergunta: "O que é citrato de fentanil?",
+        resposta:
+          "É o próprio fentanil, na forma química em que ele vem nas ampolas pra ser dissolvido e injetado. Na bula, aparece também como citrato de fentanila.",
+      },
+      {
+        pergunta: "Encostar no fentanil causa overdose?",
+        resposta:
+          "Segundo especialistas em toxicologia, o contato rápido com a pele dificilmente causa intoxicação. O risco está em engolir, cheirar, fumar ou injetar. Se encostar, lave as mãos com água e sabão.",
+      },
+      {
+        pergunta: "Tem fentanil no K9?",
+        resposta:
+          "Uma pesquisa da USP de 2026 encontrou fentanil em cerca de um terço das pessoas atendidas em serviços de São Paulo que tinham usado K2 ou K9, sem que elas soubessem. Não dá pra dizer que todo K9 tem fentanil, mas o risco existe.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
