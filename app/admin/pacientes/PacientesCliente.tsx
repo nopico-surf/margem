@@ -5,7 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { FiltroEspecialidade } from "@/components/conversa/FiltroEspecialidade";
-import { IconeAgendarWhatsapp } from "@/components/icons";
+import { IconeAbreFecha, IconeAgendarWhatsapp } from "@/components/icons";
 import { Header } from "@/components/layout/Header";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -215,6 +215,7 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                     <td className="admin-nome">
                       <Button variante="transparent" tamanho="small" semPadding onClick={() => setAbertoId(aberto ? null : paciente.id)}>
                         {paciente.nome}
+                        <IconeAbreFecha className={aberto ? undefined : "admin-seta-fechada"} />
                       </Button>
                     </td>
                     <td>

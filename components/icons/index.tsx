@@ -16,7 +16,7 @@ import {
   GlifoEmail, GlifoWhatsapp, GlifoInstagram, GlifoFacebook, GlifoMenu, GlifoClose, GlifoArrowBack, GlifoDoubleArrowDown, GlifoCheckBox,
   GlifoQuestionAnswer, GlifoPanTool, GlifoLink, GlifoPlace, GlifoPhone, GlifoMessageFlye,
   GlifoInfo, GlifoLock, GlifoCached, GlifoSick, GlifoSentimentDissatisfied,
-  GlifoPersonAddAlt1, GlifoSupport, GlifoMotionPhotosPaused, GlifoCheckCircle, GlifoMode, GlifoSearch,
+  GlifoPersonAddAlt1, GlifoSupport, GlifoMotionPhotosPaused, GlifoCheckCircle, GlifoMode, GlifoSearch, GlifoExpandLess,
 } from "./glifos";
 // O caminho da foto padrão mora no `avatar`, em components/ui. Aqui ele serve só à chave `avatar`
 // de ICONES_ACAO, que vem do banco, e ao preload de URLS_DE_ICONE.
@@ -69,6 +69,8 @@ export const IconeLimparBusca = (p: IconProps) => <GlifoClose {...p} size={16} /
 // Segue a cor do botão onde está, para acompanhar o hover.
 export const IconeSeta = (p: IconProps) => <GlifoDoubleArrowDown {...p} />;
 export const IconeSetaResultado = IconeSeta;
+// Ao lado de quem abre um conteúdo logo abaixo (nome do paciente no admin). Aponta pra cima; quem usa gira.
+export const IconeAbreFecha = (p: IconProps) => <GlifoExpandLess {...p} size={16} />;
 
 /* Home */
 

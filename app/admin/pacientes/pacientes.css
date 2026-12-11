@@ -131,6 +131,11 @@
   padding-top: var(--spacing-12);
 }
 
+/* Fechado, a seta do nome aponta pra baixo; aberto, pra cima. */
+.admin-seta-fechada {
+  transform: rotate(180deg);
+}
+
 .admin-rotulo {
   margin-right: var(--spacing-6);
   color: var(--colors-alpha-64);
