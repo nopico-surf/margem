@@ -7450,6 +7450,175 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Duas socorristas de uniforme azul-marinho e luvas conferem uma maleta de emergência aberta na porta traseira de uma ambulância, estacionada numa rua arborizada.",
     imagemCard: true,
   },
+  // Guia "quem bebe todo final de semana é alcoólatra" (12/12/2026, tarefa diária), escrito depois da pesquisa dos 10
+  // primeiros do Google (docs/pesquisas-blog/beber-todo-final-de-semana.md). Formato dos títulos: perguntas (o
+  // anterior, fentanil, usou afirmativos). Fatos conferidos contra o guia de como saber se sou alcoólatra (a
+  // frequência sozinha não define, sinais dos últimos 12 meses, o que é uma dose, CAGE e AUDIT), o de overdose e o de
+  // pode beber tomando remédio (sinais de intoxicação, de lado, nada de café ou banho gelado, SAMU 192), o de
+  // sintomas de abstinência e contra a UFES/CEPAD e o CEJAM (beber pesado episódico: cinco doses ou mais pra homens
+  // e quatro ou mais pra mulheres numa mesma ocasião; tolerância; não conseguir passar um fim de semana sem beber
+  // como sinal). OMS sem quantidade segura, como nos outros guias. Mesma exceção de copy dos outros guias.
+  {
+    slug: "beber-todo-final-de-semana",
+    publicadoEm: "2026-12-12",
+    atualizadoEm: "2026-12-12",
+    title: "Quem bebe todo final de semana é alcoólatra? Sinais e riscos | Margem",
+    descricao:
+      "Beber todo fim de semana faz de alguém alcoólatra? O que pesa de verdade, o risco de beber muito numa noite só, os sinais de alerta, como beber com menos risco e onde buscar apoio.",
+    h1: "Quem bebe todo final de semana é alcoólatra? O que pesa de verdade",
+    abertura:
+      "Durante a semana, nada. Chega sexta, e a cerveja, o vinho ou a caipirinha viram parte do descanso. Se você está se perguntando se isso faz de você alcoólatra, ou se a dúvida é sobre alguém próximo, a pergunta já mostra cuidado.\n\nA resposta curta é: não necessariamente. Beber todo fim de semana não define sozinho uma relação difícil com a bebida. Mas também não quer dizer que está tudo bem. Neste guia, a gente explica o que os profissionais olham de verdade, por que beber muito numa noite só tem riscos próprios, quais sinais merecem atenção e como beber com menos risco se você decidir continuar. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Quem bebe todo final de semana é alcoólatra?",
+        blocos: [
+          p("Não necessariamente. A frequência sozinha não diz se a bebida virou um problema. Tem gente que bebe toda sexta e sábado, uma ou duas cervejas, escolhe quando parar e passa um fim de semana sem beber sem sentir falta. E tem gente que só bebe no sábado, mas não consegue parar depois que começa."),
+          p("O que os profissionais olham é a relação com a bebida: quanto você bebe numa mesma ocasião, o que acontece quando bebe e se consegue escolher. Quem bebe por gosto, quando quer, e para sem esforço, tem uma relação diferente de quem bebe pelo efeito, pra conseguir relaxar, se soltar ou esquecer a semana."),
+          p("Alcoólatra é a palavra que muita gente usa, mas os profissionais falam em transtorno por uso de álcool, que pode ser leve, moderado ou grave. Mais útil do que decidir se você é ou não é alguma coisa é olhar com honestidade pro que a bebida tem feito no seu fim de semana e na sua semana. [Ler sobre como saber se sou alcoólatra](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "O que acontece com quem bebe todo final de semana?",
+        blocos: [
+          p("Depende de quanto. Beber pouco, com comida e com calma, tem um risco. Beber muito numa noite só tem outro, bem maior."),
+          p("Os profissionais chamam de beber pesado episódico quando a pessoa toma cinco doses ou mais numa mesma ocasião, no caso dos homens, ou quatro ou mais, no caso das mulheres. Uma dose é mais ou menos uma lata de cerveja, uma taça de vinho ou uma dose de destilado. Uma noite de bar que começa às oito e vai até a madrugada passa disso fácil."),
+          p("Nesse padrão, mesmo sem beber durante a semana, o risco aumenta:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Acidentes de trânsito, quedas e outros machucados",
+              "Brigas, sexo sem proteção e decisões de que a pessoa se arrepende",
+              "Apagão, quando a pessoa não lembra de partes da noite",
+              "Intoxicação alcoólica, que pode levar a desmaio e, em casos graves, ao coma",
+              "Ressaca que leva o domingo inteiro e às vezes a segunda-feira",
+              "Ansiedade e tristeza nos dias seguintes",
+            ],
+          },
+          p("Com o tempo, beber muito todo fim de semana também pesa no fígado, no coração, na pressão e no sono, e aumenta o risco de alguns tipos de câncer. A Organização Mundial da Saúde considera que não existe quantidade de álcool sem risco, e cada dose a menos já diminui esse risco. Por isso, a média da semana engana: sete doses no sábado não são o mesmo que uma por dia."),
+        ],
+      },
+      {
+        titulo: "Quais são os sinais de que o fim de semana virou um problema?",
+        blocos: [
+          p("Vale prestar atenção se você se reconhece em algumas destas situações:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Promete que vai pegar leve e, quando vê, bebeu muito mais do que planejou",
+              "Não consegue imaginar uma festa, um churrasco ou um fim de semana sem beber",
+              "Precisa de mais bebida do que antes pra sentir o mesmo efeito",
+              "Passa a semana esperando o fim de semana pra beber",
+              "Esquece partes da noite com frequência",
+              "Tem brigas, arrependimentos ou gastos que pesam por causa da bebida",
+              "A ressaca atrapalha o domingo, a família ou o trabalho na segunda",
+              "Se irrita quando alguém comenta o quanto você bebe",
+            ],
+          },
+          p("Um jeito simples de olhar pra isso é tentar passar um ou dois fins de semana sem beber. Se for tranquilo, ótimo. Se for muito difícil, ou se você sentir tremor, suor, enjoo, ansiedade forte ou insônia quando fica sem beber, é um sinal de que vale conversar com um profissional. Nesse caso, não pare de uma vez por conta própria: a abstinência de álcool pode ser perigosa. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Beber só no fim de semana pode virar dependência?",
+        blocos: [
+          p("Pode, mas não é um caminho obrigatório. Beber muito com frequência faz o corpo se acostumar com o álcool, e com o tempo é preciso beber mais pra sentir o mesmo efeito. Isso se chama tolerância, e é um dos sinais que os profissionais olham."),
+          p("Muita gente bebe todo fim de semana a vida inteira sem desenvolver um problema sério, e muita gente muda a forma de beber quando percebe que passou do ponto. A relação com a bebida não é uma escada que todo mundo sobe até o fim. Ela pode mudar, pra melhor, com cuidado e apoio."),
+        ],
+      },
+      {
+        titulo: "Por que o fim de semana pede tanta bebida?",
+        blocos: [
+          p("Porque, pra muita gente, a bebida virou o jeito de desligar. A semana é puxada, o trabalho cansa, a cabeça não para, e o copo na sexta marca o começo do descanso. Também é o momento de encontrar os amigos, e em muitos grupos beber é o que todo mundo faz junto."),
+          p("Nada disso é defeito seu. Mas vale perguntar o que a bebida está fazendo por você: relaxar, se soltar com as pessoas, dormir, aguentar a solidão, esquecer um problema. Se a resposta for alívio de ansiedade ou de tristeza, cuidar disso também ajuda a beber menos. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+        ],
+      },
+      {
+        titulo: "Como beber com menos risco no fim de semana?",
+        blocos: [
+          p("Se você decidiu continuar bebendo, dá pra diminuir os riscos. É o que se chama de [redução de danos](/blog/reducao-de-danos). Alguns cuidados que ajudam:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Definir antes de sair quantas doses vai beber e quanto vai gastar",
+              "Comer antes e enquanto bebe",
+              "Intercalar cada dose com um copo de água",
+              "Beber devagar, sem virar de uma vez nem entrar em jogos de quem bebe mais",
+              "Evitar misturar com energético, que disfarça a sensação de embriaguez e faz beber mais",
+              "Não misturar com remédios, principalmente calmantes e remédios pra dormir, nem com outras drogas",
+              "Não dirigir e combinar a volta antes de sair",
+              "Ter alguns fins de semana sem bebida, pra ver como você se sente",
+            ],
+          },
+          p("Diminuir é um objetivo válido, e parar também. As duas escolhas são suas, e um profissional pode ajudar a decidir. [Ler sobre o que pode e o que não pode misturar com álcool](/blog/pode-beber-tomando-remedio)"),
+        ],
+      },
+      {
+        titulo: "O que fazer se alguém passou do ponto?",
+        blocos: [
+          p("Se alguém bebeu muito e não acorda quando chamado, vomita sem parar ou sem acordar, respira muito devagar ou de forma irregular, está com a pele fria, pálida ou com os lábios roxos, ou tem uma convulsão, ligue para o SAMU no 192."),
+          p("Enquanto espera, não deixe a pessoa sozinha nem deixe ela dormir pra passar sem ninguém olhando. Se ela estiver desacordada e respirando, deixe de lado pra evitar que engasgue com vômito. Café, banho gelado e provocar vômito não cortam o efeito do álcool e podem piorar. [Ler sobre o que fazer numa overdose](/blog/overdose)"),
+        ],
+      },
+      {
+        titulo: "E se a preocupação é com alguém próximo?",
+        blocos: [
+          p("Se é o seu marido, a sua esposa, um filho ou um amigo que bebe todo fim de semana, chamar a pessoa de alcoólatra costuma fechar a conversa. Funciona melhor falar num momento em que ela não bebeu, contar o que você tem visto e como isso afeta você, sem acusação e sem ameaça, e mostrar que existem caminhos de apoio."),
+          p("Você não precisa resolver isso sem apoio. O Al-Anon reúne familiares e amigos de pessoas que bebem, sem custo, e uma terapia pra você também é cuidado, mesmo que a outra pessoa não queira buscar ajuda agora. [Ler sobre como lidar com um marido que bebe](/blog/marido-alcoolatra) [Ler sobre como ajudar uma pessoa que bebe](/blog/como-ajudar-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Onde encontrar apoio?",
+        blocos: [
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quem bebe todo final de semana é alcoólatra?",
+        resposta:
+          "Não necessariamente. A frequência sozinha não define. O que pesa é quanto você bebe numa mesma ocasião, o que acontece quando bebe e se consegue parar quando quer.",
+      },
+      {
+        pergunta: "Beber todo final de semana faz mal?",
+        resposta:
+          "Depende de quanto. Beber cinco doses ou mais numa mesma ocasião, no caso dos homens, ou quatro ou mais, no caso das mulheres, aumenta o risco de acidente, briga, apagão e intoxicação, mesmo sem beber durante a semana. Com o tempo, pesa também no fígado, no coração e no sono.",
+      },
+      {
+        pergunta: "Quando a pessoa é considerada alcoólatra?",
+        resposta:
+          "Os profissionais olham pra sinais dos últimos 12 meses, como beber mais do que planejou, não conseguir diminuir, sentir vontade forte de beber, precisar de mais pra sentir o efeito e continuar bebendo mesmo com prejuízos. Quem fecha essa avaliação é um profissional, numa conversa.",
+      },
+      {
+        pergunta: "Quais são os primeiros sinais de um problema com a bebida?",
+        resposta:
+          "Prometer pegar leve e não conseguir, esquecer partes da noite, precisar de mais bebida pra sentir o mesmo efeito, não conseguir imaginar um fim de semana sem beber e ter brigas ou arrependimentos por causa da bebida.",
+      },
+      {
+        pergunta: "Quem bebe cerveja todo dia é alcoólatra?",
+        resposta:
+          "Não automaticamente, mas beber todo dia faz o corpo se acostumar com o álcool e aumenta o risco. Se você sente tremor, suor, enjoo ou ansiedade quando fica sem beber, fale com um médico antes de parar.",
+      },
+      {
+        pergunta: "Quais são as 4 fases do alcoolismo?",
+        resposta:
+          "Não existe uma divisão oficial em fases. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, conforme a quantidade de sinais, e a relação com a bebida pode mudar com cuidado e apoio.",
+      },
+      {
+        pergunta: "Beber todo final de semana engorda?",
+        resposta:
+          "Pode contribuir. A bebida tem bastante caloria, abre o apetite e costuma vir junto com petisco. Beber menos doses e intercalar com água já ajuda.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

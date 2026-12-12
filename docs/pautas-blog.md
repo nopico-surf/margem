@@ -9,7 +9,9 @@ Não entra aqui assunto que já tem guia, nem notícia do momento (essa vai pro 
 - como parar de usar crack
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
-- quem bebe todo final de semana é alcoólatra
+- alcoolismo é doença
+- alcoolismo e tabagismo
+- síndrome alcoólica fetal
 
 ## Publicadas
 
@@ -37,3 +39,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-09: naltrexona (/blog/naltrexona)
 - 2026-12-10: buprenorfina (/blog/buprenorfina)
 - 2026-12-11: fentanil (/blog/fentanil)
+- 2026-12-12: quem bebe todo final de semana é alcoólatra (/blog/beber-todo-final-de-semana)
