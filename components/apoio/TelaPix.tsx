@@ -11,8 +11,8 @@ import type { Pix } from "@/lib/apoio/pix-cliente";
 // usada também no checkout do programa para familiares, que troca só os textos (briefing 01, etapa 3).
 //
 // `vencido` troca os cartões do código e do QR pelo cartão de código vencido (o /plano também usa esse
-// cartão quando o banco recusa o Pix Automático, sem o contador). `children` entra entre o QR e o
-// "Nome no banco" (no /plano, o lembrete de autorizar o Pix Automático).
+// cartão quando o banco recusa o Pix Automático, sem o contador). O "Nome no banco" fica logo abaixo do
+// título, antes do código. `children` entra depois do QR (no /plano, o lembrete de autorizar o Pix Automático).
 type TelaPixProps = {
   id: string;
   pix: Pix;
@@ -46,6 +46,15 @@ export function TelaPix({
     <ContainerConteudo id={id}>
       {mostrarContador && <ContadorPix segundos={vencido ? 0 : segundosRestantes} />}
       <CardHeader as="h1" title={titulo} description={descricao} />
+
+      {!vencido && (
+        <section className="cartao-pix">
+          <CardHeader
+            title="Nome no banco"
+            description="No app do banco, o Pix aparece no nome de VITOR GAUDIO DESENVOLVIMENTO DE SOFTWARE LTDA, a empresa responsável pela Margem."
+          />
+        </section>
+      )}
 
       {vencido ? (
         <section className="cartao-pix">
@@ -86,13 +95,6 @@ export function TelaPix({
           </section>
 
           {children}
-
-          <section className="cartao-pix">
-            <CardHeader
-              title="Nome no banco"
-              description="No app do banco, o Pix aparece no nome de VITOR GAUDIO DESENVOLVIMENTO DE SOFTWARE LTDA, a empresa responsável pela Margem."
-            />
-          </section>
         </>
       )}
     </ContainerConteudo>

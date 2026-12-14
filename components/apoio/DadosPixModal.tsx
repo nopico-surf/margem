@@ -8,9 +8,10 @@ import { ModalFooter } from "@/components/protecao-de-dados/ModalFooter";
 // dados?" da tela do Pix. É o mesmo desenho do modal da /privacidade (logo e X em cima, título e
 // seções), então compõe as mesmas peças; o Fechar fica preso embaixo, no cartão do painel inferior.
 //
-// `semNotaFiscal` (checkout do programa para familiares, que não emite nota nem pede e-mail): ficam só
-// o CPF e o nome no banco.
-export function DadosPixModal({ onClose, semNotaFiscal = false }: { onClose: () => void; semNotaFiscal?: boolean }) {
+// `semNotaFiscal` (checkout do programa para familiares e /pagar, sem nota nem e-mail): fica só o CPF.
+// `comWhatsapp` (só o /pagar pede o WhatsApp) acrescenta a explicação dele. O nome no banco aparece na
+// própria tela do QR (TelaPix).
+export function DadosPixModal({ onClose, semNotaFiscal = false, comWhatsapp = false }: { onClose: () => void; semNotaFiscal?: boolean; comWhatsapp?: boolean }) {
   return (
     <div className="dados-modal dados-pix-modal" role="dialog" aria-modal="true" aria-labelledby="dados-pix-modal-titulo">
       <ModalHeader onClose={onClose} />
@@ -29,12 +30,11 @@ export function DadosPixModal({ onClose, semNotaFiscal = false }: { onClose: () 
             <p>Para onde vai a nota fiscal mensalmente. Vem preenchido com o e-mail cadastrado.</p>
           </ModalSection>
         )}
-        <ModalSection titulo="Nome no banco">
-          <p>
-            No app do banco, o Pix aparece no nome de VITOR GAUDIO DESENVOLVIMENTO DE SOFTWARE LTDA, a empresa
-            responsável pela Margem.
-          </p>
-        </ModalSection>
+        {comWhatsapp && (
+          <ModalSection titulo="WhatsApp">
+            <p>A Margem usa isso só pra saber que o pagamento é seu e avisar quem te atende. Nada de propaganda.</p>
+          </ModalSection>
+        )}
       </div>
       <div className="dados-modal-rodape painel-inferior-cartao">
         <ModalFooter onClose={onClose} />

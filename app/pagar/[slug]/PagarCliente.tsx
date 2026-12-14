@@ -45,8 +45,6 @@ import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 const ROTA = "/pagar";
 const LINK_WHATSAPP = CONTATOS.find((contato) => contato.tipo === "whatsapp")!.href;
 
-const NOTA_IDENTIFICACAO = "A Margem usa isso só pra saber que o pagamento é seu e avisar quem te atende. Nada de propaganda.";
-
 const CHAVE_LEMBRAR = "margem-pagar-paciente";
 type Lembrado = { nome: string; whatsapp: string };
 
@@ -260,7 +258,7 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
   if (dadosAbertos) {
     return (
       <main className="dados-page">
-        <DadosPixModal semNotaFiscal onClose={() => setDadosAbertos(false)} />
+        <DadosPixModal semNotaFiscal comWhatsapp onClose={() => setDadosAbertos(false)} />
       </main>
     );
   }
@@ -331,7 +329,6 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
           onConferir={conferirCampo}
           onGerar={() => void gerarPix()}
           onPorQue={() => setDadosAbertos(true)}
-          nota={NOTA_IDENTIFICACAO}
         >
           {/* Mesmo checklist da /conversa e do login do Fôlego (Figma: checkbox-group). */}
           <div className="figma-checklist">
