@@ -7616,8 +7616,10 @@ export const GUIAS: Guia[] = [
           "Pode contribuir. A bebida tem bastante caloria, abre o apetite e costuma vir junto com petisco. Beber menos doses e intercalar com água já ajuda.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Cinco amigos conversam e sorriem em volta de uma mesa de madeira num quintal com plantas, com copos de cerveja, uma jarra e um copo de água com limão, petiscos e luzinhas penduradas.",
   },
   // Guia "síndrome alcoólica fetal" (14/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/sindrome-alcoolica-fetal.md). Formato dos títulos: afirmativo (o anterior,
@@ -7799,8 +7801,10 @@ export const GUIAS: Guia[] = [
           "A síndrome é causada pelo álcool que chega ao bebê durante a gestação, pelo sangue de quem está grávida. Pesquisas ainda estudam se o álcool do pai antes da gravidez afeta o bebê de outras formas. O parceiro pode ajudar muito não bebendo junto durante a gestação.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Uma gestante com a mão sobre a barriga conversa com uma profissional de saúde de jaleco, sentadas num consultório claro, com plantas e janela ao fundo.",
   },
 ];
 
