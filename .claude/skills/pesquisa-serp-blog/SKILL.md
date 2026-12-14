@@ -20,14 +20,14 @@ Toda busca desta skill (Trends e Google, inclusive a dos 10 primeiros resultados
 
 A pauta nunca é escolhida no chute: quem decide qual guia vem agora é o Google Trends. Vale pra tarefa diária e pra quando o Vitor pedir um guia sem dizer o assunto. Se ele pedir um assunto específico, esse assunto vale e este passo só registra os números.
 
-1. **Candidatas.** As pautas ficam em `docs/pautas-blog.md`, cada uma com a frase que a pessoa digitaria no Google (ex.: `como parar de usar crack`). Comparar sempre a frase, nunca a palavra solta: "crack" sozinho junta qualquer busca com a palavra e ganha de tudo.
+1. **Candidatas.** As pautas ficam em `docs/pautas-blog.md`, em dois grupos: Substâncias e Saúde mental. A tarefa diária alterna: se o último guia publicado é de substância, o de hoje é de saúde mental, e vice-versa; só se compara dentro do grupo do dia. Se o grupo de substâncias não tiver pauta com média acima de 0, sai saúde mental. Suicídio e autolesão ficam de fora da publicação automática. Cada pauta traz a frase com a frase que a pessoa digitaria no Google (ex.: `como parar de usar crack`). Comparar sempre a frase, nunca a palavra solta: "crack" sozinho junta qualquer busca com a palavra e ganha de tudo.
 2. **Comparar.** No navegador do app, abrir o Trends no Brasil, últimos 12 meses, pesquisa na Web. Ele compara no máximo 5 termos por vez, então cada lote leva o termo de referência `como parar de beber` e 4 candidatas:
    ```
    https://trends.google.com.br/trends/explore?geo=BR&date=today%2012-m&hl=pt-BR&q=como%20parar%20de%20beber,<frase1>,<frase2>,<frase3>,<frase4>
    ```
    Ler a linha "Média" com `javascript_tool`: `[...document.querySelectorAll('table')].map(t=>t.innerText.slice(0,400)).join('\n---\n')`. Se a tabela ainda não apareceu, esperar alguns segundos e ler de novo.
 3. **Escolher.** Pra cada candidata, calcular `média da candidata / média da referência` no lote dela. Ganha a maior razão. Frase com média 0 não é escolhida; se a frase principal der 0, testar uma variação mais curta que a pessoa também digitaria (ex.: `crack como parar`) antes de descartar.
-4. **Lista curta.** Se sobrarem menos de 5 candidatas, abrir a frase vencedora no Trends, ler "Consultas relacionadas" (em ascensão e principais) e acrescentar em `docs/pautas-blog.md` as que forem sobre álcool, drogas ou ajuda e ainda não tiverem guia em `lib/guias.ts`.
+4. **Lista curta.** Se sobrarem menos de 5 candidatas, abrir a frase vencedora no Trends, ler "Consultas relacionadas" (em ascensão e principais) e acrescentar em `docs/pautas-blog.md` as do grupo do dia (substâncias: álcool, drogas ou ajuda; saúde mental: ansiedade, depressão, sono, luto, estresse e afins, sem suicídio nem autolesão) e ainda não tiverem guia em `lib/guias.ts`.
 5. **Se o Trends falhar** (CAPTCHA, erro 429, página fora do ar, tabela vazia depois de duas tentativas ou todas as médias 0), não escolher pauta nenhuma e parar. Na tarefa diária isso significa não publicar naquele dia e avisar o motivo. Nunca tentar contornar CAPTCHA.
 6. A pauta escolhida sai da lista de candidatas e vai pra seção "Publicadas" de `docs/pautas-blog.md`, com a data. A frase dela é a palavra-chave do passo 1.
 

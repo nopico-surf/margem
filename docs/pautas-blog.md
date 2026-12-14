@@ -6,11 +6,25 @@ Não entra aqui assunto que já tem guia, nem notícia do momento (essa vai pro 
 
 ## Candidatas
 
+A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde mental (o último da seção "Publicadas" diz qual foi). O Trends escolhe dentro do grupo do dia. Se o grupo de substâncias não tiver pauta com busca, sai saúde mental, quantos dias seguidos for preciso. Suicídio e autolesão não entram na publicação automática.
+
+### Substâncias
+
 - como parar de usar crack
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
 - alcoolismo é doença
 - alcoolismo e tabagismo
+
+### Saúde mental
+
+- como controlar a ansiedade
+- crise de ansiedade o que fazer
+- sintomas de depressão
+- crise de pânico
+- burnout sintomas
+- insônia como dormir
+- luto como lidar
 
 ## Publicadas
 
