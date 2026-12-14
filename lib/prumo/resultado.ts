@@ -1,7 +1,7 @@
 // Resultado do diagnóstico do Prumo (fila docs/prumo/P1-fila.md, T04), montado com blocos fixos, sem
 // IA. Os textos ficam em content/prumo/resultado-blocos.md, cada um sob um [ID]; aqui só a regra de
-// qual bloco entra. Diferente do Fôlego, o resultado é montado no navegador: as respostas não saem do
-// aparelho.
+// qual bloco entra. Diferente do Fôlego, o resultado é montado no navegador, a partir das respostas do
+// aparelho (para o servidor vai só a estatística sem nada da pessoa, fila P1b, T01).
 //
 // Só `import type` daqui pra fora: os testes rodam este arquivo direto no Node, e import de valor sem
 // extensão quebraria lá. Por isso as quatro regras de segurança e as duas "principais" de

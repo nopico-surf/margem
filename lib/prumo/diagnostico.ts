@@ -1,5 +1,6 @@
 // Diagnóstico grátis do Prumo (fila docs/prumo/P1-fila.md, T02). Uma pergunta por tela, sem login.
-// As respostas ficam só no aparelho (localStorage) e o resultado é montado no navegador.
+// As respostas ficam no aparelho (localStorage) e o resultado é montado no navegador. Ao fechar a última
+// pergunta, uma cópia limpa vai como estatística, sem nada da pessoa (linhaEstatistica, no fim do arquivo).
 //
 // Este arquivo não importa nada: os testes rodam com `node --test` direto no .ts (o Node tira os
 // tipos), e import sem extensão quebraria lá. Quem precisa de tipo daqui usa `import type`.
@@ -288,6 +289,33 @@ export function itensAgregados(entrada: unknown): ItemAgregado[] {
   }
   if (itens.length) itens.push({ dimensao: "diagnostico", valor: "concluido" });
   return itens;
+}
+
+// Estatística do diagnóstico (fila docs/prumo/P1b-fila.md, T01; tabela prumo_estatisticas, migração 0073).
+// A linha leva só o mês e as respostas limpas, sem a de autolesão: nada de pessoa, sessão, dia ou hora. Duas respostas iguais
+// no mesmo mês dão a mesma linha. Diagnóstico incompleto não vira linha (null).
+export type LinhaEstatistica = { mes: string; respostas: Respostas };
+
+export function linhaEstatistica(entrada: unknown, agora: Date): LinhaEstatistica | null {
+  const respostas = respostasDaEstatistica(entrada);
+  // A autolesão não vem na estatística, então a conferência de diagnóstico completo entra com um valor fixo.
+  if (!diagnosticoCompleto({ ...respostas, autolesao: "nao" })) return null;
+  return { mes: mesDaEstatistica(agora), respostas };
+}
+
+// A autolesão fica fora da estatística até a revisão jurídica (decisão do fundador em 14/12/2026): o
+// navegador não a envia, e a rota a descarta se chegar.
+export function respostasDaEstatistica(entrada: unknown): Respostas {
+  const respostas = sanitizarRespostas(entrada);
+  delete respostas.autolesao;
+  return respostas;
+}
+
+// Dia 1 do mês de São Paulo, no formato da coluna date ("2026-12-01").
+export function mesDaEstatistica(agora: Date) {
+  const partes = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).formatToParts(agora);
+  const parte = (tipo: string) => partes.find((p) => p.type === tipo)?.value;
+  return `${parte("year")}-${parte("month")}-01`;
 }
 
 // O primeiro gatilho marcado que não é "Não sei dizer".

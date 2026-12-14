@@ -18,6 +18,8 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Contato de quem fez o diagnóstico do Prumo, no mesmo jeito da tela do Fôlego (/familia/entrar), mas com o
 // formulário em cima e o login com Google ou Facebook embaixo, só pra preencher mais rápido. Sem aceite. Os
 // textos marcados como rascunho são do Fôlego adaptados à ordem nova [PENDÊNCIA DO FUNDADOR: confirmar].
+// Daqui vai só o contato (/api/prumo/contato). As respostas não vão junto: a estatística já saiu, sem nada da
+// pessoa, quando o diagnóstico fechou (fila P1b, T01).
 const TITULO = "Seu resultado está pronto";
 const DESCRICAO = "Preencha seus dados para ver o resultado.";
 const BOTAO = "Ver meu resultado";
@@ -79,9 +81,9 @@ export function EntrarPrumo() {
     setErro(null);
     const sessao = (await temSessao()) || (await entrarSemLogin());
     const resposta = sessao
-      ? await chamarApi("/api/prumo/diagnostico", {
+      ? await chamarApi("/api/prumo/contato", {
           method: "POST",
-          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, respostas: lerRespostasPrumo() }),
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp }),
         })
       : null;
     if (!resposta?.ok) {

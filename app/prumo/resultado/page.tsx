@@ -6,8 +6,8 @@ import { lerBlocos } from "@/lib/familia/resultado";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 import { ResultadoPrumo } from "./ResultadoPrumo";
 
-// Resultado do diagnóstico do Prumo (fila P1, T04). As respostas ficam só no aparelho: o servidor manda
-// os blocos de texto e os profissionais, e o resultado é montado no navegador.
+// Resultado do diagnóstico do Prumo (fila P1, T04). O resultado sai das respostas do aparelho: o servidor
+// manda os blocos de texto e os profissionais, e o resultado é montado no navegador.
 
 // O "use cache" deixa a leitura no shell estático do build. Objeto simples, e não Map, para o cliente.
 async function blocosDoResultado() {

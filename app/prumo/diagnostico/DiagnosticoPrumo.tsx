@@ -8,13 +8,14 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
-import { lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Diagnóstico grátis do Prumo (fila P1, T02), no mesmo jeito do Fôlego: uma pergunta por tela, barra de
-// progresso e botão voltar. As respostas ficam no aparelho; o contato e as respostas vão ao servidor em /prumo/entrar.
+// progresso e botão voltar. As respostas ficam no aparelho. Ao fechar a última pergunta, vão como estatística,
+// sem nada da pessoa; o contato vai depois, em outro clique e por outra rota, em /prumo/entrar (fila P1b, T01).
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 export function DiagnosticoPrumo() {
   const router = useRouter();
@@ -49,6 +50,7 @@ export function DiagnosticoPrumo() {
       return;
     }
     track("prumo_diagnostico_concluido");
+    enviarEstatisticaPrumo(atuais);
     router.push("/prumo/entrar");
   }
 

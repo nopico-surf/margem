@@ -22,13 +22,19 @@ export function DadosPrivacidadeModal({ onClose }: DadosPrivacidadeModalProps) {
         </ModalSection>
 
         <ModalSection titulo="O que a gente não guarda">
-          <p>Fora do programa para familiares e do atendimento com profissionais, a gente não guarda seu nome, seu e-mail, seu telefone, seu CPF ou qualquer documento. Sua localização exata ou seu endereço. Nada que permita a gente saber quem você é ou entrar em contato com você depois.</p>
+          <p>Fora do programa para familiares, do Prumo e do atendimento com profissionais, a gente não guarda seu nome, seu e-mail, seu telefone, seu CPF ou qualquer documento. Sua localização exata ou seu endereço. Nada que permita a gente saber quem você é ou entrar em contato com você depois.</p>
           <p>Se você escrever seu nome ou algum dado desses no campo de texto, isso fica guardado junto com o resto do que você escreveu. Por isso a gente pede pra evitar.</p>
         </ModalSection>
 
         <ModalSection titulo="Programa para familiares">
-          <p>O programa para familiares é a única parte da Margem com login. Você entra com sua conta do Google ou do Facebook, e a Margem não recebe nem guarda senha. Do provedor, a gente recebe só seu nome e seu e-mail, e o provedor fica sabendo que você entrou na Margem com a conta dele. Você informa também seu WhatsApp, que a gente usa pra mandar o acesso ao programa e os lembretes. Junto da sua conta ficam suas respostas ao diagnóstico, o que você anota e faz ao longo das semanas e o registro do pagamento, quando houver. A pessoa de quem você cuida não é identificada: você escolhe um apelido pra ela.</p>
+          <p>O programa para familiares é uma parte da Margem com login. Você entra com sua conta do Google ou do Facebook, e a Margem não recebe nem guarda senha. Do provedor, a gente recebe só seu nome e seu e-mail, e o provedor fica sabendo que você entrou na Margem com a conta dele. Você informa também seu WhatsApp, que a gente usa pra mandar o acesso ao programa e os lembretes. Junto da sua conta ficam suas respostas ao diagnóstico, o que você anota e faz ao longo das semanas e o registro do pagamento, quando houver. A pessoa de quem você cuida não é identificada: você escolhe um apelido pra ela.</p>
           <p>No Fôlego, você pode apagar a sua conta e tudo o que guardou nele quando quiser, em Configurações e privacidade, dentro do programa. O registro do pagamento continua guardado, sem ligação com a sua conta, porque a lei pede que pagamentos fiquem registrados.</p>
+        </ModalSection>
+
+        <ModalSection titulo="Prumo">
+          <p>No Prumo, as respostas do diagnóstico ficam no seu aparelho, e é delas que sai o seu resultado. Quando você termina, uma cópia vem pra gente sem seu nome nem seu contato, só com o mês, pra entender o que as pessoas estão vivendo e melhorar o programa. A resposta sobre pensar em se machucar não vai nessa cópia.</p>
+          <p>Na tela seguinte você informa nome, e-mail e WhatsApp pra ver o resultado, e a gente usa isso só pra avisar das vagas. O contato fica separado das respostas. Se você entrar com Google ou Facebook, a gente recebe só seu nome e seu e-mail, e o provedor fica sabendo que você entrou na Margem.</p>
+          <p>Pra apagar o seu contato, mande um e-mail pra vitor@somosmargem.com.br com o assunto &quot;Excluir meus dados&quot;, a partir do e-mail que você informou. As respostas guardadas sem nome a gente não consegue localizar.</p>
         </ModalSection>
 
         <ModalSection titulo="Atendimento com profissionais">
@@ -66,8 +72,8 @@ export function DadosPrivacidadeModal({ onClose }: DadosPrivacidadeModalProps) {
 
         <ModalSection titulo="Seus direitos">
           <p>A LGPD garante que você possa saber o que a gente tem, corrigir, pedir cópia, pedir exclusão e retirar o consentimento a qualquer momento.</p>
-          <p>Tem um detalhe honesto aqui: fora do programa para familiares e do atendimento com profissionais, como a gente não pede nenhum dado seu, a gente não tem como achar suas informações depois que você fecha a página. Se quiser pedir exclusão, guarde o código da sua sessão, que aparece no fim da conversa, e mande pra gente. Com ele a gente localiza e apaga.</p>
-          <p>Se você quiser só parar, é só fechar a página. Fora do programa para familiares e do atendimento com profissionais, não tem cadastro pra cancelar.</p>
+          <p>Tem um detalhe honesto aqui: fora do programa para familiares, do Prumo e do atendimento com profissionais, como a gente não pede nenhum dado seu, a gente não tem como achar suas informações depois que você fecha a página. Se quiser pedir exclusão, guarde o código da sua sessão, que aparece no fim da conversa, e mande pra gente. Com ele a gente localiza e apaga.</p>
+          <p>Se você quiser só parar, é só fechar a página. Fora do programa para familiares, do Prumo e do atendimento com profissionais, não tem cadastro pra cancelar.</p>
         </ModalSection>
 
         <ModalSection titulo="Como pedir a exclusão dos seus dados" id="exclusao">

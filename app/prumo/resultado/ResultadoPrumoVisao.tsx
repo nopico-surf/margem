@@ -186,7 +186,9 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
       </section>
 
       <section className="familia-secao">
-        <p className="text-medium-regular familia-texto-suave">Suas respostas ficam só neste aparelho. A Margem não recebe o que você respondeu.</p>
+        <p className="text-medium-regular familia-texto-suave">
+          As suas respostas não ficam com o seu nome. O que você respondeu é guardado sem nada que identifique você, só para a gente entender o que as pessoas estão vivendo e melhorar o programa. O seu contato, se você deixar, fica separado disso e serve só para avisar das vagas.
+        </p>
         {confirmandoApagar ? (
           <>
             <p className="text-medium-regular">Apagar mesmo? O resultado some deste aparelho.</p>

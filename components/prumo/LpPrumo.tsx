@@ -33,6 +33,21 @@ import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
 // encerradas. De servidor, usada pela /prumo, que é estática. A medição daqui é só o prumo_lp_vista e os
 // cliques do canal: os cards de caminho não levam onClick nem origem.
 
+// Imagens da LP, em /public/assets. Vazio até os arquivos chegarem (sem eles, ficam o cinza de antes).
+// Tamanhos: topo 2400x1350 (16:9); marquee 400x400 (1:1, 5 imagens); cartões 1200x900 (4:3).
+// Nomes combinados: prumo-topo.webp, prumo-marquee-1..5.webp, prumo-sem-julgamento.webp, prumo-privacidade.webp.
+const IMAGENS_PRUMO: {
+  topo?: string;
+  marquee: string[];
+  semJulgamento?: string;
+  privacidade?: string;
+} = {
+  topo: undefined,
+  marquee: [],
+  semJulgamento: undefined,
+  privacidade: undefined,
+};
+
 const CTA = "Fazer o diagnóstico grátis (3 minutos)";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
 // Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
@@ -254,12 +269,12 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
         resposta:
-          "No diagnóstico grátis, as respostas ficam só no seu aparelho e não vão para a Margem. A Margem mede só como o site é usado, sem guardar o que você respondeu. Quando o programa abrir, o acesso vai ser por login, e você vai poder apagar tudo o que guardar lá quando quiser.",
+          "As suas respostas não ficam com o seu nome: o que você respondeu é guardado sem nada que identifique você. O seu contato fica separado disso e serve só para avisar das vagas. Quando o programa abrir, o acesso vai ser por login, e você vai poder apagar tudo o que guardar lá quando quiser.",
       },
       {
         pergunta: "Se eu contar que uso, alguém vai ser avisado?",
         resposta:
-          "Não. A Margem não avisa ninguém: nem família, nem polícia, nem serviço de saúde. As respostas do diagnóstico ficam só no seu aparelho.",
+          "Não. A Margem não avisa ninguém: nem família, nem polícia, nem serviço de saúde. As respostas do diagnóstico são guardadas sem o seu nome.",
       },
       {
         pergunta: "E se eu estiver mal agora?",
@@ -284,7 +299,7 @@ export function LpPrumo() {
     <div className="familia-lp">
       <Rastrear evento="prumo_lp_vista" />
 
-      <BlocoComImagem variante="topo">
+      <BlocoComImagem variante="topo" imagem={IMAGENS_PRUMO.topo}>
         <p className="text-small-regular familia-lp-rotulo">Prumo · um programa da Margem</p>
         <h1 className="familia-lp-titulo-topo">Diminuir, dar um tempo ou parar: quem decide o caminho é você.</h1>
         <p className="text-medium-regular">{DESCRICAO_PRUMO}</p>
@@ -324,7 +339,7 @@ export function LpPrumo() {
       </section>
 
       <section className="familia-lp-aprender">
-        <Marquee frases={APRENDIZADOS} />
+        <Marquee frases={APRENDIZADOS} imagens={IMAGENS_PRUMO.marquee} />
         <div className="familia-lp-secao">
           <h2 className="home-secao-titulo">O que você vai aprender</h2>
           <div className="familia-lp-grade familia-lp-grade-eixos">
@@ -352,16 +367,16 @@ export function LpPrumo() {
       </section>
 
       <section className="familia-lp-secao familia-lp-grade familia-lp-grade-2">
-        <BlocoComImagem variante="bloco">
+        <BlocoComImagem variante="bloco" imagem={IMAGENS_PRUMO.semJulgamento}>
           <CardHeader
             title="Sem julgamento"
             description="Aqui não tem rótulo nem julgamento. Diminuir, dar um tempo ou parar: quem escolhe o caminho é você."
           />
         </BlocoComImagem>
-        <BlocoComImagem variante="bloco">
+        <BlocoComImagem variante="bloco" imagem={IMAGENS_PRUMO.privacidade}>
           <CardHeader
             title="Sua privacidade"
-            description="Ninguém precisa saber que você está aqui. As respostas do diagnóstico ficam só no seu aparelho, e você apaga quando quiser."
+            description="Ninguém precisa saber que você está aqui. As respostas do diagnóstico não ficam com o seu nome, e você pode apagar as deste aparelho quando quiser."
           />
         </BlocoComImagem>
         {ctaDoBloco}

@@ -1,10 +1,10 @@
 "use client";
 
-import { CHAVE_RESPOSTAS_PRUMO } from "./config";
-import { sanitizarRespostas, type Respostas } from "./diagnostico";
+import { CHAVE_ESTATISTICA_PRUMO, CHAVE_RESPOSTAS_PRUMO } from "./config";
+import { diagnosticoCompleto, respostasDaEstatistica, sanitizarRespostas, type Respostas } from "./diagnostico";
 
-// As respostas do diagnóstico do Prumo ficam só no aparelho, nunca no servidor. Tudo aqui tolera
-// localStorage bloqueado.
+// As respostas do diagnóstico do Prumo ficam no aparelho, e é delas que o resultado sai. Para o servidor vai
+// só a estatística, sem nada da pessoa (enviarEstatisticaPrumo). Tudo aqui tolera localStorage bloqueado.
 
 export function lerRespostasPrumo(): Respostas {
   try {
@@ -20,8 +20,59 @@ export function salvarRespostasPrumo(respostas: Respostas) {
   } catch {}
 }
 
+// Com o localStorage bloqueado, a marca da estatística fica só aqui, enquanto a aba não recarrega.
+let estatisticaNaMemoria: string | null = null;
+
+// A marca é um resumo das respostas (FNV-1a), não uma segunda cópia legível delas no aparelho.
+function resumo(texto: string) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < texto.length; i++) {
+    hash ^= texto.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 export function apagarRespostasPrumo() {
+  estatisticaNaMemoria = null;
   try {
     window.localStorage.removeItem(CHAVE_RESPOSTAS_PRUMO);
+    window.localStorage.removeItem(CHAVE_ESTATISTICA_PRUMO);
+  } catch {}
+}
+
+function estatisticaJaEnviada(marca: string) {
+  try {
+    if (window.localStorage.getItem(CHAVE_ESTATISTICA_PRUMO) === marca) return true;
+  } catch {}
+  return estatisticaNaMemoria === marca;
+}
+
+function marcarEstatisticaEnviada(marca: string) {
+  estatisticaNaMemoria = marca;
+  try {
+    window.localStorage.setItem(CHAVE_ESTATISTICA_PRUMO, marca);
+  } catch {}
+}
+
+// Estatística do diagnóstico (fila docs/prumo/P1b-fila.md, T01), chamada ao fechar a última pergunta, e não
+// no clique do contato. Vai só { respostas }, por fetch direto: sem o token do login e sem cookie
+// (credentials "omit"). Fechar de novo com as mesmas respostas (voltar, recarregar, reabrir) não manda outra.
+// A marca entra antes do envio e não sai se ele falhar: melhor perder uma estatística do que contar duas
+// vezes. A falha nunca chega à pessoa.
+export function enviarEstatisticaPrumo(respostas: Respostas) {
+  if (!diagnosticoCompleto(sanitizarRespostas(respostas))) return;
+  const limpas = respostasDaEstatistica(respostas);
+  const marca = resumo(JSON.stringify(limpas));
+  if (estatisticaJaEnviada(marca)) return;
+  marcarEstatisticaEnviada(marca);
+  try {
+    fetch("/api/prumo/estatistica", {
+      method: "POST",
+      credentials: "omit",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ respostas: limpas }),
+    }).catch(() => {});
   } catch {}
 }

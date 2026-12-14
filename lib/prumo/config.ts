@@ -17,8 +17,13 @@ if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
 
 export const HREF_LP_PRUMO = "/prumo";
 
-// As respostas do diagnóstico ficam só no aparelho, nesta chave do localStorage. Nada vai para o servidor.
+// As respostas do diagnóstico ficam no aparelho, nesta chave do localStorage, e o resultado é montado a partir
+// delas. Para o servidor, só a estatística sem nada da pessoa, ao fechar o diagnóstico (fila P1b, T01).
 export const CHAVE_RESPOSTAS_PRUMO = "margem-prumo-respostas";
+
+// Marca (um resumo, não as respostas) de que a estatística destas respostas já foi enviada: fechar de novo com
+// as mesmas respostas não manda outra. Sai junto com as respostas quando a pessoa apaga.
+export const CHAVE_ESTATISTICA_PRUMO = "margem-prumo-estatistica-enviada";
 
 // Contagem agregada e anônima do diagnóstico (migração 0071, rota /api/prumo/agregado). Desligada até o
 // aceite estar na tela e o jurídico revisar o texto; desligada, nada é enviado nem gravado.
