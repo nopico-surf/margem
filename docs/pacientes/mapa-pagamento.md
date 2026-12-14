@@ -24,10 +24,12 @@ chama de "link_receber" o link do paciente.
 - Além disso, só cobra quem tem faixa de valor: lib/consulta/valores.ts:16-20 define faixa só para `psiquiatra`
   (R$ 130 a R$ 320). `psicologo` e `assistente_social` são `null`: o link deles não cobra (page.tsx:34).
 - Etapas (PagarCliente.tsx:42): valor -> dados -> pix -> expirado/confirmado/link_invalido.
-- Campos pedidos hoje: valor (botões e "Outro valor", linhas 214-257), nome e CPF/CNPJ (`campos={["nome", "cpfCnpj"]}`,
-  linha 262, via `components/apoio/FormularioDadosPix.tsx`). Não pede WhatsApp nem e-mail. Nome e CPF ficam só na
-  memória da aba (linhas 59-60).
-- Envio: `fetch("/api/consulta/pix")` com `{ slug, valor, nome, cpfCnpj }` (PagarCliente.tsx:163-167).
+- Campos pedidos hoje (desde 14/12/2026): valor na primeira tela; nome, CPF/CNPJ e WhatsApp na segunda
+  (`campos={["nome", "cpfCnpj", "whatsapp"]}`, via `components/apoio/FormularioDadosPix.tsx`). Não pede e-mail. O
+  CPF fica só na memória da aba; nome e WhatsApp vão pro localStorage com "Lembrar neste aparelho" marcado (padrão),
+  e a chave `margem-pagar-paciente` é apagada quando ele é desmarcado.
+- Envio: `fetch("/api/consulta/pix")` com `{ slug, valor, nome, whatsapp, cpfCnpj }`; o WhatsApp vai normalizado
+  (lib/pacientes/whatsapp.ts). O vínculo por CPF continua em aberto; a chave do paciente é (profissional, WhatsApp).
 - Servidor: `app/api/consulta/pix/route.ts` (POST, linha 36). Valida slug (46-50), nome (52-53), CPF (54), faixa de
   valor (59-62). Cria/acha cliente no Asaas `buscarOuCriarCliente` (64; lib/asaas.ts:92), decide primeira consulta
   `ehPrimeiraConsulta` (68), cancela Pix pendentes do mesmo cliente (75-85), grava o pagamento (87) e cria a cobrança
@@ -162,7 +164,7 @@ com rota GET protegida por CRON_SECRET.
 1. link_receber é o link de cadastro do profissional, não o de pagamento. O link do paciente é /pagar/<slug>.
 2. Só 1 dos 16 profissionais pode cobrar pela Margem; os outros 15 recebem fora do fluxo [PENDÊNCIA DO FUNDADOR].
 3. Psicólogos e assistentes sociais não têm faixa de valor: mesmo ligados, o link não cobra hoje. Só psiquiatras.
-4. A página do paciente pede só valor, nome e CPF; não pede WhatsApp; nada de paciente fica gravado fora do Asaas.
+4. A página do paciente pede valor, nome, CPF e WhatsApp. O CPF não é gravado no nosso banco; nome e WhatsApp vão pra tabela pacientes (quando o WhatsApp é válido) e, no aparelho da pessoa, pro localStorage.
 5. O webhook é um só (app/api/apoio/webhook/route.ts), compartilhado com os apoios, e delega a lib/consulta/webhook.ts.
 6. Idempotência: eventos_asaas com unique (23505) mais status de origem em `mudancaPara`; CONFIRMED depois de RECEIVED não repete.
 7. Não há ganho de ramo para estorno além de marcar `estornado`; T04 precisa criar o gancho.

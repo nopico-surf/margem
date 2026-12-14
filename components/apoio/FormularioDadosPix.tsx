@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +16,7 @@ import type { Campo } from "@/lib/apoio/pix-cliente";
 type FormularioDadosPixProps = {
   id: string;
   campos: Campo[];
-  valores: Record<Campo, string>;
+  valores: Omit<Record<Campo, string>, "whatsapp"> & { whatsapp?: string };
   erros: Partial<Record<Campo, string>>;
   erroGeral: string;
   textoDoValor: string;
@@ -25,9 +26,11 @@ type FormularioDadosPixProps = {
   onPorQue: () => void;
   // Linha junto do Gerar Pix (o checkout do programa põe ali o prazo pra pedir o dinheiro de volta).
   nota?: string;
+  // Conteúdo extra entre os campos e o erro geral (o /pagar põe ali o "Lembrar neste aparelho").
+  children?: ReactNode;
 };
 
-export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota }: FormularioDadosPixProps) {
+export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota, children }: FormularioDadosPixProps) {
   return (
     <ContainerConteudo id={id}>
       <CardHeader as="h1" title="Seus dados para o Pix" />
@@ -57,6 +60,19 @@ export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, text
           maxLength={14}
         />
       )}
+      {campos.includes("whatsapp") && (
+        <InputText
+          id={`${id}-whatsapp`}
+          rotulo="WhatsApp com DDD"
+          value={valores.whatsapp ?? ""}
+          onChange={(valor) => onMudar("whatsapp", valor)}
+          onBlur={() => onConferir("whatsapp")}
+          erro={erros.whatsapp}
+          inputMode="tel"
+          autoComplete="tel"
+          maxLength={20}
+        />
+      )}
       {campos.includes("email") && (
         <InputText
           id={`${id}-email`}
@@ -71,6 +87,7 @@ export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, text
           maxLength={254}
         />
       )}
+      {children}
       {erroGeral && (
         <p className="plano-erro" role="alert">
           {erroGeral}

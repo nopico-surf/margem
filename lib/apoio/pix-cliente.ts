@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 import { normalizarCpfCnpj } from "./documento";
 
 // O que as telas de pagamento por Pix têm em comum: o /plano (profissionais) e o checkout do programa
@@ -13,7 +14,9 @@ export const ERROS_DE_CAMPO = {
   cpf_cnpj_invalido: "Não conseguimos conferir esse CPF ou CNPJ. Confira os números e tente de novo.",
   email_invalido: "Não conseguimos reconhecer esse e-mail. Confira se ele está completo, com @.",
 } as const;
-export type Campo = "nome" | "cpfCnpj" | "email";
+// "whatsapp" só existe no /pagar (identifica o paciente); a rota do Pix não devolve erro de campo pra ele.
+export const ERRO_WHATSAPP = "Confere o número: precisa ter DDD e 8 ou 9 dígitos.";
+export type Campo = "nome" | "cpfCnpj" | "email" | "whatsapp";
 export const CAMPO_DO_ERRO: Record<keyof typeof ERROS_DE_CAMPO, Campo> = {
   nome_invalido: "nome",
   cpf_cnpj_invalido: "cpfCnpj",
@@ -24,12 +27,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function campoValido(campo: Campo, valor: string) {
   if (campo === "nome") return valor.trim() !== "" && valor.trim().length <= 100;
   if (campo === "cpfCnpj") return normalizarCpfCnpj(valor) !== null;
+  if (campo === "whatsapp") return normalizarWhatsapp(valor) !== null;
   return valor.trim().length <= 254 && EMAIL.test(valor.trim());
 }
 export const ERRO_DO_CAMPO: Record<Campo, string> = {
   nome: ERROS_DE_CAMPO.nome_invalido,
   cpfCnpj: ERROS_DE_CAMPO.cpf_cnpj_invalido,
   email: ERROS_DE_CAMPO.email_invalido,
+  whatsapp: ERRO_WHATSAPP,
 };
 
 export const ERRO_DADOS_RECUSADOS =

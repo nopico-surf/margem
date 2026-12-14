@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
 import { CardHeader } from "@/components/conversa/CardHeader";
+import { CheckBoxGroup } from "@/components/conversa/CheckBoxGroup";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { DadosPixModal } from "@/components/apoio/DadosPixModal";
 import { FormularioDadosPix } from "@/components/apoio/FormularioDadosPix";
@@ -27,6 +28,7 @@ import {
   type StatusDoPix,
 } from "@/lib/apoio/pix-cliente";
 import { CONTATOS } from "@/lib/contatos";
+import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 
 // Pagamento da consulta pelo link do profissional: valor, dados, Pix e confirmação. As telas de dados, do
 // QR e o comportamento do Pix (contador, status, copiar, código vencido) são os do /plano e do checkout
@@ -34,10 +36,48 @@ import { CONTATOS } from "@/lib/contatos";
 // sessão do checkout do Fôlego (botões de valor e "Outro valor"). Os textos do valor vêm do "Como
 // funciona o valor" do site (lib/profissionais/como-funciona.ts).
 //
-// Nome e CPF ficam só na memória da aba, pra "Gerar um novo" reaproveitar. Página sem medição.
+// Nome e WhatsApp, pedidos na tela de dados junto com o CPF, identificam o paciente (fila
+// docs/pacientes/P1-fila.md, T03; o servidor faz o resto em lib/pacientes/identificar.ts). Com "Lembrar
+// neste aparelho" marcado, nome e WhatsApp ficam no localStorage ao gerar o Pix e voltam preenchidos na
+// próxima vez; desmarcado, o que estava guardado é apagado. O CPF fica só na memória da aba, pra "Gerar um
+// novo" reaproveitar. Página sem medição.
 
 const ROTA = "/pagar";
 const LINK_WHATSAPP = CONTATOS.find((contato) => contato.tipo === "whatsapp")!.href;
+
+const NOTA_IDENTIFICACAO = "A Margem usa isso só pra saber que o pagamento é seu e avisar quem te atende. Nada de propaganda.";
+
+const CHAVE_LEMBRAR = "margem-pagar-paciente";
+type Lembrado = { nome: string; whatsapp: string };
+
+// localStorage pode não existir ou recusar (modo privado, cota, bloqueio): nesses casos a página só não lembra.
+function lerLembrado(): Lembrado | null {
+  try {
+    const bruto = window.localStorage.getItem(CHAVE_LEMBRAR);
+    if (!bruto) return null;
+    const dados = JSON.parse(bruto) as Partial<Lembrado> | null;
+    if (!dados || typeof dados.nome !== "string" || typeof dados.whatsapp !== "string") return null;
+    return { nome: dados.nome, whatsapp: dados.whatsapp };
+  } catch {
+    return null;
+  }
+}
+
+function guardarLembrado(dados: Lembrado) {
+  try {
+    window.localStorage.setItem(CHAVE_LEMBRAR, JSON.stringify(dados));
+  } catch {
+    // Sem como guardar: na próxima vez a pessoa preenche de novo.
+  }
+}
+
+function esquecerLembrado() {
+  try {
+    window.localStorage.removeItem(CHAVE_LEMBRAR);
+  } catch {
+    // Sem acesso ao localStorage: não há o que apagar.
+  }
+}
 
 type Etapa = "valor" | "dados" | "pix" | "expirado" | "confirmado" | "link_invalido";
 type Profissional = { nome: string; minimo: number; maximo: number; opcoes: number[] };
@@ -58,6 +98,8 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
   const [erroOutroValor, setErroOutroValor] = useState("");
   const [nome, setNome] = useState("");
   const [cpfCnpj, setCpfCnpj] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [lembrar, setLembrar] = useState(true);
   const [errosDeCampo, setErrosDeCampo] = useState<Partial<Record<Campo, string>>>({});
   const [erroGeral, setErroGeral] = useState("");
   const [gerando, setGerando] = useState(false);
@@ -79,6 +121,15 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [etapa]);
+
+  // Depois de montar (o localStorage não existe no servidor): preenche o que estava guardado, sem
+  // apagar o que a pessoa já tiver começado a digitar.
+  useEffect(() => {
+    const lembrado = lerLembrado();
+    if (!lembrado) return;
+    setNome((atual) => atual || lembrado.nome);
+    setWhatsapp((atual) => atual || lembrado.whatsapp);
+  }, []);
 
   // A barra do Gerar Pix entra subindo quando a tela de dados abre, como no /plano.
   useEffect(() => {
@@ -137,24 +188,36 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
   function mudarCampo(campo: Campo, texto: string) {
     if (campo === "nome") setNome(texto);
     if (campo === "cpfCnpj") setCpfCnpj(texto.replace(/\D/g, "").slice(0, 14));
+    if (campo === "whatsapp") setWhatsapp(texto);
     if (errosDeCampo[campo]) setErrosDeCampo((erros) => ({ ...erros, [campo]: undefined }));
     if (erroGeral) setErroGeral("");
   }
 
+  function textoDoCampo(campo: Campo) {
+    return campo === "nome" ? nome : campo === "whatsapp" ? whatsapp : cpfCnpj;
+  }
+
+  function mudarLembrar(marcado: boolean) {
+    setLembrar(marcado);
+    if (!marcado) esquecerLembrado();
+  }
+
   function conferirCampo(campo: Campo) {
-    const texto = campo === "nome" ? nome : cpfCnpj;
+    const texto = textoDoCampo(campo);
     if (texto.trim() === "" || campoValido(campo, texto)) return;
     setErrosDeCampo((erros) => ({ ...erros, [campo]: ERRO_DO_CAMPO[campo] }));
   }
 
   async function gerarPix() {
     if (gerandoRef.current || valor === null) return;
-    const invalidos = (["nome", "cpfCnpj"] as const).filter((campo) => !campoValido(campo, campo === "nome" ? nome : cpfCnpj));
+    const invalidos = (["nome", "cpfCnpj", "whatsapp"] as const).filter((campo) => !campoValido(campo, textoDoCampo(campo)));
     if (invalidos.length > 0) {
       setErrosDeCampo(Object.fromEntries(invalidos.map((campo) => [campo, ERRO_DO_CAMPO[campo]])));
       setEtapa("dados");
       return;
     }
+    if (lembrar) guardarLembrado({ nome, whatsapp });
+    else esquecerLembrado();
     gerandoRef.current = true;
     setGerando(true);
     setErrosDeCampo({});
@@ -163,7 +226,7 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
       const resposta = await fetch("/api/consulta/pix", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug, valor, nome, cpfCnpj }),
+        body: JSON.stringify({ slug, valor, nome, whatsapp: normalizarWhatsapp(whatsapp), cpfCnpj }),
       });
       const corpo = (await resposta.json().catch(() => null)) as { pagamentoId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
       if (resposta.ok && corpo?.pagamentoId && corpo.qrCode) {
@@ -259,8 +322,8 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
       {etapa === "dados" && (
         <FormularioDadosPix
           id="pagar-dados"
-          campos={["nome", "cpfCnpj"]}
-          valores={{ nome, cpfCnpj, email: "" }}
+          campos={["nome", "cpfCnpj", "whatsapp"]}
+          valores={{ nome, cpfCnpj, whatsapp, email: "" }}
           erros={errosDeCampo}
           erroGeral={erroGeral}
           textoDoValor={textoDoValor}
@@ -268,7 +331,13 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
           onConferir={conferirCampo}
           onGerar={() => void gerarPix()}
           onPorQue={() => setDadosAbertos(true)}
-        />
+          nota={NOTA_IDENTIFICACAO}
+        >
+          {/* Mesmo checklist da /conversa e do login do Fôlego (Figma: checkbox-group). */}
+          <div className="figma-checklist">
+            <CheckBoxGroup item="Lembrar neste aparelho" selected={lembrar} onChange={mudarLembrar} />
+          </div>
+        </FormularioDadosPix>
       )}
 
       {(etapa === "pix" || etapa === "expirado") && pix && (
