@@ -7619,6 +7619,189 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "síndrome alcoólica fetal" (14/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/sindrome-alcoolica-fetal.md). Formato dos títulos: afirmativo (o anterior,
+  // beber-todo-final-de-semana, usou perguntas). Fatos conferidos contra o MSD Manuals (traços do rosto, aborto, baixo
+  // peso, diagnóstico clínico, sem tratamento específico, nenhuma quantidade comprovadamente segura), o CISA (álcool
+  // atravessa a placenta e fica mais tempo no feto, espectro TEAF, quatro critérios do diagnóstico, traços que se
+  // suavizam com a idade, diagnóstico precoce antes dos 6 anos, remédio só pra sintomas, 1 em cada 67 pela estimativa
+  // de Popova 2017, não se culpar quem bebeu antes de saber), a Rede D'Or (prematuridade, terapias) e contra o guia de
+  // sintomas de abstinência (não parar de uma vez quem bebe muito; gravidez como situação de atenção). Amamentação pela
+  // orientação do CDC (o álcool passa pro leite, esperar ao menos 2 horas por dose, tirar e descartar o leite não
+  // acelera). Mesma exceção de copy dos outros guias.
+  {
+    slug: "sindrome-alcoolica-fetal",
+    publicadoEm: "2026-12-14",
+    atualizadoEm: "2026-12-14",
+    title: "Síndrome alcoólica fetal: o que é, sinais, diagnóstico e apoio | Margem",
+    descricao:
+      "O que é a síndrome alcoólica fetal, como o álcool chega ao bebê, os sinais, como é feito o diagnóstico, o tratamento, o que fazer se você bebeu na gravidez e onde buscar apoio.",
+    h1: "Síndrome alcoólica fetal: o que é e como cuidar",
+    abertura:
+      "Talvez você esteja grávida, tenha bebido antes de saber e agora esteja com medo. Talvez esteja grávida e sinta que não consegue parar de beber. Ou talvez cuide de uma criança que ainda não tem diagnóstico e ouviu falar da síndrome alcoólica fetal. Em qualquer um desses lugares, buscar informação já é cuidado.\n\nNeste guia, a gente explica o que é a síndrome, como o álcool chega ao bebê, os sinais, como é feito o diagnóstico e o que ajuda depois dele. Também falamos de quem bebeu sem saber da gravidez, de quem não está conseguindo parar e da amamentação. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é a síndrome alcoólica fetal",
+        blocos: [
+          p("A síndrome alcoólica fetal, também chamada de SAF, é um conjunto de alterações que o bebê pode ter quando é exposto ao álcool durante a gestação. Ela afeta o crescimento, o rosto e, principalmente, o desenvolvimento do cérebro, e acompanha a pessoa pela vida toda."),
+          p("Ela é a forma mais grave de um grupo maior, os transtornos do espectro alcoólico fetal. Nem toda criança exposta ao álcool tem a síndrome completa: algumas têm só parte dos sinais, como dificuldades de aprendizagem ou de atenção, sem as mudanças no rosto. Por isso os profissionais falam em espectro."),
+          p("Além da síndrome, o álcool na gravidez aumenta o risco de aborto espontâneo, de parto prematuro e de o bebê nascer com baixo peso."),
+        ],
+      },
+      {
+        titulo: "Como o álcool chega ao bebê",
+        blocos: [
+          p("O álcool que a gestante bebe passa pela placenta e chega ao sangue do bebê em pouco tempo, numa concentração parecida com a dela. Só que o corpo do bebê ainda não consegue eliminar o álcool como o de um adulto, e ele fica circulando por mais tempo."),
+          p("Nesse período, o álcool atrapalha a formação das células e dos órgãos, e o cérebro, que se desenvolve durante toda a gestação, é o mais sensível. O que pesa na intensidade dos efeitos é a quantidade, a frequência e a fase da gravidez em que o bebê foi exposto, além de fatores como a saúde da gestante, a alimentação e outras substâncias."),
+        ],
+      },
+      {
+        titulo: "Não existe quantidade segura de álcool na gravidez",
+        blocos: [
+          p("Não se sabe qual quantidade de álcool é segura na gestação, nem se existe um período sem risco. Por isso, a orientação dos órgãos de saúde é não beber durante a gravidez, nem quando a pessoa está tentando engravidar. Isso vale pra qualquer bebida: cerveja, vinho, destilado ou drinque."),
+          p("Isso não quer dizer que toda gestante que bebeu vai ter um bebê com a síndrome. Um estudo internacional de 2017 estimou que, a cada 67 mulheres que bebem durante a gestação, uma tem um bebê com síndrome alcoólica fetal. Quanto mais e com mais frequência se bebe, maior o risco, e cada dose a menos já é cuidado."),
+        ],
+      },
+      {
+        titulo: "Os sinais da síndrome alcoólica fetal",
+        blocos: [
+          p("Os sinais mudam muito de uma pessoa pra outra. Os mais comuns são:"),
+          {
+            tipo: "lista",
+            itens: [
+              "No rosto: olhos que parecem pequenos, porque a abertura das pálpebras é curta, lábio superior fino e o sulco entre o nariz e a boca liso ou pouco marcado",
+              "No crescimento: baixo peso ao nascer, altura menor que a esperada e, em alguns casos, cabeça menor que o normal",
+              "No desenvolvimento: atraso na fala ou nos movimentos, dificuldade de coordenação e de equilíbrio",
+              "Na aprendizagem e no comportamento: dificuldade de memória, de atenção e de entender consequências, impulsividade e dificuldade na escola e com regras",
+              "Em outros órgãos: alterações no coração, nos rins, nos ossos e nas articulações, na visão ou na audição",
+            ],
+          },
+          p("Alguns sinais aparecem já no nascimento, como os do rosto e do peso. Outros só ficam claros quando a criança cresce e começa a falar, a brincar e a ir pra escola."),
+        ],
+      },
+      {
+        titulo: "Como é feito o diagnóstico",
+        blocos: [
+          p("Não existe um exame de sangue ou de imagem que confirme a síndrome. O diagnóstico é clínico: um médico, geralmente o pediatra, o neuropediatra ou o geneticista, junta o que observa no rosto, no crescimento e no desenvolvimento com a informação sobre o álcool na gestação."),
+          p("Ele costuma ser feito por uma equipe, com avaliações de psicólogo, fonoaudiólogo e outros profissionais, e não é simples. Os traços do rosto ficam mais suaves com a idade, outras condições podem parecer com a síndrome, e muitas vezes ninguém pergunta sobre a bebida na gravidez. Por isso, muitos casos nunca são diagnosticados."),
+          p("Contar à equipe que houve álcool na gestação não é confessar uma culpa. É uma informação de saúde que ajuda a entender o que a criança precisa."),
+        ],
+      },
+      {
+        titulo: "O tratamento e o acompanhamento",
+        blocos: [
+          p("A síndrome alcoólica fetal não tem cura, e as alterações no cérebro não desaparecem. Mas o acompanhamento faz muita diferença na vida da criança, e quanto antes ele começa, melhor, de preferência antes dos 6 anos."),
+          p("O cuidado é montado de acordo com o que cada criança precisa, e pode incluir:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Fonoaudiologia, pra fala e linguagem",
+              "Terapia ocupacional e fisioterapia, pra coordenação e autonomia no dia a dia",
+              "Psicólogo, pra comportamento, emoções e apoio à família",
+              "Acompanhamento do pediatra, com atenção ao crescimento, à alimentação e aos outros órgãos",
+              "Apoio na escola, com adaptações e atendimento educacional especializado quando for o caso",
+              "Remédios, em alguns casos, pra sintomas como desatenção e agitação, sempre com avaliação médica",
+            ],
+          },
+          p("Uma rotina previsível, regras simples e explicadas com calma e um ambiente estável costumam ajudar bastante. Quem cuida também precisa de apoio: cuidar de uma criança com a síndrome cansa, e pedir ajuda faz parte do cuidado."),
+        ],
+      },
+      {
+        titulo: "Se você bebeu antes de saber da gravidez",
+        blocos: [
+          p("Isso acontece com muita gente, porque muitas gestações não são planejadas e a gravidez pode levar semanas pra ser percebida. Ter bebido nesse período não significa que o bebê vai ter a síndrome."),
+          p("O que ajuda agora é parar de beber assim que souber, ou buscar apoio pra isso, e contar à equipe do pré-natal quanto e por quanto tempo você bebeu. Com essa informação, eles acompanham a gestação com mais atenção. Culpa não protege o bebê. Cuidado, sim."),
+        ],
+      },
+      {
+        titulo: "Se você está grávida e não consegue parar de beber",
+        blocos: [
+          p("Você não está sozinha, e isso não faz de você uma mãe ruim. A relação com a bebida pode ser difícil de mudar, mesmo quando a gente quer muito, e a gravidez pode trazer ainda mais ansiedade."),
+          p("Se você bebe todos os dias ou em grande quantidade, não pare de uma vez por conta própria. A abstinência de álcool pode causar tremor, suor, ansiedade forte e, em alguns casos, convulsão, o que é perigoso pra você e pro bebê. O mais seguro é parar com acompanhamento médico. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Conte à equipe do pré-natal, procure o [CAPS AD](/blog/caps-ad), que atende pelo SUS sem encaminhamento, ou um psiquiatra. Enquanto isso, cada dose a menos já diminui o risco pro bebê. Diminuir também é cuidado, e você merece apoio durante todo o caminho. [Ler sobre como parar de beber](/blog/como-parar-de-beber)"),
+          p("Se você tem um parceiro ou parceira, ele ou ela pode ajudar não bebendo perto de você e evitando levar bebida pra casa nesse período."),
+        ],
+      },
+      {
+        titulo: "A síndrome alcoólica fetal em adultos",
+        blocos: [
+          p("Muita gente com a síndrome chega à vida adulta sem diagnóstico. Na idade adulta, ela pode aparecer como dificuldade de memória, de organização e de planejamento, problemas pra manter estudo ou trabalho, impulsividade e mais risco de ansiedade, depressão e uso de álcool e outras drogas."),
+          p("O diagnóstico em adultos é mais difícil, mas é possível, e entender a própria história costuma trazer alívio. Terapia, apoio pra organizar a rotina e cuidado com a saúde mental ajudam em qualquer idade."),
+        ],
+      },
+      {
+        titulo: "O álcool na amamentação",
+        blocos: [
+          p("O álcool também passa pro leite materno. O mais seguro é não beber enquanto amamenta. Se beber, a orientação de órgãos de saúde é esperar pelo menos 2 horas depois de cada dose antes de amamentar. Tirar o leite e jogar fora não faz o álcool sair mais rápido do corpo."),
+          p("E a cerveja preta não aumenta a produção de leite. Esse é um mito antigo."),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio",
+        blocos: [
+          p("Se você está grávida e preocupada com a bebida, a equipe do pré-natal, na Unidade Básica de Saúde ou no seu médico, é o primeiro lugar pra conversar. O [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com o álcool, pelo SUS, sem encaminhamento."),
+          p("Se você cuida de uma criança com suspeita da síndrome, o pediatra da Unidade Básica de Saúde pode avaliar e encaminhar para especialistas e para os serviços de reabilitação do SUS."),
+          p("Na Margem, a consulta com psiquiatra custa de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 60 a R$ 200. Tudo online, e você escolhe o valor dentro da faixa. O psiquiatra pode ajudar a parar ou diminuir a bebida com segurança, e o psicólogo pode cuidar da ansiedade, da culpa e do cansaço de quem cuida. O que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo, e familiares encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quais os sintomas da síndrome alcoólica fetal?",
+        resposta:
+          "Os mais comuns são olhos que parecem pequenos, lábio superior fino e sulco entre o nariz e a boca liso, crescimento menor que o esperado, atraso na fala e nos movimentos e dificuldades de memória, atenção e aprendizagem. Os sinais variam muito de uma criança pra outra.",
+      },
+      {
+        pergunta: "Como saber se o bebê tem síndrome alcoólica fetal?",
+        resposta:
+          "Só uma avaliação médica pode dizer. Alguns sinais aparecem no nascimento, como os do rosto e o baixo peso, e outros só ficam claros com o crescimento. Se houve álcool na gestação, conte ao pediatra, pra que ele acompanhe o desenvolvimento com atenção.",
+      },
+      {
+        pergunta: "Como é feito o diagnóstico da síndrome alcoólica fetal?",
+        resposta:
+          "Não existe exame de sangue ou de imagem que confirme. O médico junta o que observa no rosto, no crescimento e no desenvolvimento com a informação sobre o álcool na gestação, muitas vezes com a ajuda de uma equipe com psicólogo e fonoaudiólogo.",
+      },
+      {
+        pergunta: "Síndrome alcoólica fetal tem cura?",
+        resposta:
+          "Não. As alterações no cérebro acompanham a pessoa pela vida toda. Mas o acompanhamento com fonoaudiólogo, terapeuta ocupacional, psicólogo e apoio na escola faz muita diferença, principalmente quando começa cedo.",
+      },
+      {
+        pergunta: "Qual é o tratamento para a síndrome alcoólica fetal?",
+        resposta:
+          "Não existe um remédio que trate a síndrome. O cuidado é montado pra cada criança, com terapias, acompanhamento do pediatra, apoio na escola e, em alguns casos, remédio pra sintomas como desatenção e agitação.",
+      },
+      {
+        pergunta: "Uma taça de vinho na gravidez faz mal?",
+        resposta:
+          "Não se sabe qual quantidade é segura, por isso a orientação é não beber nada na gravidez. Se você bebeu, não precisa entrar em pânico: conte à equipe do pré-natal e evite beber daqui pra frente.",
+      },
+      {
+        pergunta: "Bebi antes de saber que estava grávida. E agora?",
+        resposta:
+          "Isso é muito comum e não significa que o bebê vai ter a síndrome. Pare de beber assim que puder, ou busque apoio pra isso, e conte à equipe do pré-natal quanto você bebeu, pra que eles acompanhem a gestação com mais atenção.",
+      },
+      {
+        pergunta: "A síndrome alcoólica fetal aparece em adultos?",
+        resposta:
+          "Ela acompanha a pessoa pela vida, e muita gente chega à idade adulta sem diagnóstico. Pode aparecer como dificuldade de memória, de organização e de manter estudo ou trabalho. O diagnóstico em adultos é possível, e terapia e apoio ajudam em qualquer idade.",
+      },
+      {
+        pergunta: "Se o pai bebe, o bebê pode ter síndrome alcoólica fetal?",
+        resposta:
+          "A síndrome é causada pelo álcool que chega ao bebê durante a gestação, pelo sangue de quem está grávida. Pesquisas ainda estudam se o álcool do pai antes da gravidez afeta o bebê de outras formas. O parceiro pode ajudar muito não bebendo junto durante a gestação.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
