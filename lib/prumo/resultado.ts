@@ -79,11 +79,15 @@ function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
   return null;
 }
 
+const FAMILIAS_COM_ABSTINENCIA_FORTE: Familia[] = ["alcool", "calmante", "remedio_indefinido", "outra"];
+
 function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   if (!usaSubstancia(r)) return null;
-  const alcoolOuRemedio = Boolean(r.substancias?.includes("alcool") || r.tipo_remedio?.includes("calmante"));
+  const familias = familiasDe(r);
   const reage = r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem";
-  if (alcoolOuRemedio && (reage || r.frequencia === "diario")) return "alcool_remedios";
+  const familiaForte = familias.some((familia) => FAMILIAS_COM_ABSTINENCIA_FORTE.includes(familia));
+  if (familiaForte && (reage || r.frequencia === "diario")) return "alcool_remedios";
+  if (familias.includes("nps") && reage) return "alcool_remedios";
   if (reage) return "outras";
   return null;
 }
@@ -141,6 +145,12 @@ function reageOuUsaTodoDia(r: Respostas) {
   return r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem" || r.frequencia === "diario";
 }
 
+const FAMILIAS_COM_TOLERANCIA: Familia[] = ["calmante", "remedio_indefinido", "nps", "outra"];
+
+function sugerePararOuDarUmTempo(r: Respostas) {
+  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU";
+}
+
 function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   const familias = familiasDe(r);
   const tem = (familia: Familia) => familias.includes(familia);
@@ -159,6 +169,7 @@ function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   if (tem("empatogeno") && tramadol) entra("serotonina", "AVISO_SEROTONINA");
   if (tem("inalante")) entra("inalante", "AVISO_INALANTE");
   if (tem("opioide")) entra("opioide", "AVISO_OPIOIDE", ...(tramadol ? ["AVISO_TRAMADOL"] : []));
+  if (FAMILIAS_COM_TOLERANCIA.some(tem) && sugerePararOuDarUmTempo(r)) entra("tolerancia", "AVISO_TOLERANCIA");
   if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
   if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
   if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");

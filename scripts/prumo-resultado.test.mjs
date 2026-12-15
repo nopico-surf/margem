@@ -207,6 +207,7 @@ const ORDEM = [
   "serotonina",
   "inalante",
   "opioide",
+  "tolerancia",
   "estimulante",
   "mdma",
   "cetamina",
@@ -368,6 +369,7 @@ const BLOCOS_DA_T05 = [
   "AVISO_INALANTE",
   "AVISO_OPIOIDE",
   "AVISO_TRAMADOL",
+  "AVISO_TOLERANCIA",
   "AVISO_ESTIMULANTE",
   "AVISO_METANFETAMINA",
   "AVISO_MDMA",
@@ -433,7 +435,9 @@ test("T05, regressão: só calmante com sintoma de abstinência mostra exatament
         for (const passou of PASSOU_MAL) {
           const respostas = com(CALMANTE, { frequencia, abstinencia, objetivo, ...passouMal(passou) });
           const esperado = passou[0] === "nao" ? [ABSTINENCIA_DE_HOJE] : [ABSTINENCIA_DE_HOJE, PASSOU_MAL_DE_HOJE];
-          assert.deepEqual(montarResultadoPrumo(respostas, blocos).avisos, esperado, JSON.stringify(respostas));
+          // P1c-T07: o card de tolerância é novo e vem depois dos de hoje; o resto não muda.
+          const avisos = montarResultadoPrumo(respostas, blocos).avisos;
+          assert.deepEqual(avisos.filter((aviso) => aviso.id !== "tolerancia"), esperado, JSON.stringify(respostas));
         }
       }
     }
@@ -473,7 +477,8 @@ test("T05, abstinência: quem marca mais de um vê mais de um", () => {
   assert.ok(calmanteENaoSei.includes("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS") && calmanteENaoSei.includes("AVISO_REMEDIO_INDEFINIDO"));
   const tramadolENaoSei = blocosDosAvisos(com(juntar(TRAMADOL, REMEDIO_NAO_SEI), diario));
   assert.ok(tramadolENaoSei.includes("AVISO_REMEDIO_INDEFINIDO") && tramadolENaoSei.includes("PARAR_OPIOIDE"));
-  assert.ok(!tramadolENaoSei.includes("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
+  // P1c-T07: "não sei qual" com uso diário liga o aviso forte (remedio_indefinido), mesmo com opioide junto.
+  assert.ok(tramadolENaoSei.includes("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
 });
 
 test("T05, abstinência: remédio que não sabe qual mostra o AVISO_REMEDIO_INDEFINIDO com ou sem uso diário e sintoma", () => {
@@ -712,4 +717,69 @@ test("D1: a falta de precisou_reanimar é a única que o resultado tolera; qualq
   const nova = { ...BASE, substancias: ["remedio"], tipo_remedio: ["remedio_dor"], passou_mal: "uma_vez", precisou_reanimar: "sim" };
   assert.equal(diagnosticoCompleto(nova), true);
   assert.ok(montarResultadoPrumo(nova, blocos).avisos.some((aviso) => aviso.id === "ja_teve"));
+});
+
+// P1c-T07 (fila docs/prumo/P2-P4-fila.md). Os valores esperados saem da fila, não do código.
+const NPS = droga("nps");
+const OUTRA = droga("outra");
+const forte = (respostas) => blocosDosAvisos(respostas).includes("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS");
+
+test("P1c-T07, item 2: aviso forte de abstinência vale para álcool, calmante, remédio que não sabe qual e outra, e opioide sozinho não liga", () => {
+  for (const uso of [ALCOOL, CALMANTE, REMEDIO_NAO_SEI, OUTRA]) {
+    assert.ok(forte(com(uso, { frequencia: "diario", abstinencia: "nao" })), JSON.stringify(uso));
+    assert.ok(forte(com(uso, { frequencia: "semanal", abstinencia: "sim" })), JSON.stringify(uso));
+    assert.ok(!forte(com(uso, { frequencia: "semanal", abstinencia: "nao" })), JSON.stringify(uso));
+  }
+  for (const opioide of [TRAMADOL, HEROINA, juntar(TRAMADOL, HEROINA)]) {
+    for (const abstinencia of ["nao", ...SINTOMAS]) {
+      for (const frequencia of ["diario", "semanal"]) assert.ok(!forte(com(opioide, { frequencia, abstinencia })), `${frequencia} ${abstinencia}`);
+    }
+  }
+  // Opioide com o corpo reagindo ainda recebe o aviso fraco, e o PARAR_OPIOIDE.
+  const fraco = blocosDosAvisos(com(HEROINA, { frequencia: "semanal", abstinencia: "sim" }));
+  assert.ok(fraco.includes("AVISO_ABSTINENCIA_OUTRAS") && fraco.includes("PARAR_OPIOIDE"));
+  // Com álcool junto, o opioide diário recebe o forte pelo álcool.
+  assert.ok(forte(com(juntar(ALCOOL, HEROINA), { frequencia: "diario", abstinencia: "nao" })));
+});
+
+test("P1c-T07, item 2: NPS só liga o aviso forte com o corpo reagindo, não só por uso diário", () => {
+  assert.ok(!forte(com(NPS, { frequencia: "diario", abstinencia: "nao" })));
+  for (const abstinencia of SINTOMAS) assert.ok(forte(com(NPS, { frequencia: "semanal", abstinencia })), abstinencia);
+});
+
+test("P1c-T07, item 3: AVISO_NPS traz o parágrafo de parar de uma vez e de nitazeno", () => {
+  const paragrafos = montarResultadoPrumo(com(NPS), blocos).avisos.find((aviso) => aviso.id === "nps").partes[0].paragrafos;
+  const ultimo = paragrafos.at(-1);
+  assert.ok(ultimo.startsWith("Se você usa K2, K9 ou spice com frequência, parar de uma vez"));
+  assert.ok(ultimo.includes("ligue 192 se for forte") && ultimo.includes("respiração lenta é caso de 192"));
+});
+
+test("P1c-T07, item 3: AVISO_TOLERANCIA entra para calmante, remédio que não sabe qual, NPS e outra, só quando sugere dar um tempo ou parar", () => {
+  const parar = { objetivo: "parar", frequencia: "semanal", abstinencia: "nao" };
+  for (const uso of [CALMANTE, REMEDIO_NAO_SEI, NPS, OUTRA]) {
+    const aviso = montarResultadoPrumo(com(uso, parar), blocos).avisos.find((a) => a.id === "tolerancia");
+    assert.ok(aviso, JSON.stringify(uso));
+    assert.deepEqual(aviso.partes, [{ bloco: "AVISO_TOLERANCIA", titulo: texto("AVISO_TOLERANCIA_TITULO"), paragrafos: blocos.get("AVISO_TOLERANCIA") }]);
+    assert.ok(textoDoAviso(aviso).includes("Depois de dias sem usar, a mesma quantidade pesa mais no corpo."));
+    for (const objetivo of ["dar_um_tempo"]) assert.ok(idsDosAvisos(com(uso, { ...parar, objetivo })).includes("tolerancia"));
+    // Sem meta nem estágio de parar, não entra.
+    assert.ok(!idsDosAvisos(com(uso, { ...parar, objetivo: "usar_menos", estagio: "QUER_DIMINUIR" })).includes("tolerancia"));
+    // Estágio de quem quer parar, manteve ou voltou também sugere.
+    for (const estagio of ["QUER_PARAR", "MANTENDO", "VOLTOU"]) {
+      assert.ok(idsDosAvisos(com(uso, { ...parar, objetivo: "usar_menos", estagio })).includes("tolerancia"), estagio);
+    }
+  }
+  // Famílias fora da lista não ganham o card (opioide tem o dele, no AVISO_OPIOIDE).
+  for (const uso of [ALCOOL, MACONHA, COCAINA, HEROINA, TRAMADOL, MDMA]) {
+    assert.ok(!idsDosAvisos(com(uso, parar)).includes("tolerancia"), JSON.stringify(uso));
+  }
+});
+
+test("P1c-T07, item 3: remédio, maconha e cigarro ganham a frase do remédio psiquiátrico e dos gabapentinoides", () => {
+  const itens = (respostas) => montarResultadoPrumo(respostas, blocos).reducaoDeDanos.itens;
+  assert.ok(itens(com(CALMANTE)).includes("Pregabalina, gabapentina e GHB também podem parar a respiração quando misturados com álcool, opioide ou calmante."));
+  assert.ok(itens(com(REMEDIO_NAO_SEI)).includes("Pregabalina, gabapentina e GHB também podem parar a respiração quando misturados com álcool, opioide ou calmante."));
+  assert.ok(itens(com(MACONHA)).includes("Se você fuma e toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito."));
+  const nicotina = montarResultadoPrumo(com({ substancias: ["nicotina"] }), blocos).avisos.find((aviso) => aviso.id === "nicotina");
+  assert.ok(textoDoAviso(nicotina).includes("clozapina e olanzapina, a dose pode precisar de ajuste em poucos dias. O adesivo de nicotina não muda isso."));
 });

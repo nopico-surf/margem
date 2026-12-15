@@ -12,6 +12,8 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 
 | Data | Nível | Texto | Onde está |
 |---|---|---|---|
+| 2026-12-15 | 1 | Prumo, resultado (P1c-T07): parágrafo de K2, K9 e spice no `AVISO_NPS` (parar de uma vez, 192, opioide misturado em SP); rótulo de calmante citando barbitúricos, pregabalina, gabapentina e GHB; regra do aviso forte de abstinência (opioide sozinho não liga) | `content/prumo/resultado-blocos.md` (`AVISO_NPS`), `lib/prumo/diagnostico.ts` (`ROTULO_SUBSTANCIA`, `avisoAbstinencia`) |
+| 2026-12-15 | 1 | Prumo, resultado (P1c-T07): `AVISO_TOLERANCIA` (título "Depois de um tempo sem usar" é proposta minha, a fila não trazia título), frase de pregabalina, gabapentina e GHB em `RD_REMEDIOS`, remédio psiquiátrico em `NICOTINA` e `RD_MACONHA` (a da maconha tem base fraca, relato de caso). Revisão do psiquiatra antes da P4 | `content/prumo/resultado-blocos.md` |
 | 2026-12-15 | 1 | Prumo, resultado: espera de 15 minutos (fissura costuma passar em menos de uma hora), comestível até 4 horas, autoexclusão em gov.br/autoexclusaoapostas e 188 nas apostas | `content/prumo/resultado-blocos.md` (`NA_HORA_ESPERAR`, `RD_MACONHA`, `RD_APOSTAS`) |
 | 2026-11-24 | 1 | Página de segurança | `app/familia/seguranca/page.tsx` |
 | 2026-11-24 | 1 | Plano de segurança | ainda não localizado no código (feito em 2026-11-30, ver a linha da T09 abaixo) |

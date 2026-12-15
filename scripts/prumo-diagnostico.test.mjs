@@ -179,7 +179,7 @@ const Q_A = [
   ["apostas", "apostas", "Apostas"],
 ];
 const Q_B = [
-  ["calmante", "calmante", "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem)"],
+  ["calmante", "calmante", "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem, barbitúricos, pregabalina, gabapentina, GHB ou G)"],
   ["remedio_dor", "opioide", "Remédio para dor com opioide (tramadol, codeína, morfina, oxicodona)"],
   ["remedio_atencao", "estimulante", "Remédio para a atenção fora da receita (Ritalina, Venvanse)"],
   ["outro_remedio", "outra", "Outro remédio"],

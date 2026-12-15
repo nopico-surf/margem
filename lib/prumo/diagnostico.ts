@@ -99,7 +99,7 @@ export const ROTULO_SUBSTANCIA: Record<ValorSubstancia, string> = {
   outra_droga: "Outra droga",
   nicotina: "Cigarro ou vape",
   apostas: "Apostas",
-  calmante: "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem)",
+  calmante: "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem, barbitúricos, pregabalina, gabapentina, GHB ou G)",
   remedio_dor: "Remédio para dor com opioide (tramadol, codeína, morfina, oxicodona)",
   remedio_atencao: "Remédio para a atenção fora da receita (Ritalina, Venvanse)",
   outro_remedio: "Outro remédio",
@@ -372,14 +372,21 @@ export function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
   return null;
 }
 
-// Abstinência. Com álcool ou calmante (família `calmante`, que vem da Q-B), parar de uma vez pode ser
-// perigoso: vale também para quem usa todos os dias, mesmo sem relatar sintoma (mesmo critério do
-// AVISO_ALCOOL_DIARIO do Fôlego). Opioide e remédio que não sabe qual têm bloco próprio (avisosDeSeguranca).
+// Abstinência (fila docs/prumo/P2-P4-fila.md, P1c-T07, item 2). O aviso forte ("alcool_remedios", o que fala de
+// convulsão) vale para álcool, calmante (inclui GHB, barbitúrico, pregabalina e gabapentina), remédio que não sabe
+// qual e "outra", com uso diário ou com o corpo reagindo, e para NPS só com o corpo reagindo. Opioide sozinho NÃO
+// liga o forte: a falta do opioide não costuma ameaçar a vida, e o risco dele é a tolerância (AVISO_OPIOIDE e
+// PARAR_OPIOIDE). Com opioide e o corpo reagindo, sobra o aviso fraco ("outras"). Quem marca opioide junto de uma
+// família da lista recebe o forte por ela. A mesma regra liga prumo_perfis.abstinencia_alerta (P3-T03).
+const FAMILIAS_COM_ABSTINENCIA_FORTE: Familia[] = ["alcool", "calmante", "remedio_indefinido", "outra"];
+
 export function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   if (!usaSubstancia(r)) return null;
-  const alcoolOuRemedio = Boolean(r.substancias?.includes("alcool") || r.tipo_remedio?.includes("calmante"));
+  const familias = familiasDe(r);
   const reage = r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem";
-  if (alcoolOuRemedio && (reage || r.frequencia === "diario")) return "alcool_remedios";
+  const familiaForte = familias.some((familia) => FAMILIAS_COM_ABSTINENCIA_FORTE.includes(familia));
+  if (familiaForte && (reage || r.frequencia === "diario")) return "alcool_remedios";
+  if (familias.includes("nps") && reage) return "alcool_remedios";
   if (reage) return "outras";
   return null;
 }
@@ -420,9 +427,19 @@ export type IdAviso =
   | "nps"
   | "outra"
   | "nicotina"
+  | "tolerancia"
   | "parar_opioide"
   | "parar_cetamina"
   | "parar_metanfetamina";
+
+// Tolerância fora do opioide (P1c-T07, item 3): calmante, remédio que não sabe qual, NPS e "outra" perdem
+// tolerância em dias sem usar. Entra quando o resultado sugere dar um tempo ou parar: meta de parar ou dar um
+// tempo, ou estágio de quem quer parar, manteve ou voltou depois de parar.
+const FAMILIAS_COM_TOLERANCIA: Familia[] = ["calmante", "remedio_indefinido", "nps", "outra"];
+
+export function sugerePararOuDarUmTempo(r: Respostas) {
+  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU";
+}
 
 export type CartaoDeAviso = { id: IdAviso; blocos: string[] };
 
@@ -446,6 +463,7 @@ export function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   if (tem("empatogeno") && tramadol) entra("serotonina", "AVISO_SEROTONINA");
   if (tem("inalante")) entra("inalante", "AVISO_INALANTE");
   if (tem("opioide")) entra("opioide", "AVISO_OPIOIDE", ...(tramadol ? ["AVISO_TRAMADOL"] : []));
+  if (FAMILIAS_COM_TOLERANCIA.some(tem) && sugerePararOuDarUmTempo(r)) entra("tolerancia", "AVISO_TOLERANCIA");
   if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
   if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
   if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");

@@ -258,6 +258,7 @@ Mudar leva tempo, e enquanto isso o que importa é proteger você e o seu dinhei
 - Comece com pouco. Com comestíveis, o efeito pode levar até 4 horas para chegar inteiro: não repita antes disso.
 - Evite misturar com álcool, que aumenta o mal-estar.
 - Não dirija sob efeito.
+- Se você fuma e toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito.
 
 [RD_COCAINA_CRACK]
 - Evite misturar com álcool: juntos, os dois pesam mais no coração.
@@ -270,6 +271,7 @@ Mudar leva tempo, e enquanto isso o que importa é proteger você e o seu dinhei
 - Não aumente a dose por conta própria.
 - Evite usar sem ninguém por perto.
 - Para diminuir ou parar, faça isso aos poucos, com um médico.
+- Pregabalina, gabapentina e GHB também podem parar a respiração quando misturados com álcool, opioide ou calmante.
 
 [RD_OUTRAS_DROGAS]
 - Evite usar sem ninguém por perto, e combine com alguém o que fazer se você passar mal.
@@ -530,6 +532,7 @@ Quando você não sabe o que era
 Você marcou algo que não dá para nomear, ou uma "maconha sintética" do tipo K2 ou K4. Essas substâncias mudam de fórmula o tempo todo, e a mesma embalagem pode ter força muito diferente de uma vez para outra.
 Na prática, não existe dose segura conhecida, o efeito pode vir muito mais forte do que o esperado, e convulsão e agitação forte aparecem bem mais do que com a maconha.
 Convulsão, dor no peito, confusão forte ou agitação que não passa é 192.
+Se você usa K2, K9 ou spice com frequência, parar de uma vez pode trazer uma reação forte do corpo, com coração disparado, tremor, ideias estranhas e até convulsão: procure um CAPS AD ou uma UBS antes, e ligue 192 se for forte. Em São Paulo, já foram achados opioides muito fortes misturados nessas ervas: sonolência forte ou respiração lenta é caso de 192.
 
 [CUIDADOS_NPS_TITULO]
 Se você vai usar algo que não sabe o que é
@@ -548,6 +551,7 @@ Sobre cigarro e vape
 Aqui não existe emergência, existe um caminho que funciona e é de graça. O SUS trata quem quer parar de fumar pelo Programa Nacional de Controle do Tabagismo, com grupo de acompanhamento e remédio sem custo.
 O que o SUS oferece hoje: adesivo de nicotina de 7, 14 e 21 mg, goma de mascar de 2 mg e bupropiona. A porta de entrada é a UBS mais perto da sua casa, e o tratamento mais intenso dura cerca de três meses, com acompanhamento por um ano.
 A vareniclina, que aparece bastante na internet, não faz parte do que o SUS entrega hoje.
+Se você toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito o cigarro: com alguns remédios, como clozapina e olanzapina, a dose pode precisar de ajuste em poucos dias. O adesivo de nicotina não muda isso.
 
 *(nível 1)*
 [AVISO_MISTURA_TITULO]
@@ -564,3 +568,10 @@ Sobre o que você marcou
 Você marcou algo que não está na nossa lista, ou preferiu não dizer o que é. Tudo bem, e dá para seguir assim.
 O que vale para qualquer substância: não usar sozinho, não misturar com álcool, começar com pouco quando não se sabe a força, e combinar com alguém o que fazer se der errado.
 Dor no peito, convulsão, respiração muito lenta, pessoa que não acorda ou confusão forte é 192. Pensamento de se machucar é 188, a qualquer hora, de graça. Para falar com alguém sobre o uso, o CAPS AD da sua cidade atende de graça e na maioria dos lugares sem encaminhamento.
+
+*(nível 1)*
+[AVISO_TOLERANCIA_TITULO]
+Depois de um tempo sem usar
+
+[AVISO_TOLERANCIA]
+Depois de dias sem usar, a mesma quantidade pesa mais no corpo. Se voltar, use bem menos do que antes, nunca sem alguém por perto e nunca junto de álcool, opioide ou outro remédio que dá sono. Sonolência forte ou respiração lenta: ligue 192.

@@ -5,6 +5,9 @@
 // aqui: ele não é um card da lista de avisos e sempre aparece. Dos demais, no máximo 2 abertos, e o resto vai
 // para "Ver outros cuidados". Nunca se fecha um card de nível 1 para caber no limite.
 //
+// `tolerancia` (P1c-T07) também é nível 1: é o texto de quem volta depois de dias sem usar calmante, NPS ou outra
+// substância, e só aparece com a meta de parar ou dar um tempo (no máximo um card a mais, sempre aberto).
+//
 // `parar_opioide` entra como nível 1 porque o texto dele está marcado assim na fila e porque ele vem no lugar
 // do aviso de abstinência quando a pessoa usa opioide todos os dias (T05, item 1): se o de abstinência de
 // álcool ou calmante não pode fechar, o que o substitui também não.
@@ -17,6 +20,7 @@ export const AVISOS_NIVEL_1: ReadonlySet<IdAviso> = new Set<IdAviso>([
   "mistura",
   "serotonina",
   "inalante",
+  "tolerancia",
   "parar_opioide",
 ]);
 
