@@ -57,7 +57,7 @@ Gravação das respostas como estatística e contato separado: **coberto por P1b
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
 | P2-T01 | Criar os arquivos do "Anexo: arquivos da P2" no repositório, sem mudar uma palavra | | haiku · low | feito em 15/12 |
-| P2-T02 | Registrar os blocos nível 1 em `docs/revisao-conteudo.md` ("a publicar", 14/12/2026) | P2-T01 | haiku · low | |
+| P2-T02 | Registrar os blocos nível 1 em `docs/revisao-conteudo.md` ("a publicar", 14/12/2026) | P2-T01 | haiku · low | feito em 15/12 |
 
 **P2-T01.** Cada arquivo do anexo está entre as linhas `<<<<< ARQUIVO caminho` e `>>>>> FIM`. Copie o conteúdo exato para o caminho indicado. Critério de aceite: 15 arquivos criados (8 módulos, 5 cenários, 2 prompts), todos os módulos com `publicado: false`, `git diff` sem alteração em nenhum outro arquivo. Onde a fila citar `prumo-trabalho/content/...` ou `prumo-trabalho/scripts/...`, use este anexo.
 
