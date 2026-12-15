@@ -6,11 +6,13 @@ import { GlifoContentCopy } from "@/components/icons/glifos";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { VagasPrumo } from "@/components/prumo/VagasPrumo";
+import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { limitarAvisos, rotuloOutrosCuidados } from "@/lib/prumo/limite-avisos";
 import { MODULOS_PRUMO } from "@/lib/prumo/lp";
 import { apagarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
-import type { ResultadoPrumo } from "@/lib/prumo/resultado";
+import type { AvisoPrumo, ResultadoPrumo } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { track } from "@/lib/mixpanel";
 
@@ -48,6 +50,47 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
     router.push(HREF_LP_PRUMO);
   }
 
+  // Os avisos de nível 1 abertos sempre, no máximo 2 dos demais abertos e o resto no acordeão (fila P1b, T07).
+  const limite = limitarAvisos(avisos);
+
+  function cartaoDeAviso(aviso: AvisoPrumo) {
+    return (
+      <Fragment key={aviso.id}>
+        <div className="familia-cartao familia-cartao-alerta">
+          {aviso.partes.map((parte) => (
+            <Fragment key={parte.bloco}>
+              {parte.titulo && <h3 className="header-small">{parte.titulo}</h3>}
+              {parte.paragrafos.map((paragrafo) => (
+                <p key={paragrafo} className="text-large">
+                  {paragrafo}
+                </p>
+              ))}
+            </Fragment>
+          ))}
+          {(aviso.ligar192 || aviso.ajudaAgora) && (
+            <div className="familia-acoes">
+              {aviso.ligar192 && <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />}
+              {aviso.ajudaAgora && (
+                <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
+                  Ver o que fazer numa emergência
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+        {aviso.psiquiatra && profissionais && (
+          <CardProfissionais
+            profissionais={profissionais}
+            variante="home"
+            especialidades={["psiquiatra"]}
+            id={`prumo-profissionais-aviso-${aviso.id}`}
+            origem="prumo-resultado"
+          />
+        )}
+      </Fragment>
+    );
+  }
+
   return (
     <>
       <section className="familia-secao familia-resultado-topo">
@@ -77,41 +120,10 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
       {avisos.length > 0 && (
         <section className="familia-secao">
           <h2 className="header-medium">Antes de qualquer plano</h2>
-          {avisos.map((aviso) => (
-            <Fragment key={aviso.id}>
-              <div className="familia-cartao familia-cartao-alerta">
-                {aviso.partes.map((parte) => (
-                  <Fragment key={parte.bloco}>
-                    {parte.titulo && <h3 className="header-small">{parte.titulo}</h3>}
-                    {parte.paragrafos.map((paragrafo) => (
-                      <p key={paragrafo} className="text-large">
-                        {paragrafo}
-                      </p>
-                    ))}
-                  </Fragment>
-                ))}
-                {(aviso.ligar192 || aviso.ajudaAgora) && (
-                  <div className="familia-acoes">
-                    {aviso.ligar192 && <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />}
-                    {aviso.ajudaAgora && (
-                      <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
-                        Ver o que fazer numa emergência
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </div>
-              {aviso.psiquiatra && profissionais && (
-                <CardProfissionais
-                  profissionais={profissionais}
-                  variante="home"
-                  especialidades={["psiquiatra"]}
-                  id={`prumo-profissionais-aviso-${aviso.id}`}
-                  origem="prumo-resultado"
-                />
-              )}
-            </Fragment>
-          ))}
+          {limite.abertos.map(cartaoDeAviso)}
+          {limite.outros.length > 0 && (
+            <Accordion titulo={rotuloOutrosCuidados(limite.outros.length)}>{limite.outros.map(cartaoDeAviso)}</Accordion>
+          )}
         </section>
       )}
 
