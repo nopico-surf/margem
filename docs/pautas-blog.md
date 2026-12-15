@@ -22,7 +22,6 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 - crise de ansiedade o que fazer
 - sintomas de depressão
 - crise de pânico
-- burnout sintomas
 - insônia como dormir
 - luto como lidar
 
@@ -54,3 +53,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-11: fentanil (/blog/fentanil)
 - 2026-12-12: quem bebe todo final de semana é alcoólatra (/blog/beber-todo-final-de-semana)
 - 2026-12-14: síndrome alcoólica fetal (/blog/sindrome-alcoolica-fetal)
+- 2026-12-15: burnout sintomas (/blog/burnout)

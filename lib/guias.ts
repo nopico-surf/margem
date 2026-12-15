@@ -7806,6 +7806,211 @@ export const GUIAS: Guia[] = [
     imagemAlt:
       "Uma gestante com a mão sobre a barriga conversa com uma profissional de saúde de jaleco, sentadas num consultório claro, com plantas e janela ao fundo.",
   },
+  // Guia "burnout sintomas" (15/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/burnout.md). Formato dos títulos: perguntas (o anterior, sindrome-alcoolica-fetal, usou
+  // afirmativos). Fatos conferidos contra a OMS (três dimensões, só contexto de trabalho, fenômeno ocupacional), o
+  // Ministério da Saúde (sinais, causa principal, quem diagnostica, psicoterapia e remédio, um a três meses ou mais) e
+  // a Agência Gov/INSS (15 dias pela empresa, Meu INSS, 135). Estabilidade no emprego ficou de fora por falta de fonte
+  // oficial. Sinais de abstinência conferidos contra o guia de sintomas de abstinência. Mesma exceção de copy dos
+  // outros guias.
+  {
+    slug: "burnout",
+    publicadoEm: "2026-12-15",
+    atualizadoEm: "2026-12-15",
+    title: "Burnout: sintomas, sinais no corpo e o que fazer | Margem",
+    descricao:
+      "Quais são os sintomas de burnout no corpo, nas emoções e no trabalho, como diferenciar de cansaço e depressão, como funciona o afastamento e onde buscar apoio, inclusive pelo SUS.",
+    h1: "Burnout: quais são os sintomas e o que dá pra fazer",
+    abertura:
+      "Você dorme e acorda cansado. O fim de semana passa e não recarrega nada. Uma mensagem do trabalho já aperta o peito, e coisas simples começaram a parecer enormes. Se isso soa familiar, não é preguiça nem fraqueza, e faz sentido querer entender o que está acontecendo.\n\nNeste guia, a gente explica quais são os sintomas de burnout, como ele se diferencia do cansaço comum e da depressão, o que dá pra fazer agora, mesmo quando parar de trabalhar não é uma opção, e como funciona o afastamento. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é burnout?",
+        blocos: [
+          p("Burnout, ou síndrome do esgotamento profissional, é o resultado de um estresse no trabalho que dura muito tempo e não encontra saída. A Organização Mundial da Saúde descreve três partes que costumam aparecer juntas:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Esgotamento: a sensação de estar sem energia nenhuma",
+              "Distância do trabalho: indiferença, irritação ou negatividade com algo que antes importava",
+              "Queda no rendimento: a impressão de que nada do que você faz funciona ou tem valor",
+            ],
+          },
+          p("A palavra burnout fala especificamente do trabalho. Um esgotamento parecido pode vir do cuidado com a família, dos estudos ou de outras situações, e merece o mesmo cuidado, mesmo que o nome seja outro."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas de burnout?",
+        blocos: [
+          p("Os sinais costumam começar leves e crescer aos poucos. Por isso muita gente só percebe quando já está no limite. Eles aparecem em lugares diferentes da vida:"),
+          {
+            tipo: "lista",
+            itens: [
+              "No corpo: cansaço que não passa, dor de cabeça frequente, dores musculares, problemas no estômago ou no intestino, coração acelerado, pressão alta",
+              "No sono e na alimentação: insônia, sono que não descansa, comer muito mais ou muito menos que o habitual",
+              "Nas emoções: irritação, mudanças de humor, sensação de fracasso, insegurança, desesperança",
+              "Na cabeça: dificuldade de se concentrar, esquecimentos, demora pra decidir coisas simples",
+              "Na convivência: vontade de se isolar, falta de paciência com colegas, amigos e família",
+              "No trabalho: aperto no peito antes de começar o dia, indiferença, muito esforço pra fazer o que antes era simples",
+            ],
+          },
+          p("Ninguém precisa ter todos esses sinais, e nenhum deles, sozinho, quer dizer burnout. Vários aparecem também na depressão, na ansiedade, na anemia e em alterações da tireoide. Uma lista ajuda a perceber que algo não vai bem. Quem pode dizer o que é, é um profissional."),
+        ],
+      },
+      {
+        titulo: "É burnout, cansaço ou depressão?",
+        blocos: [
+          p("Os três podem se parecer, e podem acontecer ao mesmo tempo. Alguns pontos ajudam a conversar sobre isso numa consulta:"),
+          {
+            tipo: "tabela",
+            legenda: "Como cansaço comum, burnout e depressão costumam se diferenciar",
+            colunas: ["Ponto", "Cansaço comum", "Burnout", "Depressão"],
+            linhas: [
+              ["De onde costuma vir", "De um período mais puxado", "De um estresse longo no trabalho", "De vários fatores, com ou sem relação com o trabalho"],
+              ["O que acontece com o descanso", "Melhora depois de dormir e folgar", "Uma folga curta não costuma bastar", "O descanso, sozinho, não costuma resolver"],
+              ["Onde pesa", "No corpo, por alguns dias", "Principalmente na relação com o trabalho, e pode se espalhar", "Na vida como um todo, inclusive no que antes dava prazer"],
+            ],
+          },
+          p("A tabela é só um ponto de partida. Burnout sem cuidado pode levar a uma depressão, e quem já vivia com depressão ou ansiedade pode piorar com a pressão do trabalho. Você não precisa saber o nome certo antes de pedir ajuda."),
+        ],
+      },
+      {
+        titulo: "Como é uma crise de burnout?",
+        blocos: [
+          p("Crise de burnout não é um termo médico, mas muita gente usa pra falar do dia em que o corpo trava. Pode ser um choro que não para, não conseguir levantar ou abrir o computador, um branco no meio de uma tarefa conhecida, coração disparado, falta de ar ou tremor."),
+          p("Se isso acontecer, algumas coisas podem ajudar na hora:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Sair por alguns minutos do lugar ou da tarefa, se der",
+              "Soltar o ar devagar, mais devagar do que puxou, algumas vezes",
+              "Beber água e sentar ou encostar em algum lugar firme",
+              "Avisar uma pessoa de confiança, mesmo com uma mensagem curta",
+              "Deixar as decisões grandes, como pedir demissão, pra um momento de mais calma",
+            ],
+          },
+          p("Dor forte no peito, falta de ar que não melhora, desmaio ou confusão precisam de atendimento na hora. Não dá pra saber sozinho se é ansiedade ou um problema no coração. Ligue para o SAMU no 192 ou vá a um pronto atendimento."),
+        ],
+      },
+      {
+        titulo: "O que causa o burnout?",
+        blocos: [
+          p("O excesso de trabalho é a principal causa, mas não a única. Também pesam metas impossíveis, pouca autonomia, falta de reconhecimento, assédio, injustiça, medo de perder o emprego e jornadas que não terminam quando o expediente acaba."),
+          p("Ele é mais conhecido entre quem trabalha sob pressão e cuidando de outras pessoas, como profissionais de saúde, professores e policiais. Mas pode acontecer em qualquer trabalho, com ou sem carteira assinada, inclusive com quem faz entrega, atende público ou soma dois empregos."),
+          p("Por isso a gente não acredita que burnout seja falta de organização ou de resiliência. Dormir melhor e se exercitar ajuda, mas não conserta sozinho uma carga que ninguém aguentaria. O trabalho também precisa mudar."),
+        ],
+      },
+      {
+        titulo: "E quando a bebida ou outra substância vira o jeito de aguentar?",
+        blocos: [
+          p("Beber pra desligar a cabeça no fim do dia, usar estimulante pra render ou tomar calmante pra conseguir dormir é mais comum do que parece. Faz sentido buscar alívio quando o corpo está no limite. O problema é que esse alívio dura pouco e pode piorar o que já estava difícil."),
+          p("O álcool deixa o sono mais leve e tende a aumentar a ansiedade no dia seguinte. Estimulantes escondem o cansaço, mas não devolvem o descanso. E calmante sem acompanhamento pode trazer tolerância e dependência, além de ser perigoso junto com álcool. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool) [Ler sobre o clonazepam](/blog/clonazepam)"),
+          p("Se isso está acontecendo com você, vale contar na consulta. Não é motivo pra vergonha, e ajuda o profissional a cuidar do quadro inteiro. Se você bebe todos os dias ou toma calmante há bastante tempo, não pare de uma vez por conta própria: a retirada pode ser perigosa e fica mais segura com orientação médica. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Como é feito o diagnóstico?",
+        blocos: [
+          p("Não existe exame de sangue ou de imagem que mostre burnout. O diagnóstico é feito numa conversa clínica, com psicólogo ou psiquiatra, sobre os sintomas, há quanto tempo eles aparecem e como está o trabalho. O médico pode pedir exames pra descartar outras causas de cansaço."),
+          p("Testes da internet podem ajudar a organizar o que você sente, mas não dão diagnóstico. Antes da consulta, pode ser útil anotar quando os sinais começaram, o que piora, o que alivia, como anda o sono e o que mudou no trabalho nesse período."),
+        ],
+      },
+      {
+        titulo: "Como é o tratamento?",
+        blocos: [
+          p("A base costuma ser a psicoterapia. Nela dá pra entender o que levou ao esgotamento, reconhecer limites e pensar no que é possível mudar, no seu ritmo. Em alguns casos, o psiquiatra avalia se um remédio pode ajudar, principalmente quando há depressão, ansiedade ou insônia junto."),
+          p("Segundo o Ministério da Saúde, o tratamento costuma fazer efeito entre um e três meses, mas pode levar mais tempo. Cada pessoa tem o seu, e ter dias piores no caminho não significa que você voltou ao começo."),
+          p("O cuidado também passa pelo trabalho: rever a carga, as metas, os horários ou a função. Voltar pro mesmo lugar, nas mesmas condições, pode trazer o esgotamento de volta. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+        ],
+      },
+      {
+        titulo: "O que fazer se não dá pra parar de trabalhar?",
+        blocos: [
+          p("Nem todo mundo pode tirar férias, se afastar ou trocar de emprego. Se esse é o seu caso, alguns passos pequenos podem aliviar enquanto você busca apoio:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Escolher um horário pra silenciar as mensagens do trabalho, mesmo que seja só uma hora antes de dormir",
+              "Proteger as pausas que já existem, como a do almoço, longe da tela quando der",
+              "Separar o que precisa ser feito hoje do que pode esperar, e avisar quando não couber tudo",
+              "Pedir por escrito a definição de prioridades, quando as tarefas não cabem no tempo",
+              "Dividir alguma tarefa de casa com quem mora com você",
+              "Conversar com colegas de confiança: muitas vezes mais gente está passando pelo mesmo",
+            ],
+          },
+          p("Nada disso é obrigação, nem mais uma meta pra cumprir. Se só um desses cabe na sua semana, já é um começo."),
+        ],
+      },
+      {
+        titulo: "Burnout dá direito a afastamento?",
+        blocos: [
+          p("Pode dar. O que define é a avaliação de que você não está em condições de trabalhar naquele período. O médico pode emitir um atestado com o tempo de afastamento que considera necessário."),
+          p("Pra quem tem carteira assinada, a empresa paga os primeiros 15 dias. Se o afastamento passar disso, o pagamento pode ser pedido ao INSS, pelo Meu INSS ou pelo telefone 135. Quem trabalha por conta própria e contribui com o INSS também pode pedir. O INSS analisa os documentos e decide, então guarde atestados, laudos e receitas."),
+          p("O burnout está na lista de doenças relacionadas ao trabalho do Ministério da Saúde. Quando a ligação com o trabalho é reconhecida, as regras do benefício são diferentes. O sindicato da sua categoria, a Defensoria Pública ou um advogado trabalhista podem orientar o seu caso. No SUS, os Centros de Referência em Saúde do Trabalhador, os Cerest, também cuidam de doenças ligadas ao trabalho."),
+        ],
+      },
+      {
+        titulo: "Como ajudar alguém com burnout?",
+        blocos: [
+          p("Escutar sem comparar já ajuda muito. Frases como \"todo mundo está cansado\" ou \"é só tirar férias\" costumam afastar quem já está com dificuldade de falar. Você pode dizer o que percebeu, com cuidado, e perguntar como a pessoa está."),
+          p("Ajuda prática também conta: preparar uma refeição, cuidar das crianças por uma tarde, procurar junto um lugar pra consulta. A decisão continua sendo da pessoa, e você não precisa dar conta de tudo sozinho."),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio?",
+        blocos: [
+          p("Não precisa esperar chegar ao limite pra procurar ajuda. Se os sinais duram semanas ou atrapalham o sono, o trabalho ou a convivência, já vale conversar com alguém."),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e indicar o caminho. Os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo, e a empresa onde você trabalha não fica sabendo do que foi conversado. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se o cansaço vier junto com pensamentos de não querer mais viver, procure ajuda na hora, sem esperar a consulta. O CVV atende 24 horas pelo 188, sem custo. Numa emergência, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quais são os 3 pilares da síndrome de burnout?",
+        resposta:
+          "São as três partes descritas pela Organização Mundial da Saúde: esgotamento ou falta de energia, distância ou negatividade em relação ao trabalho e queda na sensação de que você rende no que faz.",
+      },
+      {
+        pergunta: "Quais são 7 sinais de esgotamento emocional?",
+        resposta:
+          "Alguns dos mais comuns são cansaço que não passa com descanso, irritação, insônia, dificuldade de concentração, vontade de se isolar, sensação de fracasso e perda de interesse pelo que antes importava. Eles também aparecem em outras condições, então vale conversar com um profissional.",
+      },
+      {
+        pergunta: "Quais são os 12 estágios da síndrome de burnout?",
+        resposta:
+          "É um modelo que descreve o esgotamento aos poucos, da necessidade de provar valor e trabalhar cada vez mais, passando por deixar de lado o próprio cuidado e se isolar, até o esgotamento completo. Ele ajuda a entender o processo, mas não serve como diagnóstico, e nem todo mundo passa por todas as etapas ou nessa ordem.",
+      },
+      {
+        pergunta: "Quanto tempo dura o burnout?",
+        resposta:
+          "Varia de pessoa pra pessoa. Segundo o Ministério da Saúde, o tratamento costuma fazer efeito entre um e três meses, mas pode levar mais tempo. As condições de trabalho também pesam nessa recuperação.",
+      },
+      {
+        pergunta: "Burnout é doença?",
+        resposta:
+          "A Organização Mundial da Saúde descreve o burnout como um fenômeno ligado ao trabalho, e não como uma doença em si. No Brasil, o Ministério da Saúde inclui o burnout na lista de doenças relacionadas ao trabalho. Na prática, é um sofrimento real, que merece cuidado.",
+      },
+      {
+        pergunta: "Qual profissional procurar em caso de burnout?",
+        resposta:
+          "Psicólogo e psiquiatra são os mais indicados pra avaliar e acompanhar. O psicólogo conduz a terapia, e o psiquiatra avalia se precisa de remédio ou de atestado. Pelo SUS, o primeiro passo pode ser a Unidade Básica de Saúde.",
+      },
+      {
+        pergunta: "Quem tem burnout pode beber?",
+        resposta:
+          "O álcool pode dar um alívio rápido, mas piora o sono e tende a aumentar a ansiedade no dia seguinte. Com calmante, a mistura é perigosa. Se a bebida virou o jeito de aguentar a rotina, vale falar sobre isso na consulta, sem medo de julgamento.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
