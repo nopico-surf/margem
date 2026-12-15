@@ -8012,6 +8012,8 @@ export const GUIAS: Guia[] = [
     imagemCard: true,
     imagemAlt:
       "Uma mulher de cabelo escuro e cacheado, de camisa clara, sentada perto de uma janela aberta, segura uma xícara e olha para fora. Na mesa de madeira ao lado, um notebook e um caderno fechados e um vaso de planta.",
+    // A cabeça fica perto do alto do recorte: ancorado no centro, o card cortava o rosto.
+    posicaoDaFotoDoCard: "center top",
   },
 ];
 
