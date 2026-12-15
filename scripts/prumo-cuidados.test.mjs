@@ -33,7 +33,7 @@ const ORDEM_DA_TABELA = [
 test("a lista completa segue a ordem da tabela da fila", () => {
   assert.deepEqual(TODOS_OS_CUIDADOS, ORDEM_DA_TABELA);
   // E a tabela da fila de fato cita esses blocos nessa ordem.
-  const linhas = fila.split("\n").filter((linha) => linha.startsWith("| `") && linha.includes("CUIDADOS_"));
+  const linhas = fila.split(/\r?\n/).filter((linha) => linha.startsWith("| `") && linha.includes("CUIDADOS_"));
   const daFila = linhas.flatMap((linha) => linha.match(/CUIDADOS_[A-Z_]+/g));
   assert.deepEqual(daFila, ORDEM_DA_TABELA);
 });
@@ -121,7 +121,7 @@ test("os blocos de cuidados não têm travessão nem palavra proibida", () => {
 
 test("a página de ajuda acrescenta os dois textos da fila, palavra por palavra", () => {
   const daFila = fila
-    .split("\n")
+    .split(/\r?\n/)
     .filter((linha) => /^`(Overdose de opioide|Estimulante, MDMA e inalante)/.test(linha))
     .map((linha) => linha.replace(/^`|`$/g, ""));
   assert.equal(daFila.length, 2);
