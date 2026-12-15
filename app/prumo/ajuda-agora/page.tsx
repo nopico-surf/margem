@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { CardHeader } from "@/components/conversa/CardHeader";
-import { CONTATOS_PRUMO } from "@/lib/prumo/ajuda";
+import { CONTATOS_PRUMO, TEXTOS_EMERGENCIA_PRUMO } from "@/lib/prumo/ajuda";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 
 const SINAIS_192 = [
@@ -37,6 +37,15 @@ export default function AjudaAgoraPage() {
           convulsão. Fale antes com um médico, numa UBS ou com um psiquiatra parceiro.
         </p>
       </div>
+      {TEXTOS_EMERGENCIA_PRUMO.map((paragrafos) => (
+        <div key={paragrafos[0]} className="familia-cartao familia-cartao-alerta">
+          {paragrafos.map((paragrafo) => (
+            <p key={paragrafo} className="text-large">
+              {paragrafo}
+            </p>
+          ))}
+        </div>
+      ))}
       <Suspense fallback={<ContatosEmergencia contatos={CONTATOS_PRUMO} tipoRecurso="emergencia_prumo" />}>
         <Contatos />
       </Suspense>

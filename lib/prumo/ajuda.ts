@@ -3,6 +3,19 @@
 // arquivo é de cliente, e a página, que é de servidor, não consegue ler a lista dele. Só o tipo vem de lá.
 import type { Contato } from "@/components/familia/ContatosEmergencia";
 
+// Os dois textos acrescentados à página (fila docs/prumo/P1b-fila.md, T08), palavra por palavra. Cada um é um
+// cartão, partido em dois parágrafos de no máximo 3 frases: o que se vê e o que fazer.
+export const TEXTOS_EMERGENCIA_PRUMO: string[][] = [
+  [
+    "Overdose de opioide, ou mistura de álcool, calmante, opioide, cetamina e inalante. Respiração muito lenta ou com pausas, pessoa que não acorda quando chamam, lábios ou pontas dos dedos arroxeados, ronco estranho.",
+    "Ligue 192. Deite a pessoa de lado, solte a roupa do pescoço e fique junto até a ajuda chegar. Não dê nada para comer nem beber.",
+  ],
+  [
+    "Estimulante, MDMA e inalante. Dor no peito, falta de ar, convulsão, pele muito quente com confusão, ou desconfiança forte que não passa.",
+    "Ligue 192 ou vá a uma UPA. Se foi inalante, diga isso para quem atender, porque muda o atendimento. Pensamento de se machucar: 188, a qualquer hora, de graça.",
+  ],
+];
+
 const UNIDADES = "Ver unidades perto de mim";
 
 export const CONTATOS_PRUMO: Contato[] = [

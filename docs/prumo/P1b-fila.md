@@ -116,7 +116,7 @@ O que fica de fora de propósito: anabolizante e remédio para emagrecer, porque
 | T05 | Regras de segurança no resultado, nos dois arquivos | T03 | opus · xhigh | feito em 15/12 |
 | T06 | Textos no formato real do parser | T01 | sonnet · medium | feito em 15/12 |
 | T07 | Limite de cards e "Ver outros cuidados" | T05, T06 | sonnet · high | feito em 15/12 |
-| T08 | Página de cuidados | T06 | sonnet · high | pendente |
+| T08 | Página de cuidados | T06 | sonnet · high | feito em 15/12 |
 | T09 | Conferência independente dos avisos | T04 a T08 | opus · high | pendente |
 | T10 | Registro na revisão de conteúdo e no desenho | T09 | haiku · low | pendente |
 

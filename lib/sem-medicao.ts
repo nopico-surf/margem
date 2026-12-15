@@ -8,8 +8,9 @@
 export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|receber|admin|profissional)(\/|$)/;
 
 // Telas do Prumo que mostram as respostas ou o contato da pessoa (nome, e-mail e WhatsApp em /prumo/entrar): sem o GTM (e o Clarity e o pixel que vêm por ele).
+// A de cuidados entra porque mostra só as substâncias marcadas, o que já diz o que a pessoa respondeu.
 // O Mixpanel continua, só com os eventos "prumo_", que não levam resposta (lib/mixpanel.ts).
-export const ROTA_COM_RESPOSTAS = /^\/prumo\/(diagnostico|entrar|resultado)(\/|$)/;
+export const ROTA_COM_RESPOSTAS = /^\/prumo\/(diagnostico|entrar|resultado|cuidados)(\/|$)/;
 
 // Quem chega nessas telas navegando de uma página com o GTM continua no mesmo documento, e as tags
 // seguiriam vendo a tela: recarrega pra abrir sem ele.
