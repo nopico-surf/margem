@@ -60,6 +60,7 @@ const RECORTES = {
   fentanil: { sujeito: [620, 1360], topo: 300, largura: 1500 },
   "beber-todo-final-de-semana": { sujeito: [330, 1880], topo: 60, largura: 1800 },
   "sindrome-alcoolica-fetal": { sujeito: [90, 1790], topo: 100, largura: 1860 },
+  burnout: { sujeito: [178, 1818], topo: 50, largura: 1840 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

@@ -8008,8 +8008,10 @@ export const GUIAS: Guia[] = [
           "O álcool pode dar um alívio rápido, mas piora o sono e tende a aumentar a ansiedade no dia seguinte. Com calmante, a mistura é perigosa. Se a bebida virou o jeito de aguentar a rotina, vale falar sobre isso na consulta, sem medo de julgamento.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Uma mulher de cabelo escuro e cacheado, de camisa clara, sentada perto de uma janela aberta, segura uma xícara e olha para fora. Na mesa de madeira ao lado, um notebook e um caderno fechados e um vaso de planta.",
   },
 ];
 
