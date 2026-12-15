@@ -110,9 +110,9 @@ O que fica de fora de propósito: anabolizante e remédio para emagrecer, porque
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
 | T01 | Privacidade: estatística sem vínculo com a pessoa | nenhuma | opus · xhigh | feito em 14/12 |
-| T02 | Apagar as respostas de teste já gravadas | T01 | opus · high | pendente |
-| T03 | Modelo de dados: substância, família e migração | T01 | sonnet · high | pendente |
-| T04 | Perguntas Q-A, Q-B, Q-C e "já passou mal" | T03 | sonnet · high | pendente |
+| T02 | Apagar as respostas de teste já gravadas | T01 | opus · high | feito em 14/12 |
+| T03 | Modelo de dados: substância, família e migração | T01 | sonnet · high | feito em 14/12 |
+| T04 | Perguntas Q-A, Q-B, Q-C e "já passou mal" | T03 | sonnet · high | feito em 15/12, falta o print em 375px |
 | T05 | Regras de segurança no resultado, nos dois arquivos | T03 | opus · xhigh | pendente |
 | T06 | Textos no formato real do parser | T01 | sonnet · medium | pendente |
 | T07 | Limite de cards e "Ver outros cuidados" | T05, T06 | sonnet · high | pendente |

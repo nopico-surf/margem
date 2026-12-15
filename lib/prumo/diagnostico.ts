@@ -5,13 +5,45 @@
 // Este arquivo não importa nada: os testes rodam com `node --test` direto no .ts (o Node tira os
 // tipos), e import sem extensão quebraria lá. Quem precisa de tipo daqui usa `import type`.
 
-export type Substancia = "alcool" | "maconha" | "cocaina_crack" | "remedios" | "outras_drogas" | "apostas";
+// Q-A (chave `substancias`), Q-B (`tipo_remedio`, só com `remedio`) e Q-C (`qual_droga`, só com `outra_droga`):
+// fila docs/prumo/P1b-fila.md, seção "A lógica completa".
+export type Substancia = "alcool" | "maconha" | "cocaina_crack" | "remedio" | "outra_droga" | "nicotina" | "apostas";
+export type TipoRemedio = "calmante" | "remedio_dor" | "remedio_atencao" | "outro_remedio" | "nao_sei_remedio";
+export type QualDroga =
+  | "metanfetamina"
+  | "mdma"
+  | "psicodelico"
+  | "cetamina"
+  | "oxido_nitroso"
+  | "opioide_ilicito"
+  | "inalante"
+  | "nps"
+  | "outra"
+  | "nao_sei";
+export type ValorSubstancia = Substancia | TipoRemedio | QualDroga;
+export type Familia =
+  | "alcool"
+  | "calmante"
+  | "remedio_indefinido"
+  | "opioide"
+  | "estimulante"
+  | "empatogeno"
+  | "psicodelico"
+  | "dissociativo"
+  | "inalante"
+  | "nps"
+  | "maconha"
+  | "nicotina"
+  | "apostas"
+  | "outra";
 export type Estagio = "AINDA_NAO_SEI" | "QUER_DIMINUIR" | "QUER_PARAR" | "MANTENDO" | "VOLTOU";
 export type Gatilho = "estresse" | "tristeza" | "pessoas" | "dinheiro" | "tedio" | "cansaco" | "nao_sei";
 
 // As múltiplas guardam a ordem em que a pessoa marcou: o primeiro item é o principal.
 export type Respostas = {
   substancias?: Substancia[];
+  tipo_remedio?: TipoRemedio[];
+  qual_droga?: QualDroga[];
   frequencia?: "diario" | "semanal" | "fim_de_semana" | "as_vezes";
   tempo?: "curto" | "medio" | "longo";
   estagio?: Estagio;
@@ -22,6 +54,8 @@ export type Respostas = {
   // Perguntas de segurança. As duas primeiras só aparecem para quem marcou alguma substância.
   abstinencia?: "nao" | "as_vezes" | "sim" | "nunca_fico_sem";
   passou_mal?: "nao" | "uma_vez" | "mais_vezes";
+  // Só para quem passou mal (uma vez ou mais): alguém precisou acordar ou reanimar a pessoa.
+  precisou_reanimar?: "sim" | "nao";
   autolesao?: "nao" | "as_vezes" | "frequente";
   apoio?: "sim" | "mais_ou_menos" | "nao";
   objetivo?: "entender" | "riscos" | "usar_menos" | "dar_um_tempo" | "parar" | "vontade";
@@ -37,28 +71,142 @@ export type Pergunta = {
   tipo: "unica" | "multipla";
   opcoes: Opcao[];
   seguranca?: boolean;
+  // Texto de apoio abaixo do título. Sem ele, a múltipla mostra o apoio padrão da tela.
+  apoio?: string;
   // Pergunta condicional: só aparece (e só conta como obrigatória) quando isto devolve true.
   condicao?: (respostas: Respostas) => boolean;
 };
 
-// Qualquer item diferente de apostas.
+// Qualquer item diferente de apostas e de cigarro ou vape. Decisão do fundador em 14/12/2026: a nicotina é
+// tratada como apostas, sem abstinência perigosa nem "passou mal". Quem marca nicotina junto de outra
+// substância continua contando.
 export function usaSubstancia(respostas: Respostas) {
-  return Boolean(respostas.substancias?.some((substancia) => substancia !== "apostas"));
+  return Boolean(respostas.substancias?.some((substancia) => substancia !== "apostas" && substancia !== "nicotina"));
+}
+
+// Passou mal uma vez ou mais de uma, com alguma substância marcada. Abre a pergunta de reanimação.
+function passouMalComUso(respostas: Respostas) {
+  return usaSubstancia(respostas) && (respostas.passou_mal === "uma_vez" || respostas.passou_mal === "mais_vezes");
+}
+
+// Rótulos das três perguntas de substância, no padrão do ROTULO_PROBLEMA do Fôlego: uma tabela só, e as
+// opções das perguntas saem dela.
+export const ROTULO_SUBSTANCIA: Record<ValorSubstancia, string> = {
+  alcool: "Álcool",
+  maconha: "Maconha ou haxixe",
+  cocaina_crack: "Cocaína ou crack",
+  remedio: "Remédio de farmácia",
+  outra_droga: "Outra droga",
+  nicotina: "Cigarro ou vape",
+  apostas: "Apostas",
+  calmante: "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem)",
+  remedio_dor: "Remédio para dor com opioide (tramadol, codeína, morfina, oxicodona)",
+  remedio_atencao: "Remédio para a atenção fora da receita (Ritalina, Venvanse)",
+  outro_remedio: "Outro remédio",
+  nao_sei_remedio: "Não sei qual",
+  metanfetamina: "Metanfetamina (cristal, ice)",
+  mdma: "Ecstasy, MD ou bala",
+  psicodelico: "LSD, cogumelo, ayahuasca ou DMT",
+  cetamina: "Cetamina (K, keta)",
+  oxido_nitroso: "Balão, o gás do riso",
+  opioide_ilicito: "Heroína ou fentanil",
+  inalante: "Lança-perfume, loló, cola ou tinner",
+  nps: 'Algo que você não sabe o que era, ou "maconha sintética" (K2, K4)',
+  outra: "Outra",
+  nao_sei: "Não sei",
+};
+
+const OPCOES_Q_A: Substancia[] = ["alcool", "maconha", "cocaina_crack", "remedio", "outra_droga", "nicotina", "apostas"];
+const OPCOES_Q_B: TipoRemedio[] = ["calmante", "remedio_dor", "remedio_atencao", "outro_remedio", "nao_sei_remedio"];
+const OPCOES_Q_C: QualDroga[] = [
+  "metanfetamina",
+  "mdma",
+  "psicodelico",
+  "cetamina",
+  "oxido_nitroso",
+  "opioide_ilicito",
+  "inalante",
+  "nps",
+  "outra",
+  "nao_sei",
+];
+
+const opcoesDe = (valores: ValorSubstancia[]): Opcao[] => valores.map((valor) => ({ valor, rotulo: ROTULO_SUBSTANCIA[valor] }));
+
+// Família de cada valor das três perguntas. `remedio` e `outra_droga` ficam de fora: só abrem a Q-B e a Q-C.
+const FAMILIA_POR_VALOR = new Map<string, Familia>([
+  ["alcool", "alcool"],
+  ["maconha", "maconha"],
+  ["cocaina_crack", "estimulante"],
+  ["nicotina", "nicotina"],
+  ["apostas", "apostas"],
+  ["calmante", "calmante"],
+  ["remedio_dor", "opioide"],
+  ["remedio_atencao", "estimulante"],
+  ["outro_remedio", "outra"],
+  ["nao_sei_remedio", "remedio_indefinido"],
+  ["metanfetamina", "estimulante"],
+  ["mdma", "empatogeno"],
+  ["psicodelico", "psicodelico"],
+  ["cetamina", "dissociativo"],
+  ["oxido_nitroso", "dissociativo"],
+  ["opioide_ilicito", "opioide"],
+  ["inalante", "inalante"],
+  ["nps", "nps"],
+  ["outra", "outra"],
+  ["nao_sei", "outra"],
+]);
+
+// Família de um valor de Q-A, Q-B ou Q-C. null para `remedio` e `outra_droga` (abrem a pergunta seguinte) e
+// para qualquer valor desconhecido.
+export function familiaDe(valor: string): Familia | null {
+  return FAMILIA_POR_VALOR.get(valor) ?? null;
+}
+
+// As famílias das respostas, sem repetir, na ordem em que aparecem (Q-A, depois Q-B, depois Q-C). Quem marca
+// "Remédio de farmácia" ou "Outra droga" e não escolhe nada na pergunta seguinte cai em `outra`.
+export function familiasDe(respostas: Respostas): Familia[] {
+  const valores = [...(respostas.substancias ?? []), ...(respostas.tipo_remedio ?? []), ...(respostas.qual_droga ?? [])];
+  const familias = new Set<Familia>();
+  for (const valor of valores) {
+    const familia = familiaDe(valor);
+    if (familia) familias.add(familia);
+  }
+  if (respostas.substancias?.includes("remedio") && !respostas.tipo_remedio?.length) familias.add("outra");
+  if (respostas.substancias?.includes("outra_droga") && !respostas.qual_droga?.length) familias.add("outra");
+  return [...familias];
+}
+
+const FAMILIAS_QUE_REDUZEM_A_RESPIRACAO: Familia[] = ["alcool", "calmante", "remedio_indefinido", "opioide", "dissociativo", "inalante"];
+
+// Quantas famílias que reduzem a respiração aparecem. Duas ou mais é a regra de mistura (AVISO_MISTURA, T05).
+export function reduzemRespiracao(respostas: Respostas): number {
+  return familiasDe(respostas).filter((familia) => FAMILIAS_QUE_REDUZEM_A_RESPIRACAO.includes(familia)).length;
 }
 
 export const PERGUNTAS: Pergunta[] = [
   {
     chave: "substancias",
-    titulo: "O que você quer cuidar hoje?",
+    titulo: "Quais dessas fazem parte do seu uso?",
     tipo: "multipla",
-    opcoes: [
-      { valor: "alcool", rotulo: "Álcool" },
-      { valor: "maconha", rotulo: "Maconha" },
-      { valor: "cocaina_crack", rotulo: "Cocaína ou crack" },
-      { valor: "remedios", rotulo: "Calmantes, remédios para dormir ou para dor" },
-      { valor: "outras_drogas", rotulo: "Outras drogas" },
-      { valor: "apostas", rotulo: "Apostas / bets" },
-    ],
+    apoio: "Pode marcar mais de uma.",
+    opcoes: opcoesDe(OPCOES_Q_A),
+  },
+  {
+    chave: "tipo_remedio",
+    titulo: "Qual tipo de remédio?",
+    tipo: "multipla",
+    apoio: "Se não souber o nome, tudo bem, dá para marcar 'não sei qual'.",
+    condicao: (respostas) => Boolean(respostas.substancias?.includes("remedio")),
+    opcoes: opcoesDe(OPCOES_Q_B),
+  },
+  {
+    chave: "qual_droga",
+    titulo: "Qual delas?",
+    tipo: "multipla",
+    apoio: "Pode marcar mais de uma.",
+    condicao: (respostas) => Boolean(respostas.substancias?.includes("outra_droga")),
+    opcoes: opcoesDe(OPCOES_Q_C),
   },
   {
     chave: "frequencia",
@@ -171,6 +319,17 @@ export const PERGUNTAS: Pergunta[] = [
     ],
   },
   {
+    chave: "precisou_reanimar",
+    titulo: "Nessa vez, alguém precisou te acordar ou te reanimar?",
+    tipo: "unica",
+    seguranca: true,
+    condicao: passouMalComUso,
+    opcoes: [
+      { valor: "sim", rotulo: "Sim" },
+      { valor: "nao", rotulo: "Não" },
+    ],
+  },
+  {
     chave: "autolesao",
     titulo: "Nas últimas duas semanas, você pensou em se machucar ou em não querer mais viver?",
     tipo: "unica",
@@ -213,11 +372,12 @@ export function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
   return null;
 }
 
-// Abstinência. Com álcool ou remédios, parar de uma vez pode ser perigoso: vale também para quem usa
-// todos os dias, mesmo sem relatar sintoma (mesmo critério do AVISO_ALCOOL_DIARIO do Fôlego).
+// Abstinência. Com álcool ou calmante (família `calmante`, que vem da Q-B), parar de uma vez pode ser
+// perigoso: vale também para quem usa todos os dias, mesmo sem relatar sintoma (mesmo critério do
+// AVISO_ALCOOL_DIARIO do Fôlego).
 export function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   if (!usaSubstancia(r)) return null;
-  const alcoolOuRemedio = Boolean(r.substancias?.some((s) => s === "alcool" || s === "remedios"));
+  const alcoolOuRemedio = Boolean(r.substancias?.includes("alcool") || r.tipo_remedio?.includes("calmante"));
   const reage = r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem";
   if (alcoolOuRemedio && (reage || r.frequencia === "diario")) return "alcool_remedios";
   if (reage) return "outras";
@@ -247,6 +407,31 @@ export function diagnosticoCompleto(respostas: Respostas) {
   return PERGUNTAS.every((pergunta) => respondida(pergunta, respostas));
 }
 
+// Respostas gravadas antes da P1b (fila docs/prumo/P1b-fila.md, T03) usavam `remedios` e `outras_drogas` na
+// Q-A. `remedios` vira `remedio` + `calmante` na Q-B, de propósito e não `outra`: é o lado conservador, porque
+// mantém o aviso de que parar de uma vez pode ser perigoso. `outras_drogas` vira `outra_droga` + `outra` na Q-C.
+// O resto não muda. Roda na leitura do localStorage, antes de sanitizarRespostas; não mexe na entrada e não
+// faz nada com respostas que já estão no formato novo.
+export function migrarRespostasAntigas(entrada: unknown): unknown {
+  if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) return entrada;
+  const bruto = entrada as Record<string, unknown>;
+  if (!Array.isArray(bruto.substancias)) return entrada;
+  const antigas = bruto.substancias.filter((item) => item === "remedios" || item === "outras_drogas");
+  if (antigas.length === 0) return entrada;
+
+  const migrado: Record<string, unknown> = { ...bruto };
+  migrado.substancias = [
+    ...new Set(bruto.substancias.map((item) => (item === "remedios" ? "remedio" : item === "outras_drogas" ? "outra_droga" : item))),
+  ];
+  const acrescentar = (chave: string, valor: string) => {
+    const atual = Array.isArray(bruto[chave]) ? (bruto[chave] as unknown[]) : [];
+    migrado[chave] = atual.includes(valor) ? atual : [...atual, valor];
+  };
+  if (antigas.includes("remedios")) acrescentar("tipo_remedio", "calmante");
+  if (antigas.includes("outras_drogas")) acrescentar("qual_droga", "outra");
+  return migrado;
+}
+
 // Valida o que vem do navegador (localStorage): só chaves e valores conhecidos, e as múltiplas na
 // ordem em que foram marcadas.
 export function sanitizarRespostas(entrada: unknown): Respostas {
@@ -265,11 +450,22 @@ export function sanitizarRespostas(entrada: unknown): Respostas {
     }
     if (typeof valor === "string" && validos.has(valor)) limpo[pergunta.chave] = valor;
   }
-  const resultado = limpo as Respostas;
+  return limparDependentes(limpo as Respostas);
+}
+
+// Apaga a resposta de toda pergunta que, com as respostas de agora, não aparece mais: Q-B sem "Remédio de
+// farmácia", Q-C sem "Outra droga", abstinência e "passou mal" sem substância, reanimação sem "passou mal".
+// Não altera a entrada. Roda ao limpar o que vem do navegador e a cada marca ou desmarca na tela.
+export function limparDependentes(respostas: Respostas): Respostas {
+  const resultado = { ...respostas };
   if (!usaSubstancia(resultado)) {
     delete resultado.abstinencia;
     delete resultado.passou_mal;
   }
+  if (!passouMalComUso(resultado)) delete resultado.precisou_reanimar;
+  // Q-B e Q-C só valem com a opção que as abre.
+  if (!resultado.substancias?.includes("remedio")) delete resultado.tipo_remedio;
+  if (!resultado.substancias?.includes("outra_droga")) delete resultado.qual_droga;
   return resultado;
 }
 

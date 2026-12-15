@@ -8,3 +8,6 @@ supabase/.temp/
 
 certificates
 .claude/settings.local.json
+
+# cópias de dados reais do Prumo (docs/prumo/P1b-fila.md, T02)
+docs/prumo/backup-*.json

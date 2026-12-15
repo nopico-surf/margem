@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { lerBlocos, PALAVRAS_PROIBIDAS } from "../lib/familia/resultado.ts";
 import { montarResultadoPrumo } from "../lib/prumo/resultado.ts";
-import { avisoAbstinencia, avisoPassouMal, nivelAutolesao, PERGUNTAS } from "../lib/prumo/diagnostico.ts";
+import { avisoAbstinencia, avisoPassouMal, migrarRespostasAntigas, nivelAutolesao, PERGUNTAS, sanitizarRespostas } from "../lib/prumo/diagnostico.ts";
 
 const markdown = readFileSync(fileURLToPath(new URL("../content/prumo/resultado-blocos.md", import.meta.url)), "utf8");
 const blocos = lerBlocos(markdown);
@@ -142,11 +142,26 @@ test("ainda não sabe, mais de 2 anos, sem apoio e sem saber o ganho: só o FAVO
 
 test("as regras de segurança repetidas em lib/prumo/resultado.ts dão o mesmo que as de diagnostico.ts", () => {
   const combinacoes = [];
-  for (const substancias of [["alcool"], ["remedios"], ["maconha"], ["apostas"], ["apostas", "cocaina_crack"]]) {
+  const usos = [
+    { substancias: ["alcool"] },
+    { substancias: ["remedio"], tipo_remedio: ["calmante"] },
+    { substancias: ["remedio"], tipo_remedio: ["remedio_dor"] },
+    { substancias: ["remedio"], tipo_remedio: ["nao_sei_remedio", "remedio_atencao"] },
+    { substancias: ["remedio", "alcool"], tipo_remedio: ["outro_remedio"] },
+    { substancias: ["outra_droga"], qual_droga: ["cetamina"] },
+    { substancias: ["maconha"] },
+    { substancias: ["nicotina"] },
+    { substancias: ["nicotina", "apostas"] },
+    { substancias: ["nicotina", "alcool"] },
+    { substancias: ["nicotina", "maconha"] },
+    { substancias: ["apostas"] },
+    { substancias: ["apostas", "cocaina_crack"] },
+  ];
+  for (const uso of usos) {
     for (const frequencia of ["diario", "semanal"]) {
       for (const abstinencia of ["nao", "as_vezes", "sim", "nunca_fico_sem"]) {
         for (const passou_mal of ["nao", "uma_vez", "mais_vezes"]) {
-          for (const autolesao of ["nao", "as_vezes", "frequente"]) combinacoes.push({ ...BASE, substancias, frequencia, abstinencia, passou_mal, autolesao });
+          for (const autolesao of ["nao", "as_vezes", "frequente"]) combinacoes.push({ ...BASE, ...uso, frequencia, abstinencia, passou_mal, autolesao });
         }
       }
     }
@@ -161,4 +176,50 @@ test("as regras de segurança repetidas em lib/prumo/resultado.ts dão o mesmo q
     assert.equal(resultado.avisos[0]?.psiquiatra ?? false, abstinencia === "alcool_remedios");
     assert.equal(resultado.alertaAutolesao?.nivel ?? null, nivelAutolesao(respostas));
   }
+});
+
+test("resposta antiga com remedios abre o resultado e mostra o aviso de calmante, igual a antes", () => {
+  const antigo = { ...BASE, substancias: ["remedios"], frequencia: "semanal", abstinencia: "nunca_fico_sem" };
+  const respostas = sanitizarRespostas(migrarRespostasAntigas(antigo));
+  const resultado = montarResultadoPrumo(respostas, blocos);
+  assert.equal(resultado.avisos[0].id, "abstinencia");
+  assert.equal(resultado.avisos[0].psiquiatra, true);
+  assert.equal(resultado.avisos[0].texto, texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
+  // O bloco de redução de danos de remédios continua o mesmo, agora para `remedio`.
+  assert.deepEqual(resultado.reducaoDeDanos.itens, blocos.get("RD_REMEDIOS").map((linha) => linha.replace(/^-\s+/, "")));
+  // Todo dia, sem sintoma nenhum, também dava o aviso.
+  const diario = sanitizarRespostas(migrarRespostasAntigas({ ...BASE, substancias: ["remedios"], frequencia: "diario", abstinencia: "nao" }));
+  assert.equal(montarResultadoPrumo(diario, blocos).avisos[0].texto, texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
+});
+
+test("resposta antiga com outras_drogas abre o resultado com o bloco de redução de danos de outras drogas", () => {
+  const antigo = { ...BASE, substancias: ["outras_drogas"], abstinencia: "nao" };
+  const resultado = montarResultadoPrumo(sanitizarRespostas(migrarRespostasAntigas(antigo)), blocos);
+  assert.deepEqual(resultado.reducaoDeDanos.itens, blocos.get("RD_OUTRAS_DROGAS").map((linha) => linha.replace(/^-\s+/, "")));
+  assert.deepEqual(resultado.avisos, []);
+});
+
+test("resposta antiga sem as chaves novas abre sem erro", () => {
+  const antigo = { ...BASE, substancias: ["maconha", "cocaina_crack"], abstinencia: "sim" };
+  const resultado = montarResultadoPrumo(sanitizarRespostas(migrarRespostasAntigas(antigo)), blocos);
+  assert.equal(resultado.avisos[0].texto, texto("AVISO_ABSTINENCIA_OUTRAS"));
+  assert.equal(resultado.reducaoDeDanos.titulo, texto("RD_TITULO_USO"));
+});
+
+test("cada opção da Q-A, marcada sozinha, abre o resultado", () => {
+  for (const opcao of PERGUNTAS.find((pergunta) => pergunta.chave === "substancias").opcoes) {
+    const respostas = { ...BASE, substancias: [opcao.valor] };
+    if (opcao.valor === "remedio") respostas.tipo_remedio = ["nao_sei_remedio"];
+    if (opcao.valor === "outra_droga") respostas.qual_droga = ["nao_sei"];
+    assert.ok(montarResultadoPrumo(sanitizarRespostas(respostas), blocos).reducaoDeDanos.itens.length > 0, opcao.valor);
+  }
+});
+
+test("T04: cigarro ou vape sozinho, ou com apostas, não dá aviso de abstinência nem de passou mal; com outra substância dá", () => {
+  for (const substancias of [["nicotina"], ["nicotina", "apostas"]]) {
+    const resultado = montarResultadoPrumo({ ...BASE, substancias, frequencia: "diario", abstinencia: "sim", passou_mal: "mais_vezes" }, blocos);
+    assert.deepEqual(resultado.avisos, [], substancias.join());
+  }
+  const junto = montarResultadoPrumo({ ...BASE, substancias: ["nicotina", "alcool"], frequencia: "diario", passou_mal: "uma_vez" }, blocos);
+  assert.deepEqual(junto.avisos.map((aviso) => aviso.id), ["abstinencia", "passou_mal"]);
 });

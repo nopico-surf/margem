@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
-import { perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { limparDependentes, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
@@ -56,7 +56,7 @@ export function DiagnosticoPrumo() {
 
   function escolher(valor: string) {
     if (pergunta.tipo === "unica") {
-      const novas = { ...respostas, [pergunta.chave]: valor };
+      const novas = limparDependentes({ ...respostas, [pergunta.chave]: valor });
       atualizar(novas);
       avancar(novas);
       return;
@@ -64,7 +64,8 @@ export function DiagnosticoPrumo() {
     const atual = (respostas[pergunta.chave] as string[] | undefined) ?? [];
     // Na ordem em que foi marcado: o primeiro é o principal.
     const lista = atual.includes(valor) ? atual.filter((item) => item !== valor) : [...atual, valor];
-    atualizar({ ...respostas, [pergunta.chave]: lista });
+    // Desmarcar "Remédio de farmácia" ou "Outra droga" apaga a resposta da pergunta que eles abriam.
+    atualizar(limparDependentes({ ...respostas, [pergunta.chave]: lista }));
   }
 
   const valorAtual = respostas[pergunta.chave];
@@ -87,7 +88,7 @@ export function DiagnosticoPrumo() {
         </span>
       </div>
 
-      <CardHeader as="h1" title={pergunta.titulo} description={pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined} />
+      <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />
 
       <div className="familia-opcoes" data-tipo={pergunta.tipo} role={pergunta.tipo === "unica" ? "radiogroup" : "group"}>
         {pergunta.opcoes.map((opcao) => (

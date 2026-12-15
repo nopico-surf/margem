@@ -35,8 +35,11 @@ const RD_POR_SUBSTANCIA: Record<Exclude<Substancia, "apostas">, string> = {
   alcool: "RD_ALCOOL",
   maconha: "RD_MACONHA",
   cocaina_crack: "RD_COCAINA_CRACK",
-  remedios: "RD_REMEDIOS",
-  outras_drogas: "RD_OUTRAS_DROGAS",
+  remedio: "RD_REMEDIOS",
+  outra_droga: "RD_OUTRAS_DROGAS",
+  // Ainda não existe bloco de redução de danos para cigarro ou vape: por enquanto usa o das outras drogas, só
+  // para o resultado abrir. O texto próprio vem na T06.
+  nicotina: "RD_OUTRAS_DROGAS",
 };
 
 function linhas(blocos: Blocos, id: string) {
@@ -55,7 +58,7 @@ function itens(blocos: Blocos, id: string) {
 
 // Iguais às de lib/prumo/diagnostico.ts (ver o topo do arquivo).
 function usaSubstancia(r: Respostas) {
-  return Boolean(r.substancias?.some((substancia) => substancia !== "apostas"));
+  return Boolean(r.substancias?.some((substancia) => substancia !== "apostas" && substancia !== "nicotina"));
 }
 
 function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
@@ -66,7 +69,7 @@ function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
 
 function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   if (!usaSubstancia(r)) return null;
-  const alcoolOuRemedio = Boolean(r.substancias?.some((s) => s === "alcool" || s === "remedios"));
+  const alcoolOuRemedio = Boolean(r.substancias?.includes("alcool") || r.tipo_remedio?.includes("calmante"));
   const reage = r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem";
   if (alcoolOuRemedio && (reage || r.frequencia === "diario")) return "alcool_remedios";
   if (reage) return "outras";

@@ -1,14 +1,15 @@
 "use client";
 
 import { CHAVE_ESTATISTICA_PRUMO, CHAVE_RESPOSTAS_PRUMO } from "./config";
-import { diagnosticoCompleto, respostasDaEstatistica, sanitizarRespostas, type Respostas } from "./diagnostico";
+import { diagnosticoCompleto, migrarRespostasAntigas, respostasDaEstatistica, sanitizarRespostas, type Respostas } from "./diagnostico";
 
 // As respostas do diagnóstico do Prumo ficam no aparelho, e é delas que o resultado sai. Para o servidor vai
 // só a estatística, sem nada da pessoa (enviarEstatisticaPrumo). Tudo aqui tolera localStorage bloqueado.
 
 export function lerRespostasPrumo(): Respostas {
   try {
-    return sanitizarRespostas(JSON.parse(window.localStorage.getItem(CHAVE_RESPOSTAS_PRUMO) ?? "{}"));
+    // Respostas gravadas antes da P1b trocam de valor antes da limpeza (migrarRespostasAntigas).
+    return sanitizarRespostas(migrarRespostasAntigas(JSON.parse(window.localStorage.getItem(CHAVE_RESPOSTAS_PRUMO) ?? "{}")));
   } catch {
     return {};
   }
