@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Accordion } from "@/components/ui/Accordion";
-import { diagnosticoCompleto, familiasDe } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado, familiasDe } from "@/lib/prumo/diagnostico";
 import { blocosDeCuidados, TODOS_OS_CUIDADOS } from "@/lib/prumo/cuidados";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -21,7 +21,7 @@ export function CuidadosPrumo({ blocos }: { blocos: Record<string, string[]> }) 
   useEffect(() => {
     if (recarregarSemGtm()) return;
     const respostas = lerRespostasPrumo();
-    const dasRespostas = diagnosticoCompleto(respostas) ? blocosDeCuidados(familiasDe(respostas), respostas.qual_droga) : [];
+    const dasRespostas = diagnosticoAbreResultado(respostas) ? blocosDeCuidados(familiasDe(respostas), respostas.qual_droga) : [];
     setExibicao(dasRespostas.length > 0 ? { blocos: dasRespostas, abertos: true } : { blocos: TODOS_OS_CUIDADOS, abertos: false });
   }, []);
 

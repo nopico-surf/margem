@@ -50,6 +50,11 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 | 2026-12-10 | 1 | Prumo, P1: página Precisa de ajuda agora e contatos | `app/prumo/ajuda-agora/page.tsx`, `lib/prumo/ajuda.ts` |
 | 2026-12-10 | 1 | Prumo, P1: redução de danos por substância (`RD_*`) | `content/prumo/resultado-blocos.md` |
 | 2026-12-10 | 2 | Prumo, P1: demais blocos do resultado, LP e FAQ | `content/prumo/resultado-blocos.md`, `components/prumo/LpPrumo.tsx` |
+| 2026-12-14 | 1 | Prumo, P1b: `AVISO_OPIOIDE`, `AVISO_TRAMADOL`, `AVISO_JA_TEVE`, `PARAR_OPIOIDE` e `AVISO_REMEDIO_INDEFINIDO` | docs/prumo/P1b-fila.md, seção "Os textos" |
+| 2026-12-14 | 1 | Prumo, P1b: `AVISO_MISTURA`, `AVISO_SEROTONINA`, `AVISO_INALANTE`, `AVISO_ESTIMULANTE`, `AVISO_METANFETAMINA`, `AVISO_MDMA`, `AVISO_CETAMINA`, `AVISO_OXIDO_NITROSO`, `AVISO_PSICODELICO` e `AVISO_NPS` | docs/prumo/P1b-fila.md, seção "Os textos" |
+| 2026-12-14 | 1 | Prumo, P1b: frase nova de privacidade da tela de resultado (T01, item 4) | docs/prumo/P1b-fila.md, T01 |
+| 2026-12-14 | 1 | Prumo, P1b: os dois blocos novos da página "Precisa de ajuda agora?" (overdose de opioide e mistura; estimulante, MDMA e inalante) | `app/prumo/ajuda-agora/page.tsx`, docs/prumo/P1b-fila.md, T08 |
+| 2026-12-14 | 2 | Prumo, P1b: `NICOTINA`, `AVISO_OUTRA`, `PARAR_METANFETAMINA`, `PARAR_CETAMINA` e todos os `CUIDADOS_*` (opioide, estimulante, metanfetamina, MDMA, psicodélico, cetamina, óxido nitroso, inalante e NPS) | docs/prumo/P1b-fila.md, seção "Os textos" |
 
 ## Para a revisão clínica (psicólogos e psiquiatras da Margem)
 

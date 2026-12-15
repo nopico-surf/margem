@@ -12,6 +12,8 @@ import {
   avisoAbstinencia,
   avisoPassouMal,
   avisosDeSeguranca,
+  diagnosticoAbreResultado,
+  diagnosticoCompleto,
   familiaDe,
   familiasDe,
   migrarRespostasAntigas,
@@ -672,4 +674,42 @@ test("T05: em toda combinação, cada família marcada mostra o seu bloco, na or
     }
     assert.ok(resultado.avisos.filter((aviso) => aviso.psiquiatra).length <= 1, caso);
   }
+});
+
+// D1 da conferência T09 (docs/prumo/P1b-T09-conferencia.md): resposta gravada antes da P1b, de quem passou
+// mal, não tem `precisou_reanimar`. Ela tem de abrir o resultado com o bloco de emergência da P1 (AVISO_PASSOU_MAL,
+// com "Ligar para o 192"), e nunca voltar para a pergunta 1 do diagnóstico.
+test("D1: resposta antiga com passou_mal e sem precisou_reanimar abre o resultado com o bloco de emergência, sem AVISO_JA_TEVE", () => {
+  for (const passou_mal of ["uma_vez", "mais_vezes"]) {
+    for (const substancias of [["alcool"], ["remedios"], ["outras_drogas"], ["cocaina_crack", "remedios", "outras_drogas"]]) {
+      const antigo = { ...BASE, substancias, passou_mal };
+      const caso = JSON.stringify(antigo);
+      // O mesmo caminho do localStorage: migra, depois limpa.
+      const respostas = sanitizarRespostas(migrarRespostasAntigas(antigo));
+      assert.equal(respostas.precisou_reanimar, undefined, caso);
+      assert.equal(diagnosticoCompleto(respostas), false, caso);
+      assert.equal(diagnosticoAbreResultado(respostas), true, caso);
+      const resultado = montarResultadoPrumo(respostas, blocos);
+      const ids = resultado.avisos.map((aviso) => aviso.id);
+      assert.ok(!ids.includes("ja_teve"), caso);
+      assert.ok(!resultado.avisos.some((aviso) => aviso.partes.some((parte) => parte.bloco === "AVISO_JA_TEVE")), caso);
+      const emergencia = resultado.avisos.find((aviso) => aviso.id === "passou_mal");
+      assert.ok(emergencia, caso);
+      assert.equal(emergencia.ligar192, true, caso);
+      assert.deepEqual(emergencia.partes[0].paragrafos, blocos.get("AVISO_PASSOU_MAL"), caso);
+    }
+  }
+});
+
+test("D1: a falta de precisou_reanimar é a única que o resultado tolera; qualquer outra pergunta em branco continua mandando para o diagnóstico", () => {
+  const antigo = { ...BASE, substancias: ["alcool"], passou_mal: "uma_vez" };
+  assert.equal(diagnosticoAbreResultado(sanitizarRespostas(antigo)), true);
+  for (const chave of Object.keys(BASE)) {
+    const { [chave]: _, ...semUma } = antigo;
+    assert.equal(diagnosticoAbreResultado(sanitizarRespostas(semUma)), false, chave);
+  }
+  // Com a resposta nova, nada muda: "sim" com opioide continua trazendo o AVISO_JA_TEVE.
+  const nova = { ...BASE, substancias: ["remedio"], tipo_remedio: ["remedio_dor"], passou_mal: "uma_vez", precisou_reanimar: "sim" };
+  assert.equal(diagnosticoCompleto(nova), true);
+  assert.ok(montarResultadoPrumo(nova, blocos).avisos.some((aviso) => aviso.id === "ja_teve"));
 });

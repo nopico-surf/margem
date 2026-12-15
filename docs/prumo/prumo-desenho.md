@@ -58,9 +58,13 @@ Os avisos ficam antes de qualquer plano no resultado, porque o plano pode sugeri
 
 ## 7. Dados e privacidade
 
-Na validação (fila P1), o diagnóstico e o resultado **não gravam nada no servidor**: as respostas ficam no aparelho (localStorage), o resultado é montado no navegador, e a pessoa apaga quando quiser. O Mixpanel recebe só eventos de navegação, sem nenhuma resposta nem dado derivado delas.
+Como ficou (fila P1b, T01, decisão do fundador de 14/12/2026). As respostas do diagnóstico ficam no aparelho (localStorage), e o resultado sai delas, montado no navegador. Ao fechar a última pergunta, uma cópia das respostas vai para `prumo_estatisticas`, sem nome, e-mail, telefone, IP, user agent, cookie, id de sessão nem hora. A data fica só com o mês. O id da linha é aleatório, não sai do banco e não tem como ser ligado a alguém. Duas pessoas com as mesmas respostas no mesmo mês geram linhas iguais. A autolesão fica fora dessa cópia até a revisão jurídica.
 
-Diferença do Fôlego, de propósito: no Fôlego quem responde fala de outra pessoa, por apelido. No Prumo a pessoa fala do próprio uso, que é dado de saúde dela. Guardar isso ligado a um e-mail antes de existir programa para entregar é risco sem retorno. O login entra quando o programa abrir (fila P3), com consentimento próprio, revisado pelo jurídico.
+O contato é outra coisa. Em `/prumo/entrar`, nome, e-mail e WhatsApp vão para `prumo_contatos`, ligados à conta anônima ou social de quem deixou, e nenhuma resposta do diagnóstico vai junto. A rota do contato e a da estatística não se encontram, e a estatística é gravada em outro momento, sem vínculo com o contato. O Mixpanel recebe só eventos `prumo_`, sem nenhuma resposta nem dado derivado delas. No diagnóstico e no resultado o GTM não carrega.
+
+Como a cópia é estatística, ela não tem como ser apagada por pessoa. Quem quer apagar usa "Apagar as respostas deste aparelho", que só limpa o aparelho. Pendência do fundador com o jurídico: a ordem em que as linhas entram no banco pode aproximar uma estatística de um contato, então as leituras são sempre por mês e por resposta, nunca pela ordem.
+
+Diferença do Fôlego, de propósito: no Fôlego quem responde fala de outra pessoa, por apelido. No Prumo a pessoa fala do próprio uso, que é dado de saúde dela. Por isso a resposta vai sem nenhum dado que identifique, e o contato vai à parte. O login entra quando o programa abrir (fila P3), com consentimento próprio, revisado pelo jurídico.
 
 O aviso de novas vagas usa um **canal** do WhatsApp, não um grupo: no canal, o número de quem segue não aparece para as outras pessoas. Num grupo, todo mundo veria o número de todo mundo, o que expõe quem usa.
 

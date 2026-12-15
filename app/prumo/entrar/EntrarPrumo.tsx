@@ -11,7 +11,7 @@ import { PROVEDORES, type Provedor } from "@/lib/familia/config";
 import { temSessao } from "@/lib/familia/fluxo-cliente";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { track } from "@/lib/mixpanel";
-import { diagnosticoCompleto } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -55,7 +55,7 @@ export function EntrarPrumo() {
   useEffect(() => {
     if (recarregarSemGtm()) return;
     // Sem o diagnóstico completo no aparelho, não há o que mostrar: volta pro começo.
-    if (!diagnosticoCompleto(lerRespostasPrumo())) {
+    if (!diagnosticoAbreResultado(lerRespostasPrumo())) {
       router.replace("/prumo/diagnostico");
       return;
     }

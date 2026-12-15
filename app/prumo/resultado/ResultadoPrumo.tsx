@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { diagnosticoCompleto } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { montarResultadoPrumo, type ResultadoPrumo as Resultado } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -21,7 +21,7 @@ export function ResultadoPrumo({ blocos, profissionais }: { blocos: Record<strin
   useEffect(() => {
     if (recarregarSemGtm()) return;
     const respostas = lerRespostasPrumo();
-    if (!diagnosticoCompleto(respostas)) {
+    if (!diagnosticoAbreResultado(respostas)) {
       router.replace("/prumo/diagnostico");
       return;
     }

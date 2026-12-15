@@ -481,6 +481,15 @@ export function diagnosticoCompleto(respostas: Respostas) {
   return PERGUNTAS.every((pergunta) => respondida(pergunta, respostas));
 }
 
+// Vale para abrir o resultado, os cuidados e o contato: igual a diagnosticoCompleto, mas sem exigir
+// `precisou_reanimar`. Resposta gravada antes da P1b, de quem passou mal, não tem essa chave; exigi-la mandava
+// justo essa pessoa de volta para a pergunta 1, sem aviso, e ela perdia o bloco de emergência. Chave ausente é
+// "não respondida": o resultado abre com o AVISO_PASSOU_MAL (Ligar para o 192) e sem o AVISO_JA_TEVE, que só
+// entra com "sim". O diagnóstico em si (diagnosticoCompleto) segue exigindo a pergunta, e a estatística também.
+export function diagnosticoAbreResultado(respostas: Respostas) {
+  return PERGUNTAS.every((pergunta) => pergunta.chave === "precisou_reanimar" || respondida(pergunta, respostas));
+}
+
 // Respostas gravadas antes da P1b (fila docs/prumo/P1b-fila.md, T03) usavam `remedios` e `outras_drogas` na
 // Q-A. `remedios` vira `remedio` + `calmante` na Q-B, de propósito e não `outra`: é o lado conservador, porque
 // mantém o aviso de que parar de uma vez pode ser perigoso. `outras_drogas` vira `outra_droga` + `outra` na Q-C.
