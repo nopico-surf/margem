@@ -12,6 +12,7 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 
 | Data | Nível | Texto | Onde está |
 |---|---|---|---|
+| 2026-12-15 | 1 | Prumo, resultado: espera de 15 minutos (fissura costuma passar em menos de uma hora), comestível até 4 horas, autoexclusão em gov.br/autoexclusaoapostas e 188 nas apostas | `content/prumo/resultado-blocos.md` (`NA_HORA_ESPERAR`, `RD_MACONHA`, `RD_APOSTAS`) |
 | 2026-11-24 | 1 | Página de segurança | `app/familia/seguranca/page.tsx` |
 | 2026-11-24 | 1 | Plano de segurança | ainda não localizado no código (feito em 2026-11-30, ver a linha da T09 abaixo) |
 | 2026-11-24 | 1 | Contatos de emergência do programa | `components/familia/ContatosEmergencia.tsx` |

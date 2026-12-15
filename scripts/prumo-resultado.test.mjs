@@ -124,7 +124,7 @@ test("só apostas: ganho e redução de danos de apostas, sem aviso", () => {
   assert.equal(resultado.ganho.titulo, texto("TITULO_GANHO_APOSTAS"));
   assert.equal(resultado.reducaoDeDanos.titulo, texto("RD_TITULO_APOSTAS"));
   assert.equal(resultado.reducaoDeDanos.intro, texto("RD_INTRO_APOSTAS"));
-  assert.equal(resultado.reducaoDeDanos.itens.length, 4);
+  assert.equal(resultado.reducaoDeDanos.itens.length, 5);
   assert.ok(!resultado.reducaoDeDanos.itens[0].startsWith("-"));
   assert.deepEqual(resultado.avisos, []);
 });

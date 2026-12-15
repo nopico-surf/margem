@@ -9,8 +9,13 @@ import { clicarCanalPrumo } from "@/lib/prumo/canal";
 export function BotaoCanalFaq({ href, children }: { href: string; children: ReactNode }) {
   if (!href) return null;
   return (
-    <Button variante="transparent" tamanho="small" href={href} alvoExterno onClick={() => clicarCanalPrumo("faq")}>
-      {children}
-    </Button>
+    <div>
+      <Button variante="transparent" tamanho="small" href={href} alvoExterno onClick={() => clicarCanalPrumo("faq")}>
+        {children}
+      </Button>
+      <p className="text-small-regular familia-texto-suave">
+        No grupo, as outras pessoas conseguem ver o seu número. Se preferir, receba o aviso só pelo e-mail que você deixou para ver o resultado.
+      </p>
+    </div>
   );
 }

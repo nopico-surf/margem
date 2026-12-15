@@ -6,11 +6,10 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, sairLocal, sessaoSemLogin } from "@/lib/familia/auth-cliente";
 import { PROVEDORES, type Provedor } from "@/lib/familia/config";
-import { temSessao } from "@/lib/familia/fluxo-cliente";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { track } from "@/lib/mixpanel";
+import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -79,7 +78,7 @@ export function EntrarPrumo() {
   async function enviar() {
     setSalvando(true);
     setErro(null);
-    const sessao = (await temSessao()) || (await entrarSemLogin());
+    const sessao = (await temSessaoPrumo()) || (await entrarSemLogin());
     const resposta = sessao
       ? await chamarApi("/api/prumo/contato", {
           method: "POST",
@@ -100,8 +99,6 @@ export function EntrarPrumo() {
     setEntrando(provedor);
     setErro(null);
     track("prumo_login_solicitado", { provedor });
-    // Uma conta sem login deste aparelho (do Fôlego, por exemplo) não é vinculada: o login vale por si.
-    if (await sessaoSemLogin()) await sairLocal();
     const resultado = await entrarCom(provedor, RETORNO_LOGIN);
     if (!resultado.ok) {
       setEntrando(null);

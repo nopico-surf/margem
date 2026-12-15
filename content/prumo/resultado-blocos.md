@@ -185,7 +185,7 @@ Você contou que a vontade costuma vir com cansaço, dor ou noites sem dormir. O
 Você ainda não sabe quando a vontade aparece. Nos próximos dias, repare no que estava acontecendo logo antes dela: onde, com quem, sentindo o quê. Isso já é o começo do seu plano.
 
 [NA_HORA_ESPERAR]
-Espere 15 minutos antes de decidir. A vontade vem em ondas: sobe, chega no pico e passa, mesmo quando parece que não vai passar.
+Espere 15 minutos antes de decidir e veja de novo como está. A vontade vem em ondas: sobe, chega no pico e costuma passar em menos de uma hora, mesmo quando parece que não vai passar.
 
 [NA_HORA_MOTIVO]
 Lembre do seu motivo. Vale deixar escrito no celular, com as suas palavras, o que você quer proteger.
@@ -255,7 +255,7 @@ Mudar leva tempo, e enquanto isso o que importa é proteger você e o seu dinhei
 
 [RD_MACONHA]
 - Prefira momentos em que não tem nada importante para fazer depois.
-- Comece com pouco, principalmente com comestíveis, que podem demorar até 2 horas para fazer efeito.
+- Comece com pouco. Com comestíveis, o efeito pode levar até 4 horas para chegar inteiro: não repita antes disso.
 - Evite misturar com álcool, que aumenta o mal-estar.
 - Não dirija sob efeito.
 
@@ -281,7 +281,8 @@ Mudar leva tempo, e enquanto isso o que importa é proteger você e o seu dinhei
 - Defina antes quanto pode perder, e pare quando chegar nesse valor.
 - Nunca aposte para recuperar o que perdeu.
 - Não aposte com o dinheiro das contas nem com dinheiro emprestado.
-- Se quiser dar um tempo, peça a autoexclusão nos sites de aposta.
+- Se quiser dar um tempo, bloqueie o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.
+- Se uma perda pesar demais, ligue 188 para conversar, a qualquer hora e de graça.
 
 ---
 
