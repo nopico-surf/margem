@@ -305,3 +305,261 @@ Conte para uma pessoa de confiança que você decidiu parar, ou procure um profi
 
 [PASSO_VONTADE]
 Copie o seu plano para quando a vontade apertar e deixe no celular, num lugar fácil de achar. Use na próxima vez, e repare no que ajudou.
+
+---
+
+## Avisos e cuidados por substância
+*(fila P1b, T06, 15/12/2026; textos finais da seção "Os textos" de docs/prumo/P1b-fila.md, sem mudar palavra. Cada [ID_TITULO] é o título do card, e o [ID] é o texto, um parágrafo por linha. Onde está marcado nível 1, qualquer mudança passa pela leitura do fundador.)*
+
+*(nível 1)*
+[AVISO_OPIOIDE_TITULO]
+Sobre opioide, três coisas antes de qualquer plano
+
+[AVISO_OPIOIDE]
+Você contou que usa opioide, como tramadol, codeína, morfina, oxicodona, heroína ou fentanil. O perigo maior é a respiração ficar lenta demais, e isso fica bem mais provável quando o opioide se mistura com álcool, calmante, remédio para dormir ou cetamina.
+Depois de alguns dias sem usar, o corpo perde parte da tolerância. A dose de antes pode ser demais, e esse é o momento de maior risco, inclusive para quem decidiu parar e escorregou.
+Se a respiração ficar muito lenta ou com pausas, se a pessoa não acordar quando chamam, ou se lábios e pontas dos dedos ficarem arroxeados, é emergência: ligue 192, deite a pessoa de lado e fique junto até a ajuda chegar. Vale combinar isso com alguém de confiança antes.
+
+*(nível 1)*
+[AVISO_TRAMADOL_TITULO]
+Se é tramadol
+
+[AVISO_TRAMADOL]
+O tramadol pode causar convulsão mesmo na dose da bula. Misturado com alguns antidepressivos, pode causar a síndrome serotoninérgica, com tremor, febre, diarreia e agitação.
+Se você toma antidepressivo, conte para quem prescreve. Convulsão, ou febre com agitação, é 192.
+
+*(nível 1)*
+[AVISO_JA_TEVE_TITULO]
+Você contou que alguém já precisou te acordar ou te reanimar
+
+[AVISO_JA_TEVE]
+Ter passado por isso é o sinal mais forte de que pode acontecer de novo, e a próxima vez pode ser mais grave. Antes de qualquer plano, vale uma conversa com um médico, e o psiquiatra parceiro é o caminho mais curto.
+Combine com alguém de confiança o que fazer se acontecer: ligar 192, deitar a pessoa de lado e ficar junto.
+
+*(nível 1)*
+[PARAR_OPIOIDE_TITULO]
+Se você quer parar ou dar um tempo
+
+[PARAR_OPIOIDE]
+Parar opioide de uma vez, depois de uso diário, costuma ser muito desconfortável: suor, dor no corpo, diarreia e noites sem dormir por alguns dias. Em geral isso não ameaça a vida como a retirada de calmante. O risco está no depois, porque é comum voltar para aliviar o mal-estar, e voltar depois de dias sem usar é quando a dose de antes pode ser demais.
+O que mais reduz o risco de morte, segundo os estudos, é o tratamento com remédio feito com médico, com metadona ou buprenorfina. O acesso varia muito de cidade para cidade, e o psiquiatra parceiro e o CAPS AD avaliam o que existe perto de você.
+Se você quer um tempo sem usar, vale planejar com um médico antes de começar.
+
+[CUIDADOS_OPIOIDE_TITULO]
+Se você vai usar opioide
+
+[CUIDADOS_OPIOIDE]
+Não misture com álcool, calmante, remédio para dormir ou cetamina. Somados, eles reduzem a respiração uns dos outros.
+Avise alguém de confiança antes, ou use com alguém por perto. O que mais pesa é ninguém perceber a tempo.
+Depois de um tempo sem usar, comece com uma parte pequena da dose de antes.
+Produto de origem desconhecida pode ter outra substância dentro, inclusive fentanil, que é bem mais forte. É mais raro por aqui, mas já foi identificado no Brasil.
+Não divida seringa, canudo nem cachimbo.
+Se o opioide é de receita, use como o médico indicou e conte quando a dose já não faz efeito.
+
+*(nível 1)*
+[AVISO_REMEDIO_INDEFINIDO_TITULO]
+Quando você não sabe qual é o remédio
+
+[AVISO_REMEDIO_INDEFINIDO]
+Enquanto não se sabe qual é, vale o cuidado dos dois tipos mais comuns. Se for calmante ou remédio para dormir, parar de uma vez pode causar convulsão, então a retirada precisa de médico. Se for remédio para dor com opioide, o risco maior é a respiração ficar lenta demais, principalmente junto com álcool.
+O caminho mais curto é levar a caixa, ou uma foto dela, numa consulta. Com o nome na mão, a orientação fica muito mais precisa.
+Respiração muito lenta, pessoa que não acorda, ou convulsão: 192.
+
+*(nível 1)*
+[AVISO_ESTIMULANTE_TITULO]
+Sobre estimulante
+
+[AVISO_ESTIMULANTE]
+Dor no peito, falta de ar, batimento muito acelerado, convulsão, pele muito quente com confusão, fala enrolada ou fraqueza de um lado do corpo são emergência, mesmo em pessoa jovem e sem problema de saúde antes: ligue 192.
+Depois do uso vem a descida, com tristeza funda e muito cansaço. Se aparecerem pensamentos de se machucar, ligue 188 ou 192 e fique com alguém por perto.
+
+*(nível 1)*
+[AVISO_METANFETAMINA_TITULO]
+Sobre metanfetamina
+
+[AVISO_METANFETAMINA]
+Com metanfetamina, o efeito dura muitas horas, e o que mais pesa são os dias sem dormir e sem comer. Nessa fase pode aparecer desconfiança forte, a sensação de que estão vigiando você, vozes ou coisas que mais ninguém vê. Isso é efeito da substância, costuma melhorar com sono e descanso, mas em algumas pessoas dura mais.
+Se isso acontecer, procure uma UPA ou ligue 192, principalmente se vier agitação forte ou pensamento de se machucar. Fique com alguém por perto até passar.
+
+[PARAR_METANFETAMINA_TITULO]
+Se você quer parar ou dar um tempo da metanfetamina
+
+[PARAR_METANFETAMINA]
+Parar metanfetamina não traz risco de vida pela abstinência, mas os primeiros dias trazem muito sono, cansaço e humor baixo. É nessa fase que pensamentos de se machucar podem aparecer, então vale passar esse período com alguém por perto. Se aparecerem, 188 ou 192.
+Não há remédio aprovado para a dependência de metanfetamina. Uma combinação de naltrexona e bupropiona ajudou parte das pessoas em um ensaio grande publicado em 2021, e alguns psiquiatras a usam fora da bula. A base continua sendo a terapia e o reforço dos dias sem usar, que é o que o Prumo faz.
+
+[CUIDADOS_ESTIMULANTE_TITULO]
+Se você vai usar estimulante
+
+[CUIDADOS_ESTIMULANTE]
+Beba água aos poucos e faça pausa em lugar fresco. Calor e esforço somados ao estimulante são o que mais leva gente para a emergência.
+Evite misturar com álcool. Com cocaína, a mistura forma uma terceira substância que dura mais tempo e pesa mais no coração.
+Dois estimulantes juntos somam o esforço do coração, e isso vale para cocaína com MDMA e com remédio para a atenção.
+Não divida canudo, cachimbo nem seringa.
+Coma e durma entre um uso e outro, mesmo sem vontade.
+
+[CUIDADOS_METANFETAMINA_TITULO]
+Se você vai usar metanfetamina
+
+[CUIDADOS_METANFETAMINA]
+Combine antes de começar a hora de parar e a quantidade. Depois de horas ligado, o julgamento já mudou.
+Durma e coma entre uma sessão e outra, mesmo sem vontade.
+Beba água aos poucos e fique em lugar fresco. A metanfetamina esquenta o corpo, e a temperatura muito alta é um dos riscos graves.
+Não divida cachimbo, canudo nem seringa. Com seringa, use uma nova a cada vez.
+Se o uso acontece em encontros sexuais, PrEP e PEP são oferecidas de graça pelo SUS, e vale testar HIV, sífilis e hepatites com regularidade.
+
+*(nível 1)*
+[AVISO_MDMA_TITULO]
+Sobre ecstasy, MD ou bala
+
+[AVISO_MDMA]
+Você contou que usa MDMA. Dois riscos aparecem mais com ele do que com outros estimulantes, e os dois são de vida: a temperatura do corpo subir demais, e o sódio do sangue cair demais por beber água demais de uma vez.
+Por isso o cuidado fica no meio. Água aos poucos e pausa em lugar fresco, sem desidratar e sem encharcar.
+Pele muito quente com confusão, convulsão, rigidez no corpo, ou dor de cabeça forte com vômito e sonolência, é 192. Diga para quem atender que foi MDMA, porque o atendimento muda.
+
+[CUIDADOS_MDMA_TITULO]
+Se você vai usar MDMA
+
+[CUIDADOS_MDMA]
+O que é vendido como MDMA nem sempre é MDMA, e a dose varia muito de um comprimido para outro. Comece com menos do que você usaria e espere o efeito completo antes de pensar em repetir.
+Água aos poucos ao longo da noite, e pausa fora da pista de tempos em tempos.
+Não misture com antidepressivo, com tramadol nem com outro estimulante.
+Deixe tempo entre um uso e outro. Usos muito próximos cobram mais do humor nos dias seguintes.
+Os dias de baixa depois costumam vir, e eles passam. Vale não decidir nada importante neles.
+
+*(nível 1)*
+[AVISO_SEROTONINA_TITULO]
+Sobre misturar MDMA com tramadol ou com antidepressivo
+
+[AVISO_SEROTONINA]
+MDMA e tramadol mexem os dois na serotonina, e antidepressivo também. Juntos, podem causar a síndrome serotoninérgica, com tremor, rigidez, febre, agitação e confusão, e ela pode ser grave.
+Se você toma antidepressivo, conte isso para quem prescreve antes de qualquer plano.
+Febre com agitação, tremor ou rigidez depois de usar é 192.
+
+*(nível 1)*
+[AVISO_PSICODELICO_TITULO]
+Sobre LSD, cogumelo, ayahuasca e DMT
+
+[AVISO_PSICODELICO]
+O risco maior aqui não costuma ser o corpo, é o que acontece em volta: queda, acidente, trânsito, decisão tomada no meio do efeito. Lugar conhecido e alguém sóbrio por perto mudam mais o resultado do que qualquer outra coisa.
+Duas situações pedem atenção de verdade. Em quem tem esquizofrenia ou transtorno bipolar, ou histórico disso na família, pode desencadear uma crise. E o que é vendido como LSD nem sempre é LSD: existe substância parecida, no mesmo papel, que faz mal em dose muito menor.
+Se o medo não passar, ou se vier agitação forte e fala desconexa que continua depois do efeito, procure uma UPA ou ligue 192.
+
+[CUIDADOS_PSICODELICO_TITULO]
+Se você vai usar psicodélico
+
+[CUIDADOS_PSICODELICO]
+Escolha o lugar e a companhia antes. Casa conhecida e alguém sóbrio por perto valem mais do que qualquer outro cuidado aqui.
+Comece com pouco, principalmente se for de origem desconhecida, e não repita no meio do efeito.
+Nada de volante, escada, água nem altura durante o efeito.
+Se você toma remédio para o humor ou para a cabeça, fale com quem prescreve antes.
+Se o medo apertar, mude de lugar, sente, beba água e lembre que passa. Pedir ajuda não estraga nada.
+
+*(nível 1)*
+[AVISO_CETAMINA_TITULO]
+Sobre cetamina
+
+[AVISO_CETAMINA]
+Você contou que usa cetamina. O efeito tira a noção do corpo e da dor, então o risco imediato é se machucar sem perceber, cair ou se afogar em banho ou piscina. Misturada com álcool, opioide ou calmante, a respiração pode ficar lenta demais, e isso é 192.
+Com uso frequente, o que mais aparece é a bexiga: vontade de urinar o tempo todo, ardência, sangue na urina e dor na barriga. Tem nome, cistite por cetamina, e costuma melhorar quando o uso diminui ou para. Se já está acontecendo, vale consultar um urologista e contar o uso com clareza, porque o tratamento muda.
+Se você usa cetamina ou escetamina prescrita por médico, a dúvida é com quem prescreve.
+
+[PARAR_CETAMINA_TITULO]
+Se você quer parar ou dar um tempo da cetamina
+
+[PARAR_CETAMINA]
+Parar cetamina em geral não traz risco para a vida, mas a vontade e o humor baixo pesam nas primeiras semanas. Não há remédio com eficácia estabelecida para a dependência de cetamina, e os estudos mostram que recaída é comum.
+Por isso o plano para a vontade e o apoio de perto fazem a diferença. Se houver sintoma de bexiga, o urologista entra junto.
+
+[CUIDADOS_CETAMINA_TITULO]
+Se você vai usar cetamina
+
+[CUIDADOS_CETAMINA]
+Use em lugar seguro, sentado ou deitado, com alguém sóbrio por perto.
+Fique longe de água, escada, janela e volante enquanto durar o efeito.
+Não misture com álcool, opioide nem calmante.
+Decida a quantidade antes de começar e evite repetir no meio do efeito, quando o julgamento já mudou.
+Deixe dias entre um uso e outro. Quanto mais frequente, maior o risco para a bexiga.
+Urina com sangue, dor forte ao urinar ou dor de barriga forte e repetida: procure a UBS ou a UPA.
+
+*(nível 1)*
+[AVISO_OXIDO_NITROSO_TITULO]
+Sobre balão, o gás do riso
+
+[AVISO_OXIDO_NITROSO]
+Parece inofensivo porque passa em um minuto, e tem um dano que se acumula sem avisar. O gás desativa a vitamina B12 do corpo, e sem ela a capa que protege os nervos vai se desfazendo.
+O sinal é formigamento ou dormência nos pés e nas mãos, que vai subindo, com fraqueza nas pernas e desequilíbrio ao andar. Se isso aparecer, procure um médico e conte do uso, porque o exame de B12 no sangue pode vir normal mesmo assim. Quanto mais cedo, maior a chance de voltar ao normal.
+Na hora do uso, o risco é faltar oxigênio. Sentado, nunca com máscara ou saco no rosto, e nunca sozinho.
+
+[CUIDADOS_OXIDO_NITROSO_TITULO]
+Se você vai usar balão
+
+[CUIDADOS_OXIDO_NITROSO]
+Sentado, sempre. A maior parte dos acidentes é queda e batida de cabeça.
+Nunca com saco plástico ou máscara no rosto, e nunca direto do cilindro grande.
+Um por vez, com pausa para respirar ar normal entre eles.
+Nunca sozinho e nunca em lugar fechado.
+Formigamento nos pés ou nas mãos, fraqueza nas pernas ou desequilíbrio: procure um médico e conte do uso.
+
+*(nível 1)*
+[AVISO_INALANTE_TITULO]
+Sobre lança-perfume, loló, cola e tinner
+
+[AVISO_INALANTE]
+Esta é a que mais engana, porque parece leve e é barata. O risco principal é o coração: o solvente deixa o batimento sensível, e um susto ou uma corrida logo depois pode parar o coração. Isso tem nome, morte súbita por inalante, e acontece em pessoa jovem e saudável, inclusive numa primeira vez.
+O outro risco é faltar oxigênio, e ele cresce muito com saco plástico ou lugar fechado.
+Se alguém desmaiar, ligue 192 e diga que foi inalante, porque isso muda o atendimento. E não corra atrás nem assuste quem está sob efeito: o susto é parte do risco.
+
+[CUIDADOS_INALANTE_TITULO]
+Se você vai usar inalante
+
+[CUIDADOS_INALANTE]
+Nunca com saco plástico na boca ou no nariz, e nunca em lugar fechado.
+Nunca sozinho.
+Sentado, longe de janela, escada, água e trânsito.
+Nada de correr, dançar forte ou levar susto logo depois de usar.
+Longe de fogo e de cigarro: boa parte desses produtos pega fogo com facilidade.
+Se alguém desmaiar, 192, e diga que foi inalante.
+
+*(nível 1)*
+[AVISO_NPS_TITULO]
+Quando você não sabe o que era
+
+[AVISO_NPS]
+Você marcou algo que não dá para nomear, ou uma "maconha sintética" do tipo K2 ou K4. Essas substâncias mudam de fórmula o tempo todo, e a mesma embalagem pode ter força muito diferente de uma vez para outra.
+Na prática, não existe dose segura conhecida, o efeito pode vir muito mais forte do que o esperado, e convulsão e agitação forte aparecem bem mais do que com a maconha.
+Convulsão, dor no peito, confusão forte ou agitação que não passa é 192.
+
+[CUIDADOS_NPS_TITULO]
+Se você vai usar algo que não sabe o que é
+
+[CUIDADOS_NPS]
+Comece com uma quantidade bem menor do que você usaria de qualquer coisa conhecida, e espere bastante antes de pensar em repetir.
+Nunca sozinho, e de preferência com alguém que não vá usar.
+Guarde a embalagem. Se precisar de atendimento, ela ajuda quem vai te atender.
+Não misture com nada, nem com álcool.
+Se algo sair diferente do esperado, procure atendimento cedo. Aqui não vale esperar para ver.
+
+[NICOTINA_TITULO]
+Sobre cigarro e vape
+
+[NICOTINA]
+Aqui não existe emergência, existe um caminho que funciona e é de graça. O SUS trata quem quer parar de fumar pelo Programa Nacional de Controle do Tabagismo, com grupo de acompanhamento e remédio sem custo.
+O que o SUS oferece hoje: adesivo de nicotina de 7, 14 e 21 mg, goma de mascar de 2 mg e bupropiona. A porta de entrada é a UBS mais perto da sua casa, e o tratamento mais intenso dura cerca de três meses, com acompanhamento por um ano.
+A vareniclina, que aparece bastante na internet, não faz parte do que o SUS entrega hoje.
+
+*(nível 1)*
+[AVISO_MISTURA_TITULO]
+Sobre misturar
+
+[AVISO_MISTURA]
+Você marcou mais de uma substância que reduz a respiração ou a consciência: álcool, calmante, remédio para dor, cetamina, balão ou inalante. Somadas, uma potencializa a outra, e é a combinação mais ligada a overdose.
+Respiração lenta, pessoa que não acorda ou lábios arroxeados: ligue 192.
+
+[AVISO_OUTRA_TITULO]
+Sobre o que você marcou
+
+[AVISO_OUTRA]
+Você marcou algo que não está na nossa lista, ou preferiu não dizer o que é. Tudo bem, e dá para seguir assim.
+O que vale para qualquer substância: não usar sozinho, não misturar com álcool, começar com pouco quando não se sabe a força, e combinar com alguém o que fazer se der errado.
+Dor no peito, convulsão, respiração muito lenta, pessoa que não acorda ou confusão forte é 192. Pensamento de se machucar é 188, a qualquer hora, de graça. Para falar com alguém sobre o uso, o CAPS AD da sua cidade atende de graça e na maioria dos lugares sem encaminhamento.

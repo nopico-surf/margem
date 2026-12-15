@@ -374,7 +374,7 @@ export function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
 
 // Abstinência. Com álcool ou calmante (família `calmante`, que vem da Q-B), parar de uma vez pode ser
 // perigoso: vale também para quem usa todos os dias, mesmo sem relatar sintoma (mesmo critério do
-// AVISO_ALCOOL_DIARIO do Fôlego).
+// AVISO_ALCOOL_DIARIO do Fôlego). Opioide e remédio que não sabe qual têm bloco próprio (avisosDeSeguranca).
 export function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   if (!usaSubstancia(r)) return null;
   const alcoolOuRemedio = Boolean(r.substancias?.includes("alcool") || r.tipo_remedio?.includes("calmante"));
@@ -386,6 +386,80 @@ export function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | n
 
 export function avisoPassouMal(r: Respostas): boolean {
   return usaSubstancia(r) && (r.passou_mal === "uma_vez" || r.passou_mal === "mais_vezes");
+}
+
+// Meta (fila docs/prumo/P1b-fila.md, T04 e T05): "quer parar ou dar um tempo" vale pelo `objetivo`, nos valores
+// de parar e de dar um tempo. O `estagio` não entra: quem escolhe usar menos não recebe os blocos de parar.
+export function querParar(r: Respostas) {
+  return r.objetivo === "parar" || r.objetivo === "dar_um_tempo";
+}
+
+// O mesmo gatilho do aviso de abstinência de álcool ou calmante: o corpo reage quando fica sem, quase nunca fica
+// sem, ou o uso é diário. Com opioide, ele dispara o PARAR_OPIOIDE no lugar daquele aviso (T05, item 1).
+function reageOuUsaTodoDia(r: Respostas) {
+  return r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem" || r.frequencia === "diario";
+}
+
+// Os cards de aviso do resultado (fila P1b, T05), na ordem do item 9. Cada card tem um id e os blocos de
+// content/prumo/resultado-blocos.md que entram nele, na ordem (AVISO_TRAMADOL e AVISO_METANFETAMINA entram no
+// card da família). Os dois avisos da P1, abstinência e passou mal, não mudam: mesma regra, mesmo texto.
+export type IdAviso =
+  | "ja_teve"
+  | "abstinencia"
+  | "passou_mal"
+  | "remedio_indefinido"
+  | "mistura"
+  | "serotonina"
+  | "inalante"
+  | "opioide"
+  | "estimulante"
+  | "mdma"
+  | "cetamina"
+  | "oxido_nitroso"
+  | "psicodelico"
+  | "nps"
+  | "outra"
+  | "nicotina"
+  | "parar_opioide"
+  | "parar_cetamina"
+  | "parar_metanfetamina";
+
+export type CartaoDeAviso = { id: IdAviso; blocos: string[] };
+
+export function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
+  const familias = familiasDe(r);
+  const tem = (familia: Familia) => familias.includes(familia);
+  const droga = (valor: QualDroga) => Boolean(r.qual_droga?.includes(valor));
+  const tramadol = Boolean(r.tipo_remedio?.includes("remedio_dor"));
+  const lista: CartaoDeAviso[] = [];
+  const entra = (id: IdAviso, ...blocos: string[]) => lista.push({ id, blocos });
+
+  // Reanimação com opioide ou inalante: logo abaixo do alerta de se machucar. Com as outras famílias vale o
+  // AVISO_PASSOU_MAL, que continua para todo mundo que passou mal.
+  if (r.precisou_reanimar === "sim" && (tem("opioide") || tem("inalante"))) entra("ja_teve", "AVISO_JA_TEVE");
+  const abstinencia = avisoAbstinencia(r);
+  if (abstinencia === "alcool_remedios") entra("abstinencia", "AVISO_ABSTINENCIA_ALCOOL_REMEDIOS");
+  if (abstinencia === "outras") entra("abstinencia", "AVISO_ABSTINENCIA_OUTRAS");
+  if (avisoPassouMal(r)) entra("passou_mal", "AVISO_PASSOU_MAL");
+  if (tem("remedio_indefinido")) entra("remedio_indefinido", "AVISO_REMEDIO_INDEFINIDO");
+  if (reduzemRespiracao(r) >= 2) entra("mistura", "AVISO_MISTURA");
+  if (tem("empatogeno") && tramadol) entra("serotonina", "AVISO_SEROTONINA");
+  if (tem("inalante")) entra("inalante", "AVISO_INALANTE");
+  if (tem("opioide")) entra("opioide", "AVISO_OPIOIDE", ...(tramadol ? ["AVISO_TRAMADOL"] : []));
+  if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
+  if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
+  if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");
+  if (droga("oxido_nitroso")) entra("oxido_nitroso", "AVISO_OXIDO_NITROSO");
+  if (tem("psicodelico")) entra("psicodelico", "AVISO_PSICODELICO");
+  if (tem("nps")) entra("nps", "AVISO_NPS");
+  if (tem("outra")) entra("outra", "AVISO_OUTRA");
+  if (tem("nicotina")) entra("nicotina", "NICOTINA");
+  // Blocos de parar, só com a meta de parar ou dar um tempo. O de opioide entra também no lugar do aviso de
+  // abstinência de álcool ou calmante, com o mesmo gatilho dele, qualquer que seja a meta.
+  if (tem("opioide") && (querParar(r) || reageOuUsaTodoDia(r))) entra("parar_opioide", "PARAR_OPIOIDE");
+  if (droga("cetamina") && querParar(r)) entra("parar_cetamina", "PARAR_CETAMINA");
+  if (droga("metanfetamina") && querParar(r)) entra("parar_metanfetamina", "PARAR_METANFETAMINA");
+  return lista;
 }
 
 export function perguntaVisivel(pergunta: Pergunta, respostas: Respostas) {

@@ -42,7 +42,7 @@ Salve este arquivo em `docs/prumo/P2-P4-fila.md` antes da primeira tarefa.
 
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
-| P1c-T01 | **URGENTE.** Frases da LP, rodapé de apagar e `CLAUDE.md` que dizem que as respostas ficam só no aparelho | mesmo deploy da P1b T01 | sonnet · low | |
+| P1c-T01 | **URGENTE.** Frases da LP, rodapé de apagar e `CLAUDE.md` que dizem que as respostas ficam só no aparelho | mesmo deploy da P1b T01 | sonnet · low | feito em 15/12 |
 | P1c-T02 | Sessão do Prumo separada da do Fôlego | P1b T01 | sonnet · high | |
 | P1c-T03 | Apagar a conta de um programa sem apagar o outro | P1c-T02 | opus · high | |
 | P1c-T04 | Aviso do grupo do WhatsApp e documentação | | sonnet · low | |

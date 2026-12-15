@@ -18,6 +18,8 @@ import { track } from "@/lib/mixpanel";
 // acolhimento, alerta de se machucar, avisos de segurança (antes do plano, porque o plano pode sugerir
 // dar um tempo), a seu favor e ponto de atenção, ganho e custos, plano, redução de danos, um passo,
 // vagas encerradas e o rodapé de apagar as respostas. Os eventos do Mixpanel vão sem propriedade.
+// Os avisos vêm na ordem da fila P1b, T05. O de cigarro e vape não é de segurança ("aqui não existe
+// emergência"), então sozinho não liga a frase de segurança das vagas.
 export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: ResultadoPrumo; profissionais?: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const [copiado, setCopiado] = useState(false);
@@ -78,13 +80,24 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
           {avisos.map((aviso) => (
             <Fragment key={aviso.id}>
               <div className="familia-cartao familia-cartao-alerta">
-                <p className="text-large">{aviso.texto}</p>
-                {aviso.ligar192 && (
+                {aviso.partes.map((parte) => (
+                  <Fragment key={parte.bloco}>
+                    {parte.titulo && <h3 className="header-small">{parte.titulo}</h3>}
+                    {parte.paragrafos.map((paragrafo) => (
+                      <p key={paragrafo} className="text-large">
+                        {paragrafo}
+                      </p>
+                    ))}
+                  </Fragment>
+                ))}
+                {(aviso.ligar192 || aviso.ajudaAgora) && (
                   <div className="familia-acoes">
-                    <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />
-                    <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
-                      Ver o que fazer numa emergência
-                    </Button>
+                    {aviso.ligar192 && <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />}
+                    {aviso.ajudaAgora && (
+                      <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
+                        Ver o que fazer numa emergência
+                      </Button>
+                    )}
                   </div>
                 )}
               </div>
@@ -180,7 +193,7 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
         <VagasPrumo
           variante="resultado"
           modulos={MODULOS_PRUMO.map((modulo) => modulo.titulo)}
-          seguranca={Boolean(alertaAutolesao) || avisos.length > 0}
+          seguranca={Boolean(alertaAutolesao) || avisos.some((aviso) => aviso.id !== "nicotina")}
           profissionais={profissionais}
         />
       </section>
@@ -191,10 +204,10 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
         </p>
         {confirmandoApagar ? (
           <>
-            <p className="text-medium-regular">Apagar mesmo? O resultado some deste aparelho.</p>
+            <p className="text-medium-regular">Apagar mesmo? O resultado some deste aparelho. A cópia que a Margem guarda como estatística não tem o seu nome, contato nem data, por isso não tem como ser achada nem apagada.</p>
             <div className="familia-acoes">
               <Button variante="secondary" tamanho="small" onClick={apagarRespostas}>
-                Apagar as respostas
+                Apagar as respostas deste aparelho
               </Button>
               <Button variante="transparent" tamanho="small" onClick={() => setConfirmandoApagar(false)}>
                 Manter as respostas

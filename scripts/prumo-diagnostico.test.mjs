@@ -19,6 +19,7 @@ import {
   nivelAutolesao,
   PERGUNTAS,
   perguntasVisiveis,
+  querParar,
   reduzemRespiracao,
   ROTULO_SUBSTANCIA,
   sanitizarRespostas,
@@ -447,4 +448,16 @@ test("T04: o diagnóstico fecha com qualquer combinação, inclusive só Apostas
   // Toda opção da Q-B e da Q-C, sozinha.
   for (const tipo of tiposRemedio) assert.equal(diagnosticoCompleto(preencher({ substancias: ["remedio"], tipo_remedio: [tipo] })), true, tipo);
   for (const droga of qualDroga) assert.equal(diagnosticoCompleto(preencher({ substancias: ["outra_droga"], qual_droga: [droga] })), true, droga);
+});
+
+test("T05, meta: quer parar ou dar um tempo vale pelo objetivo, nos valores de parar e de dar um tempo; o estagio não entra", () => {
+  for (const objetivo of pergunta("objetivo").opcoes.map((o) => o.valor)) {
+    for (const estagio of pergunta("estagio").opcoes.map((o) => o.valor)) {
+      assert.equal(querParar({ objetivo, estagio }), objetivo === "parar" || objetivo === "dar_um_tempo", `${objetivo} ${estagio}`);
+    }
+  }
+  // Quem escolhe diminuir não recebe os blocos de parar, mesmo dizendo no estágio que quer parar.
+  assert.equal(querParar({ objetivo: "usar_menos", estagio: "QUER_PARAR" }), false);
+  assert.equal(querParar({ estagio: "QUER_PARAR" }), false);
+  assert.equal(querParar({}), false);
 });

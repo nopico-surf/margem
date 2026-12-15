@@ -4,20 +4,32 @@
 // aparelho (para o servidor vai só a estatística sem nada da pessoa, fila P1b, T01).
 //
 // Só `import type` daqui pra fora: os testes rodam este arquivo direto no Node, e import de valor sem
-// extensão quebraria lá. Por isso as quatro regras de segurança e as duas "principais" de
-// lib/prumo/diagnostico.ts estão repetidas abaixo, iguais às de lá (scripts/prumo-resultado.test.mjs
-// confere que as duas dão o mesmo resultado).
+// extensão quebraria lá. Por isso as regras de segurança (a família de cada substância, a mistura, a meta e
+// os cards de aviso da fila P1b, T05) e as duas "principais" de lib/prumo/diagnostico.ts estão repetidas
+// abaixo, iguais às de lá (scripts/prumo-resultado.test.mjs confere que as duas dão o mesmo resultado).
 
-import type { Estagio, Gatilho, Respostas, Substancia } from "./diagnostico";
+import type { CartaoDeAviso, Estagio, Familia, Gatilho, IdAviso, QualDroga, Respostas, Substancia } from "./diagnostico";
 
 export type Blocos = Map<string, string[]>;
+
+// Um card de aviso. Uma parte por bloco: os três avisos da P1 entram sem título, num parágrafo só, como
+// sempre foram; os da P1b têm o título no bloco [<ID>_TITULO] e um parágrafo por linha.
+// psiquiatra: mostra os psiquiatras parceiros logo abaixo (só no primeiro card que pede, para não repetir).
+// ligar192: botão de ligar para o 192. ajudaAgora: botão da página "Precisa de ajuda agora?".
+export type AvisoPrumo = {
+  id: IdAviso;
+  partes: Array<{ bloco: string; titulo: string | null; paragrafos: string[] }>;
+  psiquiatra: boolean;
+  ligar192: boolean;
+  ajudaAgora: boolean;
+};
 
 export type ResultadoPrumo = {
   acolhimento: string[];
   // Parágrafos do alerta, ou nulo. Sempre o primeiro bloco depois do acolhimento.
   alertaAutolesao: { nivel: "as_vezes" | "frequente"; paragrafos: string[] } | null;
-  // Na ordem: abstinência, depois passou mal. psiquiatra: mostra os psiquiatras parceiros logo abaixo.
-  avisos: Array<{ id: "abstinencia" | "passou_mal"; texto: string; psiquiatra: boolean; ligar192: boolean }>;
+  // Na ordem do item 9 da T05 (fila P1b): reanimação, abstinência, passou mal, os avisos por família e os de parar.
+  avisos: AvisoPrumo[];
   aSeuFavor: string[];
   pontoDeAtencao: string;
   ganho: { titulo: string; texto: string; custosTitulo: string; custos: string[]; custoNadaAinda: string | null; fecho: string };
@@ -80,6 +92,87 @@ function avisoPassouMal(r: Respostas): boolean {
   return usaSubstancia(r) && (r.passou_mal === "uma_vez" || r.passou_mal === "mais_vezes");
 }
 
+const FAMILIA_POR_VALOR = new Map<string, Familia>([
+  ["alcool", "alcool"],
+  ["maconha", "maconha"],
+  ["cocaina_crack", "estimulante"],
+  ["nicotina", "nicotina"],
+  ["apostas", "apostas"],
+  ["calmante", "calmante"],
+  ["remedio_dor", "opioide"],
+  ["remedio_atencao", "estimulante"],
+  ["outro_remedio", "outra"],
+  ["nao_sei_remedio", "remedio_indefinido"],
+  ["metanfetamina", "estimulante"],
+  ["mdma", "empatogeno"],
+  ["psicodelico", "psicodelico"],
+  ["cetamina", "dissociativo"],
+  ["oxido_nitroso", "dissociativo"],
+  ["opioide_ilicito", "opioide"],
+  ["inalante", "inalante"],
+  ["nps", "nps"],
+  ["outra", "outra"],
+  ["nao_sei", "outra"],
+]);
+
+function familiasDe(r: Respostas): Familia[] {
+  const valores = [...(r.substancias ?? []), ...(r.tipo_remedio ?? []), ...(r.qual_droga ?? [])];
+  const familias = new Set<Familia>();
+  for (const valor of valores) {
+    const familia = FAMILIA_POR_VALOR.get(valor);
+    if (familia) familias.add(familia);
+  }
+  if (r.substancias?.includes("remedio") && !r.tipo_remedio?.length) familias.add("outra");
+  if (r.substancias?.includes("outra_droga") && !r.qual_droga?.length) familias.add("outra");
+  return [...familias];
+}
+
+const FAMILIAS_QUE_REDUZEM_A_RESPIRACAO: Familia[] = ["alcool", "calmante", "remedio_indefinido", "opioide", "dissociativo", "inalante"];
+
+function reduzemRespiracao(r: Respostas): number {
+  return familiasDe(r).filter((familia) => FAMILIAS_QUE_REDUZEM_A_RESPIRACAO.includes(familia)).length;
+}
+
+function querParar(r: Respostas) {
+  return r.objetivo === "parar" || r.objetivo === "dar_um_tempo";
+}
+
+function reageOuUsaTodoDia(r: Respostas) {
+  return r.abstinencia === "as_vezes" || r.abstinencia === "sim" || r.abstinencia === "nunca_fico_sem" || r.frequencia === "diario";
+}
+
+function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
+  const familias = familiasDe(r);
+  const tem = (familia: Familia) => familias.includes(familia);
+  const droga = (valor: QualDroga) => Boolean(r.qual_droga?.includes(valor));
+  const tramadol = Boolean(r.tipo_remedio?.includes("remedio_dor"));
+  const lista: CartaoDeAviso[] = [];
+  const entra = (id: IdAviso, ...blocos: string[]) => lista.push({ id, blocos });
+
+  if (r.precisou_reanimar === "sim" && (tem("opioide") || tem("inalante"))) entra("ja_teve", "AVISO_JA_TEVE");
+  const abstinencia = avisoAbstinencia(r);
+  if (abstinencia === "alcool_remedios") entra("abstinencia", "AVISO_ABSTINENCIA_ALCOOL_REMEDIOS");
+  if (abstinencia === "outras") entra("abstinencia", "AVISO_ABSTINENCIA_OUTRAS");
+  if (avisoPassouMal(r)) entra("passou_mal", "AVISO_PASSOU_MAL");
+  if (tem("remedio_indefinido")) entra("remedio_indefinido", "AVISO_REMEDIO_INDEFINIDO");
+  if (reduzemRespiracao(r) >= 2) entra("mistura", "AVISO_MISTURA");
+  if (tem("empatogeno") && tramadol) entra("serotonina", "AVISO_SEROTONINA");
+  if (tem("inalante")) entra("inalante", "AVISO_INALANTE");
+  if (tem("opioide")) entra("opioide", "AVISO_OPIOIDE", ...(tramadol ? ["AVISO_TRAMADOL"] : []));
+  if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
+  if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
+  if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");
+  if (droga("oxido_nitroso")) entra("oxido_nitroso", "AVISO_OXIDO_NITROSO");
+  if (tem("psicodelico")) entra("psicodelico", "AVISO_PSICODELICO");
+  if (tem("nps")) entra("nps", "AVISO_NPS");
+  if (tem("outra")) entra("outra", "AVISO_OUTRA");
+  if (tem("nicotina")) entra("nicotina", "NICOTINA");
+  if (tem("opioide") && (querParar(r) || reageOuUsaTodoDia(r))) entra("parar_opioide", "PARAR_OPIOIDE");
+  if (droga("cetamina") && querParar(r)) entra("parar_cetamina", "PARAR_CETAMINA");
+  if (droga("metanfetamina") && querParar(r)) entra("parar_metanfetamina", "PARAR_METANFETAMINA");
+  return lista;
+}
+
 function gatilhoPrincipal(r: Respostas): Gatilho {
   return r.gatilhos?.find((gatilho) => gatilho !== "nao_sei") ?? "nao_sei";
 }
@@ -88,19 +181,31 @@ function substanciaPrincipal(r: Respostas): Substancia {
   return r.substancias?.[0] ?? "alcool";
 }
 
-function avisos(r: Respostas, blocos: Blocos): ResultadoPrumo["avisos"] {
-  const lista: ResultadoPrumo["avisos"] = [];
-  const abstinencia = avisoAbstinencia(r);
-  if (abstinencia === "alcool_remedios") {
-    lista.push({ id: "abstinencia", texto: texto(blocos, "AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"), psiquiatra: true, ligar192: false });
-  }
-  if (abstinencia === "outras") {
-    lista.push({ id: "abstinencia", texto: texto(blocos, "AVISO_ABSTINENCIA_OUTRAS"), psiquiatra: false, ligar192: false });
-  }
-  if (avisoPassouMal(r)) {
-    lista.push({ id: "passou_mal", texto: texto(blocos, "AVISO_PASSOU_MAL"), psiquiatra: false, ligar192: true });
-  }
-  return lista;
+// Os avisos da P1, sem título e num parágrafo só, como sempre foram.
+const AVISOS_DA_P1 = new Set(["AVISO_ABSTINENCIA_ALCOOL_REMEDIOS", "AVISO_ABSTINENCIA_OUTRAS", "AVISO_PASSOU_MAL"]);
+// Os botões de cada bloco. O texto do AVISO_JA_TEVE manda para o psiquiatra parceiro, como o da abstinência.
+const PEDEM_PSIQUIATRA = new Set(["AVISO_ABSTINENCIA_ALCOOL_REMEDIOS", "AVISO_JA_TEVE", "AVISO_OPIOIDE"]);
+const PEDEM_192 = new Set(["AVISO_PASSOU_MAL"]);
+const PEDEM_AJUDA_AGORA = new Set(["AVISO_PASSOU_MAL", "AVISO_OPIOIDE"]);
+
+function avisos(r: Respostas, blocos: Blocos): AvisoPrumo[] {
+  let psiquiatraJaEntrou = false;
+  return avisosDeSeguranca(r).map(({ id, blocos: ids }) => {
+    const pedePsiquiatra = ids.some((bloco) => PEDEM_PSIQUIATRA.has(bloco));
+    const psiquiatra = pedePsiquiatra && !psiquiatraJaEntrou;
+    if (psiquiatra) psiquiatraJaEntrou = true;
+    return {
+      id,
+      partes: ids.map((bloco) =>
+        AVISOS_DA_P1.has(bloco)
+          ? { bloco, titulo: null, paragrafos: [texto(blocos, bloco)] }
+          : { bloco, titulo: texto(blocos, `${bloco}_TITULO`), paragrafos: linhas(blocos, bloco) },
+      ),
+      psiquiatra,
+      ligar192: ids.some((bloco) => PEDEM_192.has(bloco)),
+      ajudaAgora: ids.some((bloco) => PEDEM_AJUDA_AGORA.has(bloco)),
+    };
+  });
 }
 
 // Os 3 primeiros que se aplicam, nesta prioridade. Com menos de 3, entra o FAVOR_ESTA_BUSCANDO.
