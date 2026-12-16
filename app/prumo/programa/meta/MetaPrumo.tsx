@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { GlifoArrowBack } from "@/components/icons/glifos";
+import { Button } from "@/components/ui/Button";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
+import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { ROTULOS_META_PRUMO } from "@/lib/prumo/configuracoes";
+import { OPCOES_META_PRUMO, TEXTOS_TELA_META_PRUMO as T } from "@/lib/prumo/escala";
+import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
+import type { MetaPrumo as Meta } from "@/lib/prumo/painel";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// Meta do programa (fila docs/prumo/P2-P4-fila.md, P3-T07): a mesma rota do ":::escolha id=meta" do módulo 1.
+// Pré-seleciona a meta atual ou a sugestão do diagnóstico. O aviso de abstinência não bloqueia o salvar.
+//
+// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+
+const ROTA = "/api/prumo/programa/meta";
+
+export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
+  const router = useRouter();
+  const [dados, setDados] = useState<{ abstinenciaAlerta: boolean } | null>(null);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [salva, setSalva] = useState(false);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/meta`, ROTA);
+      if (!resposta || !ativo) return;
+      const lidos = (await resposta.json()) as { meta: Meta | null; abstinenciaAlerta: boolean };
+      if (!ativo) return;
+      setMeta(lidos.meta);
+      setDados(lidos);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura: o router não muda o que a leitura faz.
+  }, []);
+
+  if (!dados) return <EsqueletoFamilia />;
+
+  async function salvar() {
+    if (!meta) return;
+    setSalvando(true);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ meta }) }).catch(() => null);
+    setSalvando(false);
+    if (resposta?.ok) setSalva(true);
+  }
+
+  const avisar = dados.abstinenciaAlerta && (meta === "parar" || meta === "diminuir");
+
+  return (
+    <section className="familia-pergunta">
+      <div className="familia-pergunta-topo">
+        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => router.push(HREF_PAINEL_PRUMO)}>
+          <GlifoArrowBack size={24} />
+        </button>
+      </div>
+      <header className="familia-titulo">
+        <h1 className="header-large">{T.titulo}</h1>
+        <p className="text-large">{T.descricao}</p>
+      </header>
+
+      <div className="familia-chips" role="group" aria-label={T.titulo}>
+        {OPCOES_META_PRUMO.map((opcao) => (
+          <Button
+            key={opcao}
+            tamanho="small"
+            redondo
+            variante={meta === opcao ? "primary" : "secondary"}
+            onClick={() => {
+              setMeta(opcao);
+              setSalva(false);
+            }}
+          >
+            {ROTULOS_META_PRUMO[opcao]}
+          </Button>
+        ))}
+      </div>
+
+      {avisar && (
+        <div className="familia-cartao familia-cartao-alerta">
+          <p className="text-large">{avisoAbstinencia}</p>
+        </div>
+      )}
+
+      <Button tamanho="medium" larguraTotal disabled={!meta} carregando={salvando} onClick={() => void salvar()}>
+        {T.salvar}
+      </Button>
+      {salva && (
+        <p className="text-large" role="status">
+          {T.salva}
+        </p>
+      )}
+    </section>
+  );
+}

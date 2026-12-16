@@ -3,8 +3,8 @@ import path from "node:path";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { lerBlocos } from "@/lib/familia/resultado";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
-import { lerModulo } from "@/lib/prumo/conteudo";
 import { rotuloDaOpcao, sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 import { opcoesNaHora, planoInicial, sanitizarDesfecho, sanitizarPlano, tituloDoGatilho } from "@/lib/prumo/plano-vontade";
 
 // Plano para a vontade forte do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T10). Sempre liberado: confere só o
@@ -73,23 +73,6 @@ export async function GET(request: Request) {
   );
 }
 
-// Os itens com a ação plano_vontade (hoje: módulo 1 "vontade", 3 "plano" e 8 "escorregar") dos módulos já
-// começados, lidos do markdown para seguir o conteúdo da P2 sem lista à mão.
-async function marcarItens(supabase: NonNullable<Awaited<ReturnType<typeof usuarioDaRequisicao>>>["supabase"], userId: string) {
-  const { data, error } = await supabase.from("prumo_progresso").select("modulo").eq("user_id", userId);
-  if (error) return console.error("[prumo] plano da vontade: ler progresso falhou:", error.message);
-  const linhas: Array<{ user_id: string; modulo: number; item: string }> = [];
-  for (const { modulo: numero } of data ?? []) {
-    const modulo = await lerModulo(Number(numero));
-    for (const bloco of modulo?.blocos ?? []) {
-      if (bloco.tipo === "exercicio" && bloco.id && bloco.acoes.includes("plano_vontade")) linhas.push({ user_id: userId, modulo: Number(numero), item: bloco.id });
-    }
-  }
-  if (!linhas.length) return;
-  const { error: erroItens } = await supabase.from("prumo_exercicios").upsert(linhas, { onConflict: "user_id,modulo,item", ignoreDuplicates: true });
-  if (erroItens) console.error("[prumo] plano da vontade: marcar itens falhou:", erroItens.message);
-}
-
 export async function POST(request: Request) {
   const conferido = await conferir(request);
   if ("erro" in conferido) return conferido.erro;
@@ -105,7 +88,8 @@ export async function POST(request: Request) {
       console.error("[prumo] plano da vontade: gravar falhou:", error.message);
       return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
     }
-    await marcarItens(supabase, user.id);
+    // Hoje: módulo 1 "vontade", 3 "plano" e 8 "escorregar".
+    await marcarItensPorAcao(supabase, user.id, ["plano_vontade"]);
     return Response.json({ ok: true, plano });
   }
 
