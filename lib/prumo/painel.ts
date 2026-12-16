@@ -167,6 +167,8 @@ export const HREFS_PAINEL_PRUMO = {
   // O botão do cartão 3: a origem vai no prumo_plano_aberto (P3-T10).
   vontadeDoPainel: "/prumo/programa/vontade?origem=painel",
   escorregar: "/prumo/programa/escorregar",
+  // O link do cartão 4: a origem vai no prumo_escorregada_aberta (P3-T11).
+  escorregarDoPainel: "/prumo/programa/escorregar?origem=painel",
   checkin: "/prumo/programa/checkin",
   modulo: (numero: number) => `/prumo/programa/modulo/${numero}`,
   combinado: "/prumo/programa/combinado",

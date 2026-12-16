@@ -77,7 +77,7 @@ Gravação das respostas como estatística e contato separado: **coberto por P1b
 | P3-T08 | Mapa do uso e plano para um gatilho (módulo 2) | P3-T06 | sonnet · high | feito em 16/12 |
 | P3-T09 | Combinado de dias (módulo 4) | P3-T07, P3-T10 | opus · high | |
 | P3-T10 | Plano para a vontade forte (módulo 3, sempre liberado) | P3-T04 | opus · high | feito em 16/12 |
-| P3-T11 | "Se escorregar" (versão curta no módulo 1, completa no 8, sempre liberado) | P3-T06, P3-T10 | opus · high | |
+| P3-T11 | "Se escorregar" (versão curta no módulo 1, completa no 8, sempre liberado) | P3-T06, P3-T10 | opus · high | feito em 16/12 |
 | P3-T12 | Treino de recusa e frases (módulo 5) | P3-T05 | opus · high | |
 | P3-T13 | Pensamentos, 8 passos, o que te faz bem e rede (módulos 6 e 7) | P3-T05 | sonnet · medium | |
 | P3-T14 | Check-in semanal | P3-T06, P3-T09 | opus · high | |

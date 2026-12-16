@@ -181,7 +181,7 @@ export function PainelPrumo({
       case "escorregar":
         return (
           <section key={id} className="familia-secao">
-            <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregar}>
+            <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregarDoPainel}>
               {T.escorregar}
             </Button>
           </section>
