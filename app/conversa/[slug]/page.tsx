@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CardResultado } from "@/components/conversa/CardResultado";
 import { CARDS_HOME, indiceDoCard } from "@/lib/cards-home";
 import { detectarRisco } from "@/lib/risco";
+import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
 import { buscarRespostaPorChave } from "@/lib/supabase";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: titulo,
     description: card.descricao,
     alternates: { canonical: `/conversa/${card.slug}` },
-    openGraph: { type: "website", title: titulo, description: card.descricao },
+    openGraph: { type: "website", title: titulo, description: card.descricao, images: [OG_IMAGE_PADRAO], siteName: OG_SITE_NAME },
   };
 }
 

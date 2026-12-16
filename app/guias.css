@@ -233,6 +233,11 @@
   object-fit: cover;
 }
 
+/* Quem somos: a imagem tem a marca escrita, então não é cortada na faixa baixa do blog. */
+.guia-imagem.guia-imagem-inteira {
+  aspect-ratio: 40 / 21;
+}
+
 /* Data logo abaixo do H1, menor e mais apagada que o texto. */
 .guia-texto .guia-data {
   font-size: var(--font-size-sm);

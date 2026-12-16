@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { GuiaCabecalho } from "@/app/blog/[slug]/GuiaCabecalho";
 import { Footer } from "@/components/layout/Footer";
@@ -9,7 +10,7 @@ import type { EspecialidadeGuia } from "@/lib/guias";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
 
 // Quem somos (doc "Quem somos da Margem (SEO)", 19/11/2026). Existe pra o Google e as respostas de IA
-// entenderem o que a Margem é. Usa o mesmo molde dos textos do blog (/blog/[slug]), sem imagem, data
+// entenderem o que a Margem é. Usa o mesmo molde dos textos do blog (/blog/[slug]), com uma imagem, sem data
 // nem perguntas frequentes. Tudo renderizado no servidor; só o carrossel depende de JavaScript.
 
 const URL_DO_SITE = "https://www.somosmargem.com.br";
@@ -169,6 +170,11 @@ export default function QuemSomosPage() {
           >
             <CarrosselComProfissionais />
           </Suspense>
+        </div>
+        <div className="figma-section-inner guia-texto">
+          <div className="guia-imagem guia-imagem-inteira">
+            <Image src={OG_IMAGE_PADRAO.url} alt={OG_IMAGE_PADRAO.alt} fill sizes="(min-width: 68em) 64rem, calc(100vw - 2rem)" />
+          </div>
         </div>
       </article>
       <Footer />

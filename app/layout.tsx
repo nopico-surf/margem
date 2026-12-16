@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { MixpanelPageView } from "@/components/MixpanelPageView";
-import { OG_SITE_NAME } from "@/lib/metadata";
+import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,12 +30,12 @@ export const metadata: Metadata = {
     type: "website",
     title: "Margem",
     description: DESCRICAO,
-    images: [{ url: "/assets/og-margem.jpg", width: 1200, height: 630, alt: "Margem" }],
+    images: [OG_IMAGE_PADRAO],
     siteName: OG_SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/assets/og-margem.jpg"],
+    images: [OG_IMAGE_PADRAO],
   },
 };
 
@@ -50,6 +50,7 @@ const jsonLd = {
   name: "Margem",
   url: URL_DO_SITE,
   logo: `${URL_DO_SITE}/assets/logo-margem.png`,
+  image: `${URL_DO_SITE}${OG_IMAGE_PADRAO.url}`,
   description: DESCRICAO,
   sameAs: ["https://instagram.com/somos_margem_", "https://www.facebook.com/groups/1462309285950947/"],
 };
