@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { GlifoArrowBack } from "@/components/icons/glifos";
+import { Button } from "@/components/ui/Button";
+import { InputText } from "@/components/ui/InputText";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { focarCampo, TEXTO_CAMPOS_CHEIOS, TEXTO_SUGESTOES } from "@/lib/familia/campo";
+import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
+import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
+import { GRUPOS_DE_IDEIAS_PRUMO, TEXTOS_GOSTA_PRUMO as T } from "@/lib/prumo/gosta";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// "O que te faz bem" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 3), cópia de GostaCliente do Fôlego: até 2
+// coisas, com as ideias todas abertas. Usada nos módulos 2 e 7 e no painel, então o voltar e o salvar devolvem a
+// pessoa para a tela de onde veio. A lista não vai para a IA nem para o Mixpanel.
+//
+// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+
+const ROTA = "/api/prumo/programa/gosta";
+
+export function GostaPrumo() {
+  const router = useRouter();
+  const [lido, setLido] = useState(false);
+  const [itens, setItens] = useState(["", ""]);
+  const [salvando, setSalvando] = useState(false);
+  const [tocouComTudoCheio, setTocouComTudoCheio] = useState(false);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/gosta`, ROTA);
+      if (!resposta || !ativo) return;
+      const { gosta } = (await resposta.json()) as { gosta: { itens: string[] } | null };
+      if (!ativo) return;
+      if (gosta) setItens([gosta.itens[0] ?? "", gosta.itens[1] ?? ""]);
+      setLido(true);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura.
+  }, []);
+
+  if (!lido) return <EsqueletoFamilia />;
+
+  const preenchidos = itens.filter((item) => item.trim()).length;
+  const voltar = () => (window.history.length > 1 ? router.back() : router.push(HREF_PAINEL_PRUMO));
+
+  // Tocar numa ideia entra no primeiro campo vazio. Com os dois cheios, não apaga nada.
+  function usarIdeia(ideia: string) {
+    const vazio = itens.findIndex((item) => !item.trim());
+    if (vazio === -1) {
+      setTocouComTudoCheio(true);
+      return;
+    }
+    setItens(itens.map((item, indice) => (indice === vazio ? ideia.slice(0, MAXIMO_ITEM_GOSTA) : item)));
+    focarCampo(`gosta-${vazio + 1}`);
+  }
+
+  async function salvar() {
+    setSalvando(true);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ dados: { itens } }) }).catch(() => null);
+    setSalvando(false);
+    if (resposta?.ok) voltar();
+  }
+
+  const grupo = (g: (typeof GRUPOS_DE_IDEIAS_PRUMO)[number]) => (
+    <div key={g.id} className="escala-meta-grupo">
+      <p className="label-medium-medium">{g.rotulo}</p>
+      <div className="familia-chips escala-chips">
+        {g.ideias.map((ideia) => (
+          <Button key={ideia} tamanho="small" redondo variante="secondary" onClick={() => usarIdeia(ideia)}>
+            {ideia}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <section className="familia-pergunta">
+      <div className="familia-pergunta-topo">
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
+          <GlifoArrowBack size={24} />
+        </button>
+      </div>
+      <header className="familia-titulo">
+        <h1 className="header-large">{T.titulo}</h1>
+        <p className="text-large">{T.intro}</p>
+      </header>
+
+      <div className="familia-cartao">
+        <p className="text-large">{T.semDiario}</p>
+      </div>
+
+      <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
+      {GRUPOS_DE_IDEIAS_PRUMO.map(grupo)}
+
+      <div className="escala-meta-grupo">
+        <InputText id="gosta-1" rotulo={T.campoRotulo} descricao={T.campoDica} value={itens[0]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([valor, itens[1]])} />
+        <InputText id="gosta-2" rotulo={T.campoRotulo} value={itens[1]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([itens[0], valor])} />
+        {tocouComTudoCheio && preenchidos === 2 && <p className="text-medium-regular familia-texto-suave">{TEXTO_CAMPOS_CHEIOS}</p>}
+        {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
+      </div>
+
+      <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
+        {T.salvar}
+      </Button>
+    </section>
+  );
+}
