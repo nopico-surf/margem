@@ -1,0 +1,178 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { CardHeader } from "@/components/conversa/CardHeader";
+import { CheckBoxGroup } from "@/components/conversa/CheckBoxGroup";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { Button } from "@/components/ui/Button";
+import { InputText } from "@/components/ui/InputText";
+import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
+import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import {
+  HREF_LP_PRUMO,
+  HREF_PAINEL_PRUMO,
+  TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO,
+  TEXTO_CONSENTIMENTO_DADOS_PRUMO,
+  TEXTO_CONSENTIMENTO_IA_PRUMO,
+} from "@/lib/prumo/config";
+import { guardarVolta } from "@/lib/prumo/conta-cliente";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { trackPrumo } from "@/lib/prumo/eventos";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// Primeira entrada no programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03): aparece para quem tem acesso e
+// ainda não tem perfil (o perfil nasce com o aceite de dados). Uma tela só, rolável. As caixas 2 e 3 vêm
+// desmarcadas, o aviso por WhatsApp e o modo discreto vêm desligados. Com o diagnóstico no aparelho, as respostas
+// vão junto, cobertas pela caixa 1; sem ele, a pessoa faz o diagnóstico depois do aceite, e o fim dele volta para
+// o painel. A caixa 4 (contato humano breve) entra com a constante da P3-T15, que ainda não existe.
+const TITULO = "Antes de começar";
+const PARAGRAFO_1 = "O Prumo vai uma semana por vez. São uns 15 minutos por semana de leitura e exercício, e um registro rápido nos dias que der.";
+const PARAGRAFO_2 =
+  'Não existe jeito certo de fazer. Se sumir por uns dias, dá para voltar de onde parou. Se a vontade apertar ou se você escorregar, o plano e o "Se escorregar" ficam sempre à mão, em qualquer semana.';
+const SUBTITULO = "Como a Margem pode te lembrar";
+const LINHA_AVISOS = "Por e-mail, a Margem avisa quando chega o módulo da semana. Nunca fala de álcool, drogas ou apostas no aviso.";
+const WHATSAPP_ROTULO = "Também avisar pelo WhatsApp";
+const WHATSAPP_NOTA = "A prévia da mensagem aparece na tela bloqueada do celular. Ligue só se ninguém mais olha o seu celular.";
+const DISCRETO_ROTULO = "Ligar o modo discreto neste aparelho";
+const DISCRETO_NOTA = 'O nome da aba vira "Anotações", e a tela fica coberta quando você volta depois de um tempo fora.';
+const BOTAO = "Começar o programa";
+// Campo do número e erro de salvar: os mesmos textos de /prumo/entrar.
+const WHATSAPP_EXEMPLO = "(11) 91234-5678";
+const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
+const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
+
+export function ComecarPrumo() {
+  const router = useRouter();
+  const [pronto, setPronto] = useState(false);
+  const [dados, setDados] = useState(false);
+  const [ia, setIa] = useState(false);
+  const [comunicacoes, setComunicacoes] = useState(false);
+  const [avisoWhatsapp, setAvisoWhatsapp] = useState(false);
+  const [whatsapp, setWhatsapp] = useState("");
+  const [whatsappTocado, setWhatsappTocado] = useState(false);
+  const [discreto, setDiscreto] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState(false);
+
+  const whatsappValido = normalizarWhatsapp(whatsapp) !== null;
+  const liberado = dados && (!avisoWhatsapp || whatsappValido);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+      if (!data.session || data.session.user.is_anonymous === true) {
+        guardarVolta("/prumo/programa/comecar");
+        router.replace("/prumo/conta");
+        return;
+      }
+      const resposta = await chamarApi("/api/prumo/perfil");
+      const perfil = resposta?.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean } | null) : null;
+      if (!ativo) return;
+      // Sem acesso: o mesmo destino do painel (P3-T04).
+      if (perfil && !perfil.acesso) {
+        router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
+        return;
+      }
+      if (perfil?.perfil) {
+        router.replace(HREF_PAINEL_PRUMO);
+        return;
+      }
+      setDiscreto(modoDiscretoLigado());
+      setPronto(true);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura: o router não muda o que a verificação faz.
+  }, []);
+
+  async function comecar() {
+    if (!liberado) return;
+    setSalvando(true);
+    setErro(false);
+    const respostas = lerRespostasPrumo();
+    const comDiagnostico = diagnosticoAbreResultado(respostas);
+    const resposta = await chamarApi("/api/prumo/perfil", {
+      method: "POST",
+      body: JSON.stringify({
+        consentimentoDados: true,
+        consentimentoIa: ia,
+        consentimentoComunicacoes: comunicacoes,
+        avisosWhatsapp: avisoWhatsapp,
+        ...(avisoWhatsapp ? { whatsapp } : {}),
+        ...(comDiagnostico ? { respostas } : {}),
+      }),
+    });
+    if (!resposta?.ok) {
+      setSalvando(false);
+      setErro(true);
+      return;
+    }
+    trackPrumo("prumo_aceite_concluido", { ia, comunicacoes });
+    router.replace(comDiagnostico ? HREF_PAINEL_PRUMO : "/prumo/diagnostico?volta=programa");
+  }
+
+  if (!pronto) return <EsqueletoFamilia />;
+
+  return (
+    <section className="familia-secao">
+      <CardHeader as="h1" title={TITULO} />
+      <p className="text-medium-regular">{PARAGRAFO_1}</p>
+      <p className="text-medium-regular">{PARAGRAFO_2}</p>
+
+      <div className="figma-checklist">
+        <CheckBoxGroup item={TEXTO_CONSENTIMENTO_DADOS_PRUMO} selected={dados} onChange={setDados} />
+        <CheckBoxGroup item={TEXTO_CONSENTIMENTO_IA_PRUMO} selected={ia} onChange={setIa} />
+        <CheckBoxGroup item={TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO} selected={comunicacoes} onChange={setComunicacoes} />
+      </div>
+
+      <h2 className="header-small">{SUBTITULO}</h2>
+      <p className="text-medium-regular">{LINHA_AVISOS}</p>
+
+      {/* Os interruptores usam a mesma linha das caixas de cima (Figma: checkbox-group), como nas configurações do Fôlego. */}
+      <div className="figma-checklist">
+        <CheckBoxGroup item={WHATSAPP_ROTULO} selected={avisoWhatsapp} onChange={setAvisoWhatsapp} />
+      </div>
+      <p className="text-small-regular familia-texto-suave">{WHATSAPP_NOTA}</p>
+      {avisoWhatsapp && (
+        <InputText
+          id="prumo-comecar-whatsapp"
+          rotulo="WhatsApp"
+          inputMode="tel"
+          autoComplete="tel-national"
+          placeholder={WHATSAPP_EXEMPLO}
+          value={whatsapp}
+          onChange={(valor) => setWhatsapp(mascararWhatsapp(valor))}
+          onBlur={() => setWhatsappTocado(true)}
+          erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? WHATSAPP_ERRO : undefined}
+        />
+      )}
+
+      <div className="figma-checklist">
+        <CheckBoxGroup
+          item={DISCRETO_ROTULO}
+          selected={discreto}
+          onChange={(ligado) => {
+            setDiscreto(ligado);
+            guardarModoDiscreto(ligado);
+          }}
+        />
+      </div>
+      <p className="text-small-regular familia-texto-suave">{DISCRETO_NOTA}</p>
+
+      <Button tamanho="medium" larguraTotal disabled={!liberado} carregando={salvando} onClick={comecar}>
+        {BOTAO}
+      </Button>
+      {erro && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {ERRO_SALVAR}
+        </p>
+      )}
+    </section>
+  );
+}

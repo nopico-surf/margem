@@ -18,8 +18,9 @@ if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
 
 export const HREF_LP_PRUMO = "/prumo";
 
-// Programa logado (fila P3). Desligado: em produção, /prumo/programa e /prumo/conta dão 404, salvo para
-// contas de teste (PRUMO_TESTADORES). Liga junto com as vagas, na P4-T06.
+// Programa logado (fila P3). Desligado: em produção, /prumo/programa dá 404, salvo para contas de teste
+// (PRUMO_TESTADORES). /prumo/conta fica aberta mesmo assim: é nela (na volta do login, /prumo/conta/retorno)
+// que a conta de teste ganha o cookie que abre o programa. Liga junto com as vagas, na P4-T06.
 export const PRUMO_PROGRAMA_LIGADO = false;
 export const HREF_PAINEL_PRUMO = "/prumo/programa";
 // Login do programa (decisão do fundador de 14/12/2026): link no e-mail, Google e Facebook. A conta
@@ -28,6 +29,11 @@ export const PROVEDORES_PRUMO: Array<{ id: "google" | "facebook"; rotulo: string
   { id: "google", rotulo: "Entrar com Google" },
   { id: "facebook", rotulo: "Entrar com Facebook" },
 ];
+// O Facebook só aparece com NEXT_PUBLIC_PRUMO_FACEBOOK=1 (provedor ligado no Supabase, P3-T03): sem ele, o
+// botão some e o resto funciona.
+export function provedoresPrumo() {
+  return PROVEDORES_PRUMO.filter((provedor) => provedor.id !== "facebook" || process.env.NEXT_PUBLIC_PRUMO_FACEBOOK === "1");
+}
 export const LOGIN_POR_EMAIL_PRUMO = true;
 // Limite de pedidos de link por e-mail (contra abuso). O limite que vale de verdade é o do Supabase (Auth >
 // Rate Limits); este é o da rota, que responde igual com ou sem envio.
@@ -35,6 +41,15 @@ export const LIMITE_LINKS_POR_HORA_PRUMO = 3;
 
 // Cookie que abre o programa em produção com a chave desligada: gravado quando a conta é de teste (P3-T03).
 export const COOKIE_TESTE_PRUMO = "margem-prumo-teste";
+
+// Textos aceitos na primeira entrada do programa (/prumo/programa/comecar, P3-T03). Ficam gravados junto com a
+// data (prumo_perfis). Mudar o texto aqui não muda o que já foi aceito.
+// [PENDÊNCIA DO FUNDADOR: validar com assessoria jurídica]
+export const TEXTO_CONSENTIMENTO_DADOS_PRUMO =
+  "Concordo que a Margem guarde o que eu responder e registrar no Prumo para montar o meu programa. Só eu vejo, e posso baixar ou apagar tudo quando quiser.";
+export const TEXTO_CONSENTIMENTO_IA_PRUMO =
+  "Quero usar o treino de conversa com inteligência artificial. O que eu escrever no treino é processado pelo Google, em parte fora do Brasil, e não fica guardado.";
+export const TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO = "Quero receber conteúdos e novidades da Margem por e-mail.";
 
 // As respostas do diagnóstico ficam no aparelho, nesta chave do localStorage, e o resultado é montado a partir
 // delas. Para o servidor, só a estatística sem nada da pessoa, ao fechar o diagnóstico (fila P1b, T01).

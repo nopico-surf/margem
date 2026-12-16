@@ -6,7 +6,8 @@ import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CardHeader } from "@/components/conversa/CardHeader";
-import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { limparDependentes, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
@@ -51,6 +52,14 @@ export function DiagnosticoPrumo() {
     }
     track("prumo_diagnostico_concluido");
     enviarEstatisticaPrumo(atuais);
+    // Vindo do programa (?volta=programa, depois do aceite em /prumo/programa/comecar): as respostas vão para o
+    // perfil, já cobertas pelo aceite, e o fim volta para o painel em vez do contato (fila P3, T03).
+    if (new URLSearchParams(window.location.search).get("volta") === "programa") {
+      void chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ respostas: atuais }) })
+        .catch(() => null)
+        .finally(() => router.push(HREF_PAINEL_PRUMO));
+      return;
+    }
     router.push("/prumo/entrar");
   }
 

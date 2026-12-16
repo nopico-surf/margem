@@ -1,0 +1,142 @@
+import type { User } from "@supabase/supabase-js";
+import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { acessoAoPrograma } from "@/lib/prumo/acesso";
+import {
+  TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO,
+  TEXTO_CONSENTIMENTO_DADOS_PRUMO,
+  TEXTO_CONSENTIMENTO_IA_PRUMO,
+} from "@/lib/prumo/config";
+import { alertasDasRespostas, alertasParaLigar, respostasDoAparelho } from "@/lib/prumo/perfil";
+
+// Perfil do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03), no padrão de /api/familia/perfil. Nasce
+// no aceite da primeira entrada (/prumo/programa/comecar), com o consentimento de dados obrigatório e os textos
+// aceitos gravados com a data. Só tabela prumo_*: nada é lido nem gravado em familia_*.
+
+// Tudo menos o token_avisos, que só vai no link de parar os avisos (P3-T15).
+const COLUNAS_DO_PERFIL = [
+  "nome",
+  "email",
+  "whatsapp",
+  "consentimento_dados_em",
+  "consentimento_ia",
+  "consentimento_ia_em",
+  "consentimento_comunicacoes",
+  "consentimento_comunicacoes_em",
+  "contato_humano",
+  "contato_humano_em",
+  "avisos_email",
+  "avisos_whatsapp",
+  "respostas",
+  "inicio_em",
+  "meta",
+  "meta_em",
+  "autolesao_alerta",
+  "autolesao_alerta_em",
+  "autolesao_historico",
+  "abstinencia_alerta",
+  "passou_mal_alerta",
+  "criado_em",
+].join(", ");
+
+// Nome completo que o provedor mandar (Google ou Facebook). Pelo link no e-mail não vem nome.
+function nomeDoProvedor(user: User) {
+  const nomeCompleto = (user.user_metadata?.full_name ?? user.user_metadata?.name) as string | undefined;
+  return nomeCompleto?.trim().replace(/\s+/g, " ").slice(0, 100) || null;
+}
+
+export async function GET(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { user, supabase } = sessao;
+  const acesso = await acessoAoPrograma(supabase, user);
+  const { data: perfil, error } = await supabase.from("prumo_perfis").select(COLUNAS_DO_PERFIL).eq("user_id", user.id).maybeSingle();
+  if (error) console.error("[prumo] buscar perfil falhou:", error.message);
+  return Response.json(
+    { perfil: perfil ?? null, acesso: acesso.ok, testador: acesso.ok && acesso.testador },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+export async function POST(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { user, supabase } = sessao;
+  const acesso = await acessoAoPrograma(supabase, user);
+  if (!acesso.ok) return Response.json({ error: acesso.erro }, { status: 403 });
+
+  const corpo = (await request.json().catch(() => null)) as {
+    consentimentoDados?: unknown;
+    consentimentoIa?: unknown;
+    consentimentoComunicacoes?: unknown;
+    avisosWhatsapp?: unknown;
+    whatsapp?: unknown;
+    respostas?: unknown;
+  } | null;
+  const respostas = corpo?.respostas === undefined ? null : respostasDoAparelho(corpo.respostas);
+  const agora = new Date().toISOString();
+
+  const { data: existente, error: erroBusca } = await supabase
+    .from("prumo_perfis")
+    .select("user_id, respostas")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (erroBusca) {
+    console.error("[prumo] buscar perfil falhou:", erroBusca.message);
+    return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+  }
+
+  // Perfil que já existe: só recebe as respostas do diagnóstico feito depois do aceite (/prumo/diagnostico?volta=programa),
+  // e só se ainda não tem. O aceite já cobre as respostas. Os alertas só ligam.
+  if (existente) {
+    if (respostas && !existente.respostas) {
+      const { error } = await supabase
+        .from("prumo_perfis")
+        .update({ respostas, ...alertasParaLigar(respostas, agora) })
+        .eq("user_id", user.id)
+        .is("respostas", null);
+      if (error) {
+        console.error("[prumo] gravar respostas falhou:", error.message);
+        return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+      }
+    }
+    return Response.json({ ok: true });
+  }
+
+  if (corpo?.consentimentoDados !== true) return Response.json({ error: "sem_consentimento" }, { status: 400 });
+
+  // O WhatsApp só entra se a pessoa ligar o aviso por WhatsApp. Ligado, o número é obrigatório.
+  const avisosWhatsapp = corpo.avisosWhatsapp === true;
+  const whatsapp = avisosWhatsapp ? normalizarWhatsapp(corpo.whatsapp) : null;
+  if (avisosWhatsapp && !whatsapp) return Response.json({ error: "whatsapp_invalido" }, { status: 400 });
+
+  const ia = corpo.consentimentoIa === true;
+  const comunicacoes = corpo.consentimentoComunicacoes === true;
+  const alertas = respostas ? alertasDasRespostas(respostas) : null;
+  const { error } = await supabase.from("prumo_perfis").insert({
+    user_id: user.id,
+    nome: nomeDoProvedor(user),
+    email: user.email?.trim().toLowerCase() || null,
+    whatsapp,
+    consentimento_dados_em: agora,
+    consentimento_dados_texto: TEXTO_CONSENTIMENTO_DADOS_PRUMO,
+    consentimento_ia: ia,
+    consentimento_ia_em: ia ? agora : null,
+    consentimento_ia_texto: ia ? TEXTO_CONSENTIMENTO_IA_PRUMO : null,
+    consentimento_comunicacoes: comunicacoes,
+    consentimento_comunicacoes_em: comunicacoes ? agora : null,
+    consentimento_comunicacoes_texto: comunicacoes ? TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO : null,
+    avisos_whatsapp: avisosWhatsapp,
+    respostas,
+    autolesao_alerta: alertas?.autolesao_alerta ?? false,
+    autolesao_alerta_em: alertas?.autolesao_alerta ? agora : null,
+    abstinencia_alerta: alertas?.abstinencia_alerta ?? false,
+    passou_mal_alerta: alertas?.passou_mal_alerta ?? false,
+  });
+  // Dois cliques no botão: o segundo esbarra no perfil que o primeiro criou.
+  if (error && error.code !== "23505") {
+    console.error("[prumo] criar perfil falhou:", error.message);
+    return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+  }
+  return Response.json({ ok: true });
+}
