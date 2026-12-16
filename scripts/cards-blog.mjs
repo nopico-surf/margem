@@ -59,7 +59,7 @@ const RECORTES = {
   buprenorfina: { sujeito: [310, 1720], topo: 0, largura: 1700 },
   fentanil: { sujeito: [620, 1360], topo: 300, largura: 1500 },
   "beber-todo-final-de-semana": { sujeito: [330, 1880], topo: 60, largura: 1800 },
-  "sindrome-alcoolica-fetal": { sujeito: [90, 1790], topo: 100, largura: 1860 },
+  "sindrome-alcoolica-fetal": { sujeito: [90, 1790], topo: 40, largura: 1860 },
   burnout: { sujeito: [178, 1818], topo: 50, largura: 1840 },
 };
 

@@ -7805,6 +7805,8 @@ export const GUIAS: Guia[] = [
     imagemCard: true,
     imagemAlt:
       "Uma gestante com a mão sobre a barriga conversa com uma profissional de saúde de jaleco, sentadas num consultório claro, com plantas e janela ao fundo.",
+    // As cabeças ficam perto do alto do recorte: ancorado no centro, o card cortava os rostos.
+    posicaoDaFotoDoCard: "center top",
   },
   // Guia "burnout sintomas" (15/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/burnout.md). Formato dos títulos: perguntas (o anterior, sindrome-alcoolica-fetal, usou
