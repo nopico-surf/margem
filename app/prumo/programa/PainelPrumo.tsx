@@ -36,7 +36,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // tarefas seguintes da fila (P3-T06 a P3-T16). O cartão 8 só tem o título até a P3-T06 trazer os 3 toques do
 // diário, e o combinado (cartão 7) aparece sem marcar dias até a P3-T09 trazer o "Cumpri".
 
-export type ModuloDoPainelPrumo = { numero: number; titulo: string; minutos: number | null };
+export type ModuloDoPainelPrumo = { numero: number; titulo: string; minutos: number | null; publicado: boolean };
 
 type Combinado = { semanaInicio: string; dias: Dia[]; diasFeitos: string[] };
 
@@ -204,9 +204,12 @@ export function PainelPrumo({
                 <>
                   <h2 className="header-small">{atual.titulo}</h2>
                   {atual.minutos !== null && <p className="text-medium-regular familia-texto-suave">{T.leitura(atual.minutos)}</p>}
-                  <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.modulo(atual.numero)}>
-                    {T.lerModulo(atual.numero)}
-                  </Button>
+                  {/* Módulo não publicado: o texto só sai para conta de teste, e sem texto não há botão. */}
+                  {(atual.publicado || dados?.testador) && (
+                    <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.modulo(atual.numero)}>
+                      {T.lerModulo(atual.numero)}
+                    </Button>
+                  )}
                 </>
               )}
               {modulo.tipo === "chega" && <p className="text-large">{T.moduloChega(modulo.numero, diaDeMes(modulo.data))}</p>}

@@ -1,0 +1,30 @@
+import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { acessoAoPrograma } from "@/lib/prumo/acesso";
+import { metaDoPrograma } from "@/lib/prumo/painel";
+
+// Meta do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T05 e P3-T07): a mesma rota para o
+// ":::escolha id=meta" do módulo 1 e para a tela de meta. POST { meta } com um dos 4 valores.
+export async function POST(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { user, supabase } = sessao;
+  const acesso = await acessoAoPrograma(supabase, user);
+  if (!acesso.ok) return Response.json({ error: acesso.erro }, { status: 403 });
+
+  const corpo = (await request.json().catch(() => null)) as { meta?: unknown } | null;
+  // Sem respostas, metaDoPrograma só devolve os 4 valores conhecidos.
+  const meta = metaDoPrograma(corpo?.meta, null);
+  if (!meta) return Response.json({ error: "meta_invalida" }, { status: 400 });
+
+  const { data, error } = await supabase
+    .from("prumo_perfis")
+    .update({ meta, meta_em: new Date().toISOString() })
+    .eq("user_id", user.id)
+    .select("user_id");
+  if (error) {
+    console.error("[prumo] gravar meta falhou:", error.message);
+    return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+  }
+  if (!data?.length) return Response.json({ error: "sem_perfil" }, { status: 403 });
+  return Response.json({ ok: true });
+}

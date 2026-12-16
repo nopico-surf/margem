@@ -241,6 +241,12 @@ type ExercicioSemanaProps = {
   // Lista do carrossel que entra no lugar do botão "Ver psicólogos parceiros" (e do "Retomar o apoio"
   // sem nada salvo). Sem a lista, o item fica sem esse botão.
   profissionais?: ProfissionalCadastrado[];
+  // Só o Prumo (fila docs/prumo/P2-P4-fila.md, P3-T05): destinos, rótulos e tela do treino das ações dele.
+  // Sem eles, tudo como no Fôlego. Com hrefAcao, os atalhos de item concluído e os contadores do Fôlego
+  // (que levam a telas e falam de coisas do /familia) não entram.
+  hrefAcao?: Record<string, string>;
+  rotuloAcao?: Record<string, string>;
+  hrefTreino?: (cenario: string, modulo: number) => string;
 };
 
 // Ações que viram carrossel de profissionais logo abaixo do cartão, em vez de botão.
@@ -269,7 +275,12 @@ export function ExercicioSemana({
   onPausa,
   retomarHref = null,
   profissionais,
+  hrefAcao,
+  rotuloAcao,
+  hrefTreino: hrefTreinoDe,
 }: ExercicioSemanaProps) {
+  const destinos = hrefAcao ?? HREF_ACAO;
+  const rotulos = rotuloAcao ?? ROTULO_ACAO;
   // "Dar um tempo no assunto" (módulo 8): a data começa na já escolhida ou em 4 semanas.
   const [dataEscolhida, setDataEscolhida] = useState<string | null>(null);
   const [editandoPausa, setEditandoPausa] = useState(false);
@@ -323,7 +334,9 @@ export function ExercicioSemana({
         const acaoUnica = acoes.length === 1;
         // Treino que conclui o item quando termina (briefing M3, card 2): o simulador marca ao mostrar o retorno.
         const concluiNoTreino = ITENS_QUE_CONCLUEM_NO_TREINO.has(`${modulo}:${item.id}`);
-        const hrefTreino = `/familia/programa/simulador/${item.cenario}?modulo=${modulo}${concluiNoTreino ? `&item=${item.id}` : ""}`;
+        const hrefTreino = hrefTreinoDe
+          ? hrefTreinoDe(item.cenario as string, modulo)
+          : `/familia/programa/simulador/${item.cenario}?modulo=${modulo}${concluiNoTreino ? `&item=${item.id}` : ""}`;
         const hrefDaAcao = (acao: string) =>
           acao === "simulador" || acao === "treinar_roteiro"
             ? hrefTreino
@@ -331,11 +344,13 @@ export function ExercicioSemana({
               ? `/familia/programa/conversa?modulo=${modulo}`
               : acao === "retomar"
                 ? hrefRetomar
-                : HREF_ACAO[acao];
+                : destinos[acao];
         // Versão "disse não" do módulo 8: o outro card já foi feito.
         const outro = modulo === 8 ? ITENS_EXCLUSIVOS_M8[item.id] : undefined;
         const naoSeAplica = !feitoEm && Boolean(outro && estado[outro]);
-        const contador = item.acoes.includes("diario")
+        const contador = hrefAcao
+          ? null
+          : item.acoes.includes("diario")
           ? contadorDoDiario(item.id, Boolean(feitoEm), anotacoes)
           : item.acoes.includes("frases")
             ? TEXTOS_FRASES.contador(frasesSalvas)
@@ -389,7 +404,7 @@ export function ExercicioSemana({
                               { acao, rotulo: "Ver o que você contou", href: `${hrefDaAcao(acao)}&ver=1` },
                               { acao, rotulo: "Contar de novo", href: hrefDaAcao(acao) },
                             ]
-                          : (DEPOIS_DE_CONCLUIDO[acao] ?? [{ rotulo: aplicarApelido(ROTULO_ACAO[acao] ?? acao, apelido), href: HREF_ACAO[acao] }]).map((depois) => ({ acao, ...depois })),
+                          : ((hrefAcao ? undefined : DEPOIS_DE_CONCLUIDO[acao]) ?? [{ rotulo: aplicarApelido(rotulos[acao] ?? acao, apelido), href: destinos[acao] }]).map((depois) => ({ acao, ...depois })),
                     )
                     .map(({ acao, rotulo, href }) => (
                       <Button key={`${acao}-${rotulo}`} variante="secondary" tamanho="small" href={href} alvoExterno={href.startsWith("http")} onClick={rastrear(acao)}>
@@ -432,7 +447,7 @@ export function ExercicioSemana({
                           ? aplicarApelido(ROTULO_TREINO[item.cenario as string] ?? ROTULO_TREINO_PADRAO, apelido)
                           : acao === "retomar"
                             ? rotuloRetomar
-                            : aplicarApelido(ROTULO_ACAO[acao] ?? acao, apelido)}
+                            : aplicarApelido(rotulos[acao] ?? acao, apelido)}
                       </Button>
                     ),
                   )}

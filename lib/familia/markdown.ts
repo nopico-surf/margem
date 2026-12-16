@@ -39,6 +39,11 @@ export type BlocoMarkdown =
 //   desliga depois de 2 check-ins seguidos sem essa resposta (lib/familia/checkin.ts);
 // - reacao=vira_briga: reação usada no resultado (a primeira pela prioridade); "!" nega (reacao=!ainda_nao_tentei);
 // - qualquer outra chave: o valor escolhido num ":::escolha" com esse id (sem escolha, não bate).
+// Só o Prumo (fila docs/prumo/P2-P4-fila.md, P3-T05), e sem o campo no contexto (caso do Fôlego) não batem:
+// - familia=opioide: a família está em contexto.familias;
+// - meta=parar: a meta do programa;
+// - alerta=abstinencia: o alerta está em contexto.alertas.
+// Só nestas três, a vírgula é "ou" e "!" nega a lista inteira (familia=!apostas,nicotina).
 export type Contexto = {
   principal: string;
   problemas: string[];
@@ -46,12 +51,28 @@ export type Contexto = {
   cautela: boolean;
   reacao: string;
   escolhas?: Record<string, string>;
+  familias?: string[];
+  meta?: string;
+  alertas?: string[];
+};
+
+// O que cada chave de lista do Prumo compara. undefined: o contexto não tem o campo, e a condição não bate.
+const CHAVES_DE_LISTA: Record<string, (contexto: Contexto) => string[] | undefined> = {
+  familia: (contexto) => contexto.familias,
+  meta: (contexto) => (contexto.meta ? [contexto.meta] : undefined),
+  alerta: (contexto) => contexto.alertas,
 };
 
 export function condicoesBatem(condicoes: Record<string, string>, contexto: Contexto) {
   return Object.entries(condicoes).every(([chave, valor]) => {
     const negado = valor.startsWith("!");
     const esperado = negado ? valor.slice(1) : valor;
+    if (Object.hasOwn(CHAVES_DE_LISTA, chave)) {
+      const marcados = CHAVES_DE_LISTA[chave](contexto);
+      if (!marcados) return false;
+      const algum = esperado.split(",").some((item) => marcados.includes(item));
+      return negado ? !algum : algum;
+    }
     if (chave === "problema") return negado ? !contexto.problemas.includes(esperado) : contexto.problemas.includes(esperado);
     const atual =
       chave === "principal"
