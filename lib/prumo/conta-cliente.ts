@@ -107,7 +107,13 @@ export async function depoisDeEntrar(): Promise<FimDaEntrada> {
   if (!data.session || data.session.user.is_anonymous === true) return { tipo: "sem_login" };
 
   const resposta = await chamarApi("/api/prumo/perfil");
-  const dados = resposta?.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean; testador?: boolean } | null) : null;
+  // O servidor recusou a sessão que está no aparelho (ex.: conta apagada em outro aparelho). Sem sair dela, o
+  // painel manda para /prumo/conta e /prumo/conta manda de volta para o painel, sem parar.
+  if (!resposta || resposta.status === 401) {
+    await sairLocal();
+    return { tipo: "sem_login" };
+  }
+  const dados = resposta.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean; testador?: boolean } | null) : null;
   if (dados?.testador) gravarCookieTeste();
   const volta = voltaValida(ler(CHAVE_VOLTA));
   guardar(CHAVE_VOLTA, null);

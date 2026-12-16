@@ -71,6 +71,12 @@ export function ComecarPrumo() {
         return;
       }
       const resposta = await chamarApi("/api/prumo/perfil");
+      // Sessão recusada pelo servidor: /prumo/conta sai dela e mostra o login.
+      if (ativo && resposta?.status === 401) {
+        guardarVolta("/prumo/programa/comecar");
+        router.replace("/prumo/conta");
+        return;
+      }
       const perfil = resposta?.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean } | null) : null;
       if (!ativo) return;
       // Sem acesso: o mesmo destino do painel (P3-T04).
