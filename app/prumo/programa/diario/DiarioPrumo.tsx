@@ -48,7 +48,8 @@ const OPCOES_CONTEXTO: Record<CampoContexto, Opcao[]> = {
 
 const CONTEXTO_VAZIO: Contexto = { com_quem: [], onde: [], antes: [], resolveu: [] };
 
-function Chips({
+// Também usado pelo mapa do uso (P3-T08).
+export function Chips({
   rotulo,
   opcoes,
   marcado,

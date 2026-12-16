@@ -1,0 +1,92 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { lerBlocos } from "@/lib/familia/resultado";
+import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { ANTES, type Registro } from "@/lib/prumo/diario";
+import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
+import { inicioDoMapa, montarMapa, sanitizarPlanoGatilho, sanitizarUltimaVez } from "@/lib/prumo/mapa";
+
+// Mapa do uso e plano para um gatilho do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T08).
+// GET: o mapa (diário dos últimos 14 dias, a "última vez" e o diagnóstico), o plano salvo (ou null) e, por
+// gatilho, o exemplo tirado dos blocos NA_HORA_* do resultado.
+// POST { acao: "ultima_vez", respostas }: grava em prumo_exercicios (módulo 2, item ultima_vez, coluna dados),
+// marca o item de ação ultima_vez e devolve o mapa. POST { acao: "plano", plano }: grava por cima em
+// prumo_plano_gatilho (um por pessoa) e marca o item de ação plano_gatilho.
+// Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil" (a tela leva para a primeira entrada).
+
+const semCache = { headers: { "Cache-Control": "no-store" } };
+
+type Conferido = Extract<Awaited<ReturnType<typeof conferirFerramenta>>, { user: unknown }>;
+
+async function exemplosPorGatilho() {
+  const blocos = lerBlocos(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8"));
+  return Object.fromEntries(ANTES.map((gatilho) => [gatilho, (blocos.get(`NA_HORA_${gatilho.toUpperCase()}`) ?? []).join(" ")]));
+}
+
+async function lerMapa({ supabase, user, perfil }: Conferido) {
+  const agora = new Date();
+  const [diario, ultima] = await Promise.all([
+    supabase.from("prumo_diario").select("dia, uso, quantidade, vontade, contexto").eq("user_id", user.id).gte("dia", inicioDoMapa(agora)),
+    supabase.from("prumo_exercicios").select("dados").eq("user_id", user.id).eq("modulo", 2).eq("item", "ultima_vez").maybeSingle(),
+  ]);
+  if (diario.error || ultima.error) {
+    console.error("[prumo] mapa: ler falhou:", diario.error?.message ?? ultima.error?.message);
+    return null;
+  }
+  const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
+  return montarMapa(respostas, (diario.data ?? []) as Registro[], agora, sanitizarUltimaVez(ultima.data?.dados));
+}
+
+const falhaAoLer = () => Response.json({ error: "falha_ao_ler" }, { status: 500 });
+const falhaAoSalvar = (mensagem: string) => {
+  console.error("[prumo] mapa: gravar falhou:", mensagem);
+  return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+};
+
+export async function GET(request: Request) {
+  const conferido = await conferirFerramenta(request);
+  if ("erro" in conferido) return conferido.erro;
+  const { user, supabase } = conferido;
+  const [mapa, plano, exemplos] = await Promise.all([
+    lerMapa(conferido),
+    supabase.from("prumo_plano_gatilho").select("gatilho, jeito, plano, dificuldade").eq("user_id", user.id).maybeSingle(),
+    exemplosPorGatilho(),
+  ]);
+  if (plano.error) console.error("[prumo] mapa: ler plano do gatilho falhou:", plano.error.message);
+  if (!mapa) return falhaAoLer();
+  return Response.json({ mapa, plano: sanitizarPlanoGatilho(plano.data), exemplos }, semCache);
+}
+
+export async function POST(request: Request) {
+  const conferido = await conferirFerramenta(request);
+  if ("erro" in conferido) return conferido.erro;
+  const { user, supabase } = conferido;
+  const corpo = (await request.json().catch(() => null)) as { acao?: unknown; respostas?: unknown; plano?: unknown } | null;
+
+  if (corpo?.acao === "ultima_vez") {
+    const dados = sanitizarUltimaVez(corpo.respostas);
+    // Sem nada marcado, não grava por cima da anterior: a tela segue para o mapa.
+    if (dados) {
+      const { error } = await supabase
+        .from("prumo_exercicios")
+        .upsert({ user_id: user.id, modulo: 2, item: "ultima_vez", dados }, { onConflict: "user_id,modulo,item" });
+      if (error) return falhaAoSalvar(error.message);
+      await marcarItensPorAcao(supabase, user.id, ["ultima_vez"]);
+    }
+    const mapa = await lerMapa(conferido);
+    return mapa ? Response.json({ mapa }, semCache) : falhaAoLer();
+  }
+
+  if (corpo?.acao === "plano") {
+    const plano = sanitizarPlanoGatilho(corpo.plano);
+    if (!plano) return Response.json({ error: "plano_invalido" }, { status: 400 });
+    const { error } = await supabase
+      .from("prumo_plano_gatilho")
+      .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) return falhaAoSalvar(error.message);
+    await marcarItensPorAcao(supabase, user.id, ["plano_gatilho"]);
+    return Response.json({ ok: true, plano });
+  }
+
+  return Response.json({ error: "acao_invalida" }, { status: 400 });
+}
