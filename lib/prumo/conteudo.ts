@@ -82,6 +82,45 @@ export async function modulosDoPainel() {
   );
 }
 
+// Cenário do treino de recusa (P3-T12, item 3): cópia do lerCenario do Fôlego, lendo content/prumo/cenarios. O
+// campo objetivo_do_familiar mantém o nome do Fôlego; no Prumo é o objetivo de quem treina.
+export type CenarioPrumo = {
+  id: string;
+  titulo: string;
+  contexto: string;
+  objetivo: string;
+  notaDoPersonagem: string;
+  focoDoFeedback: string;
+};
+
+export async function lerCenario(id: string): Promise<CenarioPrumo | null> {
+  if (!/^[a-z-]+$/.test(id)) return null;
+  let markdown: string;
+  try {
+    markdown = await readFile(path.join(PASTA, "cenarios", `${id}.md`), "utf8");
+  } catch {
+    return null;
+  }
+  const { dados } = separarFrontmatter(markdown);
+  const titulo = texto(dados.titulo);
+  const contexto = texto(dados.contexto);
+  if (!titulo || !contexto) return null;
+  return {
+    id,
+    titulo,
+    contexto,
+    objetivo: texto(dados.objetivo_do_familiar) ?? "",
+    notaDoPersonagem: texto(dados.nota_do_personagem) ?? "",
+    focoDoFeedback: texto(dados.foco_do_feedback) ?? "",
+  };
+}
+
+// Prompts do treino, em arquivo (CLAUDE.md, seção 4). O comentário de cima e a linha "---" ficam de fora.
+export async function lerPrompt(nome: "personagem" | "feedback") {
+  const markdown = await readFile(path.join(PASTA, "prompts", `${nome}.md`), "utf8");
+  return markdown.replace(/^[\s\S]*?\n---\r?\n/, "").trim();
+}
+
 // O aviso de abstinência do painel é o mesmo do resultado.
 export async function avisoDeAbstinencia() {
   "use cache";
