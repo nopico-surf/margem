@@ -70,7 +70,10 @@ const ERROS: Record<Campo, string> = {
 const ERRO_INDISPONIVEL = "Não foi possível enviar agora. Tente de novo daqui a alguns minutos.";
 const ERRO_RECUSADO = "O sistema de pagamento não aceitou esses dados. Confira e tente de novo, ou fale com a gente pelo WhatsApp.";
 
-const ERRO_CEP_NAO_ENCONTRADO = "Não encontramos esse CEP. Confira os números e tente de novo.";
+const ERRO_EMAIL_EM_USO = "Esse e-mail já tem conta no Asaas. Use outro e-mail ou fale com a gente pelo WhatsApp.";
+const ERRO_DOCUMENTO_EM_USO = "Esse CPF ou CNPJ já tem conta no Asaas. Fale com a gente pelo WhatsApp para usar a conta que você já tem.";
+
+const ERRO_CEP_NAO_ENCONTRADO ="Não encontramos esse CEP. Confira os números e tente de novo.";
 
 // O Asaas recusa CEP que não existe, e só no envio. Aqui o campo confere antes, no ViaCEP (vai só o CEP).
 // Serviço fora do ar ou lento não trava o cadastro: nesses casos vale como existente.
@@ -248,13 +251,16 @@ export function ReceberCliente() {
           tipoChavePix: tipoChave,
         }),
       });
-      const corpo = (await resposta.json().catch(() => null)) as { ok?: boolean; error?: string; campo?: Campo } | null;
+      const corpo = (await resposta.json().catch(() => null)) as { ok?: boolean; error?: string; campo?: Campo; recusa?: string } | null;
       if (resposta.ok && corpo?.ok) {
         setEtapa("enviado");
         return;
       }
       if (corpo?.error === "link_invalido") setEtapa("link_invalido");
       else if (corpo?.campo && corpo.campo in ERROS) setErros({ [corpo.campo]: ERROS[corpo.campo] });
+      else if (corpo?.recusa === "email_em_uso") setErroGeral(ERRO_EMAIL_EM_USO);
+      else if (corpo?.recusa === "documento_em_uso") setErroGeral(ERRO_DOCUMENTO_EM_USO);
+      else if (corpo?.recusa === "cep") setErros({ cep: ERRO_CEP_NAO_ENCONTRADO });
       else setErroGeral(corpo?.error === "dados_recusados" ? ERRO_RECUSADO : ERRO_INDISPONIVEL);
     } catch {
       setErroGeral(ERRO_INDISPONIVEL);

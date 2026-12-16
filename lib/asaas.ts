@@ -16,6 +16,9 @@ export type ResultadoAsaas<T> =
 export type QrCodePix = { payload: string; imagemBase64: string; expiraEm: string | null };
 
 const TIMEOUT_MS = 15000;
+// Criar subconta demora mais que o resto. Desistir antes da resposta deixa a conta criada no Asaas sem a
+// chave guardada aqui, e a tentativa seguinte é recusada por e-mail em uso.
+const TIMEOUT_SUBCONTA_MS = 60000;
 
 // Tempo pra pagar o QR code da primeira cobrança do Pix Automático.
 const EXPIRACAO_QR_SEGUNDOS = 10 * 60;
@@ -56,7 +59,7 @@ function semDadoPessoal(frase: string) {
 }
 
 // chaveDaSubconta: operações feitas em nome da subconta de um profissional (a transferência do repasse).
-async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown, chaveDaSubconta?: string): Promise<ResultadoAsaas<T>> {
+async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown, chaveDaSubconta?: string, tempoMs = TIMEOUT_MS): Promise<ResultadoAsaas<T>> {
   const chave = chaveDaSubconta ?? process.env.ASAAS_API_KEY;
   const base = chave ? urlBase(chave) : null;
   if (!chave || !base) return { ok: false, motivo: "sem_chave" };
@@ -70,7 +73,7 @@ async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: str
         access_token: chave,
       },
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(tempoMs),
       cache: "no-store",
     });
 
@@ -268,7 +271,7 @@ export async function criarSubconta(dados: DadosSubconta): Promise<ResultadoAsaa
     ...(dados.complemento ? { complement: dados.complemento } : {}),
     province: dados.bairro,
     postalCode: dados.cep,
-  });
+  }, undefined, TIMEOUT_SUBCONTA_MS);
   if (!resultado.ok) return resultado;
   const { id, walletId } = resultado.dados;
   const chave = resultado.dados.accessToken?.apiKey ?? resultado.dados.apiKey;

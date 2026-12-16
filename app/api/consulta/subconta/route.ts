@@ -13,7 +13,10 @@ import { salvarSubconta, situacaoDaSubconta } from "@/lib/consulta/registro";
 // CPF, nascimento, endereço e renda só atravessam esta rota a caminho do Asaas: não são gravados nem vão
 // pra log. A chave de API da subconta é gravada criptografada (lib/consulta/cripto.ts).
 
-const SEM_CACHE = { "Cache-Control": "no-store" };
+// A criação da subconta no Asaas pode levar até 60 s (lib/asaas.ts).
+export const maxDuration = 90;
+
+const SEM_CACHE ={ "Cache-Control": "no-store" };
 // Só o codigo_receber (nome + 8 aleatórios, migração 0065). Os códigos do /plano não valem aqui.
 const TOKEN = /^[a-z]+(?:-[a-z]+)?-[a-km-np-z2-9]{8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -60,8 +63,16 @@ function dataValida(data: string) {
   return Number.isFinite(momento) && new Date(momento).toISOString().startsWith(data) && ano >= 1920 && momento < Date.now();
 }
 
+// Qual dado o Asaas recusou, pela frase dele, pra tela dizer o que corrigir.
+function motivoDaRecusa(frase = "") {
+  if (/e-?mail.*em uso/i.test(frase)) return "email_em_uso";
+  if (/\b(cpf|cnpj)\b.*em uso/i.test(frase)) return "documento_em_uso";
+  if (/\bcep\b/i.test(frase)) return "cep";
+  return undefined;
+}
+
 function erroDoAsaas(resultado: Extract<ResultadoAsaas<unknown>, { ok: false }>) {
-  if (resultado.status === 400) return erro("dados_recusados", 422, { codigos: resultado.codigos ?? [] });
+  if (resultado.status === 400) return erro("dados_recusados", 422, { recusa: motivoDaRecusa(resultado.frase) });
   return erro("cadastro_indisponivel", 503, { motivo: resultado.motivo });
 }
 
