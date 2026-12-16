@@ -173,7 +173,7 @@ export function PainelPrumo({
         return (
           <section key={id} className="familia-secao">
             {deVolta && <p className="text-large">{T.deVolta}</p>}
-            <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.vontade}>
+            <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.vontadeDoPainel}>
               {T.vontade}
             </Button>
           </section>

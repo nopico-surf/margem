@@ -164,6 +164,8 @@ export const TEXTOS_PAINEL_PRUMO = {
 // Destinos (telas das P3-T06 a P3-T16, que entram depois desta).
 export const HREFS_PAINEL_PRUMO = {
   vontade: "/prumo/programa/vontade",
+  // O botão do cartão 3: a origem vai no prumo_plano_aberto (P3-T10).
+  vontadeDoPainel: "/prumo/programa/vontade?origem=painel",
   escorregar: "/prumo/programa/escorregar",
   checkin: "/prumo/programa/checkin",
   modulo: (numero: number) => `/prumo/programa/modulo/${numero}`,

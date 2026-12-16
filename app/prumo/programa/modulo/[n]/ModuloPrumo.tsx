@@ -142,7 +142,7 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
     <div className="familia-cartao">
       {meta && T.rotulosDaMeta[meta] && <p className="text-large">{T.meta(T.rotulosDaMeta[meta])}</p>}
       <div className="familia-exercicio-acoes">
-        <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.vontade}>
+        <Button variante="secondary" tamanho="small" href={`${HREFS_PAINEL_PRUMO.vontade}?origem=modulo`}>
           {TEXTOS_PAINEL_PRUMO.vontade}
         </Button>
       </div>

@@ -39,7 +39,8 @@ export const HREF_ACAO_PRUMO: Record<string, string> = {
   ultima_vez: "/prumo/programa/mapa?etapa=ultima-vez",
   mapa: "/prumo/programa/mapa",
   plano_gatilho: "/prumo/programa/mapa?etapa=plano",
-  plano_vontade: "/prumo/programa/vontade?forma=editar",
+  // origem=modulo: só para o prumo_plano_aberto (P3-T10).
+  plano_vontade: "/prumo/programa/vontade?forma=editar&origem=modulo",
   combinado: "/prumo/programa/combinado",
   frases: "/prumo/programa/frases",
   problema: "/prumo/programa/problema",
