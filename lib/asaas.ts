@@ -104,16 +104,23 @@ export async function buscarOuCriarCliente(nome: string, cpfCnpj: string, email?
   const busca = await chamar<{ data?: unknown }>("GET", `/customers?cpfCnpj=${encodeURIComponent(cpfCnpj)}&limit=1`);
   if (!busca.ok) return busca;
   if (!Array.isArray(busca.dados.data)) return { ok: false, motivo: "resposta_invalida" };
-  const existente = busca.dados.data[0] as { id?: unknown; email?: unknown } | undefined;
+  const existente = busca.dados.data[0] as { id?: unknown; email?: unknown; notificationDisabled?: unknown } | undefined;
   if (typeof existente?.id === "string") {
-    if (email && !existente.email) {
-      const atualizacao = await chamar("PUT", `/customers/${encodeURIComponent(existente.id)}`, { email });
-      if (!atualizacao.ok) return atualizacao;
+    const faltaEmail = Boolean(email && !existente.email);
+    const faltaDesligar = existente.notificationDisabled !== true;
+    if (faltaEmail || faltaDesligar) {
+      const atualizacao = await chamar("PUT", `/customers/${encodeURIComponent(existente.id)}`, {
+        ...(faltaEmail ? { email } : {}),
+        notificationDisabled: true,
+      });
+      // Falha só em desligar o aviso não impede o pagamento; sem o e-mail não sai a nota.
+      if (!atualizacao.ok && faltaEmail) return atualizacao;
     }
     return { ok: true, dados: { id: existente.id } };
   }
 
-  const resultado = await chamar<{ id?: unknown }>("POST", "/customers", { name: nome, cpfCnpj, ...(email ? { email } : {}) });
+  // notificationDisabled: a Margem não usa a mensageria do Asaas, que é cobrada por cobrança paga.
+  const resultado = await chamar<{ id?: unknown }>("POST", "/customers", { name: nome, cpfCnpj, notificationDisabled: true, ...(email ? { email } : {}) });
   if (!resultado.ok) return resultado;
   if (typeof resultado.dados.id !== "string") return { ok: false, motivo: "resposta_invalida" };
   return { ok: true, dados: { id: resultado.dados.id } };
