@@ -1,0 +1,236 @@
+"use client";
+
+import { Fragment, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { Button } from "@/components/ui/Button";
+import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { guardarVolta } from "@/lib/prumo/conta-cliente";
+import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
+import {
+  ANTES,
+  CAMPOS_CONTEXTO,
+  COM_QUEM,
+  diasRegistraveis,
+  hojeEmBrasilia,
+  ONDE,
+  QUANTIDADES,
+  RESOLVEU,
+  TEXTOS_DIARIO_PRUMO as T,
+  USOS,
+  VONTADES,
+  type CampoContexto,
+  type Contexto,
+  type Opcao,
+  type TipoQuantidade,
+  type Uso,
+} from "@/lib/prumo/diario";
+import { trackPrumo } from "@/lib/prumo/eventos";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+
+// Diário de uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T06): um registro por dia, em até 3 toques. A mesma
+// peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8, "Como foi hoje?"). No painel, os dados
+// vêm da leitura única do painel (`inicial`); na tela, de GET /api/prumo/programa/diario.
+// Sem texto livre, sem campo obrigatório, sem cobrança por dia vazio e nada em cor de erro.
+
+export type DadosDiarioPrumo = { tipo: TipoQuantidade; registrados: string[] };
+
+const OPCOES_CONTEXTO: Record<CampoContexto, Opcao[]> = {
+  com_quem: COM_QUEM,
+  onde: ONDE,
+  antes: ANTES.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) })),
+  resolveu: RESOLVEU.map((valor) => ({ valor, rotulo: rotuloDaOpcao("ganho", valor) })),
+};
+
+const CONTEXTO_VAZIO: Contexto = { com_quem: [], onde: [], antes: [], resolveu: [] };
+
+function Chips({
+  rotulo,
+  opcoes,
+  marcado,
+  onEscolher,
+  multipla = false,
+}: {
+  rotulo: string;
+  opcoes: Opcao[];
+  marcado: (valor: string) => boolean;
+  onEscolher: (valor: string) => void;
+  multipla?: boolean;
+}) {
+  return (
+    <div className="familia-chips" role={multipla ? "group" : "radiogroup"} aria-label={rotulo}>
+      {opcoes.map((opcao) => (
+        <Button key={opcao.valor} tamanho="small" redondo variante={marcado(opcao.valor) ? "primary" : "secondary"} onClick={() => onEscolher(opcao.valor)}>
+          {opcao.rotulo}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
+export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiarioPrumo; emLinha?: boolean }) {
+  const router = useRouter();
+  const [dados, setDados] = useState<DadosDiarioPrumo | null>(inicial ?? null);
+  // O dia escolhido, pela posição: 0 hoje, 1 ontem, 2 anteontem.
+  const [posicaoDoDia, setPosicaoDoDia] = useState(0);
+  const [uso, setUso] = useState<Uso | null>(null);
+  const [quantidade, setQuantidade] = useState<string | null>(null);
+  const [vontade, setVontade] = useState<number | null>(null);
+  const [contarMais, setContarMais] = useState(false);
+  const [contexto, setContexto] = useState<Contexto>(CONTEXTO_VAZIO);
+  const [salvando, setSalvando] = useState(false);
+  const [salvo, setSalvo] = useState<Uso | null>(null);
+
+  useEffect(() => {
+    if (inicial || recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const paraOLogin = () => {
+        guardarVolta("/prumo/programa/diario");
+        router.replace("/prumo/conta");
+      };
+      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+      if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
+      const resposta = await chamarApi("/api/prumo/programa/diario");
+      if (!ativo) return;
+      if (!resposta || resposta.status === 401) return paraOLogin();
+      if (resposta.status === 403) {
+        const { error } = ((await resposta.json().catch(() => null)) ?? {}) as { error?: string };
+        if (!ativo) return;
+        if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
+        return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
+      }
+      if (!resposta.ok) return;
+      const lidos = (await resposta.json()) as DadosDiarioPrumo;
+      if (ativo) setDados(lidos);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura: o router não muda o que a leitura faz.
+  }, []);
+
+  if (!dados) return <EsqueletoFamilia />;
+
+  const dias = diasRegistraveis(hojeEmBrasilia());
+  const dia = dias[posicaoDoDia];
+  const perguntaQuantidade = QUANTIDADES[dados.tipo];
+  const Titulo = emLinha ? "h2" : "h1";
+
+  function escolherDia(posicao: number) {
+    setPosicaoDoDia(posicao);
+    setUso(null);
+    setQuantidade(null);
+    setVontade(null);
+    setContarMais(false);
+    setContexto(CONTEXTO_VAZIO);
+    setSalvo(null);
+  }
+
+  function alternarContexto(campo: CampoContexto, valor: string) {
+    setContexto((atual) => ({ ...atual, [campo]: atual[campo].includes(valor) ? atual[campo].filter((item) => item !== valor) : [...atual[campo], valor] }));
+  }
+
+  async function salvar(usoEscolhido: Uso) {
+    setSalvando(true);
+    const registro =
+      usoEscolhido === "nao" ? { dia, uso: usoEscolhido } : { dia, uso: usoEscolhido, quantidade, vontade, contexto: contarMais ? contexto : null };
+    const resposta = await chamarApi("/api/prumo/programa/diario", { method: "POST", body: JSON.stringify({ registro }) });
+    setSalvando(false);
+    // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+    if (!resposta?.ok) return;
+    trackPrumo("prumo_diario_registrado");
+    setDados((atual) => (atual && !atual.registrados.includes(dia) ? { ...atual, registrados: [...atual.registrados, dia] } : atual));
+    setSalvo(usoEscolhido);
+  }
+
+  function escolherUso(valor: string) {
+    const escolhido = valor as Uso;
+    setUso(escolhido);
+    // "Não usei" grava com um toque.
+    if (escolhido === "nao") void salvar("nao");
+  }
+
+  const conteudo = (
+    <>
+      <Titulo className={emLinha ? "header-small" : "header-large"}>{TEXTOS_PAINEL_PRUMO.registroTitulo}</Titulo>
+
+      <p className="label-medium-medium">{T.dia}</p>
+      <Chips
+        rotulo={T.dia}
+        opcoes={T.dias.map((rotulo, posicao) => ({ valor: String(posicao), rotulo }))}
+        marcado={(valor) => valor === String(posicaoDoDia)}
+        onEscolher={(valor) => escolherDia(Number(valor))}
+      />
+
+      {salvo ? (
+        <p className="text-large" role="status">
+          {salvo === "nao" ? T.registrado : T.registradoComUso}
+        </p>
+      ) : (
+        <>
+          {dados.registrados.includes(dia) && <p className="text-medium-regular familia-texto-suave">{T.jaRegistrado}</p>}
+
+          <p className="label-medium-medium">{T.usou}</p>
+          <Chips rotulo={T.usou} opcoes={USOS} marcado={(valor) => valor === uso} onEscolher={salvando ? () => {} : escolherUso} />
+
+          {uso === "passou_mal" && (
+            <div className="familia-cartao familia-cartao-alerta">
+              <p className="text-large">{T.passouMal}</p>
+              <div className="familia-acoes">
+                <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
+                <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
+                  {T.verOQueFazer}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {(uso === "sim" || uso === "passou_mal") && (
+            <>
+              <p className="label-medium-medium">{perguntaQuantidade.pergunta}</p>
+              <Chips rotulo={perguntaQuantidade.pergunta} opcoes={perguntaQuantidade.opcoes} marcado={(valor) => valor === quantidade} onEscolher={setQuantidade} />
+
+              <p className="label-medium-medium">{T.vontade}</p>
+              <Chips rotulo={T.vontade} opcoes={VONTADES} marcado={(valor) => Number(valor) === vontade} onEscolher={(valor) => setVontade(Number(valor))} />
+
+              <Button variante="transparent" tamanho="small" onClick={() => setContarMais((aberto) => !aberto)}>
+                {T.contarMais}
+              </Button>
+              {contarMais &&
+                CAMPOS_CONTEXTO.map((campo) => (
+                  <Fragment key={campo}>
+                    <p className="label-medium-medium">{T.perguntasContexto[campo]}</p>
+                    <Chips
+                      rotulo={T.perguntasContexto[campo]}
+                      opcoes={OPCOES_CONTEXTO[campo]}
+                      marcado={(valor) => contexto[campo].includes(valor)}
+                      onEscolher={(valor) => alternarContexto(campo, valor)}
+                      multipla
+                    />
+                  </Fragment>
+                ))}
+
+              <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar(uso)}>
+                {T.salvar}
+              </Button>
+            </>
+          )}
+        </>
+      )}
+    </>
+  );
+
+  // No painel, dentro do cartão, com o mesmo espaço entre as perguntas que a tela tem.
+  return emLinha ? (
+    <div className="familia-cartao">
+      <div className="familia-secao">{conteudo}</div>
+    </div>
+  ) : (
+    <section className="familia-secao">{conteudo}</section>
+  );
+}

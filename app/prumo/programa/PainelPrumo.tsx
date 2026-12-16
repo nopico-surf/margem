@@ -29,12 +29,13 @@ import {
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { DiarioPrumo, type DadosDiarioPrumo } from "./diario/DiarioPrumo";
 
 // Painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04), enxuto, no modelo do PainelCliente do
 // Fôlego. A ordem dos cartões sai de cartoesDoPainel (lib/prumo/painel.ts): alertas de segurança primeiro, o
 // plano para a vontade e o "Se escorregar" sempre, desde o primeiro dia. Os destinos dos cartões são as telas das
-// tarefas seguintes da fila (P3-T06 a P3-T16). O cartão 8 só tem o título até a P3-T06 trazer os 3 toques do
-// diário, e o combinado (cartão 7) aparece sem marcar dias até a P3-T09 trazer o "Cumpri".
+// tarefas seguintes da fila (P3-T07 a P3-T16). O cartão 8 é o diário em linha (DiarioPrumo, P3-T06), e o
+// combinado (cartão 7) aparece sem marcar dias até a P3-T09 trazer o "Cumpri".
 
 export type ModuloDoPainelPrumo = { numero: number; titulo: string; minutos: number | null; publicado: boolean };
 
@@ -48,6 +49,7 @@ type Dados = {
   checkinPendente: boolean;
   concluidos: Concluidos;
   combinado: Combinado | null;
+  diario: DadosDiarioPrumo;
 };
 
 function lerUltimaVisita() {
@@ -117,6 +119,7 @@ export function PainelPrumo({
   if (!dados) return <EsqueletoFamilia variante="painel" />;
 
   const hoje = dataLocal();
+  const diario = dados.diario;
   const combinado = dados.combinado && dados.combinado.semanaInicio === segundaDaSemana(hoje) ? dados.combinado : null;
   const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador);
   const modulo = moduloDaSemana(dados.concluidos, dados.testador);
@@ -233,12 +236,10 @@ export function PainelPrumo({
           )
         );
       case "registro":
-        // Os 3 toques do diário em linha entram com a P3-T06 (DiarioPrumo).
+        // O diário em linha (P3-T06): o título "Como foi hoje?" e os 3 toques.
         return (
           <section key={id} className="familia-secao">
-            <div className="familia-cartao">
-              <h2 className="header-small">{T.registroTitulo}</h2>
-            </div>
+            <DiarioPrumo inicial={diario} emLinha />
           </section>
         );
       case "ferramentas":
