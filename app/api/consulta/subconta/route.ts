@@ -13,8 +13,8 @@ import { salvarSubconta, situacaoDaSubconta } from "@/lib/consulta/registro";
 // CPF, nascimento, endereço e renda só atravessam esta rota a caminho do Asaas: não são gravados nem vão
 // pra log. A chave de API da subconta é gravada criptografada (lib/consulta/cripto.ts).
 
-// A criação da subconta no Asaas pode levar até 60 s (lib/asaas.ts).
-export const maxDuration = 90;
+// A criação da subconta no Asaas pode levar até 180 s (lib/asaas.ts).
+export const maxDuration = 200;
 
 const SEM_CACHE ={ "Cache-Control": "no-store" };
 // Só o codigo_receber (nome + 8 aleatórios, migração 0065). Os códigos do /plano não valem aqui.
@@ -73,6 +73,13 @@ function motivoDaRecusa(frase = "") {
 
 function erroDoAsaas(resultado: Extract<ResultadoAsaas<unknown>, { ok: false }>) {
   if (resultado.status === 400) return erro("dados_recusados", 422, { recusa: motivoDaRecusa(resultado.frase) });
+  // Sem resposta clara, a conta pode ter sido criada mesmo assim: a tela pede pra não enviar de novo.
+  const semResposta =
+    resultado.motivo === "tempo_esgotado" || resultado.motivo === "erro_inesperado" || resultado.motivo === "resposta_invalida" || (resultado.status ?? 0) >= 500;
+  if (semResposta) {
+    console.error(`[consulta] subconta sem confirmação do Asaas (${resultado.motivo}): conferir a lista de subcontas`);
+    return erro("sem_confirmacao", 503);
+  }
   return erro("cadastro_indisponivel", 503, { motivo: resultado.motivo });
 }
 
@@ -159,7 +166,7 @@ export async function POST(request: Request) {
     // A subconta existe no Asaas, mas sem a chave guardada o repasse não sai. O id vai pro log (não é
     // dado pessoal) pra o Vitor resolver com o Asaas.
     console.error(`[consulta] subconta ${subconta.dados.subcontaId} criada sem ASAAS_CHAVE_SUBCONTAS: chave não guardada`);
-    return erro("cadastro_indisponivel", 503, { motivo: "configuracao" });
+    return erro("sem_confirmacao", 503);
   }
   const salvo = await salvarSubconta(profissional.id, {
     subcontaId: subconta.dados.subcontaId,
@@ -170,7 +177,7 @@ export async function POST(request: Request) {
   });
   if (!salvo) {
     console.error(`[consulta] subconta ${subconta.dados.subcontaId} criada mas não gravada no profissional`);
-    return erro("cadastro_indisponivel", 503, { motivo: "banco" });
+    return erro("sem_confirmacao", 503);
   }
   return NextResponse.json({ ok: true }, { headers: SEM_CACHE });
 }

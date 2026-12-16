@@ -18,7 +18,7 @@ export type QrCodePix = { payload: string; imagemBase64: string; expiraEm: strin
 const TIMEOUT_MS = 15000;
 // Criar subconta demora mais que o resto. Desistir antes da resposta deixa a conta criada no Asaas sem a
 // chave guardada aqui, e a tentativa seguinte é recusada por e-mail em uso.
-const TIMEOUT_SUBCONTA_MS = 60000;
+const TIMEOUT_SUBCONTA_MS = 180000;
 
 // Tempo pra pagar o QR code da primeira cobrança do Pix Automático.
 const EXPIRACAO_QR_SEGUNDOS = 10 * 60;

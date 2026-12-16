@@ -70,6 +70,7 @@ const ERROS: Record<Campo, string> = {
 const ERRO_INDISPONIVEL = "Não foi possível enviar agora. Tente de novo daqui a alguns minutos.";
 const ERRO_RECUSADO = "O sistema de pagamento não aceitou esses dados. Confira e tente de novo, ou fale com a gente pelo WhatsApp.";
 
+const ERRO_SEM_CONFIRMACAO = "Não recebemos a confirmação do Asaas. Não envie de novo e fale com a gente pelo WhatsApp.";
 const ERRO_EMAIL_EM_USO = "Esse e-mail já tem conta no Asaas. Use outro e-mail ou fale com a gente pelo WhatsApp.";
 const ERRO_DOCUMENTO_EM_USO = "Esse CPF ou CNPJ já tem conta no Asaas. Fale com a gente pelo WhatsApp para usar a conta que você já tem.";
 
@@ -258,6 +259,7 @@ export function ReceberCliente() {
       }
       if (corpo?.error === "link_invalido") setEtapa("link_invalido");
       else if (corpo?.campo && corpo.campo in ERROS) setErros({ [corpo.campo]: ERROS[corpo.campo] });
+      else if (corpo?.error === "sem_confirmacao") setErroGeral(ERRO_SEM_CONFIRMACAO);
       else if (corpo?.recusa === "email_em_uso") setErroGeral(ERRO_EMAIL_EM_USO);
       else if (corpo?.recusa === "documento_em_uso") setErroGeral(ERRO_DOCUMENTO_EM_USO);
       else if (corpo?.recusa === "cep") setErros({ cep: ERRO_CEP_NAO_ENCONTRADO });
