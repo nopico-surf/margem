@@ -39,6 +39,10 @@ export const LOGIN_POR_EMAIL_PRUMO = true;
 // Rate Limits); este é o da rota, que responde igual com ou sem envio.
 export const LIMITE_LINKS_POR_HORA_PRUMO = 3;
 
+// Contato humano breve nas semanas 1 e 3 (fila P3, T15) [PENDÊNCIA DO FUNDADOR]. Desligado, o interruptor não
+// aparece nas configurações e a rota não aceita ligar.
+export const PRUMO_CONTATO_HUMANO_LIGADO: boolean = false;
+
 // Cookie que abre o programa em produção com a chave desligada: gravado quando a conta é de teste (P3-T03).
 export const COOKIE_TESTE_PRUMO = "margem-prumo-teste";
 

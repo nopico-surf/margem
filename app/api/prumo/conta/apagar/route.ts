@@ -1,0 +1,25 @@
+import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+
+// Apagar a conta do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T16), com a mesma lógica da rota do Fôlego (P1c-T03):
+// apagar_programa apaga as linhas prumo_* da conta e diz se o Fôlego ainda tem dados. Se tiver, o usuário fica
+// no Auth; se não, sai do Auth. Não depende de ter acesso ao programa: apagar os próprios dados é direito de
+// quem tem a conta. Erro na função: nada é apagado. Nada de dado pessoal no log.
+export async function POST(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { data: outroTemDados, error: erroPrograma } = await sessao.supabase.rpc("apagar_programa", {
+    p_user: sessao.user.id,
+    p_programa: "prumo",
+  });
+  if (erroPrograma || typeof outroTemDados !== "boolean") {
+    console.error("[prumo] apagar conta falhou:", erroPrograma?.message ?? "resposta fora do formato");
+    return Response.json({ error: "nao_apagou" }, { status: 500 });
+  }
+  if (outroTemDados) return Response.json({ ok: true });
+  const { error } = await sessao.supabase.auth.admin.deleteUser(sessao.user.id);
+  if (error) {
+    console.error("[prumo] apagar conta falhou:", error.message);
+    return Response.json({ error: "nao_apagou" }, { status: 500 });
+  }
+  return Response.json({ ok: true });
+}

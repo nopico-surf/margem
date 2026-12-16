@@ -17,6 +17,7 @@ import {
   TEXTO_CONSENTIMENTO_DADOS_PRUMO,
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
+import { TEXTOS_AVISOS_PRUMO } from "@/lib/prumo/configuracoes";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
@@ -35,13 +36,9 @@ const PARAGRAFO_2 =
 const SUBTITULO = "Como a Margem pode te lembrar";
 const LINHA_AVISOS = "Por e-mail, a Margem avisa quando chega o módulo da semana. Nunca fala de álcool, drogas ou apostas no aviso.";
 const WHATSAPP_ROTULO = "Também avisar pelo WhatsApp";
-const WHATSAPP_NOTA = "A prévia da mensagem aparece na tela bloqueada do celular. Ligue só se ninguém mais olha o seu celular.";
 const DISCRETO_ROTULO = "Ligar o modo discreto neste aparelho";
-const DISCRETO_NOTA = 'O nome da aba vira "Anotações", e a tela fica coberta quando você volta depois de um tempo fora.';
 const BOTAO = "Começar o programa";
 // Campo do número e erro de salvar: os mesmos textos de /prumo/entrar.
-const WHATSAPP_EXEMPLO = "(11) 91234-5678";
-const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
 const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
 
 export function ComecarPrumo() {
@@ -144,18 +141,18 @@ export function ComecarPrumo() {
       <div className="figma-checklist">
         <CheckBoxGroup item={WHATSAPP_ROTULO} selected={avisoWhatsapp} onChange={setAvisoWhatsapp} />
       </div>
-      <p className="text-small-regular familia-texto-suave">{WHATSAPP_NOTA}</p>
+      <p className="text-small-regular familia-texto-suave">{TEXTOS_AVISOS_PRUMO.whatsappNota}</p>
       {avisoWhatsapp && (
         <InputText
           id="prumo-comecar-whatsapp"
           rotulo="WhatsApp"
           inputMode="tel"
           autoComplete="tel-national"
-          placeholder={WHATSAPP_EXEMPLO}
+          placeholder={TEXTOS_AVISOS_PRUMO.whatsappExemplo}
           value={whatsapp}
           onChange={(valor) => setWhatsapp(mascararWhatsapp(valor))}
           onBlur={() => setWhatsappTocado(true)}
-          erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? WHATSAPP_ERRO : undefined}
+          erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? TEXTOS_AVISOS_PRUMO.whatsappErro : undefined}
         />
       )}
 
@@ -169,7 +166,7 @@ export function ComecarPrumo() {
           }}
         />
       </div>
-      <p className="text-small-regular familia-texto-suave">{DISCRETO_NOTA}</p>
+      <p className="text-small-regular familia-texto-suave">{TEXTOS_AVISOS_PRUMO.discretoNota}</p>
 
       <Button tamanho="medium" larguraTotal disabled={!liberado} carregando={salvando} onClick={comecar}>
         {BOTAO}

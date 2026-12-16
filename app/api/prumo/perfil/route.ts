@@ -1,12 +1,14 @@
 import type { User } from "@supabase/supabase-js";
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import {
+  PRUMO_CONTATO_HUMANO_LIGADO,
   TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO,
   TEXTO_CONSENTIMENTO_DADOS_PRUMO,
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
+import { mudancaDaPreferencia } from "@/lib/prumo/configuracoes";
 import { alertasDasRespostas, alertasParaLigar, respostasDoAparelho } from "@/lib/prumo/perfil";
 
 // Perfil do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03), no padrão de /api/familia/perfil. Nasce
@@ -138,5 +140,34 @@ export async function POST(request: Request) {
     console.error("[prumo] criar perfil falhou:", error.message);
     return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
   }
+  return Response.json({ ok: true });
+}
+
+// Uma preferência por vez, da tela de configurações (P3-T16). Só precisa da conta e do perfil, não do acesso ao
+// programa: retirar um consentimento é direito de quem tem a conta (LGPD art. 8º, §5º).
+export async function PATCH(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { user, supabase } = sessao;
+  if (semLogin(user)) return Response.json({ error: "sem_login" }, { status: 403 });
+
+  const mudanca = mudancaDaPreferencia(await request.json().catch(() => null), new Date().toISOString(), PRUMO_CONTATO_HUMANO_LIGADO);
+  if (!mudanca.ok) return Response.json({ error: mudanca.erro }, { status: 400 });
+
+  if (mudanca.precisaDeNumero) {
+    const { data: perfil, error } = await supabase.from("prumo_perfis").select("whatsapp").eq("user_id", user.id).maybeSingle();
+    if (error) {
+      console.error("[prumo] buscar perfil falhou:", error.message);
+      return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+    }
+    if (!perfil?.whatsapp) return Response.json({ error: "whatsapp_invalido" }, { status: 400 });
+  }
+
+  const { data, error } = await supabase.from("prumo_perfis").update(mudanca.dados).eq("user_id", user.id).select("user_id");
+  if (error) {
+    console.error("[prumo] gravar preferência falhou:", error.message);
+    return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+  }
+  if (!data?.length) return Response.json({ error: "sem_perfil" }, { status: 403 });
   return Response.json({ ok: true });
 }
