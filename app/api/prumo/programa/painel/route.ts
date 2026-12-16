@@ -45,13 +45,14 @@ export async function GET(request: Request) {
   }
 
   const diasDoDiario = diasRegistraveis(hojeEmBrasilia());
-  const [progresso, ultimoCheckin, combinado, diario] = await Promise.all([
+  const [progresso, ultimoCheckin, combinado, diario, metaSemana] = await Promise.all([
     supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
     supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio, dias, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_diario").select("dia").eq("user_id", user.id).in("dia", diasDoDiario),
+    supabase.from("prumo_meta_semana").select("area, texto, dias, semana_inicio, dias_feitos").eq("user_id", user.id).eq("status", "ativa").maybeSingle(),
   ]);
-  for (const [nome, leitura] of [["progresso", progresso], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario]] as const) {
+  for (const [nome, leitura] of [["progresso", progresso], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario], ["meta da semana", metaSemana]] as const) {
     if (leitura.error) console.error(`[prumo] painel: ler ${nome} falhou:`, leitura.error.message);
   }
 
@@ -82,6 +83,7 @@ export async function GET(request: Request) {
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
       concluidos,
       combinado: ultimoCombinado,
+      metaSemana: metaSemana.data ?? null,
       // Cartão 8 (P3-T06): a pergunta de quantidade pela família principal e os dias já registrados.
       diario: {
         tipo: tipoDeQuantidade(familiasDasRespostas(respostas)[0] ?? null),

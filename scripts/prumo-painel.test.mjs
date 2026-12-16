@@ -19,7 +19,7 @@ registerHooks({
 const { cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
-const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "checkin", "modulo", "combinado", "registro", "ferramentas", "profissionais"];
+const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
 const METAS = [null, "entender", "menos_risco", "diminuir", "parar"];
 const DIA = 24 * 60 * 60 * 1000;
 
@@ -31,8 +31,9 @@ function* estados() {
         for (const checkinPendente of [false, true])
           for (const combinadoDaSemana of [false, true])
             for (const modulo1Concluido of [false, true])
-              for (const ferramentas of [0, 3])
-                yield { autolesaoAlerta, abstinenciaAlerta, meta, checkinPendente, combinadoDaSemana, modulo1Concluido, ferramentas };
+              for (const metaDaSemana of [false, true])
+                for (const ferramentas of [0, 3])
+                  yield { autolesaoAlerta, abstinenciaAlerta, meta, checkinPendente, combinadoDaSemana, metaDaSemana, modulo1Concluido, ferramentas };
 }
 
 test("os cartões seguem a ordem da fila em todas as combinações", () => {
@@ -60,6 +61,7 @@ test("os alertas ficam acima do plano para a vontade, e o de autolesão acima do
     meta: "parar",
     checkinPendente: true,
     combinadoDaSemana: true,
+    metaDaSemana: true,
     modulo1Concluido: true,
     ferramentas: 5,
   });
@@ -73,6 +75,7 @@ test("primeiro dia sem alerta: só o que é de sempre", () => {
     meta: "entender",
     checkinPendente: false,
     combinadoDaSemana: false,
+    metaDaSemana: false,
     modulo1Concluido: false,
     ferramentas: 0,
   });
@@ -93,6 +96,7 @@ test("cada cartão de estado aparece só com o seu estado", () => {
     assert.equal(cartoes.includes("checkin"), estado.checkinPendente);
     assert.equal(cartoes.includes("combinado"), estado.combinadoDaSemana);
     assert.equal(cartoes.includes("registro"), estado.modulo1Concluido);
+    assert.equal(cartoes.includes("meta"), estado.metaDaSemana);
     assert.equal(cartoes.includes("ferramentas"), estado.ferramentas > 0);
   }
 });

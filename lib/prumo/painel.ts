@@ -16,6 +16,7 @@ export type CartaoDoPainel =
   | "checkin"
   | "modulo"
   | "combinado"
+  | "meta"
   | "registro"
   | "ferramentas"
   | "profissionais";
@@ -30,6 +31,8 @@ export type EstadoDoPainel = {
   checkinPendente: boolean;
   // Há combinado (módulo 4) para a semana de hoje.
   combinadoDaSemana: boolean;
+  // Há meta pequena ativa (módulo 1).
+  metaDaSemana: boolean;
   modulo1Concluido: boolean;
   // Quantas ferramentas já foram liberadas.
   ferramentas: number;
@@ -44,6 +47,7 @@ export function cartoesDoPainel(estado: EstadoDoPainel): CartaoDoPainel[] {
   if (estado.checkinPendente) cartoes.push("checkin");
   cartoes.push("modulo");
   if (estado.combinadoDaSemana) cartoes.push("combinado");
+  if (estado.metaDaSemana) cartoes.push("meta");
   if (estado.modulo1Concluido) cartoes.push("registro");
   if (estado.ferramentas > 0) cartoes.push("ferramentas");
   cartoes.push("profissionais");
@@ -148,6 +152,10 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão 7.
   combinadoTitulo: "Seu combinado desta semana",
   combinadoBotao: "Rever meu combinado",
+  // Cartão da meta pequena, com os textos do cartão do Fôlego.
+  metaTitulo: "Sua meta",
+  metaDica: "Toque no dia para marcar que você cumpriu a meta.",
+  metaBotao: "Ver e editar minha meta",
   // Cartão 8.
   registroTitulo: "Como foi hoje?",
   // Cartão 9 (nome do cartão na fila).
@@ -172,6 +180,7 @@ export const HREFS_PAINEL_PRUMO = {
   checkin: "/prumo/programa/checkin",
   modulo: (numero: number) => `/prumo/programa/modulo/${numero}`,
   combinado: "/prumo/programa/combinado",
+  meta: "/prumo/programa/escala?etapa=editar",
   configuracoes: "/prumo/programa/configuracoes",
   ajudaAgora: "/prumo/ajuda-agora",
 };

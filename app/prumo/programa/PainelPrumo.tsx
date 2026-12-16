@@ -8,7 +8,7 @@ import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { dataLocal, segundaDaSemana, type Dia } from "@/lib/familia/escala";
+import { dataLocal, nomeDaArea, segundaDaSemana, TEXTOS_META, type Dia, type Meta } from "@/lib/familia/escala";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO, NOME_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
@@ -49,6 +49,7 @@ type Dados = {
   checkinPendente: boolean;
   concluidos: Concluidos;
   combinado: Combinado | null;
+  metaSemana: Pick<Meta, "area" | "texto" | "dias" | "semana_inicio" | "dias_feitos"> | null;
   diario: DadosDiarioPrumo;
 };
 
@@ -78,6 +79,7 @@ export function PainelPrumo({
   const router = useRouter();
   const [dados, setDados] = useState<Dados | null>(null);
   const [deVolta, setDeVolta] = useState(false);
+  const [retornoMeta, setRetornoMeta] = useState(false);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
 
@@ -129,9 +131,21 @@ export function PainelPrumo({
     meta: dados.meta,
     checkinPendente: dados.checkinPendente,
     combinadoDaSemana: combinado !== null,
+    metaDaSemana: Boolean(dados.metaSemana),
     modulo1Concluido: Boolean(dados.concluidos[1]),
     ferramentas: ferramentas.length,
   });
+
+  const meta = dados.metaSemana;
+
+  async function alternarDia(data: string) {
+    const marcou = !meta?.dias_feitos.includes(data);
+    const resposta = await chamarApi("/api/prumo/programa/meta-semana", { method: "PATCH", body: JSON.stringify({ data, hoje }) });
+    if (!resposta?.ok) return;
+    const { meta: nova } = (await resposta.json()) as { meta: Dados["metaSemana"] };
+    setDados((anterior) => (anterior ? { ...anterior, metaSemana: nova } : anterior));
+    setRetornoMeta(marcou);
+  }
 
   function cartao(id: (typeof cartoes)[number]) {
     switch (id) {
@@ -230,6 +244,34 @@ export function PainelPrumo({
                 <DiasDaMeta dias={combinado.dias} diasFeitos={combinado.diasFeitos} semanaInicio={combinado.semanaInicio} hoje={hoje} />
                 <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
                   {T.combinadoBotao}
+                </Button>
+              </div>
+            </section>
+          )
+        );
+      case "meta":
+        return (
+          meta && (
+            <section key={id} className="familia-secao">
+              <div className="familia-cartao">
+                <h2 className="header-small">{T.metaTitulo}</h2>
+                <span className="label-small-medium familia-texto-suave">{nomeDaArea(meta.area)}</span>
+                <p className="text-large">{meta.texto}</p>
+                <DiasDaMeta
+                  dias={meta.dias}
+                  diasFeitos={meta.dias_feitos}
+                  semanaInicio={meta.semana_inicio ?? segundaDaSemana(hoje)}
+                  hoje={hoje}
+                  onAlternar={(data) => void alternarDia(data)}
+                />
+                <p className="text-medium-regular familia-texto-suave">{T.metaDica}</p>
+                {retornoMeta && (
+                  <p className="text-large" role="status">
+                    {TEXTOS_META.feitoRetorno}
+                  </p>
+                )}
+                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.meta}>
+                  {T.metaBotao}
                 </Button>
               </div>
             </section>
