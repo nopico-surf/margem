@@ -4,6 +4,7 @@ import { COOKIE_SAIR_DAS_VAGAS, VAGAS_ENCERRADAS_LIGADO } from "@/lib/familia/co
 import { HOST_LOCAL } from "@/lib/host-local";
 import { areaDaRota } from "@/lib/pacientes/acesso";
 import { proxyDaArea } from "@/lib/pacientes/proxy-areas";
+import { COOKIE_TESTE_PRUMO, HREF_PAINEL_PRUMO, programaPrumoFechado } from "@/lib/prumo/config";
 
 const NOVENTA_DIAS_EM_SEGUNDOS = 90 * 24 * 60 * 60;
 
@@ -11,6 +12,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/familia") return familia(request);
   if (pathname === "/familia/vagas") return familiaVagas(request);
+  if (pathname === HREF_PAINEL_PRUMO || pathname.startsWith(`${HREF_PAINEL_PRUMO}/`)) return programaPrumo(request);
 
   // Admin e área do profissional (fila docs/pacientes/P1-fila.md, T06): sessão em cookie só nesses
   // caminhos. Ver lib/pacientes/proxy-areas.ts.
@@ -57,6 +59,15 @@ function familiaVagas(request: NextRequest) {
   return NextResponse.redirect(destino, 307);
 }
 
+// Programa do Prumo fechado em produção (fila P3, T01). O 404 sai daqui porque, com cacheComponents, o
+// notFound() do layout só roda depois de a resposta começar, com status 200.
+function programaPrumo(request: NextRequest) {
+  if (!programaPrumoFechado() || request.cookies.get(COOKIE_TESTE_PRUMO)?.value === "1") return NextResponse.next();
+  const destino = request.nextUrl.clone();
+  destino.pathname = "/_not-found";
+  return NextResponse.rewrite(destino, { status: 404 });
+}
+
 function paraAsVagas(request: NextRequest) {
   const destino = request.nextUrl.clone();
   destino.pathname = "/familia/vagas";
@@ -74,5 +85,5 @@ function gravarSaida(request: NextRequest, resposta: NextResponse, maxAge: numbe
 }
 
 export const config = {
-  matcher: ["/", "/familia", "/familia/vagas", "/admin", "/admin/:path*", "/profissional", "/profissional/:path*"],
+  matcher: ["/", "/familia", "/familia/vagas", "/admin", "/admin/:path*", "/profissional", "/profissional/:path*", "/prumo/programa", "/prumo/programa/:path*"],
 };

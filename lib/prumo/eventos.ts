@@ -1,0 +1,53 @@
+"use client";
+
+import { track } from "@/lib/mixpanel";
+
+// Eventos do programa (fila P3, T01): lista fechada de nomes e de propriedades. Nenhum evento leva substância,
+// meta, quantidade, resposta de segurança ou texto. Evento novo entra aqui primeiro.
+type EventosPrumo = {
+  prumo_painel_visto: Record<string, never>;
+  prumo_modulo_aberto: { modulo: number };
+  prumo_modulo_concluido: { modulo: number };
+  prumo_diario_registrado: Record<string, never>;
+  prumo_plano_aberto: { origem: "painel" | "modulo" };
+  prumo_escorregada_aberta: { origem: "painel" | "plano" | "modulo" };
+  prumo_checkin_concluido: Record<string, never>;
+  prumo_treino_iniciado: Record<string, never>;
+  prumo_treino_concluido: Record<string, never>;
+  prumo_aceite_concluido: { ia: boolean; comunicacoes: boolean };
+  prumo_conta_apagada: Record<string, never>;
+  prumo_dados_baixados: Record<string, never>;
+};
+
+export type NomeEventoPrumo = keyof EventosPrumo;
+
+type Regras = Record<string, (valor: unknown) => boolean>;
+
+const numeroDeModulo = (valor: unknown) => typeof valor === "number" && Number.isInteger(valor) && valor >= 1 && valor <= 8;
+const umDe = (...opcoes: string[]) => (valor: unknown) => typeof valor === "string" && opcoes.includes(valor);
+const simOuNao = (valor: unknown) => typeof valor === "boolean";
+
+const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
+  prumo_painel_visto: {},
+  prumo_modulo_aberto: { modulo: numeroDeModulo },
+  prumo_modulo_concluido: { modulo: numeroDeModulo },
+  prumo_diario_registrado: {},
+  prumo_plano_aberto: { origem: umDe("painel", "modulo") },
+  prumo_escorregada_aberta: { origem: umDe("painel", "plano", "modulo") },
+  prumo_checkin_concluido: {},
+  prumo_treino_iniciado: {},
+  prumo_treino_concluido: {},
+  prumo_aceite_concluido: { ia: simOuNao, comunicacoes: simOuNao },
+  prumo_conta_apagada: {},
+  prumo_dados_baixados: {},
+};
+
+// Fora da lista (nome, propriedade ou valor), nada é enviado e a função devolve false.
+export function trackPrumo<N extends NomeEventoPrumo>(nome: N, props?: EventosPrumo[N]) {
+  if (!Object.hasOwn(PERMITIDOS, nome)) return false;
+  const regras = PERMITIDOS[nome];
+  const entradas = Object.entries((props ?? {}) as Record<string, unknown>);
+  if (!entradas.every(([chave, valor]) => Object.hasOwn(regras, chave) && regras[chave](valor))) return false;
+  track(nome, entradas.length ? (Object.fromEntries(entradas) as Record<string, string | number | boolean>) : undefined);
+  return true;
+}

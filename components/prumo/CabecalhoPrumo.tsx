@@ -6,7 +6,7 @@ import { SairRapido } from "@/components/familia/SairRapido";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { temEtapaAnterior } from "@/lib/familia/useEtapaNaUrl";
-import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 
 // Cabeçalho de todas as telas do /prumo: o header padrão da Margem, sem os links de Psicólogos e
 // Psiquiatras, com o "Sair rápido" no lugar deles, ao lado do menu. É o CabecalhoFamilia sem o que é
@@ -15,6 +15,8 @@ export function CabecalhoPrumo() {
   const rota = usePathname();
   const router = useRouter();
   const [menuAberto, setMenuAberto] = useState(false);
+  // Dentro do programa, o logo leva pro painel.
+  const noPrograma = rota === HREF_PAINEL_PRUMO || rota?.startsWith(`${HREF_PAINEL_PRUMO}/`);
 
   // Na LP não tem seta. Nas outras telas, nunca router.back() direto: quem chegou por link direto
   // sairia do site.
@@ -37,7 +39,7 @@ export function CabecalhoPrumo() {
     <div className="familia-cabecalho">
       <Header
         onOpenMenu={() => setMenuAberto(true)}
-        hrefDoLogo={HREF_LP_PRUMO}
+        hrefDoLogo={noPrograma ? HREF_PAINEL_PRUMO : HREF_LP_PRUMO}
         mostrarProfissionais={false}
         antesDoMenu={<SairRapido />}
         onVoltar={voltar}

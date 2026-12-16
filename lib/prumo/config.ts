@@ -18,6 +18,24 @@ if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
 
 export const HREF_LP_PRUMO = "/prumo";
 
+// Programa logado (fila P3). Desligado: em produção, /prumo/programa e /prumo/conta dão 404, salvo para
+// contas de teste (PRUMO_TESTADORES). Liga junto com as vagas, na P4-T06.
+export const PRUMO_PROGRAMA_LIGADO = false;
+export const HREF_PAINEL_PRUMO = "/prumo/programa";
+// Login do programa (decisão do fundador de 14/12/2026): link no e-mail, Google e Facebook. A conta
+// anônima (entrarSemLogin) fica só na parte sem programa. Sessão própria do Prumo (margem-prumo-auth, P1c-T02).
+export const PROVEDORES_PRUMO: Array<{ id: "google" | "facebook"; rotulo: string }> = [
+  { id: "google", rotulo: "Entrar com Google" },
+  { id: "facebook", rotulo: "Entrar com Facebook" },
+];
+export const LOGIN_POR_EMAIL_PRUMO = true;
+// Limite de pedidos de link por e-mail (contra abuso). O limite que vale de verdade é o do Supabase (Auth >
+// Rate Limits); este é o da rota, que responde igual com ou sem envio.
+export const LIMITE_LINKS_POR_HORA_PRUMO = 3;
+
+// Cookie que abre o programa em produção com a chave desligada: gravado quando a conta é de teste (P3-T03).
+export const COOKIE_TESTE_PRUMO = "margem-prumo-teste";
+
 // As respostas do diagnóstico ficam no aparelho, nesta chave do localStorage, e o resultado é montado a partir
 // delas. Para o servidor, só a estatística sem nada da pessoa, ao fechar o diagnóstico (fila P1b, T01).
 export const CHAVE_RESPOSTAS_PRUMO = "margem-prumo-respostas";
@@ -33,4 +51,10 @@ export const PRUMO_AGREGADO_LIGADO = false;
 // Só servidor (process.env.VERCEL_ENV não chega ao navegador).
 export function prumoVisivel() {
   return PRUMO_NO_AR || process.env.VERCEL_ENV !== "production";
+}
+
+// Só servidor. Com a chave desligada, o programa não existe em produção (o cookie de teste é conferido por quem
+// chama: proxy.ts e app/prumo/programa/layout.tsx).
+export function programaPrumoFechado() {
+  return !PRUMO_PROGRAMA_LIGADO && process.env.VERCEL_ENV === "production";
 }

@@ -22,6 +22,8 @@ export function guardarModoDiscreto(ligado: boolean) {
 }
 
 // Telas em que o modo vale: todo o programa e o plano de segurança.
+// O programa do Prumo também (fila P3, T01): a chave do aparelho é a mesma, folego_modo_discreto, porque o
+// modo é do aparelho, e o nome "folego" não aparece na tela.
 export function rotaComModoDiscreto(caminho: string) {
-  return caminho.startsWith("/familia/programa") || caminho.startsWith("/familia/seguranca/plano") || caminho.startsWith("/familia/conta-apagada");
+  return caminho.startsWith("/familia/programa") || caminho.startsWith("/familia/seguranca/plano") || caminho.startsWith("/familia/conta-apagada") || caminho.startsWith("/prumo/programa");
 }
