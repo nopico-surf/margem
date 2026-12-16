@@ -11,7 +11,7 @@ export type MotivoFalhaAsaas = "sem_chave" | "tempo_esgotado" | "erro_asaas" | "
 
 export type ResultadoAsaas<T> =
   | { ok: true; dados: T }
-  | { ok: false; motivo: MotivoFalhaAsaas; status?: number; codigos?: string[] };
+  | { ok: false; motivo: MotivoFalhaAsaas; status?: number; codigos?: string[]; frase?: string };
 
 export type QrCodePix = { payload: string; imagemBase64: string; expiraEm: string | null };
 
@@ -82,7 +82,7 @@ async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: str
       const recurso = caminho.split("?")[0].split("/")[1];
       const motivos = erros.map((erro) => semDadoPessoal(String(erro.description ?? ""))).filter(Boolean);
       console.error(`[asaas] ${metodo} ${recurso} falhou: http ${resposta.status}`, codigos.join(","), motivos.join(" | "));
-      return { ok: false, motivo: "erro_asaas", status: resposta.status, codigos };
+      return { ok: false, motivo: "erro_asaas", status: resposta.status, codigos, frase: motivos.join(" | ") };
     }
     if (!json) return { ok: false, motivo: "resposta_invalida", status: resposta.status };
     return { ok: true, dados: json as T };

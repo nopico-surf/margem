@@ -17,7 +17,7 @@ export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falh
   const tipo = TIPOS.find((t) => t === dados?.tipoChavePix);
   if (!dados || !chave || !dados.chavePix || !tipo) {
     console.error("[consulta] repasse sem chave da subconta ou sem chave Pix");
-    await atualizarPagamento(pagamentoId, { repasse: "falhou" });
+    await atualizarPagamento(pagamentoId, { repasse: "falhou", repasse_motivo: "sem chave da subconta ou sem chave Pix" });
     return "falhou";
   }
 
@@ -36,16 +36,17 @@ export async function fazerRepasse(pagamentoId: string): Promise<"feito" | "falh
     // sem_chave: o pedido nem saiu daqui.
     const recusado =
       transferencia.motivo === "sem_chave" || (transferencia.status !== undefined && transferencia.status >= 400 && transferencia.status < 500);
-    const detalhe = `${transferencia.motivo} ${transferencia.status ?? ""} ${(transferencia.codigos ?? []).join(",")}`;
+    const detalhe = `${transferencia.motivo} ${transferencia.status ?? ""} ${(transferencia.codigos ?? []).join(",")} ${transferencia.frase ?? ""}`.trim();
     if (!recusado) {
+      await atualizarPagamento(pagamentoId, { repasse_motivo: detalhe });
       console.error(`[consulta] repasse incerto, conferir no Asaas (pagamento ${pagamentoId}): ${detalhe}`);
       return "incerto";
     }
     console.error(`[consulta] repasse recusado: ${detalhe}`);
-    await atualizarPagamento(pagamentoId, { repasse: "falhou" });
+    await atualizarPagamento(pagamentoId, { repasse: "falhou", repasse_motivo: detalhe });
     return "falhou";
   }
-  await atualizarPagamento(pagamentoId, { repasse: "feito", asaas_transferencia_id: transferencia.dados.transferenciaId });
+  await atualizarPagamento(pagamentoId, { repasse: "feito", asaas_transferencia_id: transferencia.dados.transferenciaId, repasse_motivo: null });
   return "feito";
 }
 
@@ -54,8 +55,8 @@ function reais(centavos: number) {
 }
 
 // Aviso por e-mail ao profissional de que uma consulta foi paga: quem pagou (nome lido no Asaas, não
-// gravado), o valor e quanto vai pra ele. Falha no aviso não desfaz o pagamento.
-export async function avisarProfissional(pagamento: PagamentoEncontrado) {
+// gravado), o valor e quanto vai pra ele. Só diz que o repasse foi enviado quando o Asaas aceitou. Falha no aviso não desfaz o pagamento.
+export async function avisarProfissional(pagamento: PagamentoEncontrado, repasseEnviado: boolean) {
   const chave = process.env.RESEND_API_KEY;
   const remetente = process.env.AVISOS_EMAIL_REMETENTE;
   const profissional = await buscarProfissionalQueRecebe(pagamento.profissional_id);
@@ -68,7 +69,7 @@ export async function avisarProfissional(pagamento: PagamentoEncontrado) {
   const texto =
     `${quem} pagou uma consulta pela Margem.\n\n` +
     `Valor pago: ${reais(pagamento.valor_centavos)}\n` +
-    `Seu repasse: ${reais(pagamento.repasse_centavos)}, enviado para a sua chave Pix.\n\n` +
+    `Seu repasse: ${reais(pagamento.repasse_centavos)}${repasseEnviado ? ", enviado para a sua chave Pix" : ""}.\n\n` +
     `Equipe Margem`;
   try {
     const resposta = await fetch("https://api.resend.com/emails", {

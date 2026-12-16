@@ -10,6 +10,7 @@ export type Repasse = "pendente" | "enviando" | "feito" | "falhou";
 export type AtualizacaoPagamento = {
   status?: StatusPagamento;
   repasse?: Repasse | null;
+  repasse_motivo?: string | null;
   asaas_cliente_id?: string;
   asaas_cobranca_id?: string;
   asaas_transferencia_id?: string;

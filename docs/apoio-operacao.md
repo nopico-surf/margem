@@ -164,6 +164,8 @@ Para cada um, procurar no painel do Asaas, na subconta do profissional (Transfer
 - Saiu: `update pagamentos_consulta set repasse = 'feito', asaas_transferencia_id = '{id da transferência}' where id = '{id}';`
 - Não saiu: `update pagamentos_consulta set repasse = 'falhou' where id = '{id}';` e a rotina do dia seguinte tenta de novo.
 
+Quando um repasse não dá certo (`falhou` ou `enviando`), o motivo da última tentativa fica na coluna `repasse_motivo`.
+
 ### Régua: quem pagou e não autorizou o Pix Automático
 
 Essas pessoas saem do ar quando o mês pago acaba, a menos que paguem de novo pelo link ou autorizem. Para lembrar cada uma:
