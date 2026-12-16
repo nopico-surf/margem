@@ -68,7 +68,7 @@ Gravação das respostas como estatística e contato separado: **coberto por P1b
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
 | P3-T01 | Chave, rotas, medição e modo discreto do programa | P1c inteira | sonnet · high | feito em 15/12 |
-| P3-T02 | Banco: tabelas `prumo_*` do programa | P3-T01 | opus · high | |
+| P3-T02 | Banco: tabelas `prumo_*` do programa | P3-T01 | opus · high | feito em 15/12 |
 | P3-T03 | Primeira entrada: conta, aceite e combinado de uso | P3-T02 | opus · high | |
 | P3-T04 | Painel | P3-T03 | opus · high | |
 | P3-T05 | Módulos, liberação semanal e contrato com a P2 | P3-T04 | sonnet · high | |
