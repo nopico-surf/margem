@@ -1,0 +1,82 @@
+import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { checkinPendente } from "@/lib/familia/checkin";
+import { acessoAoPrograma } from "@/lib/prumo/acesso";
+import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { metaDoPrograma, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+
+// Painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04): leitura única, com tudo o que o painel
+// precisa de uma vez. Só tabela prumo_*. A primeira visita grava prumo_perfis.inicio_em (base do check-in).
+// Respostas: 401 sem sessão; 403 com o erro do acesso (sem_login, sem_acesso) ou "sem_perfil" quando a conta
+// tem acesso mas ainda não aceitou (a tela leva para /prumo/programa/comecar).
+
+const DIAS = new Set(["seg", "ter", "qua", "qui", "sex", "sab", "dom"]);
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+
+function lista(valor: unknown, valida: (item: unknown) => boolean) {
+  return Array.isArray(valor) ? valor.filter(valida) : [];
+}
+
+export async function GET(request: Request) {
+  const sessao = await usuarioDaRequisicao(request);
+  if (!sessao) return naoAutorizado();
+  const { user, supabase } = sessao;
+  const acesso = await acessoAoPrograma(supabase, user);
+  if (!acesso.ok) return Response.json({ error: acesso.erro }, { status: 403 });
+
+  const { data: perfil, error } = await supabase
+    .from("prumo_perfis")
+    .select("consentimento_dados_em, respostas, inicio_em, meta, autolesao_alerta, abstinencia_alerta")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (error) {
+    console.error("[prumo] painel: buscar perfil falhou:", error.message);
+    return Response.json({ error: "falha_ao_ler" }, { status: 500 });
+  }
+  if (!perfil?.consentimento_dados_em) return Response.json({ error: "sem_perfil" }, { status: 403 });
+
+  // Primeira visita: só grava se ainda não tem, para dois carregamentos juntos não trocarem a data.
+  let inicioEm = (perfil.inicio_em as string | null) ?? null;
+  if (!inicioEm) {
+    inicioEm = new Date().toISOString();
+    const { error: erroInicio } = await supabase.from("prumo_perfis").update({ inicio_em: inicioEm }).eq("user_id", user.id).is("inicio_em", null);
+    if (erroInicio) console.error("[prumo] painel: gravar inicio_em falhou:", erroInicio.message);
+  }
+
+  const [progresso, ultimoCheckin, combinado] = await Promise.all([
+    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
+    supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("prumo_combinado").select("semana_inicio, dias, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  for (const [nome, leitura] of [["progresso", progresso], ["check-in", ultimoCheckin], ["combinado", combinado]] as const) {
+    if (leitura.error) console.error(`[prumo] painel: ler ${nome} falhou:`, leitura.error.message);
+  }
+
+  const concluidos: Record<number, string | null> = {};
+  for (const linha of progresso.data ?? []) {
+    const modulo = Number(linha.modulo);
+    if (Number.isInteger(modulo) && modulo >= 1 && modulo <= TOTAL_MODULOS_PRUMO) concluidos[modulo] = (linha.concluido_em as string | null) ?? null;
+  }
+
+  // O combinado mais recente: a tela, com a data do aparelho, mostra só o da semana de hoje.
+  const ultimoCombinado = combinado.data
+    ? {
+        semanaInicio: String(combinado.data.semana_inicio),
+        dias: lista(combinado.data.dias, (dia) => typeof dia === "string" && DIAS.has(dia)),
+        diasFeitos: lista(combinado.data.dias_feitos, (data) => typeof data === "string" && DATA.test(data)),
+      }
+    : null;
+
+  return Response.json(
+    {
+      testador: acesso.testador,
+      autolesaoAlerta: perfil.autolesao_alerta === true,
+      abstinenciaAlerta: perfil.abstinencia_alerta === true,
+      meta: metaDoPrograma(perfil.meta, perfil.respostas ? sanitizarRespostas(perfil.respostas) : null),
+      // Sem a leitura do check-in, ninguém tem check-in pendente.
+      checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
+      concluidos,
+      combinado: ultimoCombinado,
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}

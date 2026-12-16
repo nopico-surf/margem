@@ -1,0 +1,283 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { Button } from "@/components/ui/Button";
+import { dataLocal, segundaDaSemana, type Dia } from "@/lib/familia/escala";
+import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO, NOME_PRUMO } from "@/lib/prumo/config";
+import { guardarVolta } from "@/lib/prumo/conta-cliente";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { trackPrumo } from "@/lib/prumo/eventos";
+import {
+  CHAVE_PAINEL_VISTO_PRUMO,
+  cartoesDoPainel,
+  diaDeMes,
+  ferramentasLiberadas,
+  HREFS_PAINEL_PRUMO,
+  moduloDaSemana,
+  TEXTOS_PAINEL_PRUMO as T,
+  voltouDepoisDeTempo,
+  type Concluidos,
+  type MetaPrumo,
+} from "@/lib/prumo/painel";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+import type { ProfissionalCadastrado } from "@/lib/supabase";
+
+// Painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04), enxuto, no modelo do PainelCliente do
+// Fôlego. A ordem dos cartões sai de cartoesDoPainel (lib/prumo/painel.ts): alertas de segurança primeiro, o
+// plano para a vontade e o "Se escorregar" sempre, desde o primeiro dia. Os destinos dos cartões são as telas das
+// tarefas seguintes da fila (P3-T06 a P3-T16). O cartão 8 só tem o título até a P3-T06 trazer os 3 toques do
+// diário, e o combinado (cartão 7) aparece sem marcar dias até a P3-T09 trazer o "Cumpri".
+
+export type ModuloDoPainelPrumo = { numero: number; titulo: string; minutos: number | null };
+
+type Combinado = { semanaInicio: string; dias: Dia[]; diasFeitos: string[] };
+
+type Dados = {
+  testador: boolean;
+  autolesaoAlerta: boolean;
+  abstinenciaAlerta: boolean;
+  meta: MetaPrumo | null;
+  checkinPendente: boolean;
+  concluidos: Concluidos;
+  combinado: Combinado | null;
+};
+
+function lerUltimaVisita() {
+  try {
+    return window.localStorage.getItem(CHAVE_PAINEL_VISTO_PRUMO);
+  } catch {
+    return null;
+  }
+}
+
+function guardarVisita() {
+  try {
+    window.localStorage.setItem(CHAVE_PAINEL_VISTO_PRUMO, new Date().toISOString());
+  } catch {}
+}
+
+export function PainelPrumo({
+  modulos,
+  avisoAbstinencia,
+  profissionais,
+}: {
+  modulos: ModuloDoPainelPrumo[];
+  avisoAbstinencia: string;
+  profissionais: ProfissionalCadastrado[];
+}) {
+  const router = useRouter();
+  const [dados, setDados] = useState<Dados | null>(null);
+  const [deVolta, setDeVolta] = useState(false);
+  const [psicologos, setPsicologos] = useState(false);
+  const [psiquiatras, setPsiquiatras] = useState(false);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const paraOLogin = () => {
+        guardarVolta(HREF_PAINEL_PRUMO);
+        router.replace("/prumo/conta");
+      };
+      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+      if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
+      const resposta = await chamarApi("/api/prumo/programa/painel");
+      if (!ativo) return;
+      if (!resposta || resposta.status === 401) return paraOLogin();
+      if (resposta.status === 403) {
+        const { error } = ((await resposta.json().catch(() => null)) ?? {}) as { error?: string };
+        if (!ativo) return;
+        // Tem acesso mas ainda não aceitou: a primeira entrada (P3-T03).
+        if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
+        // Sem acesso: o resultado, se houver respostas no aparelho, senão a LP.
+        return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
+      }
+      if (!resposta.ok) return;
+      const lidos = (await resposta.json()) as Dados;
+      if (!ativo) return;
+      setDeVolta(voltouDepoisDeTempo(lerUltimaVisita()));
+      guardarVisita();
+      setDados(lidos);
+      trackPrumo("prumo_painel_visto");
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura: o router não muda o que a leitura faz.
+  }, []);
+
+  if (!dados) return <EsqueletoFamilia variante="painel" />;
+
+  const hoje = dataLocal();
+  const combinado = dados.combinado && dados.combinado.semanaInicio === segundaDaSemana(hoje) ? dados.combinado : null;
+  const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador);
+  const modulo = moduloDaSemana(dados.concluidos, dados.testador);
+  const cartoes = cartoesDoPainel({
+    autolesaoAlerta: dados.autolesaoAlerta,
+    abstinenciaAlerta: dados.abstinenciaAlerta,
+    meta: dados.meta,
+    checkinPendente: dados.checkinPendente,
+    combinadoDaSemana: combinado !== null,
+    modulo1Concluido: Boolean(dados.concluidos[1]),
+    ferramentas: ferramentas.length,
+  });
+
+  function cartao(id: (typeof cartoes)[number]) {
+    switch (id) {
+      case "autolesao":
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao familia-cartao-alerta">
+              <h2 className="header-medium">{T.autolesaoTitulo}</h2>
+              <p className="text-large">{T.autolesaoTexto}</p>
+              <div className="familia-acoes">
+                <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
+                <Button variante="secondary" tamanho="small" onClick={() => setPsicologos(true)}>
+                  {T.verPsicologo}
+                </Button>
+              </div>
+            </div>
+            {psicologos && (
+              <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id="prumo-profissionais-autolesao" origem="prumo-painel" />
+            )}
+          </section>
+        );
+      case "abstinencia":
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao familia-cartao-alerta">
+              <p className="text-large">{avisoAbstinencia}</p>
+              <div className="familia-acoes">
+                <Button variante="secondary" tamanho="small" onClick={() => setPsiquiatras(true)}>
+                  {T.verPsiquiatra}
+                </Button>
+              </div>
+            </div>
+            {psiquiatras && (
+              <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psiquiatra"]} id="prumo-profissionais-abstinencia" origem="prumo-painel" />
+            )}
+          </section>
+        );
+      case "vontade":
+        return (
+          <section key={id} className="familia-secao">
+            {deVolta && <p className="text-large">{T.deVolta}</p>}
+            <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.vontade}>
+              {T.vontade}
+            </Button>
+          </section>
+        );
+      case "escorregar":
+        return (
+          <section key={id} className="familia-secao">
+            <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregar}>
+              {T.escorregar}
+            </Button>
+          </section>
+        );
+      case "checkin":
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao">
+              <h2 className="header-medium">{T.checkinTitulo}</h2>
+              <p className="text-medium-regular familia-texto-suave">{T.checkinApoio}</p>
+              <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.checkin}>
+                {T.checkinBotao}
+              </Button>
+            </div>
+          </section>
+        );
+      case "modulo": {
+        const atual = modulo.tipo === "ler" ? modulos.find((item) => item.numero === modulo.numero) : null;
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao">
+              {modulo.tipo === "ler" && atual && (
+                <>
+                  <h2 className="header-small">{atual.titulo}</h2>
+                  {atual.minutos !== null && <p className="text-medium-regular familia-texto-suave">{T.leitura(atual.minutos)}</p>}
+                  <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.modulo(atual.numero)}>
+                    {T.lerModulo(atual.numero)}
+                  </Button>
+                </>
+              )}
+              {modulo.tipo === "chega" && <p className="text-large">{T.moduloChega(modulo.numero, diaDeMes(modulo.data))}</p>}
+              {modulo.tipo === "terminou" && <p className="text-large">{T.terminou}</p>}
+            </div>
+          </section>
+        );
+      }
+      case "combinado":
+        return (
+          combinado && (
+            <section key={id} className="familia-secao">
+              <div className="familia-cartao">
+                <h2 className="header-small">{T.combinadoTitulo}</h2>
+                <DiasDaMeta dias={combinado.dias} diasFeitos={combinado.diasFeitos} semanaInicio={combinado.semanaInicio} hoje={hoje} />
+                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+                  {T.combinadoBotao}
+                </Button>
+              </div>
+            </section>
+          )
+        );
+      case "registro":
+        // Os 3 toques do diário em linha entram com a P3-T06 (DiarioPrumo).
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao">
+              <h2 className="header-small">{T.registroTitulo}</h2>
+            </div>
+          </section>
+        );
+      case "ferramentas":
+        return (
+          <section key={id} className="familia-secao">
+            <h2 className="header-medium">{T.ferramentasTitulo}</h2>
+            <div className="familia-acoes">
+              {ferramentas.map((ferramenta) => (
+                <Button key={ferramenta.id} variante="secondary" tamanho="small" href={ferramenta.href}>
+                  {ferramenta.rotulo}
+                </Button>
+              ))}
+            </div>
+          </section>
+        );
+      case "profissionais":
+        return (
+          <CardProfissionais key={id} profissionais={profissionais} variante="home" id="prumo-profissionais" origem="prumo-painel" titulo={T.profissionaisTitulo} />
+        );
+    }
+  }
+
+  return (
+    <>
+      <section className="familia-secao">
+        <h1 className="header-large">{NOME_PRUMO}</h1>
+      </section>
+
+      {cartoes.map(cartao)}
+
+      <section className="familia-secao painel-reembolso">
+        <p className="text-medium-regular familia-texto-suave">
+          <Link className="painel-reembolso-link" href={HREFS_PAINEL_PRUMO.configuracoes}>
+            {T.configuracoes}
+          </Link>
+        </p>
+        <p className="text-medium-regular familia-texto-suave">
+          <Link className="painel-reembolso-link" href={HREFS_PAINEL_PRUMO.ajudaAgora}>
+            {T.ajudaAgora}
+          </Link>
+        </p>
+      </section>
+    </>
+  );
+}

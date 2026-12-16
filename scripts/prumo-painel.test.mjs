@@ -1,0 +1,172 @@
+// Testes do painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04): a ordem dos cartões em todas
+// as combinações de estado, o plano para a vontade sempre presente, a meta sugerida pelo diagnóstico, o módulo da
+// semana, as ferramentas liberadas e a volta depois de 14 dias. Roda com `npm test`.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+
+const RAIZ = new URL("../", import.meta.url);
+
+registerHooks({
+  resolve(especificador, contexto, proximo) {
+    let alvo = especificador.startsWith("@/") ? new URL(especificador.slice(2), RAIZ).href : especificador;
+    if (/^(\.{1,2}\/|file:)/.test(alvo) && !/\.[a-z]+$/.test(alvo)) alvo = `${alvo}.ts`;
+    return proximo(alvo, contexto);
+  },
+});
+
+const { cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
+  await import("../lib/prumo/painel.ts");
+
+const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "checkin", "modulo", "combinado", "registro", "ferramentas", "profissionais"];
+const METAS = [null, "entender", "menos_risco", "diminuir", "parar"];
+const DIA = 24 * 60 * 60 * 1000;
+
+// Todas as combinações dos campos do estado.
+function* estados() {
+  for (const autolesaoAlerta of [false, true])
+    for (const abstinenciaAlerta of [false, true])
+      for (const meta of METAS)
+        for (const checkinPendente of [false, true])
+          for (const combinadoDaSemana of [false, true])
+            for (const modulo1Concluido of [false, true])
+              for (const ferramentas of [0, 3])
+                yield { autolesaoAlerta, abstinenciaAlerta, meta, checkinPendente, combinadoDaSemana, modulo1Concluido, ferramentas };
+}
+
+test("os cartões seguem a ordem da fila em todas as combinações", () => {
+  for (const estado of estados()) {
+    const cartoes = cartoesDoPainel(estado);
+    const posicoes = cartoes.map((cartao) => ORDEM.indexOf(cartao));
+    assert.ok(posicoes.every((posicao) => posicao >= 0), JSON.stringify(estado));
+    assert.deepEqual(posicoes, [...posicoes].sort((a, b) => a - b), JSON.stringify(estado));
+    assert.equal(new Set(cartoes).size, cartoes.length);
+  }
+});
+
+test("o plano para a vontade, o 'Se escorregar', o módulo e os profissionais aparecem sempre", () => {
+  for (const estado of estados()) {
+    const cartoes = cartoesDoPainel(estado);
+    for (const sempre of ["vontade", "escorregar", "modulo", "profissionais"]) assert.ok(cartoes.includes(sempre), `${sempre} ${JSON.stringify(estado)}`);
+    assert.equal(cartoes.at(-1), "profissionais");
+  }
+});
+
+test("os alertas ficam acima do plano para a vontade, e o de autolesão acima do de abstinência", () => {
+  const cartoes = cartoesDoPainel({
+    autolesaoAlerta: true,
+    abstinenciaAlerta: true,
+    meta: "parar",
+    checkinPendente: true,
+    combinadoDaSemana: true,
+    modulo1Concluido: true,
+    ferramentas: 5,
+  });
+  assert.deepEqual(cartoes, ORDEM);
+});
+
+test("primeiro dia sem alerta: só o que é de sempre", () => {
+  const cartoes = cartoesDoPainel({
+    autolesaoAlerta: false,
+    abstinenciaAlerta: false,
+    meta: "entender",
+    checkinPendente: false,
+    combinadoDaSemana: false,
+    modulo1Concluido: false,
+    ferramentas: 0,
+  });
+  assert.deepEqual(cartoes, ["vontade", "escorregar", "modulo", "profissionais"]);
+});
+
+test("o aviso de abstinência só aparece com o alerta e a meta de diminuir ou parar", () => {
+  for (const estado of estados()) {
+    const esperado = estado.abstinenciaAlerta && (estado.meta === "diminuir" || estado.meta === "parar");
+    assert.equal(cartoesDoPainel(estado).includes("abstinencia"), esperado, JSON.stringify(estado));
+  }
+});
+
+test("cada cartão de estado aparece só com o seu estado", () => {
+  for (const estado of estados()) {
+    const cartoes = cartoesDoPainel(estado);
+    assert.equal(cartoes.includes("autolesao"), estado.autolesaoAlerta);
+    assert.equal(cartoes.includes("checkin"), estado.checkinPendente);
+    assert.equal(cartoes.includes("combinado"), estado.combinadoDaSemana);
+    assert.equal(cartoes.includes("registro"), estado.modulo1Concluido);
+    assert.equal(cartoes.includes("ferramentas"), estado.ferramentas > 0);
+  }
+});
+
+test("meta do programa: a escolhida vale, e antes dela a sugestão do diagnóstico", () => {
+  assert.equal(metaDoPrograma("diminuir", { objetivo: "parar" }), "diminuir");
+  assert.equal(metaDoPrograma(null, { objetivo: "entender" }), "entender");
+  assert.equal(metaDoPrograma(null, { objetivo: "vontade" }), "entender");
+  assert.equal(metaDoPrograma(null, { objetivo: "riscos" }), "menos_risco");
+  assert.equal(metaDoPrograma(null, { objetivo: "usar_menos" }), "diminuir");
+  assert.equal(metaDoPrograma(null, { objetivo: "dar_um_tempo" }), "parar");
+  assert.equal(metaDoPrograma(null, { objetivo: "parar" }), "parar");
+  assert.equal(metaDoPrograma(null, {}), null);
+  assert.equal(metaDoPrograma(null, null), null);
+  assert.equal(metaDoPrograma("outra", { objetivo: "riscos" }), "menos_risco");
+});
+
+test("módulo da semana: o 1 no primeiro dia, a data do próximo, a semana 5 e o fim", () => {
+  const agora = Date.parse("2026-12-15T12:00:00Z");
+  assert.deepEqual(moduloDaSemana({}, false, agora), { tipo: "ler", numero: 1 });
+
+  const concluiu1 = new Date(agora - DIA).toISOString();
+  const espera = moduloDaSemana({ 1: concluiu1 }, false, agora);
+  assert.equal(espera.tipo, "chega");
+  assert.equal(espera.numero, 2);
+  assert.equal(espera.data, new Date(agora - DIA + 7 * DIA).toISOString());
+
+  // Testador abre todos.
+  assert.deepEqual(moduloDaSemana({ 1: concluiu1 }, true, agora), { tipo: "ler", numero: 2 });
+
+  // Semana 5: o 1 concluído há 4 semanas e os 2 a 4 também.
+  const ha4Semanas = new Date(agora - 28 * DIA).toISOString();
+  const feitos = { 1: ha4Semanas, 2: concluiu1, 3: concluiu1, 4: concluiu1 };
+  assert.deepEqual(moduloDaSemana(feitos, false, agora), { tipo: "ler", numero: 5 });
+
+  // Módulo iniciado e não concluído continua sendo o da semana.
+  assert.deepEqual(moduloDaSemana({ ...feitos, 5: null }, false, agora), { tipo: "ler", numero: 5 });
+
+  const todos = Object.fromEntries(Array.from({ length: 8 }, (_, i) => [i + 1, ha4Semanas]));
+  assert.deepEqual(moduloDaSemana(todos, false, agora), { tipo: "terminou" });
+});
+
+test("ferramentas: liberadas quando chega o módulo de cada uma", () => {
+  const agora = Date.parse("2026-12-15T12:00:00Z");
+  assert.deepEqual(ferramentasLiberadas({}, false, agora), []);
+  const ha8Dias = new Date(agora - 8 * DIA).toISOString();
+  assert.deepEqual(
+    ferramentasLiberadas({ 1: ha8Dias }, false, agora).map((ferramenta) => ferramenta.id),
+    ["mapa", "gosta"],
+  );
+  const ha6Semanas = new Date(agora - 42 * DIA).toISOString();
+  assert.equal(ferramentasLiberadas({ 1: ha6Semanas }, false, agora).length, 5);
+  assert.equal(ferramentasLiberadas({}, true, agora).length, 5);
+});
+
+test("volta depois de 14 dias ou mais sem abrir", () => {
+  const agora = Date.parse("2026-12-15T12:00:00Z");
+  assert.equal(voltouDepoisDeTempo(null, agora), false);
+  assert.equal(voltouDepoisDeTempo(new Date(agora - 13 * DIA).toISOString(), agora), false);
+  assert.equal(voltouDepoisDeTempo(new Date(agora - 14 * DIA).toISOString(), agora), true);
+  assert.equal(voltouDepoisDeTempo("lixo", agora), false);
+});
+
+test("textos do painel exatamente como na fila, sem travessão", () => {
+  assert.equal(
+    TEXTOS_PAINEL_PRUMO.autolesaoTexto,
+    "Você contou que pensou em se machucar ou em não querer mais viver. Você não precisa atravessar isso sem ninguém: ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo agora.",
+  );
+  assert.equal(TEXTOS_PAINEL_PRUMO.deVolta, "Que bom ter você aqui de novo. Dá para seguir de onde parou.");
+  assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Tudo continua aqui para rever quando quiser.");
+  assert.equal(TEXTOS_PAINEL_PRUMO.moduloChega(3, diaDeMes("2026-12-22T15:00:00Z")), "O módulo 3 chega em 22 de dezembro.");
+  for (const valor of Object.values(TEXTOS_PAINEL_PRUMO)) {
+    const texto = typeof valor === "function" ? valor(1, "1 de janeiro") : valor;
+    assert.ok(!texto.includes("—"), texto);
+    assert.ok(!/atrasad/i.test(texto), texto);
+  }
+});
