@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   const faixa = primeira ? primeiraFaixa : seguintes;
   if (!valorValido(corpo.valor, faixa)) return erro("valor_invalido", 400);
   const valorCentavos = corpo.valor * 100;
-  const repasseCentavos = repasseEmCentavos(valorCentavos);
+  const repasseCentavos = repasseEmCentavos(valorCentavos, profissional.especialidade);
 
   // Pix antigo não pago do mesmo paciente com o mesmo profissional: cancela, pra só o novo valer.
   const pendentes = await buscarPendentesDoPaciente(profissional.id, clienteId);
