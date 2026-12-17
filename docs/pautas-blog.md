@@ -13,8 +13,8 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 - como parar de usar crack
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
-- alcoolismo é doença
 - alcoolismo e tabagismo
+- cid alcoolismo
 
 ### Saúde mental
 
@@ -54,3 +54,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-12: quem bebe todo final de semana é alcoólatra (/blog/beber-todo-final-de-semana)
 - 2026-12-14: síndrome alcoólica fetal (/blog/sindrome-alcoolica-fetal)
 - 2026-12-15: burnout sintomas (/blog/burnout)
+- 2026-12-17: alcoolismo é doença (/blog/alcoolismo-e-doenca)

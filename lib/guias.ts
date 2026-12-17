@@ -8017,6 +8017,195 @@ export const GUIAS: Guia[] = [
     // A cabeça fica perto do alto do recorte: ancorado no centro, o card cortava o rosto.
     posicaoDaFotoDoCard: "center top",
   },
+  // Guia "alcoolismo é doença" (17/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/alcoolismo-e-doenca.md). Formato dos títulos: afirmativo (o anterior, burnout, usou
+  // perguntas). Fatos conferidos contra o NIAAA (transtorno por uso de álcool, leve, moderado e grave, genética perto
+  // de 60%, fatores de risco, tratamento), a CID-10 (F10, F10.1 e F10.2), a CID-11 (6C40), o CFM (CID no atestado só
+  // com autorização) e o TST (Súmula 443 e decisões nos dois sentidos, por isso a parte de trabalho não promete
+  // resultado). INSS conferido contra os guias de CAPS AD e burnout. Remédios e abstinência conferidos contra os guias
+  // existentes. Mesma exceção de copy dos outros guias.
+  {
+    slug: "alcoolismo-e-doenca",
+    publicadoEm: "2026-12-17",
+    atualizadoEm: "2026-12-17",
+    title: "Alcoolismo é doença? O que diz a medicina, CID e tratamento | Margem",
+    descricao:
+      "Sim, o alcoolismo é reconhecido como doença. Entenda por que não é falta de força de vontade, qual é o CID, o peso da genética, o que muda no trabalho e no INSS e onde buscar apoio.",
+    h1: "Alcoolismo é doença: o que isso quer dizer e o que muda na prática",
+    abertura:
+      "Sim, o alcoolismo é reconhecido como doença pela Organização Mundial da Saúde e pela medicina. Talvez você tenha vindo confirmar isso depois de ouvir que é falta de vergonha ou de força de vontade. Talvez esteja pensando na própria relação com a bebida, ou tentando entender alguém que ama.\n\nNeste guia, a gente explica o que significa dizer que é uma doença, qual é o CID, quanto pesa a genética e o que muda no tratamento, no trabalho e no INSS. Também falamos do que essa palavra não quer dizer, porque ninguém se resume a um diagnóstico. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Por que o alcoolismo é considerado doença",
+        blocos: [
+          p("Porque ele muda o funcionamento do corpo e do cérebro, tem sinais que os profissionais conseguem reconhecer, traz prejuízos à saúde e tem tratamento. A Organização Mundial da Saúde inclui a dependência de álcool na Classificação Internacional de Doenças, a mesma lista que reúne a asma, a depressão e o diabetes."),
+          p("Com o uso repetido, o álcool mexe com as áreas do cérebro ligadas ao prazer, ao estresse e ao controle. Aos poucos, a bebida pode ocupar o lugar de outras coisas que faziam bem, e ficar sem ela passa a trazer mal-estar. Por isso, querer parar e conseguir parar são coisas diferentes."),
+          p("Hoje, muitos profissionais preferem o nome transtorno por uso de álcool, que pode ser leve, moderado ou grave. Ele mostra que não existe uma linha única separando quem tem e quem não tem um problema, e que dá pra cuidar em qualquer ponto do caminho. [Ler sobre as palavras alcoólico, alcoólatra e alcoolista](/blog/alcoolico-ou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Não é falta de força de vontade",
+        blocos: [
+          p("Muita gente que bebe demais já prometeu parar, e prometeu de verdade. Quando não consegue, ouve que é fraqueza, e a vergonha vira mais um motivo pra esconder a bebida e adiar a ajuda."),
+          p("Ninguém escolhe perder o controle. A vontade de mudar ajuda, mas ela funciona melhor com cuidado, informação e gente por perto. Também pesam o lugar onde a pessoa vive, o trabalho, o dinheiro, as perdas e o acesso a um serviço de saúde."),
+          p("Reconhecer a doença não apaga o que aconteceu. Quem convive pode ter se machucado, e essa dor também é real. Dá pra entender que existe uma doença e, ao mesmo tempo, colocar limites pra se proteger."),
+        ],
+      },
+      {
+        titulo: "Os sinais que os profissionais observam",
+        blocos: [
+          p("O diagnóstico vem de uma conversa sobre os últimos 12 meses, e não de um exame de sangue. O que conta não é só a quantidade, mas o que a bebida tem feito na vida da pessoa. Alguns dos sinais são:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Beber mais, ou por mais tempo, do que tinha planejado",
+              "Querer diminuir ou parar e não conseguir",
+              "Sentir uma vontade muito forte de beber",
+              "Precisar de mais bebida pra sentir o mesmo efeito",
+              "Ter tremor, suor, enjoo ou ansiedade quando o efeito passa",
+              "Continuar bebendo mesmo com problemas na saúde, em casa ou no trabalho",
+              "Deixar de lado coisas que antes eram importantes",
+            ],
+          },
+          p("A partir de dois sinais no mesmo ano, vale uma avaliação com um profissional. Você não precisa ter todos, nem esperar piorar. [Ler os sinais com mais calma](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "O CID do alcoolismo",
+        blocos: [
+          p("CID é a sigla da Classificação Internacional de Doenças, com os códigos que aparecem em laudos, atestados e pedidos de benefício. Os mais comuns quando o assunto é álcool são:"),
+          {
+            tipo: "tabela",
+            legenda: "Códigos da CID ligados ao uso de álcool",
+            colunas: ["Código", "O que quer dizer"],
+            linhas: [
+              ["F10 (CID-10)", "Transtornos mentais e comportamentais devidos ao uso de álcool. É o grupo inteiro"],
+              ["F10.1 (CID-10)", "Uso nocivo: a bebida já causou algum dano à saúde, sem um quadro de dependência"],
+              ["F10.2 (CID-10)", "Síndrome de dependência, o que no dia a dia se chama de alcoolismo"],
+              ["6C40 (CID-11)", "Transtornos devidos ao uso de álcool, na versão mais nova da lista"],
+            ],
+          },
+          p("O Brasil ainda usa a CID-10, e o Ministério da Saúde prevê começar a usar a CID-11 em janeiro de 2027."),
+          p("Uma informação que protege você: o médico só pode colocar o CID no atestado com a sua autorização. Se não quiser que a empresa saiba o motivo, pode pedir o atestado sem o código."),
+        ],
+      },
+      {
+        titulo: "O peso da genética",
+        blocos: [
+          p("A genética influencia, mas não decide sozinha. Estudos com famílias e gêmeos calculam que ela explica por volta de metade do risco, e o instituto americano que pesquisa o álcool fala em cerca de 60%. Esse número vale pra população, não pra uma pessoa: não quer dizer que você tem 60% de chance de ter a doença."),
+          p("Ter pai, mãe ou irmão com alcoolismo aumenta o risco, e muita gente com esse histórico nunca desenvolve o problema. Também pesam começar a beber cedo, passar por traumas, viver com depressão ou ansiedade e estar em lugares onde se bebe muito. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Se existe histórico na sua família, saber disso ajuda a prestar atenção no próprio ritmo. É uma informação de cuidado, não um destino."),
+        ],
+      },
+      {
+        titulo: "Doença crônica não é sentença",
+        blocos: [
+          p("Crônica quer dizer que pode durar bastante tempo e pedir acompanhamento, como a pressão alta. Por isso, muitos profissionais não falam em cura definitiva. Mas falam, e muito, em melhora: muita gente volta a ter saúde, vínculos e planos."),
+          p("Você também pode ler por aí que o alcoolismo é sempre progressivo e fatal. Sem cuidado, ele pode se agravar e trazer riscos sérios. Só que esse não é o único caminho possível, e casos leves e moderados também podem mudar."),
+          p("Se a pessoa volta a beber depois de um tempo, isso não apaga o que ela construiu. É um sinal de que o cuidado precisa de ajuste. [Ler sobre recaída](/blog/recaida)"),
+        ],
+      },
+      {
+        titulo: "O tratamento e as metas possíveis",
+        blocos: [
+          p("Reconhecer como doença muda a pergunta: em vez de \"por que você não para?\", ela vira \"do que você precisa?\". O cuidado pode juntar:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Terapia, pra entender o lugar da bebida na sua vida e encontrar outras saídas",
+              "Avaliação médica, com remédio quando fizer sentido, sempre com receita",
+              "Grupos de apoio, como os Alcoólicos Anônimos, pra quem se identifica com eles",
+              "Apoio pra família e pra quem convive",
+              "Cuidado com o resto da vida: sono, comida, renda, moradia e companhia",
+            ],
+          },
+          p("Muitos textos dizem que só a abstinência serve. Ela é o caminho mais seguro pra muita gente, principalmente em quadros graves, na gravidez ou com doença no fígado. Mas a Margem acredita que o cuidado começa de onde a pessoa está. Diminuir, comer antes de beber, não dirigir e ter dias sem álcool também protegem, e ninguém precisa prometer parar pra sempre pra merecer ajuda. [Ler sobre redução de danos](/blog/reducao-de-danos) [Ler sobre remédios usados no tratamento](/blog/remedio-para-alcoolatra)"),
+          p("Um cuidado importante: se você bebe todos os dias ou em grande quantidade, não pare de uma vez por conta própria. A abstinência de álcool pode causar convulsão e confusão mental, e precisa de acompanhamento médico. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Alcoolismo e trabalho",
+        blocos: [
+          p("A lei trabalhista ainda cita a embriaguez habitual ou em serviço como motivo de justa causa. Ao mesmo tempo, a Justiça do Trabalho tem muitas decisões que tratam a dependência de álcool como doença, e não como falta de disciplina."),
+          p("O Tribunal Superior do Trabalho também presume que é discriminatória a demissão de quem tem uma doença grave que gera estigma, e já aplicou isso a casos de alcoolismo. Não é automático: existem decisões contrárias, por exemplo quando a empresa não sabia da doença ou quando a pessoa ficou meses sem dar notícia."),
+          p("Se isso está acontecendo com você, guarde laudos, receitas, atestados e mensagens, e procure orientação antes de assinar qualquer coisa. O sindicato da categoria, a Defensoria Pública da União ou um advogado trabalhista podem olhar o seu caso."),
+        ],
+      },
+      {
+        titulo: "Alcoolismo e INSS",
+        blocos: [
+          p("Não existe um benefício só pro alcoolismo, e o diagnóstico, sozinho, não garante o pagamento. O que o INSS avalia é se a pessoa está sem condições de trabalhar naquele período."),
+          p("Quem contribui com o INSS pode pedir o benefício por incapacidade temporária, pelo Meu INSS ou pelo telefone 135. Em geral, são exigidas 12 contribuições antes do pedido, e existem exceções. Laudo, receitas e relatório do serviço onde você se trata ajudam a mostrar a situação. O CAPS AD pode fornecer esse relatório, e o CRAS orienta sobre os benefícios da assistência social."),
+        ],
+      },
+      {
+        titulo: "Como conversar com quem você ama",
+        blocos: [
+          p("Saber que é uma doença ajuda a trocar a acusação pela conversa. Ainda assim, dizer \"você está doente\" no meio de uma briga costuma fechar a porta. Funciona melhor escolher um momento em que a pessoa não bebeu, contar o que você viu e como aquilo afetou você, e perguntar como ela está."),
+          p("Você não causou a doença e não consegue controlar a bebida de outra pessoa. Alguns textos sugerem deixar que ela sofra as consequências pra aprender. A gente prefere outro caminho: não precisar mentir nem resolver tudo por ela, mas continuar cuidando da segurança e deixando a porta aberta. [Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra)"),
+          p("Se há agressão ou ameaça, a doença não justifica a violência. A sua segurança vem primeiro: o Ligue 180 orienta mulheres em situação de violência, e o 190 atende emergências."),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio",
+        blocos: [
+          p("Pelo SUS, o [CAPS AD](/blog/caps-ad) atende quem tem uma relação difícil com o álcool, sem encaminhamento, e a Unidade Básica de Saúde pode fazer a primeira avaliação. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo, e familiares encontram apoio no Al-Anon. [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Convulsão, confusão mental, desmaio ou dificuldade pra respirar são emergência: ligue para o SAMU no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Por que o alcoolismo é considerado doença?",
+        resposta:
+          "Porque altera o funcionamento do cérebro e do corpo, tem sinais reconhecíveis, causa prejuízos à saúde e tem tratamento. A Organização Mundial da Saúde inclui a dependência de álcool na Classificação Internacional de Doenças.",
+      },
+      {
+        pergunta: "Qual é o CID do alcoolismo?",
+        resposta:
+          "Na CID-10, usada hoje no Brasil, a dependência de álcool é o F10.2, dentro do grupo F10. Na CID-11, os transtornos ligados ao álcool ficam no código 6C40. O médico só pode colocar o CID no atestado com a sua autorização.",
+      },
+      {
+        pergunta: "Alcoolismo é doença mental?",
+        resposta:
+          "Ele está no capítulo dos transtornos mentais e comportamentais da CID-10, e também afeta o corpo, como o fígado, o coração e os nervos. Isso não quer dizer perder a razão: quer dizer que o cuidado pode envolver psicólogo, psiquiatra e outros profissionais de saúde.",
+      },
+      {
+        pergunta: "Alcoolismo é genético ou hereditário?",
+        resposta:
+          "A genética aumenta o risco, mas não decide sozinha. Ela responde por algo perto de metade do risco, e o resto vem do ambiente, da história de vida e da saúde mental. Ter um familiar com alcoolismo não significa que você vai ter.",
+      },
+      {
+        pergunta: "Tem cura para o alcoolismo?",
+        resposta:
+          "Muitos profissionais preferem não falar em cura definitiva, porque a vontade de beber pode voltar em alguns momentos. Mas existe tratamento, e muita gente consegue parar ou diminuir e viver bem. Não dá pra prometer um prazo, porque cada pessoa tem o seu caminho.",
+      },
+      {
+        pergunta: "Quais são 3 sintomas do alcoolismo?",
+        resposta:
+          "Três dos mais comuns são não conseguir controlar quanto bebe, precisar de mais bebida pra sentir o mesmo efeito e ter mal-estar, como tremor e suor, quando fica sem beber. Só uma avaliação profissional pode dizer se é um transtorno.",
+      },
+      {
+        pergunta: "Quais são os tipos de alcoólatras?",
+        resposta:
+          "Não existe uma lista oficial de tipos de pessoa. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais apareceram nos últimos 12 meses.",
+      },
+      {
+        pergunta: "Alcoolismo dá direito a benefício do INSS?",
+        resposta:
+          "Pode dar, se a pessoa contribui com o INSS e fica comprovado que ela está sem condições de trabalhar naquele período. O diagnóstico sozinho não basta. O pedido é feito pelo Meu INSS ou pelo telefone 135.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
