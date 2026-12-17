@@ -59,7 +59,7 @@ Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o pro
 Por videochamada, no celular ou computador, de onde você se sentir à vontade. Cada sessão dura 50 minutos.
 
 **4. Você escolhe o valor**
-De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor.
+De R$ 75 a R$ 250, sem precisar justificar. O tempo e o cuidado não mudam com o valor.
 
 Botão: **Ver psicólogos**
 
@@ -162,7 +162,7 @@ Link: **Conhecer o Fôlego** (o programa da Margem para familiares)
 | Receita remédio? | Não | Sim, inclusive remédio controlado. Alguns também receitam cannabis medicinal |
 | Frequência comum | Geralmente uma vez por semana | Consultas mais espaçadas, combinadas com você |
 | Duração | 50 minutos | De 30 a 50 minutos, em média |
-| Valor | R$ 60 a R$ 200 | R$ 130 a R$ 320, retornos incluídos na mesma faixa |
+| Valor | R$ 75 a R$ 250 | R$ 130 a R$ 320, retornos incluídos na mesma faixa |
 
 Não precisa escolher um só. Muitas vezes o melhor resultado vem dos dois juntos, e um indica o outro quando precisa. Na dúvida, comece por quem você tiver mais vontade de conversar.
 
@@ -300,7 +300,7 @@ Botões: **Ver psicólogos** · **Ver psiquiatras**
 
 *Título, frase e lista de serviços. Cada item com nome em negrito e uma frase. Fecha com link para a página de redes de apoio que já existe.*
 
-**H2: Se agora nem R$ 60 cabe, você ainda tem pra onde ir**
+**H2: Se agora nem R$ 75 cabe, você ainda tem pra onde ir**
 
 - **CAPS AD:** serviço do SUS para quem tem problema com álcool e outras drogas, com equipe de vários profissionais. Não precisa de encaminhamento.
 - **UBS (posto de saúde):** a porta de entrada do SUS. Pode te encaminhar para psicólogo e psiquiatra da rede pública.
@@ -460,7 +460,7 @@ A equipe da Margem conversa com {{nome}} e volta com você até achar um horári
 *Psiquiatra:* Por videochamada, de onde você estiver. A consulta dura de 30 a 50 minutos, em média, conforme o que ela pede.
 
 **4. Você escolhe o valor**
-*Psicólogo:* De R$ 60 a R$ 200, sem justificar. O tempo não muda com o valor. Pagamento por Pix ou boleto, combinado no agendamento.
+*Psicólogo:* De R$ 75 a R$ 250, sem justificar. O tempo não muda com o valor. Pagamento por Pix ou boleto, combinado no agendamento.
 *Psiquiatra:* De R$ 130 a R$ 320, sem justificar, retornos incluídos. O tempo não muda com o valor. Pagamento por Pix ou boleto, combinado no agendamento.
 
 ## B2 · Uma linha sobre o papel do profissional
@@ -498,7 +498,7 @@ Faz sentido, e esta seção é das que mais ajudam: responde perguntas que as pe
 7. **Aba de psiquiatras com URL própria.** Hoje ela é `/profissionais?especialidade=medicos-psiquiatras`, que o Google tende a tratar como variação da mesma página. Uma rota tipo `/profissionais/psiquiatras`, com título e descrição próprios, tem chance real de aparecer para "psiquiatra online valor social". **[DECIDIR: entra neste briefing ou fica para o de SEO por cidade?]**
 8. **Título e descrição da página.** Sugestão para `/profissionais`:
    - Título: `Psicólogos e psiquiatras online com valor social | Margem`
-   - Descrição: `Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 320, e o tempo da sessão é o mesmo.`
+   - Descrição: `Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 75 a R$ 320, e o tempo da sessão é o mesmo.`
 
 ---
 

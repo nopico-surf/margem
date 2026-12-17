@@ -30,7 +30,7 @@ import { FaqProfissionais } from "./FaqProfissionais";
 // "Como funciona" abaixo da lista em /profissionais e /profissionais/psiquiatras. Componente de
 // servidor, pra o texto sair inteiro no HTML. Blocos de docs/profissionais/como-funciona-conteudo.md,
 // recortados por especialidade. Escondidos por enquanto (04/12/2026): "Sem julgamento", "Sua privacidade",
-// "Se agora nem R$ 60 cabe" e "O valor muda. O cuidado, não." (seguem no arquivo de dados). A faixa
+// "Se agora nem R$ 75 cabe" e "O valor muda. O cuidado, não." (seguem no arquivo de dados). A faixa
 // que corre de "Terapia também é pra se conhecer" saiu dos profissionais. Os textos moram em lib/profissionais/como-funciona.ts.
 
 // Mesma cor dos ícones dos cards de caminho da home. O do WhatsApp não recebe cor por propriedade: a

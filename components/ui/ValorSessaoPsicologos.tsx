@@ -1,7 +1,7 @@
 import { Badge } from "./Badge";
 
 const FAIXA: Record<"psicologo" | "psiquiatra", [string, string]> = {
-  psicologo: ["R$ 60", "R$ 200"],
+  psicologo: ["R$ 75", "R$ 250"],
   psiquiatra: ["R$ 130", "R$ 320"],
 };
 

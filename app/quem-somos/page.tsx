@@ -38,7 +38,7 @@ const OFERTAS = [
     texto:
       "Você escolhe um card ou escreve com as suas palavras o que está sentindo. Recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos como CAPS AD, UBS, CVV 188 e SAMU 192.",
   },
-  { titulo: "Terapia online com psicólogos com valor social.", texto: "Sessões de R$ 60 a R$ 200." },
+  { titulo: "Terapia online com psicólogos com valor social.", texto: "Sessões de R$ 75 a R$ 250." },
   { titulo: "Consulta online com psiquiatras com valor social.", texto: "Atendimentos de R$ 130 a R$ 320." },
   {
     titulo: "Você escolhe o valor.",
@@ -63,7 +63,7 @@ const servico = (nome: string, descricao: string, preco: { minPrice: number; max
 });
 const jsonLd = [
   servico("Orientação gratuita", OFERTAS[0].texto, { minPrice: 0, maxPrice: 0 }),
-  servico("Terapia online com psicólogos com valor social", OFERTAS[1].texto, { minPrice: 60, maxPrice: 200 }),
+  servico("Terapia online com psicólogos com valor social", OFERTAS[1].texto, { minPrice: 75, maxPrice: 250 }),
   servico("Consulta online com psiquiatras com valor social", OFERTAS[2].texto, { minPrice: 130, maxPrice: 320 }),
 ];
 

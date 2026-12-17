@@ -104,8 +104,8 @@ Quando alguém abrir um perfil de profissional a partir de um guia, registrar de
 | Campo | Conteúdo |
 | --- | --- |
 | Slug | terapia-barata |
-| Title | Terapia barata: psicólogo online a partir de R$ 60 \| Margem |
-| Meta description | Sessão com psicólogo registrado no CRP, de R$ 60 a 200, a valor social. Você escolhe quanto paga dentro da faixa. Veja como funciona. |
+| Title | Terapia barata: psicólogo online a partir de R$ 75 \| Margem |
+| Meta description | Sessão com psicólogo registrado no CRP, de R$ 75 a 250, a valor social. Você escolhe quanto paga dentro da faixa. Veja como funciona. |
 | H1 | Terapia barata com psicólogo registrado: como funciona o valor social |
 | Carrossel | psicólogos |
 
@@ -113,7 +113,7 @@ Quando alguém abrir um perfil de profissional a partir de um guia, registrar de
 
 # Terapia barata com psicólogo registrado: como funciona o valor social
 
-Cuidar da saúde mental não deveria ser luxo. Mesmo assim, o valor das sessões é um dos motivos mais comuns pra muita gente adiar esse cuidado. Não é falta de vontade, é conta que não fecha. Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e quem decide quanto paga dentro dessa faixa é você.
+Cuidar da saúde mental não deveria ser luxo. Mesmo assim, o valor das sessões é um dos motivos mais comuns pra muita gente adiar esse cuidado. Não é falta de vontade, é conta que não fecha. Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e quem decide quanto paga dentro dessa faixa é você.
 
 [CARROSSEL TOPO: psicólogos + link "Ver todos os psicólogos a valor social"]
 
@@ -123,7 +123,7 @@ Valor social é um valor reduzido que o profissional escolhe oferecer pra que ma
 
 ## Quanto custa uma sessão de terapia na Margem?
 
-De R$ 60 a R$ 200 por sessão. Você olha pro seu mês e escolhe um valor dentro dessa faixa. Se o orçamento apertar mais pra frente, dá pra conversar com o profissional sobre isso.
+De R$ 75 a R$ 250 por sessão. Você olha pro seu mês e escolhe um valor dentro dessa faixa. Se o orçamento apertar mais pra frente, dá pra conversar com o profissional sobre isso.
 
 ## Terapia barata é pior?
 
@@ -154,7 +154,7 @@ Se você está num momento muito difícil e precisa conversar agora, o CVV atend
 ## Perguntas frequentes
 
 **Quanto custa terapia barata na Margem?**
-De R$ 60 a R$ 200 por sessão, e você escolhe o valor dentro dessa faixa.
+De R$ 75 a R$ 250 por sessão, e você escolhe o valor dentro dessa faixa.
 
 **Psicólogo a valor social tem registro no CRP?**
 Tem. Valor social muda o valor da sessão, não a formação nem o registro. Você pode conferir o registro de qualquer psicólogo no Cadastro Nacional do Conselho Federal de Psicologia.
@@ -290,7 +290,7 @@ Fica. Psicólogos e médicos têm sigilo profissional garantido pelos seus códi
 
 ## Quanto custa?
 
-Na Margem, a sessão com psicólogo custa de R$ 60 a R$ 200, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online.
+Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online.
 
 ## Estou aqui por alguém que eu amo. E agora?
 
@@ -325,7 +325,7 @@ Não. Internação é exceção, e a maior parte do cuidado acontece sem sair da
 Não. Psicólogos e médicos têm sigilo profissional. As exceções são raras e envolvem risco sério à vida.
 
 **Quanto custa terapia para dependência química na Margem?**
-De R$ 60 a R$ 200 por sessão com psicólogo e de R$ 130 a R$ 320 por consulta com psiquiatra.
+De R$ 75 a R$ 250 por sessão com psicólogo e de R$ 130 a R$ 320 por consulta com psiquiatra.
 
 ---
 

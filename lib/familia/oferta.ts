@@ -9,7 +9,7 @@ export const VALOR_SUGERIDO = 97;
 
 // Com acompanhamento: o programa mais a primeira sessão com um profissional parceiro, pagos no mesmo
 // Pix. A sessão segue a faixa do valor social dos psicólogos (ValorSessaoPsicologos): cinco atalhos de
-// R$ 60 a R$ 200 e "Outro valor" dentro da faixa.
+// R$ 75 a R$ 250 e "Outro valor" dentro da faixa.
 // Com acompanhamento, cada degrau custa 20% menos que o do programa (47, 67, 97, 127 e 147),
 // arredondado para baixo (N13, T02). O sugerido é o degrau do meio.
 export const VALORES_PROGRAMA_COM_ACOMPANHAMENTO = [37, 53, 77, 101, 117] as const;
@@ -26,9 +26,9 @@ export function valorSugerido(plano: PlanoFamilia): number {
 export function valoresDoPrograma(plano: PlanoFamilia): readonly number[] {
   return plano === "acompanhamento" ? VALORES_PROGRAMA_COM_ACOMPANHAMENTO : VALORES_PROGRAMA;
 }
-export const SESSAO_MINIMA = 60;
-export const SESSAO_MAXIMA = 200;
-export const VALORES_SESSAO = [60, 95, 130, 165, 200] as const;
+export const SESSAO_MINIMA = 75;
+export const SESSAO_MAXIMA = 250;
+export const VALORES_SESSAO = [75, 120, 160, 205, 250] as const;
 
 // Prazo pra pedir o dinheiro de volta, contado da liberação do acesso (briefing 01b: 14 dias, o dobro
 // do artigo 49 do CDC). Na tela, nunca com contador regressivo e nunca com "cancelar".

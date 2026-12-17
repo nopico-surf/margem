@@ -14,7 +14,7 @@ export type Especialidade = "psicologo" | "psiquiatra";
 
 export const TITULO_PSICOLOGOS = "Psicólogos e psiquiatras online com valor social | Margem";
 export const DESCRICAO_PSICOLOGOS =
-  "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 60 a R$ 320, e o tempo da sessão é o mesmo.";
+  "Atendimento online para álcool, outras drogas, apostas e saúde mental. Você escolhe quanto pagar, de R$ 75 a R$ 320, e o tempo da sessão é o mesmo.";
 export const TITULO_PSIQUIATRAS = "Psiquiatras online com valor social | Margem";
 export const DESCRICAO_PSIQUIATRAS =
   "Consultas online com psiquiatras e médicos que entendem de álcool, outras drogas e apostas. Você escolhe quanto pagar, de R$ 130 a R$ 320.";
@@ -58,7 +58,7 @@ export const COMO_FUNCIONA_PSICOLOGOS: ComoFunciona = {
     },
     {
       titulo: "4. Você escolhe o valor",
-      texto: "De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor.",
+      texto: "De R$ 75 a R$ 250, sem precisar justificar. O tempo e o cuidado não mudam com o valor.",
     },
   ],
   botoes: [LINK_VER_PSICOLOGOS],
@@ -194,7 +194,7 @@ export const COMPARATIVO: {
       psiquiatra: "Consultas mais espaçadas, combinadas com você",
     },
     { rotulo: "Duração", psicologo: "50 minutos", psiquiatra: "De 30 a 50 minutos, em média" },
-    { rotulo: "Valor", psicologo: "R$ 60 a R$ 200", psiquiatra: "R$ 130 a R$ 320, retornos incluídos na mesma faixa" },
+    { rotulo: "Valor", psicologo: "R$ 75 a R$ 250", psiquiatra: "R$ 130 a R$ 320, retornos incluídos na mesma faixa" },
   ],
   paragrafos: [
     "Não precisa escolher um só. Muitas vezes o melhor resultado vem dos dois juntos, e um indica o outro quando precisa. Na dúvida, comece por quem você tiver mais vontade de conversar.",
@@ -363,7 +363,7 @@ export const PRIVACIDADE: ItemTexto & { botoes: Link[] } = {
 // A11
 
 export const SEM_PAGAR: { titulo: string; itens: ItemTexto[]; link: Link } = {
-  titulo: "Se agora nem R$ 60 cabe, você ainda tem pra onde ir",
+  titulo: "Se agora nem R$ 75 cabe, você ainda tem pra onde ir",
   // O título de cada item não inclui os dois-pontos do original.
   itens: [
     {
@@ -652,7 +652,7 @@ export function passosComProfissional(nome: string, especialidade: Especialidade
     {
       titulo: "4. Você escolhe o valor",
       texto: psicologo
-        ? "De R$ 60 a R$ 200, sem precisar justificar. O tempo e o cuidado não mudam com o valor."
+        ? "De R$ 75 a R$ 250, sem precisar justificar. O tempo e o cuidado não mudam com o valor."
         : "De R$ 130 a R$ 320, sem justificar, retornos incluídos. O tempo não muda com o valor.",
     },
   ];

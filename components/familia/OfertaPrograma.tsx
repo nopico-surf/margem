@@ -57,7 +57,7 @@ const MINIMO = VALORES_PROGRAMA[0];
 const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const MINIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[0];
 const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PROGRAMA_COM_ACOMPANHAMENTO.length - 1];
-// O menor programa com acompanhamento mais a menor sessão: R$ 37 + R$ 60.
+// O menor programa com acompanhamento mais a menor sessão: R$ 37 + R$ 75.
 const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIMA;
 const APOIO_PRECO = `R$ ${MINIMO} a R$ ${MAXIMO}, você escolhe. Uma vez só, no Pix, com ${DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.`;
 
