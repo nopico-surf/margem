@@ -61,6 +61,7 @@ const RECORTES = {
   "beber-todo-final-de-semana": { sujeito: [330, 1880], topo: 60, largura: 1800 },
   "sindrome-alcoolica-fetal": { sujeito: [90, 1790], topo: 40, largura: 1860 },
   burnout: { sujeito: [178, 1818], topo: 50, largura: 1840 },
+  "alcoolismo-e-doenca": { sujeito: [528, 1458], topo: 110, largura: 1700 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

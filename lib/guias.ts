@@ -8203,8 +8203,12 @@ export const GUIAS: Guia[] = [
           "Pode dar, se a pessoa contribui com o INSS e fica comprovado que ela está sem condições de trabalhar naquele período. O diagnóstico sozinho não basta. O pedido é feito pelo Meu INSS ou pelo telefone 135.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Um homem negro de cabelo grisalho e camisa cinza e uma mulher mais jovem, de cabelo cacheado preso, conversam sentados num banco de madeira. Ela apoia a mão no ombro dele. Ao fundo, plantas e a entrada de um prédio térreo com rampa.",
+    // As cabeças ficam perto do alto do recorte: ancorado no centro, o card cortava os rostos.
+    posicaoDaFotoDoCard: "center top",
   },
 ];
 
