@@ -68,11 +68,6 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
           <GlifoWhatsapp size={20} />
           Entrar no grupo do WhatsApp
         </Button>
-        <p className="text-small-regular familia-texto-suave">
-          {variante === "lp"
-            ? "No grupo, as outras pessoas conseguem ver o seu número. Se preferir, faça o diagnóstico grátis e receba o aviso só por e-mail."
-            : "No grupo, as outras pessoas conseguem ver o seu número. Se preferir, receba o aviso só pelo e-mail que você deixou para ver o resultado."}
-        </p>
         {secundario}
       </div>
     </div>

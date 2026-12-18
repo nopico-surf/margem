@@ -9,7 +9,7 @@ export const PRUMO_NO_AR = true;
 
 // Grupo do WhatsApp do Prumo (decisão do fundador em 11/12/2026, no lugar do canal da fila). Em grupo, quem
 // entra vê o número das outras pessoas: por isso nenhuma tela promete sigilo do número.
-// Aviso do número visível abaixo do botão (fila P1c, T04).
+// O aviso abaixo do botão (fila P1c, T04) saiu em 18/12/2026, por decisão do fundador.
 export const URL_CANAL_WHATSAPP_PRUMO = "https://chat.whatsapp.com/DmU0NSD4D7B2WLvo6A0dyK";
 
 if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {

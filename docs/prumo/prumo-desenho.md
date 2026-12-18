@@ -66,7 +66,7 @@ Como a cópia é estatística, ela não tem como ser apagada por pessoa. Quem qu
 
 Diferença do Fôlego, de propósito: no Fôlego quem responde fala de outra pessoa, por apelido. No Prumo a pessoa fala do próprio uso, que é dado de saúde dela. Por isso a resposta vai sem nenhum dado que identifique, e o contato vai à parte. O login entra quando o programa abrir (fila P3), com consentimento próprio, revisado pelo jurídico.
 
-O aviso de novas vagas usa um grupo do WhatsApp (decisão do fundador em 11/12/2026). No grupo, as pessoas veem o número umas das outras, e a tela avisa isso antes do botão. A recomendação continua sendo trocar por um canal [PENDÊNCIA DO FUNDADOR].
+O aviso de novas vagas usa um grupo do WhatsApp (decisão do fundador em 11/12/2026). No grupo, as pessoas veem o número umas das outras. A tela não avisa isso (decisão do fundador em 18/12/2026). A recomendação continua sendo trocar por um canal [PENDÊNCIA DO FUNDADOR].
 
 ## 8. Filas
 
