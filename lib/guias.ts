@@ -8210,6 +8210,173 @@ export const GUIAS: Guia[] = [
     // As cabeças ficam perto do alto do recorte: ancorado no centro, o card cortava os rostos.
     posicaoDaFotoDoCard: "center top",
   },
+  // Guia "sintomas de depressão" (18/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/sintomas-de-depressao.md). Formato dos títulos: perguntas (o anterior, alcoolismo-e-doenca,
+  // usou afirmativos). Fatos conferidos contra a CID-11 e o DSM-5 como resumidos pelo Einstein e pelo BMJ (duas
+  // semanas, humor deprimido ou perda de interesse, sinais no corpo e na cabeça), com cautela nos tipos. Antidepressivo
+  // e parar de uma vez conferidos contra o guia de sintomas de abstinência. Sem números de prevalência, por falta de
+  // fonte atual firme. Mesma exceção de copy dos outros guias.
+  {
+    slug: "sintomas-de-depressao",
+    publicadoEm: "2026-12-18",
+    atualizadoEm: "2026-12-18",
+    title: "Sintomas de depressão: sinais no humor, no corpo e o que fazer | Margem",
+    descricao:
+      "Quais são os sintomas de depressão nas emoções, no corpo e no dia a dia, como ela aparece quando não parece tristeza, como é o diagnóstico e onde buscar apoio, inclusive pelo SUS.",
+    h1: "Sintomas de depressão: como reconhecer e o que dá pra fazer",
+    abertura:
+      "Talvez faça semanas que nada tem graça. Levantar da cama pesa, a cabeça não acompanha e você se pega pensando se isso é só uma fase. Ou talvez seja alguém que você ama que mudou, e você não sabe bem como chegar perto. Querer entender o que está acontecendo já é um cuidado.\n\nNeste guia, a gente explica quais são os sintomas de depressão, como ela pode aparecer quando não parece tristeza, a diferença pra uma tristeza comum e como é o diagnóstico e o tratamento. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é depressão?",
+        blocos: [
+          p("Depressão é uma condição de saúde que muda o humor, o jeito de pensar e o funcionamento do corpo por um tempo longo. Ela não é frescura, preguiça nem falta de fé, e não depende de ter um motivo claro. Pode acontecer com qualquer pessoa, em qualquer idade, mesmo quando a vida parece estar indo bem por fora."),
+          p("Ela tem tratamento, e muita gente melhora com acompanhamento. O caminho de cada pessoa é diferente, e não existe um tempo certo pra isso."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas de depressão?",
+        blocos: [
+          p("Os profissionais olham principalmente pra dois sinais: um humor triste, vazio ou sem esperança, e a perda de interesse ou de prazer no que antes fazia bem. Pelo menos um deles costuma estar presente quase todos os dias, por duas semanas ou mais. Junto, podem aparecer outros:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Nas emoções: tristeza que não passa, sensação de vazio, irritação, culpa exagerada, sensação de não ter valor",
+              "Na cabeça: dificuldade de se concentrar, esquecimentos, demora pra decidir coisas simples, pensamentos negativos sobre si e sobre o futuro",
+              "No corpo: cansaço que não melhora com descanso, corpo lento ou, ao contrário, inquieto, dores sem causa clara",
+              "No sono e no apetite: insônia, acordar muito cedo ou dormir demais, comer bem menos ou bem mais que o habitual",
+              "Na convivência: vontade de se isolar, perder o interesse por encontros e conversas",
+              "Pensamentos de morte ou de não querer mais viver",
+            ],
+          },
+          p("Ninguém precisa ter todos esses sinais, e nenhum deles, sozinho, quer dizer depressão. Os sintomas também podem ir e voltar ao longo dos dias, com momentos um pouco melhores no meio. Uma lista ajuda a perceber que algo não vai bem. Quem pode dizer o que é, é um profissional."),
+          p("Se aparecerem pensamentos de morte, não espere a consulta. O CVV atende 24 horas pelo 188, sem custo."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas físicos da depressão?",
+        blocos: [
+          p("A depressão também mora no corpo, e às vezes é por ele que ela se anuncia primeiro. Cansaço que deixa tarefas simples, como tomar banho, exaustivas. Dor de cabeça, dor nas costas, tensão nos músculos, estômago e intestino desregulados, aperto no peito. Queda da vontade sexual. Peso que muda sem você ter tentado."),
+          p("Esses sinais também aparecem em outras condições, como alterações da tireoide, anemia e falta de vitaminas. Por isso, na consulta, o médico pode pedir exames pra descartar outras causas. Isso não quer dizer que o sofrimento seja menos real."),
+        ],
+      },
+      {
+        titulo: "E quando a depressão não parece tristeza?",
+        blocos: [
+          p("Nem toda depressão chora. Em muita gente ela aparece como irritação, impaciência, apatia ou uma sensação de estar anestesiado, sem sentir nada. Alguns chamam isso de depressão silenciosa. Não é um diagnóstico à parte, mas ajuda a lembrar que a pessoa pode seguir trabalhando, sorrindo e respondendo mensagens enquanto sofre por dentro."),
+          p("Em homens, é comum a depressão vir como raiva, trabalho em excesso, mais bebida ou comportamento arriscado. Em adolescentes, como irritação, queda nas notas, isolamento no quarto e mudanças no sono. Em pessoas mais velhas, como esquecimento, desânimo e queixas no corpo. São tendências, não regras."),
+          p("Depois do parto, tristeza e choro nos primeiros dias são comuns e costumam passar sozinhos. Quando os sinais duram mais de duas semanas ou pesam muito, pode ser depressão pós-parto, e ela também tem tratamento. Existe ainda uma forma mais leve e longa, a distimia, em que o humor fica baixo por anos e a pessoa chega a achar que esse é o jeito dela."),
+        ],
+      },
+      {
+        titulo: "Como saber se é tristeza ou depressão?",
+        blocos: [
+          p("A tristeza faz parte da vida e costuma ter relação com algo que aconteceu. Ela pesa, mas deixa espaço pra outras coisas e vai diminuindo com o tempo. Alguns pontos ajudam a conversar sobre a diferença numa consulta:"),
+          {
+            tipo: "tabela",
+            legenda: "Como tristeza e depressão costumam se diferenciar",
+            colunas: ["Ponto", "Tristeza", "Depressão"],
+            linhas: [
+              ["Quanto tempo dura", "Alguns dias, e vai aliviando", "Quase todos os dias, por duas semanas ou mais"],
+              ["O que acontece com o prazer", "Ainda dá pra aproveitar alguns momentos", "Quase nada tem graça, inclusive o que antes fazia bem"],
+              ["Onde pesa", "Num assunto ou numa perda", "No humor, no corpo, no sono e no jeito de se ver"],
+              ["Como fica a rotina", "Segue, mesmo com esforço", "Tarefas simples passam a custar muito"],
+            ],
+          },
+          p("A tabela é só um ponto de partida. Um luto, uma separação ou uma demissão podem abrir caminho pra uma depressão, e as duas coisas podem acontecer ao mesmo tempo. Você não precisa ter certeza do nome antes de pedir ajuda."),
+        ],
+      },
+      {
+        titulo: "Depressão e ansiedade podem vir juntas?",
+        blocos: [
+          p("Podem, e é bem comum. A ansiedade traz preocupação constante, coração acelerado e sensação de que algo ruim vai acontecer. A depressão traz desânimo e perda de interesse. Quando as duas se misturam, a pessoa pode se sentir cansada e agitada ao mesmo tempo, sem conseguir descansar."),
+          p("Isso não muda o primeiro passo: contar na consulta tudo o que você sente, mesmo o que parece não ter relação. O tratamento pode cuidar das duas coisas juntas."),
+        ],
+      },
+      {
+        titulo: "E quando a bebida ou outra substância entra pra aliviar?",
+        blocos: [
+          p("Beber pra conseguir dormir, pra esquecer ou pra sentir alguma coisa é mais comum do que parece. Faz sentido buscar alívio quando tudo pesa. O problema é que o álcool deprime o sistema nervoso: o alívio dura pouco e, nos dias seguintes, o humor, o sono e a ansiedade tendem a piorar. Com outras substâncias, a queda depois do efeito também pode ser forte."),
+          p("Se isso está acontecendo, vale contar na consulta, sem vergonha. Isso ajuda o profissional a entender o que é depressão, o que é efeito do uso e o que vem dos dois. Se você bebe todos os dias, não pare de uma vez por conta própria: a retirada pode ser perigosa e fica mais segura com orientação médica. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool) [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Como é feito o diagnóstico?",
+        blocos: [
+          p("Não existe exame de sangue ou de imagem que mostre depressão. O diagnóstico é feito numa conversa com psicólogo, psiquiatra ou médico da Unidade Básica de Saúde, sobre o que você sente, há quanto tempo e como isso afeta o seu dia. Os exames entram pra descartar outras causas dos sintomas."),
+          p("Testes da internet podem ajudar a organizar o que você sente, mas não dão diagnóstico, nem pra dizer que é, nem pra dizer que não é. Antes da consulta, pode ser útil anotar quando os sinais começaram, o que piora, o que alivia, como anda o sono e se você usa álcool, remédio ou outra substância."),
+        ],
+      },
+      {
+        titulo: "Como é o tratamento?",
+        blocos: [
+          p("A psicoterapia é uma das bases do cuidado. Nela dá pra entender o que está pesando, perceber os pensamentos que puxam pra baixo e encontrar, aos poucos, outros jeitos de lidar. Em muitos casos, o psiquiatra também avalia se um antidepressivo pode ajudar, principalmente quando os sintomas são mais fortes ou não melhoram só com a terapia."),
+          p("O antidepressivo costuma levar algumas semanas pra fazer efeito, e às vezes é preciso ajustar a dose ou trocar de remédio. Ele não muda quem você é. Quando chegar a hora de parar, o ideal é diminuir aos poucos com quem receitou, porque parar de uma vez pode trazer tontura, enjoo e irritação."),
+          p("Sono, alimentação, movimento e contato com pessoas de confiança ajudam, mas não são obrigação nem mais uma meta pra cumprir. Se só um passo pequeno cabe na sua semana, já é um começo. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+        ],
+      },
+      {
+        titulo: "Como ajudar alguém com sintomas de depressão?",
+        blocos: [
+          p("Escutar sem corrigir já ajuda muito. Frases como \"você tem tudo pra ser feliz\" ou \"é só pensar positivo\" costumam afastar quem já está com dificuldade de falar. Você pode dizer o que percebeu, com cuidado, e perguntar como a pessoa está, sem pressa pra resposta."),
+          p("Ajuda prática também conta: levar uma refeição, fazer companhia, procurar junto um lugar pra consulta, ir junto na primeira vez. A decisão continua sendo da pessoa, e você não precisa dar conta de tudo sozinho. Se ela falar em não querer mais viver, leve a sério, fique por perto e procure ajuda na hora pelo CVV, no 188, ou pelo SAMU, no 192."),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio?",
+        blocos: [
+          p("Não precisa esperar ficar insuportável pra procurar ajuda. Se os sinais duram duas semanas ou mais, ou já atrapalham o sono, o trabalho, os estudos ou a convivência, já vale conversar com alguém."),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e indicar o caminho. Os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se vierem pensamentos de não querer mais viver, procure ajuda na hora, sem esperar a consulta. O CVV atende 24 horas pelo 188, sem custo. Numa emergência, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quais são os 5 sinais de depressão?",
+        resposta:
+          "Não existe uma lista oficial de cinco. Os sinais mais citados são humor triste ou vazio, perda de interesse no que antes fazia bem, cansaço que não passa, mudanças no sono e no apetite e dificuldade de se concentrar. Eles costumam durar duas semanas ou mais.",
+      },
+      {
+        pergunta: "Como saber se estou em depressão?",
+        resposta:
+          "Só um profissional pode dizer, numa conversa sobre o que você sente e há quanto tempo. Se o desânimo ou a falta de prazer duram duas semanas ou mais e atrapalham o seu dia, já vale procurar um psicólogo, um psiquiatra ou a Unidade Básica de Saúde.",
+      },
+      {
+        pergunta: "Qual a parte do corpo que a depressão afeta?",
+        resposta:
+          "Ela envolve o cérebro, mas os efeitos aparecem no corpo todo: cansaço, sono, apetite, dores, digestão e vontade sexual podem mudar. Por isso, muita gente procura o médico primeiro por uma queixa física.",
+      },
+      {
+        pergunta: "O que é depressão silenciosa?",
+        resposta:
+          "É um nome popular, não um diagnóstico. Fala da depressão que não aparece como tristeza visível: a pessoa segue a rotina, trabalha e conversa, mas sente vazio, irritação ou apatia por dentro.",
+      },
+      {
+        pergunta: "Depressão tem cura?",
+        resposta:
+          "Muita gente melhora bastante com tratamento e volta a se sentir bem. O tempo varia, e às vezes os sintomas voltam em algum momento da vida. Seguir o acompanhamento e procurar ajuda cedo, se os sinais reaparecerem, faz diferença.",
+      },
+      {
+        pergunta: "Antidepressivo vicia?",
+        resposta:
+          "Antidepressivo não costuma causar a mesma dependência que calmantes como o clonazepam. Mas parar de uma vez pode trazer sintomas como tontura, enjoo e irritação, então a retirada é feita aos poucos, com quem receitou.",
+      },
+      {
+        pergunta: "Teste online diz se eu tenho depressão?",
+        resposta:
+          "Não. Ele pode ajudar a organizar o que você sente e a dar o primeiro passo, mas não dá diagnóstico. Leve o resultado pra conversa com um profissional, se ajudar.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

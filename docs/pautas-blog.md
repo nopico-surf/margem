@@ -20,7 +20,6 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 
 - como controlar a ansiedade
 - crise de ansiedade o que fazer
-- sintomas de depressão
 - crise de pânico
 - insônia como dormir
 - luto como lidar
@@ -55,3 +54,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-14: síndrome alcoólica fetal (/blog/sindrome-alcoolica-fetal)
 - 2026-12-15: burnout sintomas (/blog/burnout)
 - 2026-12-17: alcoolismo é doença (/blog/alcoolismo-e-doenca)
+- 2026-12-18: sintomas de depressão (/blog/sintomas-de-depressao)
