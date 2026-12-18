@@ -7,9 +7,11 @@ type MarqueeProps = {
   linhas?: number;
   // Fotos entre as frases. Sem elas fica o espaço vazio, até as imagens chegarem.
   imagens?: string[];
+  // Qual foto vai em cada posição, linha por linha. Sem isso, cada frase leva sempre a mesma foto.
+  ordens?: number[][];
 };
 
-export function Marquee({ frases, linhas = 3, imagens = [] }: MarqueeProps) {
+export function Marquee({ frases, linhas = 3, imagens = [], ordens }: MarqueeProps) {
   return (
     <div className="marquee">
       <ul className="marquee-lista-acessivel">
@@ -22,7 +24,7 @@ export function Marquee({ frases, linhas = 3, imagens = [] }: MarqueeProps) {
           // Cada linha começa numa frase diferente, pra não ficarem alinhadas.
           const ordem = frases.map((_, indice) => frases[(indice + linha) % frases.length]);
           const conteudo = ordem.map((frase, indice) => {
-            const imagem = imagens.length ? imagens[(indice + linha) % imagens.length] : null;
+            const imagem = imagens.length ? imagens[ordens?.[linha]?.[indice] ?? (indice + linha) % imagens.length] : null;
             return (
               <span key={indice} className="marquee-item">
                 <span className="marquee-frase">{frase}</span>

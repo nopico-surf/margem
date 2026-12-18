@@ -33,20 +33,28 @@ import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
 // encerradas. De servidor, usada pela /prumo, que é estática. A medição daqui é só o prumo_lp_vista e os
 // cliques do canal: os cards de caminho não levam onClick nem origem.
 
-// Imagens da LP, em /public/assets. Vazio até os arquivos chegarem (sem eles, ficam o cinza de antes).
-// Tamanhos: topo 2400x1350 (16:9); marquee 400x400 (1:1, 5 imagens); cartões 1200x900 (4:3).
-// Nomes combinados: prumo-topo.webp, prumo-marquee-1..5.webp, prumo-sem-julgamento.webp, prumo-privacidade.webp.
+// Imagens da LP, em /public/assets. O que ainda não chegou fica vazio (cinza).
+// Tamanhos: topo 16:9; marquee 400x400 (1:1, repetem na ordem); cartões 1200x900 (4:3).
+// Nomes dos cartões que faltam: prumo-sem-julgamento.webp, prumo-privacidade.webp.
 const IMAGENS_PRUMO: {
   topo?: string;
   marquee: string[];
   semJulgamento?: string;
   privacidade?: string;
 } = {
-  topo: undefined,
-  marquee: [],
-  semJulgamento: undefined,
-  privacidade: undefined,
+  topo: "/assets/prumo-topo.webp",
+  marquee: [1, 2, 3, 4, 5].map((n) => `/assets/prumo-marquee-${n}.webp`),
+  semJulgamento: "/assets/prumo-sem-julgamento.webp",
+  privacidade: "/assets/prumo-privacidade.webp",
 };
+
+// Ordem das 5 fotos em cada linha da faixa, escolhida pra mesma pessoa não aparecer duas vezes
+// na tela (medido em 375 e 1280 px). Ao mudar a quantidade de fotos ou as frases, medir de novo.
+const ORDENS_MARQUEE = [
+  [0, 1, 2, 3, 4],
+  [1, 2, 4, 0, 3],
+  [2, 4, 1, 0, 3],
+];
 
 const CTA = "Fazer o diagnóstico grátis (3 minutos)";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
@@ -339,7 +347,7 @@ export function LpPrumo() {
       </section>
 
       <section className="familia-lp-aprender">
-        <Marquee frases={APRENDIZADOS} imagens={IMAGENS_PRUMO.marquee} />
+        <Marquee frases={APRENDIZADOS} imagens={IMAGENS_PRUMO.marquee} ordens={ORDENS_MARQUEE} />
         <div className="familia-lp-secao">
           <h2 className="home-secao-titulo">O que você vai aprender</h2>
           <div className="familia-lp-grade familia-lp-grade-eixos">

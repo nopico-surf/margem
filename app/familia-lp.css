@@ -262,12 +262,16 @@
   object-fit: cover;
 }
 
+/* Topo do Prumo: as pessoas estão à direita da foto, e o recorte centralizado cortaria uma delas. */
+.bloco-imagem-foto[src="/assets/prumo-topo.webp"] {
+  object-position: 86% 50%;
+}
+
 /* Com foto, escurece a parte de baixo, onde fica o texto. */
-.bloco-imagem-foto + .bloco-imagem-texto::before {
+.bloco-imagem:has(> .bloco-imagem-foto)::after {
   content: "";
   position: absolute;
-  inset: calc(-1 * var(--spacing-96)) calc(-1 * var(--spacing-96));
-  z-index: calc(var(--z-index-base) - 1);
+  inset: 0;
   background: linear-gradient(to top, var(--colors-alpha-72), transparent 70%);
 }
 
@@ -284,6 +288,11 @@
 .bloco-imagem h1,
 .bloco-imagem h2,
 .bloco-imagem .figma-section-heading p {
+  color: var(--colors-neutral-0);
+}
+
+/* O rótulo cinza some em cima da foto. */
+.bloco-imagem:has(> .bloco-imagem-foto) .familia-lp-rotulo {
   color: var(--colors-neutral-0);
 }
 
