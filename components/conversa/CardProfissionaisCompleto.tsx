@@ -7,6 +7,7 @@ import { fotoPequena } from "@/lib/foto-pequena";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
 import { Button } from "@/components/ui/Button";
+import { avisarMeta } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { slugDoNome } from "@/lib/slug-profissional";
@@ -159,6 +160,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
           // Conversão da Meta, configurada no GTM. Vai sem nenhum dado do profissional.
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "agendar_whatsapp" });
+          avisarMeta("agendar_whatsapp");
         }}
       />
       )}

@@ -12,6 +12,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { ValorSessaoPsicologos } from "@/components/ui/ValorSessaoPsicologos";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
+import { avisarMeta } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
 import { tagsComTemaPrimeiro } from "@/lib/tags-profissional";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -139,6 +140,7 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
     // Conversão da Meta, configurada no GTM. Vai sem nenhum dado do profissional.
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "agendar_whatsapp" });
+    avisarMeta("agendar_whatsapp");
   }
 
   function botaoAgendar(className: string) {

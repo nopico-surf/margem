@@ -13,11 +13,13 @@ import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from 
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { guardarCliqueDoAnuncio } from "@/lib/meta-conversao";
 
 // Diagnóstico grátis do Prumo (fila P1, T02), no mesmo jeito do Fôlego: uma pergunta por tela, barra de
 // progresso e botão voltar. As respostas ficam no aparelho. Ao fechar a última pergunta, vão como estatística,
 // sem nada da pessoa; o contato vai depois, em outro clique e por outra rota, em /prumo/entrar (fila P1b, T01).
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
+// Quem vem de anúncio entra direto aqui: o código do clique fica guardado pra conversão no resultado.
 export function DiagnosticoPrumo() {
   const router = useRouter();
   const [respostas, setRespostas] = useState<Respostas>({});
@@ -27,6 +29,7 @@ export function DiagnosticoPrumo() {
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
+    guardarCliqueDoAnuncio();
     setRespostas(lerRespostasPrumo());
   }, []);
 
