@@ -125,6 +125,8 @@ export function ReceberCliente() {
   const [erros, setErros] = useState<Partial<Record<Campo, string>>>({});
   const [erroGeral, setErroGeral] = useState("");
   const [enviando, setEnviando] = useState(false);
+  // Sem resposta do envio, a conta pode ter sido criada: o aviso fica e o botão trava.
+  const [semConfirmacao, setSemConfirmacao] = useState(false);
   const enviandoRef = useRef(false);
   // O CEP que está no campo agora: a resposta do ViaCEP sobre um CEP já trocado é ignorada.
   const cepRef = useRef("");
@@ -172,7 +174,7 @@ export function ReceberCliente() {
     if (campo === "cep") cepRef.current = valor;
     setValores((atuais) => ({ ...atuais, [campo]: valor }));
     if (erros[campo]) setErros((atuais) => ({ ...atuais, [campo]: undefined }));
-    if (erroGeral) setErroGeral("");
+    if (erroGeral && !semConfirmacao) setErroGeral("");
   }
 
   function conferir(campo: Campo, texto = valores[campo]): boolean {
@@ -214,8 +216,13 @@ export function ReceberCliente() {
     });
   }
 
+  function travarSemConfirmacao() {
+    setSemConfirmacao(true);
+    setErroGeral(ERRO_SEM_CONFIRMACAO);
+  }
+
   async function enviar() {
-    if (enviandoRef.current) return;
+    if (enviandoRef.current || semConfirmacao) return;
     const campos: Campo[] = ["cpfCnpj", "email", "nascimento", "tipoEmpresa", "celular", "rendaMensal", "cep", "endereco", "numero", "bairro", "chavePix"];
     const invalidos = campos.filter((campo) => !conferir(campo));
     if (invalidos.length > 0) {
@@ -226,6 +233,13 @@ export function ReceberCliente() {
     setEnviando(true);
     setErros({});
     setErroGeral("");
+    // Já sem internet antes de enviar: nada saiu daqui, pode tentar de novo.
+    if (!navigator.onLine) {
+      setErroGeral(ERRO_INDISPONIVEL);
+      enviandoRef.current = false;
+      setEnviando(false);
+      return;
+    }
     try {
       // Quem toca em enviar direto do campo não espera a conferência da saída.
       if (!(await cepExiste(valores.cep))) {
@@ -257,15 +271,17 @@ export function ReceberCliente() {
         setEtapa("enviado");
         return;
       }
-      if (corpo?.error === "link_invalido") setEtapa("link_invalido");
-      else if (corpo?.campo && corpo.campo in ERROS) setErros({ [corpo.campo]: ERROS[corpo.campo] });
-      else if (corpo?.error === "sem_confirmacao") setErroGeral(ERRO_SEM_CONFIRMACAO);
+      // Corpo ilegível é queda no caminho (ex.: tempo da Vercel esgotado) com o Asaas talvez ainda criando.
+      if (!corpo || corpo.error === "sem_confirmacao") travarSemConfirmacao();
+      else if (corpo.error === "link_invalido") setEtapa("link_invalido");
+      else if (corpo.campo && corpo.campo in ERROS) setErros({ [corpo.campo]: ERROS[corpo.campo] });
       else if (corpo?.recusa === "email_em_uso") setErroGeral(ERRO_EMAIL_EM_USO);
       else if (corpo?.recusa === "documento_em_uso") setErroGeral(ERRO_DOCUMENTO_EM_USO);
       else if (corpo?.recusa === "cep") setErros({ cep: ERRO_CEP_NAO_ENCONTRADO });
       else setErroGeral(corpo?.error === "dados_recusados" ? ERRO_RECUSADO : ERRO_INDISPONIVEL);
     } catch {
-      setErroGeral(ERRO_INDISPONIVEL);
+      // O pedido saiu e a resposta não voltou.
+      travarSemConfirmacao();
     } finally {
       enviandoRef.current = false;
       setEnviando(false);
@@ -361,7 +377,7 @@ export function ReceberCliente() {
               {erroGeral}
             </p>
           )}
-          <Button tamanho="medium" larguraTotal onClick={() => void enviar()}>
+          <Button tamanho="medium" larguraTotal disabled={semConfirmacao} onClick={() => void enviar()}>
             Enviar meus dados
           </Button>
         </ContainerConteudo>
