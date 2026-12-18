@@ -241,6 +241,7 @@ Só as `NEXT_PUBLIC_` podem aparecer no cliente. `.env.local` fora do git desde 
 ## 10. Como trabalhar comigo
 
 - Sempre mostrar o plano (até 10 linhas) e esperar meu ok antes de fazer qualquer alteração: código, docs, config, migração, commit. Vale para feature, ajuste pequeno e correção de bug. Só leitura e investigação dispensam plano.
+- **Migração no Supabase quem aplica é o Claude Code.** Sempre que houver migração, salvar o `.sql` em `supabase/migrations/`, aplicar no banco pelo conector do Supabase e conferir se entrou. Nunca pedir pra eu rodar. A migração entra no plano do item acima e, com o meu ok, não precisa de um segundo pedido.
 - **Zero invenção quando eu mando referência.** Quando eu mando uma referência (link do Figma, print, texto exato que eu escrevi), o que está nela é o teto e o chão: implementar exatamente aquilo, nem mais nem menos.
   - Não criar botão, campo, CTA, texto, ícone, estado ou seção que não esteja na referência, mesmo que pareça óbvio, mesmo que "toda tela parecida tem isso".
   - Não completar texto que eu mandei incompleto, não trocar palavra por sinônimo, não adicionar frase de transição, não inventar microcopy de placeholder ou de erro que eu não escrevi.

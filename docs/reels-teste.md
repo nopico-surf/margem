@@ -1,0 +1,139 @@
+# Reels de teste (Trial Reels)
+
+Registro do que a automação posta como Trial Reel no Instagram `@somos_margem_` (Metricool, brand 8305621). Serve pra não repetir muito o mesmo tema e pra comparar a variante com o original.
+
+## Regras
+
+- 3 reels diferentes por dia, às 12h, 13h e 14h (America/Sao_Paulo), tipo `TRIAL_REEL`.
+- Fora: tema ligado a data (eleição, dia comemorativo, retrospectiva semanal) e convite pro grupo do Fôlego.
+- Não repetir tema que já teve 2 posts ou mais nos últimos 30 dias, nem tema postado nos últimos 7 dias.
+- Variante: ou borda ou figurinha, nunca as duas no mesmo vídeo. Vale o vídeo todo. Gerada por `margem-reels/scripts/variante-teste.cjs`.
+- Borda (regra de 16/12, medida nas referências do Instagram): o vídeo é REDUZIDO a 80% (864x1536) e fica centralizado numa moldura grossa (108 px nas laterais, 192 px em cima e embaixo), cantos RETOS, SEM linha fina. A moldura tem a cor da paleta da Margem (`docs/spec-visual.md`) com manchas suaves em outros tons de verde da Margem, que variam de vídeo para vídeo. Cor diferente da última vez.
+- Figurinha (regra de 16/12, medida na referência do Instagram): simula o adesivo "Responder comentário": cartão branco (~54% da largura) no lado esquerdo, a ~60% da altura, avatar cinza no canto superior esquerdo, pergunta em minúsculas, preta e semibold, quebrando em até 3 linhas (a pergunta precisa ser longa, uns 70 a 80 caracteres, tirada do roteiro), e embaixo, em cinza pequeno, "Respondendo a usuario" (sem @, nome genérico sorteado entre 5). Qualquer figurinha, de qualquer dia, sai nesse modelo.
+- Hospedagem: o Metricool só baixa por URL pública, e o conector do Drive não sobe arquivo acima de uns 7 MB nem compartilha arquivo vindo do Drive do computador. Por isso o vídeo sobe no bucket `reels-teste-temp` do Supabase (`margem-reels/scripts/supabase-temp.cjs up`), o Metricool copia pro servidor dele ao agendar e o arquivo é apagado do Supabase logo depois (`rm`). Os arquivos do Drive de teste já foram apagados.
+- O plano do dia é gravado aqui antes de agendar. Sem objeção até as 12h, vai direto.
+
+## Já postado (Metricool, 15/11 a 15/12)
+
+Alcance | salvamentos | compartilhamentos do melhor post do tema.
+
+| Tema | Posts no período | Melhor post |
+|---|---|---|
+| Rabisco: cocaína + cetamina (CK) | 1 (mais 1 sem alcance) | 5.492 \| 77 \| 317 |
+| Rabisco: cocaína + álcool | 1, em 14/12 | 3.254 \| 30 \| 110 |
+| MDMA, a droga do amor (Dora) | 6 ou mais, entre 3/12 e 10/12 | 2.796 \| 45 \| 134 |
+| Ayahuasca (Dora) | 3, em 23/11 | 2.521 \| 27 \| 47 |
+| Cocaína, cérebro leva meses (Dora) | 3, em 24/11 | 2.057 \| 44 \| 58 |
+| K9 (Dora) | 1, em 18/11 | 2.193 \| 29 \| 51 |
+| Tina (Dora) | 5, entre 23/11 e 10/12 | 1.118 \| 10 \| 13 |
+| Cogumelo, não desliga o cérebro | 1, em 10/12 | 1.064 \| 13 \| 16 |
+| Maconha faz rir | 1, em 6/12 | 1.150 \| 5 \| 5 |
+| Resumo da semana (cita 24/11) | 1 | fora: ligado a data |
+
+Limite: a lista cobre os posts com mais alcance. Posts sem tema identificado não entraram na conta.
+
+## 16/12/2026 (primeiro dia, a confirmar)
+
+Ninguém objetou ainda. Os horários de hoje já passaram.
+
+| Horário | Tema | Por que | Original | Variante |
+|---|---|---|---|---|
+| 12h | Rabisco: cocaína + cetamina | maior número de compartilhamentos da conta, 1 post | `rabisco-01-a-sem-checklist-sem-caps.mp4` | borda `brand-primary-700` / `brand-secondary-300` |
+| 13h | K9 (Dora) | 1 post há quase um mês, 51 compartilhamentos | `k9-v2.mp4` | figurinha "K9 é só uma maconha mais forte?" |
+| 14h | Cogumelo, não desliga o cérebro | 1 post, tema distinto dos outros dois | `cogumelo-v1-r3.mp4` | borda `brand-primary-500` / `neutral-0` |
+
+Variantes em `margem-reels/out/teste/2026-12-16/`, já reencodadas. Não confirmei qual versão de K9 e de cogumelo foi a publicada, então usei a mais leve.
+
+Legenda: a do post original, na ordem da skill `legenda-margem`.
+
+## Mapa tema → arquivo
+
+Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando confirma um arquivo novo. Só valem versões finais, nunca `-bruto`, `-antes-` ou `preview`.
+
+| Tema | Arquivo |
+|---|---|
+| Rabisco: cocaína + cetamina | `rabisco-01-a-sem-checklist-sem-caps.mp4` |
+| K9 (Dora) | `k9-v2.mp4` |
+| Cogumelo, não desliga o cérebro | `cogumelo-v1-r3.mp4` |
+| Maconha faz rir (Dora) | `maconha-a2.mp4` |
+| Ayahuasca (Dora) | `ayahuasca-90-a.mp4` |
+| Cocaína, cérebro leva meses (Dora) | `cocaina-cerebro.mp4` |
+| K9 (Dora), versão de 18/11 | `k9-final.mp4` |
+| Ansiedade (Dora) | `ansiedade.mp4` |
+| Prensado não é flor prensada (Substância 3D) | `substancia-3d-v1a.mp4` |
+
+## Registro diário
+
+### 2026-12-16 (agendado em 15/12 às 20h26)
+- 12h: Rabisco cocaína + cetamina, `rabisco-01-a-sem-checklist-sem-caps.mp4`, borda `brand-primary-700` / `brand-secondary-300`, post 470336418
+- 13h: K9 (Dora), `k9-v2.mp4`, figurinha "K9 é só uma maconha mais forte?", post 470336459
+- 14h: Cogumelo não desliga o cérebro, `cogumelo-v1-r3.mp4`, borda `brand-primary-500` / `neutral-0`, post 470336512
+- Resultado (7 dias): a preencher em 23/12
+
+### 2026-12-17 (plano gravado em 16/12)
+- 12h: pulado, já existe um rascunho "Cogumelo" (post 471567236, draft) nesse horário.
+- 13h: Maconha faz rir, `maconha-a2.mp4` (confirmei só 1080x1920 com áudio; não sei qual versão foi publicada, usei a mais leve), figurinha "Por que a maconha faz rir?", motivo: 1 post em 6/12 (1.150 alcance, 5 salvamentos, 5 compartilhamentos), único tema com arquivo e legenda original que passa nas regras. Legenda do post de 6/12 22:56.
+- 14h: nenhum. Sobraram só temas fora das regras: cogumelo, MDMA, tina, K9, cetamina, cocaína + álcool e ansiedade (postados nos últimos 7 dias); ayahuasca, cocaína no cérebro e psicoterapia (2 ou mais posts nos últimos 30 dias); poppers (3 posts já agendados pra 17/12 às 18h, 19h e 20h). Sem tema com legenda original e arquivo final confirmado, não agendei por completar.
+- Agendado em 16/12 às 15h07: 13h post 471598271 (mídia copiada pelo Metricool, arquivo apagado do Supabase). Variante em `margem-reels/out/teste/2026-12-17/13h-maconha-figurinha.mp4`.
+- REPLANEJADO em 16/12 às 16h: a Margem deixou o Metricool e passou a agendar pelo Flux (projeto 41108). Dono pediu os 3 horários, então relaxei a regra de repetição só neste dia. Posts no Flux, convertidos em Reel de Teste (feed desmarcado, teste marcado) pelo navegador:
+  - 12h: Ansiedade (Dora), `ansiedade.mp4`, borda `#067550` / `#cdff66`, post 1912298 (grupo 910141). Já tinha 1 post em 11/12.
+  - 13h: Maconha faz rir, figurinha "Por que a maconha faz rir?" no modelo comentário do Instagram (vídeo `13h-maconha-figurinha2.mp4`, mídia trocada às 16h27), post 1912301 (grupo 910143). O post 471598271 do Metricool precisa ser apagado pra não duplicar.
+  - 14h: Psicoterapia (Dora), `psicoterapia-A.mp4`, borda `#242925` / `#7ce5b0`, post 1912303 (grupo 910145). Teve 4 posts em 19/11.
+  - Variantes em `margem-reels/out/teste/2026-12-17/`.
+- Resultado (7 dias): a preencher em 24/12
+
+### 2026-12-17 (extra, 11h, a pedido do dono)
+- 11h: Prensado não é flor prensada (Substância 3D), V1A (gancho "Prensado não é flor prensada") com cor nova (fundo #012A1C, chão #055C40, anel e bloco da capa #AFFF46), `margem-reels/out/teste/2026-12-17/11h-prensado-cor-v1a.mp4`, sem borda nem figurinha, post Flux 1917433 (grupo 912735), mídia 4235464. Legenda do post de 16/12 (1914700). ERRO: saiu às 11h como reel normal, no feed, porque o Reel de Teste não foi ligado antes da hora (navegador sem login). Não conta como teste.
+- 15h: refeito com outra cor (fundo #055C40, chão #03422C, anel e bloco da capa #FFFFFF), `margem-reels/out/teste/2026-12-17/15h-prensado-cor2-v1a.mp4`, post Flux 1919798 (grupo 913953), mídia 4240077. Feed desmarcado e Reel de Teste ligado pelo Chrome, conferido depois de recarregar o editor.
+- Resultado (7 dias): a preencher em 24/12 (só o das 15h é teste)
+
+### 2026-12-16 (extra, fora das 12h, 13h e 14h, a pedido do dono)
+- 21h: Prensado vs flor (Substância 3D), V2B com cor nova (fundo #171B18, chão #055C40, anel e bloco da capa #AFFF46), `margem-reels/out/substancia-3d-v2b-cor.mp4`, sem borda nem figurinha, post Flux 1914700 (grupo 911510). Feed desmarcado e Reel de Teste ligado pelo navegador. A V2B original saiu às 19h (post 1912138).
+- Resultado (7 dias): a preencher em 23/12
+
+### 2026-12-18 (plano gravado em 17/12 às 15h10, REFEITO às 18h a pedido do dono: só reels de maior resultado, repetição liberada)
+- 12h: Rabisco cocaína + cetamina, `rabisco-01-a-sem-checklist-sem-caps.mp4`, figurinha "O que é CK, cocaína com cetamina?", motivo: melhor post da conta (6.035 alcance, 83 salvamentos, 334 compartilhamentos). Legenda do post de 10/12 15:10. Post 1922620 (grupo 915363, mídia 4250096): AGENDADO para 12h, feed desligado e Reel de Teste ligado, conferido reabrindo o editor.
+- 13h: Rabisco cocaína + álcool, `rabisco-02-a.mp4`, borda `#055c40` / `#e2ff97`, motivo: 3.776 alcance, 35 salvamentos, 119 compartilhamentos (14/12) e 7.022 de alcance em 15/12. Legenda do post de 15/12. Post 1922621 (grupo 915364, mídia 4250100): AGENDADO para 13h, feed desligado e Reel de Teste ligado, conferido reabrindo o editor (17/12 às 18h20).
+- 14h: MDMA, a droga do amor (Dora), `mdma.mp4`, figurinha "Por que o MDMA é a droga do amor?", motivo: 2.908 alcance, 47 salvamentos, 137 compartilhamentos (3/12). Legenda do post de 6/12 22:27. Post 1922622 (grupo 915365, mídia 4250104): AGENDADO para 14h, feed desligado e Reel de Teste ligado, conferido reabrindo o editor (17/12 às 18h20).
+- Os rascunhos de LSD, Família e Mochila foram substituídos (mídia e legenda trocadas nos mesmos posts). Os 3 arquivos antigos continuam na pasta das variantes.
+- Variantes em `margem-reels/out/teste/2026-12-18/`.
+- Ordem certa para os pendentes: agendar primeiro (flux_update_post com schedule_at) e converter no editor depois, porque agendar zera feed e teste. O campo de texto do editor mostra a legenda ANTIGA do rascunho: redigitar a legenda certa antes de clicar em Continuar. O agendamento dos dois últimos foi barrado uma vez pelo classificador de permissão e feito depois que o dono mandou seguir.
+- Resultado (7 dias): a preencher em 25/12
+
+### 2026-12-19 (plano gravado em 18/12, rotina diária; top 10 por alcance dos últimos 45 dias)
+- Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 4.655 (4/11, legenda só "Segue", sem tema), 3.887 (cocaína + álcool, 14/12), 3.076 (poppers, 17/12), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha faz rir, 2/12), 2.130 (cocaína no cérebro, 24/11).
+- Rodízio: CK, cocaína + álcool e MDMA saíram em 18/12; K9 foi testado em 16/12 e maconha em 17/12; ayahuasca e cocaína no cérebro nunca entraram em teste. Por isso: ayahuasca, cocaína no cérebro e K9 (3 temas diferentes).
+- 12h: Ayahuasca (Dora), `ayahuasca-90-a.mp4`, figurinha "A ayahuasca é considerada droga?", motivo: 2.549 alcance, 29 salvamentos, 47 compartilhamentos (23/11), nunca testada. Legenda do post de 23/11 15:07.
+- 13h: Cocaína, cérebro leva meses (Dora), `cocaina-cerebro.mp4`, borda `#242925` / `#7ce5b0`, motivo: 2.130 alcance, 45 salvamentos, 69 compartilhamentos (24/11), nunca testada. Legenda do post de 24/11 13:20.
+- 14h: K9 (Dora), `k9-final.mp4` (versão de 18/11, 138 s), borda `#1fb87c` / `#ffffff`, motivo: 2.222 alcance, 29 salvamentos, 51 compartilhamentos (18/11); último teste em 16/12 foi figurinha, agora borda. Legenda do post de 18/11 15:00.
+- Variantes em `margem-reels/out/teste/2026-12-19/`.
+- Posts Flux, AGENDADOS (18/12 às ~15h12), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1934186 (grupo 921046, mídia 4264566); 13h post 1934187 (grupo 921047, mídia 4264568); 14h post 1934188 (grupo 921048, mídia 4264584). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 26/12
+
+### 2026-12-20 (plano gravado em 18/12, execução com data alvo; top 10 por alcance dos últimos 45 dias)
+- Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 3.887 (cocaína + álcool, 14/12), 3.076 (Prensado não é flor prensada, 17/12 18h), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha faz rir, 2/12), 2.130 (cocaína no cérebro, 24/11), 1.902 (ansiedade, 25/11). Obs: o item "poppers 3.076" do plano de 19/12 era na verdade o Prensado; poppers (1.150) está fora do top 10.
+- Rodízio: CK, cocaína + álcool e MDMA testados em 18/12; ayahuasca, cocaína no cérebro e K9 em 19/12. Os testados há mais tempo: ansiedade (17/12, borda), maconha (17/12, figurinha) e Prensado (17/12 15h, só cor). Por isso esses 3 (temas diferentes).
+- 12h: Ansiedade (Dora), `ansiedade.mp4` (não confirmei qual versão foi a publicada, usei a principal), figurinha "Ansiedade dá sintoma no corpo?", motivo: 1.902 alcance, 24 salvamentos, 16 compartilhamentos (25/11); último teste foi borda. Legenda do post de 25/11 15:53.
+- 13h: Maconha faz rir, `maconha-a2.mp4`, borda `#055c40` / `#e2ff97`, motivo: 2.187 alcance, 26 salvamentos, 26 compartilhamentos (2/12); último teste foi figurinha. Legenda do post de 2/12 18:18.
+- 14h: Prensado não é flor prensada (Substância 3D), `substancia-3d-v1a.mp4` (versão original V1A, 89 s; não confirmei se o post de 17/12 18h usou a cor nova), figurinha "Prensado é só flor amassada?", motivo: 3.076 alcance, 29 salvamentos, 92 compartilhamentos (17/12 18h). Legenda do post de 17/12 18h.
+- Variantes em `margem-reels/out/teste/2026-12-20/`.
+- Posts Flux, AGENDADOS (18/12 às ~15h25), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1934448 (grupo 921167, mídia 4265054); 13h post 1934449 (grupo 921168, mídia 4265064); 14h post 1934450 (grupo 921169, mídia 4265070). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 27/12
+
+### 2026-12-21 (segunda; plano gravado em 18/12, execução com data alvo; top 10 por alcance dos últimos 45 dias)
+- Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 3.887 (cocaína + álcool, 14/12), 3.076 (Prensado, 17/12), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha, 2/12), 2.130 (cocaína no cérebro, 24/11), 1.902 (ansiedade, 25/11).
+- Rodízio: os testados há mais tempo são CK, cocaína + álcool e MDMA (18/12). Os outros 6 já rodaram em 19 e 20/12. Por isso esses 3 (temas diferentes), com variante trocada em relação a 18/12.
+- 12h: Rabisco cocaína + cetamina, `rabisco-01-a-sem-checklist-sem-caps.mp4`, borda `#067550` / `#cdff66` (último teste foi figurinha), motivo: 6.151 alcance, 83 salvamentos, 335 compartilhamentos (10/12). Legenda do post 1922620 (10/12 15:10).
+- 13h: Rabisco cocaína + álcool, `rabisco-02-a.mp4`, figurinha "Cocaína com álcool é mais perigoso?" (último teste foi borda), motivo: 7.519 alcance, 31 salvamentos, 78 compartilhamentos (15/12). Legenda do post 1922621.
+- 14h: MDMA (Dora), `mdma.mp4`, borda `#242925` / `#7ce5b0` (último teste foi figurinha), motivo: 2.950 alcance, 47 salvamentos, 137 compartilhamentos (3/12). Legenda do post 1922622.
+- Variantes em `margem-reels/out/teste/2026-12-21/`.
+- Posts Flux, AGENDADOS (18/12 às ~15h40), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar: 12h post 1934675 (grupo 921290, mídia 4265367); 13h post 1934676 (grupo 921291, mídia 4265373); 14h post 1934681 (grupo 921293, mídia 4265377). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 28/12
+
+<!-- modelo
+### AAAA-MM-DD
+- 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool
+- 13h: ...
+- 14h: ...
+- Resultado (7 dias): alcance, salvamentos, compartilhamentos por variante
+-->
