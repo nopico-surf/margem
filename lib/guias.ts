@@ -8377,6 +8377,164 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "alcoolismo e tabagismo" (19/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/alcoolismo-e-tabagismo.md). Formato dos títulos: afirmativo (o anterior,
+  // sintomas-de-depressao, usou perguntas). Fatos conferidos contra os guias como-parar-de-fumar (SUS, INCA, remédios),
+  // sintomas-de-abstinencia e alcoolismo-e-doenca, e contra o INCA (risco somado nos cânceres de cabeça e pescoço,
+  // ferida na boca por mais de 15 dias), a Anvisa (cigarro eletrônico proibido, RDC 855/2024) e a bula da bupropiona
+  // (cautela com álcool e com a parada brusca da bebida). Sem números de risco multiplicado, que variam entre estudos.
+  {
+    slug: "alcoolismo-e-tabagismo",
+    publicadoEm: "2026-12-19",
+    atualizadoEm: "2026-12-19",
+    title: "Alcoolismo e tabagismo: riscos juntos e como parar | Margem",
+    descricao:
+      "Álcool e cigarro costumam andar juntos, e os riscos se somam. Entenda por que um puxa o outro, se dá pra parar os dois ao mesmo tempo e onde buscar tratamento gratuito.",
+    h1: "Alcoolismo e tabagismo: por que andam juntos e como cuidar dos dois",
+    abertura:
+      "Pra muita gente, o cigarro vem junto com o copo. É no bar, no churrasco, na pausa depois do expediente. Às vezes a pessoa nem fuma durante a semana, mas quando bebe, fuma. Se você se reconhece nisso, ou se preocupa com alguém que vive assim, este guia é pra você.\n\nA gente explica por que o álcool e o cigarro se puxam, o que acontece com a saúde quando os dois se encontram e o que dá pra fazer, desde diminuir os riscos até parar um ou os dois. Também mostramos onde buscar tratamento gratuito pelo SUS. Ninguém precisa resolver tudo de uma vez pra começar a se cuidar.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Por que álcool e cigarro costumam andar juntos",
+        blocos: [
+          p("É comum que quem bebe muito também fume, e que quem fuma beba mais do que quem não fuma. Isso tem explicação, e não é falta de caráter."),
+          p("As duas substâncias agem nas áreas do cérebro ligadas ao prazer e à sensação de alívio. Quando aparecem juntas várias vezes, o cérebro passa a ligar uma à outra: o primeiro gole já chama o cigarro, e o cigarro dá vontade de mais um gole. A nicotina também pode disfarçar parte da sensação de estar bêbado, e a pessoa acaba bebendo mais do que planejava."),
+          p("E tem a rotina. O cigarro e a bebida costumam estar nos mesmos lugares, com as mesmas pessoas e nos mesmos momentos, como o fim do dia ou a hora do nervoso. Ansiedade, tristeza e estresse também pesam nas duas coisas. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+        ],
+      },
+      {
+        titulo: "Os riscos se somam",
+        blocos: [
+          p("Cada um, sozinho, já traz riscos sérios. Juntos, alguns deles ficam bem maiores do que a simples soma dos dois. O exemplo mais conhecido é o câncer de boca, garganta, laringe e esôfago: o álcool deixa a mucosa mais exposta às substâncias tóxicas da fumaça."),
+          p("Outros cuidados com a saúde de quem bebe e fuma:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Coração e circulação: pressão alta, infarto e AVC",
+              "Pulmões: bronquite crônica e enfisema, mais ligados ao cigarro",
+              "Fígado e pâncreas: gordura no fígado, hepatite, cirrose e pancreatite, mais ligados ao álcool",
+              "Estômago e intestino, inclusive outros tipos de câncer",
+              "Sono, humor e memória, que pioram com os dois",
+            ],
+          },
+          p("Isso não quer dizer que vai acontecer com você. Quer dizer que cada passo pra diminuir o uso de um ou dos dois já protege a sua saúde."),
+        ],
+      },
+      {
+        titulo: "Sinais que merecem uma consulta",
+        blocos: [
+          p("Alguns sinais na boca e na garganta pedem avaliação de um médico ou dentista, principalmente em quem bebe e fuma:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Ferida na boca que não cicatriza em 15 dias",
+              "Manchas brancas ou vermelhas na boca, na língua ou na gengiva",
+              "Rouquidão que não passa",
+              "Dor ou dificuldade pra engolir",
+              "Caroço no pescoço",
+            ],
+          },
+          p("Na maioria das vezes não é nada grave, mas quanto antes se olha, mais simples costuma ser o cuidado. O dentista da Unidade Básica de Saúde pode examinar a sua boca de graça."),
+        ],
+      },
+      {
+        titulo: "Parar os dois ao mesmo tempo ou um de cada vez",
+        blocos: [
+          p("Não existe uma regra que sirva pra todo mundo. Tem gente que prefere mudar tudo de uma vez, porque um hábito puxa o outro. Tem gente que se sente melhor cuidando de um primeiro."),
+          p("Uma informação que ajuda a decidir: estudos indicam que parar de fumar durante o tratamento do álcool não atrapalha a mudança com a bebida, e pode até ajudar. Então ninguém precisa esperar \"resolver o álcool\" pra pensar no cigarro."),
+          p("Se você decidir começar só pelo cigarro, vale saber que a bebida é uma das situações em que mais se volta a fumar. Nas primeiras semanas, pode ajudar beber menos, ficar longe dos lugares onde você sempre fumava ou combinar com alguém de não aceitar cigarro. [Ler sobre como parar de fumar](/blog/como-parar-de-fumar)"),
+          p("Se você bebe todos os dias ou em grande quantidade, não pare de beber de uma vez por conta própria. A abstinência de álcool pode causar convulsão e confusão mental e precisa de acompanhamento médico. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Diminuir os riscos sem parar agora",
+        blocos: [
+          p("Nem todo mundo quer ou consegue parar neste momento, e isso não tira o direito a cuidado. A Margem acredita na redução de danos: cada mudança conta. Algumas ideias:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Comer antes e durante a bebida, e intercalar com água",
+              "Combinar um limite de copos e de cigarros antes de sair",
+              "Ter dias da semana sem álcool, e perceber se o cigarro diminui junto",
+              "Manter a casa e o carro sem fumaça",
+              "Não dirigir depois de beber",
+              "Fazer exames de rotina e contar ao profissional o quanto você bebe e fuma",
+            ],
+          },
+          p("Com o cigarro, não existe quantidade sem risco, e diminuir já ajuda. O cigarro eletrônico não é indicado como tratamento, e a venda dele é proibida no Brasil pela Anvisa. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "Tratamento gratuito pelo SUS",
+        blocos: [
+          p("O SUS tem tratamento gratuito pra parar de fumar, coordenado pelo INCA, com consultas, grupos e, quando a equipe indica, adesivo, goma e pastilha de nicotina e bupropiona. A porta de entrada é a Unidade Básica de Saúde, e o Disque Saúde, no 136, ajuda a descobrir onde o tratamento é oferecido na sua cidade."),
+          p("Pra relação com o álcool, o [CAPS AD](/blog/caps-ad) atende sem encaminhamento, e a Unidade Básica de Saúde pode fazer a primeira avaliação. Se você usa os dois, vale contar isso nos dois lugares, pra que o cuidado leve tudo em conta."),
+          p("Um cuidado com remédio: a bupropiona, usada pra parar de fumar, pede atenção em quem bebe muito, porque junto com a parada brusca do álcool pode aumentar o risco de convulsão. Conte ao médico quanto você bebe antes de começar, e nunca use sem receita. [Ler sobre remédios usados no tratamento do álcool](/blog/remedio-para-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Quando é alguém que você ama",
+        blocos: [
+          p("Ver alguém próximo bebendo e fumando muito dá medo, principalmente quando a saúde já começa a dar sinais. Sermão e ameaça costumam afastar. Funciona melhor escolher um momento calmo, dizer o que você tem visto e perguntar como a pessoa está."),
+          p("Você não consegue decidir por ela, e não precisa carregar isso sozinho. Cuidar de você também faz parte. [Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio",
+        blocos: [
+          p("Além da Unidade Básica de Saúde e do CAPS AD, existem grupos de apoio, presenciais e online, sem custo, pra quem quer mudar a relação com a bebida. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Convulsão, confusão mental, desmaio ou dificuldade pra respirar são emergência: ligue para o SAMU no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "O que prejudica mais, o álcool ou o cigarro?",
+        resposta:
+          "Os dois trazem riscos sérios, de jeitos diferentes: o cigarro pesa mais nos pulmões e no coração, e o álcool, no fígado, no cérebro e nos acidentes. Comparar ajuda pouco, porque juntos os riscos ficam maiores, principalmente pra câncer de boca, garganta e esôfago.",
+      },
+      {
+        pergunta: "Por que dá vontade de fumar quando eu bebo?",
+        resposta:
+          "Porque o cérebro aprendeu a ligar uma coisa à outra, e porque o álcool diminui o controle sobre os impulsos. Os lugares e as pessoas do momento da bebida também lembram o cigarro. Essa vontade costuma ser mais forte nas primeiras semanas depois de parar de fumar.",
+      },
+      {
+        pergunta: "Dá pra parar de beber e de fumar ao mesmo tempo?",
+        resposta:
+          "Dá, e estudos indicam que parar de fumar durante o tratamento do álcool não atrapalha a mudança com a bebida. Mas cada pessoa tem o seu ritmo. Se você bebe muito todos os dias, a parada do álcool precisa de acompanhamento médico.",
+      },
+      {
+        pergunta: "Quem só fuma quando bebe precisa se preocupar?",
+        resposta:
+          "Fumar só de vez em quando também traz riscos, e a combinação com o álcool aumenta alguns deles. Se o cigarro só aparece com a bebida, diminuir a bebida costuma diminuir o cigarro junto. Vale ficar atento se os dias de fumar ficarem mais frequentes.",
+      },
+      {
+        pergunta: "Quais são as fases do alcoolismo?",
+        resposta:
+          "Você pode encontrar divisões em fases, mas não existe uma lista oficial usada no diagnóstico. Os profissionais falam em transtorno por uso de álcool leve, moderado ou grave, de acordo com quantos sinais apareceram nos últimos 12 meses.",
+      },
+      {
+        pergunta: "Quais são 3 sintomas do alcoolismo?",
+        resposta:
+          "Três dos mais comuns são não conseguir controlar quanto bebe, precisar de mais bebida pra sentir o mesmo efeito e ter mal-estar, como tremor e suor, quando fica sem beber. Só uma avaliação profissional pode dizer se é um transtorno.",
+      },
+      {
+        pergunta: "O SUS ajuda a parar de fumar e de beber?",
+        resposta:
+          "Sim, de graça. O tratamento do tabagismo começa na Unidade Básica de Saúde, e o CAPS AD atende quem tem uma relação difícil com o álcool, sem precisar de encaminhamento.",
+      },
+    ],
+    imagem: true,
+    imagemCard: true,
+    imagemAlt:
+      "Uma mesa de madeira num bar de portas e azulejos verdes. De um lado, um maço de cigarros fechado, um copo de cerveja pela metade e um cinzeiro vazio. Do outro, um copo de água com gelo e uma xícara de café.",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
