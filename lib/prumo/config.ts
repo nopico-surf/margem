@@ -18,6 +18,11 @@ if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
 
 export const HREF_LP_PRUMO = "/prumo";
 
+// Vagas do Prumo (fila P4). Desligada: LP e resultado mostram "Vagas encerradas" (VagasPrumo). Ligada: a
+// oferta (OfertaPrumo) e o checkout. ?vagas=1 abre a oferta neste navegador para testar; ?vagas=0 volta.
+export const PRUMO_VAGAS_ABERTAS: boolean = false;
+export const COOKIE_TESTE_VAGAS_PRUMO = "margem-prumo-vagas-teste";
+
 // Programa logado (fila P3). Desligado: em produção, /prumo/programa dá 404, salvo para contas de teste
 // (PRUMO_TESTADORES). /prumo/conta fica aberta mesmo assim: é nela (na volta do login, /prumo/conta/retorno)
 // que a conta de teste ganha o cookie que abre o programa. Liga junto com as vagas, na P4-T06.

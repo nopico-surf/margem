@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { GlifoContentCopy } from "@/components/icons/glifos";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { OfertaPrumo } from "@/components/prumo/OfertaPrumo";
 import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { limitarAvisos, rotuloOutrosCuidados } from "@/lib/prumo/limite-avisos";
 import { MODULOS_PRUMO } from "@/lib/prumo/lp";
+import { useVagasAbertas } from "@/lib/prumo/vagas";
 import { apagarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import type { AvisoPrumo, ResultadoPrumo } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -24,6 +26,7 @@ import { track } from "@/lib/mixpanel";
 // emergência"), então sozinho não liga a frase de segurança das vagas.
 export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: ResultadoPrumo; profissionais?: ProfissionalCadastrado[] }) {
   const router = useRouter();
+  const vagasAbertas = useVagasAbertas();
   const [copiado, setCopiado] = useState(false);
   const [confirmandoApagar, setConfirmandoApagar] = useState(false);
   const { alertaAutolesao, avisos, ganho, plano, reducaoDeDanos } = resultado;
@@ -202,12 +205,21 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
       </section>
 
       <section className="familia-secao">
-        <VagasPrumo
-          variante="resultado"
-          modulos={MODULOS_PRUMO.map((modulo) => modulo.titulo)}
-          seguranca={Boolean(alertaAutolesao) || avisos.some((aviso) => aviso.id !== "nicotina")}
-          profissionais={profissionais}
-        />
+        {vagasAbertas ? (
+          <OfertaPrumo
+            variante="resultado"
+            modulos={MODULOS_PRUMO.map((modulo) => modulo.titulo)}
+            seguranca={Boolean(alertaAutolesao) || avisos.some((aviso) => aviso.partes.some((parte) => parte.bloco === "AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"))}
+            profissionais={profissionais}
+          />
+        ) : (
+          <VagasPrumo
+            variante="resultado"
+            modulos={MODULOS_PRUMO.map((modulo) => modulo.titulo)}
+            seguranca={Boolean(alertaAutolesao) || avisos.some((aviso) => aviso.id !== "nicotina")}
+            profissionais={profissionais}
+          />
+        )}
       </section>
 
       <section className="familia-secao">

@@ -15,6 +15,8 @@ import {
   GlifoOfflineBolt,
 } from "@/components/icons/glifos";
 import { BotaoCanalFaq } from "@/components/prumo/BotaoCanalFaq";
+import { AlternarVagasPrumo } from "@/components/prumo/AlternarVagasPrumo";
+import { OfertaPrumo } from "@/components/prumo/OfertaPrumo";
 import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
@@ -141,6 +143,37 @@ const EIXOS = [
 
 // canal: link do canal do WhatsApp, que abre em aba nova e mede o clique (BotaoCanalFaq).
 type Pergunta = { pergunta: string; resposta: string; link?: { rotulo: string; href: string; canal?: boolean } };
+
+// Com as vagas abertas (fila P4, T01), "Quando abrem novas vagas?" sai e entra esta.
+const PERGUNTA_VAGAS_ABERTAS: Pergunta = {
+  pergunta: "Como eu começo?",
+  resposta: "Faça o diagnóstico grátis, veja o seu resultado e escolha um dos dois jeitos de fazer o Prumo. Depois do Pix, o acesso abre na hora.",
+};
+const PERGUNTA_VAGAS_ENCERRADAS = "Quando abrem novas vagas?";
+
+function PerguntaFaq({ item }: { item: Pergunta }) {
+  return (
+    <Accordion titulo={item.pergunta}>
+      {item.resposta.split("\n").map((paragrafo) => (
+        <p key={paragrafo} className="text-medium-regular">
+          {paragrafo}
+        </p>
+      ))}
+      {/* Sem o link do canal ainda, a linha do botão não aparece. */}
+      {item.link?.href && (
+        <div className="familia-exercicio-acoes">
+          {item.link.canal ? (
+            <BotaoCanalFaq href={item.link.href}>{item.link.rotulo}</BotaoCanalFaq>
+          ) : (
+            <Button variante="transparent" tamanho="small" href={item.link.href}>
+              {item.link.rotulo}
+            </Button>
+          )}
+        </div>
+      )}
+    </Accordion>
+  );
+}
 
 const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
   {
@@ -409,7 +442,7 @@ export function LpPrumo() {
       </section>
 
       <section className="familia-lp-secao">
-        <VagasPrumo variante="lp" />
+        <AlternarVagasPrumo fechadas={<VagasPrumo variante="lp" />} abertas={<OfertaPrumo variante="lp" />} />
       </section>
 
       <section className="familia-lp-secao">
@@ -417,27 +450,17 @@ export function LpPrumo() {
         {GRUPOS_FAQ.map((grupo) => (
           <div key={grupo.titulo} className="familia-lp-faq">
             <h3 className="header-small familia-lp-faq-subtitulo">{grupo.titulo}</h3>
-            {grupo.perguntas.map((item) => (
-              <Accordion key={item.pergunta} titulo={item.pergunta}>
-                {item.resposta.split("\n").map((paragrafo) => (
-                  <p key={paragrafo} className="text-medium-regular">
-                    {paragrafo}
-                  </p>
-                ))}
-                {/* Sem o link do canal ainda, a linha do botão não aparece. */}
-                {item.link?.href && (
-                  <div className="familia-exercicio-acoes">
-                    {item.link.canal ? (
-                      <BotaoCanalFaq href={item.link.href}>{item.link.rotulo}</BotaoCanalFaq>
-                    ) : (
-                      <Button variante="transparent" tamanho="small" href={item.link.href}>
-                        {item.link.rotulo}
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </Accordion>
-            ))}
+            {grupo.perguntas.map((item) =>
+              item.pergunta === PERGUNTA_VAGAS_ENCERRADAS ? (
+                <AlternarVagasPrumo
+                  key={item.pergunta}
+                  fechadas={<PerguntaFaq item={item} />}
+                  abertas={<PerguntaFaq item={PERGUNTA_VAGAS_ABERTAS} />}
+                />
+              ) : (
+                <PerguntaFaq key={item.pergunta} item={item} />
+              ),
+            )}
           </div>
         ))}
       </section>

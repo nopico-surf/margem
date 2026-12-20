@@ -89,7 +89,7 @@ Gravação das respostas como estatística e contato separado: **coberto por P1b
 
 | Tarefa | Assunto | Depende de | Modelo e esforço | Status |
 |---|---|---|---|---|
-| P4-T01 | Chave das vagas e oferta na LP e no resultado | P3 inteira, revisão clínica | sonnet · high | |
+| P4-T01 | Chave das vagas e oferta na LP e no resultado | P3 inteira, revisão clínica | sonnet · high | feito em 20/12 |
 | P4-T02 | Checkout Pix e liberação pelo webhook | P4-T01 | opus · high | |
 | P4-T03 | Primeira sessão com psicólogo parceiro | P4-T02 | sonnet · high | |
 | P4-T04 | Pedir o dinheiro de volta | P4-T02 | sonnet · high | |
