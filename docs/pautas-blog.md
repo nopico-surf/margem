@@ -20,7 +20,6 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 
 - como controlar a ansiedade
 - crise de ansiedade o que fazer
-- crise de pânico
 - insônia como dormir
 - luto como lidar
 
@@ -56,3 +55,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-17: alcoolismo é doença (/blog/alcoolismo-e-doenca)
 - 2026-12-18: sintomas de depressão (/blog/sintomas-de-depressao)
 - 2026-12-19: alcoolismo e tabagismo (/blog/alcoolismo-e-tabagismo)
+- 2026-12-20: crise de pânico (/blog/crise-de-panico)

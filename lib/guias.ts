@@ -8535,6 +8535,186 @@ export const GUIAS: Guia[] = [
     imagemAlt:
       "Uma mesa de madeira num bar de portas e azulejos verdes. De um lado, um maço de cigarros fechado, um copo de cerveja pela metade e um cinzeiro vazio. Do outro, um copo de água com gelo e uma xícara de café.",
   },
+  // Guia "crise de pânico" (20/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/crise-de-panico.md). Formato dos títulos: perguntas (o anterior, alcoolismo-e-tabagismo,
+  // usou afirmativos). Fatos conferidos contra o Manual MSD (pico em cerca de 10 minutos, não perigosa por si só,
+  // avaliar sintomas graves ou persistentes, síndrome quando há medo de novas crises ou mudança de rotina), o Einstein
+  // (TCC, antidepressivo e ansiolítico) e os guias clonazepam, ansiedade-e-alcool e sintomas-de-depressao. Saco de papel
+  // fica de fora como orientação, por não ser mais recomendado. Sem números de prevalência. Mesma exceção de copy
+  // dos outros guias.
+  {
+    slug: "crise-de-panico",
+    publicadoEm: "2026-12-20",
+    atualizadoEm: "2026-12-20",
+    title: "Crise de pânico: sintomas, o que fazer na hora e onde buscar apoio | Margem",
+    descricao:
+      "O que é uma crise de pânico, quais são os sintomas, o que fazer na hora, como ajudar alguém, a diferença pra crise de ansiedade e onde buscar tratamento, inclusive pelo SUS.",
+    h1: "Crise de pânico: o que é, sintomas e o que fazer na hora",
+    abertura:
+      "O coração dispara, o ar parece não entrar, o peito aperta e vem a certeza de que algo muito grave está acontecendo. Quem já passou por uma crise de pânico sabe o quanto ela assusta, e muita gente vai parar no pronto-socorro achando que é um infarto. Se você está aqui depois de uma crise, ou com medo de ter outra, faz sentido querer entender.\n\nNeste guia, a gente explica o que é uma crise de pânico, quais são os sintomas, o que dá pra fazer na hora, como ajudar alguém e a diferença pra uma crise de ansiedade. No fim, mostramos onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é uma crise de pânico?",
+        blocos: [
+          p("Uma crise de pânico, também chamada de ataque de pânico, é uma onda de medo muito forte que chega de repente, muitas vezes sem motivo aparente. O corpo reage como se estivesse diante de um perigo real: o coração acelera, a respiração muda, os músculos se preparam pra fugir. Só que não há perigo, e isso deixa tudo ainda mais confuso."),
+          p("A crise costuma atingir o pico em cerca de 10 minutos e vai passando depois disso. Por mais assustadora que seja, ela não é perigosa por si só: ninguém morre nem enlouquece por causa de uma crise de pânico. Saber disso não faz o medo sumir na hora, mas pode ajudar a atravessar a próxima."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas de uma crise de pânico?",
+        blocos: [
+          p("Os sintomas aparecem no corpo e na cabeça ao mesmo tempo. Nem todo mundo sente todos, e eles podem mudar de uma crise pra outra:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Coração acelerado, batendo forte ou descompassado",
+              "Falta de ar, sensação de sufocamento ou de engasgo",
+              "Aperto, dor ou desconforto no peito",
+              "Tontura, sensação de desmaio ou de chão instável",
+              "Suor, tremores, calafrios ou ondas de calor",
+              "Formigamento ou dormência nas mãos, nos pés ou no rosto",
+              "Enjoo, dor de barriga ou vontade de ir ao banheiro",
+              "Sensação de estar fora do corpo ou de que o mundo ficou estranho",
+              "Medo de perder o controle, de enlouquecer ou de morrer",
+            ],
+          },
+          p("Muitos desses sinais se parecem com os de um problema no coração ou no pulmão. Por isso, na primeira vez, ou quando aparece algo diferente do habitual, vale procurar atendimento pra descartar outras causas. Ir ao pronto-socorro e ouvir que era pânico não é exagero nem perda de tempo."),
+        ],
+      },
+      {
+        titulo: "O que fazer na hora de uma crise de pânico?",
+        blocos: [
+          p("Não existe um botão que desliga a crise, mas algumas coisas ajudam a atravessar esses minutos com menos sofrimento:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Lembrar que vai passar. Dizer pra si mesmo \"é uma crise de pânico, ela sobe e desce\" ajuda a não somar medo ao medo.",
+              "Soltar o ar devagar. Puxar o ar pelo nariz contando até quatro e soltar pela boca contando até seis, por alguns minutos. Soltar o ar mais devagar do que puxa costuma acalmar o corpo.",
+              "Trazer a atenção pro presente. Apoiar os pés no chão, sentir a cadeira, dizer em voz baixa cinco coisas que você vê, quatro que você toca, três que você ouve.",
+              "Não brigar com os sintomas. Tentar expulsar a sensação à força costuma aumentar a tensão. Deixar que ela venha e vá, como uma onda, tende a encurtar o pico.",
+              "Usar o frio, se ajudar. Lavar o rosto com água fria ou segurar algo gelado pode ajudar a desacelerar.",
+              "Ficar onde está, se for seguro. Sair correndo do lugar alivia na hora, mas pode reforçar a ideia de que aquele lugar é perigoso.",
+            ],
+          },
+          p("Respirar dentro de um saco de papel, conselho antigo e comum, não é mais recomendado: pode piorar o mal-estar e atrapalhar se a causa for outra. Também não vale tomar remédio de outra pessoa ou por conta própria. Calmantes levam mais tempo pra agir do que o pico da crise e têm riscos. [Ler sobre clonazepam](/blog/clonazepam)"),
+          p("Se a dor no peito for muito forte, se espalhar pro braço ou pra mandíbula, se houver desmaio, falta de ar que não melhora ou se a crise não passar, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Qual a diferença entre crise de ansiedade e crise de pânico?",
+        blocos: [
+          p("As duas mexem com o corpo e com a cabeça, e muita gente usa os nomes como sinônimos. Alguns pontos ajudam a diferenciar:"),
+          {
+            tipo: "tabela",
+            legenda: "Como crise de ansiedade e crise de pânico costumam se diferenciar",
+            colunas: ["Ponto", "Crise de ansiedade", "Crise de pânico"],
+            linhas: [
+              ["Como começa", "Vai crescendo aos poucos", "Chega de repente"],
+              ["O que costuma estar por trás", "Preocupações, estresse acumulado, uma situação difícil", "Muitas vezes nenhum motivo claro"],
+              ["Intensidade", "Varia, pode ser leve ou forte", "Muito forte, com medo de morrer ou de perder o controle"],
+              ["Duração", "Pode durar horas ou se arrastar pelo dia", "Pico em minutos, depois vai passando"],
+            ],
+          },
+          p("A tabela é só um ponto de partida. As duas podem acontecer na mesma pessoa, e uma ansiedade alta pode desembocar numa crise de pânico. Você não precisa saber o nome certo antes de procurar ajuda."),
+        ],
+      },
+      {
+        titulo: "O que é síndrome do pânico?",
+        blocos: [
+          p("Ter uma crise de pânico não quer dizer ter síndrome do pânico. Muita gente tem uma ou poucas crises na vida e não tem outras. A síndrome, também chamada de transtorno do pânico, é quando as crises se repetem e, por pelo menos um mês, a pessoa passa a viver com medo da próxima ou muda a rotina pra fugir dela."),
+          p("Na prática, é quem para de dirigir depois de uma crise no carro, evita metrô, mercado cheio ou ficar sozinho em casa. Aos poucos, a vida pode ir encolhendo. Quando o medo de passar mal longe de ajuda faz a pessoa evitar muitos lugares, os profissionais falam em agorafobia. Tudo isso tem tratamento, e quem define o diagnóstico é um profissional, numa conversa."),
+        ],
+      },
+      {
+        titulo: "O que acontece depois de uma crise de pânico?",
+        blocos: [
+          p("Depois do pico, é comum ficar exausto, com o corpo dolorido, a cabeça pesada e uma sensação de estranheza que pode durar algumas horas. Algumas pessoas choram, outras sentem vergonha, outras ficam em alerta, prestando atenção em cada batida do coração."),
+          p("Descansar, beber água e comer alguma coisa leve ajudam. Se puder, conte pra alguém de confiança o que aconteceu. E vale anotar quando foi, onde você estava e o que vinha acontecendo antes: isso ajuda muito na conversa com um profissional."),
+        ],
+      },
+      {
+        titulo: "Álcool, café e outras substâncias podem causar crise de pânico?",
+        blocos: [
+          p("Podem desencadear ou piorar. Muito café, energético e remédios estimulantes deixam o corpo mais acelerado. Maconha com muito THC, cocaína, anfetaminas e outras substâncias também podem provocar crises, inclusive em quem nunca teve."),
+          p("Com o álcool, o caminho costuma ser outro. Ele parece acalmar na hora, mas, quando o efeito passa, o corpo fica mais agitado, e a ansiedade do dia seguinte pode virar crise. Em quem bebe muito todos os dias, sintomas parecidos com pânico podem ser abstinência. Nesse caso, não pare de uma vez por conta própria: a retirada pode ser perigosa e fica mais segura com orientação médica. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool) [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Se você usa alguma substância, vale contar na consulta, sem vergonha. Isso ajuda o profissional a entender o que está provocando as crises."),
+        ],
+      },
+      {
+        titulo: "Como ajudar alguém que está tendo uma crise de pânico?",
+        blocos: [
+          p("A sua calma ajuda mais do que qualquer frase. Fique por perto, fale baixo e devagar, e diga que você está ali e que a crise vai passar. Evite \"isso é coisa da sua cabeça\" ou \"se acalma\": a pessoa já está tentando."),
+          {
+            tipo: "lista",
+            itens: [
+              "Pergunte do que ela precisa, e respeite se pedir pra não ser tocada",
+              "Se ajudar, respire devagar junto, contando em voz alta",
+              "Leve pra um lugar mais tranquilo, se for possível, sem gente em volta",
+              "Ajude a trazer a atenção pro presente, nomeando objetos ou sons à volta",
+              "Depois que passar, ofereça água, deixe ela descansar e conversem sobre procurar apoio, sem pressão",
+            ],
+          },
+          p("Se houver dor forte no peito, desmaio, falta de ar que não melhora ou se for a primeira crise e houver dúvida, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Crise de pânico tem tratamento?",
+        blocos: [
+          p("Tem, e muita gente melhora bastante. A psicoterapia é uma das bases, principalmente a terapia cognitivo-comportamental, a TCC. Nela, a pessoa entende o que acontece no corpo durante a crise, aprende a lidar com os pensamentos que alimentam o medo e, aos poucos, volta a frequentar os lugares que vinha evitando, no ritmo dela. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+          p("Quando as crises são frequentes ou atrapalham muito a vida, o psiquiatra pode indicar um remédio. Os mais usados no tratamento contínuo são alguns antidepressivos, que levam algumas semanas pra fazer efeito. Calmantes como o clonazepam às vezes entram por pouco tempo, com acompanhamento, porque o uso longo pode levar à dependência e a retirada precisa ser gradual."),
+          p("Se, junto com o pânico, vierem desânimo, perda de interesse ou tristeza que não passa, conte isso também. Pânico e depressão podem vir juntos, e o tratamento cuida dos dois. [Ler sobre sintomas de depressão](/blog/sintomas-de-depressao)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio?",
+        blocos: [
+          p("Não precisa esperar a próxima crise pra procurar ajuda. Se você já teve uma e ficou com medo de outra, ou se as crises estão mudando a sua rotina, já vale conversar com alguém."),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e indicar o caminho. Os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se a angústia ficar pesada demais ou vierem pensamentos de não querer mais viver, o CVV atende 24 horas pelo 188, sem custo. Numa emergência, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quanto tempo dura uma crise de pânico?",
+        resposta:
+          "O pico costuma vir em cerca de 10 minutos, e a maior parte das crises passa em menos de meia hora. O cansaço e a sensação de estranheza podem durar mais algumas horas.",
+      },
+      {
+        pergunta: "Crise de pânico pode matar?",
+        resposta:
+          "A crise de pânico, por si só, não é perigosa, mesmo parecendo. Mas os sintomas lembram os de problemas no coração e no pulmão. Na primeira vez, ou com dor forte no peito, desmaio ou falta de ar que não melhora, procure atendimento ou ligue para o SAMU no 192.",
+      },
+      {
+        pergunta: "Crise de pânico tem cura?",
+        resposta:
+          "Muita gente fica sem crises ou com crises bem mais leves depois do tratamento. O tempo varia de pessoa pra pessoa, e as crises podem voltar em fases difíceis. Procurar ajuda cedo, se isso acontecer, faz diferença.",
+      },
+      {
+        pergunta: "Crise de pânico pode acontecer dormindo?",
+        resposta:
+          "Pode. Algumas pessoas acordam no meio da noite já com o coração disparado e falta de ar. É a mesma crise, e vale contar isso na consulta.",
+      },
+      {
+        pergunta: "Por que a crise de pânico vem do nada?",
+        resposta:
+          "O sistema de alerta do corpo dispara mesmo sem perigo real. Cansaço, estresse acumulado, pouco sono, café em excesso e uso de álcool ou outras substâncias podem deixar esse sistema mais sensível, mesmo quando a pessoa não percebe um gatilho na hora.",
+      },
+      {
+        pergunta: "Qual médico procurar para crise de pânico?",
+        resposta:
+          "Você pode começar pela Unidade Básica de Saúde, por um psicólogo ou por um psiquiatra. O psicólogo faz a terapia, e o psiquiatra avalia se um remédio pode ajudar. Muitas vezes os dois trabalham juntos.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
