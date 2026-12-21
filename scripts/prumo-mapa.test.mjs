@@ -28,6 +28,7 @@ const {
   juntar,
   montarMapa,
   PESOU,
+  resumoDeVontades,
   sanitizarPlanoGatilho,
   sanitizarUltimaVez,
   TEXTOS_MAPA_PRUMO,
@@ -173,4 +174,14 @@ test("sugestões do plano: 3 a 4 por gatilho e jeito, curtas, sem travessão nem
   assert.deepEqual(sugestoesDoPlano("estresse", null), []);
   assert.equal(Object.keys(SUGESTOES_PLANO).length, 6);
   for (const jeito of JEITOS) assert.ok(jeito.descricao && !jeito.descricao.includes("—"));
+});
+
+test("resumoDeVontades: conta o que passou, ignora o resto e não mostra zero", () => {
+  assert.equal(resumoDeVontades([]), null);
+  assert.equal(resumoDeVontades([{ desfecho: "ainda_nao" }, { desfecho: "usei" }]), null);
+  assert.deepEqual(resumoDeVontades([{ desfecho: "passou" }, { desfecho: "usei" }, { desfecho: "ainda_nao" }, { desfecho: "outro" }]), { passou: 1, total: 3 });
+  assert.deepEqual(resumoDeVontades([{ desfecho: "passou" }, { desfecho: "passou" }]), { passou: 2, total: 2 });
+  assert.equal(TEXTOS_MAPA_PRUMO.vontades({ passou: 1, total: 1 }), "Na vez em que você abriu o plano para a vontade, ela passou.");
+  assert.equal(TEXTOS_MAPA_PRUMO.vontades({ passou: 2, total: 2 }), "Nas 2 vezes em que você abriu o plano para a vontade, ela passou.");
+  assert.equal(TEXTOS_MAPA_PRUMO.vontades({ passou: 2, total: 5 }), "Das 5 vezes em que você abriu o plano para a vontade, ela passou em 2.");
 });

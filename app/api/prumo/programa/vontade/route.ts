@@ -1,3 +1,4 @@
+import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
@@ -45,11 +46,13 @@ export async function GET(request: Request) {
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase, perfil } = conferido;
 
-  const [salvo, gatilho, blocos] = await Promise.all([
+  const [salvo, gatilho, gosta, blocos] = await Promise.all([
     supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_plano_gatilho").select("gatilho, plano").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
     blocosDoResultado(),
   ]);
+  if (gosta.error) console.error("[prumo] plano da vontade: ler lista do que faz bem falhou:", gosta.error.message);
   if (salvo.error) {
     console.error("[prumo] plano da vontade: ler plano falhou:", salvo.error.message);
     return Response.json({ error: "falha_ao_ler" }, { status: 500 });
@@ -68,6 +71,7 @@ export async function GET(request: Request) {
       salvo: Boolean(salvo.data),
       gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaOpcao("gatilhos", textoDoGatilho)), plano: planoDoGatilho } : null,
       opcoes: opcoesNaHora(blocos),
+      gosta: sanitizarGosta({ itens: gosta.data?.itens })?.itens ?? [],
     },
     semCache,
   );

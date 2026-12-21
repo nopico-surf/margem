@@ -1,3 +1,4 @@
+import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { segundaDaSemana } from "@/lib/familia/escala";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
@@ -37,10 +38,12 @@ export async function GET(request: Request) {
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase, perfil } = conferido;
 
-  const [plano, combinado] = await Promise.all([
+  const [plano, combinado, gosta] = await Promise.all([
     supabase.from("prumo_plano_vontade").select("contatos").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio").eq("user_id", user.id).eq("semana_inicio", segundaDaSemana(hojeEmBrasilia())).maybeSingle(),
+    supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
   ]);
+  if (gosta.error) console.error("[prumo] se escorregar: ler lista do que faz bem falhou:", gosta.error.message);
   if (plano.error) console.error("[prumo] se escorregar: ler plano da vontade falhou:", plano.error.message);
   if (combinado.error) console.error("[prumo] se escorregar: ler combinado falhou:", combinado.error.message);
 
@@ -50,6 +53,7 @@ export async function GET(request: Request) {
       ...avisosDaEscorregada(familias),
       contatos: sanitizarPlano({ contatos: plano.data?.contatos }).contatos,
       combinado: Boolean(combinado.data),
+      gosta: sanitizarGosta({ itens: gosta.data?.itens })?.itens ?? [],
     },
     semCache,
   );

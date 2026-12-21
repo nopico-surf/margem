@@ -64,6 +64,15 @@ export function sanitizarUltimaVez(entrada: unknown): UltimaVez | null {
   return algum ? (limpo as UltimaVez) : null;
 }
 
+// Quantas vezes a vontade passou, entre as vezes em que a pessoa abriu o plano e respondeu "Como foi?"
+// (prumo_vontades). Sem nenhuma em que passou, devolve null: o mapa não mostra o zero.
+export type ResumoDeVontades = { passou: number; total: number };
+export function resumoDeVontades(linhas: Array<{ desfecho?: unknown }>): ResumoDeVontades | null {
+  const validas = linhas.filter((linha) => linha.desfecho === "passou" || linha.desfecho === "ainda_nao" || linha.desfecho === "usei");
+  const passou = validas.filter((linha) => linha.desfecho === "passou").length;
+  return passou > 0 ? { passou, total: validas.length } : null;
+}
+
 export type Mapa = {
   diasComUso: number;
   diasSemUso: number;
@@ -290,6 +299,12 @@ export const TEXTOS_MAPA_PRUMO = {
   continuar: "Continuar",
   verMapa: "Ver o meu mapa",
   mapaTitulo: "O seu mapa",
+  vontades: ({ passou, total }: ResumoDeVontades) =>
+    passou === total
+      ? total === 1
+        ? "Na vez em que você abriu o plano para a vontade, ela passou."
+        : `Nas ${total} vezes em que você abriu o plano para a vontade, ela passou.`
+      : `Das ${total} vezes em que você abriu o plano para a vontade, ela passou em ${passou}.`,
   antes: (itens: string[]) => `O que costuma vir antes: ${juntar(itens)}.`,
   resolve: (ganho: string) => `O que o uso resolve na hora: ${ganho}.`,
   cobra: (custos: string[]) => `O que ele tem cobrado: ${juntar(custos)}.`,

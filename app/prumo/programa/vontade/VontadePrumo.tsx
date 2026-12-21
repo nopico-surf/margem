@@ -62,6 +62,9 @@ export function VontadePrumo() {
   const editar = parametros.get("forma") === "editar";
   const [dados, setDados] = useState<GuardadoNoAparelho | null>(null);
   const [desfecho, setDesfecho] = useState<Desfecho | null>(null);
+  // Início da espera de 15 minutos (horário do aparelho). Não é guardada: fechar a tela zera.
+  const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
+  const [agora, setAgora] = useState(0);
   // Crise: -1 é a primeira tela; de 0 em diante, um passo por tela; depois do último, o fim.
   const [etapa, setEtapa] = useState(-1);
   const [visiveis, setVisiveis] = useState(PASSOS_POR_VEZ);
@@ -105,6 +108,12 @@ export function VontadePrumo() {
     // Só na abertura: o router e os parâmetros não mudam o que a leitura faz.
   }, []);
 
+  useEffect(() => {
+    if (esperaDesde === null) return;
+    const relogio = window.setInterval(() => setAgora(Date.now()), 1000);
+    return () => window.clearInterval(relogio);
+  }, [esperaDesde]);
+
   if (!dados) return <EsqueletoFamilia />;
 
   const guardado = dados;
@@ -118,6 +127,7 @@ export function VontadePrumo() {
   const gatilhoCoberto = classificados.some((classe) => gatilhoDoPasso(classe));
   const cobertos = (tipo: PassoClassificado["tipo"]) => classificados.some((classe) => classe.tipo === tipo);
   const naTela = Math.min(visiveis, passos.length);
+  const restanteDaEspera = esperaDesde === null ? 0 : Math.max(0, Math.ceil((esperaDesde + 15 * 60 * 1000 - agora) / 1000));
   const noFim = etapa >= naTela;
 
   async function responder(escolhido: Desfecho) {
@@ -274,6 +284,30 @@ export function VontadePrumo() {
       {plano.frase && !cobertos("frase") && <p className="familia-fala text-large">{plano.frase}</p>}
 
       {contatos.length > 0 && !cobertos("contatos") && <ContatosDoPasso />}
+
+      {guardado.gosta && guardado.gosta.length > 0 && (
+        <div className="familia-cartao">
+          <p className="text-large">{T.gostaLembrete(guardado.gosta)}</p>
+        </div>
+      )}
+
+      {desfecho === null && esperaDesde === null && (
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => { setEsperaDesde(Date.now()); setAgora(Date.now()); }}>
+          {T.esperar}
+        </Button>
+      )}
+      {desfecho === null && esperaDesde !== null && (
+        <div className="familia-cartao">
+          {restanteDaEspera > 0 ? (
+            <>
+              <p className="text-large">{T.esperando(`${Math.floor(restanteDaEspera / 60)}:${String(restanteDaEspera % 60).padStart(2, "0")}`)}</p>
+              <Button variante="transparent" tamanho="small" onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
+            </>
+          ) : (
+            <p className="text-large" role="status">{T.passaram15}</p>
+          )}
+        </div>
+      )}
 
       <h1 className="header-large">{T.comoFoi}</h1>
       <p className="text-large">{T.comoFoiApoio}</p>

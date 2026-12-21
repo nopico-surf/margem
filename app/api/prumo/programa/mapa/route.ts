@@ -4,7 +4,7 @@ import { lerBlocos } from "@/lib/familia/resultado";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { ANTES, type Registro } from "@/lib/prumo/diario";
 import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
-import { inicioDoMapa, montarMapa, sanitizarPlanoGatilho, sanitizarUltimaVez } from "@/lib/prumo/mapa";
+import { inicioDoMapa, montarMapa, resumoDeVontades, sanitizarPlanoGatilho, sanitizarUltimaVez } from "@/lib/prumo/mapa";
 
 // Mapa do uso e plano para um gatilho do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T08).
 // GET: o mapa (diário dos últimos 14 dias, a "última vez" e o diagnóstico), o plano salvo (ou null) e, por
@@ -47,14 +47,17 @@ export async function GET(request: Request) {
   const conferido = await conferirFerramenta(request);
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase } = conferido;
-  const [mapa, plano, exemplos] = await Promise.all([
+  const [mapa, plano, exemplos, vontades] = await Promise.all([
     lerMapa(conferido),
     supabase.from("prumo_plano_gatilho").select("gatilho, jeito, plano, dificuldade").eq("user_id", user.id).maybeSingle(),
     exemplosPorGatilho(),
+    // Os desfechos do "Como foi?" do plano da vontade, dos últimos 30 dias.
+    supabase.from("prumo_vontades").select("desfecho").eq("user_id", user.id).gte("quando", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()),
   ]);
+  if (vontades.error) console.error("[prumo] mapa: ler desfechos da vontade falhou:", vontades.error.message);
   if (plano.error) console.error("[prumo] mapa: ler plano do gatilho falhou:", plano.error.message);
   if (!mapa) return falhaAoLer();
-  return Response.json({ mapa, plano: sanitizarPlanoGatilho(plano.data), exemplos }, semCache);
+  return Response.json({ mapa, plano: sanitizarPlanoGatilho(plano.data), exemplos, vontades: resumoDeVontades(vontades.data ?? []) }, semCache);
 }
 
 export async function POST(request: Request) {

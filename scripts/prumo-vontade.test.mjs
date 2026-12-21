@@ -136,7 +136,7 @@ test("textos: contatos de emergência como na fila, sem travessão e sem palavra
   assert.equal(TEXTOS_VONTADE_PRUMO.ligar192, "Ligar para o 192");
   assert.match(TEXTOS_VONTADE_PRUMO.depoisAindaNao, /ligue 188 para conversar, a qualquer hora e de graça\.$/);
   const textos = Object.values(TEXTOS_VONTADE_PRUMO).flatMap((valor) =>
-    typeof valor === "function" ? [valor("Ana")] : typeof valor === "object" ? Object.values(valor) : [valor],
+    typeof valor === "function" ? [valor(valor === TEXTOS_VONTADE_PRUMO.gostaLembrete ? ["Ana"] : "Ana")] : typeof valor === "object" ? Object.values(valor) : [valor],
   );
   for (const texto of textos) {
     assert.ok(!texto.includes("—"), `travessão em: ${texto}`);
@@ -154,4 +154,11 @@ test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é 
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESPERAR"), opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso("Comer alguma coisa", opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso("Meu texto", opcoes), { tipo: "texto" });
+});
+
+test("lerGuardado: a lista do que faz bem vem com até 2 itens, e sem ela fica vazia", () => {
+  const base = JSON.parse(JSON.stringify(lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [] }))));
+  assert.deepEqual(base.gosta, []);
+  const com = lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [], gosta: ["Caminhar", "", 3, "Ligar para minha irmã", "terceiro"] }));
+  assert.deepEqual(com.gosta, ["Caminhar", "Ligar para minha irmã"]);
 });

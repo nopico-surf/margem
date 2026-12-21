@@ -144,6 +144,8 @@ export type GuardadoNoAparelho = {
   plano: PlanoVontade;
   gatilho: GatilhoDoPlano | null;
   opcoes: string[];
+  // "O que me faz bem" (até 2 itens), para mostrar na crise sem depender da rede.
+  gosta?: string[];
   pendentes: Array<{ desfecho: Desfecho; quando: string }>;
 };
 
@@ -160,6 +162,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
           ? { titulo: textoCurto(gatilho.titulo, 200), plano: textoCurto(gatilho.plano, MAXIMO_TEXTO_PLANO) }
           : null,
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
+      gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 2) : [],
       pendentes: Array.isArray(lido.pendentes)
         ? lido.pendentes.flatMap((item) => {
             const desfecho = sanitizarDesfecho(item);
@@ -214,6 +217,13 @@ export const TEXTOS_VONTADE_PRUMO = {
   proximoPasso: "Seguir para o próximo passo",
   irParaOFim: "Seguir para o fim",
   verMaisPassos: (quantos: number) => `Ver mais passos do meu plano (${quantos})`,
+  // [O que me faz bem] Os itens que a pessoa escreveu na lista, lembrados na crise e depois de escorregar.
+  gostaLembrete: (itens: string[]) => `Algo que você disse que te faz bem: ${itens.join(" e ")}.`,
+  // Espera de 15 minutos (módulo 3): só uma contagem na tela, sem aviso nem notificação.
+  esperar: "Esperar 15 minutos",
+  esperando: (restante: string) => `Faltam ${restante}. Você não precisa decidir nada agora.`,
+  pararEspera: "Parar a contagem",
+  passaram15: "Passaram 15 minutos. Como está a vontade agora?",
   comoFoi: "Como foi?",
   comoFoiApoio: "Sem certo ou errado. Isso só ajuda o seu plano a ficar melhor.",
   comoFoiOpcoes: { passou: "A vontade passou", ainda_nao: "Ainda estou com vontade", usei: "Acabei usando" } as Record<Desfecho, string>,

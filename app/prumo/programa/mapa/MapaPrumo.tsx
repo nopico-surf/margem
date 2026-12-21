@@ -32,6 +32,7 @@ import {
   type Jeito,
   type Mapa,
   type PlanoGatilho,
+  type ResumoDeVontades,
   type UltimaVez,
 } from "@/lib/prumo/mapa";
 import { TEXTOS_CHECKIN } from "@/lib/prumo/checkin";
@@ -72,7 +73,7 @@ const NOVOS = {
   oQueVemAgora: "O que você contou fica guardado e dá para refazer quando quiser.",
 };
 
-type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, string> };
+type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, string>; vontades?: ResumoDeVontades | null };
 
 const OPCOES: Record<CampoUltimaVez, Opcao[]> = {
   onde: ONDE,
@@ -257,6 +258,11 @@ export function MapaPrumo() {
         {mapa.custos.length > 0 && (
           <div className="familia-cartao">
             <p className="text-large">{T.cobra(mapa.custos.map((valor) => noMeioDaFrase(rotuloDaOpcao("custos", valor))))}</p>
+          </div>
+        )}
+        {dados.vontades && (
+          <div className="familia-cartao">
+            <p className="text-large">{T.vontades(dados.vontades)}</p>
           </div>
         )}
         {mapa.poucoRegistro ? (

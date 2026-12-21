@@ -55,7 +55,7 @@ const HREF_MODULO_1 = "/prumo/programa/modulo/1";
 
 type Etapa = "1" | "passou_mal" | "autolesao" | "2" | "3" | "4" | "5" | "6";
 
-type Dados = { apostas: boolean; tolerancia: boolean; contatos: ContatoDoPlano[]; combinado: boolean };
+type Dados = { apostas: boolean; tolerancia: boolean; contatos: ContatoDoPlano[]; combinado: boolean; gosta?: string[] };
 
 function codificarEtapa(etapa: Etapa) {
   if (etapa === "1") return null;
@@ -66,15 +66,17 @@ function codificarEtapa(etapa: Etapa) {
 // avisos pelo diagnóstico. Sem combinado: sem rede não dá para saber.
 function dadosDoAparelho(): { dados: Dados; temPlano: boolean } {
   let contatos: ContatoDoPlano[] = [];
+  let gosta: string[] = [];
   let temPlano = false;
   try {
     const guardado = lerGuardado(window.localStorage.getItem(CHAVE_PLANO_VONTADE_PRUMO));
     if (guardado) {
       contatos = guardado.plano.contatos;
+      gosta = guardado.gosta ?? [];
       temPlano = true;
     }
   } catch {}
-  return { dados: { ...avisosDaEscorregada(familiasDasRespostas(lerRespostasPrumo())), contatos, combinado: false }, temPlano };
+  return { dados: { ...avisosDaEscorregada(familiasDasRespostas(lerRespostasPrumo())), contatos, combinado: false, gosta }, temPlano };
 }
 
 function digitos(telefone: string) {
@@ -267,6 +269,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             {T.abrirPlano}
           </Button>
         </div>
+        {dados.gosta && dados.gosta.length > 0 && (
+          <div className="familia-cartao">
+            <p className="text-large">{TEXTOS_VONTADE_PRUMO.gostaLembrete(dados.gosta)}</p>
+          </div>
+        )}
         {dados.tolerancia && (
           <div className="familia-cartao familia-cartao-alerta">
             <p className="text-large">{T.tolerancia}</p>
