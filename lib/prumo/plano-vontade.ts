@@ -211,7 +211,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   // Redesenho do painel, etapa 3 (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
   criseTitulo: "Estou com vontade agora",
   criseApoio:
-    "A vontade forte costuma passar em cerca de 20 minutos. Vamos atravessar juntos, um passo por vez.",
+    "A vontade forte costuma passar em menos de uma hora. Vamos atravessar juntos, um passo por vez.",
   comecar: "Começar pelo meu plano",
   criseEmergencia: "Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.",
   proximoPasso: "Seguir para o próximo passo",
