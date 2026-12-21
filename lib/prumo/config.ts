@@ -20,13 +20,13 @@ export const HREF_LP_PRUMO = "/prumo";
 
 // Vagas do Prumo (fila P4). Desligada: LP e resultado mostram "Vagas encerradas" (VagasPrumo). Ligada: a
 // oferta (OfertaPrumo) e o checkout. ?vagas=1 abre a oferta neste navegador para testar; ?vagas=0 volta.
-export const PRUMO_VAGAS_ABERTAS: boolean = false;
+export const PRUMO_VAGAS_ABERTAS: boolean = true;
 export const COOKIE_TESTE_VAGAS_PRUMO = "margem-prumo-vagas-teste";
 
 // Programa logado (fila P3). Desligado: em produção, /prumo/programa dá 404, salvo para contas de teste
 // (PRUMO_TESTADORES). /prumo/conta fica aberta mesmo assim: é nela (na volta do login, /prumo/conta/retorno)
 // que a conta de teste ganha o cookie que abre o programa. Liga junto com as vagas, na P4-T06.
-export const PRUMO_PROGRAMA_LIGADO = false;
+export const PRUMO_PROGRAMA_LIGADO: boolean = true;
 export const HREF_PAINEL_PRUMO = "/prumo/programa";
 // Login do programa (decisão do fundador de 14/12/2026): link no e-mail, Google e Facebook. A conta
 // anônima (entrarSemLogin) fica só na parte sem programa. Sessão própria do Prumo (margem-prumo-auth, P1c-T02).
