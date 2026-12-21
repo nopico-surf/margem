@@ -7,7 +7,7 @@ import { diagnosticoAbreResultado, type Respostas } from "@/lib/prumo/diagnostic
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { montarResultadoPrumo, type ResultadoPrumo as Resultado } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
-import { track } from "@/lib/mixpanel";
+import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { ResultadoPrumoVisao } from "./ResultadoPrumoVisao";
 
@@ -30,7 +30,7 @@ export function ResultadoPrumo({ blocos, profissionais }: { blocos: Record<strin
     setResultado(montarResultadoPrumo(respostas, new Map(Object.entries(blocos))));
     if (!visto.current) {
       visto.current = true;
-      track("prumo_resultado_visto");
+      trackPrumo("prumo_resultado_visto");
     }
   }, [blocos, router]);
 

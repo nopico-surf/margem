@@ -21,7 +21,7 @@ import { useVagasAbertas } from "@/lib/prumo/vagas";
 import { apagarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import type { AvisoPrumo, ResultadoPrumo } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
-import { track } from "@/lib/mixpanel";
+import { trackPrumo } from "@/lib/prumo/eventos";
 
 // O desenho do resultado do Prumo (fila P1, T04), com as classes do ResultadoVisao do Fôlego. Ordem:
 // acolhimento, alerta de se machucar, avisos de segurança (antes do plano, porque o plano pode sugerir
@@ -73,13 +73,13 @@ export function ResultadoPrumoVisao({
     try {
       await navigator.clipboard.writeText(texto);
       setCopiado(true);
-      track("prumo_plano_copiado");
+      trackPrumo("prumo_plano_copiado");
     } catch {}
   }
 
   function apagarRespostas() {
     apagarRespostasPrumo();
-    track("prumo_respostas_apagadas");
+    trackPrumo("prumo_respostas_apagadas");
     router.push(HREF_LP_PRUMO);
   }
 

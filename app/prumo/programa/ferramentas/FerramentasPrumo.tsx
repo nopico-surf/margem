@@ -3,7 +3,8 @@
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { HREFS_PAINEL_PRUMO, type FerramentaComSelo } from "@/lib/prumo/painel";
-import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../useDadosDoPrograma";
+import { Button } from "@/components/ui/Button";
+import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
 
 // Hub de ferramentas (redesenho do painel, etapa 2). Os grupos e os nomes são os do protótipo
 // (docs/prumo/prototipo-painel.html), ainda provisórios. Todas as ferramentas ficam acessíveis desde o primeiro
@@ -54,7 +55,12 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
 
 export function FerramentasPrumo() {
   const { dados, falhou } = useDadosDoPrograma({});
-  if (falhou) return <p className="familia-secao text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>;
+  if (falhou) return (
+    <div className="familia-secao">
+      <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
+      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+    </div>
+  );
   if (!dados) return <EsqueletoFamilia variante="painel" />;
 
   return (

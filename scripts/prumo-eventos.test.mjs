@@ -108,3 +108,21 @@ test("com o programa desligado, só a produção fica fechada", () => {
     else process.env.VERCEL_ENV = antes;
   }
 });
+
+test("funil público: eventos sem propriedade e posição da pergunta só como número", () => {
+  limpar();
+  for (const nome of ["prumo_diagnostico_iniciado", "prumo_diagnostico_concluido", "prumo_contato_enviado", "prumo_resultado_visto", "prumo_plano_copiado", "prumo_respostas_apagadas"]) {
+    assert.equal(trackPrumo(nome), true, nome);
+  }
+  assert.equal(trackPrumo("prumo_pergunta_vista", { posicao: 3 }), true);
+  assert.equal(trackPrumo("prumo_login_solicitado", { provedor: "google" }), true);
+  assert.equal(enviados().length, 8);
+  limpar();
+  // Resposta, texto ou posição fora do possível não saem.
+  assert.equal(trackPrumo("prumo_pergunta_vista", { posicao: 0 }), false);
+  assert.equal(trackPrumo("prumo_pergunta_vista", { posicao: 2.5 }), false);
+  assert.equal(trackPrumo("prumo_pergunta_vista", { posicao: 3, resposta: "alcool" }), false);
+  assert.equal(trackPrumo("prumo_login_solicitado", { provedor: "outro" }), false);
+  assert.equal(trackPrumo("prumo_contato_enviado", { email: "a@b.com" }), false);
+  assert.equal(enviados().length, 0);
+});

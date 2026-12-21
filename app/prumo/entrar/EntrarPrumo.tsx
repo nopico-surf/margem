@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -9,7 +10,7 @@ import { InputText } from "@/components/ui/InputText";
 import { PROVEDORES, type Provedor } from "@/lib/familia/config";
 import { ativarDev, MODO_DEV_DISPONIVEL } from "@/lib/familia/dev";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
-import { track } from "@/lib/mixpanel";
+import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
@@ -26,6 +27,9 @@ const BOTAO = "Ver meu resultado";
 const LOGIN_CHAMADA = "Ou entre para preencher mais rápido";
 const WHATSAPP_EXEMPLO = "(11) 91234-5678";
 const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
+const EMAIL_ERRO = "Confira o e-mail. Exemplo: nome@email.com";
+const FINALIDADE = "Usamos o seu contato só para avisar das vagas do Prumo.";
+const LINK_PRIVACIDADE = "Ver como a gente cuida dos seus dados";
 const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
 const ERRO_LOGIN = "Não foi possível abrir o login agora. Tente novamente.";
 const RETORNO_LOGIN = "/prumo/entrar/retorno";
@@ -45,6 +49,7 @@ export function EntrarPrumo() {
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [whatsappTocado, setWhatsappTocado] = useState(false);
+  const [emailTocado, setEmailTocado] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [entrando, setEntrando] = useState<Provedor | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -91,7 +96,7 @@ export function EntrarPrumo() {
       setErro(ERRO_SALVAR);
       return;
     }
-    track("prumo_contato_enviado");
+    trackPrumo("prumo_contato_enviado");
     // As respostas continuam no aparelho: o resultado é montado a partir delas.
     router.replace("/prumo/resultado");
   }
@@ -99,7 +104,7 @@ export function EntrarPrumo() {
   async function entrarComProvedor(provedor: Provedor) {
     setEntrando(provedor);
     setErro(null);
-    track("prumo_login_solicitado", { provedor });
+    trackPrumo("prumo_login_solicitado", { provedor });
     const resultado = await entrarCom(provedor, RETORNO_LOGIN);
     if (!resultado.ok) {
       setEntrando(null);
@@ -116,7 +121,7 @@ export function EntrarPrumo() {
 
         <div className="familia-login-formulario">
           <InputText id="prumo-nome" rotulo="Nome completo" autoComplete="name" maxLength={100} value={nome} onChange={setNome} />
-          <InputText id="prumo-email" rotulo="E-mail" tipo="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} />
+          <InputText id="prumo-email" rotulo="E-mail" tipo="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} onBlur={() => setEmailTocado(true)} erro={emailTocado && email.trim() !== "" && !EMAIL_VALIDO.test(email.trim()) ? EMAIL_ERRO : undefined} />
           <InputText
             id="prumo-whatsapp"
             rotulo="WhatsApp"
@@ -131,6 +136,12 @@ export function EntrarPrumo() {
           <Button tamanho="medium" larguraTotal disabled={!completo} carregando={salvando} onClick={enviar}>
             {BOTAO}
           </Button>
+          <p className="text-small-regular familia-texto-suave">
+            {FINALIDADE}{" "}
+            <Link className="prumo-link-profissional" href="/privacidade">
+              {LINK_PRIVACIDADE}
+            </Link>
+          </p>
         </div>
 
         <p className="text-medium-semibold">{LOGIN_CHAMADA}</p>

@@ -42,7 +42,7 @@ import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { DiarioPrumo, type DadosDiarioPrumo } from "./diario/DiarioPrumo";
-import { ERRO_DO_PROGRAMA, PRAZO_DA_LEITURA_MS } from "./useDadosDoPrograma";
+import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, PRAZO_DA_LEITURA_MS } from "./useDadosDoPrograma";
 
 // Painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04), enxuto, no modelo do PainelCliente do
 // Fôlego. A ordem dos cartões sai de cartoesDoPainel (lib/prumo/painel.ts): alertas de segurança primeiro, o
@@ -158,7 +158,12 @@ export function PainelPrumo({
     rolarAoCarrossel(idProfissionaisPrumo(pedido));
   }, [dados]);
 
-  if (!dados && falhou) return <p className="familia-secao text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>;
+  if (!dados && falhou) return (
+    <div className="familia-secao">
+      <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
+      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+    </div>
+  );
   if (!dados) return <EsqueletoFamilia variante="painel" />;
 
   const hoje = dataLocal();

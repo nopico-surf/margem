@@ -45,7 +45,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // são de segurança (5, 5b e 5c). O PHQ-4 é o do Fôlego, sem número. A devolutiva sai de devolutivaDoCheckinPrumo.
 // Nada do que é respondido vai para o Mixpanel: só o prumo_checkin_concluido, sem propriedade.
 //
-// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+// Erro ao salvar: usa o texto falhaAoSalvar do painel (lib/prumo/painel.ts). Segundo toque enquanto grava é ignorado.
 
 const ROTA = "/api/prumo/programa/checkin";
 
@@ -73,6 +73,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const [corpo, setCorpo] = useState<CorpoReagiu | null>(null);
   const [passouMal, setPassouMal] = useState<PassouMal | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [falhou, setFalhou] = useState(false);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
 
@@ -119,8 +120,10 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   }
 
   async function enviar() {
-    if (!seguranca) return;
+    // Segundo toque enquanto grava não envia de novo.
+    if (!seguranca || salvando) return;
     setSalvando(true);
+    setFalhou(false);
     const checkin = {
       dias_uso: diasUso,
       vontade,
@@ -132,7 +135,10 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     };
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ checkin, semana: semanaDaUrl() }) }).catch(() => null);
     setSalvando(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) {
+      setFalhou(true);
+      return;
+    }
     trackPrumo("prumo_checkin_concluido");
     void marcarPassoDaSemanaNaUrl(4);
     setPasso("devolutiva");
@@ -308,6 +314,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
       </header>
       {corpoDoPasso}
       <div className="familia-acoes">
+        {falhou && ultimo && (
+          <p className="text-small-regular" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         <Button tamanho="medium" larguraTotal disabled={!respondida} carregando={ultimo && salvando} onClick={() => (ultimo ? void enviar() : seguir())}>
           {TEXTOS_CHECKIN.continuar}
         </Button>

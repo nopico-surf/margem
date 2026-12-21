@@ -32,6 +32,8 @@ type ButtonProps = {
   "aria-label"?: string;
   // Botão que abre e fecha algo (a lista de passos do módulo do Prumo).
   "aria-expanded"?: boolean;
+  // Opção de pergunta de escolha única ou múltipla (diagnóstico do Prumo), com aria-checked.
+  role?: "radio" | "checkbox";
 };
 
 export function Button({

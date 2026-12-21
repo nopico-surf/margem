@@ -459,7 +459,7 @@ test("o Mixpanel do Prumo não recebe substância, família, aviso nem resposta"
   let eventos = 0;
   for (const arquivo of fontes) {
     // O nome do evento pode falar de resposta (prumo_respostas_apagadas); o que não pode é a propriedade.
-    for (const [chamada, propriedades] of ler(arquivo).matchAll(/track\("prumo_[a-z_]+"([^;]*?)\);/g)) {
+    for (const [chamada, propriedades] of ler(arquivo).matchAll(/track(?:Prumo)?\("prumo_[a-z_]+"((?:,\s*\{[^}]*\})?)\)/g)) {
       eventos += 1;
       assert.ok(!/substanc|famil|aviso|respost|gatilho|objetivo|estagio/i.test(propriedades), `${arquivo}: ${chamada}`);
     }

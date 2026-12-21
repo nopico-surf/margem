@@ -15,8 +15,9 @@ import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 
 export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos; iniciadas: FerramentasIniciadas };
 
-// Quando a leitura falha ou não responde, a tela mostra este texto (o mesmo de ContaPrumo) no lugar do esqueleto.
-export const ERRO_DO_PROGRAMA = "Não foi possível abrir o login agora. Tente novamente.";
+// Quando a leitura falha ou não responde, a tela mostra este texto e o botão de tentar de novo no lugar do esqueleto.
+export const ERRO_DO_PROGRAMA = "Não deu para abrir o programa agora. Confira a conexão e tente de novo.";
+export const TENTAR_DE_NOVO = "Tentar de novo";
 export const PRAZO_DA_LEITURA_MS = 20_000;
 
 export function useDadosDoPrograma(publicados: Record<number, boolean>) {

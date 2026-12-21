@@ -7,11 +7,21 @@ import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { diaEMes, HREFS_PAINEL_PRUMO, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, type SemanaDoPrograma } from "@/lib/prumo/painel";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import type { ModuloDoPainelPrumo } from "../PainelPrumo";
-import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../useDadosDoPrograma";
+import { Button } from "@/components/ui/Button";
+import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
 
 // Programa: a lista das 8 semanas (redesenho do painel, etapa 1). O rótulo de estado fica acima do título. Três
 // estados: concluída (reabre), atual (destacada) e futura (título e data). Semana que chegou mas espera a anterior
 // terminar fica cinza, com "Libera depois da semana N". Conta de teste abre as 8.
+
+// Corta na última palavra inteira que cabe em `limite` caracteres, sem deixar pontuação solta antes das reticências.
+function cortarPorPalavra(texto: string, limite: number) {
+  if (texto.length <= limite) return texto;
+  const corte = texto.slice(0, limite);
+  const espaco = corte.lastIndexOf(" ");
+  const base = espaco > 0 ? corte.slice(0, espaco) : corte;
+  return `${base.replace(/[\s,;:.\-]+$/, "")}...`;
+}
 
 function rotuloDoEstado(semana: SemanaDoPrograma) {
   if (semana.estado === "concluida") return T.concluida;
@@ -25,7 +35,12 @@ function rotuloDoEstado(semana: SemanaDoPrograma) {
 export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
   const router = useRouter();
   const { semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
-  if (falhou) return <p className="familia-secao text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>;
+  if (falhou) return (
+    <div className="familia-secao">
+      <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
+      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+    </div>
+  );
   if (!semanas) return <EsqueletoFamilia variante="painel" />;
 
   return (
@@ -55,7 +70,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
               rotulo={rotuloDoEstado(semana)}
               titulo={modulo?.titulo ?? T.semana(semana.numero)}
-              apoio={semana.estado === "futura" ? T.apoioFutura : descricao ? `${descricao.slice(0, 70)}...` : undefined}
+              apoio={semana.estado === "futura" ? T.apoioFutura : descricao ? cortarPorPalavra(descricao, 70) : undefined}
             />
           );
         })}

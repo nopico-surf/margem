@@ -12,13 +12,14 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { GRUPOS_DE_IDEIAS_PRUMO, TEXTOS_GOSTA_PRUMO as T } from "@/lib/prumo/gosta";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // "O que te faz bem" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 3), cópia de GostaCliente do Fôlego: até 2
 // coisas, com as ideias todas abertas. Usada nos módulos 2 e 7 e no painel, então o voltar e o salvar devolvem a
 // pessoa para a tela de onde veio. A lista não vai para a IA nem para o Mixpanel.
 //
-// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+// Erro ao salvar: usa o texto falhaAoSalvar do painel (lib/prumo/painel.ts).
 
 const ROTA = "/api/prumo/programa/gosta";
 
@@ -27,6 +28,7 @@ export function GostaPrumo() {
   const [lido, setLido] = useState(false);
   const [itens, setItens] = useState(["", ""]);
   const [salvando, setSalvando] = useState(false);
+  const [falhou, setFalhou] = useState(false);
   const [verTodos, setVerTodos] = useState(false);
   const [tocouComTudoCheio, setTocouComTudoCheio] = useState(false);
 
@@ -69,10 +71,13 @@ export function GostaPrumo() {
   }
 
   async function salvar() {
+    if (salvando) return;
     setSalvando(true);
+    setFalhou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ dados: { itens } }) }).catch(() => null);
     setSalvando(false);
     if (resposta?.ok) voltar();
+    else setFalhou(true);
   }
 
   const grupo = (g: (typeof GRUPOS_DE_IDEIAS_PRUMO)[number]) => (
@@ -124,6 +129,11 @@ export function GostaPrumo() {
       </div>
 
       <div className="apoio-rodape-fixo">
+        {falhou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
           {T.salvar}
         </Button>

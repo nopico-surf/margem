@@ -10,7 +10,7 @@ import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { limparDependentes, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
-import { track } from "@/lib/mixpanel";
+import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { guardarCliqueDoAnuncio } from "@/lib/meta-conversao";
 
@@ -25,6 +25,25 @@ export function DiagnosticoPrumo() {
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
   const { etapa: indice, irPara, voltar, podeVoltar } = useEtapaNaUrl(0, () => null);
   const iniciou = useRef(false);
+  const secao = useRef<HTMLElement>(null);
+  const primeiraPergunta = useRef(true);
+
+  // A cada pergunta nova o foco vai para o título, para o leitor de tela ler a pergunta. Na abertura não mexe.
+  useEffect(() => {
+    if (primeiraPergunta.current) {
+      primeiraPergunta.current = false;
+      return;
+    }
+    const titulo = secao.current?.querySelector("h1");
+    if (!titulo) return;
+    titulo.setAttribute("tabindex", "-1");
+    titulo.focus({ preventScroll: true });
+  }, [indice]);
+
+  // Onde a pessoa para: só o número da tela, nunca a pergunta nem a resposta.
+  useEffect(() => {
+    trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
+  }, [indice]);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -43,7 +62,7 @@ export function DiagnosticoPrumo() {
     salvarRespostasPrumo(novas);
     if (!iniciou.current) {
       iniciou.current = true;
-      track("prumo_diagnostico_iniciado");
+      trackPrumo("prumo_diagnostico_iniciado");
     }
   }
 
@@ -52,7 +71,7 @@ export function DiagnosticoPrumo() {
       irPara(indice + 1);
       return;
     }
-    track("prumo_diagnostico_concluido");
+    trackPrumo("prumo_diagnostico_concluido");
     enviarEstatisticaPrumo(atuais);
     // Vindo do programa (?volta=programa, depois do aceite em /prumo/programa/comecar): as respostas vão para o
     // perfil, já cobertas pelo aceite, e o fim volta para o painel em vez do contato (fila P3, T03).
@@ -83,7 +102,7 @@ export function DiagnosticoPrumo() {
   const selecionado = (valor: string) => (Array.isArray(valorAtual) ? valorAtual.includes(valor as never) : valorAtual === valor);
 
   return (
-    <section className="familia-pergunta">
+    <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
         onVoltar={() => (podeVoltar ? voltar() : router.push(HREF_LP_PRUMO))}
         rotuloVoltar="Voltar para a pergunta anterior"
@@ -94,7 +113,7 @@ export function DiagnosticoPrumo() {
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />
 
-      <div className="familia-opcoes" data-tipo={pergunta.tipo} role={pergunta.tipo === "unica" ? "radiogroup" : "group"}>
+      <div className="familia-opcoes" data-tipo={pergunta.tipo} role={pergunta.tipo === "unica" ? "radiogroup" : "group"} aria-label={pergunta.titulo}>
         {pergunta.opcoes.map((opcao) => (
           <Button
             key={opcao.valor}
@@ -103,6 +122,8 @@ export function DiagnosticoPrumo() {
             // Múltipla escolha é arredondada, pra não parecer que um toque já avança.
             redondo={pergunta.tipo === "multipla"}
             larguraTotal
+            role={pergunta.tipo === "unica" ? ("radio" as const) : ("checkbox" as const)}
+            aria-checked={selecionado(opcao.valor)}
             aria-label={opcao.rotulo}
             onClick={() => escolher(opcao.valor)}
           >

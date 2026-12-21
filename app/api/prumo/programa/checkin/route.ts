@@ -96,6 +96,20 @@ export async function POST(request: Request) {
   const { data: flags, error: erroFlags } = await supabase.from("prumo_perfis").select("autolesao_alerta").eq("user_id", user.id).maybeSingle();
   if (erroFlags) console.error("[prumo] check-in: ler alertas falhou:", erroFlags.message);
 
+  // Duplo toque ou reenvio: o mesmo check-in nos últimos 2 minutos não grava de novo. Não há chave única por semana
+  // de propósito: quem responde "nao" no começo e "sim_voltou" depois precisa ter as duas respostas guardadas.
+  const { data: recente, error: erroRecente } = await supabase
+    .from("prumo_checkins")
+    .select("dias_uso, vontade, confianca, phq, seguranca, corpo_reagiu, passou_mal")
+    .eq("user_id", user.id)
+    .gte("criado_em", new Date(Date.now() - 2 * 60 * 1000).toISOString())
+    .order("criado_em", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (erroRecente) console.error("[prumo] check-in: ler recente falhou:", erroRecente.message);
+  const repetido = recente && JSON.stringify(recente) === JSON.stringify({ dias_uso: checkin.dias_uso ?? null, vontade: checkin.vontade ?? null, confianca: checkin.confianca ?? null, phq: checkin.phq ?? null, seguranca: checkin.seguranca, corpo_reagiu: checkin.corpo_reagiu ?? null, passou_mal: checkin.passou_mal ?? null });
+  if (repetido) return Response.json({ ok: true });
+
   const { error } = await supabase.from("prumo_checkins").insert({ user_id: user.id, ...checkin });
   if (error) {
     console.error("[prumo] check-in: gravar falhou:", error.message);

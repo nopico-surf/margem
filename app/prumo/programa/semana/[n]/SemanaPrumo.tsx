@@ -8,7 +8,7 @@ import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { Button } from "@/components/ui/Button";
 import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
-import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../../useDadosDoPrograma";
+import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../../useDadosDoPrograma";
 
 // Uma semana do programa (redesenho do painel, etapa 1): o resumo do módulo, os 4 passos marcáveis e a ida para
 // a semana anterior e a seguinte. Semana que a pessoa não pode abrir volta para a lista do programa.
@@ -22,7 +22,12 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
     if (fechada) router.replace(HREFS_PAINEL_PRUMO.semanas);
   }, [fechada, router]);
 
-  if (falhou) return <p className="familia-secao text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>;
+  if (falhou) return (
+    <div className="familia-secao">
+      <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
+      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+    </div>
+  );
   if (!semanas || !semana || fechada) return <EsqueletoFamilia variante="painel" />;
 
   const modulo = modulos.find((item) => item.numero === numero);

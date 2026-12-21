@@ -22,6 +22,15 @@ type EventosPrumo = {
   prumo_compra_concluida: { plano: "programa" | "acompanhamento" };
   // Primeira sessão paga (P4-T03): só que o psicólogo foi escolhido, sem quem.
   prumo_sessao_escolhida: Record<string, never>;
+  // Funil público (diagnóstico, contato, resultado). Nenhum evento leva resposta: a posição da pergunta é só o número da tela.
+  prumo_diagnostico_iniciado: Record<string, never>;
+  prumo_diagnostico_concluido: Record<string, never>;
+  prumo_pergunta_vista: { posicao: number };
+  prumo_contato_enviado: Record<string, never>;
+  prumo_login_solicitado: { provedor: "google" | "facebook" | "apple" };
+  prumo_resultado_visto: Record<string, never>;
+  prumo_plano_copiado: Record<string, never>;
+  prumo_respostas_apagadas: Record<string, never>;
 };
 
 export const ETAPAS_CHECKOUT_PRUMO = ["plano", "valor", "sessao", "resumo", "dados", "pix", "expirado", "confirmado"] as const;
@@ -51,6 +60,14 @@ const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
   prumo_checkout_etapa: { etapa: umDe(...ETAPAS_CHECKOUT_PRUMO), plano: umDe("programa", "acompanhamento") },
   prumo_compra_concluida: { plano: umDe("programa", "acompanhamento") },
   prumo_sessao_escolhida: {},
+  prumo_diagnostico_iniciado: {},
+  prumo_diagnostico_concluido: {},
+  prumo_pergunta_vista: { posicao: (valor) => typeof valor === "number" && Number.isInteger(valor) && valor >= 1 && valor <= 40 },
+  prumo_contato_enviado: {},
+  prumo_login_solicitado: { provedor: umDe("google", "facebook", "apple") },
+  prumo_resultado_visto: {},
+  prumo_plano_copiado: {},
+  prumo_respostas_apagadas: {},
 };
 
 // Fora da lista (nome, propriedade ou valor), nada é enviado e a função devolve false.
