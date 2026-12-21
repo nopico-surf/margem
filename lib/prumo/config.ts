@@ -28,6 +28,15 @@ export const COOKIE_TESTE_VAGAS_PRUMO = "margem-prumo-vagas-teste";
 // que a conta de teste ganha o cookie que abre o programa. Liga junto com as vagas, na P4-T06.
 export const PRUMO_PROGRAMA_LIGADO: boolean = true;
 export const HREF_PAINEL_PRUMO = "/prumo/programa";
+
+// Dúvidas (/prumo/programa/duvidas): respostas curtas escritas a partir dos módulos e de pesquisa, texto de saúde
+// que o fundador ainda precisa revisar [PENDÊNCIA DO FUNDADOR: revisar lib/prumo/duvidas.ts]. Desligada, a tela
+// dá 404 em produção e o item some das Ferramentas. Fora da produção a tela abre pelo endereço, para revisar.
+export const PRUMO_DUVIDAS_LIGADO: boolean = false;
+export const HREF_DUVIDAS_PRUMO = "/prumo/programa/duvidas";
+export function duvidasPrumoFechadas() {
+  return !PRUMO_DUVIDAS_LIGADO && process.env.VERCEL_ENV === "production";
+}
 // Login do programa (decisão do fundador de 14/12/2026): link no e-mail, Google e Facebook. A conta
 // anônima (entrarSemLogin) fica só na parte sem programa. Sessão própria do Prumo (margem-prumo-auth, P1c-T02).
 export const PROVEDORES_PRUMO: Array<{ id: "google" | "facebook"; rotulo: string }> = [

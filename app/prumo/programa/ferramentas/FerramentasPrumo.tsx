@@ -2,6 +2,7 @@
 
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { HREF_DUVIDAS_PRUMO, PRUMO_DUVIDAS_LIGADO } from "@/lib/prumo/config";
 import { HREFS_PAINEL_PRUMO, type FerramentaComSelo } from "@/lib/prumo/painel";
 import { Button } from "@/components/ui/Button";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
@@ -40,6 +41,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
       { rotulo: "Mapa do meu padrão", apoio: "O que vem antes e o que o uso dá", href: `${PRO}/mapa`, chave: "mapa" },
       { rotulo: "Resolver um problema", apoio: "Um passo de cada vez", href: `${PRO}/problema`, chave: "problema" },
       { rotulo: "O que me faz bem", apoio: "A lista de coisas que ajudam", href: `${PRO}/gosta`, chave: "gosta" },
+      ...(PRUMO_DUVIDAS_LIGADO ? [{ rotulo: "Dúvidas", apoio: "Respostas curtas sobre a vontade e o programa", href: HREF_DUVIDAS_PRUMO }] : []),
     ],
   },
   {
