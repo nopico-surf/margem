@@ -37,6 +37,8 @@ export const TEXTOS_CONFIG_PRUMO = {
   grupoDados: "Meus dados",
   baixar: "Baixar meus dados",
   apagar: "Apagar minha conta do Prumo",
+  sair: "Sair e limpar este aparelho",
+  sairExplicacao: "Tira deste aparelho o plano para a vontade, as respostas e a sua entrada. O que está na sua conta continua lá, e volta quando você entrar de novo.",
 };
 
 export const TEXTOS_APAGAR_PRUMO = {

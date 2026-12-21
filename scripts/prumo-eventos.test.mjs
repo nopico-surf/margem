@@ -126,3 +126,10 @@ test("funil público: eventos sem propriedade e posição da pergunta só como n
   assert.equal(trackPrumo("prumo_contato_enviado", { email: "a@b.com" }), false);
   assert.equal(enviados().length, 0);
 });
+
+test("Sair e limpar: o texto explica o que sai do aparelho, sem travessão", async () => {
+  const { TEXTOS_CONFIG_PRUMO } = await import("../lib/prumo/configuracoes.ts");
+  assert.match(TEXTOS_CONFIG_PRUMO.sair, /^Sair /);
+  assert.match(TEXTOS_CONFIG_PRUMO.sairExplicacao, /conta continua/);
+  assert.ok(!/[—–]/.test(TEXTOS_CONFIG_PRUMO.sair + TEXTOS_CONFIG_PRUMO.sairExplicacao));
+});

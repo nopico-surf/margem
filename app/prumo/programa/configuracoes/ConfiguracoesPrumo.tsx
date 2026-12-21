@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { limparAparelhoPrumo } from "@/lib/prumo/aparelho";
+import { chamarApi, clienteAuth, sairLocal } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO, PRUMO_CONTATO_HUMANO_LIGADO, TEXTO_CONSENTIMENTO_IA_PRUMO } from "@/lib/prumo/config";
 import { ROTULOS_META_PRUMO, TEXTOS_AVISOS_PRUMO, TEXTOS_CONFIG_PRUMO as T, type Preferencia } from "@/lib/prumo/configuracoes";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
@@ -57,6 +58,7 @@ export function ConfiguracoesPrumo() {
   const [numero, setNumero] = useState("");
   const [numeroTocado, setNumeroTocado] = useState(false);
   const [baixando, setBaixando] = useState(false);
+  const [saindo, setSaindo] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -110,6 +112,15 @@ export function ConfiguracoesPrumo() {
     setNumero(novo);
     const normalizado = normalizarWhatsapp(novo);
     if (normalizado && normalizado !== normalizarWhatsapp(numero)) void mudar("avisos_whatsapp", true, novo);
+  }
+
+  // Sair deste aparelho: encerra a sessão aqui e apaga o que o Prumo guardou (plano, respostas). A conta fica.
+  async function sair() {
+    if (saindo) return;
+    setSaindo(true);
+    await sairLocal().catch(() => {});
+    limparAparelhoPrumo();
+    router.replace(HREF_LP_PRUMO);
   }
 
   async function baixar() {
@@ -216,6 +227,13 @@ export function ConfiguracoesPrumo() {
           <Button variante="secondary" tamanho="medium" larguraTotal carregando={baixando} onClick={() => void baixar()}>
             {T.baixar}
           </Button>
+        </div>
+
+        <div className="familia-cartao">
+          <Button variante="secondary" tamanho="medium" larguraTotal carregando={saindo} onClick={() => void sair()}>
+            {T.sair}
+          </Button>
+          <p className="text-small-regular familia-texto-suave">{T.sairExplicacao}</p>
         </div>
       </div>
 
