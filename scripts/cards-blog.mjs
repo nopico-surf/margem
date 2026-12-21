@@ -63,6 +63,7 @@ const RECORTES = {
   burnout: { sujeito: [178, 1818], topo: 50, largura: 1840 },
   "alcoolismo-e-doenca": { sujeito: [528, 1458], topo: 110, largura: 1700 },
   "alcoolismo-e-tabagismo": { sujeito: [105, 1775], topo: 180, largura: 1760 },
+  "tratamento-para-alcoolismo": { sujeito: [94, 1890], topo: 100, largura: 1880 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

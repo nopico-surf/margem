@@ -8715,6 +8715,219 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "alcoolismo tratamento" (21/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/tratamento-para-alcoolismo.md). Formato dos títulos: afirmativo (o anterior,
+  // crise-de-panico, usou perguntas). É o mapa geral do tratamento: clínica, remédios, CID e abstinência têm guia
+  // próprio e aqui aparecem só em resumo, com link. Fatos conferidos contra o NIAAA (tipos de terapia, intervenção
+  // breve, a maioria consegue reduzir ou parar), o Manual MSD (o cuidado sem internação basta pra maior parte das
+  // pessoas, duração de semanas a meses, remédio junto com terapia) e os guias existentes (remédios à venda no
+  // Brasil, abstinência, CAPS AD). Sem doses, de propósito. Mesma exceção de copy dos outros guias.
+  {
+    slug: "tratamento-para-alcoolismo",
+    publicadoEm: "2026-12-21",
+    atualizadoEm: "2026-12-21",
+    title: "Alcoolismo: tratamento, etapas, duração e opções pelo SUS | Margem",
+    descricao:
+      "Como é o tratamento para alcoolismo na prática: a primeira consulta, os tipos de terapia, os remédios, quanto tempo leva, o que dá pra fazer sem internação e onde se tratar de graça.",
+    h1: "Tratamento para alcoolismo: como funciona, quanto tempo leva e por onde começar",
+    abertura:
+      "Procurar tratamento para alcoolismo pode dar medo. Medo de ser julgado, de ser internado, de ter que prometer que nunca mais vai beber. Talvez a busca seja por você, talvez por alguém que você ama e que ainda não quer falar no assunto.\n\nO tratamento costuma ser bem diferente dessa imagem. Pra maior parte das pessoas, ele acontece sem internação, com conversa, acompanhamento médico e apoio de gente próxima. Neste guia, a gente explica o que ele inclui, como é a primeira consulta, quanto tempo leva e onde começar, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que o tratamento para alcoolismo inclui",
+        blocos: [
+          p("Não existe um tratamento único que sirva pra todo mundo. O que costuma funcionar é uma combinação, montada pra sua saúde, sua rotina e o que você quer mudar. Estas são as partes mais comuns:"),
+          {
+            tipo: "tabela",
+            legenda: "As partes mais comuns do tratamento para alcoolismo e quem costuma cuidar de cada uma",
+            colunas: ["Parte do cuidado", "Pra que serve", "Quem acompanha"],
+            linhas: [
+              ["Avaliação de saúde", "Entender o quanto você bebe, os riscos de parar e como está o corpo", "Médico da UBS, clínico ou psiquiatra"],
+              ["Cuidado com a abstinência", "Atravessar com segurança os primeiros dias sem álcool, quando o corpo está acostumado", "Médico e enfermagem"],
+              ["Terapia", "Entender o lugar da bebida na sua vida e criar outras saídas", "Psicólogo"],
+              ["Remédio, quando faz sentido", "Diminuir a vontade de beber e ajudar a evitar recaídas", "Psiquiatra ou clínico"],
+              ["Grupos de apoio", "Trocar com quem vive algo parecido", "Os próprios participantes"],
+              ["Apoio à família", "Orientar e cuidar de quem está perto", "Psicólogo, CAPS AD, Al-Anon"],
+            ],
+          },
+          p("Você não precisa começar por tudo ao mesmo tempo. Uma conversa já é começo, e o resto pode entrar aos poucos."),
+        ],
+      },
+      {
+        titulo: "Como é a primeira consulta",
+        blocos: [
+          p("A primeira consulta é uma conversa. O profissional costuma perguntar o quanto e com que frequência você bebe, desde quando, o que já tentou, como está o sono, o humor, o trabalho e a vida em casa. Também pergunta sobre outros remédios e substâncias, porque isso muda o cuidado."),
+          p("Vale contar a verdade, mesmo que dê vergonha. O que você conta fica em sigilo, e uma informação importante protege você: se sente tremor, suor ou enjoo quando passa horas sem beber, ou se já teve convulsão ao parar, diga logo no começo."),
+          p("O médico pode pedir exames, como os do fígado, mas o diagnóstico não sai de um exame de sangue. Ele vem do que a bebida tem feito na sua vida. No fim, vocês combinam os próximos passos. Se você se sentir julgado, pode procurar outro profissional: a confiança faz parte do tratamento."),
+        ],
+      },
+      {
+        titulo: "O cuidado muda conforme a situação",
+        blocos: [
+          p("O transtorno por uso de álcool, nome que os profissionais usam pro alcoolismo, pode ser leve, moderado ou grave. Por isso, duas pessoas que bebem demais podem receber propostas bem diferentes:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Quando a bebida começou a preocupar, poucas conversas com um profissional, com metas simples, já podem ajudar a diminuir",
+              "Quando parar ou diminuir está difícil, entram a terapia com mais regularidade, a avaliação pra remédio e um grupo, se fizer sentido",
+              "Quando a pessoa bebe muito todo dia, tem sintomas ao ficar sem álcool ou outra doença junto, o acompanhamento médico precisa ser mais próximo, às vezes com alguns dias de internação",
+            ],
+          },
+          p("Não precisa esperar ficar grave pra buscar ajuda. [Ler os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Os primeiros dias sem álcool pedem atenção",
+        blocos: [
+          p("Desintoxicação é o nome que se dá aos primeiros dias sem beber, quando o corpo se reorganiza. Os sintomas mais comuns são tremor, suor, enjoo, ansiedade e dificuldade pra dormir. Na maioria das vezes, eles duram de 3 a 7 dias."),
+          p("Pra quem bebe muito todos os dias, parar de uma hora pra outra pode ser perigoso. Nesse caso, não pare por conta própria: fale antes com um médico, a UBS ou o CAPS AD. Eles avaliam se dá pra passar por isso em casa, com remédio e acompanhamento, ou se é mais seguro ficar num serviço de saúde. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Convulsão, confusão mental, febre, agitação intensa ou ver e ouvir coisas que não estão ali são sinais de emergência. Ligue para o SAMU no 192."),
+          p("Essa etapa é importante, mas é só o começo. Limpar o corpo do álcool não muda, sozinho, o que levava a pessoa a beber. É o cuidado das semanas e dos meses seguintes que sustenta a mudança."),
+        ],
+      },
+      {
+        titulo: "Terapia ajuda a mudar a relação com a bebida",
+        blocos: [
+          p("Muita gente bebe pra dormir, pra aguentar o trabalho, pra não sentir uma dor ou pra conseguir conversar. A terapia olha pra isso sem bronca e ajuda a encontrar outras formas de lidar. Alguns caminhos com bons resultados em pesquisas:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Terapia cognitivo-comportamental, a TCC, que ajuda a perceber os gatilhos e a planejar o que fazer quando a vontade vem",
+              "Entrevista motivacional, uma conversa que parte das suas próprias razões pra mudar, inclusive quando você ainda está em dúvida",
+              "Terapia de casal ou de família, quando todo mundo quer participar e a convivência é segura",
+              "Prevenção de recaída, que prepara você pras situações mais difíceis antes que elas aconteçam",
+            ],
+          },
+          p("A terapia também cuida do que vem junto. Ansiedade, depressão e insônia aparecem com frequência em quem bebe demais, e tratar só um lado costuma deixar o outro puxando de volta. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia) [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+        ],
+      },
+      {
+        titulo: "Os remédios são uma ajuda, não o tratamento inteiro",
+        blocos: [
+          p("Alguns remédios diminuem a vontade de beber ou ajudam a evitar uma recaída. No Brasil, o que os médicos mais conseguem receitar hoje é a naltrexona. O acamprosato, citado em muitos sites, não é vendido aqui, e o dissulfiram ficou difícil de encontrar."),
+          p("O efeito costuma ser moderado e melhora quando o remédio vem junto com terapia ou outro apoio. Todos pedem receita, e nenhum pode ser dado escondido: além de quebrar a confiança, isso pode colocar a vida da pessoa em risco. [Ler sobre remédio para alcoólatra](/blog/remedio-para-alcoolatra) [Ler sobre a naltrexona](/blog/naltrexona)"),
+          p("Quem bebe muito há bastante tempo também pode precisar repor a vitamina B1, a tiamina, que protege o cérebro. O médico avalia como fazer isso."),
+        ],
+      },
+      {
+        titulo: "Tratamento sem internação é o mais comum",
+        blocos: [
+          p("Pra maior parte das pessoas, dá pra se tratar morando em casa, trabalhando e perto de quem importa. A Margem acredita no cuidado em liberdade, no lugar onde a vida acontece, porque é ali que a mudança precisa caber."),
+          p("A internação pode fazer sentido em situações específicas, como risco de uma abstinência grave, outra doença séria junto ou perigo imediato. Em geral, ela é curta e precisa de um plano pra depois da alta. [Ler sobre clínica para alcoolismo e quando internar](/blog/clinica-alcoolismo)"),
+          p("Tratar em casa não quer dizer tratar sozinho. O que ajuda é ter consultas marcadas, alguém de confiança sabendo o que você está vivendo e um combinado sobre o que fazer se a vontade apertar ou se o corpo der sinais de abstinência."),
+        ],
+      },
+      {
+        titulo: "Parar ou diminuir: a meta também é sua",
+        blocos: [
+          p("Muitos textos dizem que o tratamento só vale se a pessoa parar de vez. Parar é o caminho mais seguro pra muita gente, principalmente na gravidez, com doença no fígado, com uso muito intenso ou quando diminuir já foi tentado e não funcionou."),
+          p("Mas ninguém precisa chegar pronto pra isso. A Margem trabalha com redução de danos: o cuidado começa de onde você está. Beber menos, ter dias sem álcool, comer antes, tomar água entre as doses e nunca dirigir depois de beber já diminuem riscos. Algumas pessoas começam assim e depois decidem parar. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+          p("Se um serviço disser que não atende quem ainda bebe, procure outro. Você pode ser cuidado antes de parar."),
+        ],
+      },
+      {
+        titulo: "Quanto tempo o tratamento leva",
+        blocos: [
+          p("Não há um prazo certo. Os primeiros dias sem álcool passam em cerca de uma semana. O sono, o humor e a disposição podem levar mais algumas semanas pra se ajeitar. A fase de consultas mais frequentes costuma durar meses, e muita gente segue com um acompanhamento mais leve depois disso."),
+          p("Desconfie de pacote com data pra ficar curado. O tratamento vai mudando: em alguns momentos pede mais presença, em outros, menos."),
+          p("Também não dá pra prometer resultado, mas há motivo pra esperança. Segundo o instituto de pesquisa sobre álcool dos Estados Unidos, o NIAAA, a maior parte das pessoas que têm problemas com a bebida consegue diminuir ou parar."),
+        ],
+      },
+      {
+        titulo: "Recaída faz parte do caminho de muita gente",
+        blocos: [
+          p("Voltar a beber depois de um tempo não quer dizer que o tratamento fracassou, nem que você fracassou. É um sinal de que alguma coisa no plano precisa mudar: a frequência das consultas, o remédio, a rotina ou o apoio por perto."),
+          p("O mais importante é não sumir. Se acontecer, conte pra quem acompanha você, sem esperar melhorar pra voltar. E um cuidado: depois de um tempo sem beber, o corpo perde a tolerância, e a quantidade de antes pode fazer muito mais mal. [Ler sobre recaída](/blog/recaida)"),
+        ],
+      },
+      {
+        titulo: "Tratamento gratuito pelo SUS",
+        blocos: [
+          p("O SUS oferece tratamento para alcoolismo sem custo, e você pode chegar por mais de uma porta:"),
+          {
+            tipo: "lista",
+            itens: [
+              "CAPS AD: é o serviço especializado em álcool e outras drogas. Atende sem encaminhamento, com equipe de várias áreas, conversa individual, grupos e acompanhamento médico",
+              "Unidade Básica de Saúde: faz a primeira avaliação, pede exames, acompanha a saúde e indica outros serviços",
+              "CAPS da sua região: em cidades sem CAPS AD, outros CAPS podem acolher",
+              "UPA, pronto-socorro ou SAMU no 192: pra emergências",
+            ],
+          },
+          p("Pra ir ao CAPS AD, leve um documento e o cartão do SUS, se tiver. Se não tiver, vá mesmo assim. A demora e a distância variam muito de um lugar pra outro, e isso não é culpa sua. Se a primeira tentativa não der certo, vale perguntar por outra unidade ou começar pela UBS. [Entender como funciona o CAPS AD](/blog/caps-ad) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+        ],
+      },
+      {
+        titulo: "Se a pessoa ainda não quer se tratar",
+        blocos: [
+          p("Muitas vezes, quem procura tratamento é a família. Escolher um momento em que a pessoa não bebeu, falar do que você viu e do que sentiu, sem rótulos, costuma abrir mais espaço do que uma cobrança no meio da briga. Oferecer algo pequeno também ajuda, como ir junto a uma primeira conversa."),
+          p("Você não controla a decisão dela, e pode buscar apoio pra você desde já. O CAPS AD orienta familiares, e o Al-Anon reúne quem convive com alguém que bebe, sem custo. Se houver agressão ou ameaça, a sua segurança vem primeiro: ligue 180 pra orientação a mulheres ou 190 numa emergência. [Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Por onde começar",
+        blocos: [
+          p("Um primeiro passo possível é escolher uma só porta e marcar, sem precisar decidir o resto agora:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Anote por alguns dias quanto você bebe, em que horas e o que estava acontecendo",
+              "Veja se sente tremor, suor ou enjoo quando fica sem beber. Se sim, comece por um médico, antes de parar",
+              "Escolha a porta mais fácil pra você: CAPS AD, UBS, psicólogo, psiquiatra ou um grupo",
+              "Conte pra uma pessoa de confiança o que você está tentando fazer",
+            ],
+          },
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Pra algumas pessoas é o que mais ajuda, outras não se identificam, e tudo bem procurar outro caminho. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Qual é o melhor tratamento para alcoolismo?",
+        resposta:
+          "Não existe um melhor pra todo mundo. O que mais ajuda costuma ser combinar acompanhamento médico, terapia, apoio de pessoas próximas ou de um grupo e, quando faz sentido, remédio. A combinação depende da sua saúde, do quanto você bebe e do que você quer mudar.",
+      },
+      {
+        pergunta: "Alcoolismo tem cura?",
+        resposta:
+          "Muitos profissionais preferem não falar em cura definitiva, porque a vontade de beber pode voltar em fases difíceis. Mas o alcoolismo tem tratamento, e muita gente consegue parar ou diminuir e retomar a saúde, os vínculos e os planos.",
+      },
+      {
+        pergunta: "Dá pra tratar o alcoolismo em casa?",
+        resposta:
+          "Muita gente se trata morando em casa, com consultas, terapia e apoio. O que não é seguro é parar de uma vez sem orientação quando se bebe muito todo dia, porque a abstinência pode ser grave. Nesse caso, fale com um médico, a UBS ou o CAPS AD antes. Remédio caseiro não tem evidência de que funcione.",
+      },
+      {
+        pergunta: "Onde fazer tratamento para alcoolismo gratuito?",
+        resposta:
+          "No CAPS AD, que atende pelo SUS sem encaminhamento, ou na Unidade Básica de Saúde do seu bairro. Os Alcoólicos Anônimos também têm reuniões sem custo, presenciais e online.",
+      },
+      {
+        pergunta: "Quanto tempo dura o tratamento para alcoolismo?",
+        resposta:
+          "Varia de pessoa pra pessoa. A abstinência costuma durar de 3 a 7 dias, a fase de consultas mais frequentes leva meses, e muita gente mantém um acompanhamento mais leve depois. Não existe um prazo certo.",
+      },
+      {
+        pergunta: "Qual médico trata o alcoolismo?",
+        resposta:
+          "O psiquiatra é quem mais acompanha, e o médico da Unidade Básica de Saúde ou o clínico geral também podem começar o cuidado. O psicólogo faz a terapia. No CAPS AD, você encontra uma equipe com várias profissões no mesmo lugar.",
+      },
+      {
+        pergunta: "Preciso parar de beber antes de começar o tratamento?",
+        resposta:
+          "Não. Você pode procurar ajuda ainda bebendo, e muita gente começa assim. Se você bebe muito todo dia, é até mais seguro conversar com um médico antes de parar.",
+      },
+    ],
+    imagem: true,
+    imagemAlt: "Um homem de camisa azul e uma psicóloga de casaco verde conversam sentados frente a frente em poltronas, com dois copos de água numa mesinha entre eles, num consultório claro com plantas e janela.",
+    imagemCard: true,
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

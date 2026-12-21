@@ -14,7 +14,7 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
 - alcoolismo no brasil
-- alcoolismo tratamento
+- alcoolismo tem cura
 
 ### Saúde mental
 
@@ -56,3 +56,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-18: sintomas de depressão (/blog/sintomas-de-depressao)
 - 2026-12-19: alcoolismo e tabagismo (/blog/alcoolismo-e-tabagismo)
 - 2026-12-20: crise de pânico (/blog/crise-de-panico)
+- 2026-12-21: alcoolismo tratamento (/blog/tratamento-para-alcoolismo)
