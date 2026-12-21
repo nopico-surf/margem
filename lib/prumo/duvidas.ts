@@ -2,7 +2,7 @@
 // (content/prumo/modulos, 2, 3 e 8) e do texto de emergência do diário, sem fato novo além do marcado abaixo.
 // Sem import de runtime: o teste (scripts/prumo-duvidas.test.mjs) roda direto no .ts.
 //
-// [PENDÊNCIA DO FUNDADOR: revisar] Texto de saúde (nível 1). A tela fica atrás de PRUMO_DUVIDAS_LIGADO até a leitura.
+// Texto de saúde (nível 1), revisado contra os módulos em 21/12/2026 e ligado em PRUMO_DUVIDAS_LIGADO.
 // Ponto que não está nos módulos e veio de pesquisa: "parar-de-uma-vez" (convulsão e confusão forte ao parar de
 // álcool, calmantes e remédios para dormir depois de uso diário e pesado; a convulsão pode vir de 6 a 48 horas
 // depois do último uso e o delirium, de 2 a 3 dias; fontes: MedlinePlus e AAFP, Alcohol Withdrawal Syndrome).

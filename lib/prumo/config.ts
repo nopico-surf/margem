@@ -29,10 +29,10 @@ export const COOKIE_TESTE_VAGAS_PRUMO = "margem-prumo-vagas-teste";
 export const PRUMO_PROGRAMA_LIGADO: boolean = true;
 export const HREF_PAINEL_PRUMO = "/prumo/programa";
 
-// Dúvidas (/prumo/programa/duvidas): respostas curtas escritas a partir dos módulos e de pesquisa, texto de saúde
-// que o fundador ainda precisa revisar [PENDÊNCIA DO FUNDADOR: revisar lib/prumo/duvidas.ts]. Desligada, a tela
-// dá 404 em produção e o item some das Ferramentas. Fora da produção a tela abre pelo endereço, para revisar.
-export const PRUMO_DUVIDAS_LIGADO: boolean = false;
+// Dúvidas (/prumo/programa/duvidas): respostas curtas escritas a partir dos módulos e de pesquisa (revisadas contra
+// os módulos 2, 3 e 8 em 21/12/2026, ligada na mesma data). Desligada, a tela dá 404 em produção e o item some das
+// Ferramentas.
+export const PRUMO_DUVIDAS_LIGADO: boolean = true;
 export const HREF_DUVIDAS_PRUMO = "/prumo/programa/duvidas";
 export function duvidasPrumoFechadas() {
   return !PRUMO_DUVIDAS_LIGADO && process.env.VERCEL_ENV === "production";
