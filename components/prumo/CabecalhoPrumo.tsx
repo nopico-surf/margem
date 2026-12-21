@@ -16,6 +16,8 @@ export function CabecalhoPrumo() {
   const router = useRouter();
   const [menuAberto, setMenuAberto] = useState(false);
   // Dentro do programa, o logo leva pro painel.
+  // No checkout o menu fica só com os contatos, como nas telas de pagamento do /pagar.
+  const noCheckout = rota === "/prumo/checkout";
   const noPrograma = rota === HREF_PAINEL_PRUMO || rota?.startsWith(`${HREF_PAINEL_PRUMO}/`);
 
   // Na LP não tem seta. Nas outras telas, nunca router.back() direto: quem chegou por link direto
@@ -53,7 +55,7 @@ export function CabecalhoPrumo() {
         mostrarProfissionais={false}
         onVoltar={voltar}
       />
-      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota={rota} />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota={rota} soContatos={noCheckout} />
     </div>
   );
 }

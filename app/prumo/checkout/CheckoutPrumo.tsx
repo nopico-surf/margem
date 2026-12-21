@@ -10,6 +10,7 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
+import { Footer } from "@/components/layout/Footer";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { IconeConfirmado, IconeEditar } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -29,7 +30,6 @@ import {
 } from "@/lib/apoio/pix-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import {
-  DIAS_PARA_DESISTIR,
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
   VALORES_PROGRAMA,
@@ -60,7 +60,6 @@ const MAXIMO_PROGRAMA = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const COMECAR = "/prumo/programa/comecar";
 
 const NOTA_FIXA = "Isto não é atendimento psicológico. Com acompanhamento, a primeira sessão é com um psicólogo parceiro.";
-const NOTA_DADOS = "O nome e o CPF vão só para o banco que gera o Pix. A Margem não guarda. No extrato aparece só \"Margem\".";
 
 type Etapa = "carregando" | "plano" | "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
 
@@ -289,7 +288,7 @@ export function CheckoutPrumo() {
   const textoDoValor = `Valor total: R$ ${compra.total}`;
   const podeVoltar = etapa === "plano" || etapa === "valor" || etapa === "sessao" || etapa === "resumo" || etapa === "dados";
   const continuarDoResumo = () => irPara("dados");
-  const notaFixa = <p className="plano-nota">{NOTA_FIXA}</p>;
+  const notaFixa = <p className="plano-nota plano-nota--normal">{NOTA_FIXA}</p>;
 
   return (
     <div className="plano-pagina familia-checkout" data-etapa={etapa}>
@@ -323,6 +322,7 @@ export function CheckoutPrumo() {
               onSelecionar={() => escolherPlano("acompanhamento")}
             />
           </div>
+          <SeloDevolucao />
           {notaFixa}
         </ContainerConteudo>
       )}
@@ -350,9 +350,8 @@ export function CheckoutPrumo() {
             ))}
           </div>
           {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o programa fica 20% mais barato, em qualquer valor que você escolher.</p>}
-          {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · acesso sem prazo.</p>}
+          {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>}
           <SeloDevolucao />
-          {notaFixa}
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
             Continuar para o pagamento
           </Button>
@@ -398,7 +397,7 @@ export function CheckoutPrumo() {
               maxLength={3}
             />
           )}
-          {notaFixa}
+          <SeloDevolucao />
           <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => { setEditando(false); irPara("resumo"); }}>
             Continuar para o pagamento
           </Button>
@@ -437,8 +436,8 @@ export function CheckoutPrumo() {
             </div>
           </section>
           <div className="plano-resumo-acoes">
-            <p className="plano-nota">Pagamento único no Pix · acesso sem prazo · {DIAS_PARA_DESISTIR} dias para pedir o dinheiro de volta.</p>
-            {notaFixa}
+            <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>
+            <SeloDevolucao />
             <Button tamanho="medium" onClick={continuarDoResumo}>
               Continuar para o pagamento
             </Button>
@@ -459,9 +458,8 @@ export function CheckoutPrumo() {
           onConferir={conferirCampo}
           onGerar={() => void gerarPix()}
           onPorQue={() => setDadosAbertos(true)}
-          nota={NOTA_DADOS}
         >
-          {notaFixa}
+          <SeloDevolucao />
         </FormularioDadosPix>
       )}
 
@@ -477,7 +475,9 @@ export function CheckoutPrumo() {
           onCopiar={() => void copiarCodigo()}
           onGerarOutro={() => void gerarPix()}
           gerando={gerando}
-        />
+        >
+          <SeloDevolucao />
+        </TelaPix>
       )}
 
       {etapa === "confirmado" && (
@@ -501,6 +501,7 @@ export function CheckoutPrumo() {
 
       {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Continuar para o pagamento" onContinuar={continuarDoResumo} />}
       {etapa === "dados" && <PainelInferior variante="pix" visivel={painelVisivel && !dadosAbertos} texto={textoDoValor} onGerar={() => void gerarPix()} />}
+      <Footer compacto />
     </div>
   );
 }

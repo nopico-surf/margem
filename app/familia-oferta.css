@@ -487,6 +487,14 @@
   padding-bottom: var(--spacing-128);
 }
 
+.familia-checkout .plano-nota--normal {
+  font-weight: var(--font-weight-regular);
+}
+
+.familia-checkout .selo-devolucao {
+  justify-content: flex-start;
+}
+
 .familia-checkout .plano-nota .btn {
   display: inline-flex;
   vertical-align: baseline;

@@ -28,13 +28,14 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, feito, atual, 
         {rotulo && <span className="label-small-medium familia-texto-suave">{rotulo}</span>}
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
-        {naoIniciado && !feito && <span className="text-small-regular familia-texto-suave">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
+        {naoIniciado && !feito && <span className="text-small-regular prumo-nao-iniciado">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
       </span>
       {aside && <span className="prumo-item-aside label-small-medium">{aside}</span>}
     </>
   );
   const dados = { className: "prumo-item", "data-feito": feito ? "true" : undefined, "data-atual": atual ? "true" : undefined, "data-bloqueado": bloqueado ? "true" : undefined };
-  if (bloqueado || (!href && !onClick)) return <div {...dados}>{conteudo}</div>;
+  // Bloqueado com href só acontece na conta de teste: aparece cinza e abre, para ver o que o cliente vê.
+  if (!href && (bloqueado || !onClick)) return <div {...dados}>{conteudo}</div>;
   if (href) return <Link {...dados} href={href}>{conteudo}</Link>;
   return <button {...dados} type="button" onClick={onClick}>{conteudo}</button>;
 }

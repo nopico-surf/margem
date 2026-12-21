@@ -130,6 +130,16 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Posts Flux, AGENDADOS (18/12 às ~15h40), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar: 12h post 1934675 (grupo 921290, mídia 4265367); 13h post 1934676 (grupo 921291, mídia 4265373); 14h post 1934681 (grupo 921293, mídia 4265377). Nenhum rascunho pendente.
 - Resultado (7 dias): a preencher em 28/12
 
+### 2026-12-22 (terça; plano gravado em 21/12, execução diária; top 10 por alcance dos últimos 45 dias, consulta de 21/12)
+- Top 10 (IGRE11, consulta de 21/12): 8.978 (15/12 16h55), 8.259 (Prensado, 17/12 18h), 6.352 (CK, 10/12), 4.196 (cocaína + álcool, 14/12), 3.028 (MDMA, 3/12), 2.570 (ayahuasca, 23/11), 2.237 (K9, 18/11), 2.210 (maconha, 2/12), 2.187 (cocaína no cérebro, 24/11), 1.933 (ansiedade, 25/11). Os números de alcance desta consulta são mais altos que os gravados nos dias anteriores; usei os desta consulta.
+- Rodízio: ayahuasca, cocaína no cérebro e K9 têm o último teste mais antigo do top 10 (19/12). Ansiedade, maconha e Prensado foram testados em 20/12; CK, cocaína + álcool e MDMA em 18/12 e 21/12. Por isso esses 3 (temas diferentes), com variante trocada em relação ao último teste de cada um.
+- 12h: Ayahuasca (Dora), `ayahuasca-90-a.mp4`, borda `#1fb87c` / `#ffffff` (último teste foi figurinha, em 19/12), motivo: 2.570 alcance, 30 salvamentos, 47 compartilhamentos (23/11). Legenda do post de 23/11 15:07.
+- 13h: Cocaína, cérebro leva meses (Dora), `cocaina-cerebro.mp4`, figurinha "Quanto tempo o cérebro leva?" (último teste foi borda, em 19/12), motivo: 2.187 alcance, 47 salvamentos, 69 compartilhamentos (24/11). Legenda do post de 24/11 13:20.
+- 14h: K9 (Dora), `k9-final.mp4` (versão de 18/11), figurinha "Por que a K9 engana tanto?" (último teste foi borda, em 19/12; a figurinha de 16/12 tinha outra pergunta), motivo: 2.237 alcance, 29 salvamentos, 51 compartilhamentos (18/11). Legenda do post de 18/11 15:00.
+- Variantes em `margem-reels/out/teste/2026-12-22/`.
+- Posts Flux, AGENDADOS (21/12 às ~15h15), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1954187 (grupo 930346, mídia 4293271); 13h post 1954189 (grupo 930348, mídia 4293272); 14h post 1954191 (grupo 930349, mídia 4293290). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 29/12
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool

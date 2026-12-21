@@ -445,12 +445,16 @@ export function PainelPrumo({
                     numero={passo.numero}
                     feito={semanaAtual.passosFeitos.includes(passo.numero)}
                     atual={passo.numero === proximoPasso(semanaAtual.passosFeitos)}
-                    bloqueado={semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)}
-                    naoIniciado
-                    href={destinoDoPasso(semanaAtual.numero, passo.numero)}
+                    bloqueado={semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)}
+                    naoIniciado={!(semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero))}
+                    href={
+                      semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)
+                        ? undefined
+                        : destinoDoPasso(semanaAtual.numero, passo.numero)
+                    }
                     titulo={`${passo.nome} (${passo.minutos} min)`}
                     apoio={
-                      semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero) ? T.passoBloqueado : undefined
+                      semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero) ? T.passoBloqueado : undefined
                     }
                   />
                 ))}

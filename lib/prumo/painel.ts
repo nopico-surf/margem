@@ -131,6 +131,15 @@ export type SemanaDoPrograma = {
   passosFeitos: number[];
   // Passos que ainda não abrem porque o anterior não foi feito (vazio para a conta de teste).
   passosBloqueados: number[];
+  // Como a semana aparece na tela: sempre a regra de cliente, mesmo na conta de teste (que abre tudo, mas precisa
+  // ver o que o cliente vê). Para quem não é de teste é igual aos campos acima. Só as telas usam; o servidor, não.
+  aparencia: {
+    estado: EstadoDaSemana;
+    fechada: boolean;
+    data: string | null;
+    liberaDepoisDe: number | null;
+    passosBloqueados: number[];
+  };
 };
 
 // Passos de cada módulo, como a API devolve: número do módulo para a lista de passos feitos.
@@ -192,6 +201,10 @@ export function semanasDoPrograma(
     const { abre, motivo } = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, testador, agora);
     const estado: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouAgora ? "futura" : vez === numero ? "atual" : "disponivel";
     const data = estado === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
+    const comoCliente = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, false, agora);
+    const chegouComoCliente = chegou(numero, concluidos, false, agora);
+    const estadoComoCliente: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouComoCliente ? "futura" : vez === numero ? "atual" : "disponivel";
+    const dataComoCliente = estadoComoCliente === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
     semanas.push({
       numero,
       estado,
@@ -200,6 +213,13 @@ export function semanasDoPrograma(
       liberaDepoisDe: motivo === "sequencia" ? numero - 1 : null,
       passosFeitos: feitos,
       passosBloqueados: testador ? [] : PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero)).map((passo) => passo.numero),
+      aparencia: {
+        estado: estadoComoCliente,
+        fechada: !comoCliente.abre,
+        data: dataComoCliente ? dataComoCliente.toISOString() : null,
+        liberaDepoisDe: comoCliente.motivo === "sequencia" ? numero - 1 : null,
+        passosBloqueados: PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero)).map((passo) => passo.numero),
+      },
     });
   }
   return semanas;

@@ -51,7 +51,9 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
       <div className="prumo-itens">
         {PASSOS_DA_SEMANA.map((passo) => {
           const feito = semana.passosFeitos.includes(passo.numero);
-          const bloqueado = !feito && semana.passosBloqueados.includes(passo.numero);
+          // `bloqueado` é a aparência de cliente; na conta de teste o passo aparece cinza, mas abre (passosBloqueados vazio).
+          const bloqueado = !feito && semana.aparencia.passosBloqueados.includes(passo.numero);
+          const fechadoDeVerdade = !feito && semana.passosBloqueados.includes(passo.numero);
           return (
             <ItemPrumo
               key={passo.numero}
@@ -60,7 +62,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
               atual={passo.numero === passoAtual}
               bloqueado={bloqueado}
               naoIniciado={!bloqueado}
-              href={bloqueado ? undefined : destinoDoPasso(numero, passo.numero)}
+              href={fechadoDeVerdade ? undefined : destinoDoPasso(numero, passo.numero)}
               titulo={`${passo.nome} (${passo.minutos} min)`}
               apoio={feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}
             />
@@ -69,18 +71,18 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
       </div>
 
       <div className="prumo-botoes-linha">
-        {numero < TOTAL_MODULOS_PRUMO && seguinte?.abre && (
+        {numero < TOTAL_MODULOS_PRUMO && seguinte?.abre && !seguinte.aparencia.fechada && (
           <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero + 1)}>
             {T.proximaSemana}
           </Button>
         )}
       </div>
-      {numero < TOTAL_MODULOS_PRUMO && seguinte && !seguinte.abre && (
+      {numero < TOTAL_MODULOS_PRUMO && seguinte && seguinte.aparencia.fechada && (
         <>
-          {seguinte.liberaDepoisDe !== null ? (
-            <p className="text-medium-regular familia-texto-suave">{T.proximaLiberaDepois(numero + 1, seguinte.liberaDepoisDe)}</p>
+          {seguinte.aparencia.liberaDepoisDe !== null ? (
+            <p className="text-medium-regular familia-texto-suave">{T.proximaLiberaDepois(numero + 1, seguinte.aparencia.liberaDepoisDe)}</p>
           ) : (
-            seguinte.data && <p className="text-medium-regular familia-texto-suave">{T.proximaLibera(numero + 1, diaEMes(seguinte.data))}</p>
+            seguinte.aparencia.data && <p className="text-medium-regular familia-texto-suave">{T.proximaLibera(numero + 1, diaEMes(seguinte.aparencia.data))}</p>
           )}
         </>
       )}

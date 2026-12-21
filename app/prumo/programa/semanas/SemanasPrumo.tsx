@@ -23,12 +23,14 @@ function cortarPorPalavra(texto: string, limite: number) {
   return `${base.replace(/[\s,;:.\-]+$/, "")}...`;
 }
 
+// Tudo aqui lê `aparencia`: a conta de teste abre as 8 (`abre`), mas a lista tem a cara de cliente.
 function rotuloDoEstado(semana: SemanaDoPrograma) {
-  if (semana.estado === "concluida") return T.concluida;
-  if (semana.liberaDepoisDe !== null) return T.liberaDepois(semana.liberaDepoisDe);
-  if (!semana.abre && !semana.data && semana.estado !== "futura") return T.emBreve;
-  if (semana.estado === "atual") return T.esteSemana;
-  if (semana.data) return T.liberaEm(diaEMes(semana.data));
+  const { aparencia } = semana;
+  if (aparencia.estado === "concluida") return T.concluida;
+  if (aparencia.liberaDepoisDe !== null) return T.liberaDepois(aparencia.liberaDepoisDe);
+  if (aparencia.fechada && !aparencia.data && aparencia.estado !== "futura") return T.emBreve;
+  if (aparencia.estado === "atual") return T.esteSemana;
+  if (aparencia.data) return T.liberaEm(diaEMes(aparencia.data));
   return T.disponivel;
 }
 
@@ -64,13 +66,13 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               key={semana.numero}
               numero={semana.numero}
               feito={semana.estado === "concluida"}
-              atual={semana.estado === "atual"}
-              bloqueado={!semana.abre}
-              naoIniciado={semana.abre && semana.estado !== "concluida" && semana.passosFeitos.length === 0}
+              atual={semana.aparencia.estado === "atual"}
+              bloqueado={semana.aparencia.fechada}
+              naoIniciado={!semana.aparencia.fechada && semana.estado !== "concluida" && semana.passosFeitos.length === 0}
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
               rotulo={rotuloDoEstado(semana)}
               titulo={modulo?.titulo ?? T.semana(semana.numero)}
-              apoio={semana.estado === "futura" ? T.apoioFutura : descricao ? cortarPorPalavra(descricao, 70) : undefined}
+              apoio={semana.aparencia.estado === "futura" ? T.apoioFutura : descricao ? cortarPorPalavra(descricao, 70) : undefined}
             />
           );
         })}
