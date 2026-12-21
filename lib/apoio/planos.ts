@@ -14,7 +14,8 @@
 // (sem nota), única ou mensal, com valor aberto a partir de R$ 5. Ver docs/apoio-telas.md.
 
 // "familia": compra do programa para familiares (lib/familia/oferta.ts), cobrança única, sem nota.
-export type PublicoApoio = "psicologo" | "medico" | "geral" | "familia";
+// "prumo": compra do Prumo (lib/prumo/compra-servidor.ts, migração 0077), com a mesma régua do Fôlego.
+export type PublicoApoio = "psicologo" | "medico" | "geral" | "familia" | "prumo";
 export type FrequenciaApoio = "unico" | "mensal";
 export type Profissao = "psicologo" | "medico";
 export type PlanoBase = "bronze" | "prata" | "ouro" | "diamante";
@@ -76,6 +77,9 @@ export type PedidoApoio = {
   familiaUserId?: string;
   familiaPlano?: "programa" | "acompanhamento";
   valorSessao?: number | null;
+  // Prumo: a conta que comprou e o plano. valorSessao vale igual, no plano com acompanhamento.
+  prumoUserId?: string;
+  prumoPlano?: "programa" | "acompanhamento";
 };
 
 export type ResultadoPedido = { ok: true; pedido: PedidoApoio } | { ok: false; motivo: string };

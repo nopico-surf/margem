@@ -36,6 +36,8 @@ export async function criarApoio(pedido: PedidoApoio): Promise<string | null> {
       familia_user_id: pedido.familiaUserId ?? null,
       familia_plano: pedido.familiaPlano ?? null,
       valor_sessao: pedido.valorSessao ?? null,
+      // Sem os campos do Prumo, os dois ficam nulos e nada muda para as outras compras.
+      ...(pedido.prumoUserId ? { prumo_user_id: pedido.prumoUserId, prumo_plano: pedido.prumoPlano ?? null } : {}),
     })
     .select("id")
     .single();
@@ -63,9 +65,11 @@ export type ApoioEncontrado = {
   troca: boolean;
   // Compra do programa para familiares: a conta que recebe o acesso quando o Pix cai.
   familia_user_id: string | null;
+  // Compra do Prumo: a conta que recebe o acesso (prumo_acessos) quando o Pix cai.
+  prumo_user_id: string | null;
 };
 
-const COLUNAS_APOIO_ENCONTRADO = "id, frequencia, status, profissional_id, asaas_autorizacao_id, troca, familia_user_id";
+const COLUNAS_APOIO_ENCONTRADO = "id, frequencia, status, profissional_id, asaas_autorizacao_id, troca, familia_user_id, prumo_user_id";
 
 type CampoBusca = "id" | "asaas_cobranca_id" | "asaas_autorizacao_id" | "asaas_assinatura_id";
 

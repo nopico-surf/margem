@@ -17,6 +17,7 @@ import {
   type StatusProfissional,
 } from "@/lib/apoio/registro";
 import { liberarAcessoDaFamilia, retirarAcessoDaFamilia } from "@/lib/familia/compra-servidor";
+import { sincronizarPrumo } from "@/lib/prumo/compra-servidor";
 import { tratarEventoConsulta } from "@/lib/consulta/webhook";
 
 // Recebe os avisos do Asaas e atualiza o status dos apoios e, quando o apoio é de um profissional, o
@@ -254,6 +255,13 @@ export async function POST(request: Request) {
   if (apoio.familia_user_id && !(await sincronizarFamilia(apoio.familia_user_id, mudanca.campos.status))) {
     await removerEvento(eventoId);
     console.error(`[asaas-webhook] ${tipo}: acesso da família não atualizado, o Asaas vai reentregar`);
+    return NextResponse.json({ error: "indisponivel" }, { status: 503 });
+  }
+
+  // Compra do Prumo (P4-T02): a mesma regra e a mesma ordem da família (lib/prumo/compra-servidor.ts).
+  if (apoio.prumo_user_id && !(await sincronizarPrumo(apoio.prumo_user_id, apoio.id, mudanca.campos.status))) {
+    await removerEvento(eventoId);
+    console.error(`[asaas-webhook] ${tipo}: acesso do Prumo não atualizado, o Asaas vai reentregar`);
     return NextResponse.json({ error: "indisponivel" }, { status: 503 });
   }
 

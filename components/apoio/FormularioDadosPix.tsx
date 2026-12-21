@@ -28,12 +28,14 @@ type FormularioDadosPixProps = {
   nota?: string;
   // Conteúdo extra entre os campos e o erro geral (o /pagar põe ali o "Lembrar neste aparelho").
   children?: ReactNode;
+  // Título da tela. Sem ele, "Seus dados para o Pix" (o checkout do Prumo usa "Dados para o Pix").
+  titulo?: string;
 };
 
-export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota, children }: FormularioDadosPixProps) {
+export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota, children, titulo = "Seus dados para o Pix" }: FormularioDadosPixProps) {
   return (
     <ContainerConteudo id={id}>
-      <CardHeader as="h1" title="Seus dados para o Pix" />
+      <CardHeader as="h1" title={titulo} />
       {campos.includes("nome") && (
         <InputText
           id={`${id}-nome`}

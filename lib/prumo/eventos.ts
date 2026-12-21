@@ -17,7 +17,13 @@ type EventosPrumo = {
   prumo_aceite_concluido: { ia: boolean; comunicacoes: boolean };
   prumo_conta_apagada: Record<string, never>;
   prumo_dados_baixados: Record<string, never>;
+  // Checkout (P4-T02): só a etapa e o plano, nunca valor, nome ou CPF.
+  prumo_checkout_etapa: { etapa: EtapaCheckoutPrumo; plano: "programa" | "acompanhamento" };
+  prumo_compra_concluida: { plano: "programa" | "acompanhamento" };
 };
+
+export const ETAPAS_CHECKOUT_PRUMO = ["plano", "valor", "sessao", "resumo", "dados", "pix", "expirado", "confirmado"] as const;
+export type EtapaCheckoutPrumo = (typeof ETAPAS_CHECKOUT_PRUMO)[number];
 
 export type NomeEventoPrumo = keyof EventosPrumo;
 
@@ -40,6 +46,8 @@ const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
   prumo_aceite_concluido: { ia: simOuNao, comunicacoes: simOuNao },
   prumo_conta_apagada: {},
   prumo_dados_baixados: {},
+  prumo_checkout_etapa: { etapa: umDe(...ETAPAS_CHECKOUT_PRUMO), plano: umDe("programa", "acompanhamento") },
+  prumo_compra_concluida: { plano: umDe("programa", "acompanhamento") },
 };
 
 // Fora da lista (nome, propriedade ou valor), nada é enviado e a função devolve false.
