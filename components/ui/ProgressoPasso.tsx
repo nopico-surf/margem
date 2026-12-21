@@ -5,7 +5,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 // barra embaixo. `contexto` vem antes, ex.: "Semana 1 · Passo 2 de 5". `texto` troca a frase inteira
 // ("Semana 3 de 8", "Pergunta 2 de 12"), `valor` deixa a barra andar em fração (semana com passos feitos) e
 // `acao` põe um botão à direita do texto (o "Passos" do módulo).
-type ProgressoPassoProps = {
+export type ProgressoPassoProps = {
   atual: number;
   total: number;
   contexto?: string;

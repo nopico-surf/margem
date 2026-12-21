@@ -1,13 +1,14 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
-import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
-import { lerModulo } from "@/lib/prumo/conteudo";
+import { conferirSemanaDoPasso } from "@/lib/prumo/ferramentas-servidor";
 import { PASSOS_DA_SEMANA, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 
 // Passos de cada semana do programa do Prumo (redesenho do painel, etapa 1). Só tabela prumo_passos.
 // POST { modulo, passo, feito }: marca (feito true) ou desmarca (feito false) um dos 4 passos da semana.
-// A regra de liberação é a do módulo: sem ser conta de teste, o módulo precisa estar publicado e ter chegado.
-// Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil" ou "modulo_nao_chegou"; 400 corpo inválido.
+// A regra de liberação é a da semana (liberacaoDaSemana, lib/prumo/painel.ts): sem ser conta de teste, o módulo precisa
+// estar publicado e ter chegado, a semana anterior com os 4 passos feitos e, para marcar o passo P, o P-1 feito.
+// Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil", "modulo_nao_chegou", "semana_anterior_pendente"
+// ou "passo_anterior_pendente"; 404 "modulo_invalido"; 400 corpo inválido.
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
 
@@ -33,25 +34,16 @@ export async function POST(request: Request) {
   const acesso = await acessoAoPrograma(supabase, user);
   if (!acesso.ok) return Response.json({ error: acesso.erro }, { status: 403, ...semCache });
 
-  const [perfil, progresso] = await Promise.all([
-    supabase.from("prumo_perfis").select("consentimento_dados_em").eq("user_id", user.id).maybeSingle(),
-    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
-  ]);
-  if (perfil.error || progresso.error) {
-    console.error("[prumo] passos: ler perfil ou progresso falhou:", perfil.error?.message ?? progresso.error?.message);
+  const perfil = await supabase.from("prumo_perfis").select("consentimento_dados_em").eq("user_id", user.id).maybeSingle();
+  if (perfil.error) {
+    console.error("[prumo] passos: ler perfil falhou:", perfil.error.message);
     return Response.json({ error: "falha_ao_ler" }, { status: 500, ...semCache });
   }
   if (!perfil.data?.consentimento_dados_em) return Response.json({ error: "sem_perfil" }, { status: 403, ...semCache });
 
-  if (!acesso.testador) {
-    const conteudo = await lerModulo(modulo);
-    if (!conteudo?.publicado) return Response.json({ error: "modulo_invalido" }, { status: 404, ...semCache });
-    const primeiro = (progresso.data ?? []).find((linha) => Number(linha.modulo) === 1)?.concluido_em as string | null | undefined;
-    if (!moduloChegou(modulo, primeiro ?? null)) {
-      const chegaEm = dataDoModulo(modulo, primeiro ?? null)?.toISOString() ?? null;
-      return Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403, ...semCache });
-    }
-  }
+  // Desmarcar não exige o passo anterior; marcar exige.
+  const recusa = await conferirSemanaDoPasso(supabase, user.id, acesso.testador, modulo, corpo.feito ? passo : undefined);
+  if (recusa) return recusa;
 
   // A primeira data de conclusão é a que vale: marcar de novo não troca a data.
   const resultado = corpo.feito

@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
 import {
   MAXIMO_CONTATOS,
@@ -114,12 +113,8 @@ export function EditarPlanoVontade({
     setTela({ tipo: "campo", campo });
   }
 
-  const voltar = (aoClicar: () => void, rotulo: string) => (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label={rotulo} onClick={aoClicar}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
+  const voltar = (aoClicar: () => void, rotulo: string, progresso?: { atual: number; total: number }) => (
+    <TopoComProgresso onVoltar={aoClicar} rotuloVoltar={rotulo} {...progresso} />
   );
 
   // ===== Um passo, sozinho na tela =====
@@ -135,9 +130,8 @@ export function EditarPlanoVontade({
     };
     return (
       <section className="familia-pergunta prumo-fluxo">
-        {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano)}
+        {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano, { atual: numero, total })}
         <header className="familia-titulo">
-          <ProgressoPasso atual={numero} total={total} />
           <h1 className="header-large">{T.passoPergunta}</h1>
           <p className="text-medium-regular familia-texto-suave">{T.passoDica}</p>
         </header>
@@ -241,7 +235,7 @@ export function EditarPlanoVontade({
       </header>
 
       {aviso && (
-        <p className="prumo-aviso label-medium-medium" role="status">
+        <p className="prumo-aviso-salvo label-medium-medium" role="status">
           {aviso}
         </p>
       )}

@@ -37,7 +37,13 @@
 .apoio-sel-marca { flex: none; min-width: var(--spacing-24); text-align: center; font-weight: 700; color: var(--colors-brand-primary-800); }
 
 /* Gosta: contador e chips escolhidos */
-.apoio-contador { position: sticky; top: 0; z-index: var(--z-index-base); padding: var(--spacing-6) 0 var(--spacing-8); background: var(--colors-neutral-0); }
+.apoio-contador { position: sticky; top: 0; z-index: var(--z-index-base); display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-6) 0 var(--spacing-8); background: var(--colors-neutral-50); }
+.apoio-contador > p { margin: 0; }
+
+/* Gosta: botão de salvar fixo no rodapé, acima da barra de abas. */
+.apoio-com-rodape { padding-bottom: var(--spacing-64); }
+.apoio-rodape-fixo { position: fixed; inset: auto 0 calc(var(--spacing-64) + env(safe-area-inset-bottom)); z-index: var(--z-index-panel); padding: var(--spacing-12) var(--pagina-padding-lateral); background: var(--colors-neutral-50); border-top: var(--border-width-thin) solid var(--colors-alpha-8); }
+.apoio-rodape-fixo > * { max-width: var(--layout-content-max-width-page); margin: 0 auto; }
 
 /* Configurações: grupos e ação isolada no fim */
 .apoio-grupo { display: flex; flex-direction: column; gap: var(--spacing-8); }

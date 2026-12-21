@@ -10,15 +10,15 @@ import type { ModuloDoPainelPrumo } from "../PainelPrumo";
 import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../useDadosDoPrograma";
 
 // Programa: a lista das 8 semanas (redesenho do painel, etapa 1). O rótulo de estado fica acima do título. Três
-// estados: concluída (reabre), atual (destacada) e futura (título e data). Conta de teste abre as 8, e as que
-// ainda não foram publicadas levam a etiqueta "Rascunho".
+// estados: concluída (reabre), atual (destacada) e futura (título e data). Semana que chegou mas espera a anterior
+// terminar fica cinza, com "Libera depois da semana N". Conta de teste abre as 8.
 
 function rotuloDoEstado(semana: SemanaDoPrograma) {
   if (semana.estado === "concluida") return T.concluida;
+  if (semana.liberaDepoisDe !== null) return T.liberaDepois(semana.liberaDepoisDe);
   if (!semana.abre && !semana.data && semana.estado !== "futura") return T.emBreve;
   if (semana.estado === "atual") return T.esteSemana;
   if (semana.data) return T.liberaEm(diaEMes(semana.data));
-  if (semana.estado === "futura") return T.liberaDepois(1);
   return T.disponivel;
 }
 
@@ -53,12 +53,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               bloqueado={!semana.abre}
               naoIniciado={semana.abre && semana.estado !== "concluida" && semana.passosFeitos.length === 0}
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
-              rotulo={
-                <>
-                  {rotuloDoEstado(semana)}
-                  {semana.rascunho && <span className="prumo-rascunho">{T.rascunho}</span>}
-                </>
-              }
+              rotulo={rotuloDoEstado(semana)}
               titulo={modulo?.titulo ?? T.semana(semana.numero)}
               apoio={semana.estado === "futura" ? T.apoioFutura : descricao ? `${descricao.slice(0, 70)}...` : undefined}
             />

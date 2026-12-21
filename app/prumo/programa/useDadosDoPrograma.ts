@@ -74,7 +74,14 @@ export async function gravarPasso(modulo: number, passo: number, feito: boolean)
 // Diário e check-in abrem pelo passo da semana com ?semana=N no endereço. Ao concluir a ação, a tela marca o
 // passo na conta. Sem ?semana (aberto por outro caminho), não marca nada. Falhar ao marcar não atrapalha a tela.
 export async function marcarPassoDaSemanaNaUrl(passo: number) {
-  const semana = Number(new URLSearchParams(window.location.search).get("semana"));
-  if (!Number.isInteger(semana) || semana < 1) return;
+  const semana = semanaDaUrl();
+  if (semana === null) return;
   await gravarPasso(semana, passo, true).catch(() => false);
+}
+
+// A semana do endereço (?semana=N), ou null quando a tela foi aberta fora de um passo. O servidor confere a trava
+// do passo com ela (diário e check-in), então ela também segue nas leituras e nas gravações.
+export function semanaDaUrl() {
+  const semana = Number(new URLSearchParams(window.location.search).get("semana"));
+  return Number.isInteger(semana) && semana >= 1 ? semana : null;
 }

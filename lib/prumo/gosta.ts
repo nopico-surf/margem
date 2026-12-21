@@ -14,6 +14,7 @@ export const TEXTOS_GOSTA_PRUMO = {
   salvar: "Salvar minha lista",
   contador: (n: number) => `${n} de 2`,
   verMais: "Ver mais grupos de ideias",
+  jaEscolheu2: "Você já escolheu 2. Para trocar, toque numa das escolhidas para tirar.",
 };
 
 export const GRUPOS_DE_IDEIAS_PRUMO: Array<{ id: BuscaId; rotulo: string; ideias: string[] }> = [

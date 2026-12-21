@@ -16,7 +16,7 @@ registerHooks({
   },
 });
 
-const { semanasDoPrograma, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, ferramentasIniciadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
+const { semanasDoPrograma, liberacaoDaSemana, passoLiberado, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, ferramentasIniciadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
 const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "sessao", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
@@ -204,23 +204,53 @@ test("semanasDoPrograma: sem nada concluído, a 1 é a atual e as outras ainda n
   assert.equal(semanas[1].abre, false);
 });
 
-test("semanasDoPrograma: concluída reabre, a seguinte chega 7 dias depois e a 3 tem a data certa", () => {
+test("semanasDoPrograma: com os 4 passos feitos a semana reabre, a seguinte chega 7 dias depois e a 3 tem a data certa", () => {
   const concluido = new Date("2026-12-01T12:00:00Z").toISOString();
   const agora = new Date(concluido).getTime() + 8 * DIA;
-  const semanas = semanasDoPrograma(PUBLICADOS, { 1: concluido }, {}, false, agora);
+  const semanas = semanasDoPrograma(PUBLICADOS, { 1: concluido }, { 1: [2, 3, 4] }, false, agora);
   assert.equal(semanas[0].estado, "concluida");
   assert.equal(semanas[0].abre, true);
-  assert.deepEqual(semanas[0].passosFeitos, [1]);
+  assert.deepEqual(semanas[0].passosFeitos, [1, 2, 3, 4]);
   assert.equal(semanas[1].estado, "atual");
+  assert.equal(semanas[1].abre, true);
   assert.equal(semanas[2].estado, "futura");
   assert.equal(semanas[2].data, new Date(new Date(concluido).getTime() + 14 * DIA).toISOString());
   assert.equal(semanas[2].abre, false);
+  assert.equal(semanas[2].liberaDepoisDe, 2);
 });
 
-test("semanasDoPrograma: testador abre as 8 e marca como rascunho só as não publicadas", () => {
+test("semanasDoPrograma: a semana 2 chegou pela data, mas espera a 1 terminar os 4 passos", () => {
+  const concluido = new Date("2026-12-01T12:00:00Z").toISOString();
+  const agora = new Date(concluido).getTime() + 8 * DIA;
+  const semanas = semanasDoPrograma(PUBLICADOS, { 1: concluido }, { 1: [2] }, false, agora);
+  assert.equal(semanas[0].estado, "atual");
+  assert.equal(semanas[1].estado, "disponivel");
+  assert.equal(semanas[1].abre, false);
+  assert.equal(semanas[1].liberaDepoisDe, 1);
+  assert.deepEqual(semanas[0].passosBloqueados, [4]);
+});
+
+test("liberacaoDaSemana: a mesma regra para a tela e o servidor, com a sequência antes da data e da publicação", () => {
+  const concluido = new Date("2026-12-01T12:00:00Z").toISOString();
+  const agora = new Date(concluido).getTime() + 8 * DIA;
+  assert.deepEqual(liberacaoDaSemana(2, true, { 1: concluido }, { 1: [2, 3, 4] }, false, agora), { abre: true, motivo: null });
+  assert.equal(liberacaoDaSemana(2, true, { 1: concluido }, { 1: [2, 3] }, false, agora).motivo, "sequencia");
+  assert.equal(liberacaoDaSemana(2, true, { 1: concluido }, { 1: [2, 3, 4] }, false, agora - 7 * DIA).motivo, "data");
+  assert.equal(liberacaoDaSemana(2, false, { 1: concluido }, { 1: [2, 3, 4] }, false, agora).motivo, "nao_publicada");
+  assert.equal(liberacaoDaSemana(2, undefined, { 1: concluido }, { 1: [2, 3, 4] }, false, agora).abre, true);
+  assert.equal(liberacaoDaSemana(5, false, {}, {}, true, agora).abre, true);
+});
+
+test("passoLiberado: o passo P só abre com o P-1 feito", () => {
+  assert.equal(passoLiberado([], 1), true);
+  assert.equal(passoLiberado([1], 2), true);
+  assert.equal(passoLiberado([1], 3), false);
+  assert.equal(passoLiberado([1, 2, 3], 4), true);
+});
+
+test("semanasDoPrograma: testador abre as 8 e nenhum passo fica bloqueado", () => {
   const semanas = semanasDoPrograma(PUBLICADOS, {}, {}, true);
-  assert.ok(semanas.every((semana) => semana.abre));
-  assert.deepEqual(semanas.map((semana) => semana.rascunho), [false, false, true, true, true, true, true, true]);
+  assert.ok(semanas.every((semana) => semana.abre && semana.passosBloqueados.length === 0 && semana.liberaDepoisDe === null));
   assert.equal(semanas[0].estado, "atual");
   assert.equal(semanas[4].estado, "disponivel");
 });

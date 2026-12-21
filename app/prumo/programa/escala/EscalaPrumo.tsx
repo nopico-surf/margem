@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { Accordion } from "@/components/ui/Accordion";
@@ -15,7 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
 import {
   AREA_OPCIONAL,
@@ -233,17 +232,12 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     const nota = notas[atual.id];
     return (
       <section className="familia-pergunta">
-        <div className="familia-pergunta-topo">
-          <button
-            className="familia-voltar"
-            type="button"
-            aria-label="Voltar para a área anterior"
-            onClick={() => (podeVoltar ? voltar() : trocar({ tela: "intro" }))}
-          >
-            <GlifoArrowBack size={24} />
-          </button>
-          <ProgressoPasso atual={indice + 1} total={AREAS.length} />
-        </div>
+        <TopoComProgresso
+          onVoltar={() => (podeVoltar ? voltar() : trocar({ tela: "intro" }))}
+          rotuloVoltar="Voltar para a área anterior"
+          atual={indice + 1}
+          total={AREAS.length}
+        />
 
         <header className="familia-titulo">
           <h1 className="header-large">{atual.nome}</h1>
@@ -372,24 +366,19 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     };
     return (
       <section className="familia-pergunta">
-        <div className="familia-pergunta-topo">
-          <button
-            className="familia-voltar"
-            type="button"
-            aria-label={passo === 0 ? "Voltar para o resultado" : "Voltar para a etapa anterior"}
-            onClick={() => {
-              if (editando) {
-                setEditando(false);
-                trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
-              } else if (podeVoltar) voltar();
-              else if (passo > 0) trocar({ tela: "meta", passo: passo - 1 });
-              else irPara({ tela: "resultado" });
-            }}
-          >
-            <GlifoArrowBack size={24} />
-          </button>
-          <ProgressoPasso atual={passo + 1} total={TOTAL_PASSOS_META} />
-        </div>
+        <TopoComProgresso
+          onVoltar={() => {
+            if (editando) {
+              setEditando(false);
+              trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
+            } else if (podeVoltar) voltar();
+            else if (passo > 0) trocar({ tela: "meta", passo: passo - 1 });
+            else irPara({ tela: "resultado" });
+          }}
+          rotuloVoltar={passo === 0 ? "Voltar para o resultado" : "Voltar para a etapa anterior"}
+          atual={passo + 1}
+          total={TOTAL_PASSOS_META}
+        />
 
         {passo === 0 && (
           <>

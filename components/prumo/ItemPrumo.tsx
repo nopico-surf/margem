@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/Badge";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 
 // Linha clicável do programa do Prumo, como o `.item` do protótipo (docs/prumo/prototipo-painel.html): bolinha
 // numerada (✓ quando feito), rótulo pequeno acima do título, título, apoio e um texto à direita ("Editar", "›").
-// `naoIniciado` põe o selo amarelo "Não iniciado" no lugar do texto da direita (21/12/2026).
+// `naoIniciado` escreve "Não iniciado" abaixo do título e do apoio, em texto simples (21/12/2026).
 // Estados: `feito` (bolinha cheia), `atual` (borda destacada) e `bloqueado` (cinza, sem clique).
 type ItemPrumoProps = {
   titulo: ReactNode;
@@ -29,14 +28,9 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, feito, atual, 
         {rotulo && <span className="label-small-medium familia-texto-suave">{rotulo}</span>}
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
+        {naoIniciado && !feito && <span className="text-small-regular familia-texto-suave">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
       </span>
-      {naoIniciado && !feito ? (
-        <span className="prumo-item-aside label-small-medium">
-          <Badge color="warning">{TEXTOS_PAINEL_PRUMO.naoIniciado}</Badge>
-        </span>
-      ) : (
-        aside && <span className="prumo-item-aside label-small-medium">{aside}</span>
-      )}
+      {aside && <span className="prumo-item-aside label-small-medium">{aside}</span>}
     </>
   );
   const dados = { className: "prumo-item", "data-feito": feito ? "true" : undefined, "data-atual": atual ? "true" : undefined, "data-bloqueado": bloqueado ? "true" : undefined };

@@ -6,7 +6,7 @@ import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { focarCampo, TEXTO_CAMPOS_CHEIOS, TEXTO_SUGESTOES } from "@/lib/familia/campo";
+import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
 import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -89,7 +89,7 @@ export function GostaPrumo() {
   );
 
   return (
-    <section className="familia-pergunta">
+    <section className="familia-pergunta apoio-com-rodape">
       {/* Não usa VoltarPrumo: aqui o voltar é history.back (a tela abre dos módulos 2 e 7 e do painel). */}
       <div className="familia-pergunta-topo">
         <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
@@ -106,9 +106,10 @@ export function GostaPrumo() {
       </div>
 
       <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
-      <p className="apoio-contador label-medium-medium" role="status">
-        {T.contador(preenchidos)}
-      </p>
+      <div className="apoio-contador" role="status">
+        <p className="label-medium-medium">{T.contador(preenchidos)}</p>
+        {tocouComTudoCheio && preenchidos === 2 && <p className="text-medium-regular familia-texto-suave">{T.jaEscolheu2}</p>}
+      </div>
       {GRUPOS_DE_IDEIAS_PRUMO.slice(0, verTodos ? undefined : 2).map(grupo)}
       {!verTodos && (
         <Button variante="secondary" tamanho="small" onClick={() => setVerTodos(true)}>
@@ -119,13 +120,14 @@ export function GostaPrumo() {
       <div className="escala-meta-grupo">
         <InputText id="gosta-1" rotulo={T.campoRotulo} descricao={T.campoDica} value={itens[0]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([valor, itens[1]])} />
         <InputText id="gosta-2" rotulo={T.campoRotulo} value={itens[1]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([itens[0], valor])} />
-        {tocouComTudoCheio && preenchidos === 2 && <p className="text-medium-regular familia-texto-suave">{TEXTO_CAMPOS_CHEIOS}</p>}
         {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
       </div>
 
-      <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
-        {T.salvar}
-      </Button>
+      <div className="apoio-rodape-fixo">
+        <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
+          {T.salvar}
+        </Button>
+      </div>
     </section>
   );
 }

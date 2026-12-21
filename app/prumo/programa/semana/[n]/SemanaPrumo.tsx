@@ -6,7 +6,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { Button } from "@/components/ui/Button";
-import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
 import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../../useDadosDoPrograma";
 
@@ -27,6 +27,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
 
   const modulo = modulos.find((item) => item.numero === numero);
   const seguinte = semanas.find((item) => item.numero === numero + 1);
+  const passoAtual = proximoPasso(semana.passosFeitos);
 
   return (
     <section className="familia-pergunta">
@@ -45,34 +46,38 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
       <div className="prumo-itens">
         {PASSOS_DA_SEMANA.map((passo) => {
           const feito = semana.passosFeitos.includes(passo.numero);
+          const bloqueado = !feito && semana.passosBloqueados.includes(passo.numero);
           return (
             <ItemPrumo
               key={passo.numero}
               numero={passo.numero}
               feito={feito}
-              naoIniciado
-              href={destinoDoPasso(numero, passo.numero)}
+              atual={passo.numero === passoAtual}
+              bloqueado={bloqueado}
+              naoIniciado={!bloqueado}
+              href={bloqueado ? undefined : destinoDoPasso(numero, passo.numero)}
               titulo={`${passo.nome} (${passo.minutos} min)`}
-              apoio={feito ? T.passoFeito : undefined}
+              apoio={feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}
             />
           );
         })}
       </div>
 
       <div className="prumo-botoes-linha">
-        {numero > 1 && (
-          <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero - 1)}>
-            {T.semanaAnterior}
-          </Button>
-        )}
         {numero < TOTAL_MODULOS_PRUMO && seguinte?.abre && (
           <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero + 1)}>
             {T.proximaSemana}
           </Button>
         )}
       </div>
-      {numero < TOTAL_MODULOS_PRUMO && seguinte && !seguinte.abre && seguinte.data && (
-        <p className="text-medium-regular familia-texto-suave">{T.proximaLibera(numero + 1, diaEMes(seguinte.data))}</p>
+      {numero < TOTAL_MODULOS_PRUMO && seguinte && !seguinte.abre && (
+        <>
+          {seguinte.liberaDepoisDe !== null ? (
+            <p className="text-medium-regular familia-texto-suave">{T.proximaLiberaDepois(numero + 1, seguinte.liberaDepoisDe)}</p>
+          ) : (
+            seguinte.data && <p className="text-medium-regular familia-texto-suave">{T.proximaLibera(numero + 1, diaEMes(seguinte.data))}</p>
+          )}
+        </>
       )}
     </section>
   );

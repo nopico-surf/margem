@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { dataLocal } from "@/lib/familia/escala";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -38,7 +37,7 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
-import { marcarPassoDaSemanaNaUrl } from "../useDadosDoPrograma";
+import { marcarPassoDaSemanaNaUrl, semanaDaUrl } from "../useDadosDoPrograma";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
 // Check-in semanal do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T14), no esqueleto do CheckinCliente do Fôlego: um
@@ -81,7 +80,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     if (recarregarSemGtm()) return;
     let ativo = true;
     (async () => {
-      const resposta = await abrirFerramenta(router, "/prumo/programa/checkin", `${ROTA}?hoje=${dataLocal()}`);
+      const resposta = await abrirFerramenta(router, "/prumo/programa/checkin", `${ROTA}?hoje=${dataLocal()}${semanaDaUrl() ? `&semana=${semanaDaUrl()}` : ""}`);
       if (!resposta) return;
       const dados = (await resposta.json()) as Lido;
       if (ativo) setLido(dados);
@@ -131,7 +130,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
       corpo_reagiu: corpo,
       passou_mal: passouMal,
     };
-    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ checkin }) }).catch(() => null);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ checkin, semana: semanaDaUrl() }) }).catch(() => null);
     setSalvando(false);
     if (!resposta?.ok) return;
     trackPrumo("prumo_checkin_concluido");
@@ -139,14 +138,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     setPasso("devolutiva");
   }
 
-  const topo = (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
-  );
-  const progresso = <ProgressoPasso atual={indice + 1} total={ordem.length} />;
+  const topo = <TopoComProgresso onVoltar={voltar} rotuloVoltar="Voltar" atual={indice + 1} total={ordem.length} />;
   const escolhas = <V extends string | number>(opcoes: ReadonlyArray<{ id: V; rotulo: string }>, valor: V | null, aoEscolher: (id: V) => void, rotulo: string, direcao?: string) => (
     <>
       <div className="familia-chips escala-chips" role="radiogroup" aria-label={rotulo}>
@@ -183,7 +175,6 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     return (
       <section className="familia-pergunta">
         {topo}
-        {progresso}
         {frases.map((frase) => (
           <div key={frase.sinal} className={frase.sinal === "autolesao" ? "familia-cartao familia-cartao-alerta" : "familia-cartao"}>
             <p className="text-large">
@@ -312,7 +303,6 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   return (
     <section className="familia-pergunta">
       {topo}
-      {progresso}
       <header className="familia-titulo">
         <h1 className="header-large">{titulo}</h1>
       </header>

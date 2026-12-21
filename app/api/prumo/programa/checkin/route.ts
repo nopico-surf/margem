@@ -11,10 +11,12 @@ import {
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
-import { conferirFerramenta } from "@/lib/prumo/ferramentas-servidor";
+import { conferirFerramenta, conferirPassoDoPedido } from "@/lib/prumo/ferramentas-servidor";
 
 // Check-in semanal do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T14), em prumo_checkins. Fora da trava semanal:
 // confere acesso e aceite. Nada daqui vai para a IA nem para o Mixpanel.
+// Com semana (?semana=N no GET, "semana" no corpo do POST), vale a trava do passo 4 da semana (conferirPassoDoPedido):
+// 403 "semana_anterior_pendente", "passo_anterior_pendente" ou "modulo_nao_chegou", sem gravar nada.
 // GET ?hoje=AAAA-MM-DD: os passos que a pessoa recebe (5b e 5c), o diário dos 7 dias (passo 1), o combinado que
 // vale (passo 3 e "acima do combinado") e, do check-in anterior, se ficou acima do combinado e se passou mal
 // (as regras de "duas semanas seguidas").
@@ -39,9 +41,13 @@ async function lerCombinados(supabase: Supabase, userId: string) {
 export async function GET(request: Request) {
   const conferido = await conferirFerramenta(request);
   if ("erro" in conferido) return conferido.erro;
-  const { user, supabase, perfil } = conferido;
-  const hoje = new URL(request.url).searchParams.get("hoje");
+  const { user, supabase, perfil, testador } = conferido;
+  const parametros = new URL(request.url).searchParams;
+  const hoje = parametros.get("hoje");
   if (!dataValida(hoje)) return Response.json({ error: "data_invalida" }, { status: 400 });
+  // Aberto pelo passo 4 de uma semana (?semana=N): a semana e o passo anterior precisam estar liberados.
+  const recusa = await conferirPassoDoPedido(supabase, user.id, testador, parametros.get("semana"), 4);
+  if (recusa) return recusa;
 
   const semana = diasDaSemanaDoCheckin(hoje);
   const [diario, anterior, combinados] = await Promise.all([
@@ -78,8 +84,10 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const conferido = await conferirFerramenta(request);
   if ("erro" in conferido) return conferido.erro;
-  const { user, supabase, perfil } = conferido;
-  const corpo = (await request.json().catch(() => null)) as { checkin?: unknown } | null;
+  const { user, supabase, perfil, testador } = conferido;
+  const corpo = (await request.json().catch(() => null)) as { checkin?: unknown; semana?: unknown } | null;
+  const recusa = await conferirPassoDoPedido(supabase, user.id, testador, corpo?.semana, 4);
+  if (recusa) return recusa;
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
   const familias = familiasDasRespostas(respostas);
   const checkin = sanitizarCheckinPrumo(corpo?.checkin, passosDoCheckin(familias, respostas));

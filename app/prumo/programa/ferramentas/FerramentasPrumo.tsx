@@ -45,7 +45,8 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
     titulo: "Apoio",
     itens: [
       { rotulo: "Pessoas do meu apoio", apoio: "Quem sabe e como falar com essa pessoa", href: `${PRO}/rede`, chave: "rede" },
-      { rotulo: "Ver psicólogo parceiro", apoio: "Sessão paga, com nota", href: "/profissionais" },
+      { rotulo: "Ver psicólogo parceiro", apoio: "Uma conversa para você, no seu ritmo", href: "/profissionais" },
+      { rotulo: "Ver psiquiatra parceiro", apoio: "Para conversar sobre medicação e o que o corpo sente", href: "/profissionais/psiquiatras" },
       { rotulo: "Configurações", apoio: "Contato, dados e consentimentos", href: HREFS_PAINEL_PRUMO.configuracoes },
     ],
   },
@@ -62,6 +63,9 @@ export function FerramentasPrumo() {
         <h1 className="header-large">Ferramentas</h1>
         <p className="text-medium-regular familia-texto-suave">Tudo o que você montou, num lugar só.</p>
       </header>
+      <div className="prumo-itens">
+        <ItemPrumo href={HREFS_PAINEL_PRUMO.ajudaAgora} titulo="Precisa de ajuda agora" aside="›" />
+      </div>
       {GRUPOS.map((grupo) => (
         <div key={grupo.titulo} className="familia-pergunta">
           <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{grupo.titulo}</h3>

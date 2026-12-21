@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EscalaNota } from "@/components/familia/EscalaNota";
 import { alternarDiaFeito, TEXTOS_ESCALA, TEXTOS_META } from "@/lib/familia/escala";
@@ -31,4 +32,9 @@ export function EscalaNotaGaleria() {
       <EscalaNota minimo={0} maximo={10} valor={confianca} onEscolher={setConfianca} rotulo={TEXTOS_META.confiancaPergunta} />
     </>
   );
+}
+
+// Topo de tela com passos do Prumo: a seta de voltar na mesma linha da barra de progresso.
+export function TopoComProgressoGaleria() {
+  return <TopoComProgresso onVoltar={() => undefined} rotuloVoltar="Voltar" atual={2} total={5} contexto="Semana 1" />;
 }

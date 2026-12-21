@@ -120,18 +120,58 @@ export type EstadoDaSemana = "concluida" | "atual" | "disponivel" | "futura";
 export type SemanaDoPrograma = {
   numero: number;
   estado: EstadoDaSemana;
-  // Dá para abrir: o módulo chegou e está publicado (ou a conta é de teste).
+  // Dá para abrir: o módulo chegou, está publicado (ou a conta é de teste) e a semana anterior está com os 4
+  // passos feitos (regra única: liberacaoDaSemana, a mesma do servidor).
   abre: boolean;
-  // Conta de teste vendo um módulo ainda não publicado.
-  rascunho: boolean;
   // Quando a semana libera (só para a futura, e só depois de o módulo 1 estar concluído).
   data: string | null;
+  // Semana que precisa terminar antes desta (sequência, ou módulo 1 ainda não concluído); senão null.
+  liberaDepoisDe: number | null;
   // Passos feitos (1 a 4). O passo 1 vale também quando o módulo foi concluído.
   passosFeitos: number[];
+  // Passos que ainda não abrem porque o anterior não foi feito (vazio para a conta de teste).
+  passosBloqueados: number[];
 };
 
 // Passos de cada módulo, como a API devolve: número do módulo para a lista de passos feitos.
 export type PassosFeitos = Record<number, number[] | undefined>;
+
+// Passos feitos da semana, de 1 a 4, em ordem. O passo 1 vale também quando o módulo foi concluído.
+export function passosFeitosDaSemana(numero: number, concluidos: Concluidos, passos: PassosFeitos): number[] {
+  const feitos = new Set(passos[numero] ?? []);
+  if (concluidos[numero]) feitos.add(1);
+  return [...feitos].filter((passo) => passo >= 1 && passo <= PASSOS_DA_SEMANA.length).sort((a, b) => a - b);
+}
+
+export function semanaCompleta(feitos: number[]) {
+  return PASSOS_DA_SEMANA.every((passo) => feitos.includes(passo.numero));
+}
+
+// O passo P só abre com o P-1 feito. O 1 sempre abre.
+export function passoLiberado(feitos: number[], passo: number) {
+  return passo <= 1 || feitos.includes(passo - 1);
+}
+
+export type MotivoDaSemanaFechada = "data" | "nao_publicada" | "sequencia";
+
+// Única regra de liberação da semana, para a tela e para o servidor. A conta de teste abre todas. As demais precisam
+// de: o módulo ter chegado (data), estar publicado e, da semana 2 em diante, a semana anterior estar com os 4
+// passos feitos. `publicado` indefinido não confere a publicação (ferramentas dos módulos).
+export function liberacaoDaSemana(
+  numero: number,
+  publicado: boolean | undefined,
+  concluidos: Concluidos,
+  passos: PassosFeitos,
+  testador: boolean,
+  agora = Date.now(),
+): { abre: boolean; motivo: MotivoDaSemanaFechada | null } {
+  if (testador) return { abre: true, motivo: null };
+  // A sequência vem primeiro: quem ainda não terminou a semana anterior espera por ela, com ou sem data.
+  if (numero > 1 && !semanaCompleta(passosFeitosDaSemana(numero - 1, concluidos, passos))) return { abre: false, motivo: "sequencia" };
+  if (!chegou(numero, concluidos, false, agora)) return { abre: false, motivo: "data" };
+  if (publicado === false) return { abre: false, motivo: "nao_publicada" };
+  return { abre: true, motivo: null };
+}
 
 export function semanasDoPrograma(
   publicados: Record<number, boolean>,
@@ -140,24 +180,26 @@ export function semanasDoPrograma(
   testador: boolean,
   agora = Date.now(),
 ): SemanaDoPrograma[] {
-  const vez = moduloDaSemana(concluidos, testador, agora);
   const semanas: SemanaDoPrograma[] = [];
+  // A semana de hoje é a primeira sem os 4 passos feitos.
+  let vez: number | null = null;
+  for (let numero = 1; numero <= TOTAL_MODULOS_PRUMO && vez === null; numero++) {
+    if (!semanaCompleta(passosFeitosDaSemana(numero, concluidos, passos))) vez = numero;
+  }
   for (let numero = 1; numero <= TOTAL_MODULOS_PRUMO; numero++) {
-    const concluida = Boolean(concluidos[numero]);
+    const feitos = passosFeitosDaSemana(numero, concluidos, passos);
     const chegouAgora = chegou(numero, concluidos, testador, agora);
-    const publicado = publicados[numero] === true;
-    const atual = vez.tipo === "ler" && vez.numero === numero;
-    const estado: EstadoDaSemana = concluida ? "concluida" : atual ? "atual" : chegouAgora ? "disponivel" : "futura";
+    const { abre, motivo } = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, testador, agora);
+    const estado: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouAgora ? "futura" : vez === numero ? "atual" : "disponivel";
     const data = estado === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
-    const feitos = new Set(passos[numero] ?? []);
-    if (concluida) feitos.add(1);
     semanas.push({
       numero,
       estado,
-      abre: chegouAgora && (publicado || testador),
-      rascunho: testador && !publicado,
+      abre,
       data: data ? data.toISOString() : null,
-      passosFeitos: [...feitos].filter((passo) => passo >= 1 && passo <= PASSOS_DA_SEMANA.length).sort((a, b) => a - b),
+      liberaDepoisDe: motivo === "sequencia" ? numero - 1 : null,
+      passosFeitos: feitos,
+      passosBloqueados: testador ? [] : PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero)).map((passo) => passo.numero),
     });
   }
   return semanas;
@@ -220,8 +262,11 @@ export const FERRAMENTAS_PRUMO = [
   { id: "rede", modulo: 7, rotulo: "Ver minha rede de apoio", href: "/prumo/programa/rede" },
 ] as const;
 
-export function ferramentasLiberadas(concluidos: Concluidos, testador: boolean, agora = Date.now()) {
-  return FERRAMENTAS_PRUMO.filter((ferramenta) => chegou(ferramenta.modulo, concluidos, testador, agora));
+// Com `passos`, vale também a sequência (a semana anterior com os 4 passos feitos), como no servidor.
+export function ferramentasLiberadas(concluidos: Concluidos, testador: boolean, agora = Date.now(), passos?: PassosFeitos) {
+  return FERRAMENTAS_PRUMO.filter((ferramenta) =>
+    passos ? liberacaoDaSemana(ferramenta.modulo, undefined, concluidos, passos, testador, agora).abre : chegou(ferramenta.modulo, concluidos, testador, agora),
+  );
 }
 
 // "22 de dezembro", no horário de Brasília (o {dia de mês} da fila).
@@ -297,12 +342,12 @@ export const TEXTOS_PAINEL_PRUMO = {
   emBreve: "Em breve",
   liberaEm: (data: string) => `Libera em ${data}`,
   liberaDepois: (numero: number) => `Libera depois da semana ${numero}`,
-  rascunho: "Rascunho",
+  passoBloqueado: "Libera depois do passo anterior",
   passosDaSemana: "Passos da semana",
   passoFeito: "Feito. Dá para rever.",
-  semanaAnterior: "Semana anterior",
   proximaSemana: "Próxima semana",
   proximaLibera: (numero: number, data: string) => `A semana ${numero} libera em ${data}.`,
+  proximaLiberaDepois: (numero: number, depoisDe: number) => `A semana ${numero} libera depois da semana ${depoisDe}.`,
   passoAnterior: "Passo anterior",
   concluirEIr: "Concluir e ir ao próximo passo",
   concluirSemana: "Concluir a semana",

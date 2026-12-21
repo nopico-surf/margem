@@ -29,10 +29,10 @@ import {
   type Uso,
 } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
-import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
-import { marcarPassoDaSemanaNaUrl } from "../useDadosDoPrograma";
+import { marcarPassoDaSemanaNaUrl, semanaDaUrl } from "../useDadosDoPrograma";
 
 // Diário de uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T06): um registro por dia, em até 3 toques. A mesma
 // peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8, "Como foi hoje?"). No painel, os dados
@@ -122,13 +122,18 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
       };
       const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
       if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
-      const resposta = await chamarApi("/api/prumo/programa/diario");
+      const daSemana = semanaDaUrl();
+      const resposta = await chamarApi(`/api/prumo/programa/diario${daSemana ? `?semana=${daSemana}` : ""}`);
       if (!ativo) return;
       if (!resposta || resposta.status === 401) return paraOLogin();
       if (resposta.status === 403) {
         const { error } = ((await resposta.json().catch(() => null)) ?? {}) as { error?: string };
         if (!ativo) return;
         if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
+        // Passo da semana ainda bloqueado pela sequência: volta para a tela da semana (ou o painel, sem semana).
+        if (error === "semana_anterior_pendente" || error === "passo_anterior_pendente" || error === "modulo_nao_chegou") {
+          return router.replace(daSemana ? HREFS_PAINEL_PRUMO.semana(daSemana) : HREF_PAINEL_PRUMO);
+        }
         return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
       }
       if (!resposta.ok) return;
@@ -167,7 +172,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
     setSalvando(true);
     const registro =
       usoEscolhido === "nao" ? { dia, uso: usoEscolhido } : { dia, uso: usoEscolhido, quantidade, vontade, contexto: contarMais ? contexto : null };
-    const resposta = await chamarApi("/api/prumo/programa/diario", { method: "POST", body: JSON.stringify({ registro }) });
+    const resposta = await chamarApi("/api/prumo/programa/diario", { method: "POST", body: JSON.stringify({ registro, semana: semanaDaUrl() }) });
     setSalvando(false);
     // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
     if (!resposta?.ok) return;

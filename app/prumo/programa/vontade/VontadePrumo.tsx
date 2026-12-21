@@ -3,10 +3,9 @@
 import { Fragment, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { hrefTelefone } from "@/lib/familia/plano-seguranca";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
@@ -161,13 +160,7 @@ export function VontadePrumo() {
     );
   }
 
-  const voltar = (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label={T.voltar} onClick={() => setEtapa(etapa - 1)}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
-  );
+  const voltar = <TopoComProgresso onVoltar={() => setEtapa(etapa - 1)} rotuloVoltar={T.voltar} />;
 
   // O que a pessoa já cadastrou para este passo: com conteúdo, ele vem em destaque (rotulo + conteudo) e a sugestão da
   // Margem fica abaixo como referência. Sem nada cadastrado, vale a sugestão e um botão para cadastrar (acao).
@@ -220,8 +213,7 @@ export function VontadePrumo() {
     const detalhe = detalheDoPasso(classificados[etapa]);
     return (
       <section className="familia-pergunta prumo-fluxo">
-        {voltar}
-        <ProgressoPasso atual={etapa + 1} total={naTela} />
+        <TopoComProgresso onVoltar={() => setEtapa(etapa - 1)} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />
         {detalhe.rotulo ? (
           <>
             <h1 className="header-large">{detalhe.rotulo}</h1>

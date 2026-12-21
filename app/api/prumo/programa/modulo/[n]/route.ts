@@ -1,17 +1,18 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
-import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
+import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { lerModulo } from "@/lib/prumo/conteudo";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { ACAO_MARCA_PRUMO } from "@/lib/prumo/modulo";
-import { metaDoPrograma } from "@/lib/prumo/painel";
+import { liberacaoDaSemana, metaDoPrograma, type PassosFeitos } from "@/lib/prumo/painel";
 
 // Módulo do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T05). É aqui que o acesso e a liberação
 // semanal valem de verdade: a página só leva o título, e o texto sai daqui. Só tabela prumo_*.
 // GET: o módulo e o que a tela precisa dele (famílias, meta, alertas, progresso, itens feitos).
 // POST { acao: "iniciar" | "concluir" | "marcar", item? }: a primeira data é a que vale.
-// Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil" ou "modulo_nao_chegou" (com chegaEm);
+// Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil", "modulo_nao_chegou" (com chegaEm) ou
+// "semana_anterior_pendente" (a semana anterior ainda não tem os 4 passos feitos; conta de teste não tem a trava);
 // 404 para módulo que não existe ou ainda não publicado (conta de teste abre todos, publicados ou não).
 
 type Contexto = { params: Promise<{ n: string }> };
@@ -29,16 +30,17 @@ async function conferir(request: Request, { params }: Contexto) {
   const acesso = await acessoAoPrograma(supabase, user);
   if (!acesso.ok) return { erro: Response.json({ error: acesso.erro }, { status: 403 }) };
 
-  const [perfil, progresso] = await Promise.all([
+  const [perfil, progresso, passosDaConta] = await Promise.all([
     supabase
       .from("prumo_perfis")
       .select("consentimento_dados_em, respostas, meta, autolesao_alerta, abstinencia_alerta, passou_mal_alerta")
       .eq("user_id", user.id)
       .maybeSingle(),
     supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
+    supabase.from("prumo_passos").select("modulo, passo").eq("user_id", user.id),
   ]);
-  if (perfil.error || progresso.error) {
-    console.error("[prumo] módulo: ler perfil ou progresso falhou:", perfil.error?.message ?? progresso.error?.message);
+  if (perfil.error || progresso.error || passosDaConta.error) {
+    console.error("[prumo] módulo: ler perfil, progresso ou passos falhou:", perfil.error?.message ?? progresso.error?.message ?? passosDaConta.error?.message);
     return { erro: Response.json({ error: "falha_ao_ler" }, { status: 500 }) };
   }
   if (!perfil.data?.consentimento_dados_em) return { erro: Response.json({ error: "sem_perfil" }, { status: 403 }) };
@@ -46,13 +48,17 @@ async function conferir(request: Request, { params }: Contexto) {
   const concluidos: Record<number, string | null> = {};
   for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
 
-  if (!acesso.testador) {
-    if (!modulo.publicado) return { erro: Response.json({ error: "modulo_invalido" }, { status: 404 }) };
-    if (!moduloChegou(modulo.numero, concluidos[1] ?? null)) {
-      const chegaEm = dataDoModulo(modulo.numero, concluidos[1] ?? null)?.toISOString() ?? null;
-      return { erro: Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 }) };
-    }
+  const passos: PassosFeitos = {};
+  for (const linha of passosDaConta.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
+
+  // Mesma regra de liberação do painel (liberacaoDaSemana); a conta de teste abre todos.
+  const { motivo } = liberacaoDaSemana(modulo.numero, modulo.publicado, concluidos, passos, acesso.testador);
+  if (motivo === "nao_publicada") return { erro: Response.json({ error: "modulo_invalido" }, { status: 404 }) };
+  if (motivo === "data") {
+    const chegaEm = dataDoModulo(modulo.numero, concluidos[1] ?? null)?.toISOString() ?? null;
+    return { erro: Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 }) };
   }
+  if (motivo === "sequencia") return { erro: Response.json({ error: "semana_anterior_pendente" }, { status: 403 }) };
   return { modulo, user, supabase, perfil: perfil.data, concluidos };
 }
 

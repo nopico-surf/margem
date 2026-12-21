@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { GlifoArrowBack } from "@/components/icons/glifos";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { hrefTelefone, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
@@ -171,13 +171,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     else irPara("6");
   }
 
-  const topo = (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => (podeVoltar ? voltar() : router.push(destinoDeSaida))}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
-  );
+  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : router.push(destinoDeSaida))} rotuloVoltar="Voltar" />;
 
   const carrossel = (
     <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-escorregar" />

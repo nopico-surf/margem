@@ -41,7 +41,7 @@ import { LinkProfissional } from "@/components/prumo/LinkProfissional";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { DiasDaMetaGaleria, EscalaNotaGaleria } from "./EscalaGaleria";
+import { DiasDaMetaGaleria, EscalaNotaGaleria, TopoComProgressoGaleria } from "./EscalaGaleria";
 import { MenuSairGaleria } from "./MenuSairGaleria";
 import { Accordion } from "@/components/ui/Accordion";
 import { Marquee } from "@/components/ui/Marquee";
@@ -628,7 +628,7 @@ export default async function GaleriaDeComponentes() {
         <p className="text-small-regular galeria-nota">
           Padronização do Prumo, autorizada em 21/12/2026. Badge ganha a cor warning (amarelo, "Não iniciado"). ProgressoPasso é o formato único do progresso por passos: texto em cima e barra embaixo
           (padrão "Passo n de N", com contexto, com texto próprio e com barra em fração). CarrosselAvisos põe os avisos lado a lado num trilho que arrasta (com um aviso só, largura toda).
-          LinkProfissional é a menção a médico ou psicólogo que abre o carrossel de parceiros.
+          TopoComProgresso põe a seta de voltar na mesma linha da barra de progresso (volta um passo; no primeiro, sai para a tela pai). LinkProfissional é a menção a médico ou psicólogo que abre o carrossel de parceiros.
         </p>
         <div className="galeria-palco familia-galeria">
           <div className="familia-acoes">
@@ -640,8 +640,11 @@ export default async function GaleriaDeComponentes() {
           <ProgressoPasso atual={2} total={5} contexto="Semana 1" />
           <ProgressoPasso atual={3} total={8} valor={2.5} texto="Semana 3 de 8" />
           <ProgressoPasso atual={0} total={5} />
+          <TopoComProgressoGaleria />
           <ItemPrumo numero={1} titulo="Ler o módulo (8 min)" naoIniciado href="/ui" />
-          <ItemPrumo numero={2} titulo="Fazer o exercício da semana (5 min)" feito apoio="Feito. Dá para rever." href="/ui" />
+          <ItemPrumo numero={2} titulo="Fazer o exercício da semana" apoio="Feito. Dá para rever." feito href="/ui" />
+          <ItemPrumo numero={3} titulo="Ler o módulo (8 min)" atual aside="›" href="/ui" />
+          <ItemPrumo numero={4} titulo="Passo que ainda não chegou" apoio="Libera depois do passo 3" bloqueado />
           <CarrosselAvisos>
             <div className="familia-cartao familia-cartao-alerta">
               <h2 className="header-medium">Se estiver difícil agora</h2>

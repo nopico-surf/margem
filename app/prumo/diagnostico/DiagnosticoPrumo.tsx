@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -85,17 +84,13 @@ export function DiagnosticoPrumo() {
 
   return (
     <section className="familia-pergunta">
-      <div className="familia-pergunta-topo">
-        <button
-          className="familia-voltar"
-          type="button"
-          aria-label="Voltar para a pergunta anterior"
-          onClick={() => (podeVoltar ? voltar() : router.push(HREF_LP_PRUMO))}
-        >
-          <GlifoArrowBack size={24} />
-        </button>
-        <ProgressoPasso atual={indice + 1} total={total} texto={`Pergunta ${indice + 1} de ${total}`} />
-      </div>
+      <TopoComProgresso
+        onVoltar={() => (podeVoltar ? voltar() : router.push(HREF_LP_PRUMO))}
+        rotuloVoltar="Voltar para a pergunta anterior"
+        atual={indice + 1}
+        total={total}
+        texto={`Pergunta ${indice + 1} de ${total}`}
+      />
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />
 

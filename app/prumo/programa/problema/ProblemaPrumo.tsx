@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -135,16 +134,12 @@ function Passos() {
 
   // Topo de toda tela de passos, como no check-in: voltar, barra e "Passo n de N".
   const topo = (
-    <>
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
-      {typeof tela === "number" && (
-        <ProgressoPasso atual={tela + 1} total={TOTAL_TELAS} />
-      )}
-    </>
+    <TopoComProgresso
+      onVoltar={voltar}
+      rotuloVoltar="Voltar"
+      atual={typeof tela === "number" ? tela + 1 : undefined}
+      total={typeof tela === "number" ? TOTAL_TELAS : undefined}
+    />
   );
 
   const cartaoDoPlano = (plano: Problema) => (
@@ -430,11 +425,7 @@ function Pensamento() {
 
   return (
     <section className="familia-pergunta">
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => router.push(VOLTA)}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
+      <TopoComProgresso onVoltar={() => router.push(VOLTA)} rotuloVoltar="Voltar" />
       <h1 className="header-large">{P.titulo}</h1>
       <InputText id="pensamento" rotulo={P.pensamento} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setPensamento)} />
       <InputText id="pensamento-resposta" rotulo={P.resposta} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />

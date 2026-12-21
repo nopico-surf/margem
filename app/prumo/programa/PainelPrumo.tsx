@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
@@ -167,9 +166,10 @@ export function PainelPrumo({
   const combinado = dados.combinado && dados.combinado.semanaInicio === segundaDaSemana(hoje) ? dados.combinado : null;
   // P3-T09, item 5: a partir da segunda semana, o "Rever meu combinado" abre com o anterior preenchido.
   const combinadoAnterior = !combinado && dados.combinado !== null && dados.combinado.semanaInicio < segundaDaSemana(hoje);
-  const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador);
+  const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador, Date.now(), dados.passos ?? {});
   const semanas = semanasDoPrograma(publicadosDosModulos(modulos), dados.concluidos, dados.passos ?? {}, dados.testador);
-  const semanaAtual = semanas.find((semana) => semana.estado === "atual") ?? null;
+  // A semana de hoje; sem ela aberta (a seguinte ainda não chegou), a primeira não concluída, que mostra quando libera.
+  const semanaAtual = semanas.find((semana) => semana.estado === "atual") ?? semanas.find((semana) => semana.estado !== "concluida") ?? null;
   const moduloAtual = semanaAtual ? modulos.find((item) => item.numero === semanaAtual.numero) : null;
   const cartoes = cartoesDoPainel({
     autolesaoAlerta: dados.autolesaoAlerta,
@@ -413,7 +413,7 @@ export function PainelPrumo({
             <p className="text-small-regular">{T.semana(semanaAtual.numero)}</p>
             <h2 className="header-medium">{moduloAtual?.titulo ?? T.semana(semanaAtual.numero)}</h2>
             {!semanaAtual.abre ? (
-              <p className="text-large">{T.emBreve}</p>
+              <p className="text-large">{semanaAtual.data ? T.liberaEm(diaEMes(semanaAtual.data)) : T.emBreve}</p>
             ) : proximoPasso(semanaAtual.passosFeitos) !== null ? (
               <>
                 <p className="text-large">{T.proximoPasso(PASSOS_DA_SEMANA[(proximoPasso(semanaAtual.passosFeitos) ?? 1) - 1].nome)}</p>
@@ -440,9 +440,13 @@ export function PainelPrumo({
                     numero={passo.numero}
                     feito={semanaAtual.passosFeitos.includes(passo.numero)}
                     atual={passo.numero === proximoPasso(semanaAtual.passosFeitos)}
+                    bloqueado={semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)}
                     naoIniciado
                     href={destinoDoPasso(semanaAtual.numero, passo.numero)}
                     titulo={`${passo.nome} (${passo.minutos} min)`}
+                    apoio={
+                      semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero) ? T.passoBloqueado : undefined
+                    }
                   />
                 ))}
               </div>
@@ -463,18 +467,6 @@ export function PainelPrumo({
         </section>
       )}
 
-      <section className="familia-secao painel-reembolso">
-        <p className="text-medium-regular familia-texto-suave">
-          <Link className="painel-reembolso-link" href={HREFS_PAINEL_PRUMO.configuracoes}>
-            {T.configuracoes}
-          </Link>
-        </p>
-        <p className="text-medium-regular familia-texto-suave">
-          <Link className="painel-reembolso-link" href={HREFS_PAINEL_PRUMO.ajudaAgora}>
-            {T.ajudaAgora}
-          </Link>
-        </p>
-      </section>
     </>
   );
 }

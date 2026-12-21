@@ -1,7 +1,8 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
-import { moduloChegou } from "@/lib/familia/oferta";
+import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "./acesso";
 import { lerModulo } from "./conteudo";
+import { liberacaoDaSemana, passoLiberado, passosFeitosDaSemana, TOTAL_MODULOS_PRUMO, type Concluidos, type PassosFeitos } from "./painel";
 
 // Só servidor. O que as rotas das ferramentas do programa têm em comum (app/api/prumo/programa/*).
 
@@ -25,7 +26,7 @@ export async function conferirFerramenta(request: Request) {
     return { erro: Response.json({ error: "falha_ao_ler" }, { status: 500 }) };
   }
   if (!perfil?.consentimento_dados_em) return { erro: Response.json({ error: "sem_perfil" }, { status: 403 }) };
-  return { user, supabase, perfil };
+  return { user, supabase, perfil, testador: acesso.testador };
 }
 
 // Ferramenta de um módulo (treino e frases do módulo 5, P3-T12): além do acesso e do aceite, o módulo tem de ter
@@ -37,19 +38,77 @@ export async function conferirFerramentaDoModulo(request: Request, numero: numbe
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);
   if (!acesso.ok) return { erro: Response.json({ error: acesso.erro }, { status: 403 }) };
-  const [perfil, progresso] = await Promise.all([
+  const [perfil, situacao] = await Promise.all([
     supabase.from("prumo_perfis").select("consentimento_dados_em, consentimento_ia, respostas, meta, abstinencia_alerta").eq("user_id", user.id).maybeSingle(),
-    supabase.from("prumo_progresso").select("concluido_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle(),
+    situacaoDasSemanas(supabase, user.id),
   ]);
-  if (perfil.error || progresso.error) {
-    console.error("[prumo] ferramenta do módulo: ler perfil ou progresso falhou:", perfil.error?.message ?? progresso.error?.message);
+  if (perfil.error || !situacao) {
+    console.error("[prumo] ferramenta do módulo: ler perfil ou progresso falhou:", perfil.error?.message);
     return { erro: Response.json({ error: "falha_ao_ler" }, { status: 500 }) };
   }
   if (!perfil.data?.consentimento_dados_em) return { erro: Response.json({ error: "sem_perfil" }, { status: 403 }) };
-  if (!acesso.testador && !moduloChegou(numero, (progresso.data?.concluido_em as string | null | undefined) ?? null)) {
-    return { erro: Response.json({ error: "modulo_nao_chegou" }, { status: 403 }) };
+  // A ferramenta do módulo abre com a semana dele liberada (data e sequência; a publicação não entra aqui).
+  const liberacao = liberacaoDaSemana(numero, undefined, situacao.concluidos, situacao.passos, acesso.testador);
+  if (!liberacao.abre) {
+    return { erro: Response.json({ error: liberacao.motivo === "sequencia" ? "semana_anterior_pendente" : "modulo_nao_chegou" }, { status: 403 }) };
   }
   return { user, supabase, perfil: perfil.data };
+}
+
+// Progresso e passos da conta, no formato das regras de lib/prumo/painel.ts. `null` quando a leitura falha.
+export async function situacaoDasSemanas(supabase: Supabase, userId: string) {
+  const [progresso, passosDaConta] = await Promise.all([
+    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", userId),
+    supabase.from("prumo_passos").select("modulo, passo").eq("user_id", userId),
+  ]);
+  if (progresso.error || passosDaConta.error) {
+    console.error("[prumo] situação das semanas: ler falhou:", progresso.error?.message ?? passosDaConta.error?.message);
+    return null;
+  }
+  const concluidos: Concluidos = {};
+  for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
+  const passos: PassosFeitos = {};
+  for (const linha of passosDaConta.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
+  return { concluidos, passos };
+}
+
+// A semana que a tela manda (?semana=N ou corpo): ausente vale null (aberto fora de um passo), inválida vale "invalida".
+export function semanaDoPedido(valor: unknown): number | null | "invalida" {
+  if (valor === undefined || valor === null || valor === "") return null;
+  const numero = Number(valor);
+  return Number.isInteger(numero) && numero >= 1 && numero <= TOTAL_MODULOS_PRUMO ? numero : "invalida";
+}
+
+// Diário (passo 3) e check-in (passo 4) abertos por um passo da semana: confere a semana e o passo anterior com a
+// mesma regra de conferirSemanaDoPasso. Sem semana no pedido, não confere nada (as telas também abrem como ferramenta).
+export async function conferirPassoDoPedido(supabase: Supabase, userId: string, testador: boolean, semana: unknown, passo: number) {
+  const numero = semanaDoPedido(semana);
+  if (numero === null) return null;
+  if (numero === "invalida") return Response.json({ error: "semana_invalida" }, { status: 400 });
+  return conferirSemanaDoPasso(supabase, userId, testador, numero, passo);
+}
+
+// Semana (e, com `passo`, o passo) que a conta pode usar agora: a mesma regra do painel (liberacaoDaSemana e
+// passoLiberado). Devolve a resposta de erro, ou null quando está liberado. Conta de teste passa sempre.
+// 404 "modulo_invalido" (não publicado), 403 "modulo_nao_chegou" (com chegaEm), "semana_anterior_pendente" e
+// "passo_anterior_pendente"; 500 "falha_ao_ler".
+export async function conferirSemanaDoPasso(supabase: Supabase, userId: string, testador: boolean, semana: number, passo?: number) {
+  if (testador) return null;
+  const situacao = await situacaoDasSemanas(supabase, userId);
+  if (!situacao) return Response.json({ error: "falha_ao_ler" }, { status: 500 });
+  const { concluidos, passos } = situacao;
+  const publicado = (await lerModulo(semana))?.publicado === true;
+  const liberacao = liberacaoDaSemana(semana, publicado, concluidos, passos, false);
+  if (liberacao.motivo === "nao_publicada") return Response.json({ error: "modulo_invalido" }, { status: 404 });
+  if (liberacao.motivo === "data") {
+    const chegaEm = dataDoModulo(semana, concluidos[1] ?? null)?.toISOString() ?? null;
+    return Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 });
+  }
+  if (liberacao.motivo === "sequencia") return Response.json({ error: "semana_anterior_pendente" }, { status: 403 });
+  if (passo !== undefined && !passoLiberado(passosFeitosDaSemana(semana, concluidos, passos), passo)) {
+    return Response.json({ error: "passo_anterior_pendente" }, { status: 403 });
+  }
+  return null;
 }
 
 // Marca os itens ":::exercicio" com uma das ações, nos módulos já começados, lidos do markdown para seguir o

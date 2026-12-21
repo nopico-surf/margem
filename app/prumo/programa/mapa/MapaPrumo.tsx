@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { EscalaNota } from "@/components/familia/EscalaNota";
-import { GlifoArrowBack } from "@/components/icons/glifos";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { focarCampo } from "@/lib/familia/campo";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -155,14 +154,7 @@ export function MapaPrumo() {
 
   // Topo de toda tela de passos, como no check-in: voltar, barra e "n de N".
   const topoDePassos = (atual: number, total: number, aoVoltar: () => void) => (
-    <>
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={aoVoltar}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
-      <ProgressoPasso atual={atual} total={total} />
-    </>
+    <TopoComProgresso onVoltar={aoVoltar} rotuloVoltar="Voltar" atual={atual} total={total} />
   );
 
   // ===== "Pense na última vez": uma pergunta por tela =====
@@ -216,16 +208,10 @@ export function MapaPrumo() {
   if (etapa.tela === "resumo") {
     return (
       <section className="familia-pergunta">
-        <div className="familia-pergunta-topo">
-          <button
-            className="familia-voltar"
-            type="button"
-            aria-label="Voltar"
-            onClick={() => (podeVoltar ? voltar() : trocar({ tela: "ultima", indice: PERGUNTAS_ULTIMA_VEZ.length - 1 }))}
-          >
-            <GlifoArrowBack size={24} />
-          </button>
-        </div>
+        <TopoComProgresso
+          onVoltar={() => (podeVoltar ? voltar() : trocar({ tela: "ultima", indice: PERGUNTAS_ULTIMA_VEZ.length - 1 }))}
+          rotuloVoltar="Voltar"
+        />
         <header className="familia-titulo">
           <h1 className="header-large">{NOVOS.resumoTitulo}</h1>
           <p className="text-medium-regular familia-texto-suave">{NOVOS.resumoApoio}</p>

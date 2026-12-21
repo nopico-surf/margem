@@ -9,7 +9,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ExercicioSemana } from "@/components/familia/ExercicioSemana";
 import { GlifoCheckCircle, GlifoClose, GlifoMenu } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
-import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { LinkProfissional, rolarAoCarrossel } from "@/components/prumo/LinkProfissional";
 import { dataLocal, diaMes, segundaDaSemana, type Dia } from "@/lib/familia/escala";
@@ -188,7 +188,6 @@ const TEXTOS = {
   passos: "Passos",
   fechar: "Fechar",
   passosDaSemana: (semana: number) => `Passos da semana ${semana}`,
-  anterior: "Anterior",
   continuar: "Continuar",
   concluirSemana: "Concluir semana",
   voltarAoInicio: "Voltar ao início do programa",
@@ -238,6 +237,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
   // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
   const [passoGuardado, setPassoGuardado] = useState<string | null>(null);
+  // O passo mais adiante que a pessoa já abriu nesta visita (posição). Junto com o guardado, é o alcance da lista.
+  const [maisLonge, setMaisLonge] = useState(0);
   const titulo = useRef<HTMLHeadingElement>(null);
   const jaMostrou = useRef(false);
   const rota = `/api/prumo/programa/modulo/${numero}`;
@@ -260,6 +261,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         const { error, chegaEm } = ((await resposta.json().catch(() => null)) ?? {}) as { error?: string; chegaEm?: string | null };
         if (!ativo) return;
         if (error === "modulo_nao_chegou") return setSemTexto({ tipo: "chega", data: chegaEm ?? null });
+        if (error === "semana_anterior_pendente") return router.replace(HREFS_PAINEL_PRUMO.semanas);
         if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
         return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
       }
@@ -288,7 +290,14 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const pedido = parametros.get("passo");
   const daLista = parametros.get("lista") === "1";
   const posicaoGuardada = passos.findIndex((item) => item.id === passoGuardado);
-  const indice = Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada);
+  // Sem pular: só dá para voltar, ou ir ao próximo do mais adiante já aberto. Com o módulo concluído, abre todos.
+  const alcance = concluidoEm ? Math.max(0, passos.length - 1) : Math.min(Math.max(0, passos.length - 1), Math.max(maisLonge, posicaoGuardada, 0) + 1);
+  const indice = Math.min(alcance, Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada));
+
+  // O passo aberto conta como visto, venha do botão, da lista ou do endereço.
+  useEffect(() => {
+    setMaisLonge((atual) => Math.max(atual, indice));
+  }, [indice]);
 
   // Põe o passo de verdade no endereço (quando veio sem, com "exercicio" ou fora da faixa), para a seta do header
   // saber voltar um passo.
@@ -342,8 +351,11 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   function ir(posicao: number) {
     const alvo = passos[Math.min(total - 1, Math.max(0, posicao))];
     if (!alvo) return;
+    const posicaoAlvo = passos.indexOf(alvo);
+    if (posicaoAlvo > alcance) return;
     guardarPasso(numero, alvo.id);
     setPassoGuardado(alvo.id);
+    setMaisLonge((atual) => Math.max(atual, posicaoAlvo));
     // Saiu do passo do exercício para a frente: conta o passo 2 da semana.
     if (passo?.exercicio && posicao > indice) void gravarPasso(numero, 2, true);
     escreverPassoNaUrl(Math.min(total, Math.max(1, posicao + 1)), false);
@@ -421,9 +433,18 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     );
   }
 
-  // O topo é o mesmo com a lista fechada ou aberta: "Passos" com o menu, e "Fechar" com o X quando aberta.
+  // O topo é o mesmo com a lista fechada ou aberta: a seta, a barra e "Passos" com o menu (ou "Fechar" com o X quando
+  // aberta). A seta fecha a lista; com ela fechada, volta um passo e, no primeiro, sai para a semana.
+  const primeiroPasso = indice === 0 && !daLista;
+  const voltarUmPasso = () => {
+    if (daLista) return abrirOuFecharLista();
+    if (indice > 0) return ir(indice - 1);
+    router.push(HREFS_PAINEL_PRUMO.semana(numero));
+  };
   const topoDaLeitura = (
-    <ProgressoPasso
+    <TopoComProgresso
+      onVoltar={voltarUmPasso}
+      rotuloVoltar={primeiroPasso ? TEXTOS_PAINEL_PRUMO.voltarASemana(numero) : "Voltar"}
       atual={indice + 1}
       total={total}
       contexto={TEXTOS.contexto(numero)}
@@ -445,7 +466,17 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         </h1>
         <div className="prumo-leitura-lista">
           {passos.map((item, posicao) => (
-            <ItemPrumo key={item.id} numero={posicao + 1} titulo={item.titulo} feito={posicao < indice} atual={posicao === indice} naoIniciado={posicao > indice} onClick={() => ir(posicao)} />
+            <ItemPrumo
+              key={item.id}
+              numero={posicao + 1}
+              titulo={item.titulo}
+              feito={posicao < indice}
+              atual={posicao === indice}
+              bloqueado={posicao > alcance}
+              naoIniciado={posicao > indice && posicao <= alcance}
+              apoio={posicao > alcance ? TEXTOS_PAINEL_PRUMO.passoBloqueado : undefined}
+              onClick={() => ir(posicao)}
+            />
           ))}
         </div>
       </article>
@@ -515,24 +546,19 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         </div>
       )}
 
-      <div className="prumo-leitura-rodape">
-        <Button variante="secondary" tamanho="medium" larguraTotal disabled={indice === 0} onClick={() => ir(indice - 1)}>
-          {TEXTOS.anterior}
-        </Button>
-        {ultimo ? (
-          concluidoEm ? (
-            voltar
-          ) : (
+      {!(ultimo && concluidoEm) && (
+        <div className="prumo-leitura-rodape">
+          {ultimo ? (
             <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
               {TEXTOS.concluirSemana}
             </Button>
-          )
-        ) : (
-          <Button tamanho="medium" larguraTotal onClick={() => ir(indice + 1)}>
-            {TEXTOS.continuar}
-          </Button>
-        )}
-      </div>
+          ) : (
+            <Button tamanho="medium" larguraTotal onClick={() => ir(indice + 1)}>
+              {TEXTOS.continuar}
+            </Button>
+          )}
+        </div>
+      )}
 
       {/* Parceiros: só depois de concluir a semana, fora do meio da leitura. */}
       {ultimo && concluidoEm && carrossel(especialidades.length ? especialidades : ["psicologo", "psiquiatra"], "fim")}

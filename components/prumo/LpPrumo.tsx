@@ -305,7 +305,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Alguém vai ver isso no meu celular?",
         resposta:
-          "O programa se chama Prumo justamente para não denunciar o assunto na tela. O botão \"Sair rápido\", no topo, troca a página por um site comum na hora. E você pode apagar as respostas do diagnóstico deste aparelho quando quiser, no fim do resultado.",
+          "O programa se chama Prumo justamente para não denunciar o assunto na tela. Você pode apagar as respostas do diagnóstico deste aparelho quando quiser, no fim do resultado.",
       },
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
