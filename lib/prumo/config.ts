@@ -59,6 +59,9 @@ export const TEXTO_CONSENTIMENTO_DADOS_PRUMO =
 export const TEXTO_CONSENTIMENTO_IA_PRUMO =
   "Quero usar o treino de conversa com inteligência artificial. O que eu escrever no treino é processado pelo Google, em parte fora do Brasil, e não fica guardado.";
 export const TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO = "Quero receber conteúdos e novidades da Margem por e-mail.";
+// Caixa 4, só com PRUMO_CONTATO_HUMANO_LIGADO (P3-T15). Opcional e desmarcada.
+export const TEXTO_CONSENTIMENTO_CONTATO_HUMANO_PRUMO =
+  "Quero receber uma mensagem de uma pessoa da equipe da Margem na primeira e na terceira semana, para saber como está indo.";
 
 // As respostas do diagnóstico ficam no aparelho, nesta chave do localStorage, e o resultado é montado a partir
 // delas. Para o servidor, só a estatística sem nada da pessoa, ao fechar o diagnóstico (fila P1b, T01).

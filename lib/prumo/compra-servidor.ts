@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cancelarCobranca } from "@/lib/asaas";
 import { atualizarApoioSeStatus, type StatusApoio } from "@/lib/apoio/registro";
 import { getServerClient } from "@/lib/supabase";
+import { avisarAcessoLiberado } from "@/lib/prumo/avisos";
 import type { PlanoFamilia } from "@/lib/familia/oferta";
 
 // Só servidor. Compra do Prumo (fila docs/prumo/P2-P4-fila.md, P4-T02): um apoio com público "prumo" (migração
@@ -45,11 +46,8 @@ export async function temAcessoAoPrumo(userId: string): Promise<boolean | null> 
   return Boolean(data);
 }
 
-// P3-T15: aviso de acesso liberado por e-mail (e WhatsApp, se ligado). Ainda não existe; quando existir, entra aqui.
-// É chamado só quando a linha de prumo_acessos acabou de nascer, então um webhook repetido não avisa de novo.
-export async function avisarAcessoLiberado(userId: string) {
-  void userId;
-}
+// O aviso de acesso liberado (P3-T15) mora em lib/prumo/avisos.ts: só e-mail, para o e-mail da conta. É chamado só
+// quando a linha de prumo_acessos acabou de nascer, então um webhook repetido não avisa de novo.
 
 // Pix pago: libera as 8 semanas. A primeira liberação vale (um segundo pagamento não muda a data, que conta o
 // prazo pra pedir o dinheiro de volta), e quem já tinha acesso pela gratuidade continua como estava.

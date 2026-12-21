@@ -71,6 +71,7 @@ export async function POST(request: Request) {
     consentimentoDados?: unknown;
     consentimentoIa?: unknown;
     consentimentoComunicacoes?: unknown;
+    contatoHumano?: unknown;
     avisosWhatsapp?: unknown;
     whatsapp?: unknown;
     respostas?: unknown;
@@ -114,6 +115,8 @@ export async function POST(request: Request) {
 
   const ia = corpo.consentimentoIa === true;
   const comunicacoes = corpo.consentimentoComunicacoes === true;
+  // Caixa 4 (P3-T15): com a chave desligada, o servidor ignora o campo.
+  const contatoHumano = PRUMO_CONTATO_HUMANO_LIGADO && corpo.contatoHumano === true;
   const alertas = respostas ? alertasDasRespostas(respostas) : null;
   const { error } = await supabase.from("prumo_perfis").insert({
     user_id: user.id,
@@ -129,6 +132,8 @@ export async function POST(request: Request) {
     consentimento_comunicacoes_em: comunicacoes ? agora : null,
     consentimento_comunicacoes_texto: comunicacoes ? TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO : null,
     avisos_whatsapp: avisosWhatsapp,
+    contato_humano: contatoHumano,
+    contato_humano_em: contatoHumano ? agora : null,
     respostas,
     autolesao_alerta: alertas?.autolesao_alerta ?? false,
     autolesao_alerta_em: alertas?.autolesao_alerta ? agora : null,

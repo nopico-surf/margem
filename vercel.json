@@ -1,6 +1,7 @@
 {
   "crons": [
     { "path": "/api/familia/avisos/cron", "schedule": "0 12 * * *" },
+    { "path": "/api/prumo/avisos/cron", "schedule": "15 12 * * *" },
     { "path": "/api/consulta/repasses/cron", "schedule": "0 13 * * *" }
   ]
 }

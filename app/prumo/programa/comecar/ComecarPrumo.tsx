@@ -13,7 +13,9 @@ import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import {
   HREF_LP_PRUMO,
   HREF_PAINEL_PRUMO,
+  PRUMO_CONTATO_HUMANO_LIGADO,
   TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO,
+  TEXTO_CONSENTIMENTO_CONTATO_HUMANO_PRUMO,
   TEXTO_CONSENTIMENTO_DADOS_PRUMO,
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
@@ -28,7 +30,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // ainda não tem perfil (o perfil nasce com o aceite de dados). Uma tela só, rolável. As caixas 2 e 3 vêm
 // desmarcadas, o aviso por WhatsApp e o modo discreto vêm desligados. Com o diagnóstico no aparelho, as respostas
 // vão junto, cobertas pela caixa 1; sem ele, a pessoa faz o diagnóstico depois do aceite, e o fim dele volta para
-// o painel. A caixa 4 (contato humano breve) entra com a constante da P3-T15, que ainda não existe.
+// o painel. A caixa 4 (contato humano breve, P3-T15) só aparece com PRUMO_CONTATO_HUMANO_LIGADO.
 const TITULO = "Antes de começar";
 const PARAGRAFO_1 = "O Prumo vai uma semana por vez. São uns 15 minutos por semana de leitura e exercício, e um registro rápido nos dias que der.";
 const PARAGRAFO_2 =
@@ -47,6 +49,7 @@ export function ComecarPrumo() {
   const [dados, setDados] = useState(false);
   const [ia, setIa] = useState(false);
   const [comunicacoes, setComunicacoes] = useState(false);
+  const [contatoHumano, setContatoHumano] = useState(false);
   const [avisoWhatsapp, setAvisoWhatsapp] = useState(false);
   const [whatsapp, setWhatsapp] = useState("");
   const [whatsappTocado, setWhatsappTocado] = useState(false);
@@ -106,6 +109,7 @@ export function ComecarPrumo() {
         consentimentoDados: true,
         consentimentoIa: ia,
         consentimentoComunicacoes: comunicacoes,
+        ...(PRUMO_CONTATO_HUMANO_LIGADO ? { contatoHumano } : {}),
         avisosWhatsapp: avisoWhatsapp,
         ...(avisoWhatsapp ? { whatsapp } : {}),
         ...(comDiagnostico ? { respostas } : {}),
@@ -132,6 +136,9 @@ export function ComecarPrumo() {
         <CheckBoxGroup item={TEXTO_CONSENTIMENTO_DADOS_PRUMO} selected={dados} onChange={setDados} />
         <CheckBoxGroup item={TEXTO_CONSENTIMENTO_IA_PRUMO} selected={ia} onChange={setIa} />
         <CheckBoxGroup item={TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO} selected={comunicacoes} onChange={setComunicacoes} />
+        {PRUMO_CONTATO_HUMANO_LIGADO && (
+          <CheckBoxGroup item={TEXTO_CONSENTIMENTO_CONTATO_HUMANO_PRUMO} selected={contatoHumano} onChange={setContatoHumano} />
+        )}
       </div>
 
       <h2 className="header-small">{SUBTITULO}</h2>

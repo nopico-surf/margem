@@ -20,6 +20,7 @@ const FALSOS = {
     export async function atualizarApoioSeStatus() { return true; }
     export async function atualizarApoio() { return true; }
     export async function criarApoio(pedido) { globalThis.__apoios.push(pedido); return "apoio-1"; }`,
+  "@/lib/prumo/avisos": `export async function avisarAcessoLiberado(id) { (globalThis.__avisos ||= []).push(id); }`,
   "@/lib/familia/auth-servidor": `
     export async function usuarioDaRequisicao() { return globalThis.__sessao; }
     export function semLogin(user) { return user.is_anonymous === true; }
@@ -90,7 +91,7 @@ test("Pix pago libera o acesso com origem compra e o apoio", async () => {
   assert.deepEqual(opcoes, { onConflict: "user_id", ignoreDuplicates: true });
 });
 
-// O aviso da P3-T15 ainda é vazio (avisarAcessoLiberado): confere no código que ele só é chamado quando o upsert
+// O aviso da P3-T15 (avisarAcessoLiberado, lib/prumo/avisos.ts) é falso aqui: confere no código que ele só é chamado quando o upsert
 // devolveu a linha nova, e que a linha que já existia (upsert sem retorno) segue com sucesso.
 test("o aviso de acesso só sai quando a linha nasce (webhook repetido não avisa de novo)", async () => {
   const fonte = readFileSync(new URL("lib/prumo/compra-servidor.ts", RAIZ), "utf8");
