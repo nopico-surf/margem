@@ -1,0 +1,317 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { GlifoArrowBack } from "@/components/icons/glifos";
+import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { Button } from "@/components/ui/Button";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { dataLocal } from "@/lib/familia/escala";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
+import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import {
+  devolutivaDoCheckinPrumo,
+  ITENS_PHQ,
+  OPCOES_CONFIANCA,
+  OPCOES_CORPO,
+  OPCOES_PASSOU_MAL,
+  OPCOES_PHQ,
+  OPCOES_SEGURANCA,
+  OPCOES_VONTADE,
+  acimaDoCombinado,
+  TEXTOS_CHECKIN,
+  TEXTOS_CHECKIN_PRUMO as T,
+  type CombinadoDoCheckin,
+  type Confianca,
+  type CorpoReagiu,
+  type PassouMal,
+  type Seguranca,
+  type Vontade,
+} from "@/lib/prumo/checkin";
+import { trackPrumo } from "@/lib/prumo/eventos";
+import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { recarregarSemGtm } from "@/lib/sem-medicao";
+import type { ProfissionalCadastrado } from "@/lib/supabase";
+
+// Check-in semanal do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T14), no esqueleto do CheckinCliente do Fôlego: um
+// passo por tela, "Passo X de 6" (5b e 5c contam como passo 5) e "Pular esta pergunta" em todos os passos que não
+// são de segurança (5, 5b e 5c). O PHQ-4 é o do Fôlego, sem número. A devolutiva sai de devolutivaDoCheckinPrumo.
+// Nada do que é respondido vai para o Mixpanel: só o prumo_checkin_concluido, sem propriedade.
+//
+// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+
+const ROTA = "/api/prumo/programa/checkin";
+
+type Passo = "dias" | "vontade" | "confianca" | "phq" | "seguranca" | "corpo" | "passou_mal" | "devolutiva";
+type Lido = {
+  passos: { perguntaCorpo: boolean; perguntaPassouMal: boolean };
+  diario: { diasComUso: number } | null;
+  combinado: CombinadoDoCheckin | null;
+  anterior: { acima: boolean; passouMal: boolean } | null;
+};
+
+const NUMERO: Record<Passo, number> = { dias: 1, vontade: 2, confianca: 3, phq: 4, seguranca: 5, corpo: 5, passou_mal: 5, devolutiva: 6 };
+const PULAVEIS: Passo[] = ["dias", "vontade", "confianca", "phq"];
+const ZERO_A_SETE = [0, 1, 2, 3, 4, 5, 6, 7];
+
+export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCadastrado[] }) {
+  const router = useRouter();
+  const [lido, setLido] = useState<Lido | null>(null);
+  const [passo, setPasso] = useState<Passo>("dias");
+  const [conferencia, setConferencia] = useState<"certo" | "mais" | "menos" | null>(null);
+  const [diasUso, setDiasUso] = useState<number | null>(null);
+  const [vontade, setVontade] = useState<Vontade | null>(null);
+  const [confianca, setConfianca] = useState<Confianca | null>(null);
+  const [phq, setPhq] = useState<Array<number | null>>([null, null, null, null]);
+  const [seguranca, setSeguranca] = useState<Seguranca | null>(null);
+  const [corpo, setCorpo] = useState<CorpoReagiu | null>(null);
+  const [passouMal, setPassouMal] = useState<PassouMal | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [psicologos, setPsicologos] = useState(false);
+
+  useEffect(() => {
+    if (recarregarSemGtm()) return;
+    let ativo = true;
+    (async () => {
+      const resposta = await abrirFerramenta(router, "/prumo/programa/checkin", `${ROTA}?hoje=${dataLocal()}`);
+      if (!resposta) return;
+      const dados = (await resposta.json()) as Lido;
+      if (ativo) setLido(dados);
+    })();
+    return () => {
+      ativo = false;
+    };
+    // Só na abertura: o router não muda o que a leitura faz.
+  }, []);
+
+  if (!lido) return <EsqueletoFamilia />;
+
+  const ordem: Passo[] = ["dias", "vontade", "confianca", "phq", "seguranca"];
+  if (lido.passos.perguntaCorpo) ordem.push("corpo");
+  if (lido.passos.perguntaPassouMal) ordem.push("passou_mal");
+  ordem.push("devolutiva");
+  const indice = ordem.indexOf(passo);
+  const ultimaPergunta = ordem[ordem.length - 2];
+
+  const seguir = () => setPasso(ordem[indice + 1]);
+  function voltar() {
+    if (indice === 0 || passo === "devolutiva") return router.push(HREF_PAINEL_PRUMO);
+    setPasso(ordem[indice - 1]);
+  }
+
+  // Pular não guarda nada daquela pergunta.
+  function pular() {
+    if (passo === "dias") {
+      setConferencia(null);
+      setDiasUso(null);
+    }
+    if (passo === "vontade") setVontade(null);
+    if (passo === "confianca") setConfianca(null);
+    if (passo === "phq") setPhq([null, null, null, null]);
+    seguir();
+  }
+
+  async function enviar() {
+    if (!seguranca) return;
+    setSalvando(true);
+    const checkin = {
+      dias_uso: diasUso,
+      vontade,
+      confianca,
+      phq: phq.every((valor) => valor !== null) ? phq : null,
+      seguranca,
+      corpo_reagiu: corpo,
+      passou_mal: passouMal,
+    };
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ checkin }) }).catch(() => null);
+    setSalvando(false);
+    if (!resposta?.ok) return;
+    trackPrumo("prumo_checkin_concluido");
+    setPasso("devolutiva");
+  }
+
+  const topo = (
+    <div className="familia-pergunta-topo">
+      <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
+        <GlifoArrowBack size={24} />
+      </button>
+    </div>
+  );
+  const progresso = (
+    <div className="familia-titulo">
+      <ProgressBar atual={NUMERO[passo]} total={6} rotulo={TEXTOS_CHECKIN.passo(NUMERO[passo])} />
+      <p className="label-small-medium familia-texto-suave">{TEXTOS_CHECKIN.passo(NUMERO[passo])}</p>
+    </div>
+  );
+  const escolhas = <V extends string | number>(opcoes: ReadonlyArray<{ id: V; rotulo: string }>, valor: V | null, aoEscolher: (id: V) => void, rotulo: string) => (
+    <div className="familia-chips escala-chips" role="radiogroup" aria-label={rotulo}>
+      {opcoes.map((opcao) => (
+        <Button key={String(opcao.id)} tamanho="small" redondo variante={valor === opcao.id ? "primary" : "secondary"} aria-pressed={valor === opcao.id} onClick={() => aoEscolher(opcao.id)}>
+          {opcao.rotulo}
+        </Button>
+      ))}
+    </div>
+  );
+  const dias = ZERO_A_SETE.map((n) => ({ id: n, rotulo: String(n) }));
+
+  // ===== Devolutiva =====
+  if (passo === "devolutiva" && seguranca) {
+    const frases = devolutivaDoCheckinPrumo({
+      seguranca,
+      corpoReagiu: corpo,
+      passouMal,
+      passouMalAntes: lido.anterior?.passouMal === true,
+      phq: phq.every((valor) => valor !== null) ? (phq as number[]) : null,
+      acima: acimaDoCombinado(diasUso, lido.combinado),
+      acimaAntes: lido.anterior?.acima === true,
+      vontade,
+      confianca,
+    });
+    return (
+      <section className="familia-pergunta">
+        {topo}
+        {progresso}
+        {frases.map((frase) => (
+          <div key={frase.sinal} className={frase.sinal === "autolesao" ? "familia-cartao familia-cartao-alerta" : "familia-cartao"}>
+            <p className="text-large">{frase.texto}</p>
+            {frase.sinal === "autolesao" && (
+              <div className="familia-acoes">
+                <ActionButton label={TEXTOS_PAINEL_PRUMO.ligar188} icon="phone" href="tel:188" />
+                <Button variante="secondary" tamanho="small" onClick={() => setPsicologos(true)}>
+                  {TEXTOS_PAINEL_PRUMO.verPsicologo}
+                </Button>
+              </div>
+            )}
+            {frase.sinal === "acima" && (
+              <div className="familia-acoes">
+                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+                  {T.reverCombinado}
+                </Button>
+                {frase.duasSemanas && (
+                  <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregar}>
+                    {T.escorregar}
+                  </Button>
+                )}
+              </div>
+            )}
+            {frase.sinal === "vontade" && (
+              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.vontade}>
+                {T.vontadeBotao}
+              </Button>
+            )}
+          </div>
+        ))}
+        {(psicologos || frases.some((frase) => frase.sinal === "acima" && frase.duasSemanas)) && (
+          <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id="prumo-profissionais-checkin" origem="prumo-checkin" />
+        )}
+        <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+          {T.voltarAoPainel}
+        </Button>
+      </section>
+    );
+  }
+
+  let titulo = "";
+  let corpoDoPasso: React.ReactNode = null;
+  let respondida = false;
+
+  if (passo === "dias") {
+    if (lido.diario) {
+      titulo = T.diasDiario(lido.diario.diasComUso);
+      const opcoes = [
+        { id: "certo" as const, rotulo: T.diasCerto },
+        { id: "mais" as const, rotulo: T.diasMais },
+        { id: "menos" as const, rotulo: T.diasMenos },
+      ];
+      respondida = conferencia === "certo" || (conferencia !== null && diasUso !== null);
+      corpoDoPasso = (
+        <>
+          {escolhas(
+            opcoes,
+            conferencia,
+            (id) => {
+              setConferencia(id);
+              setDiasUso(id === "certo" ? lido.diario!.diasComUso : null);
+            },
+            titulo,
+          )}
+          {(conferencia === "mais" || conferencia === "menos") && (
+            <div className="familia-cartao">
+              <p className="text-large">{T.diasQuantos}</p>
+              {escolhas(dias, diasUso, setDiasUso, T.diasQuantos)}
+            </div>
+          )}
+        </>
+      );
+    } else {
+      titulo = T.diasSemDiario;
+      respondida = diasUso !== null;
+      corpoDoPasso = escolhas(dias, diasUso, setDiasUso, titulo);
+    }
+  } else if (passo === "vontade") {
+    titulo = T.vontade;
+    respondida = vontade !== null;
+    corpoDoPasso = escolhas(OPCOES_VONTADE, vontade, setVontade, titulo);
+  } else if (passo === "confianca") {
+    titulo = lido.combinado ? T.confiancaCombinado : T.confiancaMeta;
+    respondida = confianca !== null;
+    corpoDoPasso = escolhas(OPCOES_CONFIANCA, confianca, setConfianca, titulo);
+  } else if (passo === "phq") {
+    titulo = TEXTOS_CHECKIN.phqTitulo;
+    respondida = phq.every((valor) => valor !== null);
+    corpoDoPasso = (
+      <>
+        <p className="text-large">{TEXTOS_CHECKIN.phqAbertura}</p>
+        <p className="label-medium-medium">{TEXTOS_CHECKIN.phqEnunciado}</p>
+        {ITENS_PHQ.map((item, linha) => (
+          <div key={item} className="familia-cartao">
+            <p className="text-large">{item}</p>
+            {escolhas(
+              OPCOES_PHQ.map((opcao) => ({ id: opcao.valor as number, rotulo: opcao.rotulo })),
+              phq[linha],
+              (valor) => setPhq(phq.map((atual, i) => (i === linha ? valor : atual))),
+              item,
+            )}
+          </div>
+        ))}
+      </>
+    );
+  } else if (passo === "seguranca") {
+    titulo = T.seguranca;
+    respondida = seguranca !== null;
+    corpoDoPasso = escolhas(OPCOES_SEGURANCA, seguranca, setSeguranca, titulo);
+  } else if (passo === "corpo") {
+    titulo = T.corpo;
+    respondida = corpo !== null;
+    corpoDoPasso = escolhas(OPCOES_CORPO, corpo, setCorpo, titulo);
+  } else {
+    titulo = T.passouMal;
+    respondida = passouMal !== null;
+    corpoDoPasso = escolhas(OPCOES_PASSOU_MAL, passouMal, setPassouMal, titulo);
+  }
+
+  const ultimo = passo === ultimaPergunta;
+  return (
+    <section className="familia-pergunta">
+      {topo}
+      {progresso}
+      <header className="familia-titulo">
+        <h1 className="header-large">{titulo}</h1>
+      </header>
+      {corpoDoPasso}
+      <div className="familia-acoes">
+        <Button tamanho="medium" larguraTotal disabled={!respondida} carregando={ultimo && salvando} onClick={() => (ultimo ? void enviar() : seguir())}>
+          {TEXTOS_CHECKIN.continuar}
+        </Button>
+        {PULAVEIS.includes(passo) && (
+          <Button variante="transparent" tamanho="medium" larguraTotal onClick={pular}>
+            {TEXTOS_CHECKIN.pular}
+          </Button>
+        )}
+      </div>
+    </section>
+  );
+}
