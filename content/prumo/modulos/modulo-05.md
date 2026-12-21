@@ -137,7 +137,7 @@ Bebida aparece em quase todo encontro, e recusar costuma chamar atenção. Um co
 
 No acesso, o passo mais comum é não guardar bebida em casa. Comprar na hora, em vez de manter estoque, coloca uma pausa entre a vontade e o primeiro gole.
 
-Se você bebe todos os dias ou o corpo reage quando fica sem, recusar tudo de uma vez pode não ser seguro. Converse com um médico antes de cortar muito.
+Se você bebe todos os dias ou o corpo reage quando fica sem, recusar tudo de uma vez pode não ser seguro. Converse com um [médico](#profissionais:psiquiatra) antes de cortar muito.
 :::
 
 :::se familia=calmante
@@ -145,7 +145,7 @@ Se você bebe todos os dias ou o corpo reage quando fica sem, recusar tudo de um
 
 Muitas vezes o uso começou com receita, e isso não é culpa de ninguém. Aqui, dizer não costuma ser recusar o comprimido que alguém oferece "pra relaxar" e a bebida por cima do remédio: juntos, podem parar a respiração.
 
-Pedir o que você precisa também vale com o médico: "Quero diminuir com segurança. Podemos montar um plano?" Parar de uma vez pode causar convulsão, então qualquer redução é aos poucos, com acompanhamento.
+Pedir o que você precisa também vale com o [médico](#profissionais:psiquiatra): "Quero diminuir com segurança. Podemos montar um plano?" Parar de uma vez pode causar convulsão, então qualquer redução é aos poucos, com acompanhamento.
 :::
 
 :::se familia=remedio_indefinido
@@ -159,7 +159,7 @@ Um pedido que protege muito: leve a caixa ou a receita a uma UBS e pergunte o qu
 :::se familia=opioide
 ## No caso dos opioides
 
-Se o remédio veio por causa de dor, o pedido mais importante pode ser para o médico: "A dor continua, e o remédio me preocupa. O que mais dá para fazer?"
+Se o remédio veio por causa de dor, o pedido mais importante pode ser para o [médico](#profissionais:psiquiatra): "A dor continua, e o remédio me preocupa. O que mais dá para fazer?"
 
 Recuse sempre a mistura com álcool, calmantes ou remédios para dormir: juntos, podem parar a respiração. No acesso, apague o contato de quem vende e não guarde sobras em casa.
 :::
@@ -309,7 +309,7 @@ Contar a um profissional exatamente o que você usa é um pedido que protege. Qu
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-- **Profissional:** um psicólogo parceiro pode treinar essas conversas com você.
+- **Profissional:** um [psicólogo parceiro](#profissionais:psicologo) pode treinar essas conversas com você.
 
 @profissionais psicologo
 

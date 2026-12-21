@@ -335,3 +335,34 @@ export const HREFS_PAINEL_PRUMO = {
   configuracoes: "/prumo/programa/configuracoes",
   ajudaAgora: "/prumo/ajuda-agora",
 };
+
+// Ferramentas com selo "Não iniciado" no hub (21/12/2026). Uma ferramenta conta como iniciada quando a pessoa
+// já gravou algo nela: plano da vontade com algum campo preenchido, plano do gatilho, combinado, meta escolhida
+// (a sugestão do diagnóstico não conta), frases, rede, lista do que faz bem, problema resolvido, um registro no
+// diário e um check-in. "Se eu escorregar" é só consulta e não entra: nunca ganha selo. `null` na entrada é
+// "a leitura falhou": a chave sai do resultado e a tela não mostra selo, para não afirmar o que não sabe.
+export type FerramentaComSelo = "vontade" | "mapa" | "combinado" | "meta" | "frases" | "diario" | "checkin" | "rede" | "gosta" | "problema";
+export type FerramentasIniciadas = Partial<Record<FerramentaComSelo, boolean>>;
+
+type Linha = Record<string, unknown> | null | undefined;
+export type LeiturasDasFerramentas = Record<FerramentaComSelo, { falhou: boolean; dado: Linha | boolean }>;
+
+const preenchido = (valor: unknown) => (typeof valor === "string" ? valor.trim().length > 0 : Array.isArray(valor) ? valor.length > 0 : false);
+
+export function ferramentasIniciadas(leituras: LeiturasDasFerramentas): FerramentasIniciadas {
+  const iniciada = (chave: FerramentaComSelo): boolean => {
+    const dado = leituras[chave].dado;
+    if (typeof dado === "boolean") return dado;
+    if (!dado) return false;
+    if (chave === "vontade") return ["quando", "na_hora", "contatos", "motivo", "frase"].some((campo) => preenchido(dado[campo]));
+    if (chave === "mapa") return preenchido(dado.gatilho) || preenchido(dado.plano);
+    if (chave === "rede") return ["nomes", "mensagens", "grupos"].some((campo) => preenchido(dado[campo]));
+    if (chave === "gosta") return preenchido(dado.itens);
+    return true;
+  };
+  const saida: FerramentasIniciadas = {};
+  for (const chave of Object.keys(leituras) as FerramentaComSelo[]) {
+    if (!leituras[chave].falhou) saida[chave] = iniciada(chave);
+  }
+  return saida;
+}

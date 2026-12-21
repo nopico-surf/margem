@@ -16,7 +16,7 @@ registerHooks({
   },
 });
 
-const { semanasDoPrograma, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
+const { semanasDoPrograma, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, ferramentasIniciadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
 const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "sessao", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
@@ -238,4 +238,47 @@ test("proximoPasso: o primeiro que falta, ou null com os 4 feitos", () => {
 
 test("diaEMes: dd/mm no horário de Brasília", () => {
   assert.equal(diaEMes("2027-01-04T12:00:00Z"), "04/01");
+});
+
+// Selo "Não iniciado" do hub de ferramentas.
+function leituras(sobre = {}) {
+  const base = Object.fromEntries(
+    ["vontade", "mapa", "combinado", "meta", "frases", "diario", "checkin", "rede", "gosta", "problema"].map((chave) => [chave, { falhou: false, dado: null }]),
+  );
+  return { ...base, ...sobre };
+}
+
+test("ferramentas sem dado ficam não iniciadas, com dado ficam iniciadas", () => {
+  const vazio = ferramentasIniciadas(leituras());
+  assert.ok(Object.values(vazio).every((valor) => valor === false));
+  assert.equal(Object.keys(vazio).length, 10);
+  assert.equal("escorregar" in vazio, false);
+
+  const feito = ferramentasIniciadas(
+    leituras({
+      vontade: { falhou: false, dado: { quando: null, na_hora: [], contatos: [], motivo: "Meu motivo", frase: null } },
+      mapa: { falhou: false, dado: { gatilho: "estresse", plano: null } },
+      combinado: { falhou: false, dado: true },
+      rede: { falhou: false, dado: { nomes: ["Ana"], mensagens: [], grupos: [] } },
+      gosta: { falhou: false, dado: { itens: ["caminhar"] } },
+    }),
+  );
+  assert.equal(feito.vontade, true);
+  assert.equal(feito.mapa, true);
+  assert.equal(feito.combinado, true);
+  assert.equal(feito.rede, true);
+  assert.equal(feito.gosta, true);
+  assert.equal(feito.frases, false);
+});
+
+test("plano da vontade só com campos vazios continua não iniciado", () => {
+  const resultado = ferramentasIniciadas(leituras({ vontade: { falhou: false, dado: { quando: "  ", na_hora: [], contatos: [], motivo: "", frase: null } } }));
+  assert.equal(resultado.vontade, false);
+});
+
+test("leitura que falhou não vira selo", () => {
+  const resultado = ferramentasIniciadas(leituras({ frases: { falhou: true, dado: null }, rede: { falhou: true, dado: null } }));
+  assert.equal("frases" in resultado, false);
+  assert.equal("rede" in resultado, false);
+  assert.equal(resultado.gosta, false);
 });

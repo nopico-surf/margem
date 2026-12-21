@@ -117,7 +117,7 @@ Pedir mais ajuda não é fracasso do plano. É o plano funcionando.
 
 Se escorregar, não misture com calmante, remédio para dormir ou opioide: juntos, podem parar a respiração.
 
-Se a escorregada virar dias bebendo muito, parar de novo pode trazer tremores e até convulsão, e quem já passou por várias paradas tem mais risco. Fale com um médico antes de parar de novo.
+Se a escorregada virar dias bebendo muito, parar de novo pode trazer tremores e até convulsão, e quem já passou por várias paradas tem mais risco. Fale com um [médico](#profissionais:psiquiatra) antes de parar de novo.
 
 Existem remédios que ajudam a beber menos ou a manter sem beber, como a naltrexona, que não é indicada para quem usa opioide. Na cidade de São Paulo, ela é entregue nas farmácias públicas municipais, com receita médica, pelo programa Modera SP.
 :::
@@ -127,7 +127,7 @@ Existem remédios que ajudam a beber menos ou a manter sem beber, como a naltrex
 
 Depois de dias sem o remédio, o corpo perde a tolerância: a quantidade de antes pode ser demais. Se escorregar, use menos do que antes, nunca com álcool ou opioide, e evite estar sem ninguém por perto. Vale também para GHB, barbitúricos, pregabalina e gabapentina, que com álcool ou opioide podem parar a respiração.
 
-Se o uso voltou a ser diário, não pare de uma vez de novo: isso pode dar convulsão. Diminuir aos poucos, com o médico, continua sendo o caminho.
+Se o uso voltou a ser diário, não pare de uma vez de novo: isso pode dar convulsão. Diminuir aos poucos, com o [médico](#profissionais:psiquiatra), continua sendo o caminho.
 
 Sonolência que não acorda ou respiração lenta é emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
 :::
@@ -149,7 +149,7 @@ Este é o aviso mais importante do programa para você. Depois de dias sem usar,
 
 Se escorregar: use bem menos do que antes, nunca sem alguém por perto, e nunca com álcool, calmantes ou remédios para dormir. Sonolência que não acorda, respiração lenta ou lábios roxos são emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
 
-Parar sem tratamento e depois voltar é o momento de maior risco. Existe tratamento com remédio, recomendado pela OMS: vale conversar sobre ele com um médico ou no CAPS AD.
+Parar sem tratamento e depois voltar é o momento de maior risco. Existe tratamento com remédio, recomendado pela OMS: vale conversar sobre ele com um [médico](#profissionais:psiquiatra) ou no CAPS AD.
 :::
 
 :::se familia=estimulante
@@ -209,7 +209,7 @@ Se você usava com frequência, parar pode trazer uma reação forte do corpo: p
 
 Se escorregar com comestível, espere: o efeito pode levar até 4 horas para chegar inteiro. Comer mais nesse meio-tempo pode fazer passar mal, a ponto de precisar de atendimento.
 
-Se você toma remédio psiquiátrico, avise o médico quando parar ou diminuir muito de fumar: a dose pode precisar de ajuste. E se vierem desconfiança forte ou ideias estranhas que não passam, procure um CAPS.
+Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) quando parar ou diminuir muito de fumar: a dose pode precisar de ajuste. E se vierem desconfiança forte ou ideias estranhas que não passam, procure um CAPS.
 :::
 
 :::se familia=nicotina
@@ -217,7 +217,7 @@ Se você toma remédio psiquiátrico, avise o médico quando parar ou diminuir m
 
 Um cigarro depois de semanas sem fumar é comum, e não apaga as semanas. A vontade pode voltar de leve meses depois: o plano serve para essas horas.
 
-Se você toma remédio psiquiátrico, avise o médico quando parar ou voltar a fumar: a dose pode precisar de ajuste. Na UBS, o SUS oferece grupo e remédios para parar de fumar, de graça.
+Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) quando parar ou voltar a fumar: a dose pode precisar de ajuste. Na UBS, o SUS oferece grupo e remédios para parar de fumar, de graça.
 :::
 
 :::se familia=apostas
@@ -289,7 +289,7 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-- **Profissional:** psicólogos e psiquiatras parceiros da Margem.
+- **Profissional:** [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem.
 
 @profissionais ambos
 

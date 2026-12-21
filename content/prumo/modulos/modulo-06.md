@@ -119,7 +119,7 @@ Nem todo problema se resolve nesta semana. Alguns pedem paciência, outros pedem
 
 Uma resposta possível: "Eu mereço descansar. Beber é um dos jeitos, e o que vem depois eu conheço."
 
-Se o pensamento for "vou parar de uma vez amanhã" e você bebe todos os dias, segure essa decisão até falar com um médico. Parar de repente pode trazer tremores e convulsão.
+Se o pensamento for "vou parar de uma vez amanhã" e você bebe todos os dias, segure essa decisão até falar com um [médico](#profissionais:psiquiatra). Parar de repente pode trazer tremores e convulsão.
 :::
 
 :::se familia=calmante
@@ -129,7 +129,7 @@ Se o pensamento for "vou parar de uma vez amanhã" e você bebe todos os dias, s
 - "Vou tomar mais um pra garantir."
 - "Amanhã eu corto tudo."
 
-Uma resposta possível: "Aumentar por conta própria me põe em risco. O sono é uma conversa para ter com o médico."
+Uma resposta possível: "Aumentar por conta própria me põe em risco. O sono é uma conversa para ter com o [médico](#profissionais:psiquiatra)."
 
 E cortar tudo de uma vez também não é seguro: com calmante, pode dar convulsão. O plano mais seguro é diminuir aos poucos, com acompanhamento.
 :::

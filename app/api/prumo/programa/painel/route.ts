@@ -5,7 +5,7 @@ import { sessaoPendenteDoPrumo } from "@/lib/prumo/compra-servidor";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { diasRegistraveis, hojeEmBrasilia, tipoDeQuantidade } from "@/lib/prumo/diario";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
-import { metaDoPrograma, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { ferramentasIniciadas, metaDoPrograma, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 
 // Painel do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T04): leitura única, com tudo o que o painel
 // precisa de uma vez. Só tabela prumo_*. A primeira visita grava prumo_perfis.inicio_em (base do check-in).
@@ -55,6 +55,29 @@ export async function GET(request: Request) {
     supabase.from("prumo_meta_semana").select("area, texto, dias, semana_inicio, dias_feitos").eq("user_id", user.id).eq("status", "ativa").maybeSingle(),
     sessaoPendenteDoPrumo(supabase, user.id),
   ]);
+  // Hub de ferramentas: só a presença de dado em cada ferramenta (regra em ferramentasIniciadas).
+  const [planoVontade, planoGatilho, frases, rede, gosta, problema, algumDiario, algumCombinado] = await Promise.all([
+    supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_plano_gatilho").select("gatilho, plano").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_frases").select("id").eq("user_id", user.id).limit(1),
+    supabase.from("prumo_rede").select("nomes, mensagens, grupos").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_problemas").select("id").eq("user_id", user.id).limit(1),
+    supabase.from("prumo_diario").select("dia").eq("user_id", user.id).limit(1),
+    supabase.from("prumo_combinado").select("semana_inicio").eq("user_id", user.id).limit(1),
+  ]);
+  const iniciadas = ferramentasIniciadas({
+    vontade: { falhou: !!planoVontade.error, dado: planoVontade.data },
+    mapa: { falhou: !!planoGatilho.error, dado: planoGatilho.data },
+    combinado: { falhou: !!algumCombinado.error, dado: (algumCombinado.data ?? []).length > 0 },
+    meta: { falhou: false, dado: typeof perfil.meta === "string" && perfil.meta.length > 0 },
+    frases: { falhou: !!frases.error, dado: (frases.data ?? []).length > 0 },
+    diario: { falhou: !!algumDiario.error, dado: (algumDiario.data ?? []).length > 0 },
+    checkin: { falhou: !!ultimoCheckin.error, dado: !!ultimoCheckin.data },
+    rede: { falhou: !!rede.error, dado: rede.data },
+    gosta: { falhou: !!gosta.error, dado: gosta.data },
+    problema: { falhou: !!problema.error, dado: (problema.data ?? []).length > 0 },
+  });
   for (const [nome, leitura] of [["progresso", progresso], ["passos", passosDaConta], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario], ["meta da semana", metaSemana]] as const) {
     if (leitura.error) console.error(`[prumo] painel: ler ${nome} falhou:`, leitura.error.message);
   }
@@ -100,6 +123,7 @@ export async function GET(request: Request) {
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
       concluidos,
       passos,
+      iniciadas,
       combinado: ultimoCombinado,
       metaSemana: metaSemana.data ?? null,
       // Cartão 8 (P3-T06): a pergunta de quantidade pela família principal e os dias já registrados.

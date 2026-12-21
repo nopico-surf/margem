@@ -106,7 +106,7 @@ O AA é o grupo com mais estudos: para quem quer parar de beber, frequentar est�
 
 Muitas vezes o ganho é dormir ou aliviar a ansiedade. Vale incluir na lista o que acalma no fim do dia, como um banho, uma música, uma conversa, uma rotina para a hora de deitar.
 
-Isso não substitui o acompanhamento: diminuir o remédio continua sendo um plano com o médico.
+Isso não substitui o acompanhamento: diminuir o remédio continua sendo um plano com o [médico](#profissionais:psiquiatra).
 :::
 
 :::se familia=remedio_indefinido
@@ -120,9 +120,9 @@ E uma pessoa de confiança pode acompanhar você até a UBS para entender o que 
 :::se familia=opioide
 ## No caso dos opioides
 
-Se o uso começou por dor, a dor também merece outro cuidado: fale com o médico sobre o que mais pode ajudar.
+Se o uso começou por dor, a dor também merece outro cuidado: fale com o [médico](#profissionais:psiquiatra) sobre o que mais pode ajudar.
 
-O NA tem grupos em muitas cidades e material em português. E existe tratamento com remédio para quem usa opioide: vale conversar sobre isso com um médico ou no CAPS AD.
+O NA tem grupos em muitas cidades e material em português. E existe tratamento com remédio para quem usa opioide: vale conversar sobre isso com um [médico](#profissionais:psiquiatra) ou no CAPS AD.
 :::
 
 :::se familia=estimulante
@@ -146,7 +146,7 @@ Vale procurar pelo menos um amigo para ir junto nessa outra versão da noite.
 
 Quando o que você busca é sentido, abertura ou um jeito diferente de ver a vida, isso também pode vir de meditação, de longas caminhadas, de arte, de conversas profundas.
 
-Se a busca anda junto de muita angústia, um psicólogo pode ser uma boa companhia para ela.
+Se a busca anda junto de muita angústia, um [psicólogo](#profissionais:psicologo) pode ser uma boa companhia para ela.
 :::
 
 :::se familia=dissociativo
@@ -259,7 +259,7 @@ O CAPS AD e a UBS acolhem quem quer cuidar do próprio uso, de qualquer substân
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-Os grupos de ajuda mútua costumam ter como foco parar. Se a sua meta é outra, o CAPS AD, a UBS e um psicólogo também acolhem.
+Os grupos de ajuda mútua costumam ter como foco parar. Se a sua meta é outra, o CAPS AD, a UBS e um [psicólogo](#profissionais:psicologo) também acolhem.
 
 @profissionais psicologo
 

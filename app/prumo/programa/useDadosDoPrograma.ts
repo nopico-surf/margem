@@ -6,14 +6,14 @@ import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
-import { semanasDoPrograma, type Concluidos, type PassosFeitos, type SemanaDoPrograma } from "@/lib/prumo/painel";
+import { semanasDoPrograma, type Concluidos, type FerramentasIniciadas, type PassosFeitos, type SemanaDoPrograma } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 
 // Leitura das semanas do programa para as telas Programa, Semana e Passo (redesenho do painel, etapa 1). Mesma
 // porta do painel (/api/prumo/programa/painel): sem login vai para o login, sem perfil para a primeira entrada,
 // sem acesso para o resultado ou a LP. `publicados` vem do servidor (content/prumo), o resto, da conta.
 
-export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos };
+export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos; iniciadas: FerramentasIniciadas };
 
 // Quando a leitura falha ou não responde, a tela mostra este texto (o mesmo de ContaPrumo) no lugar do esqueleto.
 export const ERRO_DO_PROGRAMA = "Não foi possível abrir o login agora. Tente novamente.";
@@ -49,7 +49,7 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
         if (!resposta.ok) return setFalhou(true);
         const lidos = (await resposta.json()) as Partial<DadosDoPrograma>;
         if (!ativo) return;
-        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, passos: lidos.passos ?? {} });
+        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, passos: lidos.passos ?? {}, iniciadas: lidos.iniciadas ?? {} });
       } catch {
         if (ativo) setFalhou(true);
       }

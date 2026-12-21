@@ -112,7 +112,7 @@ Mudar o ambiente, aqui, pode ser não ter bebida em casa nos dias de mais risco.
 
 O que o remédio costuma dar: dormir e aliviar a ansiedade. Por isso o gatilho muitas vezes é a noite, a cama ou um pensamento que não para.
 
-Não mude a dose por conta própria. O plano mira o que vem antes, e o médico ajuda com o resto.
+Não mude a dose por conta própria. O plano mira o que vem antes, e o [médico](#profissionais:psiquiatra) ajuda com o resto.
 :::
 
 :::se familia=remedio_indefinido
@@ -225,7 +225,7 @@ Escolha um gatilho desta semana, um jeito de lidar com ele e a nota de dificulda
 
 ## Onde buscar ajuda
 
-- **Psicólogo:** na terapia para o uso, montar esse mapa costuma ser um dos primeiros passos. Os parceiros da Margem podem ajudar.
+- **Psicólogo:** na terapia para o uso, montar esse mapa costuma ser um dos primeiros passos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem podem ajudar.
 - **CAPS AD** e **UBS:** atendimento do SUS, sem custo.
 - **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
 - **CVV 188** se o peso ficar grande, e **SAMU 192** em emergência.

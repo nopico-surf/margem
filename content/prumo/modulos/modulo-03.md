@@ -105,13 +105,13 @@ A vontade costuma vir em horários certos, como o fim do expediente. Deixe pront
 :::se familia=calmante,remedio_indefinido
 ## Para quem usa calmantes ou remédios
 
-Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontece, conte ao médico: pode ser hora de ajustar o plano de redução.
+Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontece, conte ao [médico](#profissionais:psiquiatra): pode ser hora de ajustar o plano de redução.
 :::
 
 :::se familia=opioide
 ## Para quem usa opioides
 
-A vontade pode voltar por muito tempo, mesmo depois de meses. Se ela vem com dor, cuide da dor com um médico, para ela não virar o gatilho de sempre.
+A vontade pode voltar por muito tempo, mesmo depois de meses. Se ela vem com dor, cuide da dor com um [médico](#profissionais:psiquiatra), para ela não virar o gatilho de sempre.
 :::
 
 :::se familia=estimulante
@@ -204,5 +204,5 @@ Na próxima vontade, abra o plano, espere 15 minutos e responda se passou. Marqu
 
 - **CAPS AD** e **UBS:** atendimento do SUS, sem custo, também para quando a vontade aperta muito.
 - **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos, para ter com quem falar nos dias difíceis.
-- **Psicólogo:** os parceiros da Margem trabalham com estratégias para a vontade.
+- **Psicólogo:** os [psicólogos parceiros](#profissionais:psicologo) da Margem trabalham com estratégias para a vontade.
 - **CVV 188** para conversar a qualquer hora, e **SAMU 192** em emergência.
