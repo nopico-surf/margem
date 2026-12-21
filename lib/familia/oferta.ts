@@ -29,6 +29,7 @@ export function valoresDoPrograma(plano: PlanoFamilia): readonly number[] {
 export const SESSAO_MINIMA = 75;
 export const SESSAO_MAXIMA = 250;
 export const VALORES_SESSAO = [75, 120, 160, 205, 250] as const;
+export const SESSAO_SUGERIDA = 120;
 
 // Prazo pra pedir o dinheiro de volta, contado da liberação do acesso (briefing 01b: 14 dias, o dobro
 // do artigo 49 do CDC). Na tela, nunca com contador regressivo e nunca com "cancelar".

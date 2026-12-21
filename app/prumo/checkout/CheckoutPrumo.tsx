@@ -33,6 +33,7 @@ import {
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
   VALORES_PROGRAMA,
+  SESSAO_SUGERIDA,
   VALORES_SESSAO,
   montarCompra,
   valorDaSessaoValido,
@@ -170,7 +171,10 @@ export function CheckoutPrumo() {
 
   function continuarDoValor() {
     if (editando || plano === "programa") irPara("resumo");
-    else irPara("sessao");
+    else {
+      if (sessao === null && !outroValorAberto) setSessao(SESSAO_SUGERIDA);
+      irPara("sessao");
+    }
     setEditando(false);
   }
 
@@ -369,9 +373,11 @@ export function CheckoutPrumo() {
                 tamanho="medium"
                 redondo
                 variante={!outroValorAberto && sessao === opcao ? "primary" : "secondary"}
+                aria-label={opcao === SESSAO_SUGERIDA ? `R$ ${opcao}, sugerido` : `R$ ${opcao}`}
                 onClick={() => escolherSessao(opcao)}
               >
                 R$ {opcao}
+                {opcao === SESSAO_SUGERIDA && <small> (sugerido)</small>}
               </Button>
             ))}
             <Button tamanho="medium" redondo variante="transparent" onClick={abrirOutroValor}>
