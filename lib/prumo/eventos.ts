@@ -20,6 +20,8 @@ type EventosPrumo = {
   // Checkout (P4-T02): só a etapa e o plano, nunca valor, nome ou CPF.
   prumo_checkout_etapa: { etapa: EtapaCheckoutPrumo; plano: "programa" | "acompanhamento" };
   prumo_compra_concluida: { plano: "programa" | "acompanhamento" };
+  // Primeira sessão paga (P4-T03): só que o psicólogo foi escolhido, sem quem.
+  prumo_sessao_escolhida: Record<string, never>;
 };
 
 export const ETAPAS_CHECKOUT_PRUMO = ["plano", "valor", "sessao", "resumo", "dados", "pix", "expirado", "confirmado"] as const;
@@ -48,6 +50,7 @@ const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
   prumo_dados_baixados: {},
   prumo_checkout_etapa: { etapa: umDe(...ETAPAS_CHECKOUT_PRUMO), plano: umDe("programa", "acompanhamento") },
   prumo_compra_concluida: { plano: umDe("programa", "acompanhamento") },
+  prumo_sessao_escolhida: {},
 };
 
 // Fora da lista (nome, propriedade ou valor), nada é enviado e a função devolve false.

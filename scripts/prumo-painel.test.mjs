@@ -19,7 +19,7 @@ registerHooks({
 const { cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
-const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
+const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "sessao", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
 const METAS = [null, "entender", "menos_risco", "diminuir", "parar"];
 const DIA = 24 * 60 * 60 * 1000;
 
@@ -64,6 +64,7 @@ test("os alertas ficam acima do plano para a vontade, e o de autolesão acima do
     metaDaSemana: true,
     modulo1Concluido: true,
     ferramentas: 5,
+    sessaoPendente: true,
   });
   assert.deepEqual(cartoes, ORDEM);
 });

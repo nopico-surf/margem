@@ -1,6 +1,7 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { checkinPendente } from "@/lib/familia/checkin";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
+import { sessaoPendenteDoPrumo } from "@/lib/prumo/compra-servidor";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { diasRegistraveis, hojeEmBrasilia, tipoDeQuantidade } from "@/lib/prumo/diario";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
@@ -45,12 +46,13 @@ export async function GET(request: Request) {
   }
 
   const diasDoDiario = diasRegistraveis(hojeEmBrasilia());
-  const [progresso, ultimoCheckin, combinado, diario, metaSemana] = await Promise.all([
+  const [progresso, ultimoCheckin, combinado, diario, metaSemana, sessaoPendente] = await Promise.all([
     supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
     supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio, dias, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_diario").select("dia").eq("user_id", user.id).in("dia", diasDoDiario),
     supabase.from("prumo_meta_semana").select("area, texto, dias, semana_inicio, dias_feitos").eq("user_id", user.id).eq("status", "ativa").maybeSingle(),
+    sessaoPendenteDoPrumo(supabase, user.id),
   ]);
   for (const [nome, leitura] of [["progresso", progresso], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario], ["meta da semana", metaSemana]] as const) {
     if (leitura.error) console.error(`[prumo] painel: ler ${nome} falhou:`, leitura.error.message);
@@ -78,6 +80,8 @@ export async function GET(request: Request) {
       testador: acesso.testador,
       autolesaoAlerta: perfil.autolesao_alerta === true,
       abstinenciaAlerta: perfil.abstinencia_alerta === true,
+      // P4-T03: comprou o acompanhamento e ainda não escolheu o psicólogo da primeira sessão.
+      sessaoPendente,
       meta: metaDoPrograma(perfil.meta, respostas),
       // Sem a leitura do check-in, ninguém tem check-in pendente.
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),

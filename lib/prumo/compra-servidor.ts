@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { cancelarCobranca } from "@/lib/asaas";
 import { atualizarApoioSeStatus, type StatusApoio } from "@/lib/apoio/registro";
 import { getServerClient } from "@/lib/supabase";
@@ -98,4 +99,34 @@ export async function buscarCompraDoPrumo(userId: string): Promise<CompraDoPrumo
   if (error) console.error("[prumo] buscar compra falhou:", error.message);
   if (!data?.prumo_plano || !data.ultimo_pagamento_em) return null;
   return { plano: data.prumo_plano as PlanoFamilia, pagoEm: data.ultimo_pagamento_em as string };
+}
+
+// P4-T03: a compra paga do tipo acompanhamento, que dá direito à primeira sessão com psicólogo parceiro.
+export type ApoioDaSessao = { id: string; valor_sessao: number };
+
+export async function apoioDaSessaoDoPrumo(supabase: SupabaseClient, userId: string): Promise<ApoioDaSessao | null> {
+  const { data, error } = await supabase
+    .from("apoios")
+    .select("id, valor_sessao")
+    .eq("prumo_user_id", userId)
+    .eq("prumo_plano", "acompanhamento")
+    .eq("status", "pago")
+    .order("ultimo_pagamento_em", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) console.error("[prumo] buscar apoio da sessão falhou:", error.message);
+  if (!data || data.valor_sessao == null) return null;
+  return { id: data.id as string, valor_sessao: Number(data.valor_sessao) };
+}
+
+// Tem direito à sessão e ainda não escolheu o psicólogo: o cartão do painel.
+export async function sessaoPendenteDoPrumo(supabase: SupabaseClient, userId: string) {
+  const apoio = await apoioDaSessaoDoPrumo(supabase, userId);
+  if (!apoio) return false;
+  const { data, error } = await supabase.from("prumo_primeira_sessao").select("id").eq("apoio_id", apoio.id).maybeSingle();
+  if (error) {
+    console.error("[prumo] buscar escolha da sessão falhou:", error.message);
+    return false;
+  }
+  return !data;
 }

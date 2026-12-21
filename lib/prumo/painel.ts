@@ -13,6 +13,7 @@ export type CartaoDoPainel =
   | "abstinencia"
   | "vontade"
   | "escorregar"
+  | "sessao"
   | "checkin"
   | "modulo"
   | "combinado"
@@ -36,6 +37,8 @@ export type EstadoDoPainel = {
   modulo1Concluido: boolean;
   // Quantas ferramentas já foram liberadas.
   ferramentas: number;
+  // P4-T03: sessão paga com psicólogo ainda sem psicólogo escolhido.
+  sessaoPendente?: boolean;
 };
 
 export function cartoesDoPainel(estado: EstadoDoPainel): CartaoDoPainel[] {
@@ -44,6 +47,7 @@ export function cartoesDoPainel(estado: EstadoDoPainel): CartaoDoPainel[] {
   if (estado.abstinenciaAlerta && (estado.meta === "diminuir" || estado.meta === "parar")) cartoes.push("abstinencia");
   // O plano para a vontade e o "Se escorregar" ficam sempre, desde o primeiro dia, fora da trava semanal.
   cartoes.push("vontade", "escorregar");
+  if (estado.sessaoPendente) cartoes.push("sessao");
   if (estado.checkinPendente) cartoes.push("checkin");
   cartoes.push("modulo");
   if (estado.combinadoDaSemana) cartoes.push("combinado");
@@ -140,6 +144,9 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartões 3 e 4.
   vontade: "Abrir meu plano para a vontade",
   escorregar: "Usei fora do que combinei",
+  // Cartão da primeira sessão paga (P4-T03).
+  sessaoTitulo: "A sua primeira sessão já está paga.",
+  sessaoBotao: "Escolher o psicólogo",
   // Cartão 5.
   checkinTitulo: "Seu check-in da semana",
   checkinApoio: "2 minutos",
@@ -180,6 +187,7 @@ export const HREFS_PAINEL_PRUMO = {
   checkin: "/prumo/programa/checkin",
   modulo: (numero: number) => `/prumo/programa/modulo/${numero}`,
   combinado: "/prumo/programa/combinado",
+  sessao: "/prumo/programa/sessao",
   meta: "/prumo/programa/escala?etapa=editar",
   configuracoes: "/prumo/programa/configuracoes",
   ajudaAgora: "/prumo/ajuda-agora",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { Button } from "@/components/ui/Button";
-import { chamarApi } from "@/lib/familia/auth-cliente";
+import { chamarApi as chamarApiFolego } from "@/lib/familia/auth-cliente";
 import { track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -29,9 +29,33 @@ export function hrefCentral(nomeDoProfissional: string) {
 
 type Escolhido = { id: string; nome: string };
 
-type Props = { profissionais: ProfissionalCadastrado[]; origem: string; id?: string; mostrarTextoAntes?: boolean };
+type ChamarApi = (caminho: string, init?: RequestInit) => Promise<Response | null>;
 
-export function EscolherPsicologo({ profissionais, origem, id = "familia-escolher-psicologo", mostrarTextoAntes = true }: Props) {
+// Props opcionais para o Prumo (P4-T03): rota, texto de depois, sessão de login, link da central e evento próprios.
+// Sem elas, o Fôlego fica como sempre foi.
+type Props = {
+  profissionais: ProfissionalCadastrado[];
+  origem: string;
+  id?: string;
+  mostrarTextoAntes?: boolean;
+  rotaSessao?: string;
+  textoDepois?: (primeiroNome: string) => string;
+  chamarApi?: ChamarApi;
+  hrefDaCentral?: (nomeDoProfissional: string) => string;
+  aoEscolher?: () => void;
+};
+
+export function EscolherPsicologo({
+  profissionais,
+  origem,
+  id = "familia-escolher-psicologo",
+  mostrarTextoAntes = true,
+  rotaSessao = "/api/familia/sessao",
+  textoDepois = TEXTOS_SESSAO.depois,
+  chamarApi = chamarApiFolego,
+  hrefDaCentral = hrefCentral,
+  aoEscolher,
+}: Props) {
   const [escolhido, setEscolhido] = useState<Escolhido | null>(null);
   const [trocando, setTrocando] = useState(false);
   const [carregandoId, setCarregandoId] = useState<string | null>(null);
@@ -41,7 +65,7 @@ export function EscolherPsicologo({ profissionais, origem, id = "familia-escolhe
   useEffect(() => {
     let cancelado = false;
     void (async () => {
-      const resposta = await chamarApi("/api/familia/sessao");
+      const resposta = await chamarApi(rotaSessao);
       const dados = resposta?.ok ? ((await resposta.json()) as { escolha: { profissional_id: string; nome: string } | null }) : null;
       if (cancelado) return;
       if (dados?.escolha) setEscolhido({ id: dados.escolha.profissional_id, nome: dados.escolha.nome });
@@ -54,12 +78,13 @@ export function EscolherPsicologo({ profissionais, origem, id = "familia-escolhe
 
   async function escolher(profissional: ProfissionalCadastrado) {
     setCarregandoId(profissional.id);
-    const resposta = await chamarApi("/api/familia/sessao", { method: "POST", body: JSON.stringify({ profissional_id: profissional.id }) });
+    const resposta = await chamarApi(rotaSessao, { method: "POST", body: JSON.stringify({ profissional_id: profissional.id }) });
     setCarregandoId(null);
     // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar a escolha: não está na especificação. Por ora o
     // botão só volta a ficar disponível.
     if (!resposta?.ok) return;
-    track("sessao_psicologo_escolhido", { origem });
+    if (aoEscolher) aoEscolher();
+    else track("sessao_psicologo_escolhido", { origem });
     setEscolhido({ id: profissional.id, nome: profissional.nome });
     setTrocando(false);
   }
@@ -69,9 +94,9 @@ export function EscolherPsicologo({ profissionais, origem, id = "familia-escolhe
   if (escolhido && !trocando) {
     return (
       <section className="familia-confirmado-textos" aria-live="polite">
-        <p className="text-medium-regular">{TEXTOS_SESSAO.depois(escolhido.nome.split(" ")[0])}</p>
+        <p className="text-medium-regular">{textoDepois(escolhido.nome.split(" ")[0])}</p>
         <div className="familia-acoes">
-          <Button variante="secondary" tamanho="medium" larguraTotal href={hrefCentral(escolhido.nome)} alvoExterno>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={hrefDaCentral(escolhido.nome)} alvoExterno>
             {TEXTOS_SESSAO.chamarCentral}
           </Button>
           <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setTrocando(true)}>

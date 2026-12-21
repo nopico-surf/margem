@@ -45,6 +45,7 @@ type Dados = {
   testador: boolean;
   autolesaoAlerta: boolean;
   abstinenciaAlerta: boolean;
+  sessaoPendente?: boolean;
   meta: MetaPrumo | null;
   checkinPendente: boolean;
   concluidos: Concluidos;
@@ -134,6 +135,7 @@ export function PainelPrumo({
     metaDaSemana: Boolean(dados.metaSemana),
     modulo1Concluido: Boolean(dados.concluidos[1]),
     ferramentas: ferramentas.length,
+    sessaoPendente: dados.sessaoPendente === true,
   });
 
   const meta = dados.metaSemana;
@@ -198,6 +200,17 @@ export function PainelPrumo({
             <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregarDoPainel}>
               {T.escorregar}
             </Button>
+          </section>
+        );
+      case "sessao":
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao">
+              <h2 className="header-medium">{T.sessaoTitulo}</h2>
+              <Button tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.sessao}>
+                {T.sessaoBotao}
+              </Button>
+            </div>
           </section>
         );
       case "checkin":
