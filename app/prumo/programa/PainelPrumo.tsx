@@ -13,6 +13,7 @@ import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO, NOME_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { TEXTOS_COMBINADO_PRUMO } from "@/lib/prumo/combinado";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   CHAVE_PAINEL_VISTO_PRUMO,
@@ -35,11 +36,11 @@ import { DiarioPrumo, type DadosDiarioPrumo } from "./diario/DiarioPrumo";
 // Fôlego. A ordem dos cartões sai de cartoesDoPainel (lib/prumo/painel.ts): alertas de segurança primeiro, o
 // plano para a vontade e o "Se escorregar" sempre, desde o primeiro dia. Os destinos dos cartões são as telas das
 // tarefas seguintes da fila (P3-T07 a P3-T16). O cartão 8 é o diário em linha (DiarioPrumo, P3-T06), e o
-// combinado (cartão 7) aparece sem marcar dias até a P3-T09 trazer o "Cumpri".
+// combinado (cartão 7, P3-T09) marca o "Cumpri" do dia; de uma semana anterior, só o "Rever meu combinado".
 
 export type ModuloDoPainelPrumo = { numero: number; titulo: string; minutos: number | null; publicado: boolean };
 
-type Combinado = { semanaInicio: string; dias: Dia[]; diasFeitos: string[] };
+type Combinado = { semanaInicio: string; tipo: string; limite: string | null; dias: Dia[]; diasFeitos: string[] };
 
 type Dados = {
   testador: boolean;
@@ -124,6 +125,8 @@ export function PainelPrumo({
   const hoje = dataLocal();
   const diario = dados.diario;
   const combinado = dados.combinado && dados.combinado.semanaInicio === segundaDaSemana(hoje) ? dados.combinado : null;
+  // P3-T09, item 5: a partir da segunda semana, o "Rever meu combinado" abre com o anterior preenchido.
+  const combinadoAnterior = !combinado && dados.combinado !== null && dados.combinado.semanaInicio < segundaDaSemana(hoje);
   const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador);
   const modulo = moduloDaSemana(dados.concluidos, dados.testador);
   const cartoes = cartoesDoPainel({
@@ -132,6 +135,7 @@ export function PainelPrumo({
     meta: dados.meta,
     checkinPendente: dados.checkinPendente,
     combinadoDaSemana: combinado !== null,
+    combinadoAnterior,
     metaDaSemana: Boolean(dados.metaSemana),
     modulo1Concluido: Boolean(dados.concluidos[1]),
     ferramentas: ferramentas.length,
@@ -147,6 +151,14 @@ export function PainelPrumo({
     const { meta: nova } = (await resposta.json()) as { meta: Dados["metaSemana"] };
     setDados((anterior) => (anterior ? { ...anterior, metaSemana: nova } : anterior));
     setRetornoMeta(marcou);
+  }
+
+  // "Cumpri" num dia do combinado (P3-T09). Não existe "falhei": dia sem marca fica neutro.
+  async function alternarDiaDoCombinado(data: string) {
+    const resposta = await chamarApi("/api/prumo/programa/combinado", { method: "PATCH", body: JSON.stringify({ data, hoje }) });
+    if (!resposta?.ok) return;
+    const { combinado: novo } = (await resposta.json()) as { combinado: { dias_feitos: string[] } };
+    setDados((anterior) => (anterior?.combinado ? { ...anterior, combinado: { ...anterior.combinado, diasFeitos: novo.dias_feitos } } : anterior));
   }
 
   function cartao(id: (typeof cartoes)[number]) {
@@ -249,18 +261,38 @@ export function PainelPrumo({
         );
       }
       case "combinado":
-        return (
-          combinado && (
+        if (!combinado) {
+          return (
             <section key={id} className="familia-secao">
-              <div className="familia-cartao">
-                <h2 className="header-small">{T.combinadoTitulo}</h2>
-                <DiasDaMeta dias={combinado.dias} diasFeitos={combinado.diasFeitos} semanaInicio={combinado.semanaInicio} hoje={hoje} />
-                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
-                  {T.combinadoBotao}
-                </Button>
-              </div>
+              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+                {T.combinadoBotao}
+              </Button>
             </section>
-          )
+          );
+        }
+        return (
+          <section key={id} className="familia-secao">
+            <div className="familia-cartao">
+              <h2 className="header-small">{T.combinadoTitulo}</h2>
+              {combinado.tipo === "medico" ? (
+                <p className="text-large">{TEXTOS_COMBINADO_PRUMO.tipos.medico}</p>
+              ) : (
+                <>
+                  {combinado.tipo === "limite" && combinado.limite && <p className="text-large">{combinado.limite}</p>}
+                  <DiasDaMeta
+                    dias={combinado.dias}
+                    diasFeitos={combinado.diasFeitos}
+                    semanaInicio={combinado.semanaInicio}
+                    hoje={hoje}
+                    onAlternar={(data) => void alternarDiaDoCombinado(data)}
+                  />
+                </>
+              )}
+              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+                {T.combinadoBotao}
+              </Button>
+            </div>
+          </section>
         );
       case "meta":
         return (

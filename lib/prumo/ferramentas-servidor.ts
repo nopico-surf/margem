@@ -38,7 +38,7 @@ export async function conferirFerramentaDoModulo(request: Request, numero: numbe
   const acesso = await acessoAoPrograma(supabase, user);
   if (!acesso.ok) return { erro: Response.json({ error: acesso.erro }, { status: 403 }) };
   const [perfil, progresso] = await Promise.all([
-    supabase.from("prumo_perfis").select("consentimento_dados_em, consentimento_ia, respostas, meta").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_perfis").select("consentimento_dados_em, consentimento_ia, respostas, meta, abstinencia_alerta").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_progresso").select("concluido_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle(),
   ]);
   if (perfil.error || progresso.error) {

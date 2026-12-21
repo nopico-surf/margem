@@ -49,7 +49,7 @@ export async function GET(request: Request) {
   const [progresso, ultimoCheckin, combinado, diario, metaSemana, sessaoPendente] = await Promise.all([
     supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
     supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
-    supabase.from("prumo_combinado").select("semana_inicio, dias, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("prumo_combinado").select("semana_inicio, tipo, dias, limite, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_diario").select("dia").eq("user_id", user.id).in("dia", diasDoDiario),
     supabase.from("prumo_meta_semana").select("area, texto, dias, semana_inicio, dias_feitos").eq("user_id", user.id).eq("status", "ativa").maybeSingle(),
     sessaoPendenteDoPrumo(supabase, user.id),
@@ -68,6 +68,8 @@ export async function GET(request: Request) {
   const ultimoCombinado = combinado.data
     ? {
         semanaInicio: String(combinado.data.semana_inicio),
+        tipo: String(combinado.data.tipo),
+        limite: typeof combinado.data.limite === "string" ? combinado.data.limite : null,
         dias: lista(combinado.data.dias, (dia) => typeof dia === "string" && DIAS.has(dia)),
         diasFeitos: lista(combinado.data.dias_feitos, (data) => typeof data === "string" && DATA.test(data)),
       }

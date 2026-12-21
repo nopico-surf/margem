@@ -83,6 +83,21 @@ test("primeiro dia sem alerta: só o que é de sempre", () => {
   assert.deepEqual(cartoes, ["vontade", "escorregar", "modulo", "profissionais"]);
 });
 
+test("combinado de uma semana anterior: o cartão aparece para o \"Rever meu combinado\" (P3-T09)", () => {
+  const cartoes = cartoesDoPainel({
+    autolesaoAlerta: false,
+    abstinenciaAlerta: false,
+    meta: "parar",
+    checkinPendente: false,
+    combinadoDaSemana: false,
+    combinadoAnterior: true,
+    metaDaSemana: false,
+    modulo1Concluido: false,
+    ferramentas: 0,
+  });
+  assert.deepEqual(cartoes, ["vontade", "escorregar", "modulo", "combinado", "profissionais"]);
+});
+
 test("o aviso de abstinência só aparece com o alerta e a meta de diminuir ou parar", () => {
   for (const estado of estados()) {
     const esperado = estado.abstinenciaAlerta && (estado.meta === "diminuir" || estado.meta === "parar");

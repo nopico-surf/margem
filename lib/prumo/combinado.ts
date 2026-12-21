@@ -1,0 +1,123 @@
+import { IDS_DIAS, type Dia } from "../familia/escala";
+import type { Familia, Respostas } from "./diagnostico";
+import { TOLERANCIA } from "./familias";
+
+// Combinado de dias do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T09, módulo 4). Regras puras, sem banco e sem
+// tela, para o teste rodar direto no Node (scripts/prumo-combinado.test.mjs). Nível 1: revisão clínica antes da
+// P4. Os textos ficam aqui, exatamente como na fila. Nada daqui vai para o Mixpanel.
+
+export type TipoCombinado = "sem_usar" | "limite" | "medico";
+export type MedicoCombinado = "ja_falei" | "vou_falar";
+// Os três botões do aviso de abstinência.
+export type EscolhaDoAviso = "ja_falei" | "vou_falar" | "diminuindo";
+
+export const TIPOS_COMBINADO: TipoCombinado[] = ["sem_usar", "limite", "medico"];
+export const ESCOLHAS_DO_AVISO: EscolhaDoAviso[] = ["ja_falei", "vou_falar", "diminuindo"];
+export const MAXIMO_LIMITE = 120;
+
+export type OpcoesDoCombinado = {
+  // Os tipos que a tela oferece, na ordem.
+  tipos: TipoCombinado[];
+  // O aviso de abstinência e os três botões vêm antes dos tipos (não bloqueia).
+  avisoAntes: boolean;
+};
+
+// Com estas marcadas (em qualquer posição), só o combinado `medico`: com calmantes, a redução é gradual e com
+// médico; com opioide, o maior risco é a volta depois de dias sem usar.
+const SO_MEDICO: Familia[] = ["calmante", "remedio_indefinido", "opioide"];
+
+function corpoReage(respostas: Respostas | null | undefined) {
+  const valor = respostas?.abstinencia;
+  return valor === "as_vezes" || valor === "sim" || valor === "nunca_fico_sem";
+}
+
+// A linha mais restritiva da tabela vale (álcool com opioide: só `medico`).
+export function opcoesDoCombinado(
+  familias: Familia[],
+  perfil: { abstinencia_alerta?: boolean | null } | null | undefined,
+  respostas: Respostas | null | undefined,
+): OpcoesDoCombinado {
+  if (familias.some((familia) => SO_MEDICO.includes(familia))) return { tipos: ["medico"], avisoAntes: false };
+  const alerta =
+    (familias.includes("alcool") && perfil?.abstinencia_alerta === true) ||
+    (familias.includes("nps") && corpoReage(respostas)) ||
+    // Sem saber o que é, vale o pior caso (pesquisa substancias.md, 3.14).
+    familias.includes("outra");
+  return { tipos: ["sem_usar", "limite"], avisoAntes: alerta };
+}
+
+// Depois de um dos três botões do aviso: "Já falei" libera os dois tipos; "Prefiro começar diminuindo" abre
+// direto o `limite`; "Vou falar" grava o combinado `medico` da semana (a tela salva na hora).
+export function tiposDepoisDoAviso(escolha: EscolhaDoAviso): TipoCombinado[] {
+  if (escolha === "ja_falei") return ["sem_usar", "limite"];
+  if (escolha === "diminuindo") return ["limite"];
+  return ["medico"];
+}
+
+export const TEXTOS_AVISOS_COMBINADO = {
+  tolerancia:
+    "Depois de dias sem usar, o corpo perde a tolerância. Se voltar a usar, a quantidade de antes pode ser demais: use bem menos, nunca sem ninguém por perto, sem misturar, e ligue 192 se houver sonolência forte ou respiração lenta.",
+  estimulante: "Nas primeiras semanas sem usar, o humor pode cair muito. Se vier pensamento de se machucar, ligue 188 ou procure um CAPS AD.",
+  remedioPsiquiatrico: "Se você toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito: a dose pode precisar de ajuste.",
+  apostas: "Para dar um tempo de verdade, dá para bloquear o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.",
+  alcool:
+    "Se você bebia todos os dias, passar bem no primeiro dia não quer dizer que o risco passou: os sinais mais graves podem vir no segundo ou terceiro dia. Com tremor, confusão ou convulsão, ligue 192.",
+};
+
+// Avisos por família, abaixo dos tipos e antes do botão de salvar, para o tipo escolhido.
+export function avisosDoCombinado(familias: Familia[], tipo: TipoCombinado | null): string[] {
+  if (!tipo) return [];
+  const semUsar = tipo === "sem_usar";
+  const avisos: string[] = [];
+  if (semUsar && familias.some((familia) => TOLERANCIA.includes(familia))) avisos.push(TEXTOS_AVISOS_COMBINADO.tolerancia);
+  if (semUsar && familias.includes("estimulante")) avisos.push(TEXTOS_AVISOS_COMBINADO.estimulante);
+  if (familias.includes("nicotina") || familias.includes("maconha")) avisos.push(TEXTOS_AVISOS_COMBINADO.remedioPsiquiatrico);
+  if (semUsar && familias.includes("apostas")) avisos.push(TEXTOS_AVISOS_COMBINADO.apostas);
+  if (semUsar && familias.includes("alcool")) avisos.push(TEXTOS_AVISOS_COMBINADO.alcool);
+  return avisos;
+}
+
+export type CombinadoSalvo = { tipo: TipoCombinado; dias: Dia[]; limite: string | null; medico: MedicoCombinado | null };
+
+// Confere o que chega do navegador antes de gravar. `permitidos`: os tipos que a pessoa pode escolher (os de
+// opcoesDoCombinado, mais `medico`, que nunca é recusado). Dias sempre na ordem seg..dom.
+export function sanitizarCombinado(entrada: unknown, permitidos: TipoCombinado[]): CombinadoSalvo | null {
+  const bruto = (entrada && typeof entrada === "object" ? entrada : {}) as Record<string, unknown>;
+  const tipo = bruto.tipo as TipoCombinado;
+  if (!TIPOS_COMBINADO.includes(tipo) || !(permitidos.includes(tipo) || tipo === "medico")) return null;
+  const medico = bruto.medico === "ja_falei" || bruto.medico === "vou_falar" ? bruto.medico : null;
+  if (tipo === "medico") return { tipo, dias: [], limite: null, medico: medico ?? "vou_falar" };
+  const escolhidos = Array.isArray(bruto.dias) ? bruto.dias : [];
+  const dias = IDS_DIAS.filter((dia) => escolhidos.includes(dia));
+  if (!dias.length) return null;
+  if (tipo === "sem_usar") return { tipo, dias, limite: null, medico };
+  const limite = typeof bruto.limite === "string" ? bruto.limite.replace(/\s+/g, " ").trim().slice(0, MAXIMO_LIMITE) : "";
+  return limite ? { tipo, dias, limite, medico } : null;
+}
+
+export const TEXTOS_COMBINADO_PRUMO = {
+  titulo: "Um tempo combinado com você",
+  descricao: "Escolha um combinado pequeno para esta semana. Pedir menos na semana seguinte não é voltar atrás.",
+  tipos: {
+    sem_usar: "Dias sem usar",
+    limite: "Um limite por vez",
+    medico: "Conversar com um médico sobre como diminuir",
+  } as Record<TipoCombinado, string>,
+  apoios: {
+    sem_usar: "Escolha em quais dias da semana você não vai usar.",
+    limite: "Escolha os dias e escreva o seu limite, com as suas palavras. Por exemplo: até 2 latas, só até meia-noite, até R$ 50.",
+    medico: "Diminuir aos poucos, com um médico, é o jeito seguro. Na UBS é de graça, e os psiquiatras parceiros da Margem atendem online.",
+  } as Record<TipoCombinado, string>,
+  limiteRotulo: "Meu limite",
+  verPsiquiatra: "Ver psiquiatra parceiro",
+  verUbs: "Ver UBS perto de mim",
+  salvar: "Salvar o combinado da semana",
+  salvo: "Combinado salvo. Nos dias combinados, marque no painel como foi.",
+  escolhasDoAviso: {
+    ja_falei: "Já falei com um médico",
+    vou_falar: "Vou falar com um médico antes",
+    diminuindo: "Prefiro começar diminuindo",
+  } as Record<EscolhaDoAviso, string>,
+};
+
+export const HREF_UBS_COMBINADO = "https://www.google.com/maps/search/?api=1&query=UBS";

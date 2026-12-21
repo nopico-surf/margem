@@ -32,6 +32,8 @@ export type EstadoDoPainel = {
   checkinPendente: boolean;
   // Há combinado (módulo 4) para a semana de hoje.
   combinadoDaSemana: boolean;
+  // P3-T09, item 5: há combinado de uma semana anterior (o cartão oferece só o "Rever meu combinado").
+  combinadoAnterior?: boolean;
   // Há meta pequena ativa (módulo 1).
   metaDaSemana: boolean;
   modulo1Concluido: boolean;
@@ -50,7 +52,7 @@ export function cartoesDoPainel(estado: EstadoDoPainel): CartaoDoPainel[] {
   if (estado.sessaoPendente) cartoes.push("sessao");
   if (estado.checkinPendente) cartoes.push("checkin");
   cartoes.push("modulo");
-  if (estado.combinadoDaSemana) cartoes.push("combinado");
+  if (estado.combinadoDaSemana || estado.combinadoAnterior) cartoes.push("combinado");
   if (estado.metaDaSemana) cartoes.push("meta");
   if (estado.modulo1Concluido) cartoes.push("registro");
   if (estado.ferramentas > 0) cartoes.push("ferramentas");
