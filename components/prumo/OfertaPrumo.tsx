@@ -5,6 +5,7 @@ import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { ComoFuncionaOValor } from "@/components/familia/ComoFuncionaOValor";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
 import { GlifoCheckCircle } from "@/components/icons/glifos";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
   MENOR_VALOR_OFERECIDO,
@@ -42,18 +43,23 @@ const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const MINIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[0];
 const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PROGRAMA_COM_ACOMPANHAMENTO.length - 1];
 
-const CAMINHOS: Array<{ plano: Plano; titulo: string; texto: string; botao: string }> = [
+// O total mínimo do programa com acompanhamento: R$ 37 + R$ 75.
+const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIMA;
+
+const CAMINHOS: Array<{ plano: Plano; titulo: string; selo?: string; preco: string; texto: string; forte?: string }> = [
   {
     plano: "programa",
     titulo: "O Prumo",
-    texto: `As 8 semanas, com leitura, ferramentas e treino de conversa. Você escolhe quanto pagar, de R$ ${MINIMO} a R$ ${MAXIMO}.`,
-    botao: "Escolher meu valor e começar",
+    preco: `R$ ${MINIMO} a R$ ${MAXIMO}`,
+    texto: "As 8 semanas, com leitura, ferramentas e treino de conversa.",
   },
   {
     plano: "acompanhamento",
     titulo: "O Prumo com acompanhamento",
-    texto: `O programa com a primeira sessão com um psicólogo parceiro já incluída. O programa fica 20% mais barato, de R$ ${MINIMO_COM_ACOMPANHAMENTO} a R$ ${MAXIMO_COM_ACOMPANHAMENTO}, e você escolhe o valor da sessão, de R$ ${SESSAO_MINIMA} a R$ ${SESSAO_MAXIMA}.`,
-    botao: "Escolher meu valor com a sessão",
+    selo: "20% de desconto no programa",
+    preco: `R$ ${MINIMO_COM_ACOMPANHAMENTO} a R$ ${MAXIMO_COM_ACOMPANHAMENTO}`,
+    texto: `O programa com a primeira sessão com um psicólogo parceiro já incluída. Você escolhe o valor da sessão, de R$ ${SESSAO_MINIMA} a R$ ${SESSAO_MAXIMA}.`,
+    forte: `O total começa em R$ ${TOTAL_MINIMO_COM_ACOMPANHAMENTO}, pago num Pix só.`,
   },
 ];
 
@@ -65,7 +71,7 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
     track("prumo_oferta_vista", { variacao: variante });
   }, [variante]);
 
-  const clicar = (plano: Plano) => () => track("prumo_oferta_clicada", { variacao: variante, plano });
+  const clicar = (acao: string) => () => track("prumo_oferta_clicada", { variacao: variante, plano: acao });
 
   const caminhos = comSeguranca ? [...CAMINHOS].reverse() : CAMINHOS;
 
@@ -109,19 +115,27 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
                   </li>
                 ))}
               </ul>
+              <Badge color="primary" className="oferta-programa-selo-conteudo">O conteúdo é o mesmo em qualquer valor</Badge>
             </div>
           )}
 
           {comSeguranca && <p className="oferta-programa-seguranca">Na sua situação, ter um profissional junto faz ainda mais diferença.</p>}
 
           <div className="oferta-programa-inclui">
+            <div className="oferta-programa-cabecalho-planos">
+              <h3 className="oferta-programa-subtitulo-urbanist">Os dois jeitos de fazer o Prumo</h3>
+              <p className="oferta-programa-nota">Você escolhe o jeito e o valor na próxima tela.</p>
+            </div>
             <div className="oferta-programa-planos">
               {caminhos.map((caminho) => (
                 <div key={caminho.plano} className="oferta-programa-plano">
                   <div className="oferta-programa-plano-cabecalho">
-                    <h3 className="oferta-programa-plano-nome">{caminho.titulo}</h3>
+                    <h4 className="oferta-programa-plano-nome">{caminho.titulo}</h4>
+                    {caminho.selo && <Badge color="primary">{caminho.selo}</Badge>}
                   </div>
+                  <p className="oferta-programa-plano-preco">{caminho.preco}</p>
                   <p className="oferta-programa-nota">{caminho.texto}</p>
+                  {caminho.forte && <p className="oferta-programa-nota oferta-programa-nota-forte">{caminho.forte}</p>}
                 </div>
               ))}
             </div>
@@ -130,18 +144,9 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
           <div className="oferta-programa-fim">
             <SeloDevolucao />
             <div className="oferta-programa-acoes">
-              {caminhos.map((caminho, indice) => (
-                <Button
-                  key={caminho.plano}
-                  variante={indice === 0 ? "primary" : "secondary"}
-                  tamanho="medium"
-                  larguraTotal
-                  href={`/prumo/checkout?plano=${caminho.plano}`}
-                  onClick={clicar(caminho.plano)}
-                >
-                  {caminho.botao}
-                </Button>
-              ))}
+              <Button tamanho="medium" larguraTotal href="/prumo/checkout" onClick={clicar("escolher_valor")}>
+                Escolher meu valor e continuar
+              </Button>
               {variante === "lp" && (
                 <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico">
                   Começar pelo diagnóstico grátis
