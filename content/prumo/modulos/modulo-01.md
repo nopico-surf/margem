@@ -3,7 +3,7 @@ numero: 1
 titulo: "O que o uso resolve, e o que ele cobra"
 descricao: "Olhar com calma para o que o uso te dá e para o que ele tem cobrado, escolher a sua meta e saber o que fazer se escorregar."
 regua: "Olhar para o próprio uso pode trazer vergonha ou vontade de fechar a página. É comum, e costuma passar. Nesta semana, o pedido é olhar, não mudar."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 6

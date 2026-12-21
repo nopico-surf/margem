@@ -3,7 +3,7 @@ numero: 6
 titulo: "Os pensamentos que puxam para o uso"
 descricao: "Reconhecer os pensamentos que dão permissão para usar, responder a eles e resolver, passo a passo, os problemas que costumam estar por trás da vontade."
 regua: "Prestar atenção nos próprios pensamentos pode incomodar no começo: alguns parecem bobos, outros trazem culpa. Isso é comum. A ideia não é brigar com a cabeça, é perceber o que ela diz e escolher o que fazer com isso."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 6

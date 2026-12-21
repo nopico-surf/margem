@@ -3,7 +3,7 @@ numero: 2
 titulo: "Entender o seu padrão"
 descricao: "Pensar na última vez que você usou, ver o que vem antes e o que o uso dá, e montar um plano para um gatilho desta semana."
 regua: "Lembrar da última vez pode trazer de volta a vontade ou um pouco de vergonha. Isso acontece quando a gente olha de perto. Por isso o módulo termina com um plano, e não só com o mapa."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 6

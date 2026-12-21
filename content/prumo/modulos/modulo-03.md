@@ -3,7 +3,7 @@ numero: 3
 titulo: "Quando a vontade aperta"
 descricao: "Entender como a vontade forte funciona, o que ajuda na hora e montar o seu plano para ela, sempre à mão."
 regua: "Nesta semana você pode reparar mais na vontade, e ela pode parecer até maior. Não é piora: é atenção. Cada vez que ela passa sem uso, você aprende um pouco mais sobre como ela funciona."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 6

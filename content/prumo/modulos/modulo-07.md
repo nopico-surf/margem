@@ -3,7 +3,7 @@ numero: 7
 titulo: "Uma vida que valha mais do que o uso"
 descricao: "Dar notas de novo para a sua vida, encontrar outros jeitos de ter o que o uso dava e chegar perto de pessoas e grupos que apoiam."
 regua: "Olhar para a vida depois de semanas olhando para o uso pode mostrar buracos que estavam escondidos: tempo sobrando, amizades que se afastaram, coisas que você deixou de fazer. Isso não é sinal de que piorou. É o mapa do que dá para construir agora."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 6

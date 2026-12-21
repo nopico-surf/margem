@@ -3,7 +3,7 @@ numero: 5
 titulo: "Dizer não e pedir o que você precisa"
 descricao: "Recusar uma oferta sem se explicar demais, diminuir o acesso ao que puxa para o uso e pedir apoio a quem está perto."
 regua: "Dizer não costuma ser mais difícil com quem a gente gosta do que com estranhos. Nas primeiras vezes, a frase pode sair travada, e alguém pode insistir ou estranhar. Isso é comum e não quer dizer que deu errado."
-publicado: false
+publicado: true
 cenario_simulador: "oferta-de-amigo"
 audio: ""
 video: ""

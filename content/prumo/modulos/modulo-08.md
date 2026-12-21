@@ -3,7 +3,7 @@ numero: 8
 titulo: "Manter o que mudou, e se escorregar"
 descricao: "Montar um plano para depois das 8 semanas, saber o que fazer se escorregar e reconhecer a hora de buscar mais ajuda."
 regua: "Chegar ao fim do programa pode trazer alívio e também medo de ficar sem o apoio da semana. As duas coisas são comuns. O que você aprendeu continua aqui, e o plano da vontade e o 'Usei fora do que combinei' seguem abertos."
-publicado: false
+publicado: true
 audio: ""
 video: ""
 minutos: 7
