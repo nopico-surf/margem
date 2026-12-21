@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -179,7 +180,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   );
 
   const carrossel = (
-    <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id="prumo-profissionais-escorregar" origem="prumo-escorregar" />
+    <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-escorregar" />
   );
 
   // ===== Passo 1 =====
@@ -326,7 +327,9 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   return (
     <section className="familia-pergunta">
       {topo}
-      <h1 className="text-large">{T.conversar}</h1>
+      <h1 className="text-large">
+        <TextoComLinks texto={T.conversar} aoAbrir={() => rolarAoCarrossel(idProfissionaisPrumo("psicologo"))} />
+      </h1>
       {carrossel}
       <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
         {T.voltarAoPainel}

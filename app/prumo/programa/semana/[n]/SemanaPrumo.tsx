@@ -1,0 +1,79 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { GlifoArrowBack } from "@/components/icons/glifos";
+import { ItemPrumo } from "@/components/prumo/ItemPrumo";
+import { Button } from "@/components/ui/Button";
+import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
+import { ERRO_DO_PROGRAMA, useDadosDoPrograma } from "../../useDadosDoPrograma";
+
+// Uma semana do programa (redesenho do painel, etapa 1): o resumo do módulo, os 4 passos marcáveis e a ida para
+// a semana anterior e a seguinte. Semana que a pessoa não pode abrir volta para a lista do programa.
+export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: ModuloDoPainelPrumo[] }) {
+  const router = useRouter();
+  const { semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
+  const semana = semanas?.find((item) => item.numero === numero);
+  const fechada = semanas !== null && !semana?.abre;
+
+  useEffect(() => {
+    if (fechada) router.replace(HREFS_PAINEL_PRUMO.semanas);
+  }, [fechada, router]);
+
+  if (falhou) return <p className="familia-secao text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>;
+  if (!semanas || !semana || fechada) return <EsqueletoFamilia variante="painel" />;
+
+  const modulo = modulos.find((item) => item.numero === numero);
+  const seguinte = semanas.find((item) => item.numero === numero + 1);
+
+  return (
+    <section className="familia-pergunta">
+      <div className="familia-pergunta-topo">
+        <button className="familia-voltar" type="button" aria-label={T.voltarAoPrograma} onClick={() => router.push(HREFS_PAINEL_PRUMO.semanas)}>
+          <GlifoArrowBack size={24} />
+        </button>
+      </div>
+      <header className="familia-titulo">
+        <h1 className="header-large">{modulo?.titulo ?? T.semana(numero)}</h1>
+        <p className="text-medium-regular familia-texto-suave">{T.semanaDe8(numero)}</p>
+        {modulo?.descricao && <p className="text-large">{modulo.descricao}</p>}
+      </header>
+
+      <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosDaSemana}</h3>
+      <div className="prumo-itens">
+        {PASSOS_DA_SEMANA.map((passo) => {
+          const feito = semana.passosFeitos.includes(passo.numero);
+          return (
+            <ItemPrumo
+              key={passo.numero}
+              numero={passo.numero}
+              feito={feito}
+              naoIniciado
+              href={destinoDoPasso(numero, passo.numero)}
+              titulo={`${passo.nome} (${passo.minutos} min)`}
+              apoio={feito ? T.passoFeito : undefined}
+            />
+          );
+        })}
+      </div>
+
+      <div className="prumo-botoes-linha">
+        {numero > 1 && (
+          <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero - 1)}>
+            {T.semanaAnterior}
+          </Button>
+        )}
+        {numero < TOTAL_MODULOS_PRUMO && seguinte?.abre && (
+          <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero + 1)}>
+            {T.proximaSemana}
+          </Button>
+        )}
+      </div>
+      {numero < TOTAL_MODULOS_PRUMO && seguinte && !seguinte.abre && seguinte.data && (
+        <p className="text-medium-regular familia-texto-suave">{T.proximaLibera(numero + 1, diaEMes(seguinte.data))}</p>
+      )}
+    </section>
+  );
+}

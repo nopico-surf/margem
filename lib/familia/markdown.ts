@@ -16,7 +16,8 @@
 
 export type Frontmatter = Record<string, string | number | boolean>;
 
-export type Trecho = { texto: string; negrito: boolean };
+// `profissional`: o trecho é um link que abre o carrossel de parceiros do Prumo, escrito [médico](#profissionais:psiquiatra).
+export type Trecho = { texto: string; negrito: boolean; profissional?: "psiquiatra" | "psicologo" };
 
 export type BlocoMarkdown =
   | { tipo: "paragrafo"; trechos: Trecho[] }
@@ -125,11 +126,17 @@ export function separarFrontmatter(markdown: string): { dados: Frontmatter; corp
   return { dados, corpo: markdown.slice(achado[0].length) };
 }
 
+const LINK_PROFISSIONAL = /^\[([^\]]+)\]\(#profissionais:(psiquiatra|psicologo)\)$/;
+
 export function lerTrechos(texto: string): Trecho[] {
   return texto
-    .split(/(\*\*[^*]+\*\*)/)
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(#profissionais:(?:psiquiatra|psicologo)\))/)
     .filter(Boolean)
-    .map((parte) => (parte.startsWith("**") && parte.endsWith("**") ? { texto: parte.slice(2, -2), negrito: true } : { texto: parte, negrito: false }));
+    .map((parte): Trecho => {
+      const link = LINK_PROFISSIONAL.exec(parte);
+      if (link) return { texto: link[1], negrito: false, profissional: link[2] as "psiquiatra" | "psicologo" };
+      return parte.startsWith("**") && parte.endsWith("**") ? { texto: parte.slice(2, -2), negrito: true } : { texto: parte, negrito: false };
+    });
 }
 
 export function lerBlocosMarkdown(corpo: string): BlocoMarkdown[] {

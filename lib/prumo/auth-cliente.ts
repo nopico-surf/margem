@@ -2,7 +2,6 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Provedor } from "@/lib/familia/config";
-import { devAtivo, respostaDev } from "@/lib/familia/dev";
 
 // Sessão própria do Prumo: quem entra no Fôlego neste aparelho não fica com a sessão do Prumo, e o contrário
 // também. Mesmo projeto do Supabase: quem entra com a mesma conta Google nos dois tem o mesmo user_id, por isso
@@ -87,7 +86,6 @@ export async function provedorAtual() {
 
 // Há sessão do Prumo (de login ou sem login) neste aparelho? A do Fôlego não conta.
 export async function temSessaoPrumo() {
-  if (devAtivo()) return true;
   const auth = clienteAuth();
   if (!auth) return false;
   const { data } = await auth.auth.getSession();
@@ -95,9 +93,9 @@ export async function temSessaoPrumo() {
 }
 
 // fetch com o token da pessoa. Sem sessão devolve null, e a tela manda pro login.
-// No modo sem login (só localhost, lib/familia/dev.ts) responde de lá, sem token e sem banco.
+// O modo sem login do Fôlego (lib/familia/dev.ts) não vale aqui: o Prumo não tem rotas simuladas, e com o modo
+// ligado no navegador as telas ficavam no esqueleto para sempre.
 export async function chamarApi(caminho: string, init?: RequestInit) {
-  if (devAtivo()) return respostaDev(caminho, init);
   const token = await tokenAtual();
   if (!token) return null;
   return fetch(caminho, {

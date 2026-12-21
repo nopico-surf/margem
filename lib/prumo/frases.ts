@@ -47,4 +47,8 @@ export const TEXTOS_FRASES_PRUMO = {
   pedido: "Para pedir apoio:",
   minhas: "Minhas frases",
   copiar: "Copiar",
+  copiado: "Copiado",
+  dica: "Toque nas que combinam com você.",
+  guardar: "Guardar as frases escolhidas",
+  guardada: "Guardada",
 };

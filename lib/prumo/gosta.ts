@@ -12,6 +12,8 @@ export const TEXTOS_GOSTA_PRUMO = {
   campoDica: "Algo concreto e fácil de fazer no dia a dia. Toque numa ideia ou escreva a sua.",
   maisUma: "Que tal mais uma?",
   salvar: "Salvar minha lista",
+  contador: (n: number) => `${n} de 2`,
+  verMais: "Ver mais grupos de ideias",
 };
 
 export const GRUPOS_DE_IDEIAS_PRUMO: Array<{ id: BuscaId; rotulo: string; ideias: string[] }> = [

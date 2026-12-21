@@ -9,6 +9,7 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { ROTULOS_META_PRUMO } from "@/lib/prumo/configuracoes";
 import { OPCOES_META_PRUMO, TEXTOS_TELA_META_PRUMO as T } from "@/lib/prumo/escala";
+import { TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import type { MetaPrumo as Meta } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -87,7 +88,9 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
 
       {avisar && (
         <div className="familia-cartao familia-cartao-alerta">
-          <p className="text-large">{avisoAbstinencia}</p>
+          <p className="text-large">
+            <TextoComLinks texto={avisoAbstinencia} />
+          </p>
         </div>
       )}
 

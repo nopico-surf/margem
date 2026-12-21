@@ -358,5 +358,8 @@ export async function respostaDev(caminho: string, init?: RequestInit): Promise<
     return resposta;
   }
 
+  // Contato do diagnóstico do Prumo: no modo sem login não grava nada.
+  if (caminho === "/api/prumo/contato" && metodo === "POST") return json({ ok: true });
+
   return json({ error: "nao_encontrado" }, 404);
 }

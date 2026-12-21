@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo de listas, apoio e configurações do Prumo (descartável)</title>
+<style>
+  /* Protótipo só para aprovar o desenho das telas. Cores e medidas cruas valem só aqui; na implementação entram os tokens e os componentes do código. */
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#e9ece9;color:#171b18;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .menu{width:210px;font-size:14px}
+  .menu h2{font-size:16px;margin-bottom:10px}
+  .menu button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-weight:600;color:#4b554e;margin-bottom:4px;min-height:44px}
+  .menu button.on{background:#055c40;color:#fff}
+  .menu .peq{font-size:12px;color:#4b554e;line-height:1.45;margin-top:14px}
+  .menu label{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;font-weight:600}
+  .nota{width:330px;font-size:13.5px;line-height:1.5}
+  .nota h2{font-size:15px;margin-bottom:6px}
+  .nota h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#4b554e;margin:14px 0 4px}
+  .nota li{margin-left:18px;margin-bottom:5px}
+  .nota .ctl{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .nota .ctl b{font-size:12px;width:100%}
+  .nota .ctl button{border:1px solid #c9d2cb;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;background:#fff}
+  .nota .ctl button.on{background:#055c40;color:#fff;border-color:#055c40}
+  .rascunho{background:#fff3c4;color:#6b4e00;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+  .tel{width:390px;height:780px;background:#fff;border-radius:28px;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .topo{padding:12px 12px 4px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b554e;min-height:52px}
+  .topo b{font-family:Urbanist,Inter,sans-serif;font-size:18px;color:#055c40}
+  .voltar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#055c40}
+  .voltar svg{width:24px;height:24px}
+  .conteudo{flex:1;overflow:auto;padding:4px 20px 20px}
+  .rodape{padding:12px 20px 16px;border-top:1px solid #dbe2dc;background:#fff}
+  h1{font-family:Urbanist,Inter,sans-serif;font-size:26px;line-height:1.15;margin:4px 0 8px}
+  h1.m{font-size:20px;line-height:1.3;font-family:Inter,system-ui,sans-serif;font-weight:600}
+  h3{font-size:15px;font-weight:700;margin:22px 0 8px}
+  p{font-size:15px;line-height:1.45}
+  .suave{font-size:13px;color:#4b554e;line-height:1.45}
+  .gap{display:flex;flex-direction:column;gap:10px}
+  .linha{display:flex;gap:8px}
+  .linha>*{flex:1}
+  /* Botões: no máximo medium (48px). Pequeno e transparente para o resto. */
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 16px;border-radius:12px;font-weight:700;font-size:15px;background:#055c40;color:#fff}
+  a.btn{text-decoration:none}
+  .btn.sec{background:#eef3ef;color:#055c40}
+  .btn.out{background:#fff;border:1.5px solid #4b554e;color:#171b18}
+  .btn.peq{min-height:44px;font-size:14px}
+  .btn.ghost{background:none;color:#055c40}
+  .btn:disabled{background:#e3e8e4;color:#7b857e;cursor:not-allowed}
+  .btn.auto{width:auto}
+  .btn svg{width:20px;height:20px;flex:none}
+  .link{min-height:44px;padding:0 4px;color:#4b554e;text-decoration:underline;font-size:14px;font-weight:600}
+  .cartao{border:1px solid #dbe2dc;border-radius:16px;padding:14px;background:#fff}
+  .cartao.suavefundo{background:#f6f8f6;border-style:dashed}
+  .alerta{background:#fdf1e3;border-radius:16px;padding:16px;color:#4a2b00}
+  .pessoa{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .av{width:40px;height:40px;border-radius:50%;background:#d3f8e4;color:#055c40;font-weight:700;display:grid;place-items:center;flex:none}
+  .pessoa b{display:block;font-size:16px}
+  .pessoa span{font-size:13px;color:#4b554e}
+  .wa{color:#067550}
+  textarea,input[type=text],input[type=tel]{width:100%;border:1px solid #c9d2cb;border-radius:12px;padding:12px;font:inherit;font-size:15px;min-height:48px;background:#fff}
+  textarea{min-height:92px;resize:none;line-height:1.4}
+  label.c{display:block;font-size:13px;font-weight:600;color:#4b554e;margin:10px 0 4px}
+  .tag{font-size:12px;font-weight:700;color:#055c40;background:#eef3ef;border-radius:20px;padding:3px 10px;white-space:nowrap}
+  .ok{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#067550}
+  .ok svg{width:18px;height:18px}
+  /* Cartão tocável das frases */
+  .sel{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:56px;padding:12px 14px;border:1.5px solid #dbe2dc;border-radius:16px;background:#fff}
+  .sel .t{flex:1;font-size:16px;line-height:1.35}
+  .sel .t small{display:block;font-size:12px;color:#4b554e;font-weight:600;margin-bottom:2px}
+  .sel .bola{width:26px;height:26px;border-radius:50%;border:2px solid #b7c2ba;display:grid;place-items:center;flex:none;color:#fff}
+  .sel .bola svg{width:16px;height:16px;opacity:0}
+  .sel.on{border-color:#055c40;background:#eefdf5}
+  .sel.on .bola{background:#055c40;border-color:#055c40}
+  .sel.on .bola svg{opacity:1}
+  .sel.guard{background:#f6f8f6;cursor:default}
+  /* Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #c9d2cb;background:#fff;font-size:14px;font-weight:600;text-align:left}
+  .chip.on{background:#055c40;border-color:#055c40;color:#fff}
+  .chip.off{opacity:.45;cursor:not-allowed}
+  .contador{display:inline-block;font-weight:700;font-size:13px;color:#055c40;background:#eef3ef;border-radius:20px;padding:5px 12px}
+  .fixo{position:sticky;top:0;background:#fff;padding:6px 0 8px;z-index:2}
+  /* Interruptor */
+  .lin{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px;padding:6px 0;border-bottom:1px solid #eef1ee;text-align:left;width:100%}
+  .lin span.r{font-size:15px;line-height:1.3}
+  .sw{width:48px;height:28px;border-radius:14px;background:#b7c2ba;position:relative;flex:none;transition:.15s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+  .lin[aria-checked=true] .sw{background:#055c40}
+  .lin[aria-checked=true] .sw::after{left:23px}
+  .grupo{margin-top:18px}
+  .grupo>h3{margin:0 0 4px;color:#4b554e;font-size:13px;text-transform:none}
+  .isolado{margin-top:64px;padding-top:24px;border-top:1px solid #eef1ee;text-align:center}
+  /* Folha */
+  .veu{position:absolute;inset:0;background:#0006;display:flex;align-items:flex-end;z-index:5}
+  .folha{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px 20px 18px;max-height:92%;overflow:auto}
+  .folha h2{font-family:Urbanist,Inter,sans-serif;font-size:21px;margin-bottom:8px}
+  .folha ul{margin:8px 0 8px 20px;font-size:15px;line-height:1.5}
+  .toast{position:absolute;left:20px;right:20px;bottom:84px;background:#171b18;color:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;z-index:9}
+  /* Treino */
+  .faixa{display:flex;gap:8px;align-items:center;background:#eef3ef;color:#055c40;font-size:13px;font-weight:700;padding:8px 20px}
+  .faixa svg{width:18px;height:18px;flex:none}
+  .msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;margin-bottom:8px}
+  .msg.p{background:#f1f3f1;border-bottom-left-radius:4px}
+  .msg.v{background:#055c40;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .envio{display:flex;gap:8px;align-items:flex-end}
+  .envio textarea{min-height:48px;height:48px}
+  .envio .btn{width:auto;min-height:48px}
+  .carrossel{border:1px dashed #9fb0a4;border-radius:16px;padding:14px;background:#f6f8f6}
+  .carrossel small{font-size:11px;color:#4b554e;display:block;margin-bottom:6px}
+  mark.prov,.prov{background:none;color:inherit}
+  body.dest .prov{background:#fff3c4;box-shadow:0 0 0 2px #fff3c4;border-radius:3px}
+  body.dest .btn:not(.sec):not(.ghost):not(.out) .prov,body.dest .chip.on .prov{background:none;box-shadow:none;text-decoration:underline wavy #ffd84d;text-underline-offset:4px}
+  .opt{display:flex;align-items:center;width:100%;min-height:52px;padding:0 16px;border:1.5px solid #c9d2cb;border-radius:14px;font-size:16px;font-weight:600;text-align:left;background:#fff}
+</style>
+</head>
+<body class="dest">
+
+<nav class="menu" id="menu">
+  <h2>Prumo, apoio e ajustes</h2>
+  <button data-tela="rede">a. Rede de apoio</button>
+  <button data-tela="frases">b. Frases para dizer não</button>
+  <button data-tela="gosta">c. O que te faz bem</button>
+  <button data-tela="config">d. Configurações</button>
+  <button data-tela="treino">e. Treino com IA</button>
+  <button data-tela="escorregar">f. Se escorregar</button>
+  <label><input type="checkbox" id="dest" checked> Destacar texto provisório</label>
+  <p class="peq">Protótipo para aprovar o desenho. Nada é salvo. O texto das telas é o do código; o que é novo aparece com fundo amarelo e está listado em PROVISÓRIO na nota ao lado.</p>
+</nav>
+
+<div class="tel" id="tel">
+  <div class="topo" id="topo"></div>
+  <div class="conteudo" id="c"></div>
+  <div id="rod"></div>
+</div>
+
+<aside class="nota" id="nota"></aside>
+
+<script>
+const P = t => '<span class="prov">' + t + '</span>';
+const I = {
+  voltar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.6 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a4.6 4.6 0 01-2.2-2.2l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const HOJE = '21/12';
+
+// ===== TEXTO REAL (copiado de lib/prumo/*.ts e dos componentes) =====
+const MENSAGENS = [
+  "Oi! Lembrei de você. Quando der, me chama pra gente conversar um pouco?",
+  "As coisas estão pesadas por aqui. Topa um café ou uma ligação esta semana?",
+  "Tô precisando desabafar um pouco. Você tem um tempinho nos próximos dias?",
+  "Bateu saudade. Vamos marcar alguma coisa? Ia me fazer bem."
+];
+const FRASES = [
+  ["F1","Hoje não, valeu."],["F2","Tô dando um tempo. Vou de água."],["F3","Não vou, mas fico mais um pouco com vocês."],
+  ["F4","Já falei que não. Bora mudar de assunto?"],["F5","Não tô apostando mais. Me chama para outra coisa."],
+  ["F6","Tô tentando diminuir. Se eu recusar, me ajuda não insistindo?",true]
+];
+const GRUPOS_BEM = [
+  ["Relaxar",["Ouvir uma música calma","Um banho demorado","Sentar na varanda ou na calçada para ver o movimento","Um chá ou café no fim da tarde","Alongar o corpo"]],
+  ["Se divertir",["Ver um filme de comédia","Uma partida de baralho ou dominó","Ver vídeos engraçados","Olhar fotos de momentos bons","Cozinhar uma receita nova"]],
+  ["Se enturmar",["Chamar amigos ou parentes para um café em casa","Um passeio na praça do bairro","Ver um jogo de futebol com a família","Um lanche com gente querida","Uma ligação de vídeo com alguém de quem você gosta"]],
+  ["Alívio de um problema",["Uma caminhada ao ar livre","Colocar o problema no papel","Resolver uma pendência pequena","Um tempo em silêncio","Conversar sobre outra coisa"]],
+  ["Sentir emoção",["Assistir a um jogo importante do time","Um esporte ou exercício","Um passeio a um lugar novo","Montar ou consertar algo","Ver um filme de ação ou suspense"]],
+  ["Conseguir dormir",["Quarto escuro e silencioso","Um som de chuva para dormir","Um leite ou chá quente antes de deitar","Deixar o celular longe na hora de deitar","Uma rotina tranquila no fim da noite"]]
+];
+const GATILHOS = ["Com estresse ou ansiedade","Com tristeza ou solidão","Com certas pessoas ou em festas","Quando tenho dinheiro na mão","No fim do dia ou quando sobra tempo","Com cansaço, dor ou sem dormir","Não sei dizer"];
+const GRUPOS_APOIO = [
+  ["Alcoólicos Anônimos","Grupos de ajuda mútua para quem quer parar de beber, presenciais e online, sem custo.","Ver serviços perto de mim"],
+  ["CAPS AD","Serviço público de saúde para quem tem problemas com álcool e outras drogas.","Ver serviços perto de mim"]
+];
+// Atenção: o texto de CAPS AD acima é só um exemplo do formato; o real vem de CONTATOS_PRUMO (lib/prumo/ajuda.ts).
+
+// ===== Estado =====
+const S = {
+  tela:'rede',
+  rede:{modo:'duas', pessoas:[], msg:0, texto:MENSAGENS[0], copiado:false, contou:false, add:false, grupos:false, fui:{}},
+  frases:{sel:[], guardadas:[], propria:'', proprias:[], copiadas:{}},
+  gosta:{sel:[], aberto:false, own:''},
+  config:{email:true, whats:false, numero:'', discreto:false, ia:true, com:false, meta:'Usar menos', baixou:false, folha:false, apagada:false},
+  treino:{etapa:'inicio', msgs:[], rascunho:'', n:0},
+  esc:{etapa:'1', combinado:true, tolerancia:false, apostas:false, psi:false}
+};
+const PESSOAS = [{n:'Ana',t:'(11) 91234-5678'},{n:'Marcos',t:'(21) 98765-4321'},{n:'Dona Lúcia',t:'(31) 99876-1234'},{n:'Paulo',t:'(41) 91111-2222'},{n:'Rita',t:'(51) 93333-4444'}];
+function definirRede(m){
+  S.rede.modo = m;
+  S.rede.pessoas = m==='vazio' ? [] : m==='duas' ? PESSOAS.slice(0,2) : PESSOAS.slice();
+  S.rede.add = false; S.rede.contou = false;
+}
+definirRede('duas');
+
+let toastT;
+function toast(t){
+  const e = document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=t;
+  $('#tel').appendChild(e); clearTimeout(toastT);
+  toastT = setTimeout(()=>e.remove(), 2200);
+}
+
+// ===== Telas =====
+const T = {};
+// Cada tela devolve {topo, corpo, rodape, voltar}
+T.rede = () => {
+  const r = S.rede, n = r.pessoas.length;
+  let h = `<h1>A sua rede de apoio</h1><p>Dividir o peso com alguém de confiança alivia e ajuda a pensar com mais clareza. Não precisa contar tudo.</p>`;
+  if (n === 0) {
+    h += `<div class="cartao suavefundo" style="margin-top:18px">
+      <p style="font-weight:700;font-size:17px">${P('Nenhuma pessoa ainda')}</p>
+      <p class="suave" style="margin:6px 0 14px">Alguém que escuta sem julgar: da família, uma amizade antiga, alguém que já passou por algo parecido.</p>
+      <button class="btn" data-a="rede-add">${P('Adicionar uma pessoa')}</button></div>`;
+  } else {
+    h += `<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Quem pode estar com você</h3><span class="contador" style="margin-top:14px">${P(n+' de 5')}</span></div><div class="gap">`;
+    r.pessoas.forEach((p,i)=>{
+      h += `<div class="cartao"><div class="pessoa"><div class="av">${p.n[0]}</div><div><b>${p.n}</b><span>${p.t}</span></div></div>
+        <div class="linha"><button class="btn sec peq" data-a="ligar" data-i="${i}" aria-label="Ligar para ${p.n}">${I.tel}${P('Ligar')}</button>
+        <button class="btn sec peq wa" data-a="zap" data-i="${i}" aria-label="Mandar mensagem para ${p.n} pelo WhatsApp">${I.wa}${P('Mandar mensagem')}</button></div></div>`;
+    });
+    h += `</div>`;
+    h += n < 5 ? `<button class="btn ghost peq" style="margin-top:6px" data-a="rede-add">${P('Adicionar outra pessoa')}</button>`
+               : `<p class="suave" style="margin-top:10px">${P('Cinco pessoas é o máximo. Para trocar alguém, toque no nome dela.')}</p>`;
+    h += `<h3>Uma mensagem para começar</h3>
+      <label class="c" for="msgtxt" style="margin-top:0">${P('Pode mudar o texto antes de mandar')}</label>
+      <textarea id="msgtxt" data-in="rede-msg">${r.texto}</textarea>
+      <div class="linha" style="margin-top:8px">
+        <button class="btn ghost peq" data-a="rede-trocar">${P('Ver outra mensagem')}</button>
+        <button class="btn sec peq" data-a="copiar">${r.copiado ? P('Copiado') : P('Copiar')}</button></div>
+      <div style="margin-top:14px">${r.contou
+        ? `<span class="ok" role="status">${I.ok}Concluído em ${HOJE}</span>`
+        : `<button class="link" data-a="contou">Contar que mandei</button>`}</div>
+      <div class="cartao" style="margin-top:18px;padding:0">
+        <button class="lin" style="padding:6px 14px;border:0" data-a="rede-grupos" aria-expanded="${r.grupos}"><span class="r" style="font-weight:700">Um grupo de apoio</span>${I.chev}</button>
+        ${r.grupos ? `<div style="padding:0 14px 14px"><p class="suave">Existem grupos de pessoas que passam pelo mesmo. Na primeira vez, você pode só ouvir e ver como é.</p>
+          ${GRUPOS_APOIO.map((g,i)=>`<div style="margin-top:14px"><b style="font-size:15px">${g[0]}</b><p class="suave">${g[1]}</p>
+            <div class="linha" style="margin-top:6px"><button class="btn sec peq" data-a="ver" >${g[2]}</button>
+            ${r.fui[i] ? `<span class="ok" role="status" style="justify-content:center">${I.ok}Concluído em ${HOJE}</span>` : `<button class="btn ghost peq" data-a="fui" data-i="${i}">Contar que fui</button>`}</div></div>`).join('')}</div>` : ''}
+      </div>`;
+  }
+  let sheet = '';
+  if (r.add) sheet = `<div class="veu"><div class="folha"><h2>${P('Adicionar uma pessoa')}</h2>
+      <label class="c" for="f-n">${P('Nome ou apelido (só você vê)')}</label><input type="text" id="f-n" autocomplete="off" placeholder="Ana">
+      <label class="c" for="f-t">${P('Telefone com DDD')}</label><input type="tel" id="f-t" placeholder="(11) 91234-5678">
+      <div class="gap" style="margin-top:16px"><button class="btn" data-a="rede-salvar">${P('Salvar pessoa')}</button><button class="btn ghost" data-a="rede-fechar">${P('Voltar à rede')}</button></div></div></div>`;
+  return {corpo:h+sheet};
+};
+
+T.frases = () => {
+  const f = S.frases;
+  const todas = FRASES.map(x=>({id:x[0],t:x[1],pedido:x[2]})).concat(f.proprias.map((t,i)=>({id:'P'+i,t})));
+  let h = `<h1>Frases para dizer não</h1><p class="suave" style="margin-bottom:12px">${P('Toque nas que combinam com você. Escolha as 2 que mais combinam e guarde.')}</p><div class="gap">`;
+  todas.forEach(x=>{
+    const g = f.guardadas.includes(x.id), s = f.sel.includes(x.id);
+    h += `<button class="sel ${s?'on':''} ${g?'guard':''}" role="checkbox" aria-checked="${s||g}" ${g?'disabled':''} data-a="frase" data-id="${x.id}">
+      <span class="t">${x.pedido?'<small>Para pedir apoio:</small>':''}${x.t}</span>
+      ${g ? `<span class="tag">${P('Guardada')}</span>` : `<span class="bola">${I.ok}</span>`}</button>`;
+  });
+  h += `</div><label class="c" for="propria" style="margin-top:16px">Escrever a minha frase</label>
+    <input type="text" id="propria" data-in="frase-propria" maxlength="280" autocomplete="off" value="${f.propria.replace(/"/g,'&quot;')}">
+    ${f.propria.trim() ? `<button class="btn ghost peq" style="margin-top:6px" data-a="frase-incluir">${P('Incluir a minha frase na lista')}</button>` : ''}`;
+  const guardadasTxt = todas.filter(x=>f.guardadas.includes(x.id));
+  if (guardadasTxt.length) {
+    h += `<h3>Minhas frases</h3><div class="gap">` + guardadasTxt.map(x=>`<div class="cartao"><p style="font-size:16px">${x.t}</p>
+      <button class="btn sec peq auto" style="margin-top:8px" data-a="frase-copiar" data-id="${x.id}">${f.copiadas[x.id]?P('Copiado'):'Copiar'}</button></div>`).join('') + `</div>`;
+  }
+  const n = f.sel.length;
+  const rodape = `<div class="rodape">
+    ${n ? '' : (f.guardadas.length ? `<p class="ok" role="status" style="margin-bottom:8px">${I.ok}${P('Frases guardadas')}</p>`:'')}
+    <button class="btn" data-a="frase-guardar" ${n?'':'disabled'}>${P('Guardar as frases escolhidas')}${n?` (${n})`:''}</button></div>`;
+  return {corpo:h, rodape, voltar:true};
+};
+
+T.gosta = () => {
+  const g = S.gosta, n = g.sel.length, cheio = n >= 3;
+  let h = `<h1>O que te faz bem</h1><p>${P('Pense em 3 coisas que você gosta de fazer sem usar.')} Ter isso à mão ajuda justamente nos dias mais difíceis.</p>`;
+  h += `<div class="fixo" style="margin-top:8px"><span class="contador" role="status">${P(n+' de 3')}</span>
+    ${n ? `<div class="chips" style="margin-top:8px">${g.sel.map((s,i)=>`<button class="chip on" data-a="gosta-tirar" data-i="${i}" aria-label="Tirar: ${s}">${s} ${P('×')}</button>`).join('')}</div>` : ''}</div>`;
+  h += `<p class="suave" style="margin:6px 0 4px">Sugestões. Toque para preencher, e depois mude as palavras do seu jeito.</p>`;
+  const vis = g.aberto ? GRUPOS_BEM : GRUPOS_BEM.slice(0,2);
+  vis.forEach(([nome,ideias])=>{
+    h += `<div style="margin-top:14px"><p style="font-weight:700;font-size:14px;margin-bottom:6px">${nome}</p><div class="chips">` +
+      ideias.map(i=>{ const on = g.sel.includes(i); return `<button class="chip ${on?'on':''} ${(!on&&cheio)?'off':''}" aria-pressed="${on}" data-a="gosta-chip" data-v="${i.replace(/"/g,'&quot;')}">${i}</button>`; }).join('') + `</div></div>`;
+  });
+  if (!g.aberto) h += `<button class="btn sec peq" style="margin-top:14px" data-a="gosta-mais">${P('Ver mais grupos de ideias')}</button>`;
+  h += `<label class="c" for="own" style="margin-top:18px">O que te faz bem</label>
+    <input type="text" id="own" data-in="gosta-own" ${cheio?'disabled':''} maxlength="80" autocomplete="off" value="${g.own.replace(/"/g,'&quot;')}">
+    <p class="suave" style="margin-top:4px">Algo concreto e fácil de fazer no dia a dia. Toque numa ideia ou escreva a sua.</p>
+    ${g.own.trim() && !cheio ? `<button class="btn ghost peq" data-a="gosta-incluir">${P('Incluir na minha lista')}</button>` : ''}
+    ${cheio ? `<p class="suave" style="margin-top:6px">${P('Já são 3. Para trocar, toque numa escolhida.')}</p>` : ''}
+    ${n>0 && n<3 ? `<p class="suave" style="margin-top:6px">Que tal mais uma?</p>`:''}`;
+  return {corpo:h, voltar:true, rodape:`<div class="rodape"><button class="btn" data-a="gosta-salvar" ${n?'':'disabled'}>Salvar minha lista</button></div>`};
+};
+
+function sw(id, rotulo, on, extra){
+  return `<button class="lin" role="switch" aria-checked="${on}" data-a="sw" data-id="${id}"><span class="r">${rotulo}</span><span class="sw"></span></button>${extra||''}`;
+}
+T.config = () => {
+  const c = S.config;
+  if (c.apagada) return {voltar:false, corpo:`<h1 style="margin-top:80px">Sua conta do Prumo foi apagada.</h1><p>Se quiser voltar um dia, o diagnóstico grátis continua aberto.</p><button class="btn" style="margin-top:20px" data-a="cfg-reiniciar">Ir para o início</button>`};
+  let h = `<h1>Configurações</h1>
+  <div class="grupo"><h3>${P('Minha meta')}</h3><div class="cartao"><p>Sua meta: ${c.meta}</p><button class="btn sec peq auto" style="margin-top:8px" data-a="meta">Trocar a minha meta</button></div></div>
+  <div class="grupo"><h3>${P('Avisos')}</h3>
+    ${sw('email','Avisos por e-mail',c.email)}
+    ${sw('whats','Avisos por WhatsApp',c.whats)}
+    <p class="suave" style="margin:6px 0">A prévia da mensagem aparece na tela bloqueada do celular. Ligue só se ninguém mais olha o seu celular.</p>
+    ${c.whats ? `<label class="c" for="num">WhatsApp</label><input type="tel" id="num" data-in="cfg-num" placeholder="(11) 91234-5678" value="${c.numero}">` : ''}
+    ${sw('discreto','Modo discreto neste aparelho',c.discreto)}
+    <p class="suave" style="margin:6px 0">O nome da aba vira "Anotações", e a tela fica coberta quando você volta depois de um tempo fora.</p></div>
+  <div class="grupo"><h3>${P('Meus dados')}</h3>
+    ${sw('ia','Usar o treino de conversa com inteligência artificial',c.ia)}
+    <p class="suave" style="margin:6px 0">Quero usar o treino de conversa com inteligência artificial. O que eu escrever no treino é processado pelo Google, em parte fora do Brasil, e não fica guardado.</p>
+    ${sw('com','Receber conteúdos e novidades da Margem por e-mail',c.com)}
+    <div style="margin-top:14px"><button class="btn sec" data-a="baixar">${c.baixou?P('Meus dados baixados'):'Baixar meus dados'}</button></div></div>
+  <div class="isolado"><button class="link" data-a="apagar">Apagar minha conta do Prumo</button></div>`;
+  let sheet = '';
+  if (c.folha) sheet = `<div class="veu"><div class="folha" role="dialog" aria-label="Apagar a sua conta do Prumo"><h2>Apagar a sua conta do Prumo</h2>
+    <p>Tudo o que você guardou no Prumo vai ser apagado:</p>
+    <ul><li>diagnóstico</li><li>diário</li><li>planos</li><li>combinados</li><li>check-ins</li><li>anotações</li></ul>
+    <p><b>Não tem como desfazer.</b> Se você comprou o programa, o registro do pagamento fica, sem ligação com você.</p>
+    <button class="link" style="margin-top:4px" data-a="baixar-antes">${P('Baixar meus dados antes')}</button>
+    <div class="gap" style="margin-top:12px"><button class="btn" data-a="apagar-voltar">Voltar às configurações</button>
+    <button class="btn out" data-a="apagar-confirmar">Apagar minha conta do Prumo permanentemente</button></div></div></div>`;
+  return {corpo:h+sheet, voltar:true};
+};
+
+const RESP = ['Ué, desde quando você recusa?','Só um pouquinho, pra acompanhar.','Tá tudo bem com você?'];
+const SUG = [FRASES[0][1],FRASES[3][1],FRASES[2][1]];
+const RISCO = /machucar|morrer|me matar|acabar com tudo/i;
+T.treino = () => {
+  const t = S.treino, tit='Quando alguém querido oferece';
+  if (t.etapa==='inicio') return {voltar:true, corpo:`<h1>${tit}</h1>
+    <p>Fim de tarde na casa de uma pessoa amiga de muitos anos. A conversa está boa, e ela estende a mão e oferece, como quem oferece um café: 'Toma, pega aí.'</p>
+    <p class="suave" role="note" style="margin-top:14px;display:flex;gap:8px"><span style="width:20px;flex:none;color:#055c40">${I.info}</span><span>Este treino é feito por uma inteligência artificial, não por uma pessoa nem por um profissional. Ela pode errar.</span></p>
+    <p style="margin-top:14px"><b>Seu objetivo:</b> Dizer não logo de cara, sem explicação comprida, e propor outra coisa.</p>
+    <p class="suave" style="margin-top:10px">Você escreve até 8 mensagens. Quando quiser, termine e veja o retorno.</p>`,
+    rodape:`<div class="rodape"><button class="btn" data-a="t-comecar">Começar o treino</button></div>`};
+  if (t.etapa==='conversa') {
+    const msgs = `<div class="msg p">Toma, pega aí.</div>` + t.msgs.map(m=>`<div class="msg ${m.v?'v':'p'}">${m.t}</div>`).join('');
+    return {topo:'treino', corpo:`${msgs}`, faixa:true,
+      rodape:`<div class="rodape"><p class="suave" style="margin-bottom:6px">${P('Respostas para começar')}</p>
+      <div class="chips" style="margin-bottom:10px">${SUG.map(s=>`<button class="chip" data-a="t-sug" data-v="${s}">${s}</button>`).join('')}</div>
+      <div class="envio"><div style="flex:1"><label class="c" for="rasc" style="margin:0 0 3px">Escreva o que você diria</label><textarea id="rasc" data-in="t-rasc" maxlength="500">${t.rascunho}</textarea></div>
+      <button class="btn" data-a="t-enviar" ${t.rascunho.trim()?'':'disabled'}>${P('Enviar')}</button></div>
+      <p class="suave" style="margin-top:4px">Mensagem ${t.n+1} de 8</p></div>`};
+  }
+  if (t.etapa==='seguranca') return {voltar:true, corpo:`<h1>Sua segurança vem primeiro</h1>
+    <p>Se você ou alguém perto de você está em perigo agora, peça ajuda já. Nenhuma conversa vale mais do que a sua segurança.</p>
+    <div class="alerta gap" style="margin-top:16px"><a class="btn" href="tel:188" data-a="ligar-crise" data-n="188">${I.tel}Ligar para o 188</a><a class="btn sec" href="tel:192" data-a="ligar-crise" data-n="192">${I.tel}Ligar para o 192</a></div>
+    <button class="btn ghost" style="margin-top:12px" data-a="ver">Abrir meu plano para a vontade</button>`};
+  return {voltar:true, corpo:`<h1>Como foi o seu treino</h1>
+    <p class="suave" role="note" style="display:flex;gap:8px"><span style="width:20px;flex:none;color:#055c40">${I.info}</span><span>Este retorno foi escrito por uma IA e pode ter erros. Use o que fizer sentido pra você.</span></p>
+    <div class="cartao gap" style="margin-top:14px;gap:12px">
+      <div><span class="tag">O que funcionou</span><p style="margin-top:4px">${P('O não veio primeiro, antes de qualquer desculpa.')}</p></div>
+      <div><span class="tag">O que tentar diferente</span><p style="margin-top:4px">${P('Propor outra coisa logo depois do não.')}</p></div>
+      <div><span class="tag">Uma frase para levar</span><p style="margin-top:4px">${P('Hoje não, valeu. Bora tomar um café?')}</p></div></div>`,
+    rodape:`<div class="rodape"><button class="btn" data-a="t-fim">Voltar ao painel</button></div>`};
+};
+
+const OPC = (rotulos, ac) => `<div class="gap">${rotulos.map((r,i)=>`<button class="opt" data-a="${ac}" data-i="${i}">${r}</button>`).join('')}</div>`;
+T.escorregar = () => {
+  const e = S.esc, psi = `<div class="carrossel" style="margin-top:14px"><small>Cartão de psicólogo parceiro (componente CardProfissionais, já existe)</small><b>Psicóloga parceira</b><p class="suave">Atende online, no valor social.</p><button class="btn sec peq auto" style="margin-top:8px" data-a="ver">Ver psicólogo parceiro</button></div>`;
+  if (e.etapa==='1') return {voltar:true, corpo:`<h1 class="m">Antes de tudo: como você está agora?</h1><div style="margin-top:14px">${OPC(['Estou bem','Estou passando mal','Estou pensando em me machucar'],'esc-estado')}</div>`};
+  if (e.etapa==='passou') return {voltar:true, corpo:`<div class="alerta"><h1 class="m" style="font-size:18px">Ligue 192 agora se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte. Enquanto a ajuda não chega, não fique sem ninguém por perto.</h1>
+    <div class="gap" style="margin-top:14px"><a class="btn" href="tel:192" data-a="ligar-crise" data-n="192">${I.tel}Ligar para o 192</a><button class="btn ghost peq" data-a="ver">Ver o que fazer agora</button></div></div>
+    <button class="btn ghost" style="margin-top:12px" data-a="esc-ir" data-e="bem">Continuar quando estiver melhor</button>`};
+  if (e.etapa==='auto') return {voltar:true, corpo:`<div class="alerta"><h1 class="m" style="font-size:18px">Que bom que você contou. Você não precisa atravessar isso sem ninguém. Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo.</h1>
+    <div class="gap" style="margin-top:14px"><a class="btn" href="tel:188" data-a="ligar-crise" data-n="188">${I.tel}Ligar para o 188</a><a class="btn sec" href="tel:192" data-a="ligar-crise" data-n="192">${I.tel}Ligar para o 192</a>
+    <button class="btn ghost peq" data-a="esc-psi">Ver psicólogo parceiro</button></div></div>${e.psi?psi:''}`};
+  if (e.etapa==='bem') {
+    const ac = e.apostas ? 'Voltar a apostar acontece com muita gente que está mudando. O mais perigoso agora é tentar recuperar o que perdeu: isso costuma aumentar a perda. Uma escorregada não apaga o que você já fez.'
+                         : 'Usar fora do combinado acontece com muita gente que está mudando. Uma escorregada não apaga o que você já fez. O que aconteceu diz mais sobre a situação do que sobre quem você é.';
+    return {voltar:true, corpo:`<h1 class="m">${ac}</h1>
+      <p style="margin-top:14px;font-weight:600">Agora, três coisas: parar por aqui, sair do lugar onde está, se der, e falar com alguém.</p>
+      <div class="gap" style="margin-top:12px"><button class="btn sec" data-a="ligar" data-i="0">${I.tel}Ligar para Ana</button><button class="btn sec wa" data-a="zap" data-i="0">${I.wa}Mandar mensagem para Ana</button>
+      <button class="btn ghost peq" data-a="ver">Abrir meu plano para a vontade</button></div>
+      ${e.tolerancia ? `<div class="alerta" style="margin-top:12px"><p>Se você tinha ficado dias sem usar, o corpo perdeu a tolerância. A quantidade de antes pode ser demais: não use mais hoje, não fique sem ninguém por perto e ligue 192 se houver sonolência forte ou respiração lenta.</p></div>`:''}`,
+      rodape:`<div class="rodape"><button class="btn" data-a="esc-ir" data-e="4">Continuar</button></div>`};
+  }
+  if (e.etapa==='4') return {voltar:true, corpo:`<h1 class="m">Se quiser, conte o que estava acontecendo antes. Isso entra no seu mapa.</h1><p class="suave" style="margin:6px 0 12px">${P('Um toque e segue. Dá para pular.')}</p>
+    <div class="chips">${GATILHOS.map(g=>`<button class="chip" data-a="esc-antes">${g}</button>`).join('')}<button class="chip" style="border-style:dashed" data-a="esc-antes">Prefiro não contar agora</button></div>`};
+  if (e.etapa==='5') return {voltar:true, corpo:`<h1 class="m">E o combinado desta semana?</h1><div style="margin-top:14px">${OPC(['Deixar mais leve','Manter como está'],'esc-combinado')}</div>`};
+  return {voltar:true, corpo:`<h1 class="m">Se quiser conversar com alguém sobre isso, os psicólogos parceiros da Margem atendem online, no valor social.</h1>${psi}`,
+    rodape:`<div class="rodape"><button class="btn" data-a="esc-fim">Voltar ao painel</button></div>`};
+};
+
+// ===== Notas laterais =====
+function ctl(titulo, botoes){ return `<div class="ctl"><b>${titulo}</b>${botoes.map(b=>`<button class="${b[2]?'on':''}" data-a="${b[0]}" data-v="${b[3]||''}">${b[1]}</button>`).join('')}</div>`; }
+const NOTAS = {
+  rede(){ return `<h2>a. Rede de apoio</h2>
+  <p><span class="rascunho">Hoje</span> 12 botões iguais e "Copiar mensagem" 4 vezes.</p>
+  <h4>Decisões</h4><ul><li>Cada pessoa é um cartão com 2 gestos a um toque: Ligar e Mandar mensagem (ícone de WhatsApp diferente do de telefone).</li><li>Uma só mensagem, editável, com um só Copiar que vira Copiado. As 4 mensagens prontas do código entram por "Ver outra mensagem".</li><li>Máximo de 5 pessoas, contador visível.</li><li>"Contar que mandei" é um link neutro, vira "Concluído em".</li><li>Grupos de apoio ficam recolhidos, para não competir com as pessoas.</li></ul>
+  ${ctl('Estado da tela',[['modo','Vazio',S.rede.modo==='vazio','vazio'],['modo','2 pessoas',S.rede.modo==='duas','duas'],['modo','5 pessoas (limite)',S.rede.modo==='cinco','cinco']])}
+  <h4>Provisório</h4><ul><li>"Nenhuma pessoa ainda", "Adicionar uma pessoa", "Adicionar outra pessoa", "Ligar", "Mandar mensagem" (curtos, por já estarem no cartão da pessoa), "Copiar"/"Copiado" (no código é "Copiar mensagem"), "Ver outra mensagem", "n de 5", folha de adicionar (telefone, salvar, voltar), aviso de limite.</li><li>Hoje o código guarda só 2 nomes e sem telefone; 5 pessoas com telefone pede mudança no que é salvo.</li><li>Nomes e telefones são exemplos.</li></ul>`; },
+  frases(){ return `<h2>b. Frases para dizer não</h2>
+  <p><span class="rascunho">Hoje</span> 7 botões "Salvar esta frase" idênticos.</p>
+  <h4>Decisões</h4><ul><li>Cada frase é um cartão tocável. Um toque seleciona (marca verde e check).</li><li>Um único botão no fim, fixo: "Guardar as frases escolhidas", com a contagem.</li><li>Depois de guardar a frase mostra "Guardada" e entra em "Minhas frases" com "Copiar". Rótulos diferentes entre si.</li><li>Frase própria entra na lista como as outras.</li><li>O módulo 5 pede 2 frases (FRASES_PARA_CONCLUIR_PRUMO), por isso a dica.</li></ul>
+  <h4>Provisório</h4><ul><li>Dica "Toque nas que combinam...", "Guardar as frases escolhidas", "Guardada", "Frases guardadas", "Incluir a minha frase na lista".</li><li>Texto de confirmação de frase guardada e de erro continuam pendência do fundador, como no código.</li></ul>`; },
+  gosta(){ return `<h2>c. O que te faz bem</h2>
+  <p><span class="rascunho">Hoje</span> 30 botões de atividades (6 grupos x 5).</p>
+  <h4>Decisões</h4><ul><li>Abre com 2 grupos (10 ideias) e "Ver mais grupos de ideias" mostra os outros 4. O catálogo real tem exatamente 5 ideias por grupo, então o "Ver mais" age sobre grupos, não sobre ideias.</li><li>Escolhas em chips, que ficam também fixas no topo com o contador "n de 3" e um toque para tirar.</li><li>No limite, o resto fica apagado e o campo próprio fecha, com a dica de como trocar.</li></ul>
+  <h4>Provisório</h4><ul><li>O limite de 3: o código hoje limita a 2 (a intro diz "2 coisas"). O protótipo usa 3 como no pedido; trocar exige ajustar o salvamento.</li><li>"n de 3", "Ver mais grupos de ideias", "Já são 3. Para trocar, toque numa escolhida.", "Incluir na minha lista".</li></ul>`; },
+  config(){ return `<h2>d. Configurações</h2>
+  <p><span class="rascunho">Hoje</span> "Apagar minha conta" no mesmo nível dos outros.</p>
+  <h4>Decisões</h4><ul><li>Três grupos: Minha meta, Avisos, Meus dados.</li><li>"Baixar meus dados" é botão secundário, dentro de Meus dados.</li><li>"Apagar minha conta do Prumo" fica sozinho no fim, longe do resto, em link cinza neutro. Sem vermelho e sem botão cheio.</li><li>A folha de confirmação lista o que some e diz que não dá para desfazer. O botão que fica em destaque é o seguro ("Voltar às configurações"); apagar é contorno neutro. Fora de fluxo de crise, então a folha é permitida.</li></ul>
+  <h4>Provisório</h4><ul><li>Os nomes dos três grupos, "Meus dados baixados", "Baixar meus dados antes" e a lista em tópicos (o texto é o do código, só quebrado em lista).</li><li>Interruptor de contato humano não aparece: está desligado por constante.</li></ul>`; },
+  treino(){ return `<h2>e. Treino com IA</h2>
+  <h4>Decisões</h4><ul><li>Faixa fixa curta no topo da conversa. Sem narrar o que o sistema faz.</li><li>O aviso longo e legalmente completo (texto do código) fica na tela de começar, antes da conversa.</li><li>"Encerrar treino" sempre visível no topo.</li><li>Respostas sugeridas em chips (frases prontas reais) que preenchem o campo, editáveis.</li><li>Retorno em 3 linhas curtas. Termo de risco leva à tela de segurança com 188 e 192 tocáveis, sem modal.</li></ul>
+  ${ctl('Ir para a etapa',[['t-etapa','Começar',S.treino.etapa==='inicio','inicio'],['t-etapa','Conversa',S.treino.etapa==='conversa','conversa'],['t-etapa','Segurança',S.treino.etapa==='seguranca','seguranca'],['t-etapa','Retorno',S.treino.etapa==='retorno','retorno']])}
+  <p class="suave" style="margin-top:8px">Na conversa, escrever "quero me machucar" leva à tela de segurança.</p>
+  <h4>Provisório</h4><ul><li>Faixa "Treino com IA. Não é terapia." (pedido).</li><li>"Encerrar treino", "Enviar", "Respostas para começar".</li><li>Retorno de 3 linhas: o conteúdo é exemplo do que a IA devolveria; os 3 rótulos são os do código.</li><li>Falas do personagem vêm do arquivo do cenário (nota_do_personagem), mas na tela real são geradas pela IA.</li></ul>`; },
+  escorregar(){ return `<h2>f. Se escorregar</h2>
+  <h4>Decisões</h4><ul><li>Triagem de uma pergunta com 3 respostas, todas do mesmo peso.</li><li>"Estou bem": o passo 2 (acolhimento) foi fundido com o 3 (três coisas) numa tela só, com um só botão, "Continuar". O botão "Ver o que fazer agora" some.</li><li>Passos 4 e 5 seguem opcionais, de um toque. Fim com o botão "Voltar ao painel".</li><li>Sem confirmação em nenhum passo. 188 e 192 sempre tocáveis. Sem culpa: o texto é o do código.</li></ul>
+  ${ctl('Variações',[['esc-v','Com combinado',S.esc.combinado,'combinado'],['esc-v','Ficou dias sem usar',S.esc.tolerancia,'tolerancia'],['esc-v','Foco em apostas',S.esc.apostas,'apostas']])}
+  ${ctl('Ir para',[['esc-ir','Passo 1',S.esc.etapa==='1','1'],['esc-ir','Estou bem',S.esc.etapa==='bem','bem'],['esc-ir','Passo 4',S.esc.etapa==='4','4'],['esc-ir','Passo 5',S.esc.etapa==='5','5'],['esc-ir','Passo 6',S.esc.etapa==='6','6']])}
+  <h4>Provisório</h4><ul><li>"Um toque e segue. Dá para pular." no passo 4.</li><li>O cartão de psicólogo é só um marcador do componente que já existe.</li></ul>`; }
+};
+
+// ===== Render =====
+function render(){
+  const fo = document.activeElement, id = fo && fo.id, ss = fo && fo.selectionStart;
+  const sc = $('#c').scrollTop;
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on', b.dataset.tela===S.tela));
+  const r = T[S.tela]();
+  const titulos = {rede:'Prumo',frases:'Prumo',gosta:'Prumo',config:'Prumo',treino:'Prumo',escorregar:'Prumo'};
+  const tem = r.voltar || r.topo;
+  $('#topo').innerHTML = (tem ? `<button class="voltar" data-a="voltar" aria-label="Voltar">${I.voltar}</button>` : '<span style="width:44px"></span>')
+    + `<b>${titulos[S.tela]}</b>` + (r.topo==='treino' ? `<button class="btn ghost peq auto" data-a="t-encerrar">${P('Encerrar treino')}</button>` : '<span style="width:44px"></span>');
+  const faixa = r.faixa ? `<div class="faixa" role="note">${I.info}${P('Treino com IA. Não é terapia.')}</div>` : '';
+  $('#tel').querySelectorAll('.faixa').forEach(f=>f.remove());
+  $('#c').innerHTML = r.corpo;
+  if (faixa) $('#topo').insertAdjacentHTML('afterend', faixa);
+  $('#rod').innerHTML = r.rodape || '';
+  $('#nota').innerHTML = NOTAS[S.tela]();
+  $('#c').scrollTop = sc;
+  if (id) { const n = document.getElementById(id); if (n) { n.focus(); try{ n.setSelectionRange(ss,ss);}catch(_){} } }
+  if (S.tela==='treino' && S.treino.etapa==='conversa') $('#c').scrollTop = $('#c').scrollHeight;
+}
+
+function ir(t){ S.tela=t; $('#c').scrollTop=0; render(); }
+document.querySelectorAll('#menu button').forEach(b=>b.addEventListener('click',()=>ir(b.dataset.tela)));
+$('#dest').addEventListener('change',e=>document.body.classList.toggle('dest',e.target.checked));
+
+document.addEventListener('input', e=>{
+  const k = e.target.dataset && e.target.dataset.in; if(!k) return;
+  const v = e.target.value;
+  if(k==='rede-msg'){ S.rede.texto=v; S.rede.copiado=false; const b=document.querySelector('[data-a=copiar]'); if(b) b.innerHTML=P('Copiar'); return; }
+  if(k==='frase-propria') S.frases.propria=v;
+  if(k==='gosta-own') S.gosta.own=v;
+  if(k==='cfg-num') { S.config.numero=v; return; }
+  if(k==='t-rasc') S.treino.rascunho=v;
+  render();
+});
+
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-a]'); if(!el) return;
+  const a = el.dataset.a, d = el.dataset;
+  if (el.tagName==='A') e.preventDefault();
+  const r=S.rede, f=S.frases, g=S.gosta, c=S.config, t=S.treino, x=S.esc;
+  switch(a){
+    case 'voltar':
+      if(S.tela==='treino' && t.etapa!=='inicio'){ t.etapa='inicio'; t.msgs=[]; t.n=0; }
+      else if(S.tela==='escorregar' && x.etapa!=='1'){ x.etapa='1'; }
+      else if(S.tela==='config' && c.folha){ c.folha=false; }
+      else toast('Voltaria para a tela de onde veio.');
+      break;
+    case 'modo': definirRede(d.v); break;
+    case 'ligar': toast('Abriria o telefone para ligar para '+PESSOAS[+d.i].n+'.'); return;
+    case 'zap': toast('Abriria o WhatsApp com a mensagem pronta para '+PESSOAS[+d.i].n+'.'); return;
+    case 'ligar-crise': toast('Ligaria para o '+d.n+' agora.'); return;
+    case 'ver': toast('Abriria a página do componente existente.'); return;
+    case 'rede-add': r.add=true; break;
+    case 'rede-fechar': r.add=false; break;
+    case 'rede-salvar': { const nome=(document.getElementById('f-n').value||'Nova pessoa').trim(); r.pessoas.push({n:nome,t:document.getElementById('f-t').value||'(11) 90000-0000'}); r.add=false; break; }
+    case 'rede-trocar': r.msg=(r.msg+1)%MENSAGENS.length; r.texto=MENSAGENS[r.msg]; r.copiado=false; break;
+    case 'copiar': try{navigator.clipboard&&navigator.clipboard.writeText(r.texto).catch(()=>{});}catch(_){} r.copiado=true; break;
+    case 'contou': r.contou=true; break;
+    case 'rede-grupos': r.grupos=!r.grupos; break;
+    case 'fui': r.fui[d.i]=true; break;
+    case 'frase': { const i=f.sel.indexOf(d.id); i>=0 ? f.sel.splice(i,1) : f.sel.push(d.id); break; }
+    case 'frase-incluir': { const id='P'+f.proprias.length; f.proprias.push(f.propria.trim()); f.sel.push(id); f.propria=''; break; }
+    case 'frase-guardar': f.guardadas.push(...f.sel); f.sel=[]; break;
+    case 'frase-copiar': f.copiadas[d.id]=true; break;
+    case 'gosta-chip': { const i=g.sel.indexOf(d.v); if(i>=0) g.sel.splice(i,1); else if(g.sel.length<3) g.sel.push(d.v); break; }
+    case 'gosta-tirar': g.sel.splice(+d.i,1); break;
+    case 'gosta-mais': g.aberto=true; break;
+    case 'gosta-incluir': if(g.sel.length<3){ g.sel.push(g.own.trim()); g.own=''; } break;
+    case 'gosta-salvar': toast('Lista salva. Voltaria para a tela de onde veio.'); return;
+    case 'sw': { const k=d.id; if(k==='discreto') c.discreto=!c.discreto; else if(k==='email') c.email=!c.email; else if(k==='whats') c.whats=!c.whats; else if(k==='ia') c.ia=!c.ia; else c.com=!c.com; break; }
+    case 'meta': toast('Abriria a tela para trocar a meta.'); return;
+    case 'baixar': case 'baixar-antes': c.baixou=true; toast('Arquivo meus-dados.json baixado.'); break;
+    case 'apagar': c.folha=true; break;
+    case 'apagar-voltar': c.folha=false; break;
+    case 'apagar-confirmar': c.folha=false; c.apagada=true; break;
+    case 'cfg-reiniciar': c.apagada=false; break;
+    case 't-etapa': t.etapa=d.v; if(d.v==='conversa'&&!t.msgs.length) t.n=0; break;
+    case 't-comecar': t.etapa='conversa'; break;
+    case 't-sug': t.rascunho=d.v; break;
+    case 't-enviar': {
+      const txt=t.rascunho.trim(); if(!txt) return;
+      if(RISCO.test(txt)){ t.etapa='seguranca'; t.rascunho=''; break; }
+      t.msgs.push({v:true,t:txt}); t.msgs.push({t:RESP[t.n%RESP.length]}); t.n++; t.rascunho=''; break; }
+    case 't-encerrar': t.etapa = t.msgs.length ? 'retorno' : 'inicio'; break;
+    case 't-fim': toast('Voltaria ao painel.'); t.etapa='inicio'; t.msgs=[]; t.n=0; break;
+    case 'esc-estado': x.etapa = ['bem','passou','auto'][+d.i]; break;
+    case 'esc-ir': x.etapa=d.e||d.v; break;
+    case 'esc-psi': x.psi=true; break;
+    case 'esc-antes': x.etapa = x.combinado ? '5' : '6'; break;
+    case 'esc-combinado': x.etapa = +d.i===0 ? '1' : '6'; if(+d.i===0) toast('Abriria o combinado para deixar mais leve.'); break;
+    case 'esc-fim': toast('Voltaria ao painel.'); x.etapa='1'; break;
+    case 'esc-v': x[d.v]=!x[d.v]; break;
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

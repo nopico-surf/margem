@@ -43,6 +43,10 @@ export const nomeDoGrupo = (id: GrupoPrumoId) => GRUPOS.find((grupo) => grupo.id
 // [PENDÊNCIA DO FUNDADOR: confirmar] O título e o texto dos grupos falavam de familiares.
 export const TEXTOS_REDE_PRUMO = {
   ...TEXTOS_REDE,
+  copiar: "Copiar",
+  copiado: "Copiado",
+  mandarWhatsapp: "Mandar pelo WhatsApp",
+  outraMensagem: "Ver outra mensagem",
   gruposTitulo: "Um grupo de apoio",
   gruposIntro: "Existem grupos de pessoas que passam pelo mesmo. Na primeira vez, você pode só ouvir e ver como é.",
 };

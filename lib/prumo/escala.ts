@@ -8,11 +8,20 @@ import type { MetaPrumo } from "./painel";
 export const TEXTOS_ESCALA_PRUMO = {
   ...TEXTOS_ESCALA,
   // Sai só a primeira frase do Fôlego, sobre quem cuida de alguém.
+  // Fica claro qual ponta é a pior e qual é a melhor (21/12/2026).
+  pergunta: "De 1 a 10, como está esta área da sua vida hoje? 1 é muito difícil e 10 é muito bem.",
   introTexto: "Em uns 2 minutos, você dá uma nota para 8 áreas da sua vida e escolhe por onde começar a se cuidar. Não tem resposta certa, e só você vê as notas.",
 };
 
 export const TEXTOS_META_PRUMO = {
   ...TEXTOS_META,
+  // Escala de 0 a 10 da confiança: as duas pontas ficam escritas.
+  confiancaLegendaMin: "0 · sem certeza",
+  confiancaLegendaMax: "10 · certeza total",
+  obstaculoRotulo: "O que pode atrapalhar?",
+  obstaculoDica: "Exemplo: o dia ficar corrido.",
+  seAcontecerRotulo: "O que você faz se acontecer?",
+  seAcontecerDica: "Exemplo: faço só 5 minutos antes de dormir.",
   conferencia: [TEXTOS_META.conferencia[0], TEXTOS_META.conferencia[1], "Depende só de você?"],
   // O terceiro item da lista "Uma meta que funciona é assim".
   dependeDeVoce: "depende só de você",

@@ -7,6 +7,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { PROVEDORES, type Provedor } from "@/lib/familia/config";
+import { ativarDev, MODO_DEV_DISPONIVEL } from "@/lib/familia/dev";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { track } from "@/lib/mixpanel";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
@@ -146,6 +147,21 @@ export function EntrarPrumo() {
           <p className="text-small-regular familia-erro" role="alert">
             {erro}
           </p>
+        )}
+
+        {/* SÓ DESENVOLVIMENTO, igual ao do Fôlego (components/familia/LoginSocial.tsx). Some no build de produção. */}
+        {MODO_DEV_DISPONIVEL && (
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              ativarDev();
+              router.replace("/prumo/resultado");
+            }}
+          >
+            Entrar sem login (só no localhost)
+          </Button>
         )}
       </div>
     </section>

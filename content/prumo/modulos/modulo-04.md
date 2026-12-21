@@ -100,7 +100,7 @@ Os dias sem usar costumam combinar com a sua meta. Comece com um tempo que você
 
 Você contou que usa todos os dias ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, ficar dias sem de uma vez pode trazer convulsão e confusão, às vezes só no segundo ou terceiro dia.
 
-Para você, o caminho mais seguro é diminuir aos poucos, com um médico junto. Um psiquiatra parceiro, a UBS ou o CAPS AD podem ajudar a montar.
+Para você, o caminho mais seguro é diminuir aos poucos, com um [médico](#profissionais:psiquiatra) junto. Um [psiquiatra parceiro](#profissionais:psiquiatra), a UBS ou o CAPS AD podem ajudar a montar.
 
 @profissionais psiquiatra
 :::
@@ -244,13 +244,6 @@ Escolha o tipo e os dias desta semana. Nos dias combinados, marque no painel qua
 
 Faça o bloqueio no site do governo, pelo botão acima, e marque aqui quando tiver feito.
 :::
-
-## O que você pode fazer nesta semana
-
-- Escolher um combinado do seu tamanho e marcar os dias.
-- Contar o combinado para uma pessoa de confiança.
-- Marcar os dias mais difíceis e planejar algo bom para os que derem certo.
-- Se o seu caso pede médico, marcar a consulta.
 
 ## Onde buscar ajuda
 

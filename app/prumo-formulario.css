@@ -1,0 +1,63 @@
+/* Estilos das telas internas do Prumo: formulario. Só desta família de telas; o que for comum fica em familia.css. */
+
+/* Combinado: etapas sempre visíveis, numeradas. */
+.prumo-form-passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prumo-form-passo {
+  padding: var(--spacing-4) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--colors-alpha-4);
+  color: var(--colors-alpha-60);
+  font-weight: 500;
+}
+
+.prumo-form-passo[data-estado="atual"] {
+  background: var(--colors-brand-primary-50);
+  color: currentColor;
+}
+
+.prumo-form-passo[data-estado="feito"] {
+  color: inherit;
+}
+
+/* Rótulo acima do campo, com a mensagem de validação logo abaixo. */
+.prumo-form-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.prumo-form-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  margin: 0;
+}
+
+.prumo-form-linha {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.prumo-form-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+/* Botão de salvar sempre alcançável, mesmo com a lista de perguntas comprida. */
+.prumo-form-rodape-fixo {
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--spacing-12);
+  background: var(--colors-neutral-50, var(--colors-neutral-0));
+}

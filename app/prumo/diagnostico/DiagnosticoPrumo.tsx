@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -94,10 +94,7 @@ export function DiagnosticoPrumo() {
         >
           <GlifoArrowBack size={24} />
         </button>
-        <ProgressBar atual={indice + 1} total={total} rotulo={`Pergunta ${indice + 1} de ${total}`} />
-        <span className="label-x-small familia-texto-suave">
-          {indice + 1}/{total}
-        </span>
+        <ProgressoPasso atual={indice + 1} total={total} texto={`Pergunta ${indice + 1} de ${total}`} />
       </div>
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />

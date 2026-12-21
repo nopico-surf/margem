@@ -75,7 +75,7 @@ O erro que o código cometeu foi nomear ícone por **onde ele aparece** em vez d
 | Alert | `alert` | `interaction` = none, with; mais 10 propriedades de conteúdo |
 | Logo | `logo` | `color` = white, green, neutral, neon |
 | Input text | `input-text` | `state` = default, error, filled, focus, hover, success, texting; `size` = small, medium |
-| Badge | `badge` | `color` = secondary, primary, neutral |
+| Badge | `badge` | `color` = secondary, primary, neutral; no código também `warning` (amarelo, "Não iniciado" do Prumo, 21/12/2026) |
 | Valor sessão psicólogos | `valor sessao psicologos` (1438:341815) | Sem variante. `ValorSessaoPsicologos` em `components/ui`, usado na home, `/conversa`, `/profissionais` e `/profissionais/[slug]`. Coluna no mobile, linha no desktop |
 | Button core | `button` | `function`, `size`, `state`, `variant`, `mode`, `radius-full`, `padding`. **246 variantes** |
 | Button select | `button-select` | `state` = selected, default |
@@ -126,7 +126,8 @@ Componentes: `card-home`, `card-home-group`, `header-home`, `_card-profissionais
 | `components/intro` | IntroBubble, IntroCopy, IntroHeader, IntroShell |
 | `components/layout` | Footer, Header, MenuContatos, SideMenu |
 | `components/protecao-de-dados` | DadosPrivacidadeModal, ModalFooter, ModalHeader, ModalSection, mais ConsentCard e LinkPoliticaDados (sem uso desde 25/09/2026) |
-| `components/ui` | **Button** (o botão), e os que hoje são só um atalho para ele: ActionButton, BotaoAgendar, BotaoContinuar, BotaoFecharMenu, BotaoMenu, BotaoServicosPublicos, BotaoTopicos, Checkbox, ContatoLink, PainelInferior, SectionJump |
+| `components/ui` | **Button** (o botão), e os que hoje são só um atalho para ele: ActionButton, BotaoAgendar, BotaoContinuar, BotaoFecharMenu, BotaoMenu, BotaoServicosPublicos, BotaoTopicos, Checkbox, ContatoLink, PainelInferior, SectionJump, ProgressoPasso (formato único do progresso por passos, Prumo) |
+| `components/prumo` | CarrosselAvisos (avisos lado a lado que arrastam), LinkProfissional (menção a médico ou psicólogo que abre o carrossel de parceiros), ItemPrumo, MapaEmDegraus, BarraAbasPrumo, VoltarPrumo |
 | raiz | GoogleTagManager, MixpanelPageView |
 
 Convenção do código: `PascalCase.tsx`, mistura de português e inglês sem critério (`CardProfissionais` ao lado de `ResponseLoading`, `BotaoMenu` ao lado de `ActionButton`).

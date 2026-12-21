@@ -6,8 +6,9 @@ import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import {
   MAXIMO_IDEIAS,
@@ -16,6 +17,7 @@ import {
   TOTAL_PASSOS_PROBLEMA,
   type Problema,
 } from "@/lib/familia/problema";
+import { TEXTOS_CHECKIN } from "@/lib/prumo/checkin";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
@@ -35,6 +37,9 @@ const ROTA = "/api/prumo/programa/problema";
 const VOLTA = HREFS_PAINEL_PRUMO.modulo(6);
 
 type Tela = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | "salvo" | "ver";
+
+// A tela de escolher o problema também é um passo: "Passo 1 de 9" (os 8 passos de lib/familia/problema + ela).
+const TOTAL_TELAS = TOTAL_PASSOS_PROBLEMA + 1;
 
 const HORAS = [8, 12, 18, 20, 22];
 
@@ -128,12 +133,18 @@ function Passos() {
     setTela("salvo");
   }
 
+  // Topo de toda tela de passos, como no check-in: voltar, barra e "Passo n de N".
   const topo = (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
+    <>
+      <div className="familia-pergunta-topo">
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
+          <GlifoArrowBack size={24} />
+        </button>
+      </div>
+      {typeof tela === "number" && (
+        <ProgressoPasso atual={tela + 1} total={TOTAL_TELAS} />
+      )}
+    </>
   );
 
   const cartaoDoPlano = (plano: Problema) => (
@@ -162,6 +173,7 @@ function Passos() {
   if (tela === "salvo" || tela === "ver") {
     return (
       <section className="familia-pergunta">
+        <VoltarPrumo href={VOLTA} rotulo={TEXTOS_PROBLEMA.confirmacaoVoltar} />
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_PROBLEMA.planoTitulo}</h1>
         </header>
@@ -243,10 +255,6 @@ function Passos() {
   return (
     <section className="familia-pergunta">
       {topo}
-      <div className="familia-titulo">
-        <ProgressBar atual={tela} total={TOTAL_PASSOS_PROBLEMA} rotulo={TEXTOS_PROBLEMA.passo(tela)} />
-        <p className="label-small-medium familia-texto-suave">{TEXTOS_PROBLEMA.passo(tela)}</p>
-      </div>
       <header className="familia-titulo">
         <h1 className="header-large">{passo.titulo}</h1>
         <p className="text-large">{passo.pergunta}</p>
@@ -272,9 +280,6 @@ function Passos() {
               }
             }}
           />
-          <Button variante="secondary" tamanho="small" disabled={!novaIdeia.trim()} onClick={adicionarIdeia}>
-            {TEXTOS_PROBLEMA.adicionarIdeia}
-          </Button>
           {ideias.length > 0 && (
             <ul className="familia-lista text-large">
               {ideias.map((ideia) => (
@@ -348,15 +353,37 @@ function Passos() {
         </ul>
       </Accordion>
 
-      {tela < 8 ? (
-        <Button tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={avancar}>
-          {TEXTOS_PROBLEMA.continuar}
-        </Button>
-      ) : (
-        <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar()}>
-          {TEXTOS_PROBLEMA.salvar}
-        </Button>
-      )}
+      <div className="familia-acoes">
+        {tela === 2 && novaIdeia.trim() ? (
+          // Com uma ideia escrita, o botão único é o de adicionar; depois dela, volta a ser "Continuar".
+          <Button tamanho="medium" larguraTotal disabled={ideias.includes(novaIdeia.replace(/\s+/g, " ").trim()) || ideias.length >= MAXIMO_IDEIAS} onClick={adicionarIdeia}>
+            {TEXTOS_PROBLEMA.adicionarIdeia}
+          </Button>
+        ) : tela < 8 ? (
+          <Button tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={avancar}>
+            {TEXTOS_PROBLEMA.continuar}
+          </Button>
+        ) : (
+          <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar()}>
+            {TEXTOS_PROBLEMA.salvar}
+          </Button>
+        )}
+        {(tela === 5 || tela === 6) && (
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              // Pular não guarda nada daquela pergunta.
+              if (tela === 5) setRisco("");
+              else setPlanoB("");
+              avancar();
+            }}
+          >
+            {TEXTOS_CHECKIN.pular}
+          </Button>
+        )}
+      </div>
     </section>
   );
 }

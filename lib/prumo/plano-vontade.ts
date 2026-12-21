@@ -1,5 +1,5 @@
 import { telefoneLimpo, type ContatoDoPlano } from "../familia/plano-seguranca";
-import type { Respostas } from "./diagnostico";
+import type { Gatilho, Respostas } from "./diagnostico";
 import { montarResultadoPrumo, type Blocos } from "./resultado";
 
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10). Regras puras, sem banco e sem tela, para o
@@ -24,7 +24,9 @@ export type Desfecho = "passou" | "ainda_nao" | "usei";
 export type GatilhoDoPlano = { titulo: string; plano: string };
 
 export const MAXIMO_CONTATOS = 2;
-export const MAXIMO_NA_HORA = 3;
+// Até 5 passos no plano (redesenho do painel, etapa 3). Na hora da vontade a pessoa vê 3 por vez e pode ver os outros.
+export const MAXIMO_NA_HORA = 5;
+export const PASSOS_POR_VEZ = 3;
 export const MAXIMO_TEXTO_PLANO = 280;
 
 export const DESFECHOS: Desfecho[] = ["passou", "ainda_nao", "usei"];
@@ -48,6 +50,30 @@ export const OPCOES_NA_HORA_EXTRA = ["Comer alguma coisa", "Tomar um banho", "Sa
 export function opcoesNaHora(blocos: Blocos) {
   const doResultado = BLOCOS_NA_HORA.map((id) => (blocos.get(id) ?? []).join(" ")).filter(Boolean);
   return [...doResultado, ...OPCOES_NA_HORA_EXTRA];
+}
+
+// O que cada passo do plano é. Os planos salvos guardam só o texto (na_hora: string[]), então o tipo vem de qual
+// bloco NA_HORA_* o texto é (a posição dele em `opcoes`, que segue BLOCOS_NA_HORA). Texto que a pessoa escreveu
+// ou que não casa com nenhum bloco é "texto". Assim os planos já salvos continuam valendo.
+export type TipoPasso = "motivo" | "contatos" | "frase" | "gatilho" | "texto";
+export type PassoClassificado = { tipo: TipoPasso; gatilho?: Gatilho };
+
+const GATILHO_DO_BLOCO: Record<string, Gatilho> = {
+  NA_HORA_ESTRESSE: "estresse",
+  NA_HORA_DINHEIRO: "dinheiro",
+  NA_HORA_TEDIO: "tedio",
+  NA_HORA_CANSACO: "cansaco",
+  NA_HORA_NAO_SEI: "nao_sei",
+};
+
+export function tipoDoPasso(passo: string, opcoes: string[]): PassoClassificado {
+  const indice = opcoes.indexOf(passo);
+  const bloco = indice >= 0 && indice < BLOCOS_NA_HORA.length ? BLOCOS_NA_HORA[indice] : "";
+  if (bloco === "NA_HORA_MOTIVO") return { tipo: "motivo" };
+  if (bloco === "NA_HORA_TRISTEZA") return { tipo: "contatos" };
+  if (bloco === "NA_HORA_PESSOAS") return { tipo: "frase" };
+  if (GATILHO_DO_BLOCO[bloco]) return { tipo: "gatilho", gatilho: GATILHO_DO_BLOCO[bloco] };
+  return { tipo: "texto" };
 }
 
 function textoCurto(valor: unknown, maximo: number) {
@@ -167,7 +193,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   quandoRotulo: "Quando a vontade costuma vir",
   quandoAjuda: "Vem preenchido do seu diagnóstico. Ajuste com as suas palavras.",
   naHoraRotulo: "O que fazer nos primeiros 15 minutos",
-  naHoraAjuda: "Escolha até 3, ou escreva os seus.",
+  naHoraAjuda: "Escolha até 5, ou escreva os seus.",
   // [PENDÊNCIA DO FUNDADOR: confirmar] Rótulo do campo para escrever um item próprio: a fila não traz; sai da ajuda
   // do campo ("ou escreva os seus").
   naHoraEscrever: "Ou escreva o seu",
@@ -179,4 +205,52 @@ export const TEXTOS_VONTADE_PRUMO = {
   fraseAjuda: "Vem preenchida do seu resultado.",
   salvar: "Salvar o meu plano",
   salvo: "Plano salvo. Ele abre em um toque no topo do painel.",
+  // Redesenho do painel, etapa 3 (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
+  criseTitulo: "Estou com vontade agora",
+  criseApoio:
+    "A vontade forte costuma passar em cerca de 20 minutos. Vamos atravessar juntos, um passo por vez.",
+  comecar: "Começar pelo meu plano",
+  criseEmergencia: "Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.",
+  proximoPasso: "Seguir para o próximo passo",
+  irParaOFim: "Seguir para o fim",
+  verMaisPassos: (quantos: number) => `Ver mais passos do meu plano (${quantos})`,
+  comoFoi: "Como foi?",
+  comoFoiApoio: "Sem certo ou errado. Isso só ajuda o seu plano a ficar melhor.",
+  comoFoiOpcoes: { passou: "A vontade passou", ainda_nao: "Ainda estou com vontade", usei: "Acabei usando" } as Record<Desfecho, string>,
+  voltar: "Voltar",
+  editarPasso: "Editar este passo",
+  falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
+  // Edição do plano.
+  planoTitulo: "Meu plano para a vontade",
+  planoApoio: "É isto que aparece nos primeiros 15 minutos da vontade. Escolha até 5, entre as sugestões ou os seus.",
+  passosDoPlano: "Passos, na ordem em que aparecem",
+  sugestaoDaMargem: "Sugestão da Margem",
+  escritoPorVoce: "Escrito por você",
+  sugestoesTitulo: (escolhidos: number) => `Sugestões para você (${escolhidos} de ${MAXIMO_NA_HORA} escolhidos)`,
+  adicionar: "Adicionar",
+  verMaisSugestoes: "Ver mais sugestões",
+  escreverOMeu: "Escrever o meu passo",
+  planoCheio: `Você já escolheu ${MAXIMO_NA_HORA} passos. Para trocar um, toque nele e tire do plano. As sugestões voltam a aparecer.`,
+  verComoFica: "Ver como fica na hora da vontade",
+  passoSalvo: "Passo salvo",
+  planoSalvoCurto: "Salvo",
+  passoTirado: "Passo tirado do plano",
+  passoPergunta: "O que ajuda você nesse passo?",
+  passoDica: "Frases curtas funcionam melhor na hora da vontade.",
+  salvarPasso: "Salvar este passo",
+  cancelar: "Cancelar a mudança",
+  tirarDoPlano: "Tirar este passo do plano",
+  voltarAoPlano: "Voltar ao plano",
+  outrosCampos: "Outras partes do plano",
+  ainda_nao_escrito: "Ainda não escrito",
+  cadastrar: "Escrever agora",
+  // Passos que mostram o que a pessoa já cadastrou.
+  suaFrase: "A sua frase",
+  seuPlanoDoGatilho: "O seu plano para este gatilho",
+  sugestaoEditada: "Sugestão da Margem, que você já ajustou",
+  cadastrarMotivo: "Escrever o meu motivo",
+  cadastrarContatos: "Escolher quem chamar",
+  cadastrarFrase: "Escrever a minha frase",
+  cadastrarGatilho: "Montar o plano para este gatilho",
+  quemChamar: "Quem você escolheu para chamar",
 };

@@ -115,7 +115,7 @@ Parar ou dar um tempo funciona melhor com um plano para a vontade, que vem no m�
 :::se meta=parar,diminuir alerta=abstinencia
 **Antes de parar ou diminuir muito.** Você contou que usa todos os dias ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, cortar de uma vez pode trazer convulsão e confusão, às vezes só no segundo ou terceiro dia, ou depois de uma semana com alguns calmantes.
 
-O caminho mais seguro é diminuir com um médico, numa UBS, num CAPS AD ou com um psiquiatra parceiro.
+O caminho mais seguro é diminuir com um [médico](#profissionais:psiquiatra), numa UBS, num CAPS AD ou com um [psiquiatra parceiro](#profissionais:psiquiatra).
 
 @profissionais psiquiatra
 :::
@@ -276,14 +276,6 @@ Até três toques por dia: usou ou não usou e, se usou, quanto. Dia sem registr
 
 O plano do seu resultado fica salvo e abre com um toque no painel.
 :::
-
-## O que você pode fazer nesta semana
-
-- Responder às três perguntas sobre o que o uso cobra.
-- Dar as notas e escolher uma meta pequena.
-- Escolher a meta do programa, logo acima.
-- Registrar os dias, quando der.
-- Ler os 4 passos do "Se escorregar".
 
 ## Onde buscar ajuda
 

@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { EscalaNota } from "@/components/familia/EscalaNota";
 import { GlifoArrowBack } from "@/components/icons/glifos";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { focarCampo } from "@/lib/familia/campo";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -25,6 +26,7 @@ import {
   noMeioDaFrase,
   PERGUNTAS_ULTIMA_VEZ,
   PESOU,
+  sugestoesDoPlano,
   TEXTOS_MAPA_PRUMO as T,
   ULTIMA_VEZ_VAZIA,
   type CampoUltimaVez,
@@ -33,6 +35,7 @@ import {
   type PlanoGatilho,
   type UltimaVez,
 } from "@/lib/prumo/mapa";
+import { TEXTOS_CHECKIN } from "@/lib/prumo/checkin";
 import { TEXTOS_MODULO_PRUMO } from "@/lib/prumo/modulo";
 import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado, tituloDoGatilho, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
@@ -40,9 +43,10 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { Chips } from "../diario/DiarioPrumo";
 
 // Mapa do uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T08). Três etapas na URL:
-//   ?etapa=ultima-vez: "Pense na última vez", uma pergunta por tela (abre o módulo 2).
+//   ?etapa=ultima-vez: "Pense na última vez", uma pergunta por tela (abre o módulo 2), com "Pular esta pergunta" e,
+//   no fim, o resumo editável. As respostas só são gravadas ao tocar em "Ver o meu mapa".
 //   sem etapa: o mapa.
-//   ?etapa=plano: o plano para um gatilho.
+//   ?etapa=plano: o plano para um gatilho, uma pergunta por tela.
 // O mapa termina em ação: o plano para um gatilho.
 //
 // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
@@ -51,7 +55,23 @@ const ROTA = "/api/prumo/programa/mapa";
 const HREF_MODULO = "/prumo/programa/modulo/2";
 const ID_CAMPO_PLANO = "prumo-plano-gatilho";
 
-type Etapa = { tela: "ultima"; indice: number } | { tela: "mapa" } | { tela: "plano" };
+type Etapa =
+  | { tela: "ultima"; indice: number; editando?: boolean }
+  | { tela: "resumo" }
+  | { tela: "mapa" }
+  | { tela: "plano"; indice: number };
+
+// As quatro perguntas do plano, na ordem da tela.
+const TOTAL_PLANO = 4;
+
+// [TEXTOS NOVOS, a aprovar] Do protótipo aprovado (docs/prumo/prototipo-perguntas.html).
+const NOVOS = {
+  resumoTitulo: "Confira o que você contou",
+  resumoApoio: "Toque em Editar para mudar uma resposta. Nada é enviado até você salvar.",
+  editar: "Editar",
+  pulada: "Pulada",
+  oQueVemAgora: "O que você contou fica guardado e dá para refazer quando quiser.",
+};
 
 type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, string> };
 
@@ -65,7 +85,9 @@ const OPCOES: Record<CampoUltimaVez, Opcao[]> = {
 
 function codificarEtapa(etapa: Etapa) {
   if (etapa.tela === "ultima") return `ultima-vez-${etapa.indice + 1}`;
-  return etapa.tela === "plano" ? "plano" : null;
+  if (etapa.tela === "resumo") return "resumo";
+  if (etapa.tela === "plano") return etapa.indice ? `plano-${etapa.indice + 1}` : "plano";
+  return null;
 }
 
 // O plano para a vontade abre sem rede a partir do aparelho: o gatilho salvo entra lá na hora, se houver cópia.
@@ -108,7 +130,7 @@ export function MapaPrumo() {
         setDificuldade(lidos.plano.dificuldade);
       }
       if (etapaDaUrl === "ultima-vez") trocar({ tela: "ultima", indice: 0 });
-      else if (etapaDaUrl === "plano") trocar({ tela: "plano" });
+      else if (etapaDaUrl === "plano") trocar({ tela: "plano", indice: 0 });
       setDados(lidos);
     })();
     return () => {
@@ -131,29 +153,33 @@ export function MapaPrumo() {
     concluir({ tela: "mapa" });
   }
 
+  // Topo de toda tela de passos, como no check-in: voltar, barra e "n de N".
+  const topoDePassos = (atual: number, total: number, aoVoltar: () => void) => (
+    <>
+      <div className="familia-pergunta-topo">
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={aoVoltar}>
+          <GlifoArrowBack size={24} />
+        </button>
+      </div>
+      <ProgressoPasso atual={atual} total={total} />
+    </>
+  );
+
   // ===== "Pense na última vez": uma pergunta por tela =====
   if (etapa.tela === "ultima") {
-    const { indice } = etapa;
+    const { indice, editando } = etapa;
     const campo = PERGUNTAS_ULTIMA_VEZ[indice];
     const total = PERGUNTAS_ULTIMA_VEZ.length;
-    const ultimaPergunta = indice === total - 1;
     const marcados: string[] = ultima[campo];
+    const seguir = () => {
+      if (editando) return podeVoltar ? voltar() : trocar({ tela: "resumo" });
+      return irPara(indice === total - 1 ? { tela: "resumo" } : { tela: "ultima", indice: indice + 1 });
+    };
     return (
       <section className="familia-pergunta">
-        <div className="familia-pergunta-topo">
-          <button
-            className="familia-voltar"
-            type="button"
-            aria-label={indice ? "Voltar para a pergunta anterior" : "Voltar ao módulo"}
-            onClick={() => (podeVoltar ? voltar() : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : router.push(HREF_MODULO))}
-          >
-            <GlifoArrowBack size={24} />
-          </button>
-          <ProgressBar atual={indice + 1} total={total} rotulo={`${indice + 1} de ${total}`} />
-          <span className="label-x-small familia-texto-suave">
-            {indice + 1} de {total}
-          </span>
-        </div>
+        {topoDePassos(indice + 1, total, () =>
+          podeVoltar ? voltar() : editando ? trocar({ tela: "resumo" }) : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : router.push(HREF_MODULO),
+        )}
         <header className="familia-titulo">
           <h1 className="header-large">{T.ultimaVezTitulo}</h1>
           <p className="text-large">{T.perguntas[campo]}</p>
@@ -165,13 +191,62 @@ export function MapaPrumo() {
           onEscolher={(valor) => setUltima((atual) => alternarUltimaVez(atual, campo, valor))}
           multipla
         />
-        <Button
-          tamanho="medium"
-          larguraTotal
-          carregando={salvando}
-          onClick={() => (ultimaPergunta ? void verMapa() : irPara({ tela: "ultima", indice: indice + 1 }))}
-        >
-          {ultimaPergunta ? T.verMapa : T.continuar}
+        <div className="familia-acoes">
+          <Button tamanho="medium" larguraTotal disabled={marcados.length === 0} onClick={seguir}>
+            {T.continuar}
+          </Button>
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              // Pular não guarda nada daquela pergunta.
+              setUltima((atual) => ({ ...atual, [campo]: [] }));
+              seguir();
+            }}
+          >
+            {TEXTOS_CHECKIN.pular}
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  // ===== Resumo editável das respostas, antes de gravar =====
+  if (etapa.tela === "resumo") {
+    return (
+      <section className="familia-pergunta">
+        <div className="familia-pergunta-topo">
+          <button
+            className="familia-voltar"
+            type="button"
+            aria-label="Voltar"
+            onClick={() => (podeVoltar ? voltar() : trocar({ tela: "ultima", indice: PERGUNTAS_ULTIMA_VEZ.length - 1 }))}
+          >
+            <GlifoArrowBack size={24} />
+          </button>
+        </div>
+        <header className="familia-titulo">
+          <h1 className="header-large">{NOVOS.resumoTitulo}</h1>
+          <p className="text-medium-regular familia-texto-suave">{NOVOS.resumoApoio}</p>
+        </header>
+        {PERGUNTAS_ULTIMA_VEZ.map((campo, indice) => {
+          const marcados: string[] = ultima[campo];
+          const respondido = OPCOES[campo].filter((opcao) => marcados.includes(opcao.valor)).map((opcao) => opcao.rotulo);
+          return (
+            <div key={campo} className="familia-cartao prumo-resumo-linha">
+              <div className="prumo-resumo-texto">
+                <p className="label-small-medium familia-texto-suave">{T.perguntas[campo]}</p>
+                <p className="text-large">{respondido.length ? respondido.join(", ") : NOVOS.pulada}</p>
+              </div>
+              <Button variante="transparent" tamanho="small" onClick={() => irPara({ tela: "ultima", indice, editando: true })}>
+                {NOVOS.editar}
+              </Button>
+            </div>
+          );
+        })}
+        <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void verMapa()}>
+          {T.verMapa}
         </Button>
       </section>
     );
@@ -181,6 +256,7 @@ export function MapaPrumo() {
   if (etapa.tela === "mapa") {
     return (
       <section className="familia-secao">
+        <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={TEXTOS_MODULO_PRUMO.voltar} />
         <h1 className="header-large">{T.mapaTitulo}</h1>
         {mapa.antecedentes.length > 0 && (
           <div className="familia-cartao">
@@ -204,7 +280,8 @@ export function MapaPrumo() {
             <p className="text-large">{T.dias(mapa.diasComUso, mapa.diasSemUso)}</p>
           </div>
         )}
-        <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano" })}>
+        <p className="text-medium-regular familia-texto-suave">{NOVOS.oQueVemAgora}</p>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano", indice: 0 })}>
           {T.montarPlano}
         </Button>
         <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
@@ -218,7 +295,8 @@ export function MapaPrumo() {
   const gatilhos = gatilhosDoPlano(mapa);
   // O do plano salvo continua à vista, mesmo que o mapa tenha mudado.
   const opcoesDeGatilho = gatilho && !gatilhos.includes(gatilho) ? [...gatilhos, gatilho] : gatilhos;
-  const exemplo = gatilho ? dados.exemplos[gatilho] : "";
+  const sugestoes = sugestoesDoPlano(gatilho, jeito);
+  const descricaoDoJeito = JEITOS.find((opcao) => opcao.valor === jeito)?.descricao;
   const completo = Boolean(gatilho && jeito && texto.trim() && dificuldade);
 
   async function salvar() {
@@ -234,84 +312,107 @@ export function MapaPrumo() {
     setSalvo(true);
   }
 
+  const passoDoPlano = etapa.indice;
+  const ultimoDoPlano = passoDoPlano === TOTAL_PLANO - 1;
+  const pronto = [Boolean(gatilho), Boolean(jeito), Boolean(texto.trim()), Boolean(dificuldade)][passoDoPlano];
+  const perguntaDoPlano = [T.qualPreparar, T.qualJeito, T.oQueFazer, T.quaoDificil][passoDoPlano];
+
   return (
     <section className="familia-pergunta">
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => (podeVoltar ? voltar() : router.push(HREF_MODULO))}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
-      <h1 className="header-large">{T.planoTitulo}</h1>
+      {topoDePassos(passoDoPlano + 1, TOTAL_PLANO, () =>
+        podeVoltar ? voltar() : passoDoPlano ? trocar({ tela: "plano", indice: passoDoPlano - 1 }) : router.push(HREF_MODULO),
+      )}
+      <header className="familia-titulo">
+        <h1 className="header-large">{T.planoTitulo}</h1>
+        <p className="text-large">{perguntaDoPlano}</p>
+      </header>
 
-      <p className="label-medium-medium">{T.qualPreparar}</p>
-      <Chips
-        rotulo={T.qualPreparar}
-        opcoes={opcoesDeGatilho.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) }))}
-        marcado={(valor) => valor === gatilho}
-        onEscolher={(valor) => {
-          setGatilho(valor as Gatilho);
-          setSalvo(false);
-        }}
-      />
+      {passoDoPlano === 0 && (
+        <Chips
+          rotulo={T.qualPreparar}
+          opcoes={opcoesDeGatilho.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) }))}
+          marcado={(valor) => valor === gatilho}
+          onEscolher={(valor) => {
+            setGatilho(valor as Gatilho);
+            setSalvo(false);
+          }}
+        />
+      )}
 
-      <p className="label-medium-medium">{T.qualJeito}</p>
-      <Chips
-        rotulo={T.qualJeito}
-        opcoes={JEITOS}
-        marcado={(valor) => valor === jeito}
-        onEscolher={(valor) => {
-          setJeito(valor as Jeito);
-          setSalvo(false);
-        }}
-      />
+      {passoDoPlano === 1 && (
+        <Chips
+          rotulo={T.qualJeito}
+          opcoes={JEITOS.map(({ valor, rotulo }) => ({ valor, rotulo }))}
+          marcado={(valor) => valor === jeito}
+          onEscolher={(valor) => {
+            setJeito(valor as Jeito);
+            setSalvo(false);
+          }}
+        />
+      )}
+      {passoDoPlano === 1 && descricaoDoJeito && <p className="text-medium-regular familia-texto-suave">{descricaoDoJeito}</p>}
 
-      <p className="label-medium-medium">{T.oQueFazer}</p>
-      <InputText
-        id={ID_CAMPO_PLANO}
-        rotulo={T.campoPlano}
-        value={texto}
-        maxLength={MAXIMO_PLANO_GATILHO}
-        autoComplete="off"
-        onChange={(valor) => {
-          setTexto(valor);
-          setSalvo(false);
-        }}
-      />
-      {exemplo && (
-        <div className="familia-chips escala-chips">
-          <Button
-            variante="secondary"
-            tamanho="small"
-            redondo
-            onClick={() => {
-              setTexto(exemplo);
+      {passoDoPlano === 2 && (
+        <>
+          <InputText
+            id={ID_CAMPO_PLANO}
+            rotulo={T.campoPlano}
+            value={texto}
+            maxLength={MAXIMO_PLANO_GATILHO}
+            autoComplete="off"
+            onChange={(valor) => {
+              setTexto(valor);
               setSalvo(false);
-              focarCampo(ID_CAMPO_PLANO);
             }}
-          >
-            {exemplo}
-          </Button>
-        </div>
+          />
+          {sugestoes.length > 0 && (
+            <>
+              <p className="text-medium-regular familia-texto-suave">{T.sugestoesTitulo}</p>
+              <div className="familia-chips escala-chips">
+                {sugestoes.map((sugestao) => (
+                  <Button
+                    key={sugestao}
+                    variante="secondary"
+                    tamanho="small"
+                    redondo
+                    onClick={() => {
+                      setTexto(sugestao);
+                      setSalvo(false);
+                      focarCampo(ID_CAMPO_PLANO);
+                    }}
+                  >
+                    {sugestao}
+                  </Button>
+                ))}
+              </div>
+            </>
+          )}
+        </>
       )}
 
-      <p className="label-medium-medium">{T.quaoDificil}</p>
-      <EscalaNota
-        minimo={1}
-        maximo={10}
-        valor={dificuldade}
-        onEscolher={(valor) => {
-          setDificuldade(valor);
-          setSalvo(false);
-        }}
-        rotulo={T.quaoDificil}
-      />
-      {dificuldade !== null && dificuldade > DIFICULDADE_ALTA && (
-        <p className="text-large" role="status">
-          {T.puxado}
-        </p>
+      {passoDoPlano === 3 && (
+        <>
+          <EscalaNota
+            minimo={1}
+            maximo={10}
+            valor={dificuldade}
+            onEscolher={(valor) => {
+              setDificuldade(valor);
+              setSalvo(false);
+            }}
+            rotulo={T.quaoDificil}
+            legendaMinimo={T.maisFacil}
+            legendaMaximo={T.maisDificil}
+          />
+          {dificuldade !== null && dificuldade > DIFICULDADE_ALTA && (
+            <p className="text-large" role="status">
+              {T.puxado}
+            </p>
+          )}
+        </>
       )}
 
-      {risco && (
+      {ultimoDoPlano && risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
             <ActionButton label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
@@ -320,17 +421,25 @@ export function MapaPrumo() {
         </div>
       )}
 
-      {salvo && (
+      {ultimoDoPlano && salvo && (
         <p className="text-large" role="status">
           {T.salvo}
         </p>
       )}
-      <Button tamanho="medium" larguraTotal disabled={!completo} carregando={salvando} onClick={() => void salvar()}>
-        {T.salvar}
-      </Button>
-      <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-        {TEXTOS_MODULO_PRUMO.voltar}
-      </Button>
+      {ultimoDoPlano ? (
+        <Button tamanho="medium" larguraTotal disabled={!completo || salvo} carregando={salvando} onClick={() => void salvar()}>
+          {T.salvar}
+        </Button>
+      ) : (
+        <Button tamanho="medium" larguraTotal disabled={!pronto} onClick={() => irPara({ tela: "plano", indice: passoDoPlano + 1 })}>
+          {T.continuar}
+        </Button>
+      )}
+      {ultimoDoPlano && salvo && (
+        <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+          {TEXTOS_MODULO_PRUMO.voltar}
+        </Button>
+      )}
     </section>
   );
 }

@@ -18,6 +18,10 @@ export type PassouMal = "nao" | "sim";
 
 type Opcao<V extends string> = { id: V; rotulo: string };
 
+// Dizem para onde cada escala cresce (21/12/2026).
+export const DIRECAO_VONTADE_CHECKIN = "Da menor para a maior frequência";
+export const DIRECAO_CONFIANCA = "Da menor para a maior confiança";
+
 export const OPCOES_VONTADE: Opcao<Vontade>[] = [
   { id: "nenhuma", rotulo: "Nenhuma vez" },
   { id: "alguns", rotulo: "Alguns dias" },
@@ -64,10 +68,10 @@ export const TEXTOS_CHECKIN_PRUMO = {
 // As frases da devolutiva, na ordem da tabela do item 3.
 export const FRASES_CHECKIN_PRUMO = {
   autolesao:
-    "Você contou que pensou em se machucar. Ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo. Um psicólogo parceiro também pode te acompanhar.",
-  corpo: "Quando o corpo reage sem o uso, parar ou diminuir pede um médico junto. Os psiquiatras parceiros e a UBS podem ajudar.",
+    "Você contou que pensou em se machucar. Ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo. Um [psicólogo parceiro](#profissionais:psicologo) também pode te acompanhar.",
+  corpo: "Quando o corpo reage sem o uso, parar ou diminuir pede um [médico](#profissionais:psiquiatra) junto. Os [psiquiatras parceiros](#profissionais:psiquiatra) e a UBS podem ajudar.",
   passouMal: "Se acontecer de novo, ligue 192 se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.",
-  passouMalDuasSemanas: "Vale contar isso a um médico.",
+  passouMalDuasSemanas: "Vale contar isso a um [médico](#profissionais:psiquiatra).",
   acima: "Nesta semana ficou acima do combinado. Isso mostra o que ainda está pesado, e dá para deixar o combinado da semana que vem mais leve.",
   vontade: "Foi uma semana de vontade forte. Deixe o seu plano para a vontade à mão nos próximos dias.",
   feito: "Check-in feito. Até a semana que vem.",

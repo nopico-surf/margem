@@ -121,11 +121,130 @@ export function inicioDoMapa(agora: Date) {
   return new Date(new Date(`${hoje}T12:00:00Z`).getTime() - (DIAS_DO_MAPA - 1) * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-export const JEITOS: Array<{ valor: Jeito; rotulo: string }> = [
-  { valor: "evitar", rotulo: "Evitar" },
-  { valor: "ambiente", rotulo: "Mudar o ambiente" },
-  { valor: "outra_coisa", rotulo: "Fazer outra coisa" },
+export const JEITOS: Array<{ valor: Jeito; rotulo: string; descricao: string }> = [
+  { valor: "evitar", rotulo: "Evitar", descricao: "Ficar longe do que puxa a vontade, antes de ela chegar." },
+  { valor: "ambiente", rotulo: "Mudar o ambiente", descricao: "Sair do lugar ou mudar o que está ao seu redor quando a vontade vier." },
+  { valor: "outra_coisa", rotulo: "Fazer outra coisa", descricao: "Ocupar o corpo e a cabeça por uns minutos, até a onda baixar." },
 ];
+
+// Sugestões concretas por gatilho e por jeito, mostradas como chips na etapa do texto. Vêm de estratégias
+// descritas na prevenção de recaída em TCC: adiar e deixar a onda passar (urge surfing, atrasar 10 a 15 minutos),
+// sair do ambiente, trocar o comportamento, planos "se... então..." (intenções de implementação), cuidar de fome,
+// cansaço, solidão e raiva (HALT) e contato social. Curtas, em primeira pessoa, sem prometer resultado.
+export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, string[]>> = {
+  estresse: {
+    evitar: [
+      "Nos dias de muita pressão, não passo no lugar onde costumo comprar.",
+      "Deixo o que uso longe de casa nos dias mais pesados.",
+      "Separo 10 minutos no fim do trabalho antes de qualquer outra coisa.",
+    ],
+    ambiente: [
+      "Se a tensão subir, saio do lugar e dou uma volta de 10 minutos.",
+      "Lavo o rosto e vou para um cômodo mais quieto.",
+      "Vou para a rua tomar ar antes de decidir qualquer coisa.",
+    ],
+    outra_coisa: [
+      "Respiro devagar: puxo o ar contando 4 e solto contando 6, por 5 minutos.",
+      "Ponho uma música e caminho até ela acabar.",
+      "Faço alguns alongamentos ou uns minutos de exercício.",
+      "Escrevo no celular o que me estressou, só para tirar da cabeça.",
+    ],
+  },
+  tristeza: {
+    evitar: [
+      "Nos dias mais pesados, não deixo o que costumo usar por perto.",
+      "Se bater a solidão, não abro o aplicativo de pedir bebida nem a conversa com quem vende.",
+      "Combino de antemão um horário para falar com alguém nos dias ruins.",
+    ],
+    ambiente: [
+      "Se a tristeza vier em casa, vou para um lugar com gente, como uma padaria ou a casa de alguém.",
+      "Abro a janela, acendo a luz e saio do quarto.",
+      "Vou até a casa de alguém de confiança, mesmo que seja por meia hora.",
+    ],
+    outra_coisa: [
+      "Mando um oi para alguém e deixo a conversa rolar, sem falar do uso.",
+      "Tomo um banho e troco de roupa.",
+      "Deixo a vontade como uma onda e espero 15 minutos antes de decidir qualquer coisa.",
+      "Ligo para o 188 (CVV) se estiver pesado demais, a qualquer hora.",
+    ],
+  },
+  pessoas: {
+    evitar: [
+      "Por enquanto, não aceito convite de lugar onde o uso é o centro da noite.",
+      "Aviso antes que não vou usar, para não ter de explicar na hora.",
+      "Escolho encontros de dia ou em lugares sem bebida.",
+    ],
+    ambiente: [
+      "Se oferecerem, digo 'hoje não' e vou para outro canto.",
+      "Chego com um horário de saída combinado e vou embora quando chegar.",
+      "Fico perto de quem sabe que estou me cuidando.",
+      "Levo algo de que eu goste para ter um copo na mão.",
+    ],
+    outra_coisa: [
+      "Se oferecerem, digo a frase que deixei pronta e mudo de assunto.",
+      "Ajudo com alguma coisa na festa, como servir ou trocar a música.",
+      "Mando mensagem para alguém de fora e espero 15 minutos.",
+    ],
+  },
+  dinheiro: {
+    evitar: [
+      "Deixo o cartão e o dinheiro de reserva em casa nos dias de risco.",
+      "Tiro o aplicativo do banco da tela inicial do celular.",
+      "Peço para alguém de confiança guardar uma parte do valor por alguns dias.",
+    ],
+    ambiente: [
+      "Se estiver com dinheiro na mão, vou direto para casa e pago o que preciso primeiro.",
+      "Evito o caminho onde costumo gastar com isso.",
+      "Faço as compras da semana logo que o dinheiro entra.",
+    ],
+    outra_coisa: [
+      "Quando o dinheiro entrar, separo o das contas antes de qualquer outra coisa.",
+      "Ligo para alguém de confiança e conto que o dinheiro entrou, antes de decidir.",
+      "Espero 15 minutos antes de gastar e uso esse tempo para anotar o que preciso comprar.",
+    ],
+  },
+  tedio: {
+    evitar: [
+      "Encho o fim do dia com um compromisso fixo, como treino, curso ou encontro com alguém.",
+      "No horário em que a vontade costuma vir, não fico em casa sem programação.",
+      "Deixo uma lista no celular do que posso fazer quando sobrar tempo.",
+    ],
+    ambiente: [
+      "Quando sobrar tempo, saio de casa e vou a algum lugar, mesmo perto.",
+      "Mudo a arrumação do cômodo onde costumo ficar parado.",
+      "Vou a um lugar com movimento, como praça, mercado ou academia.",
+    ],
+    outra_coisa: [
+      "Cozinho alguma coisa de que eu gosto.",
+      "Faço uma caminhada de 15 minutos.",
+      "Ligo para um amigo ou parente.",
+      "Vejo um episódio de uma série e só depois decido o resto.",
+    ],
+  },
+  cansaco: {
+    evitar: [
+      "Não pulo refeição nem água, porque fome e sede aumentam a vontade.",
+      "Vou deitar mais cedo nos dias em que dormi mal.",
+      "Evito decidir algo importante quando estou muito cansado(a).",
+    ],
+    ambiente: [
+      "Deito em um lugar quieto e escuro por 20 minutos, mesmo sem dormir.",
+      "Tomo um banho morno e saio do lugar onde costumo usar.",
+      "Deixo o celular longe e o quarto em silêncio.",
+    ],
+    outra_coisa: [
+      "Como alguma coisa e tomo um copo de água antes de qualquer decisão.",
+      "Faço uma pausa de 10 minutos com os olhos fechados e respiro devagar.",
+      "Se a dor ou o sono ruim forem frequentes, marco uma consulta com um médico.",
+    ],
+  },
+};
+
+// As sugestões do jeito escolhido para o gatilho, até 4. Sem gatilho ou jeito, nenhuma.
+export function sugestoesDoPlano(gatilho: Gatilho | null, jeito: Jeito | null): string[] {
+  if (!gatilho || !jeito || gatilho === "nao_sei") return [];
+  return SUGESTOES_PLANO[gatilho][jeito].slice(0, 4);
+}
 
 // Os gatilhos que dá para preparar: os do mapa ou, sem nenhum, todos menos "Não sei dizer".
 export function gatilhosDoPlano(mapa: Mapa): Gatilho[] {
@@ -183,9 +302,12 @@ export const TEXTOS_MAPA_PRUMO = {
   qualPreparar: "Qual destes você quer preparar primeiro?",
   qualJeito: "Que jeito você quer tentar?",
   oQueFazer: "Da próxima vez que isso acontecer, o que você vai fazer?",
+  sugestoesTitulo: "Ideias para começar. Toque em uma e ajuste do seu jeito.",
   // [PENDÊNCIA DO FUNDADOR: confirmar] Rótulo de dentro do campo: a pergunta não cabe nele no celular.
   campoPlano: "O meu plano",
   quaoDificil: "De 1 a 10, quão difícil parece?",
+  maisFacil: "1 é bem fácil",
+  maisDificil: "10 é bem difícil",
   puxado: "Parece puxado. Que tal um plano mais fácil? O melhor plano é o que cabe na sua semana.",
   salvar: "Salvar o meu plano",
   salvo: "Plano salvo. Ele aparece também no seu plano para a vontade.",

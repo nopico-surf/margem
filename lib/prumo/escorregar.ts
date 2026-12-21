@@ -103,6 +103,6 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   combinado: "E o combinado desta semana?",
   combinados: { menos: "Deixar mais leve", manter: "Manter como está" } as Record<CombinadoEscorregada, string>,
   // Passo 6.
-  conversar: "Se quiser conversar com alguém sobre isso, os psicólogos parceiros da Margem atendem online, no valor social.",
+  conversar: "Se quiser conversar com alguém sobre isso, os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem online, no valor social.",
   voltarAoPainel: "Voltar ao painel",
 };

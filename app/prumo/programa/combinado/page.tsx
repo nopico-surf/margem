@@ -20,5 +20,7 @@ export default function CombinadoPrumoPage() {
 
 async function ComProfissionais() {
   const [avisoAbstinencia, profissionais] = await Promise.all([avisoDeAbstinencia(), buscarTodosProfissionaisAtivos()]);
-  return <CombinadoPrumo avisoAbstinencia={avisoAbstinencia} profissionais={profissionais} />;
+  return (
+    <CombinadoPrumo avisoAbstinencia={avisoAbstinencia} profissionais={profissionais} />
+  );
 }

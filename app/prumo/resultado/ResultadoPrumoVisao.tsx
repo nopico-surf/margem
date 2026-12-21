@@ -4,12 +4,17 @@ import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoContentCopy } from "@/components/icons/glifos";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
+import { CarrosselAvisos } from "@/components/prumo/CarrosselAvisos";
+import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { OfertaPrumo } from "@/components/prumo/OfertaPrumo";
 import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
+import { MapaEmDegraus, type DegrauDoMapa } from "@/components/prumo/MapaEmDegraus";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { rotuloDaOpcao, type Respostas } from "@/lib/prumo/diagnostico";
 import { limitarAvisos, rotuloOutrosCuidados } from "@/lib/prumo/limite-avisos";
 import { MODULOS_PRUMO } from "@/lib/prumo/lp";
 import { useVagasAbertas } from "@/lib/prumo/vagas";
@@ -24,11 +29,36 @@ import { track } from "@/lib/mixpanel";
 // vagas encerradas e o rodapé de apagar as respostas. Os eventos do Mixpanel vão sem propriedade.
 // Os avisos vêm na ordem da fila P1b, T05. O de cigarro e vape não é de segurança ("aqui não existe
 // emergência"), então sozinho não liga a frase de segurança das vagas.
-export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: ResultadoPrumo; profissionais?: ProfissionalCadastrado[] }) {
+export function ResultadoPrumoVisao({
+  resultado,
+  respostas,
+  profissionais,
+}: {
+  resultado: ResultadoPrumo;
+  respostas: Respostas;
+  profissionais?: ProfissionalCadastrado[];
+}) {
   const router = useRouter();
+  // As escolhas da pessoa, nas palavras do formulário. "Não sei" e "nada ainda" não viram chip.
+  // [PENDÊNCIA DO FUNDADOR] Os títulos dos degraus vêm das frases do mapa do programa (TEXTOS_MAPA_PRUMO), sem os dois pontos.
+  const degraus: DegrauDoMapa[] = [
+    {
+      titulo: "O que costuma vir antes",
+      itens: (respostas.gatilhos ?? []).filter((valor) => valor !== "nao_sei").map((valor) => rotuloDaOpcao("gatilhos", valor)),
+    },
+    {
+      titulo: "O que o uso resolve na hora",
+      itens: respostas.ganho && respostas.ganho !== "nao_sei" ? [rotuloDaOpcao("ganho", respostas.ganho)] : [],
+    },
+    {
+      titulo: "O que ele tem cobrado",
+      itens: (respostas.custos ?? []).filter((valor) => valor !== "nada_ainda").map((valor) => rotuloDaOpcao("custos", valor)),
+    },
+  ];
   const vagasAbertas = useVagasAbertas();
   const [copiado, setCopiado] = useState(false);
   const [confirmandoApagar, setConfirmandoApagar] = useState(false);
+  const [psiquiatras, setPsiquiatras] = useState(false);
   const { alertaAutolesao, avisos, ganho, plano, reducaoDeDanos } = resultado;
 
   async function copiarPlano() {
@@ -56,16 +86,24 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
   // Os avisos de nível 1 abertos sempre, no máximo 2 dos demais abertos e o resto no acordeão (fila P1b, T07).
   const limite = limitarAvisos(avisos);
 
+  // Os links "médico" e "psiquiatra parceiro" dos avisos habilitam o carrossel de psiquiatras (quando ele existe aqui).
+  const psiquiatraPedido = avisos.some((aviso) => aviso.psiquiatra);
+  const abrirProfissionais = profissionais
+    ? (especialidade: Especialidade) => {
+        if (especialidade === "psiquiatra") setPsiquiatras(true);
+        rolarAoCarrossel(idProfissionaisPrumo(especialidade));
+      }
+    : undefined;
+
   function cartaoDeAviso(aviso: AvisoPrumo) {
     return (
-      <Fragment key={aviso.id}>
-        <div className="familia-cartao familia-cartao-alerta">
+        <div key={aviso.id} className="familia-cartao familia-cartao-alerta">
           {aviso.partes.map((parte) => (
             <Fragment key={parte.bloco}>
               {parte.titulo && <h3 className="header-small">{parte.titulo}</h3>}
               {parte.paragrafos.map((paragrafo) => (
                 <p key={paragrafo} className="text-large">
-                  {paragrafo}
+                  <TextoComLinks texto={paragrafo} aoAbrir={abrirProfissionais} />
                 </p>
               ))}
             </Fragment>
@@ -81,16 +119,6 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
             </div>
           )}
         </div>
-        {aviso.psiquiatra && profissionais && (
-          <CardProfissionais
-            profissionais={profissionais}
-            variante="home"
-            especialidades={["psiquiatra"]}
-            id={`prumo-profissionais-aviso-${aviso.id}`}
-            origem="prumo-resultado"
-          />
-        )}
-      </Fragment>
     );
   }
 
@@ -120,45 +148,32 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
         </section>
       )}
 
-      {avisos.length > 0 && (
+      {degraus.some((degrau) => degrau.itens.length > 0) && (
         <section className="familia-secao">
-          <h2 className="header-medium">Antes de qualquer plano</h2>
-          {limite.abertos.map(cartaoDeAviso)}
-          {limite.outros.length > 0 && (
-            <Accordion titulo={rotuloOutrosCuidados(limite.outros.length)}>{limite.outros.map(cartaoDeAviso)}</Accordion>
-          )}
+          <MapaEmDegraus degraus={degraus} rotulo="Seu mapa do uso" />
         </section>
       )}
 
-      <section className="familia-secao">
-        <h2 className="header-medium">O que joga a seu favor</h2>
-        <ul className="familia-lista text-large">
-          {resultado.aSeuFavor.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <div className="familia-cartao familia-cartao-alerta">
-          <h3 className="header-small">Ponto de atenção</h3>
-          <p className="text-large">{resultado.pontoDeAtencao}</p>
-        </div>
-      </section>
-
-      <section className="familia-secao">
-        <h2 className="header-medium">{ganho.titulo}</h2>
-        <p className="text-large">{ganho.texto}</p>
-        {ganho.custos.length > 0 && (
-          <>
-            <h3 className="header-small">{ganho.custosTitulo}</h3>
-            <ul className="familia-lista text-large">
-              {ganho.custos.map((custo) => (
-                <li key={custo}>{custo}</li>
-              ))}
-            </ul>
-          </>
-        )}
-        {ganho.custoNadaAinda && <p className="text-large">{ganho.custoNadaAinda}</p>}
-        <p className="text-large">{ganho.fecho}</p>
-      </section>
+      {avisos.length > 0 && (
+        <section className="familia-secao">
+          <h2 className="header-medium">Antes de qualquer plano</h2>
+          <CarrosselAvisos>{limite.abertos.map(cartaoDeAviso)}</CarrosselAvisos>
+          {limite.outros.length > 0 && (
+            <Accordion titulo={rotuloOutrosCuidados(limite.outros.length)}>
+              <CarrosselAvisos>{limite.outros.map(cartaoDeAviso)}</CarrosselAvisos>
+            </Accordion>
+          )}
+          {profissionais && (psiquiatraPedido || psiquiatras) && (
+            <CardProfissionais
+              profissionais={profissionais}
+              variante="home"
+              especialidades={["psiquiatra"]}
+              id={idProfissionaisPrumo("psiquiatra")}
+              origem="prumo-resultado"
+            />
+          )}
+        </section>
+      )}
 
       <section className="familia-secao">
         <div id="plano" className="familia-cartao familia-cartao-destaque">
@@ -188,20 +203,48 @@ export function ResultadoPrumoVisao({ resultado, profissionais }: { resultado: R
       </section>
 
       <section className="familia-secao">
-        <h2 className="header-medium">{reducaoDeDanos.titulo}</h2>
-        <p className="text-large">{reducaoDeDanos.intro}</p>
-        <ul className="familia-lista text-large">
-          {reducaoDeDanos.itens.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="familia-secao">
         <div className="familia-cartao">
           <h2 className="header-small">Um passo para esta semana</h2>
           <p className="text-large">{resultado.umPasso}</p>
         </div>
+      </section>
+
+      <section className="familia-secao">
+        <Accordion titulo="Ver os detalhes do meu resultado">
+          <h2 className="header-medium">O que joga a seu favor</h2>
+          <ul className="familia-lista text-large">
+            {resultado.aSeuFavor.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="familia-cartao familia-cartao-alerta">
+            <h3 className="header-small">Ponto de atenção</h3>
+            <p className="text-large">{resultado.pontoDeAtencao}</p>
+          </div>
+
+          <h2 className="header-medium">{ganho.titulo}</h2>
+          <p className="text-large">{ganho.texto}</p>
+          {ganho.custos.length > 0 && (
+            <>
+              <h3 className="header-small">{ganho.custosTitulo}</h3>
+              <ul className="familia-lista text-large">
+                {ganho.custos.map((custo) => (
+                  <li key={custo}>{custo}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {ganho.custoNadaAinda && <p className="text-large">{ganho.custoNadaAinda}</p>}
+          <p className="text-large">{ganho.fecho}</p>
+
+          <h2 className="header-medium">{reducaoDeDanos.titulo}</h2>
+          <p className="text-large">{reducaoDeDanos.intro}</p>
+          <ul className="familia-lista text-large">
+            {reducaoDeDanos.itens.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Accordion>
       </section>
 
       <section className="familia-secao">

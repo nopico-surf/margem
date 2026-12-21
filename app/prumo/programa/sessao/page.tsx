@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 import { SessaoPrumo } from "./SessaoPrumo";
 
@@ -17,5 +18,10 @@ export default function SessaoPrumoPage() {
 }
 
 async function Conteudo() {
-  return <SessaoPrumo profissionais={await buscarTodosProfissionaisAtivos()} />;
+  return (
+    <>
+      <VoltarPrumo href="/prumo/programa" rotulo="Voltar ao início" />
+      <SessaoPrumo profissionais={await buscarTodosProfissionaisAtivos()} />
+    </>
+  );
 }

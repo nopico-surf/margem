@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckBoxGroup } from "@/components/conversa/CheckBoxGroup";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { GlifoArrowBack } from "@/components/icons/glifos";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
@@ -134,22 +134,23 @@ export function ConfiguracoesPrumo() {
 
   return (
     <section className="familia-pergunta">
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => router.push(HREF_PAINEL_PRUMO)}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
+      <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo="Voltar ao programa" />
       <header className="familia-titulo">
         <h1 className="header-large">{T.titulo}</h1>
       </header>
 
+      <div className="apoio-grupo">
+        <h2 className="label-medium-medium familia-texto-suave">{T.grupoMeta}</h2>
       <div className="familia-cartao">
         {meta && <p className="text-large">{T.meta(ROTULOS_META_PRUMO[meta])}</p>}
         <Button variante="secondary" tamanho="small" href={`${HREF_PAINEL_PRUMO}/meta`}>
           {T.trocarMeta}
         </Button>
       </div>
+      </div>
 
+      <div className="apoio-grupo">
+        <h2 className="label-medium-medium familia-texto-suave">{T.grupoAvisos}</h2>
       <div className="familia-cartao">
         <div className="figma-checklist">
           <CheckBoxGroup
@@ -185,6 +186,18 @@ export function ConfiguracoesPrumo() {
         )}
       </div>
 
+      {PRUMO_CONTATO_HUMANO_LIGADO && (
+        <div className="familia-cartao">
+          <div className="figma-checklist">
+            <CheckBoxGroup item={T.contatoHumano} selected={perfil.contato_humano} onChange={(ligado) => void mudar("contato_humano", ligado)} />
+          </div>
+        </div>
+      )}
+
+      </div>
+
+      <div className="apoio-grupo">
+        <h2 className="label-medium-medium familia-texto-suave">{T.grupoDados}</h2>
       <div className="familia-cartao">
         <div className="figma-checklist">
           <CheckBoxGroup item={T.ia} selected={perfil.consentimento_ia} onChange={(ligado) => void mudar("ia", ligado)} />
@@ -199,18 +212,14 @@ export function ConfiguracoesPrumo() {
         </div>
       </div>
 
-      {PRUMO_CONTATO_HUMANO_LIGADO && (
         <div className="familia-cartao">
-          <div className="figma-checklist">
-            <CheckBoxGroup item={T.contatoHumano} selected={perfil.contato_humano} onChange={(ligado) => void mudar("contato_humano", ligado)} />
-          </div>
+          <Button variante="secondary" tamanho="medium" larguraTotal carregando={baixando} onClick={() => void baixar()}>
+            {T.baixar}
+          </Button>
         </div>
-      )}
+      </div>
 
-      <div className="familia-cartao">
-        <Button variante="secondary" tamanho="medium" larguraTotal carregando={baixando} onClick={() => void baixar()}>
-          {T.baixar}
-        </Button>
+      <div className="apoio-isolado">
         <Link className="painel-reembolso-link" href={HREF_APAGAR}>
           {T.apagar}
         </Link>

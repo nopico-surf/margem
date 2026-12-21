@@ -1,0 +1,43 @@
+/* Estilos das telas internas do Prumo: modulo. Só desta família de telas; o que for comum fica em familia.css. */
+
+/* Leitura do módulo em passos (docs/prumo/prototipo-modulo.html). */
+.prumo-leitura-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.prumo-leitura-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  max-width: 65ch;
+}
+
+.prumo-leitura-corpo h1:focus {
+  outline: none;
+}
+
+/* Corpo do texto: 18 com linha de 28, sem justificar nem hifenizar. */
+.prumo-leitura-corpo .text-large {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-3xl);
+  text-align: left;
+  hyphens: none;
+}
+
+.prumo-leitura-rodape {
+  display: flex;
+  gap: var(--spacing-12);
+}
+
+.prumo-leitura-rodape .btn {
+  flex: 1;
+}
+
+.prumo-leitura-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}

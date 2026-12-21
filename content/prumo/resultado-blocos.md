@@ -45,7 +45,7 @@ Se tiver usado ou for usar, evite ficar sem ninguém por perto: o uso pode deixa
 *(nível 1; avisos de segurança, antes do plano, porque o plano pode sugerir dar um tempo)*
 
 [AVISO_ABSTINENCIA_ALCOOL_REMEDIOS]
-Você contou que usa todos os dias, que o corpo reage quando fica sem ou que quase nunca fica sem. Com álcool, calmantes ou remédios para dor, parar de uma vez por conta própria pode ser perigoso, com tremores, confusão e até convulsão. Antes de diminuir muito ou dar um tempo, fale com um médico, numa UBS ou com um psiquiatra parceiro: dá para parar com segurança.
+Você contou que usa todos os dias, que o corpo reage quando fica sem ou que quase nunca fica sem. Com álcool, calmantes ou remédios para dor, parar de uma vez por conta própria pode ser perigoso, com tremores, confusão e até convulsão. Antes de diminuir muito ou dar um tempo, fale com um [médico](#profissionais:psiquiatra), numa UBS ou com um [psiquiatra parceiro](#profissionais:psiquiatra): dá para parar com segurança.
 
 [AVISO_ABSTINENCIA_OUTRAS]
 Você contou que o corpo reage quando fica sem usar, ou que quase nunca fica sem. Isso pode deixar os primeiros dias mais difíceis, com irritação, cansaço, sono bagunçado e uma vontade mais forte. Um profissional pode ajudar a atravessar esse começo com mais segurança.
@@ -336,7 +336,7 @@ Se você toma antidepressivo, conte para quem prescreve. Convulsão, ou febre co
 Você contou que alguém já precisou te acordar ou te reanimar
 
 [AVISO_JA_TEVE]
-Ter passado por isso é o sinal mais forte de que pode acontecer de novo, e a próxima vez pode ser mais grave. Antes de qualquer plano, vale uma conversa com um médico, e o psiquiatra parceiro é o caminho mais curto.
+Ter passado por isso é o sinal mais forte de que pode acontecer de novo, e a próxima vez pode ser mais grave. Antes de qualquer plano, vale uma conversa com um [médico](#profissionais:psiquiatra), e o [psiquiatra parceiro](#profissionais:psiquiatra) é o caminho mais curto.
 Combine com alguém de confiança o que fazer se acontecer: ligar 192, deitar a pessoa de lado e ficar junto.
 
 *(nível 1)*
@@ -345,8 +345,8 @@ Se você quer parar ou dar um tempo
 
 [PARAR_OPIOIDE]
 Parar opioide de uma vez, depois de uso diário, costuma ser muito desconfortável: suor, dor no corpo, diarreia e noites sem dormir por alguns dias. Em geral isso não ameaça a vida como a retirada de calmante. O risco está no depois, porque é comum voltar para aliviar o mal-estar, e voltar depois de dias sem usar é quando a dose de antes pode ser demais.
-O que mais reduz o risco de morte, segundo os estudos, é o tratamento com remédio feito com médico, com metadona ou buprenorfina. O acesso varia muito de cidade para cidade, e o psiquiatra parceiro e o CAPS AD avaliam o que existe perto de você.
-Se você quer um tempo sem usar, vale planejar com um médico antes de começar.
+O que mais reduz o risco de morte, segundo os estudos, é o tratamento com remédio feito com [médico](#profissionais:psiquiatra), com metadona ou buprenorfina. O acesso varia muito de cidade para cidade, e o [psiquiatra parceiro](#profissionais:psiquiatra) e o CAPS AD avaliam o que existe perto de você.
+Se você quer um tempo sem usar, vale planejar com um [médico](#profissionais:psiquiatra) antes de começar.
 
 [CUIDADOS_OPIOIDE_TITULO]
 Se você vai usar opioide

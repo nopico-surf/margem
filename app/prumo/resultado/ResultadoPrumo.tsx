@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado, type Respostas } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { montarResultadoPrumo, type ResultadoPrumo as Resultado } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -16,6 +16,7 @@ import { ResultadoPrumoVisao } from "./ResultadoPrumoVisao";
 export function ResultadoPrumo({ blocos, profissionais }: { blocos: Record<string, string[]>; profissionais?: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const [resultado, setResultado] = useState<Resultado | null>(null);
+  const [respostas, setRespostas] = useState<Respostas | null>(null);
   const visto = useRef(false);
 
   useEffect(() => {
@@ -25,6 +26,7 @@ export function ResultadoPrumo({ blocos, profissionais }: { blocos: Record<strin
       router.replace("/prumo/diagnostico");
       return;
     }
+    setRespostas(respostas);
     setResultado(montarResultadoPrumo(respostas, new Map(Object.entries(blocos))));
     if (!visto.current) {
       visto.current = true;
@@ -32,6 +34,6 @@ export function ResultadoPrumo({ blocos, profissionais }: { blocos: Record<strin
     }
   }, [blocos, router]);
 
-  if (!resultado) return <EsqueletoFamilia variante="resultado" />;
-  return <ResultadoPrumoVisao resultado={resultado} profissionais={profissionais} />;
+  if (!resultado || !respostas) return <EsqueletoFamilia variante="resultado" />;
+  return <ResultadoPrumoVisao resultado={resultado} respostas={respostas} profissionais={profissionais} />;
 }

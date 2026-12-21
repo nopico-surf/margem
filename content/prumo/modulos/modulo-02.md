@@ -223,13 +223,6 @@ Anote 1 ou 2 coisas que te dão um pouco do que o uso dá. A lista continua nas 
 Escolha um gatilho desta semana, um jeito de lidar com ele e a nota de dificuldade.
 :::
 
-## O que você pode fazer nesta semana
-
-- Fazer o mapa da última vez, e de mais uma, se quiser.
-- Anotar uma escolha pequena que costuma vir antes do uso.
-- Escrever 1 ou 2 outros jeitos de ter o que o uso dá.
-- Montar e testar o plano para um gatilho.
-
 ## Onde buscar ajuda
 
 - **Psicólogo:** na terapia para o uso, montar esse mapa costuma ser um dos primeiros passos. Os parceiros da Margem podem ajudar.

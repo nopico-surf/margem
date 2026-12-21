@@ -27,6 +27,7 @@ export function GostaPrumo() {
   const [lido, setLido] = useState(false);
   const [itens, setItens] = useState(["", ""]);
   const [salvando, setSalvando] = useState(false);
+  const [verTodos, setVerTodos] = useState(false);
   const [tocouComTudoCheio, setTocouComTudoCheio] = useState(false);
 
   useEffect(() => {
@@ -53,6 +54,11 @@ export function GostaPrumo() {
 
   // Tocar numa ideia entra no primeiro campo vazio. Com os dois cheios, não apaga nada.
   function usarIdeia(ideia: string) {
+    const jaEscolhida = itens.findIndex((item) => item === ideia.slice(0, MAXIMO_ITEM_GOSTA));
+    if (jaEscolhida !== -1) {
+      setItens(itens.map((item, indice) => (indice === jaEscolhida ? "" : item)));
+      return;
+    }
     const vazio = itens.findIndex((item) => !item.trim());
     if (vazio === -1) {
       setTocouComTudoCheio(true);
@@ -75,7 +81,7 @@ export function GostaPrumo() {
       <div className="familia-chips escala-chips">
         {g.ideias.map((ideia) => (
           <Button key={ideia} tamanho="small" redondo variante="secondary" onClick={() => usarIdeia(ideia)}>
-            {ideia}
+            {itens.includes(ideia.slice(0, MAXIMO_ITEM_GOSTA)) ? `✓ ${ideia}` : ideia}
           </Button>
         ))}
       </div>
@@ -84,6 +90,7 @@ export function GostaPrumo() {
 
   return (
     <section className="familia-pergunta">
+      {/* Não usa VoltarPrumo: aqui o voltar é history.back (a tela abre dos módulos 2 e 7 e do painel). */}
       <div className="familia-pergunta-topo">
         <button className="familia-voltar" type="button" aria-label="Voltar" onClick={voltar}>
           <GlifoArrowBack size={24} />
@@ -99,7 +106,15 @@ export function GostaPrumo() {
       </div>
 
       <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
-      {GRUPOS_DE_IDEIAS_PRUMO.map(grupo)}
+      <p className="apoio-contador label-medium-medium" role="status">
+        {T.contador(preenchidos)}
+      </p>
+      {GRUPOS_DE_IDEIAS_PRUMO.slice(0, verTodos ? undefined : 2).map(grupo)}
+      {!verTodos && (
+        <Button variante="secondary" tamanho="small" onClick={() => setVerTodos(true)}>
+          {T.verMais}
+        </Button>
+      )}
 
       <div className="escala-meta-grupo">
         <InputText id="gosta-1" rotulo={T.campoRotulo} descricao={T.campoDica} value={itens[0]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([valor, itens[1]])} />

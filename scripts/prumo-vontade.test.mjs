@@ -30,6 +30,7 @@ const {
   sanitizarPlano,
   TEXTOS_VONTADE_PRUMO,
   textosLivres,
+  tipoDoPasso,
   tituloDoGatilho,
 } = await import("../lib/prumo/plano-vontade.ts");
 const { temTermoDeRisco, TERMOS_RISCO_PRUMO } = await import("../lib/prumo/risco.ts");
@@ -61,19 +62,20 @@ test("opcoesNaHora: os 9 itens NA_HORA_* do resultado e as 4 opções a mais", (
   assert.deepEqual(OPCOES_NA_HORA_EXTRA, ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"]);
 });
 
-test("sanitizarPlano: até 3 itens sem repetir, até 2 contatos, 280 caracteres e nada além das chaves do plano", () => {
+test("sanitizarPlano: até 5 itens sem repetir, até 2 contatos, 280 caracteres e nada além das chaves do plano", () => {
   const longo = "a".repeat(400);
   const plano = sanitizarPlano({
     quando: `  ${longo}  `,
-    na_hora: ["um", "um", "", 3, "dois", "três", "quatro"],
+    na_hora: ["um", "um", "", 3, "dois", "três", "quatro", "cinco", "seis"],
     contatos: [{ nome: "Ana", telefone: "(11) 9999-0000 <script>" }, { nome: "", telefone: "" }, { nome: "Bia", telefone: "21 98888-7777" }, { nome: "Caio", telefone: "1" }],
     motivo: "  meus   filhos ",
     frase: 42,
     extra: "fora",
   });
   assert.equal(plano.quando.length, 280);
-  assert.deepEqual(plano.na_hora, ["um", "dois", "três"]);
+  assert.deepEqual(plano.na_hora, ["um", "dois", "três", "quatro", "cinco"]);
   assert.equal(plano.na_hora.length, MAXIMO_NA_HORA);
+  assert.equal(MAXIMO_NA_HORA, 5);
   assert.deepEqual(plano.contatos, [
     { nome: "Ana", telefone: "(11) 9999-0000" },
     { nome: "Bia", telefone: "21 98888-7777" },
@@ -140,4 +142,16 @@ test("textos: contatos de emergência como na fila, sem travessão e sem palavra
     assert.ok(!texto.includes("—"), `travessão em: ${texto}`);
     for (const palavra of PALAVRAS_PROIBIDAS) assert.ok(!texto.toLowerCase().includes(palavra), `"${palavra}" em: ${texto}`);
   }
+});
+
+test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é só texto", () => {
+  const opcoes = opcoesNaHora(blocos);
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_MOTIVO"), opcoes), { tipo: "motivo" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_TRISTEZA"), opcoes), { tipo: "contatos" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_PESSOAS"), opcoes), { tipo: "frase" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESTRESSE"), opcoes), { tipo: "gatilho", gatilho: "estresse" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_NAO_SEI"), opcoes), { tipo: "gatilho", gatilho: "nao_sei" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESPERAR"), opcoes), { tipo: "texto" });
+  assert.deepEqual(tipoDoPasso("Comer alguma coisa", opcoes), { tipo: "texto" });
+  assert.deepEqual(tipoDoPasso("Meu texto", opcoes), { tipo: "texto" });
 });

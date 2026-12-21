@@ -3,69 +3,47 @@
 import { Fragment, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { InputText } from "@/components/ui/InputText";
-import { hrefTelefone, TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { hrefTelefone } from "@/lib/familia/plano-seguranca";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
-import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { clienteAuth } from "@/lib/prumo/auth-cliente";
+import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import {
-  CHAVE_PLANO_VONTADE_PRUMO,
   DESFECHOS,
-  lerGuardado,
-  MAXIMO_CONTATOS,
-  MAXIMO_NA_HORA,
-  MAXIMO_TEXTO_PLANO,
-  sanitizarPlano,
+  PASSOS_POR_VEZ,
   TEXTOS_VONTADE_PRUMO as T,
-  textosLivres,
+  tipoDoPasso,
+  tituloDoGatilho,
   type Desfecho,
   type GuardadoNoAparelho,
-  type PlanoVontade,
+  type PassoClassificado,
 } from "@/lib/prumo/plano-vontade";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
-import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE as ROTA } from "./armazenamento";
+import { EditarPlanoVontade } from "./EditarPlanoVontade";
 
-// Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10). Sempre liberado, desde o primeiro dia.
-// Duas formas na mesma tela: "agora" (padrão, aberta pelo painel em um toque), só leitura, em letra grande; e
-// "editar" (?forma=editar, aberta pelos módulos 1, 3 e 8 e pelo link da forma "agora").
+// Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10), redesenhado na etapa 3 do painel. Sempre
+// liberado, desde o primeiro dia. Duas formas: "agora" (padrão), a crise, e "editar" (?forma=editar).
+//
+// Crise: a primeira tela tem UMA ação ("Começar pelo meu plano") e o CVV 188 e o SAMU 192 em texto. Depois, um
+// passo por tela, "Passo n de N", com voltar; no fim, o que a pessoa escreveu (motivo, frase, contatos) e o
+// "Como foi?", neutro: sem culpa, sem zerar nada, sem contagem de dias. Na hora a pessoa vê 3 passos por vez e
+// pode ver os outros (até 5).
 //
 // Sem rede: depois da primeira leitura, o plano fica também no aparelho (CHAVE_PLANO_VONTADE_PRUMO), e a forma
-// "agora" abre de lá. O "Passou?" sem rede fica guardado com a hora e vai na próxima abertura.
+// "agora" abre de lá. O "Como foi?" sem rede fica guardado com a hora e vai na próxima abertura.
 // ?origem=painel ou ?origem=modulo manda o prumo_plano_aberto (sem nada do plano).
-//
-// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
 
-const ROTA = "/api/prumo/programa/vontade";
 const HREF_ESCORREGAR_DO_PLANO = "/prumo/programa/escorregar?origem=plano";
-const CONTATO_VAZIO = { nome: "", telefone: "" };
-
-function lerDoAparelho() {
-  try {
-    return lerGuardado(window.localStorage.getItem(CHAVE_PLANO_VONTADE_PRUMO));
-  } catch {
-    return null;
-  }
-}
-
-function guardarNoAparelho(dados: GuardadoNoAparelho) {
-  try {
-    window.localStorage.setItem(CHAVE_PLANO_VONTADE_PRUMO, JSON.stringify(dados));
-  } catch {}
-}
-
-// fetch com o token; sem rede, "sem_rede" (o fetch lança), para a tela seguir com o que está no aparelho.
-async function chamar(caminho: string, init?: RequestInit) {
-  try {
-    return await chamarApi(caminho, init);
-  } catch {
-    return "sem_rede" as const;
-  }
-}
+const HREF_VONTADE = "/prumo/programa/vontade";
+const HREF_MAPA_PLANO = "/prumo/programa/mapa?etapa=plano";
+const hrefCadastrar = (campo: string) => `${HREF_VONTADE}?forma=editar&campo=${campo}`;
 
 async function mandarPendentes(dados: GuardadoNoAparelho) {
   if (!dados.pendentes.length) return dados;
@@ -85,12 +63,9 @@ export function VontadePrumo() {
   const editar = parametros.get("forma") === "editar";
   const [dados, setDados] = useState<GuardadoNoAparelho | null>(null);
   const [desfecho, setDesfecho] = useState<Desfecho | null>(null);
-  // Forma "editar": o rascunho, o item escrito à mão, a conferência de risco e o salvar.
-  const [rascunho, setRascunho] = useState<PlanoVontade | null>(null);
-  const [itemProprio, setItemProprio] = useState("");
-  const [risco, setRisco] = useState(false);
-  const [salvando, setSalvando] = useState(false);
-  const [salvo, setSalvo] = useState(false);
+  // Crise: -1 é a primeira tela; de 0 em diante, um passo por tela; depois do último, o fim.
+  const [etapa, setEtapa] = useState(-1);
+  const [visiveis, setVisiveis] = useState(PASSOS_POR_VEZ);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -136,6 +111,15 @@ export function VontadePrumo() {
   const guardado = dados;
   const plano = guardado.plano;
   const contatos = plano.contatos.filter((contato) => contato.telefone);
+  const passos = plano.na_hora;
+  const classificados = passos.map((passo) => tipoDoPasso(passo, guardado.opcoes));
+  // O plano salvo para o gatilho do passo (o título "Se for ..." tem de ser o mesmo).
+  const gatilhoDoPasso = (classe: PassoClassificado) =>
+    classe.gatilho && guardado.gatilho && guardado.gatilho.titulo === tituloDoGatilho(rotuloDaOpcao("gatilhos", classe.gatilho)) ? guardado.gatilho : null;
+  const gatilhoCoberto = classificados.some((classe) => gatilhoDoPasso(classe));
+  const cobertos = (tipo: PassoClassificado["tipo"]) => classificados.some((classe) => classe.tipo === tipo);
+  const naTela = Math.min(visiveis, passos.length);
+  const noFim = etapa >= naTela;
 
   async function responder(escolhido: Desfecho) {
     setDesfecho(escolhido);
@@ -150,177 +134,162 @@ export function VontadePrumo() {
     if (escolhido === "usei") router.push(HREF_ESCORREGAR_DO_PLANO);
   }
 
-  function verDeNovo() {
+  function recomecar() {
     setDesfecho(null);
+    setEtapa(-1);
     window.scrollTo({ top: 0 });
   }
 
   // ===== Forma "editar" =====
   if (editar) {
-    const atual = rascunho ?? plano;
-    const mudar = (parte: Partial<PlanoVontade>) => {
-      setRascunho({ ...atual, ...parte });
-      setSalvo(false);
-    };
-    // As opções do resultado e as do plano que a pessoa escreveu, para continuarem à vista e marcadas.
-    const opcoes = [...dados.opcoes, ...atual.na_hora.filter((item) => !dados.opcoes.includes(item))];
-    const alternarItem = (item: string) =>
-      mudar({
-        na_hora: atual.na_hora.includes(item)
-          ? atual.na_hora.filter((marcado) => marcado !== item)
-          : atual.na_hora.length < MAXIMO_NA_HORA
-            ? [...atual.na_hora, item]
-            : atual.na_hora,
-      });
-    const contatosNaTela = atual.contatos.length ? atual.contatos : [CONTATO_VAZIO];
-    const trocarContato = (indice: number, campo: "nome" | "telefone", valor: string) =>
-      mudar({ contatos: contatosNaTela.map((contato, i) => (i === indice ? { ...contato, [campo]: valor } : contato)) });
+    return (
+      <EditarPlanoVontade dados={guardado} aoSalvar={setDados} aoVerComoFica={() => router.push(HREF_VONTADE)} campoInicial={parametros.get("campo")} />
+    );
+  }
 
-    async function salvar() {
-      const proprio = itemProprio.trim();
-      const plano = sanitizarPlano({ ...atual, na_hora: proprio ? [...atual.na_hora, proprio] : atual.na_hora });
-      setRisco(textosLivres(plano, guardado.opcoes).some(temTermoDeRisco));
-      setSalvando(true);
-      const resposta = await chamar(ROTA, { method: "POST", body: JSON.stringify({ acao: "salvar", plano }) });
-      setSalvando(false);
-      if (resposta === "sem_rede" || !resposta?.ok) return;
-      const novo = { ...(lerDoAparelho() ?? guardado), plano };
-      guardarNoAparelho(novo);
-      setDados(novo);
-      setRascunho(plano);
-      setItemProprio("");
-      setSalvo(true);
-    }
-
+  // ===== Crise: primeira tela, uma ação só =====
+  if (etapa === -1) {
     return (
       <section className="familia-secao">
-        <h1 className="header-large">{T.editar}</h1>
-
-        <InputText
-          id="vontade-quando"
-          rotulo={T.quandoRotulo}
-          descricao={T.quandoAjuda}
-          value={atual.quando}
-          maxLength={MAXIMO_TEXTO_PLANO}
-          autoComplete="off"
-          onChange={(valor) => mudar({ quando: valor })}
-        />
-
-        <p className="label-medium-medium">{T.naHoraRotulo}</p>
-        <p className="text-medium-regular familia-texto-suave">{T.naHoraAjuda}</p>
-        <div className="familia-chips" role="group" aria-label={T.naHoraRotulo}>
-          {opcoes.map((opcao) => (
-            <Button
-              key={opcao}
-              tamanho="small"
-              redondo
-              variante={atual.na_hora.includes(opcao) ? "primary" : "secondary"}
-              aria-pressed={atual.na_hora.includes(opcao)}
-              onClick={() => alternarItem(opcao)}
-            >
-              {opcao}
-            </Button>
-          ))}
-        </div>
-        {atual.na_hora.length < MAXIMO_NA_HORA && (
-          <InputText id="vontade-item-proprio" rotulo={T.naHoraEscrever} value={itemProprio} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={(valor) => { setItemProprio(valor); setSalvo(false); }} />
-        )}
-
-        <p className="label-medium-medium">{T.contatosRotulo}</p>
-        <p className="text-medium-regular familia-texto-suave">{T.contatosAjuda}</p>
-        {contatosNaTela.map((contato, indice) => (
-          <div key={indice} className="escala-meta-grupo">
-            <InputText id={`vontade-nome-${indice}`} rotulo={TEXTOS_PLANO.p3Nome} value={contato.nome} maxLength={60} autoComplete="off" onChange={(valor) => trocarContato(indice, "nome", valor)} />
-            <InputText
-              id={`vontade-tel-${indice}`}
-              rotulo={TEXTOS_PLANO.p3Telefone}
-              value={contato.telefone}
-              maxLength={20}
-              inputMode="tel"
-              autoComplete="off"
-              onChange={(valor) => trocarContato(indice, "telefone", valor)}
-            />
-          </div>
-        ))}
-        {contatosNaTela.length < MAXIMO_CONTATOS && (
-          <Button variante="transparent" tamanho="small" onClick={() => mudar({ contatos: [...contatosNaTela, CONTATO_VAZIO] })}>
-            {TEXTOS_PLANO.p3Mais}
-          </Button>
-        )}
-
-        <InputText id="vontade-motivo" rotulo={T.motivoRotulo} descricao={T.motivoAjuda} value={atual.motivo} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={(valor) => mudar({ motivo: valor })} />
-        <InputText id="vontade-frase" rotulo={T.fraseRotulo} descricao={T.fraseAjuda} value={atual.frase} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={(valor) => mudar({ frase: valor })} />
-
-        {risco && (
-          <div className="familia-cartao familia-cartao-alerta">
-            <div className="familia-acoes">
-              <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-              <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
-            </div>
-          </div>
-        )}
-
-        {salvo && (
-          <p className="text-large" role="status">
-            {T.salvo}
-          </p>
-        )}
-        <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar()}>
-          {T.salvar}
+        <h1 className="header-large">{T.criseTitulo}</h1>
+        <p className="header-small">{T.criseApoio}</p>
+        <Button tamanho="medium" larguraTotal onClick={() => setEtapa(0)}>
+          {T.comecar}
         </Button>
+        <p className="text-medium-regular familia-texto-suave">{T.criseEmergencia}</p>
       </section>
     );
   }
 
-  // ===== Forma "agora" =====
+  const voltar = (
+    <div className="familia-pergunta-topo">
+      <button className="familia-voltar" type="button" aria-label={T.voltar} onClick={() => setEtapa(etapa - 1)}>
+        <GlifoArrowBack size={24} />
+      </button>
+    </div>
+  );
+
+  // O que a pessoa já cadastrou para este passo: com conteúdo, ele vem em destaque (rotulo + conteudo) e a sugestão da
+  // Margem fica abaixo como referência. Sem nada cadastrado, vale a sugestão e um botão para cadastrar (acao).
+  type Detalhe = { rotulo: string | null; conteudo?: React.ReactNode; acao?: React.ReactNode };
+  function detalheDoPasso(classe: PassoClassificado): Detalhe {
+    const cadastrar = (rotulo: string, href: string): Detalhe => ({
+      rotulo: null,
+      acao: (
+        <Button variante="secondary" tamanho="small" href={href}>
+          {rotulo}
+        </Button>
+      ),
+    });
+    if (classe.tipo === "motivo") {
+      return plano.motivo ? { rotulo: T.motivoRotulo, conteudo: plano.motivo } : cadastrar(T.cadastrarMotivo, hrefCadastrar("motivo"));
+    }
+    if (classe.tipo === "frase") {
+      return plano.frase ? { rotulo: T.suaFrase, conteudo: <span className="familia-fala">{plano.frase}</span> } : cadastrar(T.cadastrarFrase, hrefCadastrar("frase"));
+    }
+    if (classe.tipo === "contatos") {
+      return contatos.length ? { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> } : cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"));
+    }
+    if (classe.tipo === "gatilho") {
+      const salvo = gatilhoDoPasso(classe);
+      return salvo ? { rotulo: T.seuPlanoDoGatilho, conteudo: salvo.plano } : cadastrar(T.cadastrarGatilho, HREF_MAPA_PLANO);
+    }
+    return { rotulo: null };
+  }
+
+  function ContatosDoPasso() {
+    return (
+      <div className="familia-acoes">
+        {contatos.map((contato, indice) => {
+          const nome = contato.nome || contato.telefone;
+          return (
+            <Fragment key={indice}>
+              <ActionButton label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
+              <ActionButton label={T.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
+            </Fragment>
+          );
+        })}
+      </div>
+    );
+  }
+
+  // ===== Crise: um passo por tela =====
+  if (!noFim) {
+    const ultimoNaTela = etapa === naTela - 1;
+    const restantes = passos.length - naTela;
+    const detalhe = detalheDoPasso(classificados[etapa]);
+    return (
+      <section className="familia-pergunta prumo-fluxo">
+        {voltar}
+        <ProgressoPasso atual={etapa + 1} total={naTela} />
+        {detalhe.rotulo ? (
+          <>
+            <h1 className="header-large">{detalhe.rotulo}</h1>
+            <div className="familia-cartao text-large">{detalhe.conteudo}</div>
+            <p className="text-medium-regular familia-texto-suave">
+              {T.sugestaoEditada}: {passos[etapa]}
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="header-large">{passos[etapa]}</h1>
+            {detalhe.acao}
+          </>
+        )}
+        <div className="familia-acoes">
+          <Button tamanho="medium" larguraTotal onClick={() => setEtapa(etapa + 1)}>
+            {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
+          </Button>
+          {ultimoNaTela && restantes > 0 && (
+            <Button
+              variante="secondary"
+              tamanho="small"
+              onClick={() => {
+                setVisiveis(naTela + PASSOS_POR_VEZ);
+                setEtapa(etapa + 1);
+              }}
+            >
+              {T.verMaisPassos(restantes)}
+            </Button>
+          )}
+          <Button variante="transparent" tamanho="small" href={`${HREF_VONTADE}?forma=editar`}>
+            {T.editarPasso}
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  // ===== Crise: o que a pessoa escreveu e "Como foi?" =====
   return (
-    <section className="familia-secao">
-      <h1 className="header-large">{T.agoraTitulo}</h1>
-      <p className="header-small">{T.agoraLinha1}</p>
+    <section className="familia-pergunta prumo-fluxo">
+      {voltar}
 
-      {plano.na_hora.length > 0 && (
-        <ol className="familia-lista text-large">
-          {plano.na_hora.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ol>
-      )}
-
-      {dados.gatilho && (
+      {/* Motivo, frase, contatos e plano do gatilho já aparecem dentro dos passos. Aqui só o que nenhum passo mostrou. */}
+      {guardado.gatilho && !gatilhoCoberto && (
         <div className="familia-cartao">
-          <h2 className="header-small">{dados.gatilho.titulo}</h2>
-          <p className="text-large">{dados.gatilho.plano}</p>
+          <h2 className="header-small">{guardado.gatilho.titulo}</h2>
+          <p className="text-large">{guardado.gatilho.plano}</p>
         </div>
       )}
 
-      {plano.motivo && (
+      {plano.motivo && !cobertos("motivo") && (
         <p className="text-large">
           <strong>{T.motivo}</strong> {plano.motivo}
         </p>
       )}
 
-      {plano.frase && <p className="familia-fala text-large">{plano.frase}</p>}
+      {plano.frase && !cobertos("frase") && <p className="familia-fala text-large">{plano.frase}</p>}
 
-      {contatos.length > 0 && (
-        <div className="familia-acoes">
-          {contatos.map((contato, indice) => {
-            const nome = contato.nome || contato.telefone;
-            return (
-              <Fragment key={indice}>
-                <ActionButton label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
-                <ActionButton label={T.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
-              </Fragment>
-            );
-          })}
-        </div>
-      )}
+      {contatos.length > 0 && !cobertos("contatos") && <ContatosDoPasso />}
 
-      <h2 className="header-medium">{T.passouPergunta}</h2>
+      <h1 className="header-large">{T.comoFoi}</h1>
+      <p className="text-large">{T.comoFoiApoio}</p>
       {desfecho === null && (
-        <div className="familia-chips" role="group" aria-label={T.passouPergunta}>
+        <div className="familia-opcoes" role="group" aria-label={T.comoFoi}>
           {DESFECHOS.map((opcao) => (
-            <Button key={opcao} tamanho="small" redondo variante="secondary" onClick={() => void responder(opcao)}>
-              {T.desfechos[opcao]}
+            <Button key={opcao} tamanho="medium" larguraTotal variante={opcao === "passou" ? "primary" : "secondary"} onClick={() => void responder(opcao)}>
+              {T.comoFoiOpcoes[opcao]}
             </Button>
           ))}
         </div>
@@ -335,14 +304,14 @@ export function VontadePrumo() {
           <p className="text-large">{T.depoisAindaNao}</p>
           <div className="familia-acoes">
             <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-            <Button variante="secondary" tamanho="small" onClick={verDeNovo}>
+            <Button variante="secondary" tamanho="small" onClick={recomecar}>
               {T.verDeNovo}
             </Button>
           </div>
         </div>
       )}
 
-      <Button variante="transparent" tamanho="small" href="/prumo/programa/vontade?forma=editar">
+      <Button variante="transparent" tamanho="small" href={`${HREF_VONTADE}?forma=editar`}>
         {T.editar}
       </Button>
     </section>

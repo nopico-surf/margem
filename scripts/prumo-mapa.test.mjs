@@ -32,6 +32,9 @@ const {
   sanitizarUltimaVez,
   TEXTOS_MAPA_PRUMO,
   ULTIMA_VEZ_VAZIA,
+  JEITOS,
+  SUGESTOES_PLANO,
+  sugestoesDoPlano,
 } = await import("../lib/prumo/mapa.ts");
 
 const AGORA = new Date("2026-12-16T15:00:00Z");
@@ -152,4 +155,22 @@ test("textos: sem porcentagem, sequência, travessão nem palavra proibida", () 
   for (const palavra of PALAVRAS_PROIBIDAS) assert.ok(!textos.includes(String(palavra).toLocaleLowerCase("pt-BR")), String(palavra));
   assert.match(TEXTOS_MAPA_PRUMO.dias(1, 3), /1 dia com uso e 3 sem/);
   assert.equal(juntar(["a", "b", "c"]), "a, b e c");
+});
+
+test("sugestões do plano: 3 a 4 por gatilho e jeito, curtas, sem travessão nem promessa", () => {
+  for (const gatilho of ANTES.filter((valor) => valor !== "nao_sei")) {
+    for (const { valor } of JEITOS) {
+      const lista = sugestoesDoPlano(gatilho, valor);
+      assert.ok(lista.length >= 3 && lista.length <= 4, `${gatilho}/${valor}`);
+      assert.equal(new Set(lista).size, lista.length);
+      for (const texto of lista) {
+        assert.ok(texto.length <= 120 && texto.length <= 280, texto);
+        assert.doesNotMatch(texto, /—|garant|cura|sempre funciona/i);
+      }
+    }
+  }
+  assert.deepEqual(sugestoesDoPlano("nao_sei", "evitar"), []);
+  assert.deepEqual(sugestoesDoPlano("estresse", null), []);
+  assert.equal(Object.keys(SUGESTOES_PLANO).length, 6);
+  for (const jeito of JEITOS) assert.ok(jeito.descricao && !jeito.descricao.includes("—"));
 });

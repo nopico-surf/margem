@@ -30,6 +30,8 @@ type ButtonProps = {
   className?: string;
   onClick?: () => void;
   "aria-label"?: string;
+  // Botão que abre e fecha algo (a lista de passos do módulo do Prumo).
+  "aria-expanded"?: boolean;
 };
 
 export function Button({

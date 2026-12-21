@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
+import { LinkProfissional } from "@/components/prumo/LinkProfissional";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { CONTATOS_PRUMO, TEXTOS_EMERGENCIA_PRUMO } from "@/lib/prumo/ajuda";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
@@ -34,7 +35,8 @@ export default function AjudaAgoraPage() {
         <h2 className="header-small">Se for parar de beber ou de tomar calmantes</h2>
         <p className="text-large">
           Se você bebe todos os dias, ou usa calmantes ou remédios para dor há um tempo, parar de uma vez pode causar tremores, confusão e até
-          convulsão. Fale antes com um médico, numa UBS ou com um psiquiatra parceiro.
+          convulsão. Fale antes com um <LinkProfissional especialidade="psiquiatra">médico</LinkProfissional>, numa UBS ou com um{" "}
+          <LinkProfissional especialidade="psiquiatra">psiquiatra parceiro</LinkProfissional>.
         </p>
       </div>
       {TEXTOS_EMERGENCIA_PRUMO.map((paragrafos) => (

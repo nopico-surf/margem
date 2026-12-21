@@ -39,19 +39,19 @@
 
 /* Setinha da tela sozinha, sem a barra de progresso ao lado: a linha some e quem volta é a seta do
    header, que repete o clique dessa setinha (CabecalhoFamilia). */
-.familia-pergunta-topo:not(:has(> .progress-bar)),
+.familia-pergunta-topo:not(:has(.progress-bar)),
 .familia-checkout-topo {
   display: none;
 }
 
 /* Setinha junto da barra de progresso: ela fica, e o header volta a ser o normal, sem a seta. Sem a
    seta, o space-between leva o logo pra esquerda, e o logo é o completo. */
-.familia:has(.familia-pergunta-topo > .progress-bar) .app-header-com-voltar .voltar-button,
-.familia:has(.familia-pergunta-topo > .progress-bar) .app-header-com-voltar .app-logo-icone {
+.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .voltar-button,
+.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .app-logo-icone {
   display: none;
 }
 
-.familia:has(.familia-pergunta-topo > .progress-bar) .app-header-com-voltar .app-logo-completo {
+.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .app-logo-completo {
   display: block;
 }
 
@@ -264,6 +264,24 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   gap: var(--spacing-8);
 }
 
+/* Mapa do uso em degraus (resultado do Prumo): cartões empilhados, com uma seta para baixo entre eles. */
+.mapa-degraus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapa-degraus-seta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-8);
+  color: var(--colors-alpha-60);
+  transform: rotate(90deg);
+}
+
 /* ===== Diagnóstico ===== */
 
 .familia-pergunta {
@@ -278,8 +296,16 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   gap: var(--spacing-12);
 }
 
-.familia-pergunta-topo .progress-bar {
+.familia-pergunta-topo .progress-bar,
+.familia-pergunta-topo .progresso-passo {
   flex: 1;
+}
+
+/* Progresso por passos: texto em cima, barra embaixo (components/ui/ProgressoPasso.tsx). */
+.progresso-passo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
 }
 
 /* Título e a dica "Você pode marcar mais de uma" ficam juntos. */
@@ -1098,4 +1124,242 @@ a.painel-modulo:focus-visible {
   font-size: 1.5rem;
   font-weight: 400;
   color: var(--colors-neutral-800);
+}
+
+/* Barra de baixo do programa do Prumo (BarraAbasPrumo): fixa, 4 lugares, só nas telas de entrada. */
+.prumo-abas {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-index-panel);
+  background: var(--colors-neutral-0);
+  border-top: var(--border-width-thin) solid var(--colors-alpha-8);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.prumo-abas-lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--layout-content-max-width-page);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.prumo-aba {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-4);
+  color: var(--colors-alpha-64);
+  text-decoration: none;
+}
+
+.prumo-aba[aria-current="page"] {
+  color: var(--colors-brand-primary-700);
+}
+
+/* Com a barra na tela, o fim do conteúdo não fica escondido atrás dela. */
+.prumo:has(.prumo-abas) .familia-conteudo {
+  padding-bottom: calc(var(--spacing-64) + env(safe-area-inset-bottom));
+}
+
+/* Telas de fluxo (passo a passo, edição) não mostram a barra de baixo. */
+.prumo:has(.prumo-fluxo) .prumo-abas {
+  display: none;
+}
+
+/* ===== Painel redesenhado do Prumo (referência: docs/prumo/prototipo-painel.html) ===== */
+
+/* Cartão de destaque do Hoje: verde-escuro, texto claro. */
+.familia-cartao-marca {
+  background: var(--colors-brand-primary-800);
+  color: var(--colors-neutral-0);
+}
+
+.familia-cartao-marca :is(h2, p) {
+  color: var(--colors-neutral-0);
+}
+
+/* O botão secundário vira claro sobre o verde-escuro, como no protótipo. */
+.familia-cartao-marca .btn[data-variante="secondary"] {
+  --btn-fundo: var(--colors-neutral-0);
+  --btn-agua: var(--colors-brand-primary-100);
+}
+
+/* Lista de linhas clicáveis (ItemPrumo): bolinha numerada, rótulo, título, apoio e um texto à direita. */
+.prumo-itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prumo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: var(--border-width-thin) solid var(--colors-neutral-200);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.prumo-item:hover,
+button.prumo-item:hover {
+  background: var(--colors-alpha-4);
+}
+
+a.prumo-item:focus-visible,
+button.prumo-item:focus-visible {
+  outline: var(--border-width-large) solid var(--colors-brand-primary-800);
+  outline-offset: var(--border-width-medium);
+}
+
+.prumo-item[data-atual="true"] {
+  border: var(--border-width-medium) solid var(--colors-brand-primary-800);
+}
+
+.prumo-item[data-bloqueado="true"] {
+  background: var(--colors-neutral-50);
+  color: var(--colors-neutral-600);
+  cursor: default;
+}
+
+.prumo-item-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-32);
+  height: var(--size-32);
+  border-radius: var(--radius-full);
+  background: var(--colors-neutral-50);
+  color: var(--colors-brand-primary-800);
+}
+
+.prumo-item[data-feito="true"] .prumo-item-n {
+  background: var(--colors-brand-primary-800);
+  color: var(--colors-neutral-0);
+}
+
+.prumo-item-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.prumo-item-texto > * {
+  margin: 0;
+}
+
+.prumo-item-aside {
+  flex: none;
+  white-space: nowrap;
+  color: var(--colors-alpha-64);
+}
+
+/* Etiqueta "rascunho" do modo revisão. */
+.prumo-rascunho {
+  margin-left: var(--spacing-8);
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-md);
+  background: var(--colors-status-warning-100);
+  color: var(--colors-status-warning-800);
+}
+
+/* Botões lado a lado (Semana anterior e Próxima semana). */
+.prumo-botoes-linha {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.prumo-botoes-linha > * {
+  flex: 1;
+}
+
+/* Aviso de salvo ("Passo salvo"). */
+.prumo-aviso {
+  padding: var(--spacing-12);
+  border-radius: var(--radius-lg);
+  background: var(--colors-brand-primary-100);
+}
+
+/* Título pequeno e cinza de grupo (Esta semana, Passos da semana, os grupos de Ferramentas). */
+.prumo-grupo-titulo {
+  margin: var(--spacing-8) 0 0;
+}
+
+.progresso-passo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+/* Menção a médico, psiquiatra ou psicólogo que abre o carrossel de parceiros (components/prumo/LinkProfissional.tsx). */
+.prumo-link-profissional {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--size-2);
+  cursor: pointer;
+}
+
+.prumo-link-profissional:focus-visible {
+  outline: var(--border-width-medium) solid var(--colors-brand-primary-500);
+  outline-offset: var(--size-2);
+}
+
+/* Avisos lado a lado (components/prumo/CarrosselAvisos.tsx): trilho que arrasta, como .pathway-list da home. */
+.prumo-avisos {
+  display: flex;
+  gap: var(--spacing-16);
+  margin: 0 calc(-1 * var(--pagina-padding-lateral));
+  padding: 0 var(--pagina-padding-lateral);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pagina-padding-lateral);
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.prumo-avisos::-webkit-scrollbar {
+  display: none;
+}
+
+/* Durante o arrasto com o mouse o encaixe sai, senão ele briga com o movimento. */
+.prumo-avisos:active {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.prumo-aviso {
+  display: flex;
+  flex: 0 0 min(17.5rem, 85%);
+  scroll-snap-align: start;
+}
+
+.prumo-aviso > .familia-cartao {
+  flex: 1;
+}
+
+.prumo-avisos-unico {
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  cursor: auto;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { EscolherPsicologo, TEXTOS_SESSAO } from "@/components/familia/EscolherPsicologo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Button } from "@/components/ui/Button";
@@ -70,7 +71,9 @@ export function SessaoPrumo({ profissionais }: { profissionais: ProfissionalCada
       </section>
       {alerta && (
         <section className="familia-secao">
-          <p className="text-large">{T.nivel1}</p>
+          <p className="text-large">
+            <TextoComLinks texto={T.nivel1} />
+          </p>
         </section>
       )}
       <section className="familia-secao">

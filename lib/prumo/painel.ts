@@ -106,6 +106,111 @@ export function moduloDaSemana(concluidos: Concluidos, testador: boolean, agora 
   return { tipo: "terminou" };
 }
 
+// Redesenho do painel (etapa 1): as 8 semanas com estado, e os 4 passos de cada uma. A conclusão da semana é a do
+// módulo (prumo_progresso); os passos ficam em prumo_passos, na conta da pessoa.
+export const PASSOS_DA_SEMANA = [
+  { numero: 1, nome: "Ler o módulo", minutos: 8 },
+  { numero: 2, nome: "Fazer o exercício da semana", minutos: 5 },
+  { numero: 3, nome: "Anotar o que ficou para você", minutos: 2 },
+  { numero: 4, nome: "Responder o check-in da semana", minutos: 2 },
+] as const;
+
+export type EstadoDaSemana = "concluida" | "atual" | "disponivel" | "futura";
+
+export type SemanaDoPrograma = {
+  numero: number;
+  estado: EstadoDaSemana;
+  // Dá para abrir: o módulo chegou e está publicado (ou a conta é de teste).
+  abre: boolean;
+  // Conta de teste vendo um módulo ainda não publicado.
+  rascunho: boolean;
+  // Quando a semana libera (só para a futura, e só depois de o módulo 1 estar concluído).
+  data: string | null;
+  // Passos feitos (1 a 4). O passo 1 vale também quando o módulo foi concluído.
+  passosFeitos: number[];
+};
+
+// Passos de cada módulo, como a API devolve: número do módulo para a lista de passos feitos.
+export type PassosFeitos = Record<number, number[] | undefined>;
+
+export function semanasDoPrograma(
+  publicados: Record<number, boolean>,
+  concluidos: Concluidos,
+  passos: PassosFeitos,
+  testador: boolean,
+  agora = Date.now(),
+): SemanaDoPrograma[] {
+  const vez = moduloDaSemana(concluidos, testador, agora);
+  const semanas: SemanaDoPrograma[] = [];
+  for (let numero = 1; numero <= TOTAL_MODULOS_PRUMO; numero++) {
+    const concluida = Boolean(concluidos[numero]);
+    const chegouAgora = chegou(numero, concluidos, testador, agora);
+    const publicado = publicados[numero] === true;
+    const atual = vez.tipo === "ler" && vez.numero === numero;
+    const estado: EstadoDaSemana = concluida ? "concluida" : atual ? "atual" : chegouAgora ? "disponivel" : "futura";
+    const data = estado === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
+    const feitos = new Set(passos[numero] ?? []);
+    if (concluida) feitos.add(1);
+    semanas.push({
+      numero,
+      estado,
+      abre: chegouAgora && (publicado || testador),
+      rascunho: testador && !publicado,
+      data: data ? data.toISOString() : null,
+      passosFeitos: [...feitos].filter((passo) => passo >= 1 && passo <= PASSOS_DA_SEMANA.length).sort((a, b) => a - b),
+    });
+  }
+  return semanas;
+}
+
+// Destino de um passo da semana, direto, sem tela no meio. Os passos 1 e 2 abrem o módulo (o 2, no passo do
+// exercício); o 3 abre o diário e o 4, o check-in, com a semana no endereço para a tela marcar o passo ao concluir.
+export function destinoDoPasso(semana: number, passo: number) {
+  if (passo === 3) return `${HREFS_PAINEL_PRUMO.diario}?semana=${semana}`;
+  if (passo === 4) return `${HREFS_PAINEL_PRUMO.checkin}?semana=${semana}`;
+  if (passo === 2) return `${HREFS_PAINEL_PRUMO.modulo(semana)}?passo=exercicio`;
+  return HREFS_PAINEL_PRUMO.modulo(semana);
+}
+
+// Para onde vai a seta do header dentro de /prumo/programa: sempre a etapa anterior, pela rota. O passo N do
+// módulo volta ao N-1 (a lista de passos aberta volta ao passo), o passo da semana volta à semana, a semana volta
+// à lista das 8 semanas e as demais telas, ao painel. O painel não tem destino (`null`): a seta leva à LP.
+export function destinoDoVoltar(rota: string, busca: URLSearchParams): string | null {
+  const caminho = rota.replace(/\/+$/, "");
+  const modulo = /^\/prumo\/programa\/modulo\/(\d+)$/.exec(caminho);
+  if (modulo) {
+    const numero = Number(modulo[1]);
+    const passo = Number(busca.get("passo"));
+    if (Number.isInteger(passo) && passo >= 1) {
+      if (busca.get("lista") === "1") return `${HREFS_PAINEL_PRUMO.modulo(numero)}?passo=${passo}`;
+      if (passo > 1) return `${HREFS_PAINEL_PRUMO.modulo(numero)}?passo=${passo - 1}`;
+    }
+    return HREFS_PAINEL_PRUMO.semana(numero);
+  }
+  if (/^\/prumo\/programa\/semana\/\d+$/.test(caminho)) return HREFS_PAINEL_PRUMO.semanas;
+  const daSemana = Number(busca.get("semana"));
+  if ((caminho === HREFS_PAINEL_PRUMO.diario || caminho === HREFS_PAINEL_PRUMO.checkin) && Number.isInteger(daSemana) && daSemana >= 1) {
+    return HREFS_PAINEL_PRUMO.semana(daSemana);
+  }
+  if (caminho === "/prumo/programa") return null;
+  return "/prumo/programa";
+}
+
+export function publicadosDosModulos(modulos: { numero: number; publicado: boolean }[]) {
+  return Object.fromEntries(modulos.map((modulo) => [modulo.numero, modulo.publicado])) as Record<number, boolean>;
+}
+
+// O primeiro passo ainda não feito da semana, ou null quando os 4 estão feitos.
+export function proximoPasso(passosFeitos: number[]): number | null {
+  const passo = PASSOS_DA_SEMANA.find((item) => !passosFeitos.includes(item.numero));
+  return passo ? passo.numero : null;
+}
+
+// "04/01", no horário de Brasília.
+export function diaEMes(iso: string) {
+  return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+}
+
 // Cartão 9: as ferramentas, cada uma liberada quando chega o módulo dela (rotas da P3-T05, item 7).
 export const FERRAMENTAS_PRUMO = [
   { id: "mapa", modulo: 2, rotulo: "Ver meu mapa do uso", href: "/prumo/programa/mapa" },
@@ -173,6 +278,37 @@ export const TEXTOS_PAINEL_PRUMO = {
   profissionaisTitulo: "Se quiser alguém junto",
   // Volta depois de 14 dias.
   deVolta: "Que bom ter você aqui de novo. Dá para seguir de onde parou.",
+  // Redesenho do painel (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
+  semana: (numero: number) => `Semana ${numero}`,
+  semanaDe8: (numero: number) => `Semana ${numero} de ${TOTAL_MODULOS_PRUMO}`,
+  proximoPasso: (nome: string) => `Próximo passo: ${nome}`,
+  continuar: "Continuar de onde parei",
+  verAs8Semanas: "Ver as 8 semanas",
+  tudoFeito: (data: string | null) => (data ? `Você fez tudo desta semana. A próxima libera em ${data}.` : "Você fez tudo desta semana."),
+  reverSemana: (numero: number) => `Rever a semana ${numero}`,
+  esteSemana: "Esta semana",
+  programaTitulo: "Programa",
+  programaIntro: "8 semanas, uma por vez. Dá para rever qualquer uma que já chegou.",
+  hojeTitulo: "Bom ver você",
+  apoioFutura: "Você poderá ler esta semana a partir da data. Enquanto isso, dá para rever a anterior.",
+  concluida: "Concluída",
+  naoIniciado: "Não iniciado",
+  disponivel: "Disponível",
+  emBreve: "Em breve",
+  liberaEm: (data: string) => `Libera em ${data}`,
+  liberaDepois: (numero: number) => `Libera depois da semana ${numero}`,
+  rascunho: "Rascunho",
+  passosDaSemana: "Passos da semana",
+  passoFeito: "Feito. Dá para rever.",
+  semanaAnterior: "Semana anterior",
+  proximaSemana: "Próxima semana",
+  proximaLibera: (numero: number, data: string) => `A semana ${numero} libera em ${data}.`,
+  passoAnterior: "Passo anterior",
+  concluirEIr: "Concluir e ir ao próximo passo",
+  concluirSemana: "Concluir a semana",
+  voltarAoPrograma: "Voltar ao programa",
+  voltarASemana: (numero: number) => `Voltar à semana ${numero}`,
+  falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Rodapé.
   configuracoes: "Configurações",
   ajudaAgora: "Precisa de ajuda agora?",
@@ -188,6 +324,11 @@ export const HREFS_PAINEL_PRUMO = {
   escorregarDoPainel: "/prumo/programa/escorregar?origem=painel",
   checkin: "/prumo/programa/checkin",
   modulo: (numero: number) => `/prumo/programa/modulo/${numero}`,
+  semanas: "/prumo/programa/semanas",
+  semana: (numero: number) => `/prumo/programa/semana/${numero}`,
+  // Só para os links antigos: a rota redireciona para destinoDoPasso. As telas usam destinoDoPasso.
+  passo: (semana: number, passo: number) => `/prumo/programa/semana/${semana}/passo/${passo}`,
+  diario: "/prumo/programa/diario",
   combinado: "/prumo/programa/combinado",
   sessao: "/prumo/programa/sessao",
   meta: "/prumo/programa/escala?etapa=editar",

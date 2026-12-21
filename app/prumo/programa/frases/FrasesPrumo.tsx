@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { GlifoArrowBack } from "@/components/icons/glifos";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -26,7 +26,9 @@ export function FrasesPrumo() {
   const router = useRouter();
   const [salvas, setSalvas] = useState<FraseSalvaPrumo[] | null>(null);
   const [propria, setPropria] = useState("");
-  const [salvando, setSalvando] = useState<string | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [escolhidas, setEscolhidas] = useState<string[]>([]);
+  const [copiada, setCopiada] = useState<string | null>(null);
   const [voltarPara, setVoltarPara] = useState(HREF_PAINEL_PRUMO);
 
   useEffect(() => {
@@ -47,60 +49,69 @@ export function FrasesPrumo() {
 
   if (!salvas) return <EsqueletoFamilia />;
 
-  async function salvar(chave: string, frase: { id: string } | { texto: string }) {
-    setSalvando(chave);
-    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ frase }) }).catch(() => null);
-    if (resposta?.ok) {
-      const lidas = await chamarApi(ROTA).catch(() => null);
-      if (lidas?.ok) setSalvas(((await lidas.json()) as { frases: FraseSalvaPrumo[] }).frases);
-      if ("texto" in frase) setPropria("");
+  async function guardar() {
+    setSalvando(true);
+    const itens: Array<{ id: string } | { texto: string }> = [...escolhidas.map((id) => ({ id })), ...(propria.trim() ? [{ texto: propria }] : [])];
+    let falhou = false;
+    for (const frase of itens) {
+      const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ frase }) }).catch(() => null);
+      if (!resposta?.ok) falhou = true;
     }
-    setSalvando(null);
+    const lidas = await chamarApi(ROTA).catch(() => null);
+    if (lidas?.ok) setSalvas(((await lidas.json()) as { frases: FraseSalvaPrumo[] }).frases);
+    if (!falhou) {
+      setEscolhidas([]);
+      setPropria("");
+    }
+    setSalvando(false);
+  }
+
+  function alternar(id: string) {
+    setEscolhidas((atuais) => (atuais.includes(id) ? atuais.filter((atual) => atual !== id) : [...atuais, id]));
+  }
+
+  function copiar(chave: string, texto: string) {
+    void navigator.clipboard?.writeText(texto).catch(() => {});
+    setCopiada(chave);
   }
 
   const jaSalvas = new Set(salvas.map((frase) => frase.frase_antes_id).filter(Boolean));
 
   return (
     <section className="familia-pergunta">
-      <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => router.push(voltarPara)}>
-          <GlifoArrowBack size={24} />
-        </button>
-      </div>
+      <VoltarPrumo href={voltarPara} rotulo="Voltar" />
       <h1 className="header-large">{T.titulo}</h1>
 
-      {FRASES_PRONTAS_PRUMO.map((frase) => (
-        <div key={frase.id} className="familia-cartao">
-          {frase.pedido && <p className="text-medium-regular familia-texto-suave">{T.pedido}</p>}
-          <p className="familia-fala text-large">{frase.texto}</p>
-          <div className="familia-exercicio-acoes">
-            <Button
-              variante="secondary"
-              tamanho="small"
-              disabled={jaSalvas.has(frase.id)}
-              carregando={salvando === frase.id}
-              onClick={() => void salvar(frase.id, { id: frase.id })}
-            >
-              {T.salvar}
-            </Button>
-          </div>
-        </div>
-      ))}
+      <p className="text-medium-regular familia-texto-suave">{T.dica}</p>
+      {FRASES_PRONTAS_PRUMO.map((frase) => {
+        const guardada = jaSalvas.has(frase.id);
+        const marcada = escolhidas.includes(frase.id);
+        return (
+          <button
+            key={frase.id}
+            type="button"
+            className="apoio-sel"
+            aria-pressed={marcada}
+            aria-disabled={guardada}
+            onClick={() => !guardada && alternar(frase.id)}
+          >
+            <span className="apoio-sel-texto">
+              {frase.pedido && <span className="text-medium-regular familia-texto-suave">{T.pedido}</span>}
+              <span className="familia-fala text-large">{frase.texto}</span>
+            </span>
+            <span className="apoio-sel-marca label-small-medium">{guardada ? T.guardada : marcada ? "✓" : ""}</span>
+          </button>
+        );
+      })}
 
       <div className="familia-cartao">
         <InputText id="frase-propria" rotulo={T.campo} value={propria} maxLength={MAXIMO_FRASE_PRUMO} autoComplete="off" onChange={setPropria} />
-        <div className="familia-exercicio-acoes">
-          <Button
-            variante="secondary"
-            tamanho="small"
-            disabled={!propria.trim()}
-            carregando={salvando === "propria"}
-            onClick={() => void salvar("propria", { texto: propria })}
-          >
-            {T.salvar}
-          </Button>
-        </div>
       </div>
+
+      <Button tamanho="medium" larguraTotal disabled={escolhidas.length === 0 && !propria.trim()} carregando={salvando} onClick={() => void guardar()}>
+        {T.guardar}
+        {escolhidas.length + (propria.trim() ? 1 : 0) > 0 ? ` (${escolhidas.length + (propria.trim() ? 1 : 0)})` : ""}
+      </Button>
 
       {salvas.length > 0 && (
         <>
@@ -109,8 +120,8 @@ export function FrasesPrumo() {
             <div key={frase.id} className="familia-cartao">
               <p className="text-large">{frase.frase_nova}</p>
               <div className="familia-exercicio-acoes">
-                <Button variante="secondary" tamanho="small" onClick={() => void navigator.clipboard?.writeText(frase.frase_nova).catch(() => {})}>
-                  {T.copiar}
+                <Button variante="secondary" tamanho="small" onClick={() => copiar(frase.id, frase.frase_nova)}>
+                  {copiada === frase.id ? T.copiado : T.copiar}
                 </Button>
               </div>
             </div>

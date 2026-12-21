@@ -77,7 +77,13 @@ export async function modulosDoPainel() {
   return Promise.all(
     numeros.map(async (numero) => {
       const modulo = await lerModulo(numero);
-      return { numero, titulo: modulo?.titulo ?? `Módulo ${numero}`, minutos: modulo?.minutos ?? null, publicado: modulo?.publicado ?? false };
+      return {
+        numero,
+        titulo: modulo?.titulo ?? `Módulo ${numero}`,
+        descricao: modulo?.descricao ?? null,
+        minutos: modulo?.minutos ?? null,
+        publicado: modulo?.publicado ?? false,
+      };
     }),
   );
 }

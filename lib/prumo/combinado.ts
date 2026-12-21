@@ -58,7 +58,7 @@ export const TEXTOS_AVISOS_COMBINADO = {
   tolerancia:
     "Depois de dias sem usar, o corpo perde a tolerância. Se voltar a usar, a quantidade de antes pode ser demais: use bem menos, nunca sem ninguém por perto, sem misturar, e ligue 192 se houver sonolência forte ou respiração lenta.",
   estimulante: "Nas primeiras semanas sem usar, o humor pode cair muito. Se vier pensamento de se machucar, ligue 188 ou procure um CAPS AD.",
-  remedioPsiquiatrico: "Se você toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito: a dose pode precisar de ajuste.",
+  remedioPsiquiatrico: "Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) antes de parar ou diminuir muito: a dose pode precisar de ajuste.",
   apostas: "Para dar um tempo de verdade, dá para bloquear o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.",
   alcool:
     "Se você bebia todos os dias, passar bem no primeiro dia não quer dizer que o risco passou: os sinais mais graves podem vir no segundo ou terceiro dia. Com tremor, confusão ou convulsão, ligue 192.",
@@ -106,7 +106,7 @@ export const TEXTOS_COMBINADO_PRUMO = {
   apoios: {
     sem_usar: "Escolha em quais dias da semana você não vai usar.",
     limite: "Escolha os dias e escreva o seu limite, com as suas palavras. Por exemplo: até 2 latas, só até meia-noite, até R$ 50.",
-    medico: "Diminuir aos poucos, com um médico, é o jeito seguro. Na UBS é de graça, e os psiquiatras parceiros da Margem atendem online.",
+    medico: "Diminuir aos poucos, com um [médico](#profissionais:psiquiatra), é o jeito seguro. Na UBS é de graça, e os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online.",
   } as Record<TipoCombinado, string>,
   limiteRotulo: "Meu limite",
   verPsiquiatra: "Ver psiquiatra parceiro",

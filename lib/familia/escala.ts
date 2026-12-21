@@ -76,6 +76,21 @@ export const TEXTOS_META = {
 
 export const MAXIMO_ACAO = 120;
 export const MAXIMO_OBSTACULO = 280;
+// O que pode atrapalhar e o que fazer se acontecer são dois campos na tela, mas ficam na mesma coluna
+// (obstaculo_plano), separados por esta marca. Metas antigas, de um campo só, ficam inteiras em "atrapalha".
+const SEPARADOR_OBSTACULO = "\n§\n";
+export const MAXIMO_PARTE_OBSTACULO = 130;
+
+export function juntarObstaculo(atrapalha: string, faz: string) {
+  const a = atrapalha.replace(/\s+/g, " ").trim().slice(0, MAXIMO_PARTE_OBSTACULO);
+  const f = faz.replace(/\s+/g, " ").trim().slice(0, MAXIMO_PARTE_OBSTACULO);
+  return f ? `${a}${SEPARADOR_OBSTACULO}${f}` : a;
+}
+
+export function separarObstaculo(guardado: string | null | undefined) {
+  const [atrapalha = "", ...resto] = (guardado ?? "").split(SEPARADOR_OBSTACULO);
+  return { atrapalha: atrapalha.trim(), faz: resto.join(" ").trim() };
+}
 export const CONFIANCA_MINIMA = 7;
 
 export const DIAS: Array<{ id: Dia; rotulo: string }> = [

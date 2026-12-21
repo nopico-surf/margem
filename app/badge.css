@@ -25,3 +25,9 @@
   background:var(--colors-brand-secondary-300);
   color:var(--colors-brand-secondary-950);
 }
+
+/* Amarelo do "Não iniciado" (Prumo). Texto warning-900 sobre warning-100 passa AA. */
+.badge[data-color="warning"] {
+  background:var(--colors-status-warning-100);
+  color:var(--colors-status-warning-900);
+}

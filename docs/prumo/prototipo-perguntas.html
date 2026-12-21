@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo das perguntas em passos e formulários do Prumo (descartável)</title>
+<style>
+  /* Protótipo só para aprovar o desenho. Cores e medidas cruas valem só aqui; na implementação entram os tokens e os componentes
+     que já existem (Button, ProgressBar, InputText, familia-chips, familia-cartao). Texto em amarelo = PROVISÓRIO. */
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#e9ece9;color:#171b18;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  .menu{width:230px;font-size:14px;line-height:1.4;position:sticky;top:16px}
+  .menu h2{font-size:16px;margin-bottom:8px}
+  .menu .grupo{font-size:12px;font-weight:700;color:#4b554e;margin:14px 0 4px}
+  .menu button{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dbe2dc;border-radius:10px;padding:10px 12px;margin-bottom:6px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;color:#171b18}
+  .menu button.on{background:#055c40;color:#fff;border-color:#055c40}
+  .menu label{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:13px}
+  .palco{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+  .nota{width:300px;font-size:13px;line-height:1.5}
+  .nota h2{font-size:15px;margin-bottom:6px}
+  .nota h4{font-size:12px;margin:12px 0 4px;color:#4b554e}
+  .nota li{margin-left:18px;margin-bottom:5px}
+  .nota .perg{background:#fff3c4;border-radius:8px;padding:8px 10px;margin-top:6px}
+  .nota label{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:600}
+  .nota .sim{width:100%;background:#fff;border:1px solid #dbe2dc;border-radius:10px;padding:10px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;margin-top:6px}
+  .tit{font-size:12px;font-weight:700;color:#4b554e;margin-bottom:6px;text-align:center}
+  .tel{width:390px;height:780px;background:#fff;border-radius:28px;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .topo{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b554e}
+  .topo b{font-family:Urbanist,Inter,sans-serif;font-size:18px;color:#055c40}
+  .c{flex:1;overflow:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:14px}
+  .f{padding:12px 20px 16px;border-top:1px solid #e3e8e4;display:flex;flex-direction:column;gap:8px;background:#fff}
+  .f:empty{display:none}
+  h1{font-family:Urbanist,Inter,sans-serif;font-size:24px;line-height:1.2}
+  h2.s{font-family:Urbanist,Inter,sans-serif;font-size:19px;line-height:1.2}
+  p{font-size:15px;line-height:1.45}
+  .pq{font-size:13px;color:#4b554e}
+  .rot{font-size:14px;font-weight:600}
+  button{font:inherit;cursor:pointer;border:0}
+  .btn{display:block;width:100%;min-height:48px;border-radius:12px;font-weight:700;font-size:15px;padding:0 16px}
+  .btn.pri{background:#055c40;color:#fff}
+  .btn.pri:disabled{background:#c9d3cc;color:#fff;cursor:not-allowed}
+  .btn.sec{background:#eef3ef;color:#055c40}
+  .btn.tra{background:none;color:#055c40}
+  .btn.peq{min-height:44px;font-size:14px;display:inline-block;width:auto}
+  .voltar{background:none;color:#055c40;font-weight:700;font-size:14px;min-height:44px;min-width:44px;text-align:left;padding:0 8px 0 0;align-self:flex-start;display:flex;align-items:center;gap:4px}
+  .barra{height:8px;background:#e3e8e4;border-radius:8px;overflow:hidden}
+  .barra i{display:block;height:100%;background:#055c40;transition:width .2s}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:48px;border-radius:24px;padding:0 16px;font-size:15px;font-weight:600;background:#eef3ef;color:#055c40;text-align:left}
+  .chip.on{background:#055c40;color:#fff}
+  .chip.sug{background:#fff;border:1px dashed #055c40;min-height:44px;font-size:14px}
+  .cartao{border:1px solid #dbe2dc;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .cartao.alerta{background:#fdf1e3;border-color:#f0d6b3}
+  .campo{display:flex;flex-direction:column;gap:6px}
+  .campo input,.campo textarea{border:1px solid #b9c4bc;border-radius:12px;padding:0 12px;font:inherit;min-height:48px;width:100%}
+  .campo textarea{padding:10px 12px;min-height:84px}
+  .campo.erro input{border-color:#8a3a00;border-width:2px}
+  .msg{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:#8a3a00}
+  .msg i{flex:none;width:18px;height:18px;border-radius:50%;background:#8a3a00;color:#fff;font-style:normal;font-weight:700;font-size:12px;display:grid;place-items:center;margin-top:1px}
+  .lin{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #dbe2dc;border-radius:14px;padding:6px 6px 6px 14px;min-height:56px}
+  .lin .q{font-size:12px;color:#4b554e}
+  .lin .r{font-size:15px;font-weight:600}
+  .lin .ed{min-height:44px;min-width:64px;background:#eef3ef;color:#055c40;font-weight:700;border-radius:10px;padding:0 12px;font-size:14px}
+  .passos{display:flex;gap:6px}
+  .passos .e{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#6b756e;text-align:left;background:none;min-height:44px;padding:0}
+  .passos .e i{display:block;height:6px;border-radius:6px;background:#e3e8e4}
+  .passos .e.feito,.passos .e.atual{color:#055c40}
+  .passos .e.feito i,.passos .e.atual i{background:#055c40}
+  .passos .e.atual{font-weight:800}
+  .selo{display:inline-flex;gap:6px;align-items:center;background:#e3f1e8;color:#055c40;font-weight:700;border-radius:20px;padding:6px 12px;font-size:14px;align-self:flex-start}
+  .guard{font-size:12px;color:#4b554e}
+  .link{background:none;color:#055c40;font-weight:700;text-decoration:underline;font-size:14px;min-height:44px;padding:0;text-align:left}
+  .folha{position:absolute;inset:0;background:#0006;display:flex;align-items:flex-end;z-index:5}
+  .folha>div{background:#fff;border-radius:22px 22px 0 0;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:85%;overflow:auto;width:100%}
+  .p{background:#fff3c4;color:#6b4e00;border-radius:4px;padding:0 3px;box-decoration-break:clone}
+  body.sem-prov .p{background:none;color:inherit;padding:0}
+  .chip.on .p,.btn.pri .p{color:#6b4e00}
+  .stub{margin:auto;text-align:center;color:#4b554e}
+</style>
+</head>
+<body>
+
+<div class="menu">
+  <h2>Perguntas e formulários</h2>
+  <div class="grupo">(a) PASSOS, UMA PERGUNTA POR TELA</div>
+  <button data-v="checkin">Check-in semanal</button>
+  <button data-v="mapa">Mapa do padrão</button>
+  <div class="grupo">(b) FORMULÁRIO EM ETAPAS</div>
+  <button data-v="combinado">Combinado</button>
+  <button data-v="meta">Meta</button>
+  <div class="grupo">(c) REGISTRO RÁPIDO</div>
+  <button data-v="diario">Diário: Como foi hoje?</button>
+  <div class="grupo">(d) CHECK-IN SEM CONTAGEM</div>
+  <button data-v="semconta">Pergunta dos dias</button>
+  <label><input type="checkbox" id="prov" checked> Destacar em amarelo o texto PROVISÓRIO</label>
+</div>
+
+<div class="palco" id="palco"></div>
+<div class="nota" id="nota"></div>
+
+<script>
+const T={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=t=>`<span class="p">${t}</span>`;
+const rotulo=(ops,v)=>(ops.find(o=>o.v===v)||{}).t||v;
+const minus=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const juntar=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+
+/* ===== Textos reais, copiados do código (lib/prumo/*.ts) ===== */
+const R={
+  continuar:"Continuar", pular:"Pular esta pergunta", voltar:"Voltar", voltarPainel:"Voltar ao painel",
+  feito:"Check-in feito. Até a semana que vem.",
+  autolesao:"Você contou que pensou em se machucar. Ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo. Um psicólogo parceiro também pode te acompanhar.",
+  ligar188:"Ligar para o 188", verPsicologo:"Ver psicólogo parceiro", ligar192:"Ligar para o 192", verOQueFazer:"Ver o que fazer agora"
+};
+const OP_SEG=[{v:"nao",t:"Não"},{v:"sim_passou",t:"Sim, e passaram rápido"},{v:"sim_voltou",t:"Sim, e voltaram várias vezes"}];
+const OP_VONTADE=[{v:"nenhuma",t:"Nenhuma vez"},{v:"alguns",t:"Alguns dias"},{v:"quase_todos",t:"Quase todos os dias"}];
+const OP_CONF=[{v:"pouca",t:"Pouca"},{v:"alguma",t:"Alguma"},{v:"bastante",t:"Bastante"},{v:"total",t:"Total"}];
+const OP_CORPO=[{v:"nao",t:"Não"},{v:"sim",t:"Sim"},{v:"nao_fiquei_sem",t:"Não fiquei sem usar"}];
+const OP_SIMNAO=[{v:"nao",t:"Não"},{v:"sim",t:"Sim"}];
+const OP_PHQ=[{v:0,t:"Nenhuma vez"},{v:1,t:"Vários dias"},{v:2,t:"Mais da metade dos dias"},{v:3,t:"Quase todos os dias"}];
+const ITENS_PHQ=["Nervosismo, ansiedade ou tensão","Não conseguir parar ou controlar as preocupações","Humor para baixo, desânimo ou falta de esperança","Pouco interesse ou prazer em fazer as coisas"];
+const PHQ_ABERTURA="Estas 4 perguntas são as mesmas que muitos serviços de saúde usam para entender como alguém está se sentindo. Elas não dão diagnóstico, e o que você responder aqui não diz que você tem ou não tem alguma coisa. Servem para o programa saber como falar com você nesta semana, e para você acompanhar como está se sentindo ao longo do tempo. Quem pode dizer o que está acontecendo é um profissional, numa conversa.";
+const D07=[0,1,2,3,4,5,6,7].map(n=>({v:n,t:String(n)}));
+const OP_ONDE=[{v:"casa",t:"Em casa"},{v:"rua_bar",t:"Na rua ou num bar"},{v:"festa",t:"Numa festa"},{v:"trabalho",t:"No trabalho"},{v:"celular",t:"No celular"}];
+const OP_COMQUEM=[{v:"ninguem",t:"Sem ninguém"},{v:"amigos",t:"Amigos"},{v:"familia",t:"Família"},{v:"colegas",t:"Colegas"},{v:"parceria",t:"Parceiro ou parceira"},{v:"desconhecidos",t:"Desconhecidos"}];
+const OP_ANTES=[{v:"estresse",t:"Com estresse ou ansiedade"},{v:"tristeza",t:"Com tristeza ou solidão"},{v:"pessoas",t:"Com certas pessoas ou em festas"},{v:"dinheiro",t:"Quando tenho dinheiro na mão"},{v:"tedio",t:"No fim do dia ou quando sobra tempo"},{v:"cansaco",t:"Com cansaço, dor ou sem dormir"},{v:"nao_sei",t:"Não sei dizer"}];
+const OP_RESOLVEU=[{v:"relaxar",t:"Relaxar ou desligar a cabeça"},{v:"esquecer",t:"Esquecer o que dói"},{v:"social",t:"Ficar mais à vontade com as pessoas"},{v:"energia",t:"Ter energia ou aguentar o ritmo"},{v:"dormir",t:"Conseguir dormir"},{v:"virar_o_jogo",t:"A esperança de virar o jogo"},{v:"nao_sei",t:"Não sei dizer"}];
+const OP_PESOU=[{v:"saude",t:"Saúde ou sono"},{v:"dinheiro",t:"Dinheiro"},{v:"trabalho",t:"Trabalho ou estudo"},{v:"relacoes",t:"Relações com quem eu gosto"},{v:"riscos",t:"Situações de risco, como dirigir depois de usar"},{v:"nada_ainda",t:"Nada ainda, mas me preocupa"},{v:"nada_pesou",t:"Nada pesou"}];
+const SEM_PESO=["nada_ainda","nada_pesou"];
+const AVISO_ABST="Você contou que usa todos os dias, que o corpo reage quando fica sem ou que quase nunca fica sem. Com álcool, calmantes ou remédios para dor, parar de uma vez por conta própria pode ser perigoso, com tremores, confusão e até convulsão. Antes de diminuir muito ou dar um tempo, fale com um médico, numa UBS ou com um psiquiatra parceiro: dá para parar com segurança.";
+
+/* ===== Casca do celular ===== */
+function celular(id,titulo,ctx){
+  const w=document.createElement("div");
+  w.innerHTML=`<div class="tit">${titulo||""}</div><div class="tel"><div class="topo"><b>Prumo</b><span>${ctx||""}</span></div><div class="c" id="${id}-c"></div><div class="f" id="${id}-f"></div></div>`;
+  $("#palco").appendChild(w);
+  return {c:$("#"+id+"-c"),f:$("#"+id+"-f"),tel:w.querySelector(".tel")};
+}
+function chips(id,campo,ops,sel,multi){
+  return `<div class="chips" role="${multi?"group":"radiogroup"}" aria-label="${esc(campo)}">${ops.map(o=>`<button class="chip ${sel(o.v)?"on":""}" aria-pressed="${!!sel(o.v)}" onclick="T.${id}.a('sel','${campo}','${o.v}')">${o.t}</button>`).join("")}</div>`;
+}
+const btn=(cls,txt,js,dis)=>`<button class="btn ${cls}" ${dis?"disabled":""} onclick="${js}">${txt}</button>`;
+const voltarBtn=js=>`<button class="voltar" aria-label="Voltar" onclick="${js}">&#8249; ${R.voltar}</button>`;
+const barra=(i,n)=>`<div class="barra" role="progressbar" aria-valuenow="${i}" aria-valuemin="1" aria-valuemax="${n}"><i style="width:${i/n*100}%"></i></div>`;
+
+/* ===== (a) PASSOS: uma pergunta por tela, voltar, pular, guarda a cada passo, retoma, resumo editável ===== */
+function Passos(id,cfg){
+  const s={i:0,r:{},o:{},skip:{},modo:"perg",editando:false,guardado:false};
+  const self={s,cfg,
+    passo(){return cfg.passos[s.i]},
+    ok(p){return p.ok(s)},
+    a(act,x,y){
+      const p=cfg.passos[s.i];
+      if(act==="sel"){ p.on(s,x,y); s.skip[p.id]=false; s.guardado=true; }
+      else if(act==="outroTxt"){ s.o[x]=y; s.guardado=true; return; }
+      else if(act==="seguir"){ if(s.editando){s.editando=false;s.modo="resumo";} else if(s.i<cfg.passos.length-1)s.i++; else s.modo="resumo"; }
+      else if(act==="pular"){ s.skip[p.id]=true; p.limpar&&p.limpar(s); if(s.editando){s.editando=false;s.modo="resumo";} else if(s.i<cfg.passos.length-1)s.i++; else s.modo="resumo"; }
+      else if(act==="voltar"){ if(s.modo==="resumo"){s.modo="perg";s.i=cfg.passos.length-1;} else if(s.editando){s.editando=false;s.modo="resumo";} else if(s.i>0)s.i--; else s.modo="painel"; }
+      else if(act==="editar"){ s.i=+x; s.editando=true; s.modo="perg"; }
+      else if(act==="salvar"){ s.modo="fim"; }
+      else if(act==="sair"){ s.modo="retomar"; }
+      else if(act==="retomar"){ s.modo="perg"; }
+      else if(act==="entrar"){ s.modo="perg"; }
+      self.render();
+    },
+    resumoTexto(p){ if(s.skip[p.id])return P("Pulada"); const t=p.txt(s); return t||P("Sem resposta"); },
+    render(){
+      const {c,f}=self.m, n=cfg.passos.length;
+      if(s.modo==="painel"){ c.innerHTML=`<div class="stub"><p>Aqui a pessoa sai para o painel.</p></div>`; f.innerHTML=btn("sec","Voltar ao passo",`T.${id}.a('entrar')`); return; }
+      if(s.modo==="retomar"){
+        const feitas=Object.keys(s.r).length;
+        c.innerHTML=`<h1>${cfg.titulo}</h1><p>${P("Você parou no passo "+(s.i+1)+" de "+n+". As suas respostas até aqui estão guardadas.")}</p>`;
+        f.innerHTML=btn("pri",P("Continuar de onde parou"),`T.${id}.a('retomar')`);
+        return;
+      }
+      if(s.modo==="fim"){ c.innerHTML=cfg.fim(s); f.innerHTML=cfg.fimBotoes(id); return; }
+      if(s.modo==="resumo"){
+        c.innerHTML=`${voltarBtn(`T.${id}.a('voltar')`)}<h1>${P(cfg.resumoTitulo)}</h1><p class="pq">${P("Toque em Editar para mudar uma resposta. Nada é enviado até você salvar.")}</p>`+
+          cfg.passos.map((p,i)=>`<div class="lin"><div><div class="q">${p.curto}</div><div class="r">${self.resumoTexto(p)}</div></div><button class="ed" onclick="T.${id}.a('editar',${i})" aria-label="Editar: ${esc(p.curto)}">${P("Editar")}</button></div>`).join("");
+        f.innerHTML=btn("pri",cfg.salvarRot,`T.${id}.a('salvar')`);
+        return;
+      }
+      const p=cfg.passos[s.i], ok=self.ok(p);
+      c.innerHTML=`${voltarBtn(`T.${id}.a('voltar')`)}
+        <div>${barra(s.i+1,n)}<p class="pq" style="margin-top:6px">${cfg.rotuloN(s.i+1,n)}</p></div>
+        ${cfg.cab?`<h1>${cfg.cab}</h1><p>${p.titulo}</p>`:`<h1>${p.titulo}</h1>`}
+        ${p.corpo(s,id)}
+        <p class="guard">${s.guardado?P("Guardado. Pode sair e voltar depois."):"&nbsp;"}</p>`;
+      f.innerHTML=btn("pri",s.editando?R.continuar:(p.botao||R.continuar),`T.${id}.a('seguir')`,!ok)+
+        (p.pulavel?btn("tra",R.pular,`T.${id}.a('pular')`):"");
+    }
+  };
+  T[id]=self; self.m=celular(id,cfg.nome,cfg.ctx); self.render();
+  return self;
+}
+const unico=(id,campo)=>({on:(s,_c,v)=>{s.r[campo]=v},ok:s=>s.r[campo]!==undefined&&s.r[campo]!==null,txt:null});
+function opcoesUnico(ops,campo,aria){return (s,id)=>chips(id,campo,ops,v=>s.r[campo]===v,false)}
+
+/* chips múltiplos com "Outro" */
+function multiComOutro(campo,ops,exclusivos){
+  return {
+    on:(s,c,v)=>{
+      if(c==="outro"){ s.r[campo]=s.r[campo]||[]; const k=s.r[campo].indexOf("__outro"); if(k>=0)s.r[campo].splice(k,1); else s.r[campo].push("__outro"); return; }
+      const m=s.r[campo]||[]; if(m.includes(v)){s.r[campo]=m.filter(x=>x!==v);return;}
+      if(exclusivos){ s.r[campo]=exclusivos.includes(v)?[v]:[...m.filter(x=>!exclusivos.includes(x)),v]; } else s.r[campo]=[...m,v];
+    },
+    ok:s=>(s.r[campo]||[]).length>0&&(!(s.r[campo]||[]).includes("__outro")||(s.o[campo]||"").trim().length>0||(s.r[campo]||[]).length>1),
+    corpo:(s,id)=>{
+      const m=s.r[campo]||[], tem=m.includes("__outro");
+      return chips(id,campo,ops,v=>m.includes(v),true).replace(/<\/div>$/,`<button class="chip ${tem?"on":""}" aria-pressed="${tem}" onclick="T.${id}.a('sel','outro','x')">${P("Outro")}</button></div>`)+
+        (tem?`<div class="campo"><label class="rot" for="${id}-${campo}-o">${P("Qual?")}</label><input id="${id}-${campo}-o" maxlength="80" autocomplete="off" value="${esc(s.o[campo]||"")}" oninput="T.${id}.s.o['${campo}']=this.value;T.${id}.s.guardado=true;refOkLeve('${id}')" placeholder="Escreva do seu jeito"></div>`:"");
+    },
+    txt:s=>{ const m=s.r[campo]||[]; if(!m.length)return ""; return m.map(v=>v==="__outro"?esc(s.o[campo]||"Outro"):rotulo(ops,v)).join(", ")},
+    limpar:s=>{s.r[campo]=[];s.o[campo]=""}
+  };
+}
+
+/* ---- Check-in (modelo: produção) ---- */
+function montaCheckin(){
+  const phqOk=s=>ITENS_PHQ.every((_,i)=>s.r["phq"+i]!==undefined);
+  const passos=[
+    {id:"dias",curto:"Dias com uso",titulo:"Nesta semana você registrou 3 dias com uso. Está certo?",pulavel:true,
+      on:(s,c,v)=>{ if(c==="dias"){s.r.dias=+v} else { s.r.conf=v; s.r.dias=v==="certo"?3:undefined } },
+      ok:s=>s.r.conf==="certo"||(s.r.conf&&s.r.dias!==undefined),
+      limpar:s=>{s.r.conf=undefined;s.r.dias=undefined},
+      corpo:(s,id)=>chips(id,"conf",[{v:"certo",t:"Está certo"},{v:"mais",t:"Foram mais dias"},{v:"menos",t:"Foram menos dias"}],v=>s.r.conf===v,false)+
+        ((s.r.conf==="mais"||s.r.conf==="menos")?`<div class="cartao"><p>Em quantos dias, mais ou menos?</p>${chips(id,"dias",D07,v=>s.r.dias===v,false)}</div>`:""),
+      txt:s=>s.r.conf==="certo"?"Está certo (3 dias)":(s.r.conf?rotulo([{v:"mais",t:"Foram mais dias"},{v:"menos",t:"Foram menos dias"}],s.r.conf)+": "+s.r.dias:"")},
+    {id:"vontade",curto:"Vontade",titulo:"Nesta semana, a vontade ficou forte...",pulavel:true,...unico("vontade","vontade"),
+      limpar:s=>{s.r.vontade=undefined},corpo:(s,id)=>chips(id,"vontade",OP_VONTADE,v=>s.r.vontade===v,false),txt:s=>rotulo(OP_VONTADE,s.r.vontade)},
+    {id:"confianca",curto:"Confiança no combinado",titulo:"Quanta confiança você tem de seguir o seu combinado na semana que vem?",pulavel:true,...unico("confianca","confianca"),
+      limpar:s=>{s.r.confianca=undefined},corpo:(s,id)=>chips(id,"confianca",OP_CONF,v=>s.r.confianca===v,false),txt:s=>rotulo(OP_CONF,s.r.confianca)},
+    {id:"phq",curto:"Como você está",titulo:"Como você está",pulavel:true,
+      on:(s,c,v)=>{ s.r[c]=+v },ok:phqOk,
+      limpar:s=>{ITENS_PHQ.forEach((_,i)=>s.r["phq"+i]=undefined)},
+      corpo:(s,id)=>`<p>${PHQ_ABERTURA}</p><p class="rot">Nas últimas 2 semanas, com que frequência você teve estes incômodos?</p>`+ITENS_PHQ.map((t,i)=>`<div class="cartao"><p>${t}</p>${chips(id,"phq"+i,OP_PHQ,v=>s.r["phq"+i]===v,false)}</div>`).join(""),
+      txt:s=>phqOk(s)?"Respondida":""},
+    {id:"seguranca",curto:"Pensou em se machucar",titulo:"Nesta semana, você pensou em se machucar ou em não querer mais viver?",pulavel:false,...unico("seguranca","seguranca"),
+      corpo:(s,id)=>chips(id,"seguranca",OP_SEG,v=>s.r.seguranca===v,false),txt:s=>rotulo(OP_SEG,s.r.seguranca)},
+    {id:"corpo",curto:"Corpo reagiu",titulo:"Nesta semana, quando ficou sem usar, o corpo reagiu, com tremor, suor forte, coração disparado ou confusão?",pulavel:false,...unico("corpo","corpo"),
+      corpo:(s,id)=>chips(id,"corpo",OP_CORPO,v=>s.r.corpo===v,false),txt:s=>rotulo(OP_CORPO,s.r.corpo)},
+    {id:"passou",curto:"Passou mal",titulo:"Nesta semana, você passou mal por causa do uso?",pulavel:false,...unico("passou","passou"),
+      corpo:(s,id)=>chips(id,"passou",OP_SIMNAO,v=>s.r.passou===v,false),txt:s=>rotulo(OP_SIMNAO,s.r.passou)}
+  ];
+  const ps=Passos("ck",{nome:"(a) Check-in em passos",ctx:"Check-in da semana",titulo:"Check-in da semana",passos,
+    rotuloN:(i,n)=>`Passo ${i} de ${n}`,resumoTitulo:"Confira as suas respostas",salvarRot:P("Salvar o check-in"),
+    fim:s=>{
+      const seg=s.r.seguranca!=="nao"&&s.r.seguranca;
+      return (seg?"":`<h1>${R.feito}</h1>`)+(seg?`<div class="cartao alerta"><p>${R.autolesao}</p><button class="btn sec">${R.ligar188}</button><button class="btn tra">${R.verPsicologo}</button></div>`:"")+
+        `<div class="cartao"><p class="rot">${P("O que vem agora")}</p><p>${P("O seu painel segue com o passo da semana. O próximo check-in abre na semana que vem.")}</p></div>`;
+    },
+    fimBotoes:id=>btn("pri",R.voltarPainel,"")});
+  ps.refOk=()=>{ps.render()};
+}
+
+/* ---- Mapa do padrão: as 5 perguntas da última vez ---- */
+function montaMapa(){
+  const mk=(id,curto,perg,ops,ex)=>({id,curto,titulo:perg,pulavel:true,...multiComOutro(id,ops,ex)});
+  const passos=[
+    mk("onde","Onde","Onde você estava?",OP_ONDE),
+    mk("com_quem","Com quem","Com quem?",OP_COMQUEM),
+    mk("antes","O que sentia antes","O que você sentia logo antes?",OP_ANTES),
+    mk("resolveu","O que o uso resolveu","O que o uso resolveu na hora?",OP_RESOLVEU),
+    mk("pesou","O que pesou","E no dia seguinte, o que pesou?",OP_PESOU,SEM_PESO)
+  ];
+  passos[4].botao="Continuar";
+  const ps=Passos("mp",{nome:"(a) Mapa do padrão em passos",ctx:"Mapa do uso",titulo:"Pense na última vez que você usou",cab:"Pense na última vez que você usou",passos,
+    rotuloN:(i,n)=>`${i} de ${n}`,resumoTitulo:"Confira o que você contou",salvarRot:"Ver o meu mapa",
+    fim:s=>{
+      const get=(c,ops)=>(s.r[c]||[]).filter(v=>v!=="__outro").map(v=>minus(rotulo(ops,v)));
+      const ant=get("antes",OP_ANTES), res=get("resolveu",OP_RESOLVEU), pes=(s.r.pesou||[]).filter(v=>v!=="__outro"&&!SEM_PESO.includes(v)).map(v=>minus(rotulo(OP_PESOU,v)));
+      return `<h1>O seu mapa</h1>`+
+        (ant.length?`<div class="cartao"><p>O que costuma vir antes: ${juntar(ant)}.</p></div>`:"")+
+        (res.length?`<div class="cartao"><p>O que o uso resolve na hora: ${res[0]}.</p></div>`:"")+
+        (pes.length?`<div class="cartao"><p>O que ele tem cobrado: ${juntar(pes)}.</p></div>`:"")+
+        `<div class="cartao"><p>Nos últimos 14 dias, você registrou 4 dias com uso e 6 sem. Dias sem registro não entram na conta.</p></div>`+
+        `<p class="pq">${P("O que você contou fica guardado e dá para refazer quando quiser.")}</p>`;
+    },
+    fimBotoes:id=>btn("pri","Montar um plano para um gatilho","")+btn("tra","Voltar ao painel","")});
+  ps.refOk=()=>{ps.render(); const i=document.activeElement; };
+}
+/* refOk redesenha só o botão, para não perder o foco do campo "Outro" */
+function refOkLeve(id){ const self=T[id],s=self.s,p=self.passo(),f=self.m.f; const b=f.querySelector(".pri"); if(b)b.disabled=!self.ok(p); }
+
+/* ===== (b) FORMULÁRIO EM ETAPAS ===== */
+function Form(id,cfg){
+  const s=Object.assign({e:0,salvo:false,touched:{},sheet:false},cfg.init);
+  const self={s,cfg,
+    a(act,x,y){
+      if(act==="ir"){ if(+x<=s.e)s.e=+x; }
+      else if(act==="prox"){ s.e++; }
+      else if(act==="volta"){ if(s.e>0)s.e--; }
+      else if(act==="salvar"){ s.salvo=true; }
+      else if(act==="sheet"){ s.sheet=!s.sheet; }
+      else cfg.on(s,act,x,y);
+      self.render();
+    },
+    render(){
+      const {c,f,tel}=self.m;
+      const et=cfg.etapas;
+      tel.querySelector(".folha")&&tel.querySelector(".folha").remove();
+      const stepper=`<div class="passos" role="list" aria-label="Etapas">${et.map((e,i)=>`<button class="e ${s.salvo||i<s.e?"feito":i===s.e?"atual":""}" role="listitem" ${i>s.e&&!s.salvo?'tabindex="-1"':""} onclick="T.${id}.a('ir',${i})" ${i===s.e&&!s.salvo?'aria-current="step"':""}><i></i>${s.salvo||i<s.e?"&#10003; ":(i+1)+". "}${P(e.nome)}</button>`).join("")}</div>`;
+      if(s.salvo){ c.innerHTML=stepper+cfg.salvoHtml(s); f.innerHTML=btn("pri",R.voltarPainel,""); }
+      else{
+        const e=et[s.e];
+        c.innerHTML=(s.e>0?voltarBtn(`T.${id}.a('volta')`):"")+stepper+`<p class="pq">${P("Etapa "+(s.e+1)+" de "+et.length)}</p><h1>${e.titulo}</h1>${e.apoio?`<p>${e.apoio}</p>`:""}${e.corpo(s,id)}`;
+        const ult=s.e===et.length-1;
+        f.innerHTML=btn("pri",ult?cfg.salvarRot:R.continuar,`T.${id}.a('${ult?"salvar":"prox"}')`,!e.ok(s));
+      }
+      if(s.sheet){ const d=document.createElement("div"); d.className="folha"; d.innerHTML=cfg.sheetHtml(s,id); tel.appendChild(d); }
+    }
+  };
+  T[id]=self; self.m=celular(id,cfg.nome,cfg.ctx); self.render(); return self;
+}
+const erro=t=>`<div class="msg" role="alert"><i>!</i><span>${t}</span></div>`;
+const OP_TIPO=[{v:"sem_usar",t:"Dias sem usar"},{v:"limite",t:"Um limite por vez"},{v:"medico",t:"Conversar com um médico sobre como diminuir"}];
+const DIAS=[["seg","seg"],["ter","ter"],["qua","qua"],["qui","qui"],["sex","sex"],["sab","sáb"],["dom","dom"]];
+
+function montaCombinado(){
+  const aviso1=(s,id)=>s.abst?`<div class="cartao alerta"><p>${P("Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.")}</p><button class="link" onclick="T.${id}.a('sheet')">Entender o porquê</button></div>`:"";
+  const f=Form("cb",{nome:"(b) Combinado em etapas visíveis",ctx:"Combinado",salvarRot:"Salvar o combinado da semana",
+    init:{tipo:null,dias:[],limite:"",abst:true,escolha:null},
+    etapas:[
+      {nome:"Tipo",titulo:"Um tempo combinado com você",apoio:"Escolha um combinado pequeno para esta semana. Pedir menos na semana seguinte não é voltar atrás.",
+        ok:s=>!!s.tipo,
+        corpo:(s,id)=>aviso1(s,id)+chips(id,"tipo",OP_TIPO,v=>s.tipo===v,false)},
+      {nome:"Dias e limite",titulo:"Quando vale o combinado?",
+        ok:s=>s.tipo==="medico"||(s.dias.length>0&&(s.tipo==="sem_usar"||(s.tipo==="limite"&&s.limite.trim().length>0&&s.limite.length<=120))),
+        corpo:(s,id)=>{
+          if(s.tipo==="medico") return `<div class="cartao"><p>Diminuir aos poucos, com um médico, é o jeito seguro. Na UBS é de graça, e os psiquiatras parceiros da Margem atendem online.</p><button class="btn sec peq">Ver psiquiatra parceiro</button><button class="btn sec peq">Ver UBS perto de mim</button></div>`;
+          const apoio=s.tipo==="sem_usar"?"Escolha em quais dias da semana você não vai usar.":"Escolha os dias e escreva o seu limite, com as suas palavras.";
+          const sem=s.touchedDias&&s.dias.length===0;
+          let h=`<div class="campo" onfocusout="if(!this.contains(event.relatedTarget)){T.${id}.s.touchedDias=true;if(!T.${id}.s.dias.length)T.${id}.render()}"><span class="rot" id="cb-dl">Dias</span><p class="pq">${apoio}</p><div class="chips" role="group" aria-labelledby="cb-dl">${DIAS.map(d=>`<button class="chip ${s.dias.includes(d[0])?"on":""}" aria-pressed="${s.dias.includes(d[0])}" onclick="T.${id}.a('dia','${d[0]}')">${d[1]}</button>`).join("")}</div>${sem?erro(P("Escolha pelo menos um dia. O resto do que você fez continua aqui.")):""}</div>`;
+          if(s.tipo==="limite"){
+            const vazio=s.limiteTocado&&!s.limite.trim(), longo=s.limite.length>120;
+            h+=`<div class="campo ${vazio||longo?"erro":""}"><label class="rot" for="cb-lim">Meu limite</label><input id="cb-lim" value="${esc(s.limite)}" maxlength="200" autocomplete="off" aria-invalid="${vazio||longo}" aria-describedby="cb-lim-m"
+              oninput="T.cb.s.limite=this.value;T.cb.refBot()" onblur="T.cb.s.limiteTocado=true;T.cb.refBot()">
+              <div id="cb-lim-m">${vazio?erro(P("Escreva o seu limite com as suas palavras, do jeito que fizer sentido.")):""}${longo?erro(P("Cabe até 120 letras. O que você escreveu continua aqui, é só encurtar um pouco.")):""}</div>
+              <div class="chips">${["até 2 latas","só até meia-noite","até R$ 50"].map(x=>`<button class="chip sug" onclick="T.cb.a('sug','${x}')">${x}</button>`).join("")}</div></div>`;
+          }
+          return h;
+        }},
+      {nome:"Conferir",titulo:P("Confira o combinado"),
+        ok:s=>true,
+        corpo:(s,id)=>{
+          const lin=(q,r,i)=>`<div class="lin"><div><div class="q">${q}</div><div class="r">${r}</div></div><button class="ed" onclick="T.${id}.a('ir',${i})">${P("Editar")}</button></div>`;
+          return lin("Tipo",rotulo(OP_TIPO,s.tipo),0)+(s.tipo!=="medico"?lin("Dias",s.dias.map(d=>DIAS.find(x=>x[0]===d)[1]).join(", "),1)+(s.tipo==="limite"?lin("Meu limite",esc(s.limite),1):""):"")+
+            `<p class="pq">Dá para mudar quando precisar.</p>`;
+        }}
+    ],
+    on:(s,act,x)=>{
+      if(act==="dia"){ s.dias=s.dias.includes(x)?s.dias.filter(d=>d!==x):DIAS.map(d=>d[0]).filter(d=>d===x||s.dias.includes(d)); }
+      if(act==="tocouLimite"){ s.limiteTocado=true; }
+      if(act==="sug"){ s.limite=x; s.limiteTocado=true; }
+      if(act==="escolha"){ s.escolha=x; if(x==="vou_falar"){ s.tipo="medico"; } s.sheet=false; }
+    },
+    salvoHtml:s=>`<span class="selo">&#10003; ${P("Salvo")}</span><h1>Combinado salvo.</h1><p>Nos dias combinados, marque no painel como foi.</p><div class="cartao"><p class="rot">${P("Onde achar")}</p><p>${P("No painel, no cartão do combinado. Dá para abrir de novo e mudar quando precisar.")}</p><p class="rot">${P("O que vem agora")}</p><p>${P("Seguir o passo da semana e, nos dias combinados, marcar como foi.")}</p></div>`,
+    sheetHtml:(s,id)=>`<div role="dialog" aria-label="Entender o porquê"><h2 class="s">${P("Por que isto importa")}</h2><p>${AVISO_ABST}</p>${chips(id,"escolha",[{v:"ja_falei",t:"Já falei com um médico"},{v:"vou_falar",t:"Vou falar com um médico antes"},{v:"diminuindo",t:"Prefiro começar diminuindo"}],v=>s.escolha===v,false)}<button class="btn tra" onclick="T.${id}.a('sheet')">${P("Fechar")}</button></div>`
+  });
+  // chips de tipo e de escolha chamam a('sel',campo,valor) / a('tipo'...): ligamos pelo campo
+  const base=f.cfg.on;
+  f.cfg.on=(s,act,x,y)=>{ if(act==="sel"){ if(x==="tipo"){s.tipo=y;} else if(x==="escolha"){base(s,"escolha",y);} return;} base(s,act,x,y); };
+  f.refBot=()=>{ const b=f.m.f.querySelector(".pri"); if(b)b.disabled=!f.cfg.etapas[f.s.e].ok(f.s); const m=$("#cb-lim-m"); const longo=f.s.limite.length>120, vazio=f.s.limiteTocado&&!f.s.limite.trim(); if(m){ m.innerHTML=(vazio?erro(P("Escreva o seu limite com as suas palavras, do jeito que fizer sentido.")):"")+(longo?erro(P("Cabe até 120 letras. O que você escreveu continua aqui, é só encurtar um pouco.")):""); m.parentElement.classList.toggle("erro",vazio||longo);} };
+}
+
+const OP_META=[{v:"entender",t:"Entender melhor o meu uso"},{v:"menos_risco",t:"Usar com menos risco"},{v:"diminuir",t:"Usar menos"},{v:"parar",t:"Dar um tempo ou parar"}];
+function montaMeta(){
+  const f=Form("mt",{nome:"(b) Meta em etapas visíveis",ctx:"Meta",salvarRot:"Salvar a minha meta",
+    init:{meta:null,abst:true},
+    etapas:[
+      {nome:"Escolher",titulo:"O que você quer agora?",apoio:"Não tem resposta certa, e dá para mudar depois. A meta só serve para o programa falar do que faz sentido para você.",
+        ok:s=>!!s.meta,corpo:(s,id)=>chips(id,"meta",OP_META,v=>s.meta===v,false)},
+      {nome:"Conferir",titulo:P("Confira a sua meta"),ok:s=>true,
+        corpo:(s,id)=>`<div class="lin"><div><div class="q">${P("Minha meta")}</div><div class="r">${rotulo(OP_META,s.meta)}</div></div><button class="ed" onclick="T.${id}.a('ir',0)">${P("Editar")}</button></div>`+
+          ((s.meta==="parar"||s.meta==="diminuir")&&s.abst?`<div class="cartao alerta"><p>${P("Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.")}</p><button class="link" onclick="T.${id}.a('sheet')">Entender o porquê</button></div>`:"")}
+    ],
+    on:(s,act,x,y)=>{ if(act==="sel"&&x==="meta")s.meta=y; },
+    salvoHtml:s=>`<span class="selo">&#10003; ${P("Salvo")}</span><h1>Meta salva.</h1><p>Você pode trocar quando quiser, em Configurações.</p><div class="cartao"><p class="rot">${P("O que vem agora")}</p><p>${P("Voltar ao painel e seguir o passo da semana.")}</p></div>`,
+    sheetHtml:(s,id)=>`<div role="dialog" aria-label="Entender o porquê"><h2 class="s">${P("Por que isto importa")}</h2><p>${AVISO_ABST}</p><button class="btn tra" onclick="T.${id}.a('sheet')">${P("Fechar")}</button></div>`
+  });
+}
+
+/* ===== (c) REGISTRO RÁPIDO: Como foi hoje? ===== */
+function montaDiario(){
+  const s={dia:null,uso:null,qtd:null,von:null,mais:false,nota:false,txt:"",salvo:false,registrados:["1"]};
+  const OPUSO=[{v:"nao",t:"Não usei"},{v:"sim",t:"Usei"},{v:"passou_mal",t:"Usei e passei mal"}];
+  const OPDIA=[{v:"0",t:"Hoje"},{v:"1",t:"Ontem"},{v:"2",t:"Anteontem"}];
+  const OPQTD=[{v:"1_2",t:"1 ou 2"},{v:"3_4",t:"3 ou 4"},{v:"5_7",t:"5 a 7"},{v:"8_mais",t:"8 ou mais"}];
+  const OPVON=[{v:"0",t:"Fraca"},{v:"1",t:"Média"},{v:"2",t:"Forte"},{v:"3",t:"Muito forte"}];
+  const self={s,
+    a(act,x,y){
+      if(act==="sel"){
+        if(x==="dia"){ s.dia=y; s.uso=null; s.qtd=null; s.von=null; s.salvo=false; }
+        if(x==="uso"){ s.uso=y; if(y==="nao"){ s.salvo="nao"; s.registrados.push(s.dia); } }
+        if(x==="qtd")s.qtd=y; if(x==="von")s.von=y;
+      }
+      if(act==="mais")s.mais=!s.mais;
+      if(act==="nota")s.nota=!s.nota;
+      if(act==="salvar"){ s.salvo=s.uso; s.registrados.push(s.dia); }
+      if(act==="outro"){ Object.assign(s,{dia:null,uso:null,qtd:null,von:null,mais:false,nota:false,txt:"",salvo:false}); }
+      self.render();
+    },
+    render(){
+      const {c,f}=self.m;
+      if(s.salvo){
+        c.innerHTML=`<span class="selo">&#10003; ${P("Salvo")}</span><h1>Como foi hoje?</h1><p>${s.salvo==="nao"?"Registrado.":"Registrado. Anotar os dias difíceis também é o que deixa o seu mapa honesto."}</p><div class="cartao"><p class="rot">${P("Onde achar")}</p><p>${P("No painel, no cartão de registro do dia. Dá para abrir o dia de novo e mudar.")}</p><p class="rot">${P("O que vem agora")}</p><p>${P("Nada a fazer. O próximo passo da semana está no painel.")}</p></div>`;
+        f.innerHTML=btn("pri",R.voltarPainel,"")+btn("tra",P("Registrar outro dia"),`T.dr.a('outro')`);
+        return;
+      }
+      let h=`<h1>Como foi hoje?</h1><div class="campo"><span class="rot" id="dr-d">Sobre qual dia?</span>${chips("dr","dia",OPDIA,v=>s.dia===v,false)}</div>`;
+      if(s.dia!==null){
+        if(s.registrados.includes(s.dia)) h+=`<p class="pq" role="status">Você já registrou este dia. Salvar substitui o que estava.</p>`;
+        h+=`<div class="campo"><span class="rot">Neste dia, você usou?</span>${chips("dr","uso",OPUSO,v=>s.uso===v,false)}</div>`;
+      }
+      if(s.uso==="passou_mal") h+=`<div class="cartao alerta"><p>Se ainda estiver passando mal, ou alguém perto de você, ligue 192 agora: dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte são sinais de emergência.</p><button class="btn sec">${R.ligar192}</button><button class="btn tra">${R.verOQueFazer}</button></div>`;
+      if(s.uso==="sim"||s.uso==="passou_mal"){
+        h+=`<div class="campo"><span class="rot">Quantas doses, mais ou menos? Uma dose é uma lata de cerveja, uma taça de vinho ou uma dose de destilado.</span>${chips("dr","qtd",OPQTD,v=>s.qtd===v,false)}</div>`;
+        h+=`<div class="campo"><span class="rot">Antes de usar, a vontade estava...</span>${chips("dr","von",OPVON,v=>s.von===v,false)}</div>`;
+        h+=`<button class="link" onclick="T.dr.a('mais')">Contar mais sobre este dia (opcional)</button>`;
+        if(s.mais) h+=`<div class="cartao"><p class="pq">${P("Aqui entram, como hoje, as perguntas de com quem, onde, o que sentia antes e o que o uso resolveu, só com toques.")}</p></div>`;
+        h+=`<button class="link" onclick="T.dr.a('nota')">${P("Escrever uma nota (opcional)")}</button>`;
+        if(s.nota) h+=`<div class="campo"><label class="rot" for="dr-t">${P("Nota")}</label><textarea id="dr-t" oninput="T.dr.s.txt=this.value" placeholder="Escreva do seu jeito. Só você vê.">${esc(s.txt)}</textarea></div>`;
+      }
+      c.innerHTML=h;
+      const pode=s.uso==="sim"||s.uso==="passou_mal";
+      f.innerHTML=btn("pri","Salvar o registro",`T.dr.a('salvar')`,!pode)+`<p class="pq" style="text-align:center">${s.dia===null?P("Escolha o dia."):(s.uso===null?P("Escolha uma opção. Não usei já salva com um toque."):"&nbsp;")}</p>`;
+    }
+  };
+  T.dr=self; self.m=celular("dr","(c) Registro rápido","Diário"); self.render();
+}
+
+/* ===== (d) Check-in sem a pergunta de contagem ===== */
+function Simples(id,nome,perg,ops,prov,pulavel){
+  const s={v:null,conf:null,d:null,pulou:false};
+  const self={s,a(act,x,y){ if(act==="sel"){ if(x==="conf"){s.conf=y;s.d=null}else if(x==="d")s.d=+y; else s.v=y;} if(act==="pular")s.pulou=true; self.render(); },
+    render(){
+      const {c,f}=self.m;
+      if(s.pulou){c.innerHTML=`<p class="pq">${P("Pulada. O check-in segue para a próxima pergunta.")}</p>`;f.innerHTML=btn("sec","Voltar a esta pergunta",`T.${id}.s.pulou=false;T.${id}.render()`);return;}
+      c.innerHTML=`${voltarBtn("")}<div>${barra(1,6)}<p class="pq" style="margin-top:6px">Passo 1 de 6</p></div><h1>${perg}</h1>${ops(s,id)}`;
+      f.innerHTML=btn("pri",R.continuar,"",!self.ok())+btn("tra",R.pular,`T.${id}.a('pular')`);
+    },ok(){ return id==="d1"?(s.conf==="certo"||(s.conf&&s.d!==null)):s.v!==null; }};
+  T[id]=self; self.m=celular(id,nome,"Check-in da semana"); self.render();
+}
+function montaSemConta(){
+  Simples("d1","Versão atual (em produção)","Nesta semana você registrou 3 dias com uso. Está certo?",(s,id)=>
+    chips(id,"conf",[{v:"certo",t:"Está certo"},{v:"mais",t:"Foram mais dias"},{v:"menos",t:"Foram menos dias"}],v=>s.conf===v,false)+
+    ((s.conf==="mais"||s.conf==="menos")?`<div class="cartao"><p>Em quantos dias, mais ou menos?</p>${chips(id,"d",D07,v=>s.d===v,false)}</div>`:""));
+  Simples("d2","Alternativa PROVISÓRIA, sem contagem",P("Como foi esta semana, comparada ao que você combinou?"),(s,id)=>
+    chips(id,"v",[{v:"dentro",t:P("Fiquei dentro do combinado")},{v:"pouco",t:P("Passei um pouco do combinado")},{v:"bastante",t:P("Passei bastante do combinado")},{v:"semcomb",t:P("Ainda não tenho um combinado")}],v=>s.v===v,false));
+}
+
+/* ===== Notas laterais por tela ===== */
+const NOTAS={
+ checkin:{t:"Check-in em passos",real:["Perguntas, opções, 'Continuar', 'Pular esta pergunta' e as frases da devolutiva: de lib/prumo/checkin.ts e lib/familia/checkin.ts.","Estrutura de produção: 'Passo X de N', uma pergunta, chips, Continuar, Pular só nas quatro que não são de segurança. A pergunta de segurança, corpo e passou mal não têm Pular, como hoje.","N vai de 5 a 7, conforme a pessoa recebe as perguntas de corpo e de passou mal."],
+  novo:["Voltar visível em todo passo (hoje é só o ícone).","'Guardado. Pode sair e voltar depois.' aparece depois da primeira resposta de cada passo.","Tela de retomada: 'Você parou no passo N de M...' e 'Continuar de onde parou'. Botão 'Sair e voltar depois' abaixo, só para simular.","Resumo editável antes de enviar: título, 'Editar', 'Pulada', 'Sem resposta', 'Respondida' e 'Salvar o check-in'.","'O que vem agora' no fim."],
+  perg:["O fim do check-in hoje não tem resumo. Querem mesmo um resumo em um check-in de 2 minutos? A resposta de segurança, em especial, fica à vista e editável.","'Salvar o check-in' ou 'Continuar' no resumo? Hoje o envio acontece no último 'Continuar'."],sim:["Simular: sair e voltar depois","mp-ck"]},
+ mapa:{t:"Mapa do padrão em passos",real:["Título 'Pense na última vez que você usou', as 5 perguntas, as opções, 'Continuar', 'Ver o meu mapa' e as frases do mapa: de lib/prumo/mapa.ts e lib/prumo/diario.ts.","Várias respostas por pergunta, 'Nada pesou' e 'Nada ainda' tiram os outros, como alternarUltimaVez.","Números do mapa (4 dias com uso, 6 sem) são só de exemplo."],
+  novo:["Chip 'Outro' que abre o campo, com 'Qual?' e o placeholder 'Escreva do seu jeito' (o texto do campo livre do painel foi tirado do protótipo do painel).","'Pular esta pergunta' no mapa: hoje o mapa não pula.","Mesmo resumo editável do check-in, com 'Confira o que você contou'.","Frase final: 'O que você contou fica guardado e dá para refazer quando quiser.'"],
+  perg:["O 'Outro' do mapa grava texto livre. Isso pede revisão da privacidade (o que é escrito no 'Outro' vai para o banco, não para o Mixpanel). Pode?","O plano para um gatilho (botão final) é outro formulário e não está aqui."],sim:["Simular: sair e voltar depois","mp"]},
+ combinado:{t:"Combinado em etapas visíveis",real:["Título, descrição, tipos, apoio do médico, 'Meu limite', exemplos de limite, 'Salvar o combinado da semana' e 'Combinado salvo. Nos dias combinados, marque no painel como foi.': de lib/prumo/combinado.ts.","Texto completo do aviso de abstinência: o do resultado (content/prumo/resultado-blocos.md), agora dentro da folha 'Entender o porquê'. O link 'Entender o porquê' é o que você pediu."],
+  novo:["Três etapas sempre visíveis (Tipo, Dias e limite, Conferir). Hoje elas aparecem e somem pela condição.","Frase única do aviso: 'Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.'","Mensagens de validação ao sair do campo, em âmbar, sem apagar o que foi digitado. Ícone '!' e texto.","'Salvo', 'Onde achar', 'O que vem agora', 'Editar', 'Fechar', 'Por que isto importa'."],
+  perg:["Na folha, as três escolhas de hoje ('Já falei com um médico' etc.) continuam. Elas ainda precisam travar ou liberar os tipos de combinado, como hoje? No protótipo só marcam.","'Onde achar': existe um nome para o lugar no painel (ex.: Ferramentas)?"],
+  chk:["Pessoa com alerta de abstinência","abst","cb"]},
+ meta:{t:"Meta em etapas visíveis",real:["'O que você quer agora?', a descrição, as 4 opções, 'Salvar a minha meta' e 'Meta salva. Você pode trocar quando quiser, em Configurações.': de lib/prumo/escala.ts e configuracoes.ts."],
+  novo:["Duas etapas (Escolher, Conferir). A meta é uma pergunta só; a etapa 'Conferir' existe para o aviso de segurança aparecer antes de salvar, não depois de escolher.","Mesmos textos novos do combinado: frase única, 'Entender o porquê', 'Salvo', 'O que vem agora'."],
+  perg:["Vale ter duas etapas para uma pergunta só? Alternativa: uma única etapa, com o aviso embaixo, como hoje."],chk:["Pessoa com alerta de abstinência","abst","mt"]},
+ diario:{t:"Registro rápido",real:["'Como foi hoje?', dias, 'Neste dia, você usou?', doses, vontade, 'Contar mais sobre este dia (opcional)', 'Salvar o registro', 'Registrado.' e o aviso de 192: de lib/prumo/diario.ts.","'Não usei' salva com um toque."],
+  novo:["Nenhum dia vem marcado: o aviso 'Você já registrou este dia' só aparece depois de a pessoa escolher o dia. Ontem já está registrado, para ver o aviso.","Botão de salvar fixo no rodapé, sempre visível, com a dica por baixo.","'Escrever uma nota (opcional)' com texto livre, 'Onde achar', 'O que vem agora', 'Registrar outro dia'."],
+  perg:["Sem dia marcado, o registro de hoje custa um toque a mais. Prefere 'Hoje' já marcado e o aviso só quando trocar de dia?","A nota de texto livre vai para o banco do Prumo? Hoje o diário não tem texto livre ('Sem texto livre', no cabeçalho do componente)."]},
+ semconta:{t:"Check-in sem contagem de dias",real:["À esquerda, a pergunta de hoje, com 'Está certo', 'Foram mais dias', 'Foram menos dias' e os números 0 a 7."],
+  novo:["À direita, uma alternativa sem número: 'Como foi esta semana, comparada ao que você combinou?' com quatro respostas. Todo o texto é PROVISÓRIO."],
+  perg:["A frase 'Nesta semana ficou acima do combinado' da devolutiva e o gatilho de 2 semanas seguidas hoje dependem do número de dias. Com a alternativa, 'Passei um pouco' e 'Passei bastante' passariam a ligar a frase. Pode?","Quem não tem combinado: a pergunta some, ou mostra só 'Ainda não tenho um combinado'?"]}
+};
+function nota(v){
+  const n=NOTAS[v]; let h=`<h2>${n.t}</h2><h4>REAL (do código)</h4><ul>${n.real.map(x=>`<li>${x}</li>`).join("")}</ul><h4>PROVISÓRIO (amarelo na tela)</h4><ul>${n.novo.map(x=>`<li>${x}</li>`).join("")}</ul><h4>PERGUNTAS PARA O DONO</h4>${n.perg.map(x=>`<div class="perg">${x}</div>`).join("")}`;
+  if(n.chk){ h+=`<label><input type="checkbox" checked onchange="T.${n.chk[2]}.s.${n.chk[1]}=this.checked;T.${n.chk[2]}.render()"> ${n.chk[0]}</label>`; }
+  if(v==="checkin"||v==="mapa"){ const id=v==="checkin"?"ck":"mp"; h+=`<button class="sim" onclick="T.${id}.a('sair')">Simular: sair e voltar depois</button>`; }
+  $("#nota").innerHTML=h;
+}
+
+/* ===== Navegação ===== */
+function abrir(v){
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("#palco").innerHTML=""; for(const k in T)delete T[k];
+  if(v==="checkin")montaCheckin(); if(v==="mapa")montaMapa(); if(v==="combinado")montaCombinado(); if(v==="meta")montaMeta(); if(v==="diario")montaDiario(); if(v==="semconta")montaSemConta();
+  nota(v);
+}
+/* campo "Outro": só atualiza o botão, sem perder o foco */
+document.addEventListener("input",e=>{ if(e.target.closest("#palco")&&T.mp&&e.target.id&&e.target.id.startsWith("mp-")) refOkLeve("mp"); });
+document.querySelectorAll(".menu button").forEach(b=>b.onclick=()=>abrir(b.dataset.v));
+$("#prov").onchange=e=>document.body.classList.toggle("sem-prov",!e.target.checked);
+abrir("checkin");
+</script>
+</body>
+</html>

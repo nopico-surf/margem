@@ -32,6 +32,9 @@ export const TEXTOS_CONFIG_PRUMO = {
   ia: "Usar o treino de conversa com inteligência artificial",
   comunicacoes: "Receber conteúdos e novidades da Margem por e-mail",
   contatoHumano: "Receber a mensagem da equipe nas semanas 1 e 3",
+  grupoMeta: "Minha meta",
+  grupoAvisos: "Avisos",
+  grupoDados: "Meus dados",
   baixar: "Baixar meus dados",
   apagar: "Apagar minha conta do Prumo",
 };
@@ -97,6 +100,8 @@ export const TABELAS_DA_CONTA_PRUMO: Array<[tabela: string, ordem: string[]]> = 
   ["prumo_acessos", ["user_id"]],
   ["prumo_contatos", ["user_id"]],
   ["prumo_progresso", ["modulo"]],
+  // Passos de cada semana (0078).
+  ["prumo_passos", ["modulo", "passo"]],
   ["prumo_exercicios", ["modulo", "item"]],
   ["prumo_diario", ["dia"]],
   ["prumo_vontades", ["quando", "id"]],

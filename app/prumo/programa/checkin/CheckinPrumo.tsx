@@ -4,16 +4,20 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
+import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { dataLocal } from "@/lib/familia/escala";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import {
   devolutivaDoCheckinPrumo,
   ITENS_PHQ,
+  DIRECAO_CONFIANCA,
+  DIRECAO_VONTADE_CHECKIN,
   OPCOES_CONFIANCA,
   OPCOES_CORPO,
   OPCOES_PASSOU_MAL,
@@ -34,6 +38,7 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { marcarPassoDaSemanaNaUrl } from "../useDadosDoPrograma";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
 // Check-in semanal do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T14), no esqueleto do CheckinCliente do Fôlego: um
@@ -53,7 +58,6 @@ type Lido = {
   anterior: { acima: boolean; passouMal: boolean } | null;
 };
 
-const NUMERO: Record<Passo, number> = { dias: 1, vontade: 2, confianca: 3, phq: 4, seguranca: 5, corpo: 5, passou_mal: 5, devolutiva: 6 };
 const PULAVEIS: Passo[] = ["dias", "vontade", "confianca", "phq"];
 const ZERO_A_SETE = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -71,6 +75,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const [passouMal, setPassouMal] = useState<PassouMal | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [psicologos, setPsicologos] = useState(false);
+  const [psiquiatras, setPsiquiatras] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -130,6 +135,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     setSalvando(false);
     if (!resposta?.ok) return;
     trackPrumo("prumo_checkin_concluido");
+    void marcarPassoDaSemanaNaUrl(4);
     setPasso("devolutiva");
   }
 
@@ -140,22 +146,26 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
       </button>
     </div>
   );
-  const progresso = (
-    <div className="familia-titulo">
-      <ProgressBar atual={NUMERO[passo]} total={6} rotulo={TEXTOS_CHECKIN.passo(NUMERO[passo])} />
-      <p className="label-small-medium familia-texto-suave">{TEXTOS_CHECKIN.passo(NUMERO[passo])}</p>
-    </div>
-  );
-  const escolhas = <V extends string | number>(opcoes: ReadonlyArray<{ id: V; rotulo: string }>, valor: V | null, aoEscolher: (id: V) => void, rotulo: string) => (
-    <div className="familia-chips escala-chips" role="radiogroup" aria-label={rotulo}>
-      {opcoes.map((opcao) => (
-        <Button key={String(opcao.id)} tamanho="small" redondo variante={valor === opcao.id ? "primary" : "secondary"} aria-pressed={valor === opcao.id} onClick={() => aoEscolher(opcao.id)}>
-          {opcao.rotulo}
-        </Button>
-      ))}
-    </div>
+  const progresso = <ProgressoPasso atual={indice + 1} total={ordem.length} />;
+  const escolhas = <V extends string | number>(opcoes: ReadonlyArray<{ id: V; rotulo: string }>, valor: V | null, aoEscolher: (id: V) => void, rotulo: string, direcao?: string) => (
+    <>
+      <div className="familia-chips escala-chips" role="radiogroup" aria-label={rotulo}>
+        {opcoes.map((opcao) => (
+          <Button key={String(opcao.id)} tamanho="small" redondo variante={valor === opcao.id ? "primary" : "secondary"} aria-pressed={valor === opcao.id} onClick={() => aoEscolher(opcao.id)}>
+            {opcao.rotulo}
+          </Button>
+        ))}
+      </div>
+      {direcao && <p className="label-x-small familia-texto-suave">{direcao}</p>}
+    </>
   );
   const dias = ZERO_A_SETE.map((n) => ({ id: n, rotulo: String(n) }));
+  // Habilita o carrossel da especialidade e rola até ele (links "médico" e "psicólogo" do texto, e os botões).
+  const abrirProfissionais = (especialidade: Especialidade) => {
+    if (especialidade === "psicologo") setPsicologos(true);
+    else setPsiquiatras(true);
+    rolarAoCarrossel(idProfissionaisPrumo(especialidade));
+  };
 
   // ===== Devolutiva =====
   if (passo === "devolutiva" && seguranca) {
@@ -176,11 +186,13 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
         {progresso}
         {frases.map((frase) => (
           <div key={frase.sinal} className={frase.sinal === "autolesao" ? "familia-cartao familia-cartao-alerta" : "familia-cartao"}>
-            <p className="text-large">{frase.texto}</p>
+            <p className="text-large">
+              <TextoComLinks texto={frase.texto} aoAbrir={abrirProfissionais} />
+            </p>
             {frase.sinal === "autolesao" && (
               <div className="familia-acoes">
                 <ActionButton label={TEXTOS_PAINEL_PRUMO.ligar188} icon="phone" href="tel:188" />
-                <Button variante="secondary" tamanho="small" onClick={() => setPsicologos(true)}>
+                <Button variante="secondary" tamanho="small" onClick={() => abrirProfissionais("psicologo")}>
                   {TEXTOS_PAINEL_PRUMO.verPsicologo}
                 </Button>
               </div>
@@ -205,7 +217,10 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
           </div>
         ))}
         {(psicologos || frases.some((frase) => frase.sinal === "acima" && frase.duasSemanas)) && (
-          <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id="prumo-profissionais-checkin" origem="prumo-checkin" />
+          <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-checkin" />
+        )}
+        {psiquiatras && (
+          <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psiquiatra"]} id={idProfissionaisPrumo("psiquiatra")} origem="prumo-checkin" />
         )}
         <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
           {T.voltarAoPainel}
@@ -254,11 +269,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   } else if (passo === "vontade") {
     titulo = T.vontade;
     respondida = vontade !== null;
-    corpoDoPasso = escolhas(OPCOES_VONTADE, vontade, setVontade, titulo);
+    corpoDoPasso = escolhas(OPCOES_VONTADE, vontade, setVontade, titulo, DIRECAO_VONTADE_CHECKIN);
   } else if (passo === "confianca") {
     titulo = lido.combinado ? T.confiancaCombinado : T.confiancaMeta;
     respondida = confianca !== null;
-    corpoDoPasso = escolhas(OPCOES_CONFIANCA, confianca, setConfianca, titulo);
+    corpoDoPasso = escolhas(OPCOES_CONFIANCA, confianca, setConfianca, titulo, DIRECAO_CONFIANCA);
   } else if (passo === "phq") {
     titulo = TEXTOS_CHECKIN.phqTitulo;
     respondida = phq.every((valor) => valor !== null);

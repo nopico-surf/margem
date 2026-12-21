@@ -34,6 +34,12 @@ import { LoginSocial } from "@/components/familia/LoginSocial";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { BlocoComImagem } from "@/components/familia/BlocoComImagem";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
+import { MapaEmDegraus } from "@/components/prumo/MapaEmDegraus";
+import { CarrosselAvisos } from "@/components/prumo/CarrosselAvisos";
+import { ItemPrumo } from "@/components/prumo/ItemPrumo";
+import { LinkProfissional } from "@/components/prumo/LinkProfissional";
+import { Badge } from "@/components/ui/Badge";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { DiasDaMetaGaleria, EscalaNotaGaleria } from "./EscalaGaleria";
 import { MenuSairGaleria } from "./MenuSairGaleria";
@@ -603,6 +609,60 @@ export default async function GaleriaDeComponentes() {
           <ProgressBar atual={8} total={10} rotulo="Nota 8 de 10" neutra />
           <DiasDaMeta dias={["seg", "ter", "qui", "sab"]} diasFeitos={["2026-11-09"]} semanaInicio="2026-11-09" hoje="2026-11-11" />
           <DiasDaMetaGaleria />
+        </div>
+        <p className="text-small-regular galeria-nota">
+          Mapa do uso em degraus (resultado do Prumo), sem Figma, autorizado em 21/12/2026: três degraus ligados por seta, com um degrau sem chips (não aparece) e o mapa com um degrau só.
+        </p>
+        <div className="galeria-palco familia-galeria">
+          <MapaEmDegraus
+            rotulo="Exemplo do mapa do uso"
+            degraus={[
+              { titulo: "O que costuma vir antes", itens: ["Com estresse ou ansiedade", "No fim do dia ou quando sobra tempo"] },
+              { titulo: "O que o uso resolve na hora", itens: ["Relaxar ou desligar a cabeça"] },
+              { titulo: "Sem chips: não aparece", itens: [] },
+              { titulo: "O que ele tem cobrado", itens: ["Saúde ou sono", "Dinheiro", "Relações com quem eu gosto"] },
+            ]}
+          />
+          <MapaEmDegraus rotulo="Exemplo com um degrau" degraus={[{ titulo: "O que o uso resolve na hora", itens: ["Conseguir dormir"] }]} />
+        </div>
+        <p className="text-small-regular galeria-nota">
+          Padronização do Prumo, autorizada em 21/12/2026. Badge ganha a cor warning (amarelo, "Não iniciado"). ProgressoPasso é o formato único do progresso por passos: texto em cima e barra embaixo
+          (padrão "Passo n de N", com contexto, com texto próprio e com barra em fração). CarrosselAvisos põe os avisos lado a lado num trilho que arrasta (com um aviso só, largura toda).
+          LinkProfissional é a menção a médico ou psicólogo que abre o carrossel de parceiros.
+        </p>
+        <div className="galeria-palco familia-galeria">
+          <div className="familia-acoes">
+            <Badge color="primary">Primary</Badge>
+            <Badge color="secondary">Secondary</Badge>
+            <Badge color="warning">Não iniciado</Badge>
+          </div>
+          <ProgressoPasso atual={2} total={5} />
+          <ProgressoPasso atual={2} total={5} contexto="Semana 1" />
+          <ProgressoPasso atual={3} total={8} valor={2.5} texto="Semana 3 de 8" />
+          <ProgressoPasso atual={0} total={5} />
+          <ItemPrumo numero={1} titulo="Ler o módulo (8 min)" naoIniciado href="/ui" />
+          <ItemPrumo numero={2} titulo="Fazer o exercício da semana (5 min)" feito apoio="Feito. Dá para rever." href="/ui" />
+          <CarrosselAvisos>
+            <div className="familia-cartao familia-cartao-alerta">
+              <h2 className="header-medium">Se estiver difícil agora</h2>
+              <p className="text-large">Ligue 188 para conversar, a qualquer hora e de graça.</p>
+            </div>
+            <div className="familia-cartao familia-cartao-alerta">
+              <p className="text-large">Com álcool ou calmantes, parar de uma vez pode ser perigoso.</p>
+            </div>
+            <div className="familia-cartao">
+              <h2 className="header-medium">Sua sessão está pendente</h2>
+            </div>
+          </CarrosselAvisos>
+          <CarrosselAvisos>
+            <div className="familia-cartao familia-cartao-alerta">
+              <p className="text-large">Um aviso só ocupa a largura toda.</p>
+            </div>
+          </CarrosselAvisos>
+          <p className="text-large">
+            Fale antes com um <LinkProfissional especialidade="psiquiatra">médico</LinkProfissional> ou com um{" "}
+            <LinkProfissional especialidade="psicologo">psicólogo parceiro</LinkProfissional>.
+          </p>
         </div>
       </section>
 

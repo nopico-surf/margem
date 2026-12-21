@@ -16,7 +16,7 @@ registerHooks({
   },
 });
 
-const { cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
+const { semanasDoPrograma, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
 const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "sessao", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
@@ -189,4 +189,53 @@ test("textos do painel exatamente como na fila, sem travessão", () => {
     assert.ok(!texto.includes("—"), texto);
     assert.ok(!/atrasad/i.test(texto), texto);
   }
+});
+
+// Redesenho do painel, etapa 1: as 8 semanas, o estado de cada uma e os passos.
+const PUBLICADOS = { 1: true, 2: true, 3: false };
+
+test("semanasDoPrograma: sem nada concluído, a 1 é a atual e as outras ainda não têm data", () => {
+  const semanas = semanasDoPrograma(PUBLICADOS, {}, {}, false);
+  assert.equal(semanas.length, 8);
+  assert.equal(semanas[0].estado, "atual");
+  assert.equal(semanas[0].abre, true);
+  assert.equal(semanas[1].estado, "futura");
+  assert.equal(semanas[1].data, null);
+  assert.equal(semanas[1].abre, false);
+});
+
+test("semanasDoPrograma: concluída reabre, a seguinte chega 7 dias depois e a 3 tem a data certa", () => {
+  const concluido = new Date("2026-12-01T12:00:00Z").toISOString();
+  const agora = new Date(concluido).getTime() + 8 * DIA;
+  const semanas = semanasDoPrograma(PUBLICADOS, { 1: concluido }, {}, false, agora);
+  assert.equal(semanas[0].estado, "concluida");
+  assert.equal(semanas[0].abre, true);
+  assert.deepEqual(semanas[0].passosFeitos, [1]);
+  assert.equal(semanas[1].estado, "atual");
+  assert.equal(semanas[2].estado, "futura");
+  assert.equal(semanas[2].data, new Date(new Date(concluido).getTime() + 14 * DIA).toISOString());
+  assert.equal(semanas[2].abre, false);
+});
+
+test("semanasDoPrograma: testador abre as 8 e marca como rascunho só as não publicadas", () => {
+  const semanas = semanasDoPrograma(PUBLICADOS, {}, {}, true);
+  assert.ok(semanas.every((semana) => semana.abre));
+  assert.deepEqual(semanas.map((semana) => semana.rascunho), [false, false, true, true, true, true, true, true]);
+  assert.equal(semanas[0].estado, "atual");
+  assert.equal(semanas[4].estado, "disponivel");
+});
+
+test("semanasDoPrograma: passos feitos vêm do banco, em ordem, sem repetir nem sair de 1 a 4", () => {
+  const semanas = semanasDoPrograma(PUBLICADOS, {}, { 1: [3, 2, 2, 9] }, false);
+  assert.deepEqual(semanas[0].passosFeitos, [2, 3]);
+});
+
+test("proximoPasso: o primeiro que falta, ou null com os 4 feitos", () => {
+  assert.equal(proximoPasso([]), 1);
+  assert.equal(proximoPasso([1, 3]), 2);
+  assert.equal(proximoPasso([1, 2, 3, 4]), null);
+});
+
+test("diaEMes: dd/mm no horário de Brasília", () => {
+  assert.equal(diaEMes("2027-01-04T12:00:00Z"), "04/01");
 });

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ModoDiscreto } from "@/components/familia/ModoDiscreto";
+import { BarraAbasPrumo } from "@/components/prumo/BarraAbasPrumo";
 import { COOKIE_TESTE_PRUMO, programaPrumoFechado } from "@/lib/prumo/config";
 
 // Programa logado do Prumo (fila P3). O cabeçalho e a classe .familia vêm de app/prumo/layout.tsx.
@@ -12,6 +13,7 @@ export default function ProgramaPrumoLayout({ children }: { children: React.Reac
       <Suspense>
         <SoComProgramaAberto>{children}</SoComProgramaAberto>
       </Suspense>
+      <BarraAbasPrumo />
     </>
   );
 }

@@ -1,0 +1,80 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { guardarVolta } from "@/lib/prumo/conta-cliente";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { semanasDoPrograma, type Concluidos, type PassosFeitos, type SemanaDoPrograma } from "@/lib/prumo/painel";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+
+// Leitura das semanas do programa para as telas Programa, Semana e Passo (redesenho do painel, etapa 1). Mesma
+// porta do painel (/api/prumo/programa/painel): sem login vai para o login, sem perfil para a primeira entrada,
+// sem acesso para o resultado ou a LP. `publicados` vem do servidor (content/prumo), o resto, da conta.
+
+export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos };
+
+// Quando a leitura falha ou não responde, a tela mostra este texto (o mesmo de ContaPrumo) no lugar do esqueleto.
+export const ERRO_DO_PROGRAMA = "Não foi possível abrir o login agora. Tente novamente.";
+export const PRAZO_DA_LEITURA_MS = 20_000;
+
+export function useDadosDoPrograma(publicados: Record<number, boolean>) {
+  const router = useRouter();
+  const [dados, setDados] = useState<DadosDoPrograma | null>(null);
+  const [falhou, setFalhou] = useState(false);
+
+  useEffect(() => {
+    let ativo = true;
+    const prazo = setTimeout(() => {
+      if (ativo) setFalhou(true);
+    }, PRAZO_DA_LEITURA_MS);
+    (async () => {
+      try {
+        const paraOLogin = () => {
+          guardarVolta(window.location.pathname);
+          router.replace("/prumo/conta");
+        };
+        const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+        if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
+        const resposta = await chamarApi("/api/prumo/programa/painel");
+        if (!ativo) return;
+        if (!resposta || resposta.status === 401) return paraOLogin();
+        if (resposta.status === 403) {
+          const { error } = ((await resposta.json().catch(() => null)) ?? {}) as { error?: string };
+          if (!ativo) return;
+          if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
+          return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
+        }
+        if (!resposta.ok) return setFalhou(true);
+        const lidos = (await resposta.json()) as Partial<DadosDoPrograma>;
+        if (!ativo) return;
+        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, passos: lidos.passos ?? {} });
+      } catch {
+        if (ativo) setFalhou(true);
+      }
+    })();
+    return () => {
+      ativo = false;
+      clearTimeout(prazo);
+    };
+    // Só na abertura: o router não muda o que a leitura faz.
+  }, []);
+
+  const semanas: SemanaDoPrograma[] | null = dados ? semanasDoPrograma(publicados, dados.concluidos, dados.passos, dados.testador) : null;
+  return { dados, setDados, semanas, falhou: falhou && !dados };
+}
+
+// Marca ou desmarca um passo da semana na conta. Devolve se gravou.
+export async function gravarPasso(modulo: number, passo: number, feito: boolean) {
+  const resposta = await chamarApi("/api/prumo/programa/passos", { method: "POST", body: JSON.stringify({ modulo, passo, feito }) });
+  return resposta?.ok === true;
+}
+
+// Diário e check-in abrem pelo passo da semana com ?semana=N no endereço. Ao concluir a ação, a tela marca o
+// passo na conta. Sem ?semana (aberto por outro caminho), não marca nada. Falhar ao marcar não atrapalha a tela.
+export async function marcarPassoDaSemanaNaUrl(passo: number) {
+  const semana = Number(new URLSearchParams(window.location.search).get("semana"));
+  if (!Number.isInteger(semana) || semana < 1) return;
+  await gravarPasso(semana, passo, true).catch(() => false);
+}

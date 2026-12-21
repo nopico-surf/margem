@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { ActionRow } from "@/components/conversa/ActionRow";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { IconeDeAcao } from "@/components/icons";
-import { GlifoArrowBack, GlifoCheckCircle } from "@/components/icons/glifos";
+import { GlifoCheckCircle, GlifoWhatsapp } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { diaMes } from "@/lib/familia/escala";
 import { MAXIMO_NOME, MAXIMO_NOMES, MENSAGENS_DA_REDE } from "@/lib/familia/rede";
@@ -42,7 +43,9 @@ export function RedePrumoTela() {
   const [familias, setFamilias] = useState<Familia[] | null>(null);
   const [rede, setRede] = useState<RedePrumo | null>(null);
   const [nomes, setNomes] = useState<string[]>(["", ""]);
-  const [copiada, setCopiada] = useState<number | null>(null);
+  const [base, setBase] = useState(0);
+  const [texto, setTexto] = useState(MENSAGENS_DA_REDE[0]);
+  const [copiada, setCopiada] = useState(false);
   // "Mandar outra": mostra de novo o "Contar que mandei" depois de já ter contado uma.
   const [mandarOutra, setMandarOutra] = useState(false);
   const [ver, setVer] = useState(false);
@@ -70,13 +73,7 @@ export function RedePrumoTela() {
 
   if (!familias) return <EsqueletoFamilia />;
 
-  const topo = (
-    <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label={T.voltar} onClick={() => router.push(VOLTA)}>
-        <GlifoArrowBack size={24} />
-      </button>
-    </div>
-  );
+  const topo = <VoltarPrumo href={VOLTA} rotulo={T.voltar} />;
 
   const rodape = (
     <Button variante="transparent" tamanho="medium" larguraTotal href={VOLTA}>
@@ -92,13 +89,20 @@ export function RedePrumoTela() {
     setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
     if (passo.tipo === "mensagem") {
       setMandarOutra(false);
-      setCopiada(null);
+      setCopiada(false);
     }
   }
 
-  function copiar(indice: number) {
-    void navigator.clipboard?.writeText(MENSAGENS_DA_REDE[indice]).catch(() => {});
-    setCopiada(indice);
+  function copiar() {
+    void navigator.clipboard?.writeText(texto).catch(() => {});
+    setCopiada(true);
+  }
+
+  function outraMensagem() {
+    const proxima = (base + 1) % MENSAGENS_DA_REDE.length;
+    setBase(proxima);
+    setTexto(MENSAGENS_DA_REDE[proxima]);
+    setCopiada(false);
   }
 
   const ultimaMensagem = rede?.mensagens.at(-1);
@@ -186,16 +190,21 @@ export function RedePrumoTela() {
       ))}
 
       <h3 className="header-small">{T.mensagensTitulo}</h3>
-      {MENSAGENS_DA_REDE.map((mensagem, indice) => (
-        <div key={indice} className="familia-cartao">
-          <p className="text-large">{mensagem}</p>
-          <div className="familia-exercicio-acoes">
-            <Button variante={copiada === indice ? "primary" : "secondary"} tamanho="small" onClick={() => copiar(indice)}>
-              {T.copiar}
-            </Button>
-          </div>
+      <div className="familia-cartao">
+        <textarea className="apoio-mensagem text-large" aria-label={T.mensagensTitulo} value={texto} maxLength={280} onChange={(evento) => { setTexto(evento.target.value); setCopiada(false); }} />
+        <div className="apoio-linha">
+          <Button variante="secondary" tamanho="small" onClick={copiar}>
+            {copiada ? T.copiado : T.copiar}
+          </Button>
+          <Button variante="secondary" tamanho="small" redondo href={`https://wa.me/?text=${encodeURIComponent(texto)}`} alvoExterno>
+            <GlifoWhatsapp size={20} />
+            {T.mandarWhatsapp}
+          </Button>
+          <Button variante="transparent" tamanho="small" onClick={outraMensagem}>
+            {T.outraMensagem}
+          </Button>
         </div>
-      ))}
+      </div>
       {ultimaMensagem && !mandarOutra ? (
         <div className="familia-cartao">
           <Concluido quando={ultimaMensagem.quando} />
@@ -216,7 +225,7 @@ export function RedePrumoTela() {
           </div>
         </div>
       ) : (
-        <Button tamanho="medium" larguraTotal carregando={salvando === "mensagem"} onClick={() => void contar({ tipo: "mensagem", mensagem: copiada })}>
+        <Button variante="secondary" tamanho="medium" larguraTotal carregando={salvando === "mensagem"} onClick={() => void contar({ tipo: "mensagem", mensagem: copiada ? base : null })}>
           {T.contarMandei}
         </Button>
       )}

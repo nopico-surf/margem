@@ -56,6 +56,7 @@ export function tipoDeQuantidade(familiaPrincipal: Familia | null | undefined): 
 }
 
 // Passo 3: o número é o que vai para prumo_diario.vontade (0 a 3).
+export const DIRECAO_VONTADE = "Da mais fraca para a mais forte";
 export const VONTADES: Opcao<"0" | "1" | "2" | "3">[] = [
   { valor: "0", rotulo: "Fraca" },
   { valor: "1", rotulo: "Média" },

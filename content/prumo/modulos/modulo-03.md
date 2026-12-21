@@ -200,13 +200,6 @@ Marque as opções que fazem sentido e salve. O plano abre com um toque no paine
 Na próxima vontade, abra o plano, espere 15 minutos e responda se passou. Marque aqui quando tiver testado uma vez.
 :::
 
-## O que você pode fazer nesta semana
-
-- Montar e salvar o plano para a vontade.
-- Mandar uma mensagem para as duas pessoas do plano, avisando que podem receber um "oi".
-- Testar a espera de 15 minutos pelo menos uma vez.
-- No fim do plano, responder se a vontade passou.
-
 ## Onde buscar ajuda
 
 - **CAPS AD** e **UBS:** atendimento do SUS, sem custo, também para quando a vontade aperta muito.

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo da leitura do módulo do Prumo (descartável)</title>
+<style>
+  /* Protótipo só para criticar estrutura. Cores e medidas cruas valem só aqui; na implementação entram os tokens. */
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#e9ece9;color:#171b18;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  .nota{max-width:320px;font-size:14px;line-height:1.5}
+  .nota h2{font-size:16px;margin-bottom:8px}
+  .nota h3{font-size:14px;margin:14px 0 4px}
+  .nota li{margin-left:18px;margin-bottom:5px}
+  .nota label,.nota .linha{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:600}
+  .nota button{font:inherit;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid #b9c4bc;background:#fff;cursor:pointer;margin:2px 4px 2px 0}
+  .nota button.on{background:#055c40;color:#fff;border-color:#055c40}
+  .tel{width:390px;height:780px;background:#fff;border-radius:28px;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .tel.desk{width:940px;border-radius:16px}
+  /* cabeçalho */
+  .cab{padding:14px 12px 10px;border-bottom:1px solid #dbe2dc;display:flex;align-items:center;gap:6px}
+  .cab .vlt{width:44px;height:44px;border-radius:12px;background:none;color:#055c40;font-size:30px;line-height:1;display:grid;place-items:center;flex:none}
+  .cab .meio{flex:1;text-align:center;font-size:14px;font-weight:600;color:#4b554e}
+  .cab .idx{height:44px;padding:0 12px;border-radius:12px;background:#eef3ef;color:#055c40;font-weight:700;font-size:14px;flex:none;display:flex;gap:6px;align-items:center}
+  .seg{display:flex;gap:4px;padding:10px 20px 0}
+  .seg i{flex:1;height:6px;border-radius:6px;background:#e3e8e4}
+  .seg i.on{background:#055c40}
+  .seg i.atual{background:#055c40;outline:2px solid #bcd9cb;outline-offset:1px}
+  /* corpo */
+  .corpo{flex:1;overflow:auto;padding:20px 20px 24px}
+  .col{max-width:65ch;margin:0 auto}
+  .corpo h1{font-family:Urbanist,Inter,sans-serif;font-size:26px;line-height:1.2;margin:0 0 16px}
+  .corpo p,.corpo li{font-size:18px;line-height:1.5;text-align:left;hyphens:none}
+  .corpo p+p{margin-top:14px}
+  .corpo ul,.corpo ol{padding-left:22px;margin-top:14px}
+  .corpo li{margin-bottom:10px}
+  .dest{background:#e3f1e8;border-left:5px solid #055c40;border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:19px;line-height:1.45;font-weight:600;color:#043d2b}
+  .rot{display:block;font-size:14px;font-weight:700;color:#4b554e;margin:18px 0 6px}
+  .corpo .peq{font-size:14px;color:#4b554e}
+  .corpo .pequeno-t{font-size:14px;line-height:1.4;color:#4b554e}
+  textarea{width:100%;border:1px solid #b9c4bc;border-radius:12px;padding:12px;font:inherit;font-size:18px;line-height:1.45;min-height:120px;resize:vertical}
+  textarea:focus{outline:2px solid #055c40;outline-offset:1px}
+  .salvo{display:inline-block;font-size:13px;font-weight:600;color:#055c40;margin-top:6px;min-height:18px}
+  .chk{display:flex;gap:10px;align-items:center;font-size:18px;margin-top:16px}
+  .chk input{width:22px;height:22px}
+  /* botões: Continuar é o único primário e nunca passa do medium */
+  button{font:inherit;cursor:pointer;border:0}
+  .btn{height:48px;padding:0 20px;border-radius:12px;font-weight:700;font-size:15px}
+  .btn.prim{background:#055c40;color:#fff}
+  .btn.sec{background:#eef3ef;color:#055c40}
+  .btn.peq{height:40px;font-size:14px;padding:0 14px}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .link{background:none;color:#055c40;font-weight:700;font-size:15px;text-decoration:underline;padding:10px 0}
+  .rod{padding:12px 20px 16px;border-top:1px solid #dbe2dc;display:flex;gap:10px;background:#fff}
+  .rod .btn{flex:1}
+  .tel.desk .rod{justify-content:center}
+  .tel.desk .rod .btn{flex:none;min-width:200px}
+  /* cartão do parceiro */
+  .parc{border:1px solid #dbe2dc;border-radius:16px;padding:16px;margin-top:22px;background:#f6f8f6}
+  .parc .tag{font-size:12px;font-weight:700;color:#4b554e}
+  .parc p{font-size:16px;margin:4px 0 12px}
+  /* sheet de passos */
+  .veu{position:absolute;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:5}
+  .veu.on{display:flex}
+  .sheet{background:#fff;width:100%;max-width:520px;max-height:85%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 20px 20px}
+  .tel.desk .veu{align-items:center}
+  .tel.desk .sheet{border-radius:20px}
+  .sheet h2{font-family:Urbanist,Inter,sans-serif;font-size:20px;margin-bottom:10px}
+  .it{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #dbe2dc;border-radius:14px;margin-bottom:8px;width:100%;text-align:left;background:#fff;font-size:15px;font-weight:600}
+  .it .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#eef3ef;color:#055c40;flex:none}
+  .it.feito .n{background:#055c40;color:#fff}
+  .it.atual{border:2px solid #055c40}
+  .it small{display:block;font-size:12px;font-weight:500;color:#4b554e}
+  .central{flex:1;overflow:auto;padding:28px 20px}
+  .central h1{font-family:Urbanist,Inter,sans-serif;font-size:28px;line-height:1.2;margin-bottom:14px}
+  .central p{font-size:18px;line-height:1.5}
+  .central .btn{margin-top:14px;width:100%}
+  .central .col{display:flex;flex-direction:column}
+  .escondido{display:none}
+  /* destaque dos textos provisórios */
+  body.prov [data-prov]{outline:2px dashed #d97706;outline-offset:2px;background-image:linear-gradient(#fff3c4,#fff3c4);background-blend-mode:multiply}
+</style>
+</head>
+<body>
+
+<div class="nota">
+  <h2>Leitura do módulo do Prumo</h2>
+  <p>Protótipo descartável para aprovar o desenho da tela de leitura. O texto dos passos é o dos módulos 1 e 3, partido em passos. Nada foi acrescentado ao conteúdo, só os itens marcados como PROVISÓRIO.</p>
+  <div class="linha">Módulo:
+    <span><button id="m1">1 · O uso resolve e cobra</button><button id="m3" class="on">3 · Quando a vontade aperta</button></span>
+  </div>
+  <div class="linha">Tela:
+    <span><button id="vCel" class="on">Celular</button><button id="vDesk">Desktop</button></span>
+  </div>
+  <div class="linha">Simular:
+    <span><button id="reabrir">Fechar e reabrir o módulo</button><button id="zerar">Zerar progresso</button></span>
+  </div>
+  <label><input type="checkbox" id="provChk"> Destacar o que é PROVISÓRIO na tela</label>
+
+  <h3>Decisões de desenho</h3>
+  <ul>
+    <li>Um tema por passo, até cerca de 120 palavras, corpo 18px, entrelinha 1,5, linha de até 65 caracteres, sem justificar.</li>
+    <li>A ideia principal vai numa caixa de destaque, no começo. Ela é uma frase do próprio texto do módulo.</li>
+    <li>Barra de posição em segmentos, sem porcentagem. O botão Passos abre a lista para pular.</li>
+    <li>Rodapé fixo: Anterior (secundário) e Continuar (primário, tamanho médio, igual nos dois lados).</li>
+    <li>Exercício é um passo próprio: campo opcional, rascunho com "Salvo" ao digitar, "Pular este passo".</li>
+    <li>Parceiros só no cartão opcional depois do resumo, nunca no meio da leitura.</li>
+    <li>Blocos condicionais por substância e meta ("se familia=...") ficam de fora do protótipo. Entrariam como passos extras ou dentro do passo do tema.</li>
+  </ul>
+
+  <h3>PROVISÓRIO (texto novo, não aprovado)</h3>
+  <ul>
+    <li>Rótulos: "Passos", "Anterior", "Continuar", "Concluir semana", "Pular este passo", "Salvo", "Recomeçar do início".</li>
+    <li>Os resumos de 4 e 5 itens ("Para levar desta semana").</li>
+    <li>Rótulos dos campos e a caixa "Já testei uma vez".</li>
+    <li>Textos da tela de entrada ao reabrir e da tela de semana concluída ("o que vem agora").</li>
+    <li>Datas de liberação (28 dez e 04 jan, tiradas do protótipo do painel).</li>
+    <li>Título e texto do cartão do parceiro, e o rótulo "Opcional".</li>
+    <li>Títulos dos passos que juntam ou renomeiam blocos do módulo.</li>
+  </ul>
+</div>
+
+<div class="tel" id="tel">
+  <div class="cab">
+    <button class="vlt" id="bVoltar" aria-label="Voltar ao programa">‹</button>
+    <div class="meio" id="meio" data-prov></div>
+    <button class="idx" id="bIdx" aria-label="Abrir a lista de passos" data-prov>☰ Passos</button>
+  </div>
+  <div class="seg" id="seg" aria-hidden="true"></div>
+  <div class="corpo" id="corpo"></div>
+  <div class="rod" id="rod">
+    <button class="btn sec" id="bAnt" data-prov>Anterior</button>
+    <button class="btn prim" id="bCont" data-prov>Continuar</button>
+  </div>
+  <div class="veu" id="veu"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+const b=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+
+const MODS={
+ 1:{sem:1,titulo:"O que o uso resolve, e o que ele cobra",
+    regua:"Olhar para o próprio uso pode trazer vergonha ou vontade de fechar a página. É comum, e costuma passar. Nesta semana, o pedido é olhar, não mudar.",
+    prox:{n:2,data:"28 dez"},
+    parceiro:"Os psicólogos e psiquiatras parceiros da Margem podem acompanhar você nesta semana, se você quiser.",
+    steps:[
+     {t:"Antes de tudo",tipo:"texto",dest:"Aqui ninguém decide por você.",
+      p:["O Prumo é um espaço para olhar o próprio uso sem julgamento, no seu tempo.","O programa não substitui um atendimento e não promete resultado. Ele traz ferramentas, uma semana por vez, e mostra onde tem gente para ajudar."]},
+     {t:"O que o uso resolve",tipo:"texto",dest:"Esse alívio é real.",
+      p:["Quase tudo o que a gente repete resolve alguma coisa. Relaxar, dormir, esquecer, ficar à vontade com as pessoas, aguentar o ritmo, ter esperança de virar o jogo.","Reconhecer isso não é concordar com o uso: é descobrir do que você precisa, para buscar outros jeitos de conseguir."]},
+     {t:"O que ele tem cobrado",tipo:"texto",dest:"Quem sabe o que o uso cobra é quem vive.",
+      p:["Responda com calma, só para você:"],
+      l:["O que ficaria melhor na sua vida se o uso pesasse menos?","O que você quer proteger: uma pessoa, a saúde, o dinheiro, o trabalho, a paz?","Se nada mudar, como você se imagina daqui a um ano?"],
+      p2:["Guarde essas respostas. Nos dias difíceis, são elas que lembram por que você começou."]},
+     {t:"A sua meta",tipo:"texto",dest:"Toda meta vale, e dá para mudar depois.",
+      p:["O que você quer, por agora?"],
+      escolha:["Entender melhor o meu uso, sem decidir nada ainda","Seguir como está, mas com menos risco","Diminuir","Parar ou dar um tempo"]},
+     {t:"Se escorregar",tipo:"texto",dest:"Escorregar é comum e não apaga o que você fez.",
+      p:["O que mais pesa costuma ser o pensamento que vem depois: \"já estraguei tudo, então tanto faz\". É ele que faz uma escorregada virar dias de uso.","Se acontecer:"],
+      lo:["Pare onde está. Não precisa terminar o que começou.","Saia do lugar, se der, e fale com alguém de confiança.","Não tome nenhuma decisão grande nas próximas horas.","No dia seguinte, olhe com calma o que veio antes. Isso é informação, não sentença."]},
+     {t:"Como está a sua vida",tipo:"exercicio",
+      instr:"Dê uma nota de 1 a 10 para 8 áreas da sua vida. Depois, crie uma meta pequena para a área que mais pede cuidado nesta semana.",
+      rot:"A área que mais pede cuidado e a meta pequena",chave:"m1ex"},
+     {t:"Para levar desta semana",tipo:"resumo",
+      itens:["O uso resolve alguma coisa, e esse alívio é real.","Quem sabe o que o uso cobra é quem vive.","Toda meta vale, e dá para mudar depois.","Escorregar é comum e não apaga o que você fez."]},
+     {t:"O que você pode fazer nesta semana",tipo:"fim",
+      l:["Responder às três perguntas sobre o que o uso cobra.","Dar as notas e escolher uma meta pequena.","Escolher a meta do programa.","Registrar os dias, quando der.","Ler os 4 passos do \"Se escorregar\"."]}
+    ]},
+ 3:{sem:3,titulo:"Quando a vontade aperta",
+    regua:"Nesta semana você pode reparar mais na vontade, e ela pode parecer até maior. Não é piora: é atenção. Cada vez que ela passa sem uso, você aprende um pouco mais sobre como ela funciona.",
+    prox:{n:4,data:"04 jan"},
+    parceiro:"Os psicólogos parceiros da Margem trabalham com estratégias para a vontade.",
+    steps:[
+     {t:"A vontade é uma onda",tipo:"texto",dest:"Sem uso, costuma passar em menos de uma hora, mesmo quando parece que não vai passar.",
+      p:["A vontade forte é uma resposta que o corpo aprendeu. Um lugar, uma pessoa, um horário ou um sentimento viram sinal, e o corpo responde pedindo o uso.","Ela sobe, chega no pico e desce.","E cada vez que ela passa sem uso, você ganha mais uma prova de que dá para atravessar."]},
+     {t:"O que ajuda na hora",tipo:"texto",dest:"Esperar 15 minutos antes de decidir. Depois, veja de novo como está.",
+      l:["**Mexer o corpo:** andar, subir uma escada, tomar um banho, respirar devagar.","**Falar com alguém.** Não precisa ser sobre o uso: um \"oi\" já muda o momento.","**Lembrar o que vem depois.** Pense no filme inteiro, não só no começo.","**Responder ao pensamento.** \"Eu mereço\" ou \"só hoje\" são frases da vontade, não decisões suas."]},
+     {t:"Surfar a onda",tipo:"texto",dest:"Você não precisa vencer a onda: só deixar que ela passe.",
+      p:["Em vez de brigar com a vontade ou ceder, dá para observar. Onde ela aparece no corpo? Está subindo, parada ou descendo?","Respire devagar e descreva para você o que sente, como quem olha uma onda da areia. Muita gente percebe que ela tem começo, meio e fim.","Algumas pessoas fazem disso uma pequena prece ou um momento de silêncio."]},
+     {t:"Quando a vontade vem num dia bom",tipo:"texto",dest:"Nem todo risco vem da tristeza.",
+      p:["Dinheiro inesperado, uma comemoração, uma notícia boa também puxam para o uso.","Deixe no plano o que fazer nesses dias: com quem comemorar, onde, e o que levar no lugar."]},
+     {t:"O seu plano para a vontade",tipo:"texto",dest:"O plano funciona melhor quando você escolhe antes, com calma, e não na hora.",
+      p:["Por isso ele já vem com opções para marcar:"],
+      l:["Quando a vontade costuma vir.","Até três coisas para fazer nos primeiros 15 minutos.","Até duas pessoas para chamar, com um botão para ligar ou mandar mensagem.","O seu motivo, com as suas palavras.","Uma frase para dizer a si nessa hora."]},
+     {t:"Testar a espera de 15 minutos",tipo:"exercicio",
+      instr:"Na próxima vontade, abra o plano, espere 15 minutos e responda se passou. Marque aqui quando tiver testado uma vez.",
+      rot:"O que você notou",chave:"m3ex",chk:"Já testei uma vez"},
+     {t:"Para levar desta semana",tipo:"resumo",
+      itens:["A vontade sobe, chega no pico e desce.","Esperar 15 minutos antes de decidir ajuda.","Dá para observar a onda em vez de brigar com ela.","Dias bons também puxam para o uso, e o plano pode prever esses dias.","O plano funciona melhor quando você escolhe antes."]},
+     {t:"O que você pode fazer nesta semana",tipo:"fim",
+      l:["Montar e salvar o plano para a vontade.","Mandar uma mensagem para as duas pessoas do plano, avisando que podem receber um \"oi\".","Testar a espera de 15 minutos pelo menos uma vez.","No fim do plano, responder se a vontade passou."]}
+    ]}
+};
+
+const $=s=>document.querySelector(s);
+const ST={}; // por módulo: {passo, max, tela, rasc, chk}
+let mod=3, desk=false, timer=null;
+const est=m=>ST[m]||(ST[m]={passo:0,max:0,tela:"leitura",rasc:{},chk:{}});
+const M=()=>MODS[mod];
+const S=()=>est(mod);
+
+function palavras(st){return [st.dest||"",...(st.p||[]),...(st.l||[]),...(st.lo||[]),...(st.p2||[]),...(st.escolha||[]),st.instr||"",...(st.itens||[])].join(" ").split(/\s+/).filter(Boolean).length;}
+
+function cabecalho(){
+  const s=S(),m=M(),n=m.steps.length;
+  $("#meio").textContent=s.tela=="leitura"?`Semana ${m.sem} · Passo ${s.passo+1} de ${n}`:`Semana ${m.sem}`;
+  $("#bIdx").style.visibility=s.tela=="leitura"?"visible":"hidden";
+  $("#seg").innerHTML=s.tela=="leitura"?m.steps.map((_,i)=>`<i class="${i<s.passo?"on":i==s.passo?"atual":""}"></i>`).join(""):"";
+  $("#rod").classList.toggle("escondido",s.tela!="leitura");
+}
+
+function corpoPasso(st){
+  let h=`<div class="col"><h1>${st.t}</h1>`;
+  if(st.tipo=="texto"){
+    h+=`<div class="dest">${b(st.dest)}</div>`;
+    (st.p||[]).forEach(x=>h+=`<p>${b(x)}</p>`);
+    if(st.escolha) h+=`<div style="margin-top:14px">${st.escolha.map((o,i)=>`<label class="chk"><input type="radio" name="meta"> ${o}</label>`).join("")}</div>`;
+    if(st.l) h+=`<ul>${st.l.map(x=>`<li>${b(x)}</li>`).join("")}</ul>`;
+    if(st.lo) h+=`<ol>${st.lo.map(x=>`<li>${b(x)}</li>`).join("")}</ol>`;
+    (st.p2||[]).forEach(x=>h+=`<p>${b(x)}</p>`);
+  }
+  if(st.tipo=="exercicio"){
+    const s=S();
+    h+=`<p>${st.instr}</p><label class="rot" for="campo" data-prov>${st.rot}</label>
+      <textarea id="campo" aria-describedby="salvo">${s.rasc[st.chave]||""}</textarea><span class="salvo" id="salvo" role="status" data-prov>${s.rasc[st.chave]?"Salvo":""}</span>`;
+    if(st.chk) h+=`<label class="chk" data-prov><input type="checkbox" id="chk" ${s.chk[st.chave]?"checked":""}> ${st.chk}</label>`;
+    h+=`<p class="peq" style="margin-top:18px">Este passo é opcional. Você pode seguir sem escrever nada.</p><button class="link" id="pular" data-prov>Pular este passo</button>`;
+  }
+  if(st.tipo=="resumo"){
+    h+=`<ul data-prov>${st.itens.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="parc"><span class="tag" data-prov>Opcional</span><p data-prov>${M().parceiro}</p><button class="btn sec peq" data-prov>Ver psicólogo parceiro</button></div>`;
+  }
+  if(st.tipo=="fim"){
+    h+=`<ul>${st.l.map(x=>`<li>${b(x)}</li>`).join("")}</ul>`;
+  }
+  return h+`</div>`;
+}
+
+function desenhar(){
+  const s=S(),m=M(),n=m.steps.length,c=$("#corpo");
+  cabecalho();
+  c.className="corpo";
+  if(s.tela=="leitura"){
+    const st=m.steps[s.passo];
+    c.innerHTML=corpoPasso(st);
+    $("#bAnt").disabled=s.passo==0;
+    const ult=s.passo==n-1;
+    $("#bCont").textContent=ult?"Concluir semana":"Continuar";
+    if(st.tipo=="exercicio"){
+      const campo=$("#campo");
+      campo.oninput=()=>{clearTimeout(timer);$("#salvo").textContent="";timer=setTimeout(()=>{s.rasc[st.chave]=campo.value;$("#salvo").textContent=campo.value?"Salvo":"";},500);};
+      if($("#chk"))$("#chk").onchange=e=>s.chk[st.chave]=e.target.checked;
+      $("#pular").onclick=()=>avancar();
+    }
+  } else if(s.tela=="entrada"){
+    c.className="central";
+    c.innerHTML=`<div class="col"><h1 data-prov>Você parou no passo ${s.passo+1} de ${n}</h1><p>${m.regua}</p>
+      <button class="btn prim" id="bRet" data-prov>Continuar do passo ${s.passo+1}</button>
+      <button class="btn sec" id="bRec" data-prov>Recomeçar do início</button></div>`;
+    $("#bRet").onclick=()=>{s.tela="leitura";desenhar();};
+    $("#bRec").onclick=()=>{s.passo=0;s.max=0;s.tela="leitura";desenhar();};
+  } else if(s.tela=="concluida"){
+    c.className="central";
+    c.innerHTML=`<div class="col"><h1 data-prov>Semana ${m.sem} concluída</h1>
+      <p data-prov>O que vem agora: a semana ${m.prox.n} chega em ${m.prox.data}. Até lá, o plano e o que você escreveu seguem com você, e dá para rever esta semana quando quiser.</p>
+      <button class="btn sec" disabled id="bProx" data-prov>Ver a semana ${m.prox.n}, libera em ${m.prox.data}</button>
+      <button class="btn prim" id="bPrg" data-prov>Voltar ao programa</button>
+      <button class="link" id="bRever" data-prov>Rever esta semana</button></div>`;
+    $("#bPrg").onclick=()=>{s.tela="programa";desenhar();};
+    $("#bRever").onclick=()=>{s.passo=0;s.tela="leitura";desenhar();};
+  } else if(s.tela=="programa"){
+    c.className="central";
+    c.innerHTML=`<div class="col"><h1>Programa</h1><p class="peq">Tela fora do escopo deste protótipo.</p><button class="btn prim" id="bLer">Voltar a ler a semana ${m.sem}</button></div>`;
+    $("#bLer").onclick=()=>{s.tela=s.passo>0||s.max>0?"entrada":"leitura";desenhar();};
+  }
+  c.scrollTop=0;
+  document.body.classList.contains("prov");
+}
+
+function avancar(){
+  const s=S(),n=M().steps.length;
+  if(s.passo==n-1){s.tela="concluida";}
+  else{s.passo++;s.max=Math.max(s.max,s.passo);}
+  desenhar();
+}
+function voltar(){const s=S(); if(s.passo>0){s.passo--;desenhar();}}
+
+function abrirIdx(){
+  const s=S(),m=M();
+  $("#sheet").innerHTML=`<h2>Passos da semana ${m.sem}</h2>`+m.steps.map((st,i)=>{
+    const f=i<s.max&&i!=s.passo;
+    return `<button class="it ${i==s.passo?"atual":f?"feito":""}" data-i="${i}"><span class="n">${f?"✓":i+1}</span><span>${st.t}<small>${i==s.passo?"Você está aqui":st.tipo=="exercicio"?"Exercício":st.tipo=="resumo"?"Resumo":""}</small></span></button>`;
+  }).join("")+`<button class="btn sec" id="fchIdx" style="width:100%;margin-top:6px" data-prov>Fechar a lista</button>`;
+  $("#veu").classList.add("on");
+  document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{s.passo=+b.dataset.i;s.max=Math.max(s.max,s.passo);$("#veu").classList.remove("on");desenhar();});
+  $("#fchIdx").onclick=()=>$("#veu").classList.remove("on");
+}
+
+$("#bCont").onclick=avancar;
+$("#bAnt").onclick=voltar;
+$("#bIdx").onclick=abrirIdx;
+$("#veu").onclick=e=>{if(e.target.id=="veu")$("#veu").classList.remove("on");};
+$("#bVoltar").onclick=()=>{const s=S();s.tela="programa";desenhar();};
+function trocarMod(n){mod=n;$("#m1").classList.toggle("on",n==1);$("#m3").classList.toggle("on",n==3);$("#veu").classList.remove("on");desenhar();}
+$("#m1").onclick=()=>trocarMod(1);$("#m3").onclick=()=>trocarMod(3);
+function vista(d){desk=d;$("#tel").classList.toggle("desk",d);$("#vCel").classList.toggle("on",!d);$("#vDesk").classList.toggle("on",d);}
+$("#vCel").onclick=()=>vista(false);$("#vDesk").onclick=()=>vista(true);
+$("#reabrir").onclick=()=>{const s=S();$("#veu").classList.remove("on");s.tela=(s.passo>0)?"entrada":"leitura";desenhar();};
+$("#zerar").onclick=()=>{delete ST[mod];desenhar();};
+$("#provChk").onchange=e=>document.body.classList.toggle("prov",e.target.checked);
+desenhar();
+</script>
+</body>
+</html>

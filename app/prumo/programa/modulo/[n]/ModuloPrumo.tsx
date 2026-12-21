@@ -1,14 +1,17 @@
 "use client";
 
-import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ExercicioSemana } from "@/components/familia/ExercicioSemana";
-import { GlifoCheckCircle } from "@/components/icons/glifos";
+import { GlifoCheckCircle, GlifoClose, GlifoMenu } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
+import { ItemPrumo } from "@/components/prumo/ItemPrumo";
+import { LinkProfissional, rolarAoCarrossel } from "@/components/prumo/LinkProfissional";
 import { dataLocal, diaMes, segundaDaSemana, type Dia } from "@/lib/familia/escala";
 import { itensDoExercicio, type EstadoExercicio } from "@/lib/familia/exercicio-cliente";
 import { condicoesBatem, opcoesDaEscolha, type BlocoMarkdown, type Contexto, type Trecho } from "@/lib/familia/markdown";
@@ -20,10 +23,12 @@ import type { ModuloPrumoDados } from "@/lib/prumo/conteudo";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { HREF_ACAO_PRUMO, hrefTreinoPrumo, ROTULO_ACAO_PRUMO, TEXTOS_MODULO_PRUMO as T } from "@/lib/prumo/modulo";
+import { montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
 import { diaDeMes, HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO, TOTAL_MODULOS_PRUMO, type Concluidos } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { gravarPasso } from "../../useDadosDoPrograma";
 
 // Tela do módulo do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T05): cópia enxuta do ModuloCliente do Fôlego,
 // sem apelido, sem oferta, sem áudio e vídeo. O ":::escolha id=meta" grava a meta no perfil e muda na hora os
@@ -41,10 +46,20 @@ type Dados = {
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
 };
 
-function Trechos({ trechos }: { trechos: Trecho[] }) {
+function Trechos({ trechos, aoAbrirProfissional }: { trechos: Trecho[]; aoAbrirProfissional: (especialidade: Especialidade) => void }) {
   return (
     <>
-      {trechos.map((trecho, indice) => (trecho.negrito ? <strong key={indice}>{trecho.texto}</strong> : <Fragment key={indice}>{trecho.texto}</Fragment>))}
+      {trechos.map((trecho, indice) => {
+        // [médico](#profissionais:psiquiatra): o link abre o carrossel ali mesmo, logo depois do texto.
+        if (trecho.profissional) {
+          return (
+            <LinkProfissional key={indice} especialidade={trecho.profissional} aoAbrir={aoAbrirProfissional}>
+              {trecho.texto}
+            </LinkProfissional>
+          );
+        }
+        return trecho.negrito ? <strong key={indice}>{trecho.texto}</strong> : <Fragment key={indice}>{trecho.texto}</Fragment>;
+      })}
     </>
   );
 }
@@ -59,9 +74,11 @@ type BlocosProps = {
   resumo?: ReactNode;
   // Carrossel de profissionais, no lugar de cada linha "@profissionais ..." (também dentro de ":::se").
   carrossel: (especialidades: Especialidade[], chave: string) => ReactNode;
+  // Link de médico ou psicólogo no texto.
+  aoAbrirProfissional: (especialidade: Especialidade) => void;
 };
 
-function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel }: BlocosProps) {
+function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel, aoAbrirProfissional }: BlocosProps) {
   const posicaoDoExercicio = exercicio ? blocos.findIndex((bloco) => bloco.tipo === "exercicio") : -1;
   // Separa o id de cada carrossel da página, também os de dentro de um ":::se".
   const prefixo = useId();
@@ -105,7 +122,7 @@ function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel }: 
         if (bloco.tipo === "paragrafo")
           return (
             <p key={indice} className="text-large">
-              <Trechos trechos={bloco.trechos} />
+              <Trechos trechos={bloco.trechos} aoAbrirProfissional={aoAbrirProfissional} />
             </p>
           );
         if (bloco.tipo === "lista") {
@@ -114,7 +131,7 @@ function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel }: 
             <Lista key={indice} className="familia-lista text-large">
               {bloco.itens.map((item, posicao) => (
                 <li key={posicao}>
-                  <Trechos trechos={item} />
+                  <Trechos trechos={item} aoAbrirProfissional={aoAbrirProfissional} />
                 </li>
               ))}
             </Lista>
@@ -124,7 +141,7 @@ function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel }: 
         if (bloco.tipo === "exercicio") return indice === posicaoDoExercicio ? <Fragment key={indice}>{exercicio}</Fragment> : null;
         if (bloco.tipo === "condicional") {
           if (!condicoesBatem(bloco.condicoes, contexto)) return null;
-          return <Blocos key={indice} blocos={bloco.blocos} contexto={contexto} onEscolher={onEscolher} carrossel={carrossel} />;
+          return <Blocos key={indice} blocos={bloco.blocos} contexto={contexto} onEscolher={onEscolher} carrossel={carrossel} aoAbrirProfissional={aoAbrirProfissional} />;
         }
         // Variação (formato antigo do Fôlego): o contrato do Prumo não usa.
         return null;
@@ -161,8 +178,53 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
   );
 }
 
+// Leitura em passos (redesenho aprovado em docs/prumo/prototipo-modulo.html). O passo atual vive no endereço
+// (?passo=3, contado de 1; ?passo=exercicio abre o passo do exercício) para a seta do header voltar um passo, e o
+// último passo lido fica no aparelho (localStorage, por módulo), sem API, para a pessoa voltar de onde parou.
+// "Passos" abre a lista para pular (?lista=1).
+
+const TEXTOS = {
+  contexto: (semana: number) => `Semana ${semana}`,
+  passos: "Passos",
+  fechar: "Fechar",
+  passosDaSemana: (semana: number) => `Passos da semana ${semana}`,
+  anterior: "Anterior",
+  continuar: "Continuar",
+  concluirSemana: "Concluir semana",
+  voltarAoInicio: "Voltar ao início do programa",
+};
+
+const chaveDoPasso = (modulo: number) => `prumo-modulo-${modulo}-passo`;
+
+function lerPassoGuardado(modulo: number) {
+  try {
+    return window.localStorage.getItem(chaveDoPasso(modulo));
+  } catch {
+    return null;
+  }
+}
+
+function guardarPasso(modulo: number, id: string | null) {
+  try {
+    if (id === null) window.localStorage.removeItem(chaveDoPasso(modulo));
+    else window.localStorage.setItem(chaveDoPasso(modulo), id);
+  } catch {
+    // Sem armazenamento no aparelho, a leitura segue; só não lembra do passo.
+  }
+}
+
+// Troca o passo no endereço sem empilhar no histórico (o Next acompanha o replaceState no useSearchParams).
+function escreverPassoNaUrl(passo: number, lista: boolean) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("passo", String(passo));
+  if (lista) url.searchParams.set("lista", "1");
+  else url.searchParams.delete("lista");
+  window.history.replaceState(null, "", url.pathname + url.search);
+}
+
 export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho; profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
+  const parametros = useSearchParams();
   const { numero } = cabecalho;
   // Sem texto: "chega" (a semana ainda não chegou, com a data) ou "fechado" (não publicado).
   const [semTexto, setSemTexto] = useState<{ tipo: "chega"; data: string | null } | { tipo: "fechado" } | null>(null);
@@ -172,6 +234,12 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
+  // Carrosséis abertos pelos links "médico" e "psicólogo" do texto, no formato "passo:especialidade".
+  const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
+  // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
+  const [passoGuardado, setPassoGuardado] = useState<string | null>(null);
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const jaMostrou = useRef(false);
   const rota = `/api/prumo/programa/modulo/${numero}`;
 
   useEffect(() => {
@@ -198,6 +266,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       if (!resposta.ok) return;
       const lidos = (await resposta.json()) as Dados;
       if (!ativo) return;
+      setPassoGuardado(lerPassoGuardado(numero));
       setMeta(lidos.meta);
       setFeitos(lidos.feitos);
       setConcluidoEm(lidos.concluidos[numero] ?? null);
@@ -211,6 +280,32 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     // Só na abertura: o router não muda o que a leitura faz.
   }, [numero]);
 
+  // O passo e a lista vêm do endereço. Sem passo pedido, vale onde a pessoa parou (se o passo ainda existe: a meta
+  // e a substância mudam quais passos aparecem) ou o primeiro. Abre direto, sem tela perguntando.
+  const contexto = dados ? contextoDe(dados, meta, escolhas) : null;
+  const montados = dados && contexto ? montarPassos(dados.modulo, contexto, cabecalho.titulo) : null;
+  const passos = montados?.passos ?? [];
+  const pedido = parametros.get("passo");
+  const daLista = parametros.get("lista") === "1";
+  const posicaoGuardada = passos.findIndex((item) => item.id === passoGuardado);
+  const indice = Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada);
+
+  // Põe o passo de verdade no endereço (quando veio sem, com "exercicio" ou fora da faixa), para a seta do header
+  // saber voltar um passo.
+  useEffect(() => {
+    if (dados && passos.length && pedido !== String(indice + 1)) escreverPassoNaUrl(indice + 1, daLista);
+  }, [dados, pedido, indice, daLista, passos.length]);
+
+  // A cada passo novo, volta ao topo e leva o foco ao título (leitor de tela e teclado).
+  useEffect(() => {
+    if (!dados) return;
+    if (jaMostrou.current) {
+      window.scrollTo({ top: 0 });
+      titulo.current?.focus({ preventScroll: true });
+    }
+    jaMostrou.current = true;
+  }, [dados !== null, indice, daLista]);
+
   const topo = (
     <header className="familia-titulo">
       <span className="label-small-medium familia-texto-suave">
@@ -221,8 +316,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     </header>
   );
   const voltar = (
-    <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-      {T.voltar}
+    <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+      {TEXTOS.voltarAoInicio}
     </Button>
   );
 
@@ -235,21 +330,28 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       </article>
     );
   }
-  if (!dados) return <EsqueletoFamilia variante="modulo" cabecalho={topo} />;
+  if (!dados || !contexto || !montados) return <EsqueletoFamilia variante="modulo" cabecalho={topo} />;
 
   const { modulo } = dados;
-  const contexto: Contexto = {
-    principal: "",
-    problemas: [],
-    seguranca: false,
-    cautela: false,
-    reacao: "",
-    escolhas,
-    familias: dados.familias,
-    meta: meta ?? undefined,
-    alertas: dados.alertas,
-  };
+  const { links, especialidades } = montados;
   const itens = itensDoExercicio(modulo.blocos, contexto);
+  const passo = passos[indice];
+  const total = passos.length;
+  const ultimo = indice === total - 1;
+
+  function ir(posicao: number) {
+    const alvo = passos[Math.min(total - 1, Math.max(0, posicao))];
+    if (!alvo) return;
+    guardarPasso(numero, alvo.id);
+    setPassoGuardado(alvo.id);
+    // Saiu do passo do exercício para a frente: conta o passo 2 da semana.
+    if (passo?.exercicio && posicao > indice) void gravarPasso(numero, 2, true);
+    escreverPassoNaUrl(Math.min(total, Math.max(1, posicao + 1)), false);
+  }
+
+  function abrirOuFecharLista() {
+    escreverPassoNaUrl(indice + 1, !daLista);
+  }
 
   async function escolher(id: string, valor: string) {
     if (id !== "meta") return setEscolhas((atuais) => ({ ...atuais, [id]: valor }));
@@ -266,17 +368,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "marcar", item }) });
   }
 
-  async function concluir() {
-    setConcluindo(true);
-    const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "concluir" }) });
-    setConcluindo(false);
-    if (resposta?.ok) {
-      setConcluidoEm(new Date().toISOString());
-      trackPrumo("prumo_modulo_concluido", { modulo: numero });
-    }
-  }
-
-  // Fim do módulo: só o que vem depois. O próximo chega 7 dias depois do anterior, contando do módulo 1.
+  // O próximo módulo chega 7 dias depois do 1, e a semana dele já pode ter chegado quando este é concluído.
   const conclusaoDoPrimeiro = numero === 1 ? concluidoEm : (dados.concluidos[1] ?? null);
   const proxima = concluidoEm && numero < TOTAL_MODULOS_PRUMO ? dataDoModulo(numero + 1, conclusaoDoPrimeiro) : null;
   const depois =
@@ -286,71 +378,178 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         ? TEXTOS_PAINEL_PRUMO.moduloChega(numero + 1, diaDeMes(proxima.toISOString()))
         : null;
 
-  const carrossel = (especialidades: Especialidade[], chave: string) => (
+  async function concluir() {
+    setConcluindo(true);
+    const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "concluir" }) });
+    setConcluindo(false);
+    if (!resposta?.ok) return;
+    const agora = new Date().toISOString();
+    setConcluidoEm(agora);
+    trackPrumo("prumo_modulo_concluido", { modulo: numero });
+    if (passos.some((item) => item.exercicio)) void gravarPasso(numero, 2, true);
+    // Com o próximo módulo já na semana de hoje, segue direto para ele, sem tela perguntando.
+    if (numero < TOTAL_MODULOS_PRUMO) {
+      const chegada = dataDoModulo(numero + 1, numero === 1 ? agora : (dados?.concluidos[1] ?? null));
+      if (chegada && chegada.getTime() <= Date.now()) router.push(HREFS_PAINEL_PRUMO.modulo(numero + 1));
+    }
+  }
+
+  const carrossel = (especialidadesDoCarrossel: Especialidade[], chave: string) => (
     <CardProfissionais
       profissionais={profissionais}
       variante="home"
-      especialidades={especialidades}
+      especialidades={especialidadesDoCarrossel}
       id={`prumo-profissionais-${chave}`}
       origem={`prumo-modulo-${numero}`}
       titulo={T.profissionais}
     />
   );
 
-  return (
-    <article className="familia-secao familia-modulo">
-      {topo}
+  // O link abre o carrossel da especialidade logo depois do texto do passo e rola até ele.
+  const abrirProfissional = (especialidade: Especialidade) => {
+    const chave = `${indice}:${especialidade}`;
+    setProfissionaisAbertos((atuais) => (atuais.includes(chave) ? atuais : [...atuais, chave]));
+    rolarAoCarrossel(`prumo-profissionais-link-${especialidade}`);
+  };
 
-      {modulo.regua && (
-        <section className="familia-regua" aria-labelledby={`regua-${numero}`}>
-          <h2 id={`regua-${numero}`} className="header-small">
-            {T.regua}
-          </h2>
-          <p className="text-medium-regular">{modulo.regua}</p>
-        </section>
+  if (!passo) {
+    return (
+      <article className="familia-secao familia-modulo">
+        {topo}
+        <div className="familia-acoes">{voltar}</div>
+      </article>
+    );
+  }
+
+  // O topo é o mesmo com a lista fechada ou aberta: "Passos" com o menu, e "Fechar" com o X quando aberta.
+  const topoDaLeitura = (
+    <ProgressoPasso
+      atual={indice + 1}
+      total={total}
+      contexto={TEXTOS.contexto(numero)}
+      acao={
+        <Button variante="secondary" tamanho="small" aria-expanded={daLista} onClick={abrirOuFecharLista}>
+          {daLista ? <GlifoClose size={20} /> : <GlifoMenu size={20} />}
+          {daLista ? TEXTOS.fechar : TEXTOS.passos}
+        </Button>
+      }
+    />
+  );
+
+  if (daLista) {
+    return (
+      <article className="familia-secao familia-modulo prumo-leitura">
+        {topoDaLeitura}
+        <h1 ref={titulo} tabIndex={-1} className="header-large">
+          {TEXTOS.passosDaSemana(numero)}
+        </h1>
+        <div className="prumo-leitura-lista">
+          {passos.map((item, posicao) => (
+            <ItemPrumo key={item.id} numero={posicao + 1} titulo={item.titulo} feito={posicao < indice} atual={posicao === indice} naoIniciado={posicao > indice} onClick={() => ir(posicao)} />
+          ))}
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="familia-secao familia-modulo prumo-leitura">
+      {topoDaLeitura}
+
+      <div className="prumo-leitura-corpo">
+        <h1 ref={titulo} tabIndex={-1} className="header-large">
+          {passo.titulo}
+        </h1>
+        <Blocos
+          blocos={passo.blocos}
+          contexto={contexto}
+          onEscolher={(id, valor) => void escolher(id, valor)}
+          exercicio={
+            itens.length > 0 && (
+              <ExercicioSemana
+                modulo={numero}
+                itens={itens}
+                estado={feitos}
+                apelido=""
+                contexto={contexto}
+                onMarcar={(item) => void marcar(item)}
+                profissionais={profissionais}
+                hrefAcao={HREF_ACAO_PRUMO}
+                rotuloAcao={ROTULO_ACAO_PRUMO}
+                hrefTreino={hrefTreinoPrumo}
+              />
+            )
+          }
+          resumo={<ResumoDoPrumo meta={meta} combinado={dados.combinado} />}
+          carrossel={carrossel}
+          aoAbrirProfissional={abrirProfissional}
+        />
+        {profissionaisAbertos
+          .filter((chave) => chave.startsWith(`${indice}:`))
+          .map((chave) => chave.split(":")[1] as Especialidade)
+          .map((especialidade) => carrossel([especialidade], `link-${especialidade}`))}
+
+        {ultimo && links.length > 0 && (
+          <div className="familia-acoes">
+            {links.map((link) => (
+              <Button key={link.href} variante="secondary" tamanho="small" href={link.href} alvoExterno={link.href.startsWith("http")}>
+                {link.rotulo}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {ultimo && concluidoEm && (
+        <div className="prumo-leitura-corpo">
+          {depois ? (
+            <p className="text-large" role="status">
+              {depois}
+            </p>
+          ) : (
+            <span className="familia-status label-small-medium" data-estado="feito" role="status">
+              <GlifoCheckCircle size={20} color="var(--colors-status-success-500)" />
+              {T.concluidoEm(diaMes(concluidoEm))}
+            </span>
+          )}
+        </div>
       )}
 
-      <Blocos
-        blocos={modulo.blocos}
-        contexto={contexto}
-        onEscolher={(id, valor) => void escolher(id, valor)}
-        exercicio={
-          itens.length > 0 && (
-            <ExercicioSemana
-              modulo={numero}
-              itens={itens}
-              estado={feitos}
-              apelido=""
-              contexto={contexto}
-              onMarcar={(item) => void marcar(item)}
-              profissionais={profissionais}
-              hrefAcao={HREF_ACAO_PRUMO}
-              rotuloAcao={ROTULO_ACAO_PRUMO}
-              hrefTreino={hrefTreinoPrumo}
-            />
+      <div className="prumo-leitura-rodape">
+        <Button variante="secondary" tamanho="medium" larguraTotal disabled={indice === 0} onClick={() => ir(indice - 1)}>
+          {TEXTOS.anterior}
+        </Button>
+        {ultimo ? (
+          concluidoEm ? (
+            voltar
+          ) : (
+            <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
+              {TEXTOS.concluirSemana}
+            </Button>
           )
-        }
-        resumo={<ResumoDoPrumo meta={meta} combinado={dados.combinado} />}
-        carrossel={carrossel}
-      />
-
-      <div className="familia-acoes">
-        {!concluidoEm ? (
-          <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
-            {T.concluir(numero)}
-          </Button>
-        ) : depois ? (
-          <p className="text-large" role="status">
-            {depois}
-          </p>
         ) : (
-          <span className="familia-status label-small-medium" data-estado="feito" role="status">
-            <GlifoCheckCircle size={20} color="var(--colors-status-success-500)" />
-            {T.concluidoEm(diaMes(concluidoEm))}
-          </span>
+          <Button tamanho="medium" larguraTotal onClick={() => ir(indice + 1)}>
+            {TEXTOS.continuar}
+          </Button>
         )}
-        {voltar}
       </div>
+
+      {/* Parceiros: só depois de concluir a semana, fora do meio da leitura. */}
+      {ultimo && concluidoEm && carrossel(especialidades.length ? especialidades : ["psicologo", "psiquiatra"], "fim")}
     </article>
   );
+}
+
+function contextoDe(dados: Dados, meta: string | null, escolhas: Record<string, string>): Contexto {
+  return {
+    principal: "",
+    problemas: [],
+    seguranca: false,
+    cautela: false,
+    reacao: "",
+    escolhas,
+    familias: dados.familias,
+    meta: meta ?? undefined,
+    alertas: dados.alertas,
+  };
 }

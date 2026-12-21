@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoArrowBack } from "@/components/icons/glifos";
+import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
+import { ItemPrumo } from "@/components/prumo/ItemPrumo";
+import { Accordion } from "@/components/ui/Accordion";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { CheckBoxGroup } from "@/components/conversa/CheckBoxGroup";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -12,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
 import {
   AREA_OPCIONAL,
@@ -23,7 +27,9 @@ import {
   DIAS,
   exemplosDaArea,
   MAXIMO_ACAO,
-  MAXIMO_OBSTACULO,
+  juntarObstaculo,
+  MAXIMO_PARTE_OBSTACULO,
+  separarObstaculo,
   MOMENTOS,
   nomeDaArea,
   segundaDaSemana,
@@ -57,12 +63,15 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 const ROTA_ESCALA = "/api/prumo/programa/escala";
 const ROTA_META = "/api/prumo/programa/meta-semana";
 
-type Etapa = { tela: "intro" } | { tela: "area"; indice: number } | { tela: "resultado" } | { tela: "meta" } | { tela: "salva" };
+type Etapa = { tela: "intro" } | { tela: "area"; indice: number } | { tela: "resultado" } | { tela: "meta"; passo: number } | { tela: "salva" };
 
 const ID_CAMPO_ACAO = "prumo-meta-acao";
+// Etapas da meta, sempre visíveis desde o começo (docs/prumo/prototipo-perguntas.html, família FORMULÁRIO).
+const TOTAL_PASSOS_META = 4;
 
 function codificarEtapa(etapa: Etapa) {
   if (etapa.tela === "intro") return null;
+  if (etapa.tela === "meta") return `meta-${etapa.passo + 1}`;
   return etapa.tela === "area" ? `area-${etapa.indice + 1}` : etapa.tela;
 }
 
@@ -93,7 +102,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [confianca, setConfianca] = useState<number | null>(null);
   const [manterConfianca, setManterConfianca] = useState(false);
   const [obstaculo, setObstaculo] = useState("");
+  const [seAcontecer, setSeAcontecer] = useState("");
   const [salvandoMeta, setSalvandoMeta] = useState(false);
+  // Veio do "Editar" da conferência: o Continuar volta pra ela.
+  const [editando, setEditando] = useState(false);
   // Conferência dos 3 itens antes de salvar (M1, 3.3). O ajuste só aparece depois que a pessoa mexe na conferência.
   const [conferidos, setConferidos] = useState([false, false, false]);
   const [conferiu, setConferiu] = useState(false);
@@ -122,14 +134,14 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         // Meta ativa na mesma área: abre preenchida, é edição.
         if (meta && meta.area === sugerida) preencherMeta(meta);
         else setArea(sugerida);
-        trocar({ tela: "meta" });
+        trocar({ tela: "meta", passo: 0 });
       } else if (etapaDaUrl === "criar" && ultima) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
       } else if (etapaDaUrl === "editar" && meta) {
         if (ultima) setNotas(ultima);
         preencherMeta(meta);
-        trocar({ tela: "meta" });
+        trocar({ tela: "meta", passo: 0 });
       } else if (etapaDaUrl === "meta" && ultima) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
@@ -148,7 +160,9 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     setDias(meta.dias);
     setMomento(meta.momento);
     setConfianca(meta.confianca);
-    setObstaculo(meta.obstaculo_plano ?? "");
+    const partes = separarObstaculo(meta.obstaculo_plano);
+    setObstaculo(partes.atrapalha);
+    setSeAcontecer(partes.faz);
   }
 
   if (!aberta) return <EsqueletoFamilia />;
@@ -177,7 +191,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (nova !== area) setTexto("");
       setArea(nova);
     }
-    irPara({ tela: "meta" });
+    irPara({ tela: "meta", passo: 0 });
   }
 
   async function salvarMeta() {
@@ -186,7 +200,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     const resposta = await chamarApi(ROTA_META, {
       method: "POST",
       body: JSON.stringify({
-        meta: { area, texto, dias, momento, confianca, obstaculo_plano: obstaculo },
+        meta: { area, texto, dias, momento, confianca, obstaculo_plano: juntarObstaculo(obstaculo, seAcontecer) },
         hoje: dataLocal(),
       }),
     });
@@ -200,11 +214,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   if (etapa.tela === "intro") {
     return (
       <section className="familia-pergunta">
-        <div className="familia-pergunta-topo">
-          <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => router.push(`/prumo/programa/modulo/${moduloDeVolta}`)}>
-            <GlifoArrowBack size={24} />
-          </button>
-        </div>
+        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar ao módulo" />
         <header className="familia-titulo">
           <h1 className="header-large">{origem === "modulo7" ? TEXTOS_ESCALA.introTituloModulo7 : TEXTOS_ESCALA.introTitulo}</h1>
           <p className="text-large">{TEXTOS_ESCALA.introTexto}</p>
@@ -232,10 +242,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           >
             <GlifoArrowBack size={24} />
           </button>
-          <ProgressBar atual={indice + 1} total={AREAS.length} rotulo={`${indice + 1} de ${AREAS.length}`} />
-          <span className="label-x-small familia-texto-suave">
-            {indice + 1} de {AREAS.length}
-          </span>
+          <ProgressoPasso atual={indice + 1} total={AREAS.length} />
         </div>
 
         <header className="familia-titulo">
@@ -252,6 +259,9 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           legendaMinimo={TEXTOS_ESCALA.legendaMin}
           legendaMaximo={TEXTOS_ESCALA.legendaMax}
         />
+        <Button tamanho="medium" larguraTotal disabled={typeof nota !== "number"} carregando={salvandoEscala} onClick={() => avancarArea(indice, notas)}>
+          Continuar
+        </Button>
         {atual.id === AREA_OPCIONAL && (
           <Button
             variante="transparent"
@@ -265,9 +275,6 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             {TEXTOS_ESCALA.naoSeAplica}
           </Button>
         )}
-        <Button tamanho="medium" larguraTotal disabled={typeof nota !== "number"} carregando={salvandoEscala} onClick={() => avancarArea(indice, notas)}>
-          Continuar
-        </Button>
       </section>
     );
   }
@@ -280,6 +287,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     const textoResultado = tudoAlto(notas) ? TEXTOS_ESCALA.tudoAlto : comparar ? TEXTOS_ESCALA.resultadoTextoModulo7 : TEXTOS_ESCALA.resultadoTexto;
     return (
       <section className="familia-pergunta">
+        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar ao módulo" />
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_ESCALA.resultadoTitulo}</h1>
           <p className="text-large">{textoResultado}</p>
@@ -342,172 +350,228 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     );
   }
 
-  // ===== Tela 11: criar a meta da semana =====
+  // ===== Tela 11: meta da semana, em 4 etapas =====
   if (etapa.tela === "meta" && area) {
+    const passo = etapa.passo;
     // Sem os problemas do Fôlego: o exemplo que fala da outra pessoa não entra.
     const exemplos = exemplosDaArea(area, []);
     const podeSalvar = Boolean(texto.trim()) && dias.length > 0;
     const confiancaBaixa = confianca !== null && confianca < CONFIANCA_MINIMA && !manterConfianca;
+    const podeContinuar = passo === 0 ? Boolean(texto.trim()) : passo === 1 ? dias.length > 0 : true;
+    const ultimo = passo === TOTAL_PASSOS_META - 1;
+    const rotuloMomento = MOMENTOS.find((item) => item.id === momento)?.rotulo;
+    const irParaPasso = (novo: number) => {
+      setEditando(true);
+      trocar({ tela: "meta", passo: novo });
+    };
+    const continuar = () => {
+      if (editando) {
+        setEditando(false);
+        trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
+      } else irPara({ tela: "meta", passo: passo + 1 });
+    };
     return (
       <section className="familia-pergunta">
         <div className="familia-pergunta-topo">
-          <button className="familia-voltar" type="button" aria-label="Voltar para o resultado" onClick={() => (podeVoltar ? voltar() : irPara({ tela: "resultado" }))}>
+          <button
+            className="familia-voltar"
+            type="button"
+            aria-label={passo === 0 ? "Voltar para o resultado" : "Voltar para a etapa anterior"}
+            onClick={() => {
+              if (editando) {
+                setEditando(false);
+                trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
+              } else if (podeVoltar) voltar();
+              else if (passo > 0) trocar({ tela: "meta", passo: passo - 1 });
+              else irPara({ tela: "resultado" });
+            }}
+          >
             <GlifoArrowBack size={24} />
           </button>
-        </div>
-        <h1 className="header-large">{TEXTOS_META.titulo}</h1>
-
-        <div className="escala-meta-area">
-          <span className="escala-chip label-small-medium">{nomeDaArea(area)}</span>
-          <Button variante="transparent" tamanho="small" onClick={() => (podeVoltar ? voltar() : irPara({ tela: "resultado" }))}>
-            Escolher outra área
-          </Button>
+          <ProgressoPasso atual={passo + 1} total={TOTAL_PASSOS_META} />
         </div>
 
-        {/* Briefing M1, 3.2: a explicação da meta concreta substitui o primeiro item da orientação e vem antes dos exemplos. */}
-        <div className="familia-cartao">
-          <h2 className="header-small">{TEXTOS_META.porQueTitulo}</h2>
-          {TEXTOS_META.porQueTexto.map((paragrafo) => (
-            <p key={paragrafo} className="text-large">
-              {paragrafo}
-            </p>
-          ))}
-          <p className="text-large">Uma meta que funciona é assim:</p>
-          <ul className="familia-lista text-large">
-            <li>
-              <strong>cabe na sua semana de verdade</strong>, até num dia ruim;
-            </li>
-            <li>
-              <strong>tem dia marcado</strong>;
-            </li>
-            <li>
-              <strong>{TEXTOS_META.dependeDeVoce}</strong>.
-            </li>
-          </ul>
-          <p className="text-large">Uma meta pequena cumprida vale mais do que uma grande abandonada.</p>
-        </div>
-
-        <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
-        <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos de meta para ${nomeDaArea(area)}`}>
-          {exemplos.map((exemplo) => (
-            <Button
-              key={exemplo}
-              variante="secondary"
-              tamanho="small"
-              redondo
-              onClick={() => {
-                setTexto(exemplo);
-                focarCampo(ID_CAMPO_ACAO);
-              }}
-            >
-              {exemplo}
-            </Button>
-          ))}
-        </div>
-
-        <InputText id={ID_CAMPO_ACAO} rotulo={TEXTOS_META.campoAcaoRotulo} descricao={TEXTOS_META.campoAcaoDica} value={texto} maxLength={MAXIMO_ACAO} autoComplete="off" onChange={setTexto} />
-
-        <div className="escala-meta-grupo">
-          <p className="label-medium-medium">{TEXTOS_META.campoQuandoRotulo}</p>
-          <div className="familia-chips escala-chips" role="group" aria-label={TEXTOS_META.campoQuandoRotulo}>
-            {DIAS.map((dia) => (
-              <Button
-                key={dia.id}
-                variante={dias.includes(dia.id) ? "primary" : "secondary"}
-                tamanho="small"
-                redondo
-                // Sempre na ordem seg..dom, qualquer que seja a ordem dos toques.
-                onClick={() =>
-                  setDias((atuais) => (atuais.includes(dia.id) ? atuais.filter((item) => item !== dia.id) : DIAS.map((d) => d.id).filter((id) => id === dia.id || atuais.includes(id))))
-                }
-              >
-                {dia.rotulo}
-              </Button>
-            ))}
-          </div>
-          <p className="label-small-medium">{TEXTOS_META.momentoRotulo}</p>
-          <div className="familia-chips escala-chips" role="radiogroup" aria-label={TEXTOS_META.momentoRotulo}>
-            {MOMENTOS.map((item) => (
-              <Button key={item.id} variante={momento === item.id ? "primary" : "secondary"} tamanho="small" redondo onClick={() => setMomento(momento === item.id ? null : item.id)}>
-                {item.rotulo}
-              </Button>
-            ))}
-          </div>
-        </div>
-
-        <div className="escala-meta-grupo">
-          <p className="label-medium-medium">{TEXTOS_META.confiancaPergunta}</p>
-          <EscalaNota
-            minimo={0}
-            maximo={10}
-            valor={confianca}
-            onEscolher={(valor) => {
-              setConfianca(valor);
-              setManterConfianca(false);
-            }}
-            rotulo={TEXTOS_META.confiancaPergunta}
-          />
-          {confiancaBaixa && (
-            <div className="familia-cartao familia-cartao-destaque">
-              <p className="text-large">{TEXTOS_META.confiancaBaixa}</p>
-              <ul className="familia-lista text-large">
-                {TEXTOS_META.confiancaBaixaOpcoes.map((opcao) => (
-                  <li key={opcao}>{opcao}</li>
-                ))}
-              </ul>
-              <Button
-                tamanho="medium"
-                larguraTotal
-                onClick={() => {
-                  const campo = document.getElementById(ID_CAMPO_ACAO);
-                  campo?.scrollIntoView({ block: "center" });
-                  campo?.focus();
-                }}
-              >
-                Ajustar minha meta da semana
-              </Button>
-              <Button variante="transparent" tamanho="small" onClick={() => setManterConfianca(true)}>
-                Manter a meta assim
+        {passo === 0 && (
+          <>
+            <h1 className="header-large">{TEXTOS_META.titulo}</h1>
+            <div className="escala-meta-area">
+              <span className="escala-chip label-small-medium">{nomeDaArea(area)}</span>
+              <Button variante="transparent" tamanho="small" onClick={() => (podeVoltar ? voltar() : irPara({ tela: "resultado" }))}>
+                Escolher outra área
               </Button>
             </div>
-          )}
-        </div>
+            <p className="text-large">Uma meta pequena cumprida vale mais do que uma grande abandonada.</p>
+            <Accordion titulo="Entender o porquê">
+              <h2 className="header-small">{TEXTOS_META.porQueTitulo}</h2>
+              {TEXTOS_META.porQueTexto.map((paragrafo) => (
+                <p key={paragrafo} className="text-large">
+                  {paragrafo}
+                </p>
+              ))}
+              <p className="text-large">Uma meta que funciona é assim:</p>
+              <ul className="familia-lista text-large">
+                <li>
+                  <strong>cabe na sua semana de verdade</strong>, até num dia ruim;
+                </li>
+                <li>
+                  <strong>tem dia marcado</strong>;
+                </li>
+                <li>
+                  <strong>{TEXTOS_META.dependeDeVoce}</strong>.
+                </li>
+              </ul>
+            </Accordion>
+            <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
+            <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos de meta para ${nomeDaArea(area)}`}>
+              {exemplos.map((exemplo) => (
+                <Button
+                  key={exemplo}
+                  variante="secondary"
+                  tamanho="small"
+                  redondo
+                  onClick={() => {
+                    setTexto(exemplo);
+                    focarCampo(ID_CAMPO_ACAO);
+                  }}
+                >
+                  {exemplo}
+                </Button>
+              ))}
+            </div>
+            <InputText id={ID_CAMPO_ACAO} rotulo={TEXTOS_META.campoAcaoRotulo} descricao={TEXTOS_META.campoAcaoDica} value={texto} maxLength={MAXIMO_ACAO} autoComplete="off" onChange={setTexto} />
+          </>
+        )}
 
-        <InputText
-          id="prumo-meta-obstaculo"
-          rotulo={TEXTOS_META.obstaculoRotulo}
-          descricao={TEXTOS_META.obstaculoDica}
-          value={obstaculo}
-          maxLength={MAXIMO_OBSTACULO}
-          autoComplete="off"
-          onChange={setObstaculo}
-        />
+        {passo === 1 && (
+          <>
+            <h1 className="header-large">{TEXTOS_META.campoQuandoRotulo}</h1>
+            <div className="escala-meta-grupo">
+              <div className="familia-chips escala-chips" role="group" aria-label={TEXTOS_META.campoQuandoRotulo}>
+                {DIAS.map((dia) => (
+                  <Button
+                    key={dia.id}
+                    variante={dias.includes(dia.id) ? "primary" : "secondary"}
+                    tamanho="small"
+                    redondo
+                    // Sempre na ordem seg..dom, qualquer que seja a ordem dos toques.
+                    onClick={() =>
+                      setDias((atuais) => (atuais.includes(dia.id) ? atuais.filter((item) => item !== dia.id) : DIAS.map((d) => d.id).filter((id) => id === dia.id || atuais.includes(id))))
+                    }
+                  >
+                    {dia.rotulo}
+                  </Button>
+                ))}
+              </div>
+              <p className="label-medium-medium">{TEXTOS_META.momentoRotulo}</p>
+              <div className="familia-chips escala-chips" role="radiogroup" aria-label={TEXTOS_META.momentoRotulo}>
+                {MOMENTOS.map((item) => (
+                  <Button key={item.id} variante={momento === item.id ? "primary" : "secondary"} tamanho="small" redondo onClick={() => setMomento(momento === item.id ? null : item.id)}>
+                    {item.rotulo}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
 
-        {/* Briefing M1, 3.3: conferência antes de salvar. Não é obrigatória e não impede de salvar. */}
-        <div className="familia-cartao">
-          <div className="figma-checklist">
-            {TEXTOS_META.conferencia.map((item, indice) => (
-              <CheckBoxGroup
-                key={item}
-                item={item}
-                selected={conferidos[indice]}
-                onChange={(marcado) => {
-                  setConferidos((atuais) => atuais.map((valor, posicao) => (posicao === indice ? marcado : valor)));
-                  setConferiu(true);
-                }}
+        {passo === 2 && (
+          <>
+            <h1 className="header-large">{TEXTOS_META.confiancaPergunta}</h1>
+            <EscalaNota
+              minimo={0}
+              maximo={10}
+              valor={confianca}
+              onEscolher={(valor) => {
+                setConfianca(valor);
+                setManterConfianca(false);
+              }}
+              rotulo={TEXTOS_META.confiancaPergunta}
+              legendaMinimo={TEXTOS_META.confiancaLegendaMin}
+              legendaMaximo={TEXTOS_META.confiancaLegendaMax}
+            />
+            {confiancaBaixa && (
+              <div className="familia-cartao familia-cartao-destaque">
+                <p className="text-large">{TEXTOS_META.confiancaBaixa}</p>
+                <ul className="familia-lista text-large">
+                  {TEXTOS_META.confiancaBaixaOpcoes.map((opcao) => (
+                    <li key={opcao}>{opcao}</li>
+                  ))}
+                </ul>
+                <Button tamanho="medium" larguraTotal onClick={() => irParaPasso(0)}>
+                  Ajustar minha meta da semana
+                </Button>
+                <Button variante="transparent" tamanho="small" onClick={() => setManterConfianca(true)}>
+                  Manter a meta assim
+                </Button>
+              </div>
+            )}
+            <InputText
+              id="prumo-meta-obstaculo"
+              rotulo={TEXTOS_META.obstaculoRotulo}
+              descricao={TEXTOS_META.obstaculoDica}
+              value={obstaculo}
+              maxLength={MAXIMO_PARTE_OBSTACULO}
+              autoComplete="off"
+              onChange={setObstaculo}
+            />
+            <InputText
+              id="prumo-meta-se-acontecer"
+              rotulo={TEXTOS_META.seAcontecerRotulo}
+              descricao={TEXTOS_META.seAcontecerDica}
+              value={seAcontecer}
+              maxLength={MAXIMO_PARTE_OBSTACULO}
+              autoComplete="off"
+              onChange={setSeAcontecer}
+            />
+          </>
+        )}
+
+        {passo === 3 && (
+          <>
+            <h1 className="header-large">Confira a sua meta</h1>
+            <div className="escala-resumo">
+              <ItemPrumo rotulo={nomeDaArea(area)} titulo={texto} aside="Editar" onClick={() => irParaPasso(0)} />
+              <ItemPrumo
+                rotulo={TEXTOS_META.campoQuandoRotulo}
+                titulo={DIAS.filter((d) => dias.includes(d.id)).map((d) => d.rotulo).join(", ")}
+                apoio={rotuloMomento}
+                aside="Editar"
+                onClick={() => irParaPasso(1)}
               />
-            ))}
-          </div>
-          {conferiu && conferidos.some((marcado) => !marcado) && (
-            <p className="text-large" role="status">
-              {TEXTOS_META.conferenciaAjuste}
-            </p>
-          )}
-        </div>
+            </div>
+            {/* Briefing M1, 3.3: conferência antes de salvar. Não é obrigatória e não impede de salvar. */}
+            <div className="familia-cartao">
+              <div className="figma-checklist">
+                {TEXTOS_META.conferencia.map((item, indice) => (
+                  <CheckBoxGroup
+                    key={item}
+                    item={item}
+                    selected={conferidos[indice]}
+                    onChange={(marcado) => {
+                      setConferidos((atuais) => atuais.map((valor, posicao) => (posicao === indice ? marcado : valor)));
+                      setConferiu(true);
+                    }}
+                  />
+                ))}
+              </div>
+              {conferiu && conferidos.some((marcado) => !marcado) && (
+                <p className="text-large" role="status">
+                  {TEXTOS_META.conferenciaAjuste}
+                </p>
+              )}
+            </div>
+          </>
+        )}
 
-        <Button tamanho="medium" larguraTotal disabled={!podeSalvar} carregando={salvandoMeta} onClick={salvarMeta}>
-          Salvar minha meta
-        </Button>
+        {ultimo ? (
+          <Button tamanho="medium" larguraTotal disabled={!podeSalvar} carregando={salvandoMeta} onClick={salvarMeta}>
+            Salvar minha meta
+          </Button>
+        ) : (
+          <Button tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={continuar}>
+            Continuar
+          </Button>
+        )}
       </section>
     );
   }
@@ -516,6 +580,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const hoje = dataLocal();
   return (
     <section className="familia-pergunta">
+      <span className="escala-selo label-small-medium">✓ Salvo</span>
       <p className="header-small" role="status">
         {TEXTOS_META.salva}
       </p>
@@ -535,6 +600,12 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           />
         </div>
       )}
+      <div className="familia-cartao">
+        <p className="label-medium-medium">Onde achar</p>
+        <p className="text-large">No painel, no cartão da meta. Dá para abrir de novo e mudar quando precisar.</p>
+        <p className="label-medium-medium">O que vem agora</p>
+        <p className="text-large">Voltar ao módulo e seguir o passo da semana. Nos dias combinados, toque no dia para marcar.</p>
+      </div>
       <div className="familia-acoes">
         <Button tamanho="medium" larguraTotal href={`/prumo/programa/modulo/${moduloDeVolta}`}>
           Voltar ao módulo

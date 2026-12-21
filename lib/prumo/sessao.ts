@@ -37,7 +37,7 @@ export function hrefCentralPrumo(nomeDoProfissional: string) {
 
 export const TEXTOS_SESSAO_PRUMO = {
   // Tela da sessão (nível 1, só com autolesao_alerta ou abstinencia_alerta).
-  nivel1: "Na sua situação, o psicólogo pode indicar também um atendimento presencial ou com médico. Isso é cuidado, não recusa.",
+  nivel1: "Na sua situação, o psicólogo pode indicar também um atendimento presencial ou com [médico](#profissionais:psiquiatra). Isso é cuidado, não recusa.",
   // Menores de 18 anos [PENDÊNCIA JURÍDICA].
   menores: "Se você tem menos de 18 anos, conte isso ao psicólogo no primeiro contato: em alguns casos, a sessão precisa de um adulto responsável.",
   baixarResumo: "Baixar meu resumo para mostrar ao psicólogo",

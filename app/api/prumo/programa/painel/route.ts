@@ -46,15 +46,16 @@ export async function GET(request: Request) {
   }
 
   const diasDoDiario = diasRegistraveis(hojeEmBrasilia());
-  const [progresso, ultimoCheckin, combinado, diario, metaSemana, sessaoPendente] = await Promise.all([
+  const [progresso, passosDaConta, ultimoCheckin, combinado, diario, metaSemana, sessaoPendente] = await Promise.all([
     supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
+    supabase.from("prumo_passos").select("modulo, passo").eq("user_id", user.id),
     supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio, tipo, dias, limite, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_diario").select("dia").eq("user_id", user.id).in("dia", diasDoDiario),
     supabase.from("prumo_meta_semana").select("area, texto, dias, semana_inicio, dias_feitos").eq("user_id", user.id).eq("status", "ativa").maybeSingle(),
     sessaoPendenteDoPrumo(supabase, user.id),
   ]);
-  for (const [nome, leitura] of [["progresso", progresso], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario], ["meta da semana", metaSemana]] as const) {
+  for (const [nome, leitura] of [["progresso", progresso], ["passos", passosDaConta], ["check-in", ultimoCheckin], ["combinado", combinado], ["diário", diario], ["meta da semana", metaSemana]] as const) {
     if (leitura.error) console.error(`[prumo] painel: ler ${nome} falhou:`, leitura.error.message);
   }
 
@@ -62,6 +63,16 @@ export async function GET(request: Request) {
   for (const linha of progresso.data ?? []) {
     const modulo = Number(linha.modulo);
     if (Number.isInteger(modulo) && modulo >= 1 && modulo <= TOTAL_MODULOS_PRUMO) concluidos[modulo] = (linha.concluido_em as string | null) ?? null;
+  }
+
+  // Passos feitos de cada semana (redesenho do painel). Falha na leitura vira lista vazia, já registrada acima.
+  const passos: Record<number, number[]> = {};
+  for (const linha of passosDaConta.data ?? []) {
+    const modulo = Number(linha.modulo);
+    const passo = Number(linha.passo);
+    if (Number.isInteger(modulo) && modulo >= 1 && modulo <= TOTAL_MODULOS_PRUMO && Number.isInteger(passo) && passo >= 1 && passo <= 4) {
+      (passos[modulo] ??= []).push(passo);
+    }
   }
 
   // O combinado mais recente: a tela, com a data do aparelho, mostra só o da semana de hoje.
@@ -88,6 +99,7 @@ export async function GET(request: Request) {
       // Sem a leitura do check-in, ninguém tem check-in pendente.
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
       concluidos,
+      passos,
       combinado: ultimoCombinado,
       metaSemana: metaSemana.data ?? null,
       // Cartão 8 (P3-T06): a pergunta de quantidade pela família principal e os dias já registrados.

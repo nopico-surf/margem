@@ -6,7 +6,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
-import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
 import {
@@ -20,6 +20,7 @@ import {
   RESOLVEU,
   TEXTOS_DIARIO_PRUMO as T,
   USOS,
+  DIRECAO_VONTADE,
   VONTADES,
   type CampoContexto,
   type Contexto,
@@ -31,11 +32,25 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { marcarPassoDaSemanaNaUrl } from "../useDadosDoPrograma";
 
 // Diário de uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T06): um registro por dia, em até 3 toques. A mesma
 // peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8, "Como foi hoje?"). No painel, os dados
 // vêm da leitura única do painel (`inicial`); na tela, de GET /api/prumo/programa/diario.
 // Sem texto livre, sem campo obrigatório, sem cobrança por dia vazio e nada em cor de erro.
+
+// TEXTOS NOVOS (do protótipo prototipo-perguntas.html, família (c)), só da tela, a aprovar.
+const TN = {
+  selo: "Salvo",
+  ondeAchar: "Onde achar",
+  ondeAcharTexto: "No painel, no cartão de registro do dia. Dá para abrir o dia de novo e mudar.",
+  oQueVem: "O que vem agora",
+  oQueVemTexto: "Nada a fazer. O próximo passo da semana está no painel.",
+  voltarPainel: "Voltar ao painel",
+  outroDia: "Registrar outro dia",
+  dicaDia: "Escolha o dia.",
+  dicaUso: "Escolha uma opção. Não usei já salva com um toque.",
+};
 
 export type DadosDiarioPrumo = { tipo: TipoQuantidade; registrados: string[] };
 
@@ -55,14 +70,17 @@ export function Chips({
   marcado,
   onEscolher,
   multipla = false,
+  direcao,
 }: {
   rotulo: string;
+  // Escala em ordem (da mais fraca à mais forte): diz para onde ela cresce.
+  direcao?: string;
   opcoes: Opcao[];
   marcado: (valor: string) => boolean;
   onEscolher: (valor: string) => void;
   multipla?: boolean;
 }) {
-  return (
+  const chips = (
     <div className="familia-chips" role={multipla ? "group" : "radiogroup"} aria-label={rotulo}>
       {opcoes.map((opcao) => (
         <Button key={opcao.valor} tamanho="small" redondo variante={marcado(opcao.valor) ? "primary" : "secondary"} onClick={() => onEscolher(opcao.valor)}>
@@ -71,13 +89,21 @@ export function Chips({
       ))}
     </div>
   );
+  if (!direcao) return chips;
+  return (
+    <>
+      {chips}
+      <p className="label-x-small familia-texto-suave">{direcao}</p>
+    </>
+  );
 }
 
 export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiarioPrumo; emLinha?: boolean }) {
   const router = useRouter();
   const [dados, setDados] = useState<DadosDiarioPrumo | null>(inicial ?? null);
-  // O dia escolhido, pela posição: 0 hoje, 1 ontem, 2 anteontem.
-  const [posicaoDoDia, setPosicaoDoDia] = useState(0);
+  // O dia escolhido, pela posição: 0 hoje, 1 ontem, 2 anteontem. Na tela nenhum vem marcado; no cartão do painel,
+  // que registra o dia de hoje de relance, o de hoje já vem.
+  const [posicaoDoDia, setPosicaoDoDia] = useState<number | null>(emLinha ? 0 : null);
   const [uso, setUso] = useState<Uso | null>(null);
   const [quantidade, setQuantidade] = useState<string | null>(null);
   const [vontade, setVontade] = useState<number | null>(null);
@@ -118,11 +144,11 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   if (!dados) return <EsqueletoFamilia />;
 
   const dias = diasRegistraveis(hojeEmBrasilia());
-  const dia = dias[posicaoDoDia];
+  const dia = posicaoDoDia === null ? null : dias[posicaoDoDia];
   const perguntaQuantidade = QUANTIDADES[dados.tipo];
   const Titulo = emLinha ? "h2" : "h1";
 
-  function escolherDia(posicao: number) {
+  function escolherDia(posicao: number | null) {
     setPosicaoDoDia(posicao);
     setUso(null);
     setQuantidade(null);
@@ -137,6 +163,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   }
 
   async function salvar(usoEscolhido: Uso) {
+    if (!dia) return;
     setSalvando(true);
     const registro =
       usoEscolhido === "nao" ? { dia, uso: usoEscolhido } : { dia, uso: usoEscolhido, quantidade, vontade, contexto: contarMais ? contexto : null };
@@ -145,7 +172,9 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
     // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
     if (!resposta?.ok) return;
     trackPrumo("prumo_diario_registrado");
-    setDados((atual) => (atual && !atual.registrados.includes(dia) ? { ...atual, registrados: [...atual.registrados, dia] } : atual));
+    void marcarPassoDaSemanaNaUrl(3);
+    const diaSalvo = dia;
+    setDados((atual) => (atual && !atual.registrados.includes(diaSalvo) ? { ...atual, registrados: [...atual.registrados, diaSalvo] } : atual));
     setSalvo(usoEscolhido);
   }
 
@@ -164,20 +193,47 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
       <Chips
         rotulo={T.dia}
         opcoes={T.dias.map((rotulo, posicao) => ({ valor: String(posicao), rotulo }))}
-        marcado={(valor) => valor === String(posicaoDoDia)}
+        marcado={(valor) => posicaoDoDia !== null && valor === String(posicaoDoDia)}
         onEscolher={(valor) => escolherDia(Number(valor))}
       />
 
       {salvo ? (
-        <p className="text-large" role="status">
-          {salvo === "nao" ? T.registrado : T.registradoComUso}
-        </p>
+        <>
+          {!emLinha && (
+            <p className="label-medium-medium" role="status">
+              ✓ {TN.selo}
+            </p>
+          )}
+          <p className="text-large" role={emLinha ? "status" : undefined}>
+            {salvo === "nao" ? T.registrado : T.registradoComUso}
+          </p>
+          {!emLinha && (
+            <>
+              <div className="familia-cartao">
+                <p className="label-medium-medium">{TN.ondeAchar}</p>
+                <p className="text-large">{TN.ondeAcharTexto}</p>
+                <p className="label-medium-medium">{TN.oQueVem}</p>
+                <p className="text-large">{TN.oQueVemTexto}</p>
+              </div>
+              <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+                {TN.voltarPainel}
+              </Button>
+              <Button variante="transparent" tamanho="small" onClick={() => escolherDia(emLinha ? 0 : null)}>
+                {TN.outroDia}
+              </Button>
+            </>
+          )}
+        </>
       ) : (
         <>
-          {dados.registrados.includes(dia) && <p className="text-medium-regular familia-texto-suave">{T.jaRegistrado}</p>}
+          {dia && dados.registrados.includes(dia) && <p className="text-medium-regular familia-texto-suave">{T.jaRegistrado}</p>}
 
-          <p className="label-medium-medium">{T.usou}</p>
-          <Chips rotulo={T.usou} opcoes={USOS} marcado={(valor) => valor === uso} onEscolher={salvando ? () => {} : escolherUso} />
+          {dia && (
+            <>
+              <p className="label-medium-medium">{T.usou}</p>
+              <Chips rotulo={T.usou} opcoes={USOS} marcado={(valor) => valor === uso} onEscolher={salvando ? () => {} : escolherUso} />
+            </>
+          )}
 
           {uso === "passou_mal" && (
             <div className="familia-cartao familia-cartao-alerta">
@@ -197,7 +253,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <Chips rotulo={perguntaQuantidade.pergunta} opcoes={perguntaQuantidade.opcoes} marcado={(valor) => valor === quantidade} onEscolher={setQuantidade} />
 
               <p className="label-medium-medium">{T.vontade}</p>
-              <Chips rotulo={T.vontade} opcoes={VONTADES} marcado={(valor) => Number(valor) === vontade} onEscolher={(valor) => setVontade(Number(valor))} />
+              <Chips rotulo={T.vontade} direcao={DIRECAO_VONTADE} opcoes={VONTADES} marcado={(valor) => Number(valor) === vontade} onEscolher={(valor) => setVontade(Number(valor))} />
 
               <Button variante="transparent" tamanho="small" onClick={() => setContarMais((aberto) => !aberto)}>
                 {T.contarMais}
@@ -216,10 +272,27 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
                   </Fragment>
                 ))}
 
-              <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar(uso)}>
+              {emLinha && (
+                <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar(uso)}>
+                  {T.salvar}
+                </Button>
+              )}
+            </>
+          )}
+          {!emLinha && (
+            <div className="prumo-form-rodape prumo-form-rodape-fixo">
+              <Button
+                tamanho="medium"
+                larguraTotal
+                carregando={salvando}
+                disabled={uso !== "sim" && uso !== "passou_mal"}
+                onClick={() => (uso === "sim" || uso === "passou_mal") && void salvar(uso)}
+              >
                 {T.salvar}
               </Button>
-            </>
+              {!dia && <p className="text-medium-regular familia-texto-suave">{TN.dicaDia}</p>}
+              {dia && uso === null && <p className="text-medium-regular familia-texto-suave">{TN.dicaUso}</p>}
+            </div>
           )}
         </>
       )}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo do painel do Prumo (descartável)</title>
+<style>
+  /* Protótipo só para criticar estrutura. Cores e medidas cruas valem só aqui; na implementação entram os tokens. */
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#e9ece9;color:#171b18;display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  .nota{max-width:300px;font-size:14px;line-height:1.5}
+  .nota h2{font-size:16px;margin-bottom:8px}
+  .nota li{margin-left:18px;margin-bottom:6px}
+  .nota label{display:flex;gap:8px;align-items:center;margin:12px 0;font-weight:600}
+  .tel{width:390px;height:780px;background:#fff;border-radius:28px;box-shadow:0 8px 30px #0003;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .topo{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4b554e}
+  .topo b{font-family:Urbanist,Inter,sans-serif;font-size:18px;color:#055c40}
+  .conteudo{flex:1;overflow:auto;padding:8px 20px 20px}
+  h1{font-family:Urbanist,Inter,sans-serif;font-size:26px;line-height:1.15;margin:8px 0 4px}
+  h3{font-size:13px;text-transform:none;color:#4b554e;font-weight:600;margin:22px 0 8px}
+  p{font-size:15px;line-height:1.45}
+  .pequeno{font-size:13px;color:#4b554e}
+  .barra{height:8px;background:#e3e8e4;border-radius:8px;margin:10px 0 4px;overflow:hidden}
+  .barra i{display:block;height:100%;background:#055c40}
+  .cartao{background:#055c40;color:#fff;border-radius:18px;padding:20px;margin-top:14px}
+  .cartao .rot{font-size:13px;opacity:.85}
+  .cartao h2{font-family:Urbanist,Inter,sans-serif;font-size:21px;margin:4px 0 6px}
+  button{font:inherit;cursor:pointer;border:0}
+  .btn{display:block;width:100%;background:#fff;color:#055c40;font-weight:700;border-radius:12px;padding:14px;margin-top:14px;font-size:15px}
+  .btn.verde{background:#055c40;color:#fff}
+  .btn.sec{background:#eef3ef;color:#055c40}
+  .lista{list-style:none;padding:0}
+  .item{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #dbe2dc;border-radius:14px;margin-bottom:8px;background:#fff;width:100%;text-align:left}
+  .item .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#eef3ef;color:#055c40;flex:none}
+  .item.feito .n{background:#055c40;color:#fff}
+  .item.atual{border:2px solid #055c40}
+  .item.fut{color:#6b756e;background:#f6f8f6;cursor:default}
+  .item .t{flex:1;font-size:15px;font-weight:600;line-height:1.3}
+  .item .s{display:block;font-size:12px;font-weight:500;color:#4b554e;margin-top:2px}
+  .tag{font-size:12px;font-weight:600;color:#4b554e;white-space:nowrap}
+  .vontade{margin:0 20px 8px;background:#fdf1e3;color:#6b3b00;border-radius:12px;padding:12px;font-weight:700;font-size:14px;text-align:center}
+  .nav{display:flex;border-top:1px solid #dbe2dc;background:#fff}
+  .nav button{flex:1;background:none;padding:10px 4px 12px;font-size:12px;color:#4b554e;font-weight:600}
+  .nav button.on{color:#055c40}
+  .nav button b{display:block;font-size:20px;margin-bottom:2px}
+  .voltar{background:none;color:#055c40;font-weight:700;padding:4px 0;font-size:14px}
+  .passos .item{cursor:pointer}
+  .rodape{padding:12px 20px;border-top:1px solid #dbe2dc}
+  .escondido{display:none}
+  .rascunho{background:#fff3c4;color:#6b4e00;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
+  textarea{width:100%;border:1px solid #dbe2dc;border-radius:12px;padding:12px;font:inherit;min-height:90px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="nota">
+  <h2>Protótipo do painel do Prumo</h2>
+  <p>Só para clicar e criticar a estrutura. Os títulos dos módulos são os reais. Os textos de passos, rótulos e avisos são de exemplo e ainda não foram aprovados.</p>
+  <label><input type="checkbox" id="rev"> Modo revisão da equipe (abre os 8 módulos)</label>
+  <label>Semana em que a pessoa está:
+    <select id="sem"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>8</option></select>
+  </label>
+  <ul>
+    <li>Barra de baixo com 4 lugares: Hoje, Programa, Vontade, Ajuda.</li>
+    <li>"Vontade" é um lugar da barra de baixo, sem faixa fixa. O ícone é provisório (ampulheta).</li>
+    <li>Semana futura mostra o título e a data, sem cadeado seco.</li>
+    <li>Semana concluída sempre reabre.</li>
+    <li>Sem porcentagem, sem contagem de dias, sem selos.</li>
+  </ul>
+</div>
+
+<div class="tel" id="tel">
+  <div class="topo"><b>Prumo</b><span id="topoSem"></span></div>
+  <div class="conteudo" id="c"></div>
+  <div class="nav" id="nav">
+    <button data-t="hoje"><b>◉</b>Hoje</button>
+    <button data-t="programa"><b>☰</b>Programa</button>
+    <button data-t="vontade"><b>⏳</b>Vontade</button>
+    <button data-t="ferr"><b>✦</b>Ferramentas</button>
+  </div>
+</div>
+
+<script>
+const MODS=[
+ ["O que o uso resolve, e o que ele cobra","Olhar com calma para o que o uso te dá e para o que ele tem cobrado, escolher a sua meta e saber o que fazer se escorregar."],
+ ["Entender o seu padrão","Pensar na última vez que você usou, ver o que vem antes e o que o uso dá, e montar um plano para um gatilho desta semana."],
+ ["Quando a vontade aperta","Entender como a vontade forte funciona, o que ajuda na hora e montar o seu plano para ela, sempre à mão."],
+ ["Um tempo combinado com você","Combinar um teste do seu tamanho, uma semana por vez, e saber o que fazer se o combinado quebrar."],
+ ["Dizer não e pedir o que você precisa","Recusar uma oferta sem se explicar demais, diminuir o acesso ao que puxa para o uso e pedir apoio a quem está perto."],
+ ["Os pensamentos que puxam para o uso","Reconhecer os pensamentos que dão permissão para usar, responder a eles e resolver os problemas que costumam estar por trás da vontade."],
+ ["Uma vida que valha mais do que o uso","Dar notas de novo para a sua vida, encontrar outros jeitos de ter o que o uso dava e chegar perto de quem apoia."],
+ ["Manter o que mudou, e se escorregar","Montar um plano para depois das 8 semanas, saber o que fazer se escorregar e reconhecer a hora de buscar mais ajuda."]
+];
+const PASSOS=["Ler o módulo (8 min)","Fazer o exercício da semana (5 min)","Anotar o que ficou para você (2 min)","Responder o check-in da semana (2 min)"];
+const DATAS=["","","","04 jan","11 jan","18 jan","25 jan","01 fev"];
+const feitos={}; // semana -> passos feitos
+let aviso="";
+// Como no código: a pessoa escolhe até 3 passos (MAXIMO_NA_HORA), entre sugestões e os que ela escreve.
+// Sugestões: as do resultado dela + 4 fixas (OPCOES_NA_HORA_EXTRA). Os textos do protótipo são exemplos.
+const MAX=5, VIS=3; let mais=false, verSug=false;
+const SUG=["Esperar 20 minutos antes de decidir","Respirar fundo por 1 minuto","Comer alguma coisa","Tomar um banho","Sair do lugar onde estou","Ligar para alguém"];
+const PLANO=[["Sair do lugar onde estou","Já fiz",false,"sug"],["Respirar fundo por 1 minuto","Já fiz",false,"sug"],["Ligar para alguém","Ligar para a Ana",true,"sug"]];
+let tela="hoje", semAberta=null, passoAberto=null;
+const $=s=>document.querySelector(s);
+const atual=()=>+$("#sem").value;
+const rev=()=>$("#rev").checked;
+const feitosDe=n=>feitos[n]||(feitos[n]=(n<atual()?[1,1,1,1]:[0,0,0,0]).slice());
+const estado=n=>{ if(n<atual()) return "feito"; if(n==atual()) return "atual"; return rev()?"rascunho":"fut"; };
+function ir(t,s,p){tela=t;semAberta=s??null;passoAberto=p??null;desenhar();}
+function itemSemana(n){
+  const e=estado(n), [t,d]=MODS[n-1];
+  const aberto=e!="fut";
+  const tag=e=="feito"?"Concluída":e=="atual"?"Esta semana":e=="rascunho"?'Libera em '+DATAS[n-1]+'<span class="rascunho">rascunho</span>':"Libera em "+DATAS[n-1];
+  return `<button class="item ${e=="rascunho"?"":e}" ${aberto?`onclick="ir('semana',${n})"`:""}>
+    <span class="n">${e=="feito"?"✓":n}</span>
+    <span class="t"><span class="tag">${tag}</span><br>${t}<span class="s">${e=="fut"?"Você poderá ler esta semana a partir da data. Enquanto isso, dá para rever a anterior.":d.slice(0,70)+"..."}</span></span>
+    </button>`;
+}
+function desenhar(){
+  const a=atual(), c=$("#c"); $("#topoSem").textContent="Semana "+a+" de 8";
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==(tela=="semana"||tela=="passo"?"programa":tela)));
+  if(tela=="hoje"){
+    const f=feitosDe(a), prox=f.indexOf(0), todos=prox<0;
+    c.innerHTML=`<h1>Bom ver você</h1><p class="pequeno">Semana ${a} de 8</p>
+      <div class="barra"><i style="width:${(a-1+f.filter(x=>x).length/4)/8*100}%"></i></div>
+      <div class="cartao"><div class="rot">Semana ${a}</div><h2>${MODS[a-1][0]}</h2>
+        <p>${todos?"Você fez tudo desta semana. A próxima libera em "+(DATAS[a]||"breve")+".":"Próximo passo: "+PASSOS[prox]}</p>
+        <button class="btn" onclick="ir('${todos?"semana":"passo"}',${a},${prox})">${todos?"Rever a semana "+a:"Continuar de onde parei"}</button></div>
+      <h3>Esta semana</h3><div class="passos">${PASSOS.map((p,i)=>`<button class="item ${f[i]?"feito":i==prox?"atual":""}" onclick="ir('passo',${a},${i})"><span class="n">${f[i]?"✓":i+1}</span><span class="t">${p}</span></button>`).join("")}</div>
+      <button class="btn sec" onclick="ir('programa')">Ver as 8 semanas</button>`;
+  }
+  if(tela=="programa"){
+    c.innerHTML=`<h1>Programa</h1><p class="pequeno">8 semanas, uma por vez. Dá para rever qualquer uma que já chegou.</p><div style="margin-top:14px">${MODS.map((_,i)=>itemSemana(i+1)).join("")}</div>`;
+  }
+  if(tela=="semana"){
+    const n=semAberta, f=feitosDe(n);
+    c.innerHTML=`<button class="voltar" onclick="ir('programa')">‹ Programa</button><h1>${MODS[n-1][0]}</h1><p class="pequeno">Semana ${n} de 8</p><p style="margin-top:10px">${MODS[n-1][1]}</p>
+      <h3>Passos da semana</h3><div class="passos">${PASSOS.map((p,i)=>`<button class="item ${f[i]?"feito":""}" onclick="ir('passo',${n},${i})"><span class="n">${f[i]?"✓":i+1}</span><span class="t">${p}${f[i]?'<span class="s">Feito. Dá para rever.</span>':""}</span></button>`).join("")}</div>
+      <div style="display:flex;gap:8px;margin-top:10px">${n>1?`<button class="btn sec" onclick="ir('semana',${n-1})">Semana anterior</button>`:""}${n<8&&estado(n+1)!="fut"?`<button class="btn sec" onclick="ir('semana',${n+1})">Próxima semana</button>`:""}</div>
+      ${n<8&&estado(n+1)=="fut"?`<p class="pequeno" style="margin-top:12px">A semana ${n+1} libera em ${DATAS[n]}.</p>`:""}`;
+  }
+  if(tela=="passo"){
+    const n=semAberta, i=passoAberto, f=feitosDe(n);
+    c.innerHTML=`<button class="voltar" onclick="ir('semana',${n})">‹ Semana ${n}</button><p class="pequeno" style="margin-top:8px">Passo ${i+1} de 4</p><h1>${PASSOS[i].replace(/ \(.*\)/,"")}</h1>
+      <p style="margin-top:12px">${i==3?"Três perguntas curtas sobre como foi a semana. Não tem resposta certa.":"Aqui entra o texto do módulo, em blocos curtos, com o tempo de leitura no topo."}</p>
+      ${i==2||i==3?'<textarea placeholder="Escreva o que quiser. Só você vê."></textarea>':""}
+      <button class="btn verde" onclick="feitosDe(${n})[${i}]=1;ir('${i<3?"passo":"semana"}',${n},${i<3?i+1:0})">${i<3?"Concluir e ir ao próximo passo":"Concluir a semana"}</button>
+      ${i>0?`<button class="btn sec" onclick="ir('passo',${n},${i-1})">Passo anterior</button>`:""}`;
+  }
+  if(tela=="vontade"){
+    // UMA ação na primeira tela. O resto vem depois, um passo por vez.
+    c.innerHTML=`<h1>Estou com vontade agora</h1><p style="margin-top:8px">A vontade forte costuma passar em cerca de 20 minutos. Vamos atravessar juntos, um passo por vez.</p>
+      <button class="btn verde" style="padding:20px;font-size:17px" onclick="mais=false;ir('plano',0,0)">Começar pelo meu plano</button>
+      <p class="pequeno" style="margin-top:18px">Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.</p>`;
+  }
+  if(tela=="plano"){
+    const P=PLANO;
+    const i=semAberta;
+    const total=mais?P.length:Math.min(VIS,P.length);
+    const temMais=!mais&&P.length>VIS;
+    if(i<total){
+      c.innerHTML=`<button class="voltar" onclick="${i>0?`ir('plano',${i-1},${i-1})`:"ir('vontade')"}">‹ Voltar</button><p class="pequeno" style="margin-top:8px">Passo ${i+1} de ${total}</p>
+        <div class="barra"><i style="width:${(i+1)/total*100}%"></i></div>
+        <h1 style="margin-top:24px;font-size:24px">${P[i][0]}</h1>
+        <button class="btn verde" onclick="ir('plano',${i+1},${i+1})">${i==total-1?"Seguir para o fim":"Seguir para o próximo passo"}</button>
+        ${i==total-1&&temMais?`<button class="btn sec" onclick="mais=true;ir('plano',${i+1},${i+1})">Ver mais passos do meu plano (${P.length-VIS})</button>`:""}
+        ${P[i][2]?'<button class="btn sec">Ligar para a Ana</button><button class="btn sec">Mandar mensagem para a Ana</button>':""}
+        <button class="voltar" style="margin-top:18px" onclick="ir('edItem',${i})">Editar este passo</button>`;
+    } else {
+      c.innerHTML=`<h1>Como foi?</h1><p style="margin-top:8px">Sem certo ou errado. Isso só ajuda o seu plano a ficar melhor.</p>
+        <button class="btn verde" onclick="ir('feito')">A vontade passou</button>
+        <button class="btn sec" onclick="ir('feito')">Ainda estou com vontade</button>
+        <button class="btn sec" onclick="ir('feito')">Acabei usando</button>`;
+    }
+  }
+  if(tela=="planoEd"){
+    const av=aviso; aviso="";
+    c.innerHTML=`<button class="voltar" onclick="ir('ferr')">‹ Ferramentas</button><h1>Meu plano para a vontade</h1>
+      <p style="margin-top:8px">É isto que aparece nos primeiros 15 minutos da vontade. Escolha até ${MAX}, entre as sugestões ou os seus.</p>
+      ${av?`<p role="status" style="background:#e3f1e8;border-radius:10px;padding:10px;margin-top:10px;font-weight:600;font-size:14px">${av}</p>`:""}
+      <h3>Passos, na ordem em que aparecem</h3>
+      ${PLANO.map((p,i)=>`<button class="item" onclick="ir('edItem',${i})"><span class="n">${i+1}</span><span class="t">${p[0]}<span class="s">${p[3]=="sug"?"Sugestão da Margem":"Escrito por você"}${p[2]?" · com contato":""}</span></span><span class="tag">Editar</span></button>`).join("")}
+      ${PLANO.length<MAX?`<h3>Sugestões para você (${PLANO.length} de ${MAX} escolhidos)</h3>
+        ${(()=>{const r=SUG.filter(s=>!PLANO.some(p=>p[0]==s));return (verSug?r:r.slice(0,3));})().map(s=>`<button class="item" onclick="PLANO.push(['${s}','Já fiz',${s=="Ligar para alguém"},'sug']);aviso='Passo adicionado ao plano.';ir('planoEd')"><span class="n">+</span><span class="t">${s}</span><span class="tag">Adicionar</span></button>`).join("")}
+        ${!verSug&&SUG.filter(s=>!PLANO.some(p=>p[0]==s)).length>3?`<button class="btn sec" onclick="verSug=true;ir('planoEd')">Ver mais sugestões</button>`:""}
+        <button class="btn sec" onclick="PLANO.push(['','Já fiz',false,'meu']);ir('edItem',${PLANO.length})">Escrever o meu passo</button>`
+      :`<p class="pequeno" style="margin-top:12px">Você já escolheu ${MAX} passos, e na hora da vontade você vê 3 por vez, com a opção de ver os outros. Para trocar um, toque nele e tire do plano. As sugestões voltam a aparecer.</p>`}
+      <button class="btn verde" onclick="ir('plano',0,0)">Ver como fica na hora da vontade</button>`;
+  }
+  if(tela=="edItem"){
+    const i=semAberta, p=PLANO[i];
+    c.innerHTML=`<button class="voltar" onclick="ir('planoEd')">‹ Meu plano</button><p class="pequeno" style="margin-top:8px">Passo ${i+1} de ${PLANO.length}</p>
+      <h1 style="font-size:22px;margin-top:6px">O que ajuda você nesse passo?</h1>
+      <p class="pequeno" style="margin-top:6px">Frases curtas funcionam melhor na hora da vontade.</p>
+      <textarea id="ed">${p[0]}</textarea>
+      <button class="btn verde" onclick="if(PLANO[${i}][0]!=document.getElementById('ed').value)PLANO[${i}][3]='meu';PLANO[${i}][0]=document.getElementById('ed').value;aviso='Passo '+${i+1}+' salvo.';ir('planoEd')">Salvar este passo</button>
+      <button class="btn sec" onclick="ir('planoEd')">Cancelar a mudança</button>
+      ${PLANO.length>1?`<button class="voltar" style="margin-top:18px;color:#8a3a00" onclick="PLANO.splice(${i},1);aviso='Passo tirado do plano.';ir('planoEd')">Tirar este passo do plano</button>`:""}`;
+  }
+  if(tela=="feito"){
+    c.innerHTML=`<h1>Obrigado por contar</h1><p style="margin-top:8px">Anotado. O que vem agora: você pode voltar ao programa quando quiser. Se escorregou, tem um passo a passo para depois.</p>
+      <button class="btn verde" onclick="ir('hoje')">Voltar ao início</button>
+      <button class="btn sec" onclick="ir('plano',0,0)">Rever o meu plano</button>`;
+  }
+  if(tela=="ferr"){
+    const G=(t,ls)=>`<h3>${t}</h3>`+ls.map(l=>`<button class="item" onclick="ir('${l[2]||"form"}',0,0)"><span class="t">${l[0]}<span class="s">${l[1]}</span></span><span class="tag">›</span></button>`).join("");
+    c.innerHTML=`<h1>Ferramentas</h1><p class="pequeno">Tudo o que você montou, num lugar só.</p>`+
+      G("Quando a vontade aperta",[["Meu plano para a vontade","Passos curtos para a hora da vontade","planoEd"],["Se eu escorregar","O que fazer, passo a passo","vontade"]])+
+      G("Meu plano",[["Meu combinado","Dias, limite e o que fazer se quebrar","form"],["Minha meta","Onde você quer chegar","form"],["Minhas frases","As que ajudam na hora","form"]])+
+      G("Registrar",[["Como foi hoje","Leva menos de 1 minuto","form"],["Check-in da semana","Algumas perguntas curtas","passo2"]])+
+      G("Entender melhor",[["Mapa do meu padrão","O que vem antes e o que o uso dá","passo2"],["Os pensamentos que puxam","Reconhecer e responder","passo2"]])+
+      G("Apoio",[["Pessoas do meu apoio","Quem sabe e como falar com essa pessoa","form"],["Falar com um psicólogo parceiro","Sessão paga, com nota","form"],["Configurações","Contato, dados e consentimentos","form"]]);
+  }
+  if(tela=="passo2"){
+    const i=semAberta, Q=["O que aconteceu logo antes da última vez que você usou?","Onde você estava?","Quem estava com você?","O que o uso deu para você naquele momento?"];
+    if(i<Q.length){
+      c.innerHTML=`<button class="voltar" onclick="${i>0?`ir('passo2',${i-1},${i-1})`:"ir('ferr')"}">‹ ${i>0?"Voltar":"Ferramentas"}</button><p class="pequeno" style="margin-top:8px">Pergunta ${i+1} de ${Q.length}</p>
+        <div class="barra"><i style="width:${(i+1)/Q.length*100}%"></i></div>
+        <h1 style="margin-top:20px;font-size:23px">${Q[i]}</h1><textarea placeholder="Escreva do seu jeito. Só você vê."></textarea>
+        <button class="btn verde" onclick="ir('passo2',${i+1},${i+1})">Seguir para a próxima pergunta</button>
+        <button class="btn sec" onclick="ir('passo2',${i+1},${i+1})">Pular esta pergunta</button>`;
+    } else c.innerHTML=`<h1>Mapa guardado</h1><p style="margin-top:8px">Você respondeu e guardou. Agora ele aparece em Ferramentas, e dá para refazer quando quiser.</p><button class="btn verde" onclick="ir('ferr')">Voltar às ferramentas</button>`;
+  }
+  if(tela=="form"){
+    c.innerHTML=`<button class="voltar" onclick="ir('ferr')">‹ Ferramentas</button><h1>Meu combinado</h1><p style="margin-top:8px">Um teste do seu tamanho. Dá para mudar quando precisar.</p>
+      <h3>1. Tipo de combinado</h3><button class="item"><span class="t">Dias sem usar</span></button><button class="item feito"><span class="n">✓</span><span class="t">Um limite por vez</span></button>
+      <h3>2. Quanto</h3><button class="item"><span class="t">Até 2 doses por dia, 3 dias por semana</span></button>
+      <h3>3. Se o combinado quebrar</h3><p class="pequeno">Você vai ver o passo a passo de "Se eu escorregar", sem culpa.</p>
+      <button class="btn verde" onclick="ir('salvo')">Salvar o meu combinado</button>`;
+  }
+  if(tela=="salvo"){
+    c.innerHTML=`<h1>Combinado salvo</h1><p style="margin-top:8px">Ele vai aparecer no início, na semana certa. O que vem agora: seguir o passo do dia.</p><button class="btn verde" onclick="ir('hoje')">Voltar ao início</button><button class="btn sec" onclick="ir('ferr')">Ver as ferramentas</button>`;
+  }
+  c.scrollTop=0;
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>ir(b.dataset.t));
+$("#rev").onchange=$("#sem").onchange=()=>{for(const k in feitos)delete feitos[k];desenhar();};
+desenhar();
+</script>
+</body>
+</html>

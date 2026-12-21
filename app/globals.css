@@ -28,6 +28,10 @@
 @import url('./familia.css');
 @import url('./familia-lp.css');
 @import url('./familia-oferta.css');
+@import url('./prumo-modulo.css');
+@import url('./prumo-passos.css');
+@import url('./prumo-formulario.css');
+@import url('./prumo-apoio.css');
 
 /* Tokens da tela migrados para seu valor real do tokens.css em 18/09/2026.
    Apelidos removidos após cada tela: footer (19/09), side-menu, message-input, onboarding, home, resultado. */
