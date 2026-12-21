@@ -83,7 +83,7 @@ Gravação das respostas como estatística e contato separado: **coberto por P1b
 | P3-T14 | Check-in semanal | P3-T06, P3-T09 | opus · high | feito em 21/12 |
 | P3-T15 | Avisos por e-mail e WhatsApp, e contato humano breve [PENDÊNCIA DO FUNDADOR] | P3-T05 | sonnet · high | feito em 21/12 |
 | P3-T16 | Configurações: avisos, IA, baixar e apagar | P3-T03 | sonnet · high | feito em 16/12 |
-| P3-T17 | Fechamento da P3 | todas da P3 | haiku · low | |
+| P3-T17 | Fechamento da P3 | todas da P3 | haiku · low | feito em 21/12 |
 
 ### P4: abrir vagas (só depois da P3 e da revisão clínica)
 

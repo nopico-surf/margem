@@ -75,7 +75,7 @@ O aviso de novas vagas usa um grupo do WhatsApp (decisão do fundador em 11/12/2
 | P1 | Validação com vagas encerradas: LP, diagnóstico, resultado, página de ajuda, grupo do WhatsApp, medição | Pronta em `docs/prumo/P1-fila.md` |
 | P1c | Correções do que está no ar: textos de privacidade, sessão própria, apagar por programa, aviso do grupo | `docs/prumo/P2-P4-fila.md` |
 | P2 | Texto completo dos 8 módulos em `content/prumo/modulos`, no formato dos módulos do Fôlego, para a revisão clínica | Próxima |
-| P3 | Programa com login: painel, módulos semanais, diário, mapa do uso, combinado de dias, plano de fissura, treino de recusa, check-in | Depois do sinal da validação; fila em `docs/prumo/P2-P4-fila.md` |
+| P3 | Programa com login: painel, módulos semanais, diário, mapa do uso, combinado de dias, plano de fissura, treino de recusa, check-in | feito em 21/12; fila em `docs/prumo/P2-P4-fila.md` |
 | P4 | Abrir vagas: checkout no padrão do Fôlego | Depois da P3; fila em `docs/prumo/P2-P4-fila.md` |
 
 ## 9. Revisão

@@ -66,6 +66,13 @@ Quem escreve coloca na lista "a publicar". Quem lê move para "lido". Cada item 
 | 2026-12-14 | 1 | Prumo, P1b: frase nova de privacidade da tela de resultado (T01, item 4) | docs/prumo/P1b-fila.md, T01 |
 | 2026-12-14 | 1 | Prumo, P1b: os dois blocos novos da página "Precisa de ajuda agora?" (overdose de opioide e mistura; estimulante, MDMA e inalante) | `app/prumo/ajuda-agora/page.tsx`, docs/prumo/P1b-fila.md, T08 |
 | 2026-12-14 | 2 | Prumo, P1b: `NICOTINA`, `AVISO_OUTRA`, `PARAR_METANFETAMINA`, `PARAR_CETAMINA` e todos os `CUIDADOS_*` (opioide, estimulante, metanfetamina, MDMA, psicodélico, cetamina, óxido nitroso, inalante e NPS) | docs/prumo/P1b-fila.md, seção "Os textos" |
+| 2026-12-21 | 1 | Prumo, P3-T04, painel: cartão de alerta "Se estiver difícil agora" (autolesão) e demais textos de alerta | `lib/prumo/painel.ts` (`TEXTOS_PAINEL_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, P3-T06, diário: resposta "Usei e passei mal" e o cartão de alerta com o 192, antes de qualquer outra pergunta | `lib/prumo/diario.ts` (`TEXTOS_DIARIO_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, P3-T09, combinado de dias: tipos, avisos por família antes de salvar e textos da tela | `lib/prumo/combinado.ts` (`TEXTOS_AVISOS_COMBINADO`, `TEXTOS_COMBINADO_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, P3-T11, "Se escorregar": textos das três respostas (bem, passou mal, autolesão), avisos por família e o combinado depois | `lib/prumo/escorregar.ts` (`TEXTOS_ESCORREGAR_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, P3-T12, termos de risco do Prumo (treino e simulador) | `lib/prumo/risco.ts` (`TERMOS_RISCO_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, P3-T14, devolutivas do check-in: frases por sinal (autolesão, corpo, passou mal, PHQ, acima do combinado, vontade, feito) | `lib/prumo/checkin.ts` (`TEXTOS_CHECKIN_PRUMO`, `FRASES_CHECKIN_PRUMO`) |
+| 2026-12-21 | 1 | Prumo, aviso da sessão com psicólogo parceiro | `lib/prumo/sessao.ts` (`TEXTOS_SESSAO_PRUMO`) |
 
 ## Para a revisão clínica (psicólogos e psiquiatras da Margem)
 
