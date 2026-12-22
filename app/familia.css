@@ -1234,6 +1234,7 @@ button.prumo-item:focus-visible {
 }
 
 .prumo-item[data-bloqueado="true"] {
+  border-color: var(--colors-neutral-200);
   background: var(--colors-neutral-50);
   color: var(--colors-neutral-600);
   cursor: default;
