@@ -7,7 +7,7 @@ import type { Contato } from "@/components/familia/ContatosEmergencia";
 // cartão, partido em dois parágrafos de no máximo 3 frases: o que se vê e o que fazer.
 export const TEXTOS_EMERGENCIA_PRUMO: string[][] = [
   [
-    "Overdose de opioide, ou mistura de álcool, calmante, opioide, cetamina e inalante. Respiração muito lenta ou com pausas, pessoa que não acorda quando chamam, lábios ou pontas dos dedos arroxeados, ronco estranho.",
+    "Overdose de opioide ou de GHB, ou mistura de álcool, calmante, opioide, cetamina e inalante. Respiração muito lenta ou com pausas, pessoa que não acorda quando chamam, lábios ou pontas dos dedos arroxeados, ronco estranho.",
     "Ligue 192. Deite a pessoa de lado, solte a roupa do pescoço e fique junto até a ajuda chegar. Não dê nada para comer nem beber.",
   ],
   [

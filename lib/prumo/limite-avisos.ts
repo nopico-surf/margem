@@ -20,6 +20,8 @@ export const AVISOS_NIVEL_1: ReadonlySet<IdAviso> = new Set<IdAviso>([
   "mistura",
   "serotonina",
   "inalante",
+  "ghb",
+  "poppers",
   "tolerancia",
   "parar_opioide",
 ]);

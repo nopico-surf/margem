@@ -19,6 +19,7 @@ const cuidadosDe = (respostas) => blocosDeCuidados(familiasDe(respostas), respos
 
 // Ordem da tabela das 14 famílias da fila, com os blocos CUIDADOS_* de cada uma.
 const ORDEM_DA_TABELA = [
+  "CUIDADOS_GHB",
   "CUIDADOS_OPIOIDE",
   "CUIDADOS_ESTIMULANTE",
   "CUIDADOS_METANFETAMINA",
@@ -27,6 +28,7 @@ const ORDEM_DA_TABELA = [
   "CUIDADOS_CETAMINA",
   "CUIDADOS_OXIDO_NITROSO",
   "CUIDADOS_INALANTE",
+  "CUIDADOS_POPPERS",
   "CUIDADOS_NPS",
 ];
 
@@ -83,7 +85,7 @@ test("tudo marcado sai na ordem da tabela, qualquer que seja a ordem da marcaç�
   const respostas = {
     substancias: ["outra_droga", "remedio", "alcool", "maconha", "nicotina", "apostas"],
     tipo_remedio: ["remedio_dor", "calmante"],
-    qual_droga: ["nps", "inalante", "oxido_nitroso", "cetamina", "psicodelico", "mdma", "metanfetamina"],
+    qual_droga: ["nps", "poppers", "inalante", "oxido_nitroso", "ghb", "cetamina", "psicodelico", "mdma", "metanfetamina"],
   };
   assert.deepEqual(cuidadosDe(respostas), ORDEM_DA_TABELA);
 });

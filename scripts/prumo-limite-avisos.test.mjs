@@ -43,7 +43,7 @@ const CHEIO = {
 test("nível 1 são os seis da fila, mais o PARAR_OPIOIDE (no lugar da abstinência) e a tolerância da P1c-T07", () => {
   assert.deepEqual(
     [...AVISOS_NIVEL_1].sort(),
-    ["abstinencia", "inalante", "ja_teve", "mistura", "parar_opioide", "serotonina", "tolerancia"].sort(),
+    ["abstinencia", "ghb", "inalante", "ja_teve", "mistura", "parar_opioide", "poppers", "serotonina", "tolerancia"].sort(),
   );
 });
 

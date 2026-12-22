@@ -12,6 +12,7 @@ type SecaoDeCuidados = { familia: Familia; bloco: string; droga?: QualDroga };
 
 // Na ordem da tabela da fila: opioide, estimulante, empatogeno, psicodelico, dissociativo, inalante, nps.
 const SECOES: SecaoDeCuidados[] = [
+  { familia: "calmante", bloco: "CUIDADOS_GHB", droga: "ghb" },
   { familia: "opioide", bloco: "CUIDADOS_OPIOIDE" },
   { familia: "estimulante", bloco: "CUIDADOS_ESTIMULANTE" },
   { familia: "estimulante", bloco: "CUIDADOS_METANFETAMINA", droga: "metanfetamina" },
@@ -20,6 +21,7 @@ const SECOES: SecaoDeCuidados[] = [
   { familia: "dissociativo", bloco: "CUIDADOS_CETAMINA", droga: "cetamina" },
   { familia: "dissociativo", bloco: "CUIDADOS_OXIDO_NITROSO", droga: "oxido_nitroso" },
   { familia: "inalante", bloco: "CUIDADOS_INALANTE" },
+  { familia: "nitrito", bloco: "CUIDADOS_POPPERS" },
   { familia: "nps", bloco: "CUIDADOS_NPS" },
 ];
 

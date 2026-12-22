@@ -35,6 +35,7 @@ export const ROTULO_FAMILIA_TREINO: Record<Familia, string> = {
   psicodelico: "psicodélicos",
   dissociativo: "cetamina ou outros dissociativos",
   inalante: "inalantes",
+  nitrito: "poppers",
   nps: "k2 ou outras substâncias novas",
   maconha: "maconha",
   nicotina: "cigarro",

@@ -211,13 +211,16 @@ const ORDEM = [
   "estimulante",
   "mdma",
   "cetamina",
+  "ghb",
   "oxido_nitroso",
+  "poppers",
   "psicodelico",
   "nps",
   "outra",
   "nicotina",
   "parar_opioide",
   "parar_cetamina",
+  "parar_ghb",
   "parar_metanfetamina",
 ];
 
@@ -231,6 +234,7 @@ const BLOCO_DA_FAMILIA = {
   psicodelico: ["AVISO_PSICODELICO"],
   dissociativo: ["AVISO_CETAMINA", "AVISO_OXIDO_NITROSO"],
   inalante: ["AVISO_INALANTE"],
+  nitrito: ["AVISO_POPPERS"],
   nps: ["AVISO_NPS"],
   nicotina: ["NICOTINA"],
   outra: ["AVISO_OUTRA"],
@@ -374,13 +378,16 @@ const BLOCOS_DA_T05 = [
   "AVISO_METANFETAMINA",
   "AVISO_MDMA",
   "AVISO_CETAMINA",
+  "AVISO_GHB",
   "AVISO_OXIDO_NITROSO",
+  "AVISO_POPPERS",
   "AVISO_PSICODELICO",
   "AVISO_NPS",
   "AVISO_OUTRA",
   "NICOTINA",
   "PARAR_OPIOIDE",
   "PARAR_CETAMINA",
+  "PARAR_GHB",
   "PARAR_METANFETAMINA",
 ];
 const BLOCOS_DA_P1 = ["AVISO_ABSTINENCIA_ALCOOL_REMEDIOS", "AVISO_ABSTINENCIA_OUTRAS", "AVISO_PASSOU_MAL"];
@@ -582,7 +589,9 @@ test("T05: cada opção marcada sozinha mostra os blocos da tabela das 14 famíl
     mdma: ["AVISO_MDMA"],
     psicodelico: ["AVISO_PSICODELICO"],
     cetamina: ["AVISO_CETAMINA"],
+    ghb: ["AVISO_GHB"],
     oxido_nitroso: ["AVISO_OXIDO_NITROSO"],
+    poppers: ["AVISO_POPPERS"],
     opioide_ilicito: ["AVISO_OPIOIDE"],
     inalante: ["AVISO_INALANTE"],
     nps: ["AVISO_NPS"],
@@ -604,9 +613,9 @@ test("T05: cada opção marcada sozinha mostra os blocos da tabela das 14 famíl
       assert.ok(resultado.avisos.length > 0, `${chave(folha)} sem bloco nenhum`);
     }
   }
-  // As opções cobrem as 14 famílias.
-  assert.equal(new Set(FOLHAS.flatMap((folha) => familiasDe(folha))).size, 14);
-  assert.equal(new Set(FOLHAS.map(chave).map(familiaDe).filter(Boolean)).size, 14);
+  // As opções cobrem as 15 famílias.
+  assert.equal(new Set(FOLHAS.flatMap((folha) => familiasDe(folha))).size, 15);
+  assert.equal(new Set(FOLHAS.map(chave).map(familiaDe).filter(Boolean)).size, 15);
 });
 
 test("T05, meta: PARAR_CETAMINA e PARAR_METANFETAMINA só com objetivo de parar ou de dar um tempo, abaixo de todos os avisos", () => {
@@ -633,7 +642,7 @@ test("T05, ordem: o caso cheio sai na ordem do item 9, com o alerta de se machuc
     ...SEM_USO,
     substancias: ["alcool", "remedio", "outra_droga", "nicotina", "cocaina_crack"],
     tipo_remedio: ["remedio_dor", "nao_sei_remedio"],
-    qual_droga: ["metanfetamina", "mdma", "psicodelico", "cetamina", "oxido_nitroso", "opioide_ilicito", "inalante", "nps", "outra"],
+    qual_droga: ["metanfetamina", "mdma", "psicodelico", "cetamina", "ghb", "oxido_nitroso", "poppers", "opioide_ilicito", "inalante", "nps", "outra"],
     frequencia: "diario",
     abstinencia: "sim",
     passou_mal: "mais_vezes",
@@ -663,6 +672,7 @@ test("T05: em toda combinação, cada família marcada mostra o seu bloco, na or
     }
     if (respostas.qual_droga?.includes("cetamina")) assert.ok(mostrados.includes("AVISO_CETAMINA"), caso);
     if (respostas.qual_droga?.includes("oxido_nitroso")) assert.ok(mostrados.includes("AVISO_OXIDO_NITROSO"), caso);
+    if (respostas.qual_droga?.includes("ghb")) assert.ok(mostrados.includes("AVISO_GHB"), caso);
     // Nada fica sem nada: sem aviso, só as famílias que já tinham o seu bloco, e a redução de danos sempre vem.
     if (resultado.avisos.length === 0) assert.ok(familias.every((familia) => FAMILIAS_DO_QUE_JA_EXISTE.includes(familia)), caso);
     assert.ok(resultado.reducaoDeDanos.itens.length > 0, caso);

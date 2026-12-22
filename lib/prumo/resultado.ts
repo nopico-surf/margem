@@ -111,7 +111,9 @@ const FAMILIA_POR_VALOR = new Map<string, Familia>([
   ["mdma", "empatogeno"],
   ["psicodelico", "psicodelico"],
   ["cetamina", "dissociativo"],
+  ["ghb", "calmante"],
   ["oxido_nitroso", "dissociativo"],
+  ["poppers", "nitrito"],
   ["opioide_ilicito", "opioide"],
   ["inalante", "inalante"],
   ["nps", "nps"],
@@ -173,13 +175,16 @@ function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
   if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
   if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");
+  if (droga("ghb")) entra("ghb", "AVISO_GHB");
   if (droga("oxido_nitroso")) entra("oxido_nitroso", "AVISO_OXIDO_NITROSO");
+  if (tem("nitrito")) entra("poppers", "AVISO_POPPERS");
   if (tem("psicodelico")) entra("psicodelico", "AVISO_PSICODELICO");
   if (tem("nps")) entra("nps", "AVISO_NPS");
   if (tem("outra")) entra("outra", "AVISO_OUTRA");
   if (tem("nicotina")) entra("nicotina", "NICOTINA");
   if (tem("opioide") && (querParar(r) || reageOuUsaTodoDia(r))) entra("parar_opioide", "PARAR_OPIOIDE");
   if (droga("cetamina") && querParar(r)) entra("parar_cetamina", "PARAR_CETAMINA");
+  if (droga("ghb") && querParar(r)) entra("parar_ghb", "PARAR_GHB");
   if (droga("metanfetamina") && querParar(r)) entra("parar_metanfetamina", "PARAR_METANFETAMINA");
   return lista;
 }

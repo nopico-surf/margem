@@ -63,7 +63,9 @@ Dezoito opções numa tela só não serve para quem chega em fissura. Então a p
 | Ecstasy, MD ou bala | `mdma` | `empatogeno` |
 | LSD, cogumelo, ayahuasca ou DMT | `psicodelico` | `psicodelico` |
 | Cetamina (K, keta) | `cetamina` | `dissociativo` |
+| GHB ou G | `ghb` | `calmante` |
 | Balão, o gás do riso | `oxido_nitroso` | `dissociativo` |
+| Poppers | `poppers` | `nitrito` |
 | Heroína ou fentanil | `opioide_ilicito` | `opioide` |
 | Lança-perfume, loló, cola ou tinner | `inalante` | `inalante` |
 | Algo que você não sabe o que era, ou "maconha sintética" (K2, K4) | `nps` | `nps` |
@@ -77,7 +79,7 @@ Quem marca "Remédio de farmácia" ou "Outra droga" e não escolhe nada na pergu
 | Família | O que define | Bloco de aviso | Bloco de cuidados |
 |---|---|---|---|
 | `alcool` | depressor, abstinência perigosa | o que já existe | o que já existe |
-| `calmante` | depressor, abstinência perigosa | o que já existe | o que já existe |
+| `calmante` | depressor, abstinência perigosa | o que já existe (+ `AVISO_GHB` e `PARAR_GHB`, só com GHB, 22/12/2026) | `CUIDADOS_GHB` (só com GHB) |
 | `remedio_indefinido` | pode ser um ou outro | `AVISO_REMEDIO_INDEFINIDO` | nenhum |
 | `opioide` | respiração, tolerância cai | `AVISO_OPIOIDE` (+ `AVISO_TRAMADOL`) | `CUIDADOS_OPIOIDE` |
 | `estimulante` | coração, temperatura, psicose | `AVISO_ESTIMULANTE` (+ `AVISO_METANFETAMINA`) | `CUIDADOS_ESTIMULANTE`, `CUIDADOS_METANFETAMINA` |
@@ -85,6 +87,7 @@ Quem marca "Remédio de farmácia" ou "Outra droga" e não escolhe nada na pergu
 | `psicodelico` | o que acontece em volta | `AVISO_PSICODELICO` | `CUIDADOS_PSICODELICO` |
 | `dissociativo` | tira a noção do corpo | `AVISO_CETAMINA`, `AVISO_OXIDO_NITROSO` | `CUIDADOS_CETAMINA`, `CUIDADOS_OXIDO_NITROSO` |
 | `inalante` | coração e falta de oxigênio | `AVISO_INALANTE` | `CUIDADOS_INALANTE` |
+| `nitrito` | derruba a pressão, remédio para ereção | `AVISO_POPPERS` | `CUIDADOS_POPPERS` |
 | `nps` | não se sabe a dose | `AVISO_NPS` | `CUIDADOS_NPS` |
 | `maconha` | sem risco agudo de vida | o que já existe | o que já existe |
 | `nicotina` | sem risco agudo | `NICOTINA` | nenhum |
@@ -284,7 +287,7 @@ Página grátis, sem login, sem compra. Mostra o bloco `CUIDADOS_*` de cada fam�
 
 Na página "Precisa de ajuda agora?", acrescentar sem tirar nada:
 
-`Overdose de opioide, ou mistura de álcool, calmante, opioide, cetamina e inalante. Respiração muito lenta ou com pausas, pessoa que não acorda quando chamam, lábios ou pontas dos dedos arroxeados, ronco estranho. Ligue 192. Deite a pessoa de lado, solte a roupa do pescoço e fique junto até a ajuda chegar. Não dê nada para comer nem beber.`
+`Overdose de opioide ou de GHB, ou mistura de álcool, calmante, opioide, cetamina e inalante. Respiração muito lenta ou com pausas, pessoa que não acorda quando chamam, lábios ou pontas dos dedos arroxeados, ronco estranho. Ligue 192. Deite a pessoa de lado, solte a roupa do pescoço e fique junto até a ajuda chegar. Não dê nada para comer nem beber.`
 
 `Estimulante, MDMA e inalante. Dor no peito, falta de ar, convulsão, pele muito quente com confusão, ou desconfiança forte que não passa. Ligue 192 ou vá a uma UPA. Se foi inalante, diga isso para quem atender, porque muda o atendimento. Pensamento de se machucar: 188, a qualquer hora, de graça.`
 

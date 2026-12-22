@@ -13,6 +13,7 @@ export const FAMILIAS_PRUMO: Familia[] = [
   "psicodelico",
   "dissociativo",
   "inalante",
+  "nitrito",
   "nps",
   "maconha",
   "nicotina",

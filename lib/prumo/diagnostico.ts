@@ -14,7 +14,9 @@ export type QualDroga =
   | "mdma"
   | "psicodelico"
   | "cetamina"
+  | "ghb"
   | "oxido_nitroso"
+  | "poppers"
   | "opioide_ilicito"
   | "inalante"
   | "nps"
@@ -31,6 +33,7 @@ export type Familia =
   | "psicodelico"
   | "dissociativo"
   | "inalante"
+  | "nitrito"
   | "nps"
   | "maconha"
   | "nicotina"
@@ -108,7 +111,9 @@ export const ROTULO_SUBSTANCIA: Record<ValorSubstancia, string> = {
   mdma: "Ecstasy, MD ou bala",
   psicodelico: "LSD, cogumelo, ayahuasca ou DMT",
   cetamina: "Cetamina (K, keta)",
+  ghb: "GHB ou G",
   oxido_nitroso: "Balão, o gás do riso",
+  poppers: "Poppers",
   opioide_ilicito: "Heroína ou fentanil",
   inalante: "Lança-perfume, loló, cola ou tinner",
   nps: 'Algo que você não sabe o que era, ou "maconha sintética" (K2, K4)',
@@ -123,7 +128,9 @@ const OPCOES_Q_C: QualDroga[] = [
   "mdma",
   "psicodelico",
   "cetamina",
+  "ghb",
   "oxido_nitroso",
+  "poppers",
   "opioide_ilicito",
   "inalante",
   "nps",
@@ -149,7 +156,9 @@ const FAMILIA_POR_VALOR = new Map<string, Familia>([
   ["mdma", "empatogeno"],
   ["psicodelico", "psicodelico"],
   ["cetamina", "dissociativo"],
+  ["ghb", "calmante"],
   ["oxido_nitroso", "dissociativo"],
+  ["poppers", "nitrito"],
   ["opioide_ilicito", "opioide"],
   ["inalante", "inalante"],
   ["nps", "nps"],
@@ -422,7 +431,9 @@ export type IdAviso =
   | "estimulante"
   | "mdma"
   | "cetamina"
+  | "ghb"
   | "oxido_nitroso"
+  | "poppers"
   | "psicodelico"
   | "nps"
   | "outra"
@@ -430,6 +441,7 @@ export type IdAviso =
   | "tolerancia"
   | "parar_opioide"
   | "parar_cetamina"
+  | "parar_ghb"
   | "parar_metanfetamina";
 
 // Tolerância fora do opioide (P1c-T07, item 3): calmante, remédio que não sabe qual, NPS e "outra" perdem
@@ -467,7 +479,9 @@ export function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   if (tem("estimulante")) entra("estimulante", "AVISO_ESTIMULANTE", ...(droga("metanfetamina") ? ["AVISO_METANFETAMINA"] : []));
   if (tem("empatogeno")) entra("mdma", "AVISO_MDMA");
   if (droga("cetamina")) entra("cetamina", "AVISO_CETAMINA");
+  if (droga("ghb")) entra("ghb", "AVISO_GHB");
   if (droga("oxido_nitroso")) entra("oxido_nitroso", "AVISO_OXIDO_NITROSO");
+  if (tem("nitrito")) entra("poppers", "AVISO_POPPERS");
   if (tem("psicodelico")) entra("psicodelico", "AVISO_PSICODELICO");
   if (tem("nps")) entra("nps", "AVISO_NPS");
   if (tem("outra")) entra("outra", "AVISO_OUTRA");
@@ -476,6 +490,7 @@ export function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {
   // abstinência de álcool ou calmante, com o mesmo gatilho dele, qualquer que seja a meta.
   if (tem("opioide") && (querParar(r) || reageOuUsaTodoDia(r))) entra("parar_opioide", "PARAR_OPIOIDE");
   if (droga("cetamina") && querParar(r)) entra("parar_cetamina", "PARAR_CETAMINA");
+  if (droga("ghb") && querParar(r)) entra("parar_ghb", "PARAR_GHB");
   if (droga("metanfetamina") && querParar(r)) entra("parar_metanfetamina", "PARAR_METANFETAMINA");
   return lista;
 }

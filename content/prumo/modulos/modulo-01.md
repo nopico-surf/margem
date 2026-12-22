@@ -213,6 +213,12 @@ O risco mais grave acontece na hora: o coração pode sair do ritmo. Com o tempo
 Nunca use com saco ou pano cobrindo o rosto, nem sem alguém por perto.
 :::
 
+:::se familia=nitrito
+## Para quem usa poppers
+
+O efeito dura poucos minutos, mas derruba a pressão de uma vez. Com remédio para ereção, como Viagra ou Cialis, essa queda pode ser grave. Nunca engula o líquido, e lábios azulados ou falta de ar são motivo para ligar 192.
+:::
+
 :::se familia=nps
 ## Para quem usa K2, K9, spice ou substâncias novas
 

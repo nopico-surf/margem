@@ -485,6 +485,37 @@ Decida a quantidade antes de começar e evite repetir no meio do efeito, quando 
 Deixe dias entre um uso e outro. Quanto mais frequente, maior o risco para a bexiga.
 Urina com sangue, dor forte ao urinar ou dor de barriga forte e repetida: procure a UBS ou a UPA.
 
+*(nível 1, texto novo de 22/12/2026, pendente de leitura do fundador)*
+[AVISO_GHB_TITULO]
+Sobre GHB
+
+[AVISO_GHB]
+Você contou que usa GHB, o G. A diferença entre a dose que relaxa e a que apaga é muito pequena, e ela muda de um frasco para outro, porque a concentração varia. Por isso passa mal até quem usa há anos.
+O risco é dormir fundo, parar de responder, a respiração ficar lenta e o vômito ir para o pulmão. Misturado com álcool, calmante, opioide ou cetamina, isso fica bem mais provável.
+Se a pessoa não acordar quando chamam, tiver a respiração lenta ou com pausas, vomitar sem acordar ou tiver convulsão: ligue 192, deite de lado e fique junto. Diga que foi GHB, porque isso muda o atendimento.
+Se você usa várias vezes ao dia, parar de uma vez pode causar tremor, ansiedade forte, confusão e convulsão em poucas horas, e isso pode ser grave. Procure um [médico](#profissionais:psiquiatra), uma UPA ou o CAPS AD antes de parar.
+
+*(nível 1, texto novo de 22/12/2026, pendente de leitura do fundador)*
+[PARAR_GHB_TITULO]
+Se você quer parar ou dar um tempo do GHB
+
+[PARAR_GHB]
+O GHB é diferente de quase tudo aqui. Quem usa várias vezes ao dia, inclusive de madrugada para conseguir dormir, pode ter a reação do corpo poucas horas depois da última dose, e ela pode virar convulsão e confusão. Por isso, parar de uma vez é arriscado, e o caminho seguro é com um [médico](#profissionais:psiquiatra), muitas vezes com uma internação curta para a retirada.
+Se o uso é de vez em quando, como em fins de semana, em geral não há essa reação, e dá para dar um tempo. Depois de dias sem usar, o corpo perde parte da tolerância, e voltar com a dose de antes é um dos momentos mais perigosos.
+Tremor, suor, coração disparado, noites sem dormir ou ver coisas que não estão lá: vá a uma UPA ou ligue 192.
+
+[CUIDADOS_GHB_TITULO]
+Se você vai usar GHB
+
+[CUIDADOS_GHB]
+Não misture com álcool, calmante, opioide nem cetamina. É a combinação mais ligada a overdose com GHB.
+Meça com seringa, nunca no gole nem no olho. Uma diferença pequena de volume muda tudo, e o GBL é bem mais forte que o GHB.
+O efeito leva de 15 a 30 minutos para chegar. Espere pelo menos duas horas antes de pensar em repetir.
+Use com alguém sóbrio por perto, que saiba o que fazer se você apagar: deitar de lado e ligar 192.
+Fique deitado ou sentado, longe de escada, água e volante.
+Não deixe a bebida sem vigiar e não aceite bebida de quem você não conhece.
+Quem apagou costuma acordar em algumas horas, mas ligue 192 se não acordar, se a respiração ficar lenta, se vomitar sem acordar ou se tiver convulsão.
+
 *(nível 1)*
 [AVISO_OXIDO_NITROSO_TITULO]
 Sobre balão, o gás do riso
@@ -503,6 +534,29 @@ Nunca com saco plástico ou máscara no rosto, e nunca direto do cilindro grande
 Um por vez, com pausa para respirar ar normal entre eles.
 Nunca sozinho e nunca em lugar fechado.
 Formigamento nos pés ou nas mãos, fraqueza nas pernas ou desequilíbrio: procure um médico e conte do uso.
+
+*(nível 1, texto novo de 22/12/2026, pendente de leitura do fundador)*
+[AVISO_POPPERS_TITULO]
+Sobre poppers
+
+[AVISO_POPPERS]
+Você contou que usa poppers. O efeito passa em poucos minutos, mas ele derruba a pressão de uma vez: tontura, desmaio e queda são o risco na hora.
+O perigo maior é misturar com remédio para ereção, como sildenafila (Viagra) ou tadalafila (Cialis). Juntos, a pressão pode cair demais, com desmaio e problema no coração. Quem usa esses remédios não deve usar poppers no mesmo dia.
+Poppers nunca deve ser engolido, porque é tóxico. Se alguém bebeu, ligue 192.
+Lábios, unhas ou pele azulados ou acinzentados, falta de ar, dor de cabeça forte ou cansaço de repente depois do uso podem ser sinal de que o sangue está levando pouco oxigênio: é 192.
+O uso frequente também pode afetar a visão. Se ficar embaçada ou com uma mancha no centro, procure um oftalmologista e conte do uso.
+
+[CUIDADOS_POPPERS_TITULO]
+Se você vai usar poppers
+
+[CUIDADOS_POPPERS]
+Sentado, nunca em pé. A queda de pressão pode fazer desmaiar.
+Não use no mesmo dia de sildenafila, tadalafila ou outro remédio para ereção.
+Só inalar, direto do frasco. Sem engolir e sem deixar o líquido na pele, que pode queimar.
+Longe de fogo e de cigarro: pega fogo com facilidade.
+Evite se tem problema de coração, pressão baixa, anemia ou glaucoma.
+Espere o efeito passar antes de repetir e deixe dias entre um uso e outro.
+Lábios ou pele azulados, falta de ar ou visão embaçada: procure atendimento, e ligue 192 se for forte.
 
 *(nível 1)*
 [AVISO_INALANTE_TITULO]
@@ -558,7 +612,7 @@ Se você toma remédio psiquiátrico, avise o médico antes de parar ou diminuir
 Sobre misturar
 
 [AVISO_MISTURA]
-Você marcou mais de uma substância que reduz a respiração ou a consciência: álcool, calmante, remédio para dor, cetamina, balão ou inalante. Somadas, uma potencializa a outra, e é a combinação mais ligada a overdose.
+Você marcou mais de uma substância que reduz a respiração ou a consciência: álcool, calmante, GHB, remédio para dor, cetamina, balão ou inalante. Somadas, uma potencializa a outra, e é a combinação mais ligada a overdose.
 Respiração lenta, pessoa que não acorda ou lábios arroxeados: ligue 192.
 
 [AVISO_OUTRA_TITULO]
