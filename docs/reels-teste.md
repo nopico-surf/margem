@@ -140,6 +140,16 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Posts Flux, AGENDADOS (21/12 às ~15h15), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1954187 (grupo 930346, mídia 4293271); 13h post 1954189 (grupo 930348, mídia 4293272); 14h post 1954191 (grupo 930349, mídia 4293290). Nenhum rascunho pendente.
 - Resultado (7 dias): a preencher em 29/12
 
+### 2026-12-23 (quarta; plano gravado em 22/12, execução diária; top 10 por alcance dos últimos 45 dias, consulta de 22/12)
+- Top 10 (IGRE11, consulta de 22/12): 9.232 (cocaína + álcool, 15/12 16h55), 8.548 (Prensado, 17/12 18h), 6.442 (CK, 10/12), 4.235 (cocaína + álcool, 14/12), 3.054 (MDMA, 3/12), 2.577 (ayahuasca, 23/11), 2.243 (K9, 18/11), 2.213 (maconha, 2/12), 2.193 (cocaína no cérebro, 24/11), 1.943 (ansiedade, 25/11).
+- Rodízio: ayahuasca, cocaína no cérebro e K9 foram testados em 22/12; CK, cocaína + álcool e MDMA em 21/12. Os testados há mais tempo são ansiedade, maconha e Prensado (20/12). Por isso esses 3 (temas diferentes), com variante trocada em relação a 20/12.
+- 12h: Ansiedade (Dora), `ansiedade.mp4`, borda `#055c40` / `#e2ff97` (último teste foi figurinha, em 20/12), motivo: 1.943 alcance, 24 salvamentos, 16 compartilhamentos (25/11). Legenda do post 1934448.
+- 13h: Maconha faz rir, `maconha-a2.mp4`, figurinha "Por que dá risada sem motivo?" (último teste foi borda, em 20/12; a figurinha de 17/12 tinha outra pergunta), motivo: 2.213 alcance, 27 salvamentos, 26 compartilhamentos (2/12). Legenda do post 1934449.
+- 14h: Prensado não é flor prensada (Substância 3D), `substancia-3d-v1a.mp4`, borda `#1fb87c` / `#ffffff` (último teste foi figurinha, em 20/12), motivo: 8.548 alcance, 54 salvamentos, 194 compartilhamentos (17/12 18h). Legenda do post 1934450.
+- Variantes em `margem-reels/out/teste/2026-12-23/`.
+- Posts Flux (criados em 22/12 às ~15h20), RASCUNHO, aguardando conversão em Reel de Teste (Claude in Chrome não conectado): 12h post 1965423 (grupo 935649, mídia 4311765); 13h post 1965424 (grupo 935650, mídia 4311768); 14h post 1965425 (grupo 935651, mídia 4311769). Nenhum agendado. Para concluir: abrir flux.reportei.com/post/<grupo>/edit, desligar "Compartilhar no feed", ligar "Publicar como Reel de Teste", e agendar 12h, 13h e 14h de 23/12 (agendar zera as opções: converter depois de agendar e conferir).
+- Resultado (7 dias): a preencher em 30/12
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool
