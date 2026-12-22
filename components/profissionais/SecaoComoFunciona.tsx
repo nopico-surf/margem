@@ -39,10 +39,10 @@ const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
 // Um ícone por passo, na ordem dos passos de comoFuncionaPara. Os passos do perfil usam os mesmos.
 export const ICONES_DOS_PASSOS: ReactNode[] = [
-  <GlifoPsychology key="escolher" className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
-  <IconeAgendarWhatsapp key="whatsapp" className="pathway-icon" />,
-  <GlifoForum key="sessao" className="pathway-icon" color={COR_DO_ICONE} />,
-  <GlifoFactCheck key="valor" className="pathway-icon" color={COR_DO_ICONE} />,
+  <GlifoPsychology key="escolher" className="pathway-icon familia-icone-compensado" size={28} color={COR_DO_ICONE} />,
+  <IconeAgendarWhatsapp key="whatsapp" className="pathway-icon" size={28} />,
+  <GlifoForum key="sessao" className="pathway-icon" size={28} color={COR_DO_ICONE} />,
+  <GlifoFactCheck key="valor" className="pathway-icon" size={28} color={COR_DO_ICONE} />,
 ];
 
 function Botoes({ botoes }: { botoes: Link[] }) {

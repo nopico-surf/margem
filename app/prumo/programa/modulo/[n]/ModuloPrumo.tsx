@@ -451,7 +451,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       contexto={TEXTOS.contexto(numero)}
       acao={
         <Button variante="secondary" tamanho="small" aria-expanded={daLista} onClick={abrirOuFecharLista}>
-          {daLista ? <GlifoClose size={20} /> : <GlifoMenu size={20} />}
+          {daLista ? <GlifoClose size={16} /> : <GlifoMenu size={16} />}
           {daLista ? TEXTOS.fechar : TEXTOS.passos}
         </Button>
       }

@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Header } from "@/components/layout/Header";
 import { KeyboardDiagnostics } from "@/components/app/KeyboardDiagnostics";
 import { Footer } from "@/components/layout/Footer";
 import { SideMenu } from "@/components/layout/SideMenu";
@@ -70,12 +72,13 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
     return () => observador.disconnect();
   }, []);
 
-  // Mede o que ocupa a primeira tela além da foto do hero, pra foto baixar até hero, faixa e cards
-  // caberem juntos no desktop (home.css). Com o campo aberto o hero sai do fluxo: mantém a última medida.
+  // Mede o que ocupa a primeira tela além da foto do hero do campo, pra foto baixar até hero, faixa e
+  // cards caberem juntos no desktop (home.css). O banner do Prumo usa a mesma altura de foto. Com o campo
+  // aberto o hero sai do fluxo: mantém a última medida.
   useEffect(() => {
     const pagina = paginaRef.current;
-    const hero = pagina?.querySelector<HTMLElement>(".home-hero");
-    const foto = pagina?.querySelector<HTMLElement>(".home-hero-foto");
+    const hero = pagina?.querySelector<HTMLElement>(".home-hero:not(.home-banner-prumo)");
+    const foto = hero?.querySelector<HTMLElement>(".home-hero-foto");
     const cards = pagina?.querySelector<HTMLElement>('[data-secao="caminhos"]');
     if (!pagina || !hero || !foto || !cards) return;
 
@@ -163,6 +166,40 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
       <KeyboardDiagnostics />
       <SideMenu open={menuOpen} onClose={closeMenu} rota="/inicio" />
 
+      <section className="home-hero home-banner-prumo" aria-labelledby="home-prumo-titulo" data-secao="prumo">
+        <Header onOpenMenu={openMenu} />
+        <div className="home-hero-corpo">
+          <div className="home-hero-foto">
+            <Image src="/assets/prumo-topo.webp" alt="Duas pessoas conversando num sofá" fill sizes="(min-width: 48em) 50vw, 1vw" priority />
+          </div>
+          <div className="home-hero-coluna">
+            <div className="home-hero-texto">
+              <p className="text-small-regular home-banner-texto">Prumo · um programa da Margem</p>
+              <h2 id="home-prumo-titulo">Diminuir, dar um tempo, parar ou só entender o uso</h2>
+              <p className="text-medium-regular home-banner-texto">
+                Programa online de 8 semanas para quem quer mudar a relação com o álcool, outras drogas ou apostas
+              </p>
+            </div>
+            <div className="home-banner-botoes">
+              <Button tamanho="medium" href="/prumo/diagnostico">
+                Fazer diagnóstico grátis
+              </Button>
+              <Button variante="secondary" tamanho="medium" href="/prumo">
+                Conhecer o Prumo
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="home-conteudo home-conteudo-antes-do-campo">
+        <div className="home-secoes">
+          <div data-secao="profissionais">
+            <CardProfissionais profissionais={profissionais} variante="home" />
+          </div>
+        </div>
+      </div>
+
       <HomeHero
         text={text}
         onChangeText={setText}
@@ -180,10 +217,6 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
         <div className="home-secoes">
           <div data-secao="caminhos">
             <CardHomeGroup onSelect={handleCardClick} />
-          </div>
-
-          <div data-secao="profissionais">
-            <CardProfissionais profissionais={profissionais} variante="home" />
           </div>
 
           <div data-secao="mochila">

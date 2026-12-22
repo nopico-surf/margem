@@ -12,7 +12,7 @@ import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { CardFormacoes } from "@/components/conversa/CardFormacoes";
 import { BannerSugestaoRede } from "@/components/conversa/BannerSugestaoRede";
-import { GlifoBrilho, GlifoCaminho, GlifoOnda, GlifoSol, GlifoVerifiedUser } from "@/components/icons/glifos";
+import { GlifoAutoAwesome, GlifoRoute, GlifoVerifiedUser, GlifoWaves, GlifoWbSunny } from "@/components/icons/glifos";
 import { IconeAgendarWhatsapp, IconeSetaResultado } from "@/components/icons";
 import { FaixaComoFunciona } from "@/components/app/FaixaComoFunciona";
 import { BlocoCannabis, SeloGiratorio } from "@/components/app/BlocoCannabis";
@@ -570,16 +570,16 @@ export default async function GaleriaDeComponentes() {
       <section className="galeria-secao">
         <h2 className="header-medium">Barra do Prumo</h2>
         <p className="text-small-regular galeria-nota">
-          Glifos de traço da barra de baixo (GlifoSol, GlifoCaminho, GlifoOnda, GlifoBrilho), com a aba ativa e as inativas. A barra de verdade fica fixa embaixo, só nas quatro
+          Glifos de traço da barra de baixo (GlifoWbSunny, GlifoRoute, GlifoWaves, GlifoAutoAwesome), com a aba ativa e as inativas. A barra de verdade fica fixa embaixo, só nas quatro
           telas de entrada do programa.
         </p>
         <div className="galeria-palco">
           <ul className="prumo-abas-lista">
             {[
-              { rotulo: "Hoje", Icone: GlifoSol, ativa: true },
-              { rotulo: "Programa", Icone: GlifoCaminho, ativa: false },
-              { rotulo: "Vontade", Icone: GlifoOnda, ativa: false },
-              { rotulo: "Ferramentas", Icone: GlifoBrilho, ativa: false },
+              { rotulo: "Hoje", Icone: GlifoWbSunny, ativa: true },
+              { rotulo: "Programa", Icone: GlifoRoute, ativa: false },
+              { rotulo: "Vontade", Icone: GlifoWaves, ativa: false },
+              { rotulo: "Ferramentas", Icone: GlifoAutoAwesome, ativa: false },
             ].map(({ rotulo, Icone, ativa }) => (
               <li key={rotulo}>
                 <span className="prumo-aba" aria-current={ativa ? "page" : undefined}>

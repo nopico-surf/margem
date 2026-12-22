@@ -218,7 +218,8 @@ export function HomeHero({ text, onChangeText, onSubmit, onOpenMenu, onExpandir,
           if (event.target instanceof HTMLTextAreaElement) expandir();
         }}
       >
-        <Header onOpenMenu={onOpenMenu} onFechar={expandido ? fechar : undefined} />
+        {/* O header da página mora no banner do Prumo, no topo. Aqui ele só aparece com o campo aberto, com o X. */}
+        {expandido && <Header onOpenMenu={onOpenMenu} onFechar={fechar} />}
         <div className="home-hero-corpo">
           <div className="home-hero-foto" ref={fotoRef}>
             <Image src="/assets/dois-amigos-abracando.webp" alt="Duas pessoas se abraçam com carinho" fill sizes="(min-width: 48em) 50vw, 1vw" />

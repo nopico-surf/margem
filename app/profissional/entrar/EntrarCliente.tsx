@@ -61,7 +61,7 @@ export function EntrarCliente({ area, negado = false }: { area: Area; negado?: b
         <ContainerConteudo id="entrar-negado">
           <CardHeader as="h1" title={TITULO} description={ACESSO_NEGADO} />
           <Button tamanho="medium" larguraTotal href={LINK_WHATSAPP} alvoExterno>
-            <IconeAgendarWhatsapp />
+            <IconeAgendarWhatsapp size={20} />
             {BOTAO_WHATSAPP}
           </Button>
         </ContainerConteudo>

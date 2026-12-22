@@ -148,7 +148,7 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
                 Escolher valor
               </Button>
               {variante === "lp" && (
-                <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico">
+                <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico" className="familia-lp-so-desktop">
                   Fazer diagnóstico grátis
                 </Button>
               )}

@@ -1,6 +1,6 @@
 export const TITULO_PRUMO = "Prumo · Margem";
 export const DESCRICAO_PRUMO =
-  "O Prumo é um programa de 8 semanas para quem quer mudar a relação com o álcool, outras drogas ou apostas. Você entende o que o uso resolve e o que ele cobra, monta um plano para quando a vontade apertar e conta com psicólogos e psiquiatras parceiros da Margem.";
+  "O Prumo é um programa online de 8 semanas para quem quer mudar a relação com o álcool, outras drogas ou apostas. Você entende o que o uso resolve e o que ele cobra, monta um plano para quando a vontade apertar e conta com psicólogos e psiquiatras parceiros da Margem.";
 
 // Títulos e descrições dos 8 módulos (desenho, seção 3, na ordem da fila P3-T05). O texto completo está em
 // content/prumo/modulos.

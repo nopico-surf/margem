@@ -81,7 +81,8 @@
   gap: var(--spacing-14);
 }
 
-.home-hero h1 {
+.home-hero h1,
+.home-hero h2 {
   margin: 0;
   font-family: var(--font-urbanist), sans-serif;
   font-size: var(--font-size-2xl);
@@ -130,18 +131,18 @@
     row-gap: var(--spacing-24);
   }
 
-  .home-hero h1 {
+  .home-hero h1,
+  .home-hero h2 {
     font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-5xl);
   }
 }
 
-/* Desktop: hero, faixa "Como funciona" e cards cabem juntos na primeira tela. A foto deixa de seguir
-   só a proporção e baixa até caber; o cover corta a imagem. --home-dobra-ocupada é medido em
-   InicioCliente (tudo do hero que não é foto, mais faixa, título e cards). A largura da foto é metade
-   do corpo do hero menos o gap (as duas colunas são flex 1 1 0), daí o cqi. 15rem é o mínimo: numa
-   janela muito baixa a foto para aí e os cards passam da dobra. */
+/* Desktop: a foto deixa de seguir só a proporção e baixa até caber na primeira tela; o cover corta a
+   imagem. --home-dobra-ocupada é medido em InicioCliente (tudo que não é foto, no hero do campo mais a
+   faixa "Como funciona" e os cards), e o banner do Prumo usa a mesma altura de foto. A largura da foto é
+   metade do corpo do hero menos o gap (as duas colunas são flex 1 1 0), daí o cqi. 15rem é o mínimo. */
 @media (min-width: 1088px) {
   .home-hero-foto {
     aspect-ratio: auto;
@@ -158,6 +159,65 @@
 /* Container do corpo do hero: a altura da foto usa cqi (ver o bloco de 1088px). */
 .home-hero-corpo {
   container-type: inline-size;
+}
+
+/* Vale até o InicioCliente medir, e no esqueleto (que não mede nada): o valor da tela pronta. Sem ele a
+   foto nascia alta e encolhia no primeiro efeito, e a página descia e subia. */
+.home-pagina {
+  --home-dobra-ocupada: 430px;
+}
+
+/* ===== Banner do Prumo =====
+   Mesmo hero verde do campo livre (mesmas classes), com texto e botões no lugar do campo. Fica no topo
+   da /inicio, com o header da página. */
+
+/* Enquadramento fixo, que não depende da proporção do recorte (ela muda com a altura da janela). A foto
+   é 16:9 e as duas pessoas ocupam de 45% a 100% da largura dela. A imagem tem 166,7% da largura do
+   recorte e começa a 66,7% (fica de 40% a 100% da foto), o que põe as duas no meio. A altura é a da
+   própria foto, e o translateY (percentual da altura da imagem) deixa um espaço acima do cabelo. Se o
+   recorte for baixo, corta embaixo. !important porque o next/image (fill) escreve esses estilos inline. */
+.home-banner-prumo .home-hero-foto {
+  container-type: size;
+}
+
+.home-banner-prumo .home-hero-foto img {
+  /* Altura da imagem: a que mostra da cabeça às mãos inteiras (73,8% da foto) no recorte, e nunca menos
+     que o preciso pra cobrir a largura (a foto é 16:9, daí 56,25cqw). */
+  --foto-altura: max(135.5cqh, 56.25cqw);
+  top: calc(-0.1156 * var(--foto-altura)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  /* Centraliza as duas pessoas (o meio delas fica a 72,8% da largura da foto, 1,294 da altura) até onde a
+     foto deixa: nunca mostra o vazio fora dela. */
+  left: clamp(calc(100cqw - 1.778 * var(--foto-altura)), calc(50cqw - 1.294 * var(--foto-altura)), 0px) !important;
+  width: auto !important;
+  height: var(--foto-altura) !important;
+  max-width: none !important;
+}
+
+.home-banner-texto {
+  margin: 0;
+  color: var(--colors-alpha-72);
+}
+
+.home-banner-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.home-banner-botoes .btn {
+  width: 100%;
+}
+
+@media (min-width: 48em) {
+  .home-banner-botoes {
+    flex-direction: row;
+  }
+
+  .home-banner-botoes .btn {
+    width: auto;
+  }
 }
 
 /* ===== Hero com o campo aberto em tela cheia =====
@@ -231,6 +291,17 @@ html.keyboard-cramped .home-hero[data-expandido="true"] .home-hero-texto {
   flex-direction: column;
   gap: var(--spacing-24);
   padding-top: var(--spacing-24);
+}
+
+/* O campo livre vem logo depois dos profissionais: o mesmo respiro entre seções. */
+.home-conteudo-antes-do-campo {
+  padding-bottom: var(--spacing-24);
+}
+
+@media (min-width: 48em) {
+  .home-conteudo-antes-do-campo {
+    padding-bottom: var(--spacing-40);
+  }
 }
 
 .home-secoes {
@@ -1027,14 +1098,6 @@ html.keyboard-cramped .home-hero[data-expandido="true"] .home-hero-texto {
   height: 3.125rem;
   margin-top: var(--spacing-10);
   border-radius: var(--radius-lg);
-}
-
-/* O InicioCliente mede isto na tela pronta (hero fora a foto, mais faixa, título e cards), mas só depois
-   de montar. Até lá, e no esqueleto (que não mede nada), vale o valor da tela pronta: 96 do hero fora a
-   foto + 40 de respiro + 62 da faixa + 40 de gap + 192 do título e dos cards. Sem ele a foto nascia
-   alta e encolhia no primeiro efeito, e a página descia e subia. */
-.home-pagina {
-  --home-dobra-ocupada: 430px;
 }
 
 @media (min-width: 48em) {

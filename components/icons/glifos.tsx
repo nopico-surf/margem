@@ -49,406 +49,262 @@
 //   GlifoCalendarToday        calendar_today
 //   GlifoForum                forum
 //   GlifoPsychology           psychology
-//   GlifoAutoAwesome          auto_awesome        (sem par no Figma ainda; desenho do Material)
-//   GlifoSol, GlifoCaminho, GlifoOnda, GlifoBrilho   (barra do Prumo; de traço, sem par no Figma ainda; desenho do artefato "Ícones da barra do Prumo")
+//   GlifoAutoAwesome          auto_awesome        (sem par no Figma ainda)
+//   GlifoWbSunny              wb_sunny            (barra do Prumo; sem par no Figma ainda)
+//   GlifoRoute                route               (barra do Prumo; sem par no Figma ainda)
+//   GlifoWaves                waves               (barra do Prumo; sem par no Figma ainda)
 //
 // Não há divergência entre os dois lados: todo componente aqui tem o nome do componente no Figma.
 //
-// PARA TROCAR UM DESENHO: exportar o componente do Figma como SVG e substituir aqui só o conteúdo
-// do `d`, mantendo o viewBox. Não colar o SVG inteiro: `fill` precisa continuar sendo `{color}` e
-// `fillOpacity` precisa continuar sendo `{opacity}`, senão a cor volta a ficar presa no desenho.
+// PADRÃO DE TRAÇO (22/12/2026): grade 24, viewBox 0 0 24 24, sem fill, um único <path> por glifo, com
+// pontas e junções redondas. Pontos viram <circle> preenchidos, com raio traco(size) * 0.75. Os desenhos
+// não vêm mais do Figma; os nomes continuam sendo os do Material Symbols. A espessura vem de traco(size),
+// em lib/icones-traco.ts, e só acerta se o tamanho chegar pelo prop `size` (onde o CSS redimensiona o
+// svg, passar o mesmo valor em `size`). Tabela e fórmula em /docs/componentes.md, seção 6.
+//
+// PARA TROCAR UM DESENHO: substituir aqui só o `d` do `<path>` pelo novo traço, na grade 24 e sem fill.
+// Manter o viewBox, `stroke={color}` e `strokeOpacity={opacity}`. Nos pontos, manter `fill={color}` e
+// `fillOpacity={opacity}`. Não colar o SVG inteiro, senão a cor volta a ficar presa no desenho.
 //
 // PARA ACRESCENTAR UM GLIFO: procurar antes no arquivo Ícones e usar o nome de lá. Nunca inventar
 // nome, e nunca nomear pelo lugar onde o ícone aparece. Regra completa em /docs/componentes.md.
-//
-// Os ids são prefixados com o nome do glifo porque vários destes SVGs convivem na mesma página, e
-// ids repetidos fariam um clipPath sobrescrever o outro.
+
+import { traco } from "@/lib/icones-traco";
 
 type GlifoProps = { className?: string; color?: string; opacity?: number; size?: number };
 
 export function GlifoEmail({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Email-email" clipPath="url(#Email-clip0_0_7144)">
-      <g id="Email-Vector">
-      </g>
-      <path id="Email-Vector_2" d="M14.6667 4C14.6667 3.26667 14.0667 2.66667 13.3333 2.66667H2.66667C1.93333 2.66667 1.33333 3.26667 1.33333 4V12C1.33333 12.7333 1.93333 13.3333 2.66667 13.3333H13.3333C14.0667 13.3333 14.6667 12.7333 14.6667 12V4ZM13.3333 4L8 7.33333L2.66667 4H13.3333ZM13.3333 12H2.66667V5.33333L8 8.66667L13.3333 5.33333V12Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Email-clip0_0_7144">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.800 7.500L12 13l8.200-5.5" />
     </svg>
   );
 }
 
 export function GlifoWhatsapp({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Whatsapp-zap">
-      <g id="Whatsapp-Union">
-      <path d="M5.88708 4.91079C6.0159 4.91043 6.12754 4.92229 6.24821 4.97192C6.3817 5.10516 6.44331 5.25397 6.5127 5.4271C6.524 5.45461 6.53566 5.48199 6.54731 5.51033C6.58331 5.59814 6.61883 5.68635 6.65441 5.77434C6.67873 5.83393 6.70316 5.8936 6.72755 5.95316C6.78097 6.08368 6.83398 6.21454 6.88689 6.34527C6.90213 6.38181 6.91875 6.41782 6.93652 6.45321C6.96568 6.58824 6.95585 6.69163 6.89015 6.81411C6.76797 6.99141 6.6326 7.15491 6.48657 7.31351C6.42573 7.41004 6.42564 7.4658 6.44086 7.57816C6.4831 7.66997 6.48331 7.67027 6.546 7.75829C6.55699 7.77459 6.56798 7.79091 6.57931 7.80771C7.1116 8.58445 7.82993 9.22453 8.72717 9.55301C8.83737 9.56302 8.8762 9.56319 8.9701 9.50294C9.12596 9.35899 9.25237 9.18368 9.38086 9.01589C9.39326 8.99972 9.40597 8.98378 9.41874 8.96712C9.44297 8.93538 9.46725 8.90347 9.49123 8.87153C9.57541 8.76067 9.57524 8.76013 9.6362 8.72978C9.89973 8.70886 10.1291 8.85067 10.3559 8.96517C10.3946 8.98437 10.4339 9.00327 10.4728 9.0224C10.5694 9.07011 10.6657 9.11836 10.762 9.16675C10.8231 9.1973 10.8844 9.22759 10.9456 9.25779C10.9656 9.26769 10.9857 9.2775 11.0063 9.2877C11.0446 9.30664 11.0829 9.32607 11.1212 9.34493C11.199 9.38347 11.2721 9.42234 11.3446 9.47043C11.4362 9.74423 11.3458 10.1059 11.229 10.3606C11.025 10.7245 10.6154 10.9445 10.2272 11.0649C9.78138 11.1698 9.29095 11.1006 8.86496 10.9517C8.84258 10.9441 8.8201 10.9368 8.79704 10.929C8.21203 10.7276 7.65732 10.4665 7.15725 10.1018C7.14012 10.0894 7.12265 10.0769 7.10501 10.0641C6.83799 9.86789 6.59699 9.64515 6.35858 9.4158C6.34421 9.4021 6.32962 9.38831 6.31482 9.37419C6.1304 9.19776 5.9664 9.01153 5.80741 8.81236C5.76839 8.76607 5.72955 8.71949 5.69051 8.6732C5.14188 8.00201 4.61541 7.21917 4.67764 6.31601C4.72833 5.82806 4.93408 5.42692 5.28367 5.08181C5.46009 4.94075 5.60872 4.9123 5.82961 4.91209C5.85798 4.91159 5.85814 4.91131 5.88708 4.91079Z" fill={color} fillOpacity={opacity}/>
-      <path fillRule="evenodd" clipRule="evenodd" d="M7.4361 1.35776C9.27662 1.2005 11.0906 1.80772 12.4639 3.02958L12.5116 3.07185L12.7466 3.29229C13.8912 4.42331 14.5638 5.97279 14.662 7.57361V7.57556C14.7257 9.39114 14.1345 11.1244 12.8864 12.4662C12.4075 12.9724 11.8753 13.3803 11.278 13.7212L11.018 13.8636L10.9638 13.8922C10.3599 14.2098 9.68052 14.3961 9.01385 14.5015L9.0132 14.5008L8.95181 14.5119C7.91942 14.6841 6.80034 14.5344 5.82243 14.2056C5.78349 14.1926 5.78307 14.1922 5.74341 14.179H5.7421C5.60196 14.1292 5.4774 14.0714 5.35028 13.9904C5.12357 13.8495 4.95395 13.7647 4.70834 13.8187C4.63344 13.8385 4.55913 13.8617 4.48369 13.8844H4.48238C4.44032 13.8962 4.39781 13.9079 4.35569 13.9195C4.26705 13.9441 4.17841 13.9696 4.0899 13.9949C3.88488 14.0532 3.6779 14.1053 3.47278 14.1575C3.35778 14.1869 3.24239 14.2168 3.12732 14.2466C3.08127 14.2585 3.03492 14.2705 2.98887 14.2824C2.95471 14.2912 2.95419 14.291 2.91965 14.2999C2.82493 14.3244 2.72964 14.3489 2.63492 14.3734C2.54217 14.3974 2.44883 14.4216 2.35607 14.4456C2.31261 14.4568 2.26893 14.4682 2.22547 14.4794C2.16506 14.495 2.10433 14.5106 2.04392 14.5262L1.98711 14.5412C1.85432 14.5756 1.72195 14.6123 1.59005 14.6504L1.58614 14.6511C1.55657 14.6578 1.53639 14.6625 1.50973 14.6647C1.48498 14.6667 1.45352 14.6667 1.40002 14.6667C1.37949 14.6667 1.3598 14.6574 1.34712 14.6413C1.33447 14.6252 1.33045 14.6039 1.33537 14.5841C1.40727 14.2937 1.4824 14.004 1.56132 13.7153C1.57213 13.6757 1.58317 13.636 1.59397 13.5963C1.61669 13.513 1.63912 13.4293 1.66189 13.346C1.69125 13.2385 1.7208 13.131 1.75005 13.0235C1.95994 12.252 1.95993 12.2509 2.06678 11.8816C2.07356 11.858 2.08069 11.8344 2.08767 11.8101C2.11739 11.7068 2.14743 11.603 2.17845 11.4999C2.18826 11.466 2.19838 11.4321 2.20849 11.3972C2.22067 11.3564 2.22051 11.3536 2.232 11.3152C2.23688 11.2781 2.23622 11.2551 2.23134 11.2346C2.22583 11.2115 2.21486 11.187 2.19412 11.1461L2.19347 11.1448C2.1782 11.1127 2.17832 11.1125 2.16277 11.0798C2.15185 11.0579 2.14073 11.0354 2.12947 11.0128C1.2957 9.32442 1.16743 7.47365 1.77683 5.6885C1.84844 5.48813 1.93429 5.29605 2.0289 5.10717C2.04064 5.08363 2.05272 5.05924 2.06482 5.03499C2.21079 4.74488 2.36284 4.45925 2.55787 4.19225L2.61599 4.11227C3.0216 3.56186 3.49838 3.04319 4.06052 2.64138L4.14672 2.5783L4.14737 2.57765C5.08813 1.90926 6.19098 1.48088 7.34402 1.36687C7.37392 1.36385 7.404 1.36086 7.43479 1.35776H7.4361ZM10.9318 13.8337C10.7862 13.9102 10.636 13.9786 10.4825 14.0405C10.5577 14.0102 10.6325 13.9786 10.7059 13.9449L10.9318 13.8337L10.9867 13.8044C10.9688 13.814 10.9503 13.8239 10.9318 13.8337ZM8.14661 2.59716C6.54951 2.56305 5.09847 3.24902 4.00827 4.39123L4.00893 4.39188C3.09099 5.42737 2.57058 6.83047 2.65517 8.21282L2.68651 8.55031C2.77993 9.34316 3.01783 10.1616 3.4767 10.8028L3.47735 10.8035C3.4901 10.8214 3.50275 10.8396 3.51588 10.8581L3.55114 10.9049L3.56029 10.9218C3.60529 11.0416 3.58758 11.1777 3.55702 11.299C3.54146 11.3607 3.52156 11.4219 3.50282 11.4784C3.48382 11.5358 3.46641 11.5877 3.45319 11.6345C3.44276 11.6719 3.43224 11.7096 3.42184 11.747C3.39449 11.8454 3.36646 11.9446 3.33891 12.0429C3.2947 12.2006 3.25084 12.3585 3.20699 12.5163C3.19162 12.5714 3.17611 12.6271 3.16062 12.6821C3.1513 12.7155 3.14215 12.7484 3.13254 12.7829C3.12426 12.8124 3.1156 12.8415 3.10707 12.8719C3.09813 12.9037 3.09461 12.918 3.09271 12.9292C3.29812 12.8924 3.49958 12.8426 3.70396 12.7874C3.74079 12.7776 3.77878 12.7679 3.81563 12.7581C3.971 12.7169 4.12668 12.6751 4.2819 12.6333C4.37752 12.6076 4.47355 12.5825 4.56924 12.5572C4.60533 12.5476 4.64161 12.5377 4.67764 12.528C4.72811 12.5143 4.77887 12.5009 4.82915 12.4876L4.91666 12.4642L4.92254 12.4623C4.99201 12.4503 5.05096 12.4546 5.10735 12.4714C5.16128 12.4875 5.21077 12.5152 5.26146 12.5449C6.54364 13.2805 7.99615 13.4909 9.43376 13.1242L9.59833 13.0768C10.4162 12.8247 11.1472 12.3717 11.7671 11.7815L11.8448 11.7086C12.0381 11.5224 12.2054 11.3218 12.3653 11.1045L12.3999 11.0571C13.2391 9.90192 13.5393 8.47811 13.3324 7.07551L13.275 6.78159C13.1221 6.09819 12.8341 5.43712 12.4201 4.87438C12.3993 4.84593 12.3782 4.81655 12.3568 4.78724C12.2039 4.58208 12.0353 4.39187 11.8565 4.20591C11.8251 4.17309 11.7939 4.14003 11.7632 4.10707L11.5849 3.9315C10.6681 3.08293 9.38297 2.65172 8.14661 2.59716ZM12.8374 12.4213L13.0477 12.184C13.05 12.1812 13.0519 12.1782 13.0542 12.1755C12.9842 12.2587 12.9122 12.3409 12.8374 12.4213ZM3.46102 10.8971C3.47903 10.9209 3.4792 10.9209 3.49759 10.9452C3.51595 10.9941 3.52182 11.0475 3.5198 11.1032C3.52079 11.076 3.52058 11.0492 3.51719 11.0233L3.49825 10.9446C3.47984 10.9203 3.47972 10.9203 3.46168 10.8964L3.46102 10.8971ZM1.50842 8.71547C1.50984 8.72746 1.51282 8.73925 1.5143 8.75124C1.51002 8.71656 1.50562 8.68192 1.50189 8.64719C1.50433 8.66992 1.50575 8.69276 1.50842 8.71547ZM2.58791 8.21737C2.59519 8.32333 2.60558 8.43032 2.61795 8.53795L2.58791 8.21737ZM1.47773 8.38254C1.47849 8.39383 1.48018 8.40506 1.481 8.41635C1.47945 8.39489 1.47777 8.37345 1.47643 8.35198C1.47706 8.36215 1.47705 8.37237 1.47773 8.38254ZM14.5967 7.99173C14.5973 7.96594 14.5997 7.94018 14.6 7.91435L14.5993 7.86298C14.5992 7.90597 14.5976 7.94886 14.5967 7.99173ZM13.5277 4.35352L13.5042 4.31645C13.4763 4.27463 13.4475 4.23342 13.4186 4.19225C13.4559 4.24539 13.4921 4.29929 13.5277 4.35352ZM12.4188 3.07965C12.4345 3.09358 12.4503 3.10757 12.4665 3.12192C12.8218 3.43799 13.1362 3.79312 13.4075 4.1773C13.1363 3.79297 12.8225 3.43734 12.4671 3.12127C12.451 3.10694 12.4352 3.09292 12.4195 3.079C12.3881 3.05112 12.3553 3.02499 12.3235 2.99772C12.3553 3.02496 12.3875 3.05177 12.4188 3.07965ZM3.72289 2.99252C3.71917 2.99574 3.71551 2.99904 3.71179 3.00227C3.77192 2.95005 3.83298 2.89895 3.8953 2.84946L3.72289 2.99252ZM11.6208 2.47036C11.8213 2.6007 12.0152 2.74252 12.202 2.89498C12.1877 2.88327 12.174 2.87079 12.1596 2.85922C11.986 2.72002 11.806 2.59057 11.6208 2.47036ZM7.35055 1.43319C7.20794 1.44729 7.06561 1.46609 6.92477 1.48977C6.90005 1.49392 6.87562 1.49962 6.85097 1.50407C7.01603 1.4744 7.18236 1.45042 7.3499 1.43384L7.35055 1.43319Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      </g>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 21l1.400-4.800a9 9 0 1 1 3.400 3.400zM8.800 8.500c0 3.700 3 6.700 6.700 6.700l.9-1.600l-2.300-1.1l-.9 1c-1.3-.5-2.300-1.5-2.800-2.800l1-.9l-1.100-2.300z" />
     </svg>
   );
 }
 
 export function GlifoInstagram({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Instagram-instagram" clipPath="url(#Instagram-clip0_0_65)">
-      <g id="Instagram-Group">
-      <g id="Instagram-Vector">
-      </g>
-      <g id="Instagram-Vector_2">
-      </g>
-      </g>
-      <path id="Instagram-Vector_3" d="M8.05595 1.53145C6.24679 1.53145 6.01929 1.53979 5.30845 1.57145C4.59762 1.60479 4.11345 1.71645 3.68929 1.88145C3.24416 2.04839 2.84107 2.31095 2.50845 2.65062C2.16878 2.98324 1.90622 3.38632 1.73929 3.83145C1.57429 4.25479 1.46179 4.73979 1.42929 5.44812C1.39762 6.16062 1.38929 6.38729 1.38929 8.19895C1.38929 10.009 1.39762 10.2356 1.42929 10.9465C1.46262 11.6565 1.57429 12.1406 1.73929 12.5648C1.91012 13.0031 2.13762 13.3748 2.50845 13.7456C2.87845 14.1165 3.25012 14.3448 3.68845 14.5148C4.11345 14.6798 4.59679 14.7923 5.30679 14.8248C6.01845 14.8565 6.24512 14.8648 8.05595 14.8648C9.86679 14.8648 10.0926 14.8565 10.8043 14.8248C11.5135 14.7915 11.9993 14.6798 12.4235 14.5148C12.8683 14.3477 13.2711 14.0852 13.6035 13.7456C13.9743 13.3748 14.2018 13.0031 14.3726 12.5648C14.5368 12.1406 14.6493 11.6565 14.6826 10.9465C14.7143 10.2356 14.7226 10.009 14.7226 8.19812C14.7226 6.38729 14.7143 6.16062 14.6826 5.44895C14.6493 4.73979 14.5368 4.25479 14.3726 3.83145C14.2057 3.38632 13.9431 2.98324 13.6035 2.65062C13.2708 2.31095 12.8677 2.04839 12.4226 1.88145C11.9976 1.71645 11.5126 1.60395 10.8035 1.57145C10.0918 1.53979 9.86595 1.53145 8.05429 1.53145H8.05595ZM7.45845 2.73312H8.05679C9.83679 2.73312 10.0476 2.73895 10.7501 2.77145C11.4001 2.80062 11.7535 2.90979 11.9885 3.00062C12.2993 3.12145 12.5218 3.26645 12.7551 3.49979C12.9885 3.73312 13.1326 3.95479 13.2535 4.26645C13.3451 4.50062 13.4535 4.85395 13.4826 5.50395C13.5151 6.20645 13.5218 6.41729 13.5218 8.19645C13.5218 9.97562 13.5151 10.1873 13.4826 10.8898C13.4535 11.5398 13.3443 11.8923 13.2535 12.1273C13.1458 12.4164 12.9753 12.6779 12.7543 12.8931C12.521 13.1265 12.2993 13.2706 11.9876 13.3915C11.7543 13.4831 11.401 13.5915 10.7501 13.6215C10.0476 13.6531 9.83679 13.6606 8.05679 13.6606C6.27679 13.6606 6.06512 13.6531 5.36262 13.6215C4.71262 13.5915 4.36012 13.4831 4.12512 13.3915C3.83581 13.2842 3.57395 13.114 3.35845 12.8931C3.13701 12.6778 2.96623 12.4159 2.85845 12.1265C2.76762 11.8923 2.65845 11.539 2.62929 10.889C2.59762 10.1865 2.59095 9.97562 2.59095 8.19479C2.59095 6.41395 2.59762 6.20479 2.62929 5.50229C2.65929 4.85229 2.76762 4.49895 2.85929 4.26395C2.98012 3.95312 3.12512 3.73062 3.35845 3.49729C3.59179 3.26395 3.81345 3.11979 4.12512 2.99895C4.36012 2.90729 4.71262 2.79895 5.36262 2.76895C5.97762 2.74062 6.21595 2.73229 7.45845 2.73145V2.73312ZM11.6151 3.83979C11.5101 3.83979 11.406 3.86048 11.309 3.90068C11.2119 3.94089 11.1237 3.99981 11.0494 4.0741C10.9751 4.14839 10.9162 4.23658 10.876 4.33364C10.8358 4.4307 10.8151 4.53473 10.8151 4.63979C10.8151 4.74484 10.8358 4.84887 10.876 4.94593C10.9162 5.04299 10.9751 5.13119 11.0494 5.20547C11.1237 5.27976 11.2119 5.33869 11.309 5.37889C11.406 5.41909 11.5101 5.43979 11.6151 5.43979C11.8273 5.43979 12.0308 5.3555 12.1808 5.20547C12.3308 5.05544 12.4151 4.85196 12.4151 4.63979C12.4151 4.42761 12.3308 4.22413 12.1808 4.0741C12.0308 3.92407 11.8273 3.83979 11.6151 3.83979ZM8.05679 4.77479C7.60268 4.7677 7.1517 4.85102 6.7301 5.0199C6.3085 5.18878 5.92471 5.43985 5.60108 5.75847C5.27744 6.0771 5.02042 6.45693 4.84499 6.87584C4.66955 7.29475 4.5792 7.74437 4.5792 8.19854C4.5792 8.6527 4.66955 9.10233 4.84499 9.52124C5.02042 9.94015 5.27744 10.32 5.60108 10.6386C5.92471 10.9572 6.3085 11.2083 6.7301 11.3772C7.1517 11.546 7.60268 11.6294 8.05679 11.6223C8.95557 11.6083 9.8128 11.2414 10.4434 10.6008C11.0741 9.96028 11.4275 9.09743 11.4275 8.19854C11.4275 7.29964 11.0741 6.4368 10.4434 5.79624C9.8128 5.15569 8.95557 4.78881 8.05679 4.77479ZM8.05679 5.97562C8.34865 5.97562 8.63765 6.03311 8.9073 6.1448C9.17695 6.25649 9.42195 6.4202 9.62833 6.62658C9.83471 6.83295 9.99842 7.07796 10.1101 7.34761C10.2218 7.61725 10.2793 7.90626 10.2793 8.19812C10.2793 8.48998 10.2218 8.77899 10.1101 9.04863C9.99842 9.31828 9.83471 9.56329 9.62833 9.76966C9.42195 9.97604 9.17695 10.1398 8.9073 10.2514C8.63765 10.3631 8.34865 10.4206 8.05679 10.4206C7.46734 10.4206 6.90204 10.1865 6.48524 9.76966C6.06844 9.35287 5.83429 8.78756 5.83429 8.19812C5.83429 7.60868 6.06844 7.04337 6.48524 6.62658C6.90204 6.20978 7.46734 5.97562 8.05679 5.97562Z" fill={color} fillOpacity={opacity} />
-      </g>
-      <defs>
-      <clipPath id="Instagram-clip0_0_65">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500zM8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0" />
+      <circle cx="17" cy="7.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }
 
 export function GlifoMenu({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Menu-menu" clipPath="url(#Menu-clip0_0_2268)">
-      <g id="Menu-Vector">
-      </g>
-      <path id="Menu-Vector_2" d="M4 18H20C20.55 18 21 17.55 21 17C21 16.45 20.55 16 20 16H4C3.45 16 3 16.45 3 17C3 17.55 3.45 18 4 18ZM4 13H20C20.55 13 21 12.55 21 12C21 11.45 20.55 11 20 11H4C3.45 11 3 11.45 3 12C3 12.55 3.45 13 4 13ZM3 7C3 7.55 3.45 8 4 8H20C20.55 8 21 7.55 21 7C21 6.45 20.55 6 20 6H4C3.45 6 3 6.45 3 7Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Menu-clip0_0_2268">
-      <rect width="24" height="24" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   );
 }
 
 export function GlifoClose({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Close-close" clipPath="url(#Close-clip0_0_168)">
-      <g id="Close-Vector">
-      </g>
-      <path id="Close-Vector_2" d="M18.3 5.71C17.91 5.32 17.28 5.32 16.89 5.71L12 10.59L7.11 5.7C6.72 5.31 6.09 5.31 5.7 5.7C5.31 6.09 5.31 6.72 5.7 7.11L10.59 12L5.7 16.89C5.31 17.28 5.31 17.91 5.7 18.3C6.09 18.69 6.72 18.69 7.11 18.3L12 13.41L16.89 18.3C17.28 18.69 17.91 18.69 18.3 18.3C18.69 17.91 18.69 17.28 18.3 16.89L13.41 12L18.3 7.11C18.68 6.73 18.68 6.09 18.3 5.71V5.71Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Close-clip0_0_168">
-      <rect width="24" height="24" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }
 
 export function GlifoArrowBack({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="ArrowBack-arrow_back" clipPath="url(#ArrowBack-clip0_0_475)">
-      <g id="ArrowBack-Vector">
-      </g>
-      <path id="ArrowBack-Vector_2" d="M20 11H7.83L13.42 5.41L12 4L4 12L12 20L13.41 18.59L7.83 13H20V11Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="ArrowBack-clip0_0_475">
-      <rect width="24" height="24" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 12H4.5M11 5.5L4.5 12l6.5 6.5" />
     </svg>
   );
 }
 
 export function GlifoDoubleArrowDown({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="SetaBaixo-double_arrow_down" clipPath="url(#SetaBaixo-clip0_0_118)">
-      <g id="SetaBaixo-Vector">
-      </g>
-      <path id="SetaBaixo-Vector_2" d="M11.9913 9.52597L10.7538 8.30519L7.99129 11.0498L5.22876 8.30519L4 9.52597L7.99129 13.5L11.9913 9.52597ZM12 4.72078L10.7625 3.5L8 6.24459L5.23747 3.5L4 4.72078L8 8.69481L12 4.72078Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="SetaBaixo-clip0_0_118">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 6l6 6l6-6M6 12.5l6 6l6-6" />
     </svg>
   );
 }
 
 export function GlifoCheckBox({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="CheckBox-check_box" clipPath="url(#CheckBox-clip0_0_9)">
-      <g id="CheckBox-Vector">
-      </g>
-      <path id="CheckBox-Vector_2" d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM10.71 16.29C10.32 16.68 9.69 16.68 9.3 16.29L5.71 12.7C5.32 12.31 5.32 11.68 5.71 11.29C6.1 10.9 6.73 10.9 7.12 11.29L10 14.17L16.88 7.29C17.27 6.9 17.9 6.9 18.29 7.29C18.68 7.68 18.68 8.31 18.29 8.7L10.71 16.29V16.29Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="CheckBox-clip0_0_9">
-      <rect width="24" height="24" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 3.500h10a3.500 3.500 0 0 1 3.500 3.500v10a3.500 3.500 0 0 1-3.500 3.500H7A3.500 3.500 0 0 1 3.500 17V7A3.500 3.500 0 0 1 7 3.500zM8 12.200l2.800 2.800L16 9.500" />
     </svg>
   );
 }
 
 export function GlifoQuestionAnswer({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="QuestionAnswer-question_answer" clipPath="url(#QuestionAnswer-clip0_0_7264)">
-      <g id="QuestionAnswer-Vector">
-      </g>
-      <path id="QuestionAnswer-Vector_2" d="M10 2.66667V7.33333H3.44667L3.05333 7.72667L2.66667 8.11333V2.66667H10ZM10.6667 1.33333H2C1.63333 1.33333 1.33333 1.63333 1.33333 2V11.3333L4 8.66667H10.6667C11.0333 8.66667 11.3333 8.36667 11.3333 8V2C11.3333 1.63333 11.0333 1.33333 10.6667 1.33333ZM14 4H12.6667V10H4V11.3333C4 11.7 4.3 12 4.66667 12H12L14.6667 14.6667V4.66667C14.6667 4.3 14.3667 4 14 4Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="QuestionAnswer-clip0_0_7264">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6a2.500 2.500 0 0 1 2.500-2.500h8A2.500 2.500 0 0 1 16 6v4.500a2.500 2.500 0 0 1-2.500 2.500H7l-4 3.5zM19 8.500a2.500 2.500 0 0 1 2 2.500v10l-4-3.500h-6.500A2.500 2.500 0 0 1 8 16" />
     </svg>
   );
 }
 
 export function GlifoPanTool({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="PanTool-pan_tool" clipPath="url(#PanTool-clip0_0_7120)">
-      <g id="PanTool-Vector">
-      </g>
-      <path id="PanTool-Vector_2" d="M12 16H7.63333C6.91333 16 6.20667 15.7 5.70667 15.18L0.84 10.1067L2.22 8.88667C2.63333 8.52 3.24 8.44667 3.72667 8.70667L5.33333 9.56V3.19333C5.33333 2.27333 6.08 1.52667 7 1.52667C7.11333 1.52667 7.22667 1.54 7.34 1.56C7.4 0.693333 8.12 0.00666667 9 0.00666667C9.57333 0.00666667 10.0733 0.293333 10.3733 0.733333C10.5667 0.653333 10.78 0.613333 11 0.613333C11.92 0.613333 12.6667 1.36 12.6667 2.28V2.46667C12.7733 2.44667 12.8867 2.43333 13 2.43333C13.92 2.43333 14.6667 3.18 14.6667 4.1V13.3333C14.6667 14.8067 13.4733 16 12 16ZM2.76 10.1867L6.66667 14.2533C6.92 14.5133 7.26667 14.6667 7.62667 14.6667H12C12.7333 14.6667 13.3333 14.0667 13.3333 13.3333V4.1C13.3333 3.91333 13.1867 3.76667 13 3.76667C12.8133 3.76667 12.6667 3.91333 12.6667 4.1V8H11.3333V2.28C11.3333 2.09333 11.1867 1.94667 11 1.94667C10.8133 1.94667 10.6667 2.09333 10.6667 2.28V8H9.33333V1.67333C9.33333 1.48667 9.18667 1.34 9 1.34C8.81333 1.34 8.66667 1.48667 8.66667 1.67333V8H7.33333V3.19333C7.33333 3.00667 7.18667 2.86 7 2.86C6.81333 2.86 6.66667 3.01333 6.66667 3.19333V11.7733L3.1 9.88667L2.76 10.1867V10.1867Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="PanTool-clip0_0_7120">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V13V8.500a1.500 1.500 0 0 1 3 0V15a6.500 6.500 0 0 1-6.500 6.5c-3 0-4.500-1.5-6-3.8l-2-3.2a1.500 1.500 0 0 1 2.500-1.600L8 15" />
     </svg>
   );
 }
 
 export function GlifoLink({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Link-link" clipPath="url(#Link-clip0_0_7324)">
-      <g id="Link-Vector">
-      </g>
-      <path id="Link-Vector_2" d="M11.3333 4.66667H9.33333C8.96667 4.66667 8.66667 4.96667 8.66667 5.33333C8.66667 5.7 8.96667 6 9.33333 6H11.3333C12.4333 6 13.3333 6.9 13.3333 8C13.3333 9.1 12.4333 10 11.3333 10H9.33333C8.96667 10 8.66667 10.3 8.66667 10.6667C8.66667 11.0333 8.96667 11.3333 9.33333 11.3333H11.3333C13.1733 11.3333 14.6667 9.84 14.6667 8C14.6667 6.16 13.1733 4.66667 11.3333 4.66667ZM5.33333 8C5.33333 8.36667 5.63333 8.66667 6 8.66667H10C10.3667 8.66667 10.6667 8.36667 10.6667 8C10.6667 7.63333 10.3667 7.33333 10 7.33333H6C5.63333 7.33333 5.33333 7.63333 5.33333 8ZM6.66667 10H4.66667C3.56667 10 2.66667 9.1 2.66667 8C2.66667 6.9 3.56667 6 4.66667 6H6.66667C7.03333 6 7.33333 5.7 7.33333 5.33333C7.33333 4.96667 7.03333 4.66667 6.66667 4.66667H4.66667C2.82667 4.66667 1.33333 6.16 1.33333 8C1.33333 9.84 2.82667 11.3333 4.66667 11.3333H6.66667C7.03333 11.3333 7.33333 11.0333 7.33333 10.6667C7.33333 10.3 7.03333 10 6.66667 10Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Link-clip0_0_7324">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 7.500H7.500a4.500 4.500 0 0 0 0 9H10M14 7.500h2.500a4.500 4.500 0 0 1 0 9H14M8.500 12h7" />
     </svg>
   );
 }
 
 export function GlifoPlace({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Place-place" clipPath="url(#Place-clip0_0_7108)">
-      <g id="Place-Vector">
-      </g>
-      <path id="Place-Vector_2" d="M8 8C7.175 8 6.5 7.34 6.5 6.53333C6.5 5.72667 7.175 5.06667 8 5.06667C8.825 5.06667 9.5 5.72667 9.5 6.53333C9.5 7.34 8.825 8 8 8ZM12.5 6.68C12.5 4.018 10.5125 2.13333 8 2.13333C5.4875 2.13333 3.5 4.018 3.5 6.68C3.5 8.396 4.9625 10.6693 8 13.3827C11.0375 10.6693 12.5 8.396 12.5 6.68ZM8 0.666667C11.15 0.666667 14 3.028 14 6.68C14 9.11467 11.9975 11.9967 8 15.3333C4.0025 11.9967 2 9.11467 2 6.68C2 3.028 4.85 0.666667 8 0.666667Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Place-clip0_0_7108">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 21.500c-4.500-4.5-7-8-7-11.500a7 7 0 0 1 14 0c0 3.500-2.500 7-7 11.500zM9.500 10a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0" />
     </svg>
   );
 }
 
 export function GlifoPhone({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Phone-phone" clipPath="url(#Phone-clip0_0_7080)">
-      <g id="Phone-Vector">
-      </g>
-      <path id="Phone-Vector_2" d="M4.36 3.33333C4.4 3.92667 4.5 4.50667 4.66 5.06L3.86 5.86C3.58667 5.06 3.41333 4.21333 3.35333 3.33333H4.36V3.33333ZM10.9333 11.3467C11.5 11.5067 12.08 11.6067 12.6667 11.6467V12.64C11.7867 12.58 10.94 12.4067 10.1333 12.14L10.9333 11.3467V11.3467ZM5 2H2.66667C2.3 2 2 2.3 2 2.66667C2 8.92667 7.07333 14 13.3333 14C13.7 14 14 13.7 14 13.3333V11.0067C14 10.64 13.7 10.34 13.3333 10.34C12.5067 10.34 11.7 10.2067 10.9533 9.96C10.8867 9.93333 10.8133 9.92667 10.7467 9.92667C10.5733 9.92667 10.4067 9.99333 10.2733 10.12L8.80667 11.5867C6.92 10.62 5.37333 9.08 4.41333 7.19333L5.88 5.72667C6.06667 5.54 6.12 5.28 6.04667 5.04667C5.8 4.3 5.66667 3.5 5.66667 2.66667C5.66667 2.3 5.36667 2 5 2Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Phone-clip0_0_7080">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6.500 3.500h2.3a1 1 0 0 1 1 .8l.8 3.6a1 1 0 0 1-.4 1L8.500 10.200a12 12 0 0 0 5.3 5.3l1.3-1.7a1 1 0 0 1 1-.4l3.600.8a1 1 0 0 1 .8 1v2.3a3 3 0 0 1-3 3C9.500 20.500 3.500 14.500 3.500 6.500a3 3 0 0 1 3-3z" />
     </svg>
   );
 }
 
 export function GlifoMessageFlye({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="MessageFlye-message_flye">
-      <path id="MessageFlye-Vector" d="M13.657 1.45424C13.7502 1.52025 13.8171 1.58528 13.8777 1.68199C13.8884 1.69814 13.899 1.71428 13.91 1.73092C14.0409 1.96828 14.0093 2.24463 13.9395 2.49544C13.8855 2.6746 13.8259 2.85187 13.7657 3.029C13.7352 3.11889 13.7055 3.20902 13.6758 3.29914C13.6335 3.42732 13.5909 3.55545 13.5481 3.68348C13.4568 3.95687 13.3687 4.23127 13.2815 4.50601C13.2401 4.63631 13.1985 4.76651 13.1568 4.89671C13.1482 4.92359 13.1396 4.95046 13.1307 4.97815C13.002 5.37993 12.8717 5.78123 12.7417 6.1826C12.5824 6.67411 12.4237 7.16577 12.2666 7.65796C12.0972 8.18862 11.9259 8.71864 11.7542 9.24856C11.5867 9.76538 11.42 10.2824 11.2548 10.8C11.1471 11.1374 11.0387 11.4745 10.9295 11.8115C10.9234 11.8305 10.9172 11.8495 10.9109 11.8691C10.8545 12.0433 10.798 12.2174 10.7415 12.3915C10.5676 12.9271 10.5676 12.9271 10.3983 13.4641C10.391 13.4876 10.3837 13.5112 10.3762 13.5354C10.3441 13.6388 10.3122 13.7422 10.2809 13.8459C10.1814 14.1712 10.07 14.4099 9.77721 14.5995C9.59043 14.688 9.31689 14.6813 9.12197 14.6244C8.85213 14.4992 8.72025 14.3005 8.61765 14.0306C8.60611 13.9967 8.59472 13.9628 8.58348 13.9289C8.57709 13.91 8.5707 13.8911 8.56412 13.8717C8.54299 13.8091 8.52208 13.7465 8.50116 13.6839C8.48597 13.6388 8.47077 13.5936 8.45555 13.5485C8.41444 13.4264 8.37353 13.3043 8.33269 13.1821C8.30716 13.1058 8.28159 13.0295 8.25601 12.9532C8.16676 12.6869 8.0777 12.4206 7.98879 12.1542C7.90589 11.9058 7.82256 11.6577 7.73902 11.4095C7.66728 11.1964 7.59587 10.9831 7.52471 10.7697C7.48222 10.6423 7.43959 10.515 7.39662 10.3878C7.35627 10.2683 7.31633 10.1487 7.27671 10.0289C7.26209 9.98497 7.24732 9.94107 7.23239 9.89722C7.21207 9.83744 7.19227 9.77751 7.17261 9.71751C7.16656 9.70014 7.16052 9.68276 7.15429 9.66486C7.12857 9.58456 7.11902 9.53692 7.14234 9.45488C7.17073 9.40348 7.19948 9.35534 7.23383 9.30774C7.24584 9.29092 7.25786 9.27411 7.27024 9.25678C7.2898 9.22981 7.2898 9.22981 7.30975 9.20229C7.33819 9.16255 7.36661 9.12279 7.39502 9.08303C7.40986 9.06234 7.4247 9.04164 7.43999 9.02032C7.51423 8.91638 7.58739 8.81169 7.66057 8.707C7.67561 8.68549 7.69066 8.66399 7.70617 8.64183C7.84104 8.44901 7.97538 8.25582 8.1097 8.06262C8.26728 7.83603 8.4255 7.6099 8.58391 7.38389C8.65946 7.27607 8.73495 7.16821 8.81045 7.06036C8.84076 7.01706 8.87108 6.97375 8.9014 6.93045C8.92391 6.8983 8.92391 6.8983 8.94687 6.86549C9.0833 6.67062 9.0833 6.67062 9.12878 6.60566C9.15908 6.56238 9.18938 6.5191 9.21967 6.47581C9.29571 6.36717 9.3718 6.25858 9.44802 6.15006C9.65347 5.85738 9.85654 5.56316 10.0578 5.26757C9.84365 5.40769 9.63373 5.55333 9.42432 5.70037C9.29109 5.79389 9.15751 5.88685 9.02321 5.97884C8.77806 6.14684 8.53429 6.31682 8.29041 6.48665C8.1402 6.59124 7.98993 6.69572 7.83966 6.80022C7.71284 6.88842 7.58604 6.97665 7.45927 7.06493C7.22526 7.22786 6.99116 7.39062 6.75586 7.5517C6.66038 7.61718 6.56538 7.68329 6.47069 7.74991C6.44795 7.7659 6.42521 7.78189 6.40178 7.79836C6.35803 7.82917 6.31432 7.86002 6.27065 7.89095C6.2305 7.91922 6.19002 7.94703 6.14918 7.97429C6.0814 8.02015 6.0814 8.02015 6.0231 8.07424C5.91402 8.16263 5.83897 8.20703 5.69606 8.19556C5.57347 8.16783 5.45585 8.12551 5.33754 8.0836C5.29178 8.06842 5.246 8.05334 5.20017 8.03837C5.07619 7.99749 4.95277 7.95509 4.82941 7.91237C4.70001 7.86783 4.57017 7.82465 4.44037 7.7813C4.22245 7.7083 4.00487 7.63438 3.78749 7.55982C3.50886 7.46426 3.22975 7.37022 2.95045 7.27665C2.70987 7.19605 2.46952 7.11478 2.22921 7.03339C2.15218 7.00733 2.07513 6.98136 1.99808 6.95539C1.87677 6.91447 1.75561 6.87313 1.63456 6.83148C1.59023 6.81628 1.54586 6.80122 1.50144 6.7863C1.16949 6.67462 0.878773 6.55012 0.712043 6.22304C0.671006 6.12288 0.6648 6.02609 0.667075 5.91876C0.667395 5.9004 0.667716 5.88204 0.668046 5.86313C0.676118 5.61278 0.751341 5.4925 0.912318 5.30381C1.14669 5.11278 1.47073 5.04445 1.75469 4.95543C1.86859 4.91972 1.98236 4.88361 2.09614 4.84752C2.15775 4.82799 2.21936 4.80847 2.28097 4.78897C2.62451 4.68016 2.96734 4.56918 3.31017 4.45817C3.49113 4.39957 3.67211 4.34106 3.8531 4.28257C3.87077 4.27686 3.88844 4.27115 3.90664 4.26527C4.2401 4.15753 4.57383 4.05065 4.90767 3.94409C5.44002 3.77417 5.97173 3.60232 6.50335 3.43013C6.99492 3.27092 7.48664 3.11223 7.97889 2.95513C8.48712 2.79294 8.99479 2.62906 9.50232 2.46472C10.372 2.18314 10.372 2.18314 10.7917 2.04798C10.8385 2.03289 10.8385 2.03289 10.8864 2.01749C11.0377 1.96878 11.1891 1.92019 11.3405 1.87181C11.3986 1.85327 11.4566 1.83472 11.5146 1.81617C11.5427 1.80718 11.5709 1.79819 11.5998 1.78893C11.7668 1.7354 11.9333 1.68079 12.0996 1.62519C12.2043 1.59023 12.3091 1.55572 12.4139 1.52126C12.4619 1.50535 12.5098 1.48923 12.5576 1.47286C12.928 1.34617 13.2945 1.24401 13.657 1.45424Z" fill={color} fillOpacity={opacity}/>
-      </g>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 3L3 9l8 4l4 8zM11 13L21 3" />
     </svg>
   );
 }
 
 export function GlifoSecurity({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Security-security" clipPath="url(#Security-clip0_0_100)">
-      <g id="Security-Vector">
-      </g>
-      <path id="Security-Vector_2" d="M8 0.666667L2 3.33333V7.33333C2 11.0333 4.56 14.4933 8 15.3333C11.44 14.4933 14 11.0333 14 7.33333V3.33333L8 0.666667ZM8 7.99333H12.6667C12.3133 10.74 10.48 13.1867 8 13.9533V8H3.33333V4.2L8 2.12667V7.99333Z" fill={color} fillOpacity={opacity}/>
-      </g>
-      <defs>
-      <clipPath id="Security-clip0_0_100">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7.5 3v5.500c0 4.5-3 8-7.5 9.500c-4.500-1.500-7.500-5-7.500-9.500V6zM12 3v18M4.500 12h15" />
     </svg>
   );
 }
 
 export function GlifoArrowForwardIos({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="ArrowForwardIos-arrow_forward_ios" clipPath="url(#ArrowForwardIos-clip0_0_42)">
-      <g id="ArrowForwardIos-Vector" opacity="0.87">
-      </g>
-      <path id="ArrowForwardIos-Vector_2" d="M4.92 14.0067C5.24667 14.3333 5.77333 14.3333 6.1 14.0067L11.64 8.46667C11.9 8.20667 11.9 7.78667 11.64 7.52667L6.1 1.98667C5.77333 1.66 5.24667 1.66 4.92 1.98667C4.59333 2.31333 4.59333 2.84 4.92 3.16667L9.74667 8L4.91333 12.8333C4.59333 13.1533 4.59333 13.6867 4.92 14.0067V14.0067Z" fill={color} fillOpacity={opacity} />
-      </g>
-      <defs>
-      <clipPath id="ArrowForwardIos-clip0_0_42">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8.5 4.5L16 12l-7.5 7.5" />
     </svg>
   );
 }
 
 export function GlifoInfo({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g id="Info-info" clipPath="url(#Info-clip0_0_7208)">
-      <g id="Info-Vector">
-      </g>
-      <path id="Info-Vector_2" d="M7.33333 4.66667H8.66667V6H7.33333V4.66667ZM7.33333 7.33333H8.66667V11.3333H7.33333V7.33333ZM8 1.33333C4.32 1.33333 1.33333 4.32 1.33333 8C1.33333 11.68 4.32 14.6667 8 14.6667C11.68 14.6667 14.6667 11.68 14.6667 8C14.6667 4.32 11.68 1.33333 8 1.33333ZM8 13.3333C5.06 13.3333 2.66667 10.94 2.66667 8C2.66667 5.06 5.06 2.66667 8 2.66667C10.94 2.66667 13.3333 5.06 13.3333 8C13.3333 10.94 10.94 13.3333 8 13.3333Z" fill={color} fillOpacity={opacity} />
-      </g>
-      <defs>
-      <clipPath id="Info-clip0_0_7208">
-      <rect width="16" height="16" fill="white"/>
-      </clipPath>
-      </defs>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v5.5" />
+      <circle cx="12" cy="7.85" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }
 
-
-// Os cinco abaixo são 24x24, ao contrário dos anteriores. Vieram da tela /bem-vindo (Cards LP).
-
 export function GlifoVerifiedUser({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM19 11C19 15.52 16.02 19.69 12 20.93C7.98 19.69 5 15.52 5 11V6.3L12 3.19L19 6.3V11ZM7.41 11.59L6 13L10 17L18 9L16.59 7.58L10 14.17L7.41 11.59Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7.5 3v5.500c0 4.5-3 8-7.5 9.500c-4.500-1.500-7.500-5-7.500-9.500V6zM8.500 11.800l2.500 2.500l4.500-4.800" />
     </svg>
   );
 }
 
 export function GlifoLock({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM9 6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8H9V6ZM18 20H6V10H18V20ZM12 17C13.1 17 14 16.1 14 15C14 13.9 13.1 13 12 13C10.9 13 10 13.9 10 15C10 16.1 10.9 17 12 17Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.500 10h9a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3zM8 10V7a4 4 0 0 1 8 0v3M12 14.500v2" />
     </svg>
   );
 }
 
 export function GlifoHealing({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M17.73 12.02L21.71 8.04C22.1 7.65 22.1 7.02 21.71 6.63L17.37 2.29C16.98 1.9 16.35 1.9 15.96 2.29L11.98 6.27L8 2.29C7.8 2.1 7.55 2 7.29 2C7.04 2 6.78 2.1 6.59 2.29L2.25 6.63C1.86 7.02 1.86 7.65 2.25 8.04L6.23 12.02L2.25 16C1.86 16.39 1.86 17.02 2.25 17.41L6.59 21.75C6.98 22.14 7.61 22.14 8 21.75L11.98 17.77L15.96 21.75C16.16 21.95 16.41 22.04 16.67 22.04C16.93 22.04 17.18 21.94 17.38 21.75L21.72 17.41C22.11 17.02 22.11 16.39 21.72 16L17.73 12.02V12.02ZM12 9C12.55 9 13 9.45 13 10C13 10.55 12.55 11 12 11C11.45 11 11 10.55 11 10C11 9.45 11.45 9 12 9ZM7.29 10.96L3.66 7.34L7.29 3.71L10.91 7.33L7.29 10.96ZM10 13C9.45 13 9 12.55 9 12C9 11.45 9.45 11 10 11C10.55 11 11 11.45 11 12C11 12.55 10.55 13 10 13ZM12 15C11.45 15 11 14.55 11 14C11 13.45 11.45 13 12 13C12.55 13 13 13.45 13 14C13 14.55 12.55 15 12 15ZM14 11C14.55 11 15 11.45 15 12C15 12.55 14.55 13 14 13C13.45 13 13 12.55 13 12C13 11.45 13.45 11 14 11ZM16.66 20.34L13.03 16.72L16.66 13.09L20.28 16.71L16.66 20.34Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M13.500 4.500a4.200 4.200 0 0 1 6 6l-9 9a4.200 4.200 0 0 1-6-6zM8.500 9.500l6 6" />
     </svg>
   );
 }
 
 export function GlifoAutoAwesome({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M19 9L20.25 6.25L23 5L20.25 3.75L19 1L17.75 3.75L15 5L17.75 6.25L19 9ZM11.5 9.5L9 4L6.5 9.5L1 12L6.5 14.5L9 20L11.5 14.5L17 12L11.5 9.5ZM19 15L17.75 17.75L15 19L17.75 20.25L19 23L20.25 20.25L23 19L20.25 17.75L19 15Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.5 4.5c.9 4.6 3 6.7 7.5 7.5c-4.5.8-6.6 3-7.5 7.5c-.9-4.5-3-6.7-7.5-7.5c4.5-.8 6.6-2.9 7.5-7.5zM18.5 2.5v4M16.5 4.5h4" />
     </svg>
   );
 }
 
 export function GlifoWork({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 6H17V4C17 2.89 16.11 2 15 2H9C7.89 2 7 2.89 7 4V6H4C2.89 6 2 6.89 2 8V19C2 20.11 2.89 21 4 21H20C21.11 21 22 20.11 22 19V8C22 6.89 21.11 6 20 6ZM9 4H15V6H9V4ZM20 19H4V17H20V19ZM20 14H4V8H7V10H9V8H15V10H17V8H20V14Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6.500 8h11a3.500 3.500 0 0 1 3.500 3.500v5a3.500 3.500 0 0 1-3.500 3.500h-11A3.500 3.500 0 0 1 3 16.500v-5A3.500 3.500 0 0 1 6.500 8zM8.500 8V6.500A2.500 2.500 0 0 1 11 4h2a2.500 2.500 0 0 1 2.500 2.500V8M3 13h18" />
     </svg>
   );
 }
 
 export function GlifoGroups({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M4 13C5.1 13 6 12.1 6 11C6 9.9 5.1 9 4 9C2.9 9 2 9.9 2 11C2 12.1 2.9 13 4 13ZM5.13 14.1C4.76 14.04 4.39 14 4 14C3.01 14 2.07 14.21 1.22 14.58C0.48 14.9 0 15.62 0 16.43V18H4.5V16.39C4.5 15.56 4.73 14.78 5.13 14.1ZM20 13C21.1 13 22 12.1 22 11C22 9.9 21.1 9 20 9C18.9 9 18 9.9 18 11C18 12.1 18.9 13 20 13ZM24 16.43C24 15.62 23.52 14.9 22.78 14.58C21.93 14.21 20.99 14 20 14C19.61 14 19.24 14.04 18.87 14.1C19.27 14.78 19.5 15.56 19.5 16.39V18H24V16.43ZM16.24 13.65C15.07 13.13 13.63 12.75 12 12.75C10.37 12.75 8.93 13.14 7.76 13.65C6.68 14.13 6 15.21 6 16.39V18H18V16.39C18 15.21 17.32 14.13 16.24 13.65ZM8.07 16C8.16 15.77 8.2 15.61 8.98 15.31C9.95 14.93 10.97 14.75 12 14.75C13.03 14.75 14.05 14.93 15.02 15.31C15.79 15.61 15.83 15.77 15.93 16H8.07ZM12 8C12.55 8 13 8.45 13 9C13 9.55 12.55 10 12 10C11.45 10 11 9.55 11 9C11 8.45 11.45 8 12 8ZM12 6C10.34 6 9 7.34 9 9C9 10.66 10.34 12 12 12C13.66 12 15 10.66 15 9C15 7.34 13.66 6 12 6Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7 19c.3-3.300 2.200-5 5-5s4.700 1.700 5 5M3 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0M2 18c.2-2.300 1.300-3.500 3.500-3.700M22 18c-.2-2.300-1.300-3.500-3.500-3.700" />
     </svg>
   );
 }
 
-// Os seis abaixo são 28x28 e vêm dos cards "Você pode começar por aqui" da home (um por caminho, na
-// ordem de CARDS_HOME). Dois deles vieram do Figma com o desenho menor que a caixa (person_add_alt_1
-// e support); o translate os recoloca no mesmo lugar em que estão lá.
-
 export function GlifoCached({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M22.1667 9.33333L17.5 14H21C21 17.8617 17.8617 21 14 21C12.8217 21 11.7017 20.7083 10.7333 20.1833L9.03 21.8867C10.465 22.7967 12.1683 23.3333 14 23.3333C19.1567 23.3333 23.3333 19.1567 23.3333 14H26.8333L22.1667 9.33333ZM7 14C7 10.1383 10.1383 7 14 7C15.1783 7 16.2983 7.29167 17.2667 7.81667L18.97 6.11333C17.535 5.20333 15.8317 4.66667 14 4.66667C8.84333 4.66667 4.66667 8.84333 4.66667 14H1.16667L5.83333 18.6667L10.5 14H7Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12a7 7 0 0 1 12-4.900L19 9M19 4.500V9h-4.500M19 12a7 7 0 0 1-12 4.900L5 15M5 19.500V15h4.500" />
     </svg>
   );
 }
 
 export function GlifoSick({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M8.54 12.32L9.77667 11.0833L8.54 9.84667L9.77667 8.61L12.25 11.0833L9.77667 13.5567L8.54 12.32ZM5.25 10.5C5.285 10.5 5.30833 10.5117 5.34333 10.5117C6.73167 7.08167 10.08 4.66667 14 4.66667C16.555 4.66667 18.8533 5.69333 20.545 7.35C20.72 6.65 21.07 5.845 21.49 5.06333C19.46 3.36 16.8467 2.33333 13.9883 2.33333C8.295 2.33333 3.55833 6.42833 2.54333 11.83C3.19667 11.0133 4.18833 10.5 5.25 10.5ZM24.5 12.25C24.01 12.25 23.5433 12.145 23.1117 11.9933C23.2517 12.635 23.3333 13.3117 23.3333 14C23.3333 19.1567 19.1567 23.3333 14 23.3333C10.08 23.3333 6.73167 20.9183 5.34333 17.4883C5.30833 17.4883 5.285 17.5 5.25 17.5C4.64333 17.5 4.03667 17.3367 3.5 17.0333C3.12667 16.8233 2.81167 16.5433 2.54333 16.2167C3.58167 21.595 8.295 25.6667 13.9767 25.6667C20.44 25.6667 25.6667 20.44 25.6667 14C25.6667 13.3583 25.5967 12.7283 25.5033 12.11C25.1767 12.1917 24.85 12.25 24.5 12.25ZM24.5 3.5C24.5 3.5 22.1667 6.88333 22.1667 8.16667C22.1667 9.45 23.2167 10.5 24.5 10.5C25.7833 10.5 26.8333 9.45 26.8333 8.16667C26.8333 6.88333 24.5 3.5 24.5 3.5ZM18.2233 8.61L15.75 11.0833L18.2233 13.5567L19.46 12.32L18.2233 11.0833L19.46 9.84667L18.2233 8.61ZM9.98667 19.8333C10.7917 18.445 12.285 17.5 14 17.5C15.715 17.5 17.2083 18.445 18.0133 19.8333H19.9733C19.04 17.4417 16.7183 15.75 14 15.75C12.985 15.75 12.0167 15.9833 11.165 16.415L6.98833 14C6.98833 13.3933 6.685 12.81 6.125 12.495C5.285 12.0167 4.22333 12.2967 3.73333 13.1367C3.255 13.9767 3.535 15.0383 4.375 15.5283C4.935 15.855 5.6 15.82 6.11333 15.5283L9.57833 17.535C8.91333 18.1533 8.37667 18.9467 8.02667 19.8333H9.98667Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 8.500l3 1.5l-3 1.5M17 8.500L14 10l3 1.500M8 16.500l1.3-1.200l1.400 1.2l1.3-1.200l1.3 1.200l1.4-1.200l1.3 1.200" />
     </svg>
   );
 }
 
 export function GlifoSentimentDissatisfied({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M18.0833 12.8333C19.0498 12.8333 19.8333 12.0498 19.8333 11.0833C19.8333 10.1168 19.0498 9.33333 18.0833 9.33333C17.1168 9.33333 16.3333 10.1168 16.3333 11.0833C16.3333 12.0498 17.1168 12.8333 18.0833 12.8333Z" fill={color} fillOpacity={opacity} />
-      <path d="M9.91667 12.8333C10.8832 12.8333 11.6667 12.0498 11.6667 11.0833C11.6667 10.1168 10.8832 9.33333 9.91667 9.33333C8.95017 9.33333 8.16667 10.1168 8.16667 11.0833C8.16667 12.0498 8.95017 12.8333 9.91667 12.8333Z" fill={color} fillOpacity={opacity} />
-      <path d="M14 16.3333C11.2817 16.3333 8.96 18.025 8.02667 20.4167H9.975C10.78 19.0283 12.2733 18.0833 14 18.0833C15.7267 18.0833 17.2083 19.0283 18.025 20.4167H19.9733C19.04 18.025 16.7183 16.3333 14 16.3333V16.3333ZM13.9883 2.33333C7.54833 2.33333 2.33333 7.56 2.33333 14C2.33333 20.44 7.54833 25.6667 13.9883 25.6667C20.44 25.6667 25.6667 20.44 25.6667 14C25.6667 7.56 20.44 2.33333 13.9883 2.33333ZM14 23.3333C8.84333 23.3333 4.66667 19.1567 4.66667 14C4.66667 8.84333 8.84333 4.66667 14 4.66667C19.1567 4.66667 23.3333 8.84333 23.3333 14C23.3333 19.1567 19.1567 23.3333 14 23.3333Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 16.500c1-1.500 2.300-2.200 4-2.200s3 .7 4 2.200" />
+      <circle cx="8.500" cy="9.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="15.500" cy="9.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }
 
 export function GlifoPersonAddAlt1({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path transform="translate(1.1667 4.6667)" d="M14 4.66667C14 2.08833 11.9117 0 9.33333 0C6.755 0 4.66667 2.08833 4.66667 4.66667C4.66667 7.245 6.755 9.33333 9.33333 9.33333C11.9117 9.33333 14 7.245 14 4.66667ZM11.6667 4.66667C11.6667 5.95 10.6167 7 9.33333 7C8.05 7 7 5.95 7 4.66667C7 3.38333 8.05 2.33333 9.33333 2.33333C10.6167 2.33333 11.6667 3.38333 11.6667 4.66667ZM0 16.3333V18.6667H18.6667V16.3333C18.6667 13.23 12.4483 11.6667 9.33333 11.6667C6.21833 11.6667 0 13.23 0 16.3333ZM2.33333 16.3333C2.56667 15.505 6.18333 14 9.33333 14C12.4717 14 16.0767 15.4933 16.3333 16.3333H2.33333ZM22.1667 12.8333V9.33333H25.6667V7H22.1667V3.5H19.8333V7H16.3333V9.33333H19.8333V12.8333H22.1667Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 7.500a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 20c.5-3.800 3.300-5.500 7-5.500s6.500 1.700 7 5.500M18.500 8v6M15.500 11h6" />
     </svg>
   );
 }
 
 export function GlifoSupport({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path transform="translate(2.3333 2.3333)" d="M11.6667 0C5.22667 0 0 5.22667 0 11.6667C0 18.1067 5.22667 23.3333 11.6667 23.3333C18.1067 23.3333 23.3333 18.1067 23.3333 11.6667C23.3333 5.22667 18.1067 0 11.6667 0ZM20.37 8.30667L17.1267 9.64833C16.5317 8.06167 15.2833 6.80167 13.685 6.21833L15.0267 2.975C17.4767 3.90833 19.425 5.85667 20.37 8.30667ZM11.6667 15.1667C9.73 15.1667 8.16667 13.6033 8.16667 11.6667C8.16667 9.73 9.73 8.16667 11.6667 8.16667C13.6033 8.16667 15.1667 9.73 15.1667 11.6667C15.1667 13.6033 13.6033 15.1667 11.6667 15.1667ZM8.31833 2.96333L9.68333 6.20667C8.07333 6.79 6.80167 8.06167 6.20667 9.67167L2.96333 8.31833C3.90833 5.85667 5.85667 3.90833 8.31833 2.96333ZM2.96333 15.015L6.20667 13.6733C6.80167 15.2833 8.06167 16.5433 9.67167 17.1267L8.30667 20.37C5.85667 19.425 3.90833 17.4767 2.96333 15.015ZM15.0267 20.37L13.685 17.1267C15.2833 16.5317 16.5433 15.2717 17.1267 13.6617L20.37 15.0267C19.425 17.4767 17.4767 19.425 15.0267 20.37Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M5.600 5.600l3.600 3.600M14.800 14.800l3.6 3.6M18.400 5.600l-3.600 3.600M9.200 14.800l-3.600 3.600" />
     </svg>
   );
 }
 
 export function GlifoMotionPhotosPaused({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M25.6667 14C25.6667 20.44 20.44 25.6667 14 25.6667C7.56 25.6667 2.33333 20.44 2.33333 14C2.33333 12.6117 2.59 11.2933 3.03333 10.0567L5.22667 10.85C4.865 11.83 4.66667 12.8917 4.66667 14C4.66667 19.145 8.855 23.3333 14 23.3333C19.145 23.3333 23.3333 19.145 23.3333 14C23.3333 8.855 19.145 4.66667 14 4.66667C12.8917 4.66667 11.8417 4.865 10.8617 5.22667L10.0683 3.02167C11.305 2.59 12.6233 2.33333 14 2.33333C20.44 2.33333 25.6667 7.56 25.6667 14ZM6.41667 4.66667C5.44833 4.66667 4.66667 5.44833 4.66667 6.41667C4.66667 7.385 5.44833 8.16667 6.41667 8.16667C7.385 8.16667 8.16667 7.385 8.16667 6.41667C8.16667 5.44833 7.385 4.66667 6.41667 4.66667ZM12.8333 18.6667V9.33333H10.5V18.6667H12.8333ZM17.5 18.6667V9.33333H15.1667V18.6667H17.5Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20.200 8.200A9 9 0 1 1 15.800 3.800M10 9v6M14 9v6" />
     </svg>
   );
 }
@@ -457,8 +313,8 @@ export function GlifoMotionPhotosPaused({ className, color = "currentColor", opa
 // desenho nos dois, só muda o tamanho.
 export function GlifoCannabis({ className, color = "currentColor", opacity = 1, size = 26 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M11.9167 23.8333V19.3104C11.1583 19.7979 10.3774 20.2222 9.57396 20.5833C8.77049 20.9444 7.92639 21.125 7.04167 21.125C5.90417 21.125 4.83437 20.8677 3.83229 20.3531C2.83021 19.8385 1.91389 19.1931 1.08333 18.4167C1.75139 17.8028 2.4691 17.2656 3.23646 16.8052C4.00382 16.3448 4.82986 16.0243 5.71458 15.8438C4.48681 14.8507 3.58403 13.6229 3.00625 12.1604C2.42847 10.6979 2.13958 9.17222 2.13958 7.58333C3.43958 7.60139 4.69444 7.80903 5.90417 8.20625C7.11389 8.60347 8.21528 9.19028 9.20833 9.96667V9.75C9.20833 8.10694 9.57396 6.56319 10.3052 5.11875C11.0365 3.67431 11.9347 2.32917 13 1.08333C14.0472 2.32917 14.941 3.67431 15.6812 5.11875C16.4215 6.56319 16.7917 8.10694 16.7917 9.75C16.7917 9.78611 16.7872 9.82222 16.7781 9.85833C16.7691 9.89444 16.7646 9.93056 16.7646 9.96667C17.7757 9.19028 18.8861 8.60799 20.0958 8.21979C21.3056 7.8316 22.5604 7.61944 23.8604 7.58333C23.8604 9.17222 23.567 10.6979 22.9802 12.1604C22.3934 13.6229 21.4861 14.8507 20.2583 15.8438C21.1431 16.0243 21.9691 16.3448 22.7365 16.8052C23.5038 17.2656 24.2215 17.8028 24.8896 18.4167C24.059 19.1931 23.1472 19.8385 22.1542 20.3531C21.1611 20.8677 20.0958 21.125 18.9583 21.125C18.0556 21.125 17.2024 20.9444 16.399 20.5833C15.5955 20.2222 14.8236 19.7979 14.0833 19.3104V23.8333H11.9167ZM10.4 15.8167C10.2014 15.1306 9.9441 14.476 9.62813 13.8531C9.31215 13.2302 8.90139 12.675 8.39583 12.1875C7.89028 11.6819 7.32604 11.2712 6.70312 10.9552C6.08021 10.6392 5.42569 10.3819 4.73958 10.1833C4.93819 10.8694 5.19549 11.524 5.51146 12.1469C5.82743 12.7698 6.23819 13.334 6.74375 13.8396C7.23125 14.3451 7.79097 14.7559 8.42292 15.0719C9.05486 15.3878 9.71389 15.6361 10.4 15.8167ZM7.04167 18.9583C7.42083 18.9583 7.79097 18.9087 8.15208 18.8094C8.51319 18.7101 8.86528 18.5792 9.20833 18.4167C8.86528 18.2722 8.51319 18.1458 8.15208 18.0375C7.79097 17.9292 7.42083 17.875 7.04167 17.875C6.6625 17.875 6.29236 17.9292 5.93125 18.0375C5.57014 18.1458 5.20903 18.2722 4.84792 18.4167C5.19097 18.5792 5.54757 18.7101 5.91771 18.8094C6.28785 18.9087 6.6625 18.9583 7.04167 18.9583ZM13 14.8417C13.4694 14.0472 13.8576 13.2302 14.1646 12.3906C14.4715 11.551 14.625 10.6708 14.625 9.75C14.625 8.82917 14.4715 7.94896 14.1646 7.10937C13.8576 6.26979 13.4694 5.46181 13 4.68542C12.5306 5.46181 12.1424 6.26979 11.8354 7.10937C11.5285 7.94896 11.375 8.82917 11.375 9.75C11.375 10.6708 11.5285 11.5556 11.8354 12.4042C12.1424 13.2528 12.5306 14.0653 13 14.8417ZM15.6 15.8167C16.2861 15.6361 16.9406 15.3878 17.5635 15.0719C18.1865 14.7559 18.7417 14.3451 19.2292 13.8396C19.7347 13.334 20.1455 12.7698 20.4615 12.1469C20.7774 11.524 21.0347 10.8694 21.2333 10.1833C20.5472 10.3819 19.8927 10.6392 19.2698 10.9552C18.6469 11.2712 18.0826 11.6819 17.5771 12.1875C17.0715 12.675 16.6608 13.2302 16.3448 13.8531C16.0288 14.476 15.7806 15.1306 15.6 15.8167ZM18.9583 18.9583C19.3375 18.9583 19.7076 18.9087 20.0687 18.8094C20.4299 18.7101 20.7819 18.5792 21.125 18.4167C20.7819 18.2722 20.4299 18.1458 20.0687 18.0375C19.7076 17.9292 19.3375 17.875 18.9583 17.875C18.5792 17.875 18.209 17.9292 17.8479 18.0375C17.4868 18.1458 17.1257 18.2722 16.7646 18.4167C17.1076 18.5792 17.4642 18.7101 17.8344 18.8094C18.2045 18.9087 18.5792 18.9583 18.9583 18.9583Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 16c-1.8-3-1.8-9 0-13c1.800 4 1.800 10 0 13zM12 16c-3-.8-6-4-6.500-8c3.5 1.3 6 4.5 6.5 8zM12 16c3-.8 6-4 6.500-8c-3.5 1.3-6 4.5-6.500 8zM12 16c-2.500 1.3-6.500.8-9-1.500c3-1.3 7-.8 9 1.5zM12 16c2.5 1.3 6.500.8 9-1.500c-3-1.3-7-.8-9 1.500zM12 16v5" />
     </svg>
   );
 }
@@ -466,111 +322,103 @@ export function GlifoCannabis({ className, color = "currentColor", opacity = 1, 
 // Seta do "Ou navegue diretamente por aqui". No Figma é o expand_less girado 90 graus; quem gira é o CSS.
 export function GlifoExpandLess({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M8 5.33333L4 9.33333L4.94 10.2733L8 7.22L11.06 10.2733L12 9.33333L8 5.33333Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 15l6-6l6 6" />
     </svg>
   );
 }
 
-// Telas de pagamento confirmado do /plano (Experiência do produto, 1543:40495 e 1543:40505). 20x20.
+// Telas de pagamento confirmado do /plano (Experiência do produto, 1543:40495 e 1543:40505). Padrão 20.
 export function GlifoCheckCircle({ className, color = "currentColor", opacity = 1, size = 20 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10 1.66667C5.4 1.66667 1.66667 5.4 1.66667 10C1.66667 14.6 5.4 18.3333 10 18.3333C14.6 18.3333 18.3333 14.6 18.3333 10C18.3333 5.4 14.6 1.66667 10 1.66667ZM10 16.6667C6.325 16.6667 3.33333 13.675 3.33333 10C3.33333 6.325 6.325 3.33333 10 3.33333C13.675 3.33333 16.6667 6.325 16.6667 10C16.6667 13.675 13.675 16.6667 10 16.6667ZM13.825 6.31667L8.33333 11.8083L6.175 9.65833L5 10.8333L8.33333 14.1667L15 7.5L13.825 6.31667Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12.2l2.8 2.8L16 9.5" />
     </svg>
   );
 }
 
-// Marca de feito do programa do Prumo (ItemPrumo): traço arredondado, sem círculo, pra caber dentro da bolinha. 16x16.
+// Marca de feito do programa do Prumo (ItemPrumo): sem círculo, pra caber dentro da bolinha. Padrão 16.
 export function GlifoCheck({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M3.5 8.5L6.5 11.5L12.5 4.75" stroke={color} strokeOpacity={opacity} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
 }
 
-// Lápis do "Planos selecionados" do /plano (Experiência do produto, 1537:30190): leva de volta à escolha. 12x12.
+// Lápis do "Planos selecionados" do /plano (Experiência do produto, 1537:30190): leva de volta à escolha. Padrão 12.
 export function GlifoMode({ className, color = "currentColor", opacity = 1, size = 12 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M1.5 8.73V10.25C1.5 10.39 1.61 10.5 1.75 10.5H3.27C3.335 10.5 3.4 10.475 3.445 10.425L8.905 4.97L7.03 3.095L1.575 8.55C1.525 8.6 1.5 8.66 1.5 8.73ZM10.355 3.52C10.55 3.325 10.55 3.01 10.355 2.815L9.185 1.645C8.99 1.45 8.675 1.45 8.48 1.645L7.565 2.56L9.44 4.435L10.355 3.52V3.52Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 20l1-4.500L15.800 4.700a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500" />
     </svg>
   );
 }
 
 // Simulador do programa para familiares (10/11/2026): mic_none, da segunda coleção (outline) do
 // arquivo Ícones, seção AV (nó 1:6161).
-
 export function GlifoMicNone({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path
-        d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM11 5C11 4.45 11.45 4 12 4C12.55 4 13 4.45 13 5V11C13 11.55 12.55 12 12 12C11.45 12 11 11.55 11 11V5ZM17 11C17 13.76 14.76 16 12 16C9.24 16 7 13.76 7 11H5C5 14.53 7.61 17.43 11 17.92V21H13V17.92C16.39 17.43 19 14.53 19 11H17Z"
-        fill={color}
-        fillOpacity={opacity}
-      />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21" />
     </svg>
   );
 }
 
-// Mochila do Rolê (29/10/2026): volume_up, volume_off e visibility_off, do arquivo Ícones
-// (Material Symbols, mesmo desenho, viewBox original de 24).
-
+// Mochila do Rolê (29/10/2026): volume_up, volume_off e visibility_off, do arquivo Ícones.
 export function GlifoVolumeUp({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M560-131v-82q90-26 145-100t55-168q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 127-78 224.5T560-131ZM120-360v-240h160l200-200v640L280-360H120Zm440 40v-322q47 22 73.5 66t26.5 96q0 51-26.5 94.5T560-320ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" />
     </svg>
   );
 }
 
 export function GlifoVolumeOff({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M792-56 671-177q-25 16-53 27.5T560-131v-82q14-5 27.5-10t25.5-12L480-368v208L280-360H120v-240h128L56-792l56-56 736 736-56 56Zm-8-232-58-58q17-31 25.5-65t8.5-70q0-94-55-168T560-749v-82q124 28 202 125.5T840-481q0 53-14.5 102T784-288ZM650-422l-90-90v-130q47 22 73.5 66t26.5 96q0 15-2.5 29.5T650-422ZM480-592 376-696l104-104v208Zm-80 194v-94l-72-72H200v80h114l86 86Zm-36-130Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5" />
     </svg>
   );
 }
 
 export function GlifoVisibilityOff({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 4l16 16M9.5 5.800a10 10 0 0 1 2.5-.3c5 0 8.200 4 9.500 6.500a15 15 0 0 1-2.800 3.600M6.500 7.300A14 14 0 0 0 2.500 12c1.300 2.500 4.500 6.500 9.500 6.500a9.500 9.500 0 0 0 4-.9M9.9 9.900a3 3 0 0 0 4.2 4.200" />
     </svg>
   );
 }
 
-// Mochila do Rolê: save_alt (Figma Ícones 1:1725) e content_copy (1:1588), viewBox original de 24.
-
+// Mochila do Rolê: save_alt (Figma Ícones 1:1725) e content_copy (1:1588).
 export function GlifoSaveAlt({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M19 13V18C19 18.55 18.55 19 18 19H6C5.45 19 5 18.55 5 18V13C5 12.45 4.55 12 4 12C3.45 12 3 12.45 3 13V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V13C21 12.45 20.55 12 20 12C19.45 12 19 12.45 19 13ZM13 12.67L14.88 10.79C15.27 10.4 15.9 10.4 16.29 10.79C16.68 11.18 16.68 11.81 16.29 12.2L12.7 15.79C12.31 16.18 11.68 16.18 11.29 15.79L7.7 12.2C7.31 11.81 7.31 11.18 7.7 10.79C8.09 10.4 8.72 10.4 9.11 10.79L11 12.67V4C11 3.45 11.45 3 12 3C12.55 3 13 3.45 13 4V12.67Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3.500V15M7.500 10.500L12 15l4.5-4.500M4 16v1.500A3 3 0 0 0 7 20.500h10a3 3 0 0 0 3-3V16" />
     </svg>
   );
 }
 
 export function GlifoContentCopy({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path transform="translate(2 1)" d="M13 0H2C0.9 0 0 0.9 0 2V15C0 15.55 0.45 16 1 16C1.55 16 2 15.55 2 15V3C2 2.45 2.45 2 3 2H13C13.55 2 14 1.55 14 1C14 0.45 13.55 0 13 0ZM17 4H6C4.9 4 4 4.9 4 6V20C4 21.1 4.9 22 6 22H17C18.1 22 19 21.1 19 20V6C19 4.9 18.1 4 17 4ZM16 20H7C6.45 20 6 19.55 6 19V7C6 6.45 6.45 6 7 6H16C16.55 6 17 6.45 17 7V19C17 19.55 16.55 20 16 20Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11.500 8h6a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500h-6A2.500 2.500 0 0 1 9 18.500v-8A2.500 2.500 0 0 1 11.500 8zM15 5A2.500 2.500 0 0 0 12.500 3h-6A2.500 2.500 0 0 0 4 5.500v8A2.500 2.500 0 0 0 6 16" />
     </svg>
   );
 }
 
 export function GlifoFacebook({ className, color = "currentColor", opacity = 1, size = 20 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M18.6021 10.2284C18.6021 5.55715 14.8163 1.77129 10.1451 1.77129C5.47389 1.77129 1.68803 5.55715 1.68803 10.2284C1.68803 14.1926 4.42006 17.5226 8.1035 18.4376V12.8117H6.35924V10.2284H8.1035V9.11506C8.1035 6.23768 9.4051 4.90305 12.2329 4.90305C12.7681 4.90305 13.6931 5.00876 14.073 5.11447V7.45338C13.8748 7.43356 13.5279 7.42034 13.0951 7.42034C11.7077 7.42034 11.1725 7.94561 11.1725 9.30997V10.2284H13.9342L13.4585 12.8117H11.1692V18.6226C15.3581 18.1172 18.6021 14.5527 18.6021 10.2284Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 20.800A9 9 0 1 1 13.500 20.900V15h2.200l.4-3h-2.6v-1.700c0-.9.5-1.500 1.600-1.500h1.2V6.100c-.4-.1-1.200-.2-2.1-.2c-2.300 0-3.8 1.400-3.8 3.900V12H7.500v3H10z" />
     </svg>
   );
 }
 
 export function GlifoSearch({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M15.5 14H14.71L14.43 13.73C15.63 12.33 16.25 10.42 15.91 8.39C15.44 5.61 13.12 3.39 10.32 3.05C6.09 2.53 2.53 6.09 3.05 10.32C3.39 13.12 5.61 15.44 8.39 15.91C10.42 16.25 12.33 15.63 13.73 14.43L14 14.71V15.5L18.25 19.75C18.66 20.16 19.33 20.16 19.74 19.75C20.15 19.34 20.15 18.67 19.74 18.26L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill={color} fillOpacity={opacity}/>
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.5 15.5L20 20" />
     </svg>
   );
 }
@@ -578,8 +426,8 @@ export function GlifoSearch({ className, color = "currentColor", opacity = 1, si
 export function GlifoPlayArrow({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10 8.64L15.27 12L10 15.36V8.64ZM8 5V19L19 12L8 5Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.500 5l11.5 7l-11.500 7z" />
     </svg>
   );
 }
@@ -587,8 +435,8 @@ export function GlifoPlayArrow({ className, color = "currentColor", opacity = 1,
 export function GlifoPause({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M6 19H10V5H6V19ZM14 5V19H18V5H14Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8.500 5.500v13M15.500 5.500v13" />
     </svg>
   );
 }
@@ -596,8 +444,8 @@ export function GlifoPause({ className, color = "currentColor", opacity = 1, siz
 export function GlifoStop({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção, nó 1:6287). Parar a gravação de voz do treino de conversa.
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M16 8V16H8V8H16ZM18 6H6V18H18V6Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8.500 6h7A2.500 2.500 0 0 1 18 8.500v7a2.500 2.500 0 0 1-2.500 2.500h-7A2.500 2.500 0 0 1 6 15.500v-7A2.500 2.500 0 0 1 8.500 6z" />
     </svg>
   );
 }
@@ -605,8 +453,8 @@ export function GlifoStop({ className, color = "currentColor", opacity = 1, size
 export function GlifoSend({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M4.01 6.03L11.52 9.25L4 8.25L4.01 6.03ZM11.51 14.75L4 17.97V15.75L11.51 14.75ZM2.01 3L2 10L17 12L2 14L2.01 21L23 12L2.01 3Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 4.500l17 7.5l-17 7.5l2.5-7.500zM6.500 12H12" />
     </svg>
   );
 }
@@ -614,8 +462,8 @@ export function GlifoSend({ className, color = "currentColor", opacity = 1, size
 export function GlifoLocalBar({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M14.77 9L12 12.11L9.23 9H14.77ZM21 3H3V5L11 14V19H6V21H18V19H13V14L21 5V3ZM7.43 7L5.66 5H18.35L16.57 7H7.43Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 4.500h16L12 13zM12 13v7M8 20h8M7 7.500h10" />
     </svg>
   );
 }
@@ -623,8 +471,8 @@ export function GlifoLocalBar({ className, color = "currentColor", opacity = 1, 
 export function GlifoOfflineBolt({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção). O flash_on não tem versão outline no Material: o raio outline é este.
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M12 2.02002C6.48999 2.02002 2.01999 6.49002 2.01999 12C2.01999 17.51 6.48999 21.98 12 21.98C17.51 21.98 21.98 17.51 21.98 12C21.98 6.49002 17.51 2.02002 12 2.02002ZM12 19.98C7.59999 19.98 4.01999 16.4 4.01999 12C4.01999 7.60002 7.59999 4.02002 12 4.02002C16.4 4.02002 19.98 7.60002 19.98 12C19.98 16.4 16.4 19.98 12 19.98ZM12.75 5.00002L8.24999 13.5H11.39V19L15.75 10.5H12.75V5.00002Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M13 6.500L8.500 13H12l-1 4.500l4.500-6.500H12z" />
     </svg>
   );
 }
@@ -632,13 +480,13 @@ export function GlifoOfflineBolt({ className, color = "currentColor", opacity = 
 export function GlifoCasino({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19Z" fill={color} fillOpacity={opacity} />
-      <path d="M7.5 18C8.32843 18 9 17.3284 9 16.5C9 15.6716 8.32843 15 7.5 15C6.67157 15 6 15.6716 6 16.5C6 17.3284 6.67157 18 7.5 18Z" fill={color} fillOpacity={opacity} />
-      <path d="M7.5 9C8.32843 9 9 8.32843 9 7.5C9 6.67157 8.32843 6 7.5 6C6.67157 6 6 6.67157 6 7.5C6 8.32843 6.67157 9 7.5 9Z" fill={color} fillOpacity={opacity} />
-      <path d="M12 13.5C12.8284 13.5 13.5 12.8284 13.5 12C13.5 11.1716 12.8284 10.5 12 10.5C11.1716 10.5 10.5 11.1716 10.5 12C10.5 12.8284 11.1716 13.5 12 13.5Z" fill={color} fillOpacity={opacity} />
-      <path d="M16.5 18C17.3284 18 18 17.3284 18 16.5C18 15.6716 17.3284 15 16.5 15C15.6716 15 15 15.6716 15 16.5C15 17.3284 15.6716 18 16.5 18Z" fill={color} fillOpacity={opacity} />
-      <path d="M16.5 9C17.3284 9 18 8.32843 18 7.5C18 6.67157 17.3284 6 16.5 6C15.6716 6 15 6.67157 15 7.5C15 8.32843 15.6716 9 16.5 9Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 3.500h10a3.500 3.500 0 0 1 3.500 3.500v10a3.500 3.500 0 0 1-3.500 3.500H7A3.500 3.500 0 0 1 3.500 17V7A3.500 3.500 0 0 1 7 3.500z" />
+      <circle cx="8" cy="8.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="16" cy="8.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="12" cy="12.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="8" cy="16.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="16" cy="16.05" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }
@@ -646,12 +494,8 @@ export function GlifoCasino({ className, color = "currentColor", opacity = 1, si
 export function GlifoFactCheck({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path fillRule="evenodd" clipRule="evenodd" d="M20 3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V5C22 3.9 21.1 3 20 3ZM20 19H4V5H20V19Z" fill={color} fillOpacity={opacity} />
-      <path fillRule="evenodd" clipRule="evenodd" d="M19.41 10.42L17.99 9L14.82 12.17L13.41 10.75L12 12.16L14.82 15L19.41 10.42Z" fill={color} fillOpacity={opacity} />
-      <path d="M10 7H5V9H10V7Z" fill={color} fillOpacity={opacity} />
-      <path d="M10 11H5V13H10V11Z" fill={color} fillOpacity={opacity} />
-      <path d="M10 15H5V17H10V15Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 4.500h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM6.500 9.500H11M6.500 14.500H11M13.500 12l1.800 1.800l3.2-3.500" />
     </svg>
   );
 }
@@ -659,8 +503,8 @@ export function GlifoFactCheck({ className, color = "currentColor", opacity = 1,
 export function GlifoCalendarToday({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 3H19V1H17V3H7V1H5V3H4C2.9 3 2 3.9 2 5V21C2 22.1 2.9 23 4 23H20C21.1 23 22 22.1 22 21V5C22 3.9 21.1 3 20 3ZM20 21H4V10H20V21ZM20 8H4V5H20V8Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 5h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM3 10h18M8 3v4M16 3v4" />
     </svg>
   );
 }
@@ -668,8 +512,11 @@ export function GlifoCalendarToday({ className, color = "currentColor", opacity 
 export function GlifoForum({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M15 4V11H5.17L4 12.17V4H15ZM16 2H3C2.45 2 2 2.45 2 3V17L6 13H16C16.55 13 17 12.55 17 12V3C17 2.45 16.55 2 16 2ZM21 6H19V15H6V17C6 17.55 6.45 18 7 18H18L22 22V7C22 6.45 21.55 6 21 6Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 4c5 0 9 3.3 9 7.500S17 19 12 19c-1 0-2-.1-2.900-.4L4 20.500l1.500-4C4 15.200 3 13.400 3 11.500C3 7.300 7 4 12 4z" />
+      <circle cx="8" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="12" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+      <circle cx="16" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }
@@ -677,42 +524,34 @@ export function GlifoForum({ className, color = "currentColor", opacity = 1, siz
 export function GlifoPsychology({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M15.8201 7.22L14.8201 7.62C14.6101 7.46 14.3901 7.33 14.1501 7.23L14.0001 6.17C13.9801 6.07 13.9001 6 13.8001 6H12.2001C12.1001 6 12.0201 6.07 12.0101 6.17L11.8601 7.23C11.6201 7.33 11.3901 7.46 11.1901 7.62L10.1901 7.22C10.1001 7.19 9.99005 7.22 9.95005 7.31L9.15005 8.69C9.10005 8.78 9.12005 8.89 9.20005 8.95L10.0501 9.61C10.0201 9.73 10.0001 9.87 10.0001 10C10.0001 10.13 10.0101 10.26 10.0301 10.39L9.19005 11.05C9.11005 11.11 9.09005 11.22 9.14005 11.3L9.94005 12.69C9.99005 12.78 10.0901 12.81 10.1901 12.78L11.1801 12.38C11.3901 12.54 11.6101 12.67 11.8601 12.77L12.0001 13.83C12.0201 13.93 12.1001 14 12.2001 14H13.8001C13.9001 14 13.9801 13.93 14.0001 13.83L14.1501 12.77C14.3901 12.67 14.6201 12.54 14.8201 12.38L15.8101 12.78C15.9001 12.82 16.0101 12.78 16.0501 12.69L16.8501 11.3C16.9001 11.21 16.8801 11.11 16.8001 11.05L15.9701 10.39C15.9901 10.26 16.0001 10.13 16.0001 10C16.0001 9.86 15.9901 9.73 15.9701 9.61L16.8201 8.95C16.9001 8.89 16.9201 8.78 16.8701 8.69L16.0701 7.31C16.0201 7.22 15.9101 7.19 15.8201 7.22ZM13.0001 11.43C12.2101 11.43 11.5701 10.79 11.5701 10C11.5701 9.21 12.2101 8.57 13.0001 8.57C13.7901 8.57 14.4301 9.21 14.4301 10C14.4301 10.79 13.7901 11.43 13.0001 11.43Z" fill={color} fillOpacity={opacity} />
-      <path d="M19.9398 9.06C19.5098 5.79 16.7098 3.2 13.4098 3.01C13.2698 3 13.1398 3 12.9998 3C9.46985 3 6.56985 5.61 6.07985 9L4.14985 12.48C3.73985 13.14 4.21985 14 4.99985 14H5.99985V16C5.99985 17.1 6.89985 18 7.99985 18H8.99985V21H15.9998V16.32C18.6198 15.07 20.3498 12.24 19.9398 9.06ZM14.8898 14.63L13.9998 15.05V19H10.9998V16H7.99985V12H6.69985L8.02985 9.67C8.20985 7.06 10.3498 5 12.9998 5C15.7598 5 17.9998 7.24 17.9998 10C17.9998 12.09 16.7098 13.88 14.8898 14.63Z" fill={color} fillOpacity={opacity} />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 21v-4c-2-1.600-3-3.800-3-6.500a7.500 7.500 0 0 1 15 0l2 3.500h-2v2.500a2 2 0 0 1-2 2h-2v2.500M11.500 7.500a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11.500 6v1.500M11.500 13.500V15M7 10.500h1.500M14.500 10.500H16" />
     </svg>
   );
 }
 
-// Ícones de traço da barra de baixo do Prumo (BarraAbasPrumo), 24x24, traço 1,75. Desenho do artefato "Ícones da barra do Prumo".
-export function GlifoSol({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+// Ícones de traço da barra de baixo do Prumo (BarraAbasPrumo): wb_sunny (Hoje), route (Programa), waves (Vontade)
+// e, mais acima, auto_awesome (Ferramentas). Desenho do artefato "Ícones da barra do Prumo".
+export function GlifoWbSunny({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 2.5V4M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M18.7 5.3l-1 1M6.3 17.7l-1 1" stroke={color} strokeOpacity={opacity} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M12 2.5V4M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M18.7 5.3l-1 1M6.3 17.7l-1 1" />
     </svg>
   );
 }
 
-export function GlifoCaminho({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+export function GlifoRoute({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5M6 15.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M18 3.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5" stroke={color} strokeOpacity={opacity} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5M6 15.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M18 3.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5" />
     </svg>
   );
 }
 
-export function GlifoOnda({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+export function GlifoWaves({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M2.5 18.5C8 18.5 7.5 5.5 14.5 5.5c3.5 0 6 2 7 5c-2.5-1.8-7.5-1.5-7.5 2.7c0 3.3 3 5.3 7.5 5.3" stroke={color} strokeOpacity={opacity} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function GlifoBrilho({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
-  return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10.5 4.5c.9 4.6 3 6.7 7.5 7.5c-4.5.8-6.6 3-7.5 7.5c-.9-4.5-3-6.7-7.5-7.5c4.5-.8 6.6-2.9 7.5-7.5zM18.5 2.5v4M16.5 4.5h4" stroke={color} strokeOpacity={opacity} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2.5 18.5C8 18.5 7.5 5.5 14.5 5.5c3.5 0 6 2 7 5c-2.5-1.8-7.5-1.5-7.5 2.7c0 3.3 3 5.3 7.5 5.3" />
     </svg>
   );
 }

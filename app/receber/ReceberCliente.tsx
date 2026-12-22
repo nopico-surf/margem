@@ -312,7 +312,7 @@ export function ReceberCliente() {
         <ContainerConteudo id="receber-aviso">
           <CardHeader as="h1" title="Seus dados já estão com a gente e esse link não é mais válido. Caso precise alterar algo, faça a solicitação por WhatsApp" />
           <Button tamanho="medium" larguraTotal href={LINK_WHATSAPP} alvoExterno>
-            <IconeAgendarWhatsapp />
+            <IconeAgendarWhatsapp size={20} />
             Pedir alteração
           </Button>
         </ContainerConteudo>

@@ -18,7 +18,7 @@ export function BotaoAgendar({
 }) {
   return (
     <Button larguraTotal tamanho={tamanho} disabled={disabled} href={href} alvoExterno={!!href} onClick={onClick}>
-      <IconeAgendarWhatsapp />
+      <IconeAgendarWhatsapp size={tamanho === "medium" ? 20 : 16} />
       {label}
     </Button>
   );

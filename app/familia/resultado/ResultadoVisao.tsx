@@ -106,7 +106,7 @@ export function ResultadoVisao({
               </p>
             ))}
             <Button variante="secondary" tamanho="small" onClick={copiarRoteiro}>
-              <GlifoContentCopy size={20} />
+              <GlifoContentCopy size={16} />
               {copiado ? "Roteiro copiado" : "Copiar o roteiro da conversa"}
             </Button>
             <h3 className="header-small">O que evitar na conversa</h3>

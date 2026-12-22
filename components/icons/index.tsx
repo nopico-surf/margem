@@ -26,7 +26,9 @@ import { URL_AVATAR_PADRAO } from "@/components/ui/Avatar";
 const ACAO = { color: "var(--colors-brand-primary-800)" } as const;
 const SUAVE = { color: "var(--colors-neutral-950)", opacity: 0.64 } as const;
 
-type IconProps = { className?: string };
+// `size` existe porque a espessura do traço do glifo depende dele (lib/icones-traco.ts). Onde um CSS fixa o
+// tamanho do <svg> (`.btn svg`, por exemplo), quem usa passa aqui o mesmo valor.
+type IconProps = { className?: string; size?: number };
 
 function icone(src: string, alt = "") {
   return function Icone({ className }: IconProps) {
@@ -120,7 +122,8 @@ export const IconeFacebookMenu = (p: IconProps) => <GlifoFacebook {...p} {...CON
 
 // Ícone do botão do card do rodapé: segue a cor do botão (Figma: 12px, antes do texto).
 export const IconeInstagramBotao = (p: IconProps) => <GlifoInstagram {...p} />;
-export const IconeFacebookBotao = (p: IconProps) => <GlifoFacebook {...p} />;
+// O `.btn svg` fixa 16 nos botões menores, e o padrão do Facebook é 20.
+export const IconeFacebookBotao = (p: IconProps) => <GlifoFacebook size={16} {...p} />;
 
 export const IconeWhatsappRodape = (p: IconProps) => <GlifoWhatsapp {...p} {...CONTATO} size={16} />;
 export const IconeInstagramRodape = (p: IconProps) => <GlifoInstagram {...p} {...CONTATO} size={16} />;
@@ -155,7 +158,7 @@ export const URLS_DE_ICONE = ["/icons/logo-margem.svg", URL_AVATAR_PADRAO];
 
 export type IconeAcao = keyof typeof ICONES_ACAO;
 
-export function IconeDeAcao({ nome }: { nome: IconeAcao }) {
+export function IconeDeAcao({ nome, size }: { nome: IconeAcao; size?: number }) {
   const Icone = ICONES_ACAO[nome];
-  return <Icone />;
+  return <Icone size={size} />;
 }

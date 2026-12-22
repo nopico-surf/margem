@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GlifoBrilho, GlifoCaminho, GlifoOnda, GlifoSol } from "@/components/icons/glifos";
+import { GlifoAutoAwesome, GlifoRoute, GlifoWaves, GlifoWbSunny } from "@/components/icons/glifos";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 
 // Barra de baixo do programa do Prumo (redesenho do painel, etapa 2): 4 lugares, sempre os mesmos. Só aparece nas
@@ -10,10 +10,10 @@ import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 // "Estou com vontade agora": a vontade é um lugar da barra como os outros. Ícones já existentes em
 // components/icons/glifos.tsx, de traço (o de Vontade não é coração, de propósito). A aba ativa tem pílula atrás do ícone.
 const ABAS = [
-  { id: "hoje", rotulo: "Hoje", href: HREF_PAINEL_PRUMO, Icone: GlifoSol },
-  { id: "programa", rotulo: "Programa", href: `${HREF_PAINEL_PRUMO}/semanas`, Icone: GlifoCaminho },
-  { id: "vontade", rotulo: "Vontade", href: `${HREF_PAINEL_PRUMO}/vontade`, Icone: GlifoOnda },
-  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoBrilho },
+  { id: "hoje", rotulo: "Hoje", href: HREF_PAINEL_PRUMO, Icone: GlifoWbSunny },
+  { id: "programa", rotulo: "Programa", href: `${HREF_PAINEL_PRUMO}/semanas`, Icone: GlifoRoute },
+  { id: "vontade", rotulo: "Vontade", href: `${HREF_PAINEL_PRUMO}/vontade`, Icone: GlifoWaves },
+  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoAutoAwesome },
 ] as const;
 
 export function BarraAbasPrumo() {

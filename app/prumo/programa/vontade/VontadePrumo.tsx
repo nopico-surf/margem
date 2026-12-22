@@ -185,7 +185,7 @@ export function VontadePrumo() {
       ligacao,
       acao: (
         <Button variante={ligacao ? "primary" : "secondary"} tamanho="medium" larguraTotal href={href}>
-          {ligacao && <GlifoPhone />}
+          {ligacao && <GlifoPhone size={20} />}
           {rotulo}
         </Button>
       ),

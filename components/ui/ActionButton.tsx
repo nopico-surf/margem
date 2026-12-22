@@ -9,7 +9,7 @@ type ActionButtonProps = CardAction & { onClick?: () => void; tamanho?: "small" 
 export function ActionButton({ label, icon, href, onClick, tamanho, larguraTotal, variante = "secondary" }: ActionButtonProps) {
   return (
     <Button variante={variante} tamanho={tamanho} larguraTotal={larguraTotal} redondo href={href} alvoExterno={Boolean(href)} onClick={onClick}>
-      {icon && <IconeDeAcao nome={icon} />}
+      {icon && <IconeDeAcao nome={icon} size={tamanho === "medium" ? 20 : 16} />}
       {label}
     </Button>
   );

@@ -73,19 +73,19 @@ const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: Reac
     titulo: "Álcool",
     texto: "Quando a bebida está ocupando mais espaço do que você queria.",
     href: HREF_DIAGNOSTICO,
-    icone: <GlifoLocalBar className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoLocalBar className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Outras drogas",
     texto: "Quando o uso está pesando na saúde, no dinheiro ou nas relações.",
     href: HREF_DIAGNOSTICO,
-    icone: <GlifoOfflineBolt className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoOfflineBolt className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Apostas / bets",
     texto: "Quando as bets estão pesando na vida e no dinheiro.",
     href: HREF_DIAGNOSTICO,
-    icone: <GlifoCasino className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoCasino className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
 ];
 
@@ -93,22 +93,22 @@ const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   {
     titulo: "Diagnóstico grátis",
     texto: "Em 3 minutos, você conta como está o uso e recebe na hora um mapa e um plano para quando a vontade apertar.",
-    icone: <GlifoFactCheck className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoFactCheck className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Um passo por semana",
     texto: "Uma leitura curta por semana, com exercícios para encaixar no dia a dia.",
-    icone: <GlifoCalendarToday className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoCalendarToday className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Treine antes de precisar",
     texto: "Ensaie como dizer não e como falar do que você está vivendo, antes da hora de verdade.",
-    icone: <GlifoForum className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoForum className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Profissionais por perto",
     texto: "Psicólogos e psiquiatras parceiros da Margem, quando você quiser ou precisar.",
-    icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
+    icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" size={28} color={COR_DO_ICONE} />,
   },
 ];
 
@@ -342,6 +342,17 @@ export function LpPrumo() {
       </Button>
     </>
   );
+  // Fora da barra fixa, no celular, só o "Escolher meu valor" (o diagnóstico já está na barra).
+  const botoesAbertasBloco = (
+    <>
+      <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
+        {CTA}
+      </Button>
+      <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT}>
+        {CTA_VALOR}
+      </Button>
+    </>
+  );
   const ctaDoBloco = (
     <AlternarVagasPrumo
       fechadas={
@@ -351,7 +362,7 @@ export function LpPrumo() {
           </Button>
         </div>
       }
-      abertas={<div className="familia-lp-cta-bloco familia-lp-cta-dupla">{botoesAbertas}</div>}
+      abertas={<div className="familia-lp-cta-bloco familia-lp-cta-dupla">{botoesAbertasBloco}</div>}
     />
   );
   return (
@@ -371,14 +382,7 @@ export function LpPrumo() {
             </div>
           }
           abertas={
-            <div className="familia-lp-cta-topo familia-lp-cta-dupla">
-              <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
-                {CTA}
-              </Button>
-              <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT}>
-                {CTA_VALOR}
-              </Button>
-            </div>
+            <div className="familia-lp-cta-topo familia-lp-cta-dupla">{botoesAbertasBloco}</div>
           }
         />
       </BlocoComImagem>

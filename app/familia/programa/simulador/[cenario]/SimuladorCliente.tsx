@@ -482,7 +482,7 @@ export function SimuladorCliente({
           {vozDisponivel.ouvir && (
             <div className="familia-exercicio-acoes">
               <Button variante="transparent" tamanho="small" onClick={alternarLeitura}>
-                {lerRespostas ? <GlifoVolumeUp size={20} /> : <GlifoVolumeOff size={20} />}
+                {lerRespostas ? <GlifoVolumeUp size={16} /> : <GlifoVolumeOff size={16} />}
                 Ouvir as respostas
               </Button>
             </div>

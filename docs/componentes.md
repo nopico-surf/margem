@@ -241,7 +241,7 @@ Todo o fluxo de onboarding e de proteção de dados existe só no código.
 
 ### Regra
 
-O nome do ícone vem do Figma, e o Figma usa o nome do Material Symbols. **Não criar nome novo.** Quando precisar de um ícone, procurar o glifo no arquivo Ícones e usar o nome dele.
+O nome do ícone é o nome do Material Symbols, como aparece no arquivo Ícones do Figma. **Não criar nome novo.** Quando precisar de um ícone, procurar o glifo no arquivo Ícones e usar o nome dele. O desenho não vem mais desse arquivo: ver "Padrão de traço" abaixo.
 
 O arquivo salvo em `/public/icons` deve se chamar como **o ícone é**, nunca como **onde ele aparece**.
 
@@ -255,6 +255,41 @@ whatsapp-card-profissional.svg  errado, mesmo desenho, terceiro arquivo
 Tamanho é propriedade de uso, não identidade: um mesmo SVG serve a 16 e a 20 px.
 
 Cada SVG exportado carrega o nome do glifo de origem embutido, no atributo `id` do primeiro grupo. Foi assim que o mapa abaixo foi levantado. Atenção: esse nome embutido é um retrato do momento da exportação, não a verdade atual. `caminho-1.svg` ainda trazia `broto_crescimento_resnacendo`, com o typo corrigido no Figma em 18/09/2026.
+
+### Padrão de traço (22/12/2026)
+
+Os glifos de `components/icons/glifos.tsx` deixaram de ser desenhos preenchidos (Material, grades 16 e 24) e passaram a ser traço. Regras:
+
+- Grade 24, `viewBox="0 0 24 24"`, `fill="none"` no `<svg>`, `stroke={color}`, `strokeLinecap="round"` e `strokeLinejoin="round"`.
+- Um único `<path>` por glifo. Pontos viram `<circle>` preenchidos (`fill={color}`, `stroke="none"`), com raio `traco(size) * 0.75`.
+- A espessura vem de `traco(size)`, em `lib/icones-traco.ts`, pelo tamanho em px. O traço só acerta se o tamanho chegar pelo prop `size`. Quando o CSS redimensiona o svg, passar o mesmo valor em `size`.
+- O desenho não é exportado do Figma. Para trocar um desenho, substituir só o `d` do `<path>` pelo novo traço, na grade 24 e sem `fill`. Não colar o SVG inteiro.
+- Os nomes continuam sendo os do Material Symbols. Nunca inventar nome.
+- Em `/public/icons` ficam só o logo, os emojis e três SVGs de traço (`help_outline`, `favorite`, `anotacoes`), com a mesma regra de espessura.
+
+Espessura na tela por tamanho:
+
+| Tamanho (px) | Espessura (px) |
+|---|---|
+| 12 | 1.1 |
+| 16 | 1.33 |
+| 20 | 1.54 |
+| 24 | 1.75 |
+| 32 | 2 |
+| 40 | 2.25 |
+| 48 | 2.5 |
+| 64 | 3 |
+| 72 | 3.25 |
+| 96 | 4 |
+| 128 | 5 |
+| 144 | 5.5 |
+| 180 | 6.5 |
+| 192 | 7 |
+| 256 | 8 |
+| 384 | 10 |
+| 512 | 12 |
+
+Entre dois pontos da tabela, interpola. Abaixo de 12 px vale 1.1, e acima de 512 px vale 12. Na grade 24, a espessura do `stroke` é `px * 24 / size`, em que `px` é a espessura da tabela e `size` é o tamanho em px.
 
 ### Mapa de glifo
 

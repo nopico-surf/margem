@@ -38,31 +38,31 @@ const CTA = "Fazer o diagnóstico grátis (3 minutos)";
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
 const PUBLICOS: Array<{ valor: string; titulo: string; texto: string; icone: ReactNode }> = [
-  { valor: "alcool", titulo: "Álcool", texto: "Quando a bebida virou preocupação em casa.", icone: <GlifoLocalBar className="pathway-icon" color={COR_DO_ICONE} /> },
-  { valor: "outras_drogas", titulo: "Outras drogas", texto: "Quando o uso está mudando quem você ama.", icone: <GlifoOfflineBolt className="pathway-icon" color={COR_DO_ICONE} /> },
-  { valor: "apostas", titulo: "Apostas / bets", texto: "Quando as bets estão pesando na vida e no dinheiro.", icone: <GlifoCasino className="pathway-icon" color={COR_DO_ICONE} /> },
+  { valor: "alcool", titulo: "Álcool", texto: "Quando a bebida virou preocupação em casa.", icone: <GlifoLocalBar className="pathway-icon" size={28} color={COR_DO_ICONE} /> },
+  { valor: "outras_drogas", titulo: "Outras drogas", texto: "Quando o uso está mudando quem você ama.", icone: <GlifoOfflineBolt className="pathway-icon" size={28} color={COR_DO_ICONE} /> },
+  { valor: "apostas", titulo: "Apostas / bets", texto: "Quando as bets estão pesando na vida e no dinheiro.", icone: <GlifoCasino className="pathway-icon" size={28} color={COR_DO_ICONE} /> },
 ];
 
 const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   {
     titulo: "Diagnóstico grátis",
     texto: "Em 3 minutos, você conta a situação e recebe na hora um mapa e um roteiro para a primeira conversa.",
-    icone: <GlifoFactCheck className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoFactCheck className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Um passo por semana",
     texto: "Uma leitura curta por semana, com exercícios para encaixar no dia a dia.",
-    icone: <GlifoCalendarToday className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoCalendarToday className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Treine antes de falar",
     texto: "Ensaie a conversa por texto ou voz e veja o que funcionou antes de falar de verdade.",
-    icone: <GlifoForum className="pathway-icon" color={COR_DO_ICONE} />,
+    icone: <GlifoForum className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Profissionais por perto",
     texto: "Psicólogos e psiquiatras parceiros da Margem, para você ou para quem você ama, quando precisar.",
-    icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" color={COR_DO_ICONE} />,
+    icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" size={28} color={COR_DO_ICONE} />,
   },
 ];
 

@@ -147,12 +147,12 @@ export function TelaResultado() {
             <p className="label-small-medium mochila-checklist-rotulo">Checklist:</p>
             <div className="mochila-acoes-lado">
               <Button variante="transparent" tamanho="small" redondo onClick={salvarChecklist}>
-                <GlifoSaveAlt size={18} />
+                <GlifoSaveAlt size={16} />
                 <span aria-hidden="true">Baixar</span>
                 <span className="mochila-so-leitor">Baixar checklist como imagem</span>
               </Button>
               <Button variante="transparent" tamanho="small" redondo onClick={copiarChecklist}>
-                <GlifoContentCopy size={18} />
+                <GlifoContentCopy size={16} />
                 <span aria-hidden="true">Copiar</span>
                 <span className="mochila-so-leitor">Copiar checklist pro grupo</span>
               </Button>
