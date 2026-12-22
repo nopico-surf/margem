@@ -23,7 +23,7 @@
   width: 100%;
   min-height: var(--spacing-56);
   padding: var(--spacing-12) var(--spacing-16);
-  border: var(--border-width-medium) solid var(--colors-neutral-300);
+  border: var(--border-width-medium) solid transparent;
   border-radius: var(--spacing-16);
   background: var(--colors-neutral-0);
   color: inherit;

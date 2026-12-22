@@ -471,6 +471,15 @@ export function GlifoCheckCircle({ className, color = "currentColor", opacity = 
   );
 }
 
+// Marca de feito do programa do Prumo (ItemPrumo): traço arredondado, sem círculo, pra caber dentro da bolinha. 16x16.
+export function GlifoCheck({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3.5 8.5L6.5 11.5L12.5 4.75" stroke={color} strokeOpacity={opacity} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 // Lápis do "Planos selecionados" do /plano (Experiência do produto, 1537:30190): leva de volta à escolha. 12x12.
 export function GlifoMode({ className, color = "currentColor", opacity = 1, size = 12 }: GlifoProps) {
   return (

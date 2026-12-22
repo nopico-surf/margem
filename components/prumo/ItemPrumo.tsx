@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { IconeFeito } from "@/components/icons";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 
 // Linha clicável do programa do Prumo, como o `.item` do protótipo (docs/prumo/prototipo-painel.html): bolinha
@@ -23,7 +24,7 @@ type ItemPrumoProps = {
 export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, feito, atual, bloqueado, naoIniciado, href, onClick }: ItemPrumoProps) {
   const conteudo = (
     <>
-      {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? "✓" : numero}</span>}
+      {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? <IconeFeito /> : numero}</span>}
       <span className="prumo-item-texto">
         {rotulo && <span className="label-small-medium familia-texto-suave">{rotulo}</span>}
         <span className="label-medium-medium">{titulo}</span>

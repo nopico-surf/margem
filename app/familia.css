@@ -1208,7 +1208,7 @@ a.painel-modulo:focus-visible {
   gap: var(--spacing-12);
   width: 100%;
   padding: var(--spacing-12) var(--spacing-16);
-  border: var(--border-width-thin) solid var(--colors-neutral-200);
+  border: var(--border-width-medium) solid transparent;
   border-radius: var(--radius-xl);
   background: var(--colors-neutral-0);
   color: inherit;
