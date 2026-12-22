@@ -443,7 +443,6 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
               </Button>
             ))}
           </div>
-          {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o programa fica 20% mais barato, em qualquer valor que você escolher.</p>}
           {/* Os 14 dias ficam no selo logo abaixo: a nota não repete (uma vez por tela). */}
           {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · acesso sem prazo.</p>}
           <SeloDevolucao />

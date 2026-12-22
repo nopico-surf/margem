@@ -349,7 +349,6 @@ export function CheckoutPrumo() {
               </Button>
             ))}
           </div>
-          {plano === "acompanhamento" && <p className="plano-nota">Ao incluir a primeira sessão, o programa fica 20% mais barato, em qualquer valor que você escolher.</p>}
           {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
