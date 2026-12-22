@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "nao_autorizado" }, { status: 401 });
   }
   const ids = await buscarRepassesParaTentar();
-  const resumo = { feito: 0, falhou: 0, incerto: 0, ignorado: 0 };
+  const resumo = { feito: 0, conta_propria: 0, falhou: 0, incerto: 0, ignorado: 0 };
   for (const id of ids) resumo[await fazerRepasse(id)] += 1;
   const travados = await contarRepassesTravados();
   if (travados > 0) console.error(`[consulta] ${travados} repasse(s) em enviando há mais de 1 hora: conferir no Asaas`);

@@ -4,20 +4,20 @@
 // O paciente escolhe quanto paga dentro da faixa. Psiquiatra recebe 11/13 do valor (84,62%) e a Margem
 // fica com 2/13 (15,38%, a manutenção da tecnologia): R$ 130 viram R$ 110,00 pro profissional e
 // R$ 320 viram R$ 270,77, os números da mensagem enviada aos profissionais em 08/12/2026.
-// Psicólogo: a Margem fica com 20%, fixo (decidido em 17/12/2026), e ele recebe 80%.
+// Psicólogo: a Margem fica com 20%, fixo (decidido em 17/12/2026), e ele recebe 80%. A faixa é a mesma
+// da psiquiatria, na primeira sessão e nas seguintes (decidido em 22/12/2026).
 //
-// A regra vale pra toda consulta de paciente que chegou pela Margem, inclusive retornos. Psicólogos
-// terão um valor pra primeira sessão e outro pras seguintes: por isso a faixa depende de primeira ou
-// não. Enquanto os valores dos psicólogos não forem definidos, o link deles não cobra (null).
+// A regra vale pra toda consulta de paciente que chegou pela Margem, inclusive retornos. A faixa ainda
+// é separada entre primeira e seguintes, caso um dia mudem. Especialidade com null não cobra pelo link.
 
 export type Especialidade = "psicologo" | "psiquiatra" | "assistente_social";
 export type Faixa = { minimo: number; maximo: number; opcoes: readonly number[] };
 
-const PSIQUIATRIA: Faixa = { minimo: 130, maximo: 320, opcoes: [130, 175, 225, 275, 320] };
+const FAIXA_PADRAO: Faixa = { minimo: 130, maximo: 320, opcoes: [130, 175, 225, 275, 320] };
 
 const FAIXAS: Record<Especialidade, { primeira: Faixa; seguintes: Faixa } | null> = {
-  psiquiatra: { primeira: PSIQUIATRIA, seguintes: PSIQUIATRIA },
-  psicologo: null,
+  psiquiatra: { primeira: FAIXA_PADRAO, seguintes: FAIXA_PADRAO },
+  psicologo: { primeira: FAIXA_PADRAO, seguintes: FAIXA_PADRAO },
   assistente_social: null,
 };
 

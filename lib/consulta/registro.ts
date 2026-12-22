@@ -195,6 +195,8 @@ export type DadosDoRepasse = {
   chaveCriptografada: string | null;
   chavePix: string | null;
   tipoChavePix: string | null;
+  // Profissional que já tinha conta no Asaas: só a carteira, sem subconta. O split já entrega a parte dele.
+  contaPropria: boolean;
 };
 
 export async function buscarDadosDoRepasse(pagamentoId: string): Promise<DadosDoRepasse | null> {
@@ -202,19 +204,20 @@ export async function buscarDadosDoRepasse(pagamentoId: string): Promise<DadosDo
   if (!supabase) return null;
   const { data, error } = await supabase
     .from("pagamentos_consulta")
-    .select("repasse_centavos, profissionais_cadastrados (asaas_subconta_chave, chave_pix, chave_pix_tipo)")
+    .select("repasse_centavos, profissionais_cadastrados (asaas_wallet_id, asaas_subconta_id, asaas_subconta_chave, chave_pix, chave_pix_tipo)")
     .eq("id", pagamentoId)
     .maybeSingle();
   if (error) console.error("[consulta] buscarDadosDoRepasse falhou:", error.message);
   if (!data) return null;
   const profissional = (Array.isArray(data.profissionais_cadastrados) ? data.profissionais_cadastrados[0] : data.profissionais_cadastrados) as
-    | { asaas_subconta_chave: string | null; chave_pix: string | null; chave_pix_tipo: string | null }
+    | { asaas_wallet_id: string | null; asaas_subconta_id: string | null; asaas_subconta_chave: string | null; chave_pix: string | null; chave_pix_tipo: string | null }
     | null;
   return {
     repasseCentavos: data.repasse_centavos,
     chaveCriptografada: profissional?.asaas_subconta_chave ?? null,
     chavePix: profissional?.chave_pix ?? null,
     tipoChavePix: profissional?.chave_pix_tipo ?? null,
+    contaPropria: Boolean(profissional?.asaas_wallet_id) && !profissional?.asaas_subconta_id,
   };
 }
 
@@ -271,8 +274,9 @@ export async function salvarSubconta(
 export async function situacaoDaSubconta(profissionalId: string): Promise<{ temSubconta: boolean } | null> {
   const supabase = getServerClient();
   if (!supabase) return null;
-  const { data, error } = await supabase.from("profissionais_cadastrados").select("asaas_subconta_id").eq("id", profissionalId).maybeSingle();
+  const { data, error } = await supabase.from("profissionais_cadastrados").select("asaas_subconta_id, asaas_wallet_id").eq("id", profissionalId).maybeSingle();
   if (error) console.error("[consulta] situacaoDaSubconta falhou:", error.message);
   if (!data) return null;
-  return { temSubconta: Boolean(data.asaas_subconta_id) };
+  // Carteira própria também conta: o cadastro pelo /receber criaria outra conta e trocaria a carteira.
+  return { temSubconta: Boolean(data.asaas_subconta_id || data.asaas_wallet_id) };
 }

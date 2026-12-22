@@ -85,7 +85,7 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
   if (resultado === "mudou" && mudanca.campos.status === "pago") {
     // Falha no repasse fica marcada e a rotina diária tenta de novo; o aviso do Asaas não volta pra fila.
     const repasse = await fazerRepasse(pagamento.id);
-    await avisarProfissional(pagamento, repasse === "feito");
+    await avisarProfissional(pagamento, repasse);
   }
   // Depois do pagamento, nunca antes: o paciente não segura o repasse nem muda a resposta ao Asaas.
   const doPaciente = eventoDoPaciente(mudanca.campos.status, pagamento.status, resultado);
