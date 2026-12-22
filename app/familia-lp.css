@@ -165,9 +165,43 @@
   }
 }
 
+/* Prumo com vagas abertas: "Escolher meu valor" (primário) e o diagnóstico grátis (secundário), em coluna no
+   celular e lado a lado no desktop. Aparece nos dois tamanhos, ao contrário do bloco só com o diagnóstico. */
+.familia-lp .familia-lp-cta-dupla {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.familia-lp .familia-lp-cta-dupla .btn {
+  width: 100%;
+}
+
+/* O secundário sobre a foto do topo e sobre a faixa verde-escura vira claro (como no .familia-cartao-marca). */
+.bloco-imagem[data-variante="topo"] .familia-lp-cta-dupla .btn[data-variante="secondary"],
+.familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="secondary"] {
+  --btn-fundo: var(--colors-neutral-0);
+  --btn-agua: var(--colors-brand-primary-100);
+}
+
+/* Na faixa verde-escura o primário (verde) some no fundo: vira o amarelo da Margem, com texto escuro. */
+.familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="primary"]:not(:active) {
+  --btn-fundo: var(--colors-brand-secondary-300);
+  --btn-agua: var(--colors-brand-secondary-400);
+  color: var(--colors-neutral-950);
+}
+
 @media (min-width: 48em) {
   .familia-lp-cta-bloco {
     display: block;
+  }
+
+  .familia-lp .familia-lp-cta-dupla {
+    flex-direction: row;
+  }
+
+  .familia-lp .familia-lp-cta-dupla .btn {
+    width: auto;
   }
 
   /* Em "Sem julgamento / Sua privacidade" o botão ocupa a linha toda da grade, abaixo dos dois blocos. */

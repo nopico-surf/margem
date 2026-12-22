@@ -60,6 +60,8 @@ const ORDENS_MARQUEE = [
 
 const CTA = "Fazer o diagnóstico grátis (3 minutos)";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
+const HREF_CHECKOUT = "/prumo/checkout";
+const CTA_VALOR = "Escolher meu valor e continuar";
 // Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
@@ -329,12 +331,28 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
 
 export function LpPrumo() {
   // Repetido no fim dos blocos, só no desktop (no celular o botão já fica fixo no rodapé).
-  const ctaDoBloco = (
-    <div className="familia-lp-cta-bloco">
-      <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
+  // Com as vagas abertas, o primário é o "Escolher meu valor" e o diagnóstico vira secundário, também no celular.
+  const botoesAbertas = (
+    <>
+      <Button tamanho="medium" href={HREF_CHECKOUT}>
+        {CTA_VALOR}
+      </Button>
+      <Button variante="secondary" tamanho="medium" href={HREF_DIAGNOSTICO}>
         {CTA}
       </Button>
-    </div>
+    </>
+  );
+  const ctaDoBloco = (
+    <AlternarVagasPrumo
+      fechadas={
+        <div className="familia-lp-cta-bloco">
+          <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
+            {CTA}
+          </Button>
+        </div>
+      }
+      abertas={<div className="familia-lp-cta-bloco familia-lp-cta-dupla">{botoesAbertas}</div>}
+    />
   );
   return (
     <div className="familia-lp">
@@ -344,11 +362,16 @@ export function LpPrumo() {
         <p className="text-small-regular familia-lp-rotulo">Prumo · um programa da Margem</p>
         <h1 className="familia-lp-titulo-topo">Diminuir, dar um tempo ou parar: quem decide o caminho é você.</h1>
         <p className="text-medium-regular">{DESCRICAO_PRUMO}</p>
-        <div className="familia-lp-cta-topo">
-          <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
-            {CTA}
-          </Button>
-        </div>
+        <AlternarVagasPrumo
+          fechadas={
+            <div className="familia-lp-cta-topo">
+              <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
+                {CTA}
+              </Button>
+            </div>
+          }
+          abertas={<div className="familia-lp-cta-topo familia-lp-cta-dupla">{botoesAbertas}</div>}
+        />
       </BlocoComImagem>
 
       <section className="familia-lp-secao">
@@ -467,9 +490,18 @@ export function LpPrumo() {
 
       {/* Fixo no rodapé no celular; no desktop fica aqui, no fim. */}
       <div className="familia-lp-cta-barra">
-        <Button tamanho="medium" larguraTotal href={HREF_DIAGNOSTICO}>
-          {CTA}
-        </Button>
+        <AlternarVagasPrumo
+          fechadas={
+            <Button tamanho="medium" larguraTotal href={HREF_DIAGNOSTICO}>
+              {CTA}
+            </Button>
+          }
+          abertas={
+            <Button tamanho="medium" larguraTotal href={HREF_CHECKOUT}>
+              {CTA_VALOR}
+            </Button>
+          }
+        />
       </div>
     </div>
   );
