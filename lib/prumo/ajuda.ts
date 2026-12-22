@@ -2,6 +2,7 @@
 // As ações do CVV repetem as de CONTATOS_EMERGENCIA (components/familia/ContatosEmergencia.tsx): aquele
 // arquivo é de cliente, e a página, que é de servidor, não consegue ler a lista dele. Só o tipo vem de lá.
 import type { Contato } from "@/components/familia/ContatosEmergencia";
+import type { Familia } from "./diagnostico";
 
 // Os dois textos acrescentados à página (fila docs/prumo/P1b-fila.md, T08), palavra por palavra. Cada um é um
 // cartão, partido em dois parágrafos de no máximo 3 frases: o que se vê e o que fazer.
@@ -15,6 +16,26 @@ export const TEXTOS_EMERGENCIA_PRUMO: string[][] = [
     "Ligue 192 ou vá a uma UPA. Se foi inalante, diga isso para quem atender, porque muda o atendimento. Pensamento de se machucar: 188, a qualquer hora, de graça.",
   ],
 ];
+
+// Quais cartões por substância da página abrem para quem marcou cada família (só `import type`, o teste roda no
+// Node). Os que não casam ficam num dropdown fechado no fim. `emergencia` indexa TEXTOS_EMERGENCIA_PRUMO.
+export type CartaoDeAjudaPrumo = { id: "parar" | "overdose" | "estimulante"; familias: Familia[]; emergencia?: number };
+
+export const CARTOES_DE_AJUDA_PRUMO: CartaoDeAjudaPrumo[] = [
+  { id: "parar", familias: ["alcool", "calmante", "remedio_indefinido", "opioide"] },
+  { id: "overdose", familias: ["opioide", "alcool", "calmante", "remedio_indefinido", "dissociativo", "inalante"], emergencia: 0 },
+  { id: "estimulante", familias: ["estimulante", "empatogeno", "inalante"], emergencia: 1 },
+];
+
+// Sem diagnóstico (nenhuma família), tudo vai para o dropdown.
+export function separarCartoesDeAjuda(familias: Familia[]) {
+  const abertos: CartaoDeAjudaPrumo[] = [];
+  const outros: CartaoDeAjudaPrumo[] = [];
+  for (const cartao of CARTOES_DE_AJUDA_PRUMO) {
+    (cartao.familias.some((familia) => familias.includes(familia)) ? abertos : outros).push(cartao);
+  }
+  return { abertos, outros };
+}
 
 const UNIDADES = "Ver unidades próximas";
 

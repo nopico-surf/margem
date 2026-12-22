@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
-import { LinkProfissional } from "@/components/prumo/LinkProfissional";
+import { CuidadosAjudaAgora } from "@/components/prumo/CuidadosAjudaAgora";
 import { CardHeader } from "@/components/conversa/CardHeader";
-import { CONTATOS_PRUMO, TEXTOS_EMERGENCIA_PRUMO } from "@/lib/prumo/ajuda";
+import { CONTATOS_PRUMO } from "@/lib/prumo/ajuda";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 
 const SINAIS_192 = [
@@ -31,23 +31,7 @@ export default function AjudaAgoraPage() {
           ))}
         </ul>
       </div>
-      <div className="familia-cartao">
-        <h2 className="header-small">Se for parar de beber ou de tomar calmantes</h2>
-        <p className="text-large">
-          Se você bebe todos os dias, ou usa calmantes ou remédios para dor há um tempo, parar de uma vez pode causar tremores, confusão e até
-          convulsão. Fale antes com um <LinkProfissional especialidade="psiquiatra">médico</LinkProfissional>, numa UBS ou com um{" "}
-          <LinkProfissional especialidade="psiquiatra">psiquiatra parceiro</LinkProfissional>.
-        </p>
-      </div>
-      {TEXTOS_EMERGENCIA_PRUMO.map((paragrafos) => (
-        <div key={paragrafos[0]} className="familia-cartao familia-cartao-alerta">
-          {paragrafos.map((paragrafo) => (
-            <p key={paragrafo} className="text-large">
-              {paragrafo}
-            </p>
-          ))}
-        </div>
-      ))}
+      <CuidadosAjudaAgora />
       <Suspense fallback={<ContatosEmergencia contatos={CONTATOS_PRUMO} tipoRecurso="emergencia_prumo" />}>
         <Contatos />
       </Suspense>

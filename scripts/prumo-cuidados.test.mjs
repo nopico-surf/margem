@@ -140,7 +140,8 @@ test("a página de ajuda acrescenta os dois textos da fila, palavra por palavra"
 });
 
 test("a página de ajuda manteve o que já tinha", () => {
-  const pagina = ler("../app/prumo/ajuda-agora/page.tsx");
+  // Os cartões por substância foram para o componente de cliente (abrem conforme o diagnóstico).
+  const pagina = ler("../app/prumo/ajuda-agora/page.tsx") + ler("../components/prumo/CuidadosAjudaAgora.tsx");
   for (const trecho of [
     "Precisa de ajuda agora?",
     "Quando ligar para o 192 na hora",
@@ -162,4 +163,21 @@ test("a página de cuidados não envia nada: sem fetch, sem evento, sem servidor
       assert.ok(!codigo.includes(proibido), `${arquivo}: ${proibido}`);
     }
   }
+});
+
+// Página de ajuda: só abre o cartão da substância que a pessoa marcou; o resto vai para o dropdown.
+import { separarCartoesDeAjuda } from "../lib/prumo/ajuda.ts";
+
+test("ajuda-agora: sem diagnóstico, todos os cartões por substância ficam no dropdown", () => {
+  const { abertos, outros } = separarCartoesDeAjuda([]);
+  assert.equal(abertos.length, 0);
+  assert.deepEqual(outros.map((c) => c.id), ["parar", "overdose", "estimulante"]);
+});
+
+test("ajuda-agora: abre só o que casa com a família marcada", () => {
+  assert.deepEqual(separarCartoesDeAjuda(["maconha"]).abertos, []);
+  const estimulante = separarCartoesDeAjuda(["estimulante"]);
+  assert.deepEqual(estimulante.abertos.map((c) => c.id), ["estimulante"]);
+  assert.deepEqual(estimulante.outros.map((c) => c.id), ["parar", "overdose"]);
+  assert.deepEqual(separarCartoesDeAjuda(["opioide"]).abertos.map((c) => c.id), ["parar", "overdose"]);
 });
