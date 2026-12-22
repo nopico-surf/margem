@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { GlifoCheckCircle } from "@/components/icons/glifos";
 import { AudioDoModulo } from "@/components/familia/AudioDoModulo";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
 import { AUDIO_E_VIDEO_LIGADOS, CHAVE_POSICAO_AUDIO } from "@/lib/familia/config";
@@ -189,6 +190,8 @@ export function ModuloCliente({
   // Data em que o módulo foi concluído (a primeira vez vale), ou null.
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
+  // Aba de "módulo concluído": abre só ao tocar em "Concluir", nunca ao reabrir um módulo já concluído.
+  const [abaConcluido, setAbaConcluido] = useState(false);
   const [estado, setEstado] = useState<EstadoExercicio>({});
   const [anotacoes, setAnotacoes] = useState<AnotacaoContada[]>([]);
   // Frases reescritas (módulo 3) e itens deixados para depois (módulo 4).
@@ -418,10 +421,26 @@ export function ModuloCliente({
     const resposta = await chamarApi("/api/familia/progresso", { method: "POST", body: JSON.stringify({ modulo: modulo.numero, acao: "concluir" }) });
     setConcluindo(false);
     if (resposta?.ok) {
-      setConcluidoEm(new Date().toISOString());
+      const agora = new Date().toISOString();
+      setConcluidoEm(agora);
+      // A semana do módulo 2 conta a partir daqui: sem isso a data do aviso sairia vazia.
+      if (modulo.numero === 1) setModulo1ConcluidoEm((atual) => atual ?? agora);
+      setAbaConcluido(true);
       track("modulo_concluido", { modulo: modulo.numero });
     }
   }
+
+  // Aviso da aba de concluído: quando chega o próximo módulo (ou o fim do programa, no 8).
+  const proximo = modulo.numero + 1;
+  const chegadaDoProximo = modulo.numero < 8 ? dataDoModulo(proximo, modulo1ConcluidoEm) : null;
+  const avisoDoProximo =
+    modulo.numero >= 8
+      ? "Você chegou ao fim do programa."
+      : chegadaDoProximo && chegadaDoProximo.getTime() > Date.now()
+        ? `O módulo ${proximo} chega em ${diaMes(chegadaDoProximo.toISOString())}.`
+        : chegadaDoProximo
+          ? `O módulo ${proximo} já está liberado.`
+          : undefined;
 
   return (
     <article className="familia-secao familia-modulo">
@@ -516,6 +535,17 @@ export function ModuloCliente({
           Voltar ao painel
         </Button>
       </div>
+
+      <PainelInferior
+        variante="concluido"
+        visivel={abaConcluido}
+        titulo={`Módulo ${modulo.numero} concluído com sucesso`}
+        apoio="Você deu mais um passo. Isso conta."
+        aviso={avisoDoProximo}
+        rotuloIr="Ir para o painel"
+        hrefIr="/familia/programa"
+        onFechar={() => setAbaConcluido(false)}
+      />
     </article>
   );
 }

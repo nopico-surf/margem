@@ -81,9 +81,172 @@
   }
 }
 
+/* ===== `concluido`: aba de módulo concluído (programa /familia) =====
+   Sobe até uns 70% da tela, com fundo escurecido atrás. O check se desenha (círculo, depois a marca) e
+   seis pontinhos se abrem em volta. A animação roda toda vez que a aba abre, porque só existe sob
+   data-visivel="true". */
+
+.painel-inferior-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-index-panel) - 1);
+  background: var(--colors-alpha-48);
+  opacity: 1;
+  transition: opacity var(--duration-350) ease, visibility 0s;
+}
+
+.painel-inferior-fundo[data-visivel="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-350) ease, visibility 0s var(--duration-350);
+}
+
+.painel-inferior[data-variante="concluido"] .painel-inferior-cartao {
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+  min-height: 70dvh;
+  padding: var(--spacing-32) var(--layout-page-padding-mobile) var(--spacing-24);
+  text-align: center;
+}
+
+.painel-inferior-conclusao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.painel-inferior-conclusao :is(h2, p) {
+  margin: 0;
+}
+
+.painel-inferior-aviso {
+  color: var(--colors-neutral-600);
+}
+
+.painel-inferior-check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size-96);
+  height: var(--size-96);
+  color: var(--colors-status-success-500);
+}
+
+.painel-inferior-check svg {
+  overflow: visible;
+}
+
+.painel-inferior-check-circulo,
+.painel-inferior-check-marca {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.painel-inferior-faisca {
+  position: absolute;
+  top: calc(50% - var(--size-4));
+  left: calc(50% - var(--size-4));
+  width: var(--size-8);
+  height: var(--size-8);
+  border-radius: 50%;
+  background: var(--colors-brand-primary-500);
+  opacity: 0;
+}
+
+.painel-inferior-faisca:nth-of-type(2n) {
+  width: var(--size-6);
+  height: var(--size-6);
+  background: var(--colors-status-success-100);
+}
+
+.painel-inferior-faisca:nth-of-type(1) { --angulo: 0deg; }
+.painel-inferior-faisca:nth-of-type(2) { --angulo: 60deg; }
+.painel-inferior-faisca:nth-of-type(3) { --angulo: 120deg; }
+.painel-inferior-faisca:nth-of-type(4) { --angulo: 180deg; }
+.painel-inferior-faisca:nth-of-type(5) { --angulo: 240deg; }
+.painel-inferior-faisca:nth-of-type(6) { --angulo: 300deg; }
+
+.painel-inferior[data-variante="concluido"][data-visivel="true"] .painel-inferior-check-circulo {
+  animation: painel-check-desenhar var(--duration-420) ease-out var(--duration-350) both;
+}
+
+.painel-inferior[data-variante="concluido"][data-visivel="true"] .painel-inferior-check-marca {
+  animation: painel-check-desenhar var(--duration-260) ease-out calc(var(--duration-350) + var(--duration-420)) both;
+}
+
+.painel-inferior[data-variante="concluido"][data-visivel="true"] .painel-inferior-check svg {
+  animation: painel-check-pulso var(--duration-420) ease-out calc(var(--duration-350) + var(--duration-420) + var(--duration-260)) both;
+}
+
+.painel-inferior[data-variante="concluido"][data-visivel="true"] .painel-inferior-faisca {
+  animation: painel-check-faisca var(--duration-1000) ease-out calc(var(--duration-350) + var(--duration-420) + var(--duration-260)) both;
+}
+
+@keyframes painel-check-desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes painel-check-pulso {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes painel-check-faisca {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angulo)) translateY(calc(var(--size-40) * -1)) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angulo)) translateY(calc(var(--size-64) * -1 - var(--size-4))) scale(1);
+  }
+}
+
+@media (min-width: 48em) {
+  /* No desktop a aba do `concluido` fica centralizada embaixo, mais estreita que a página. */
+  .painel-inferior[data-variante="concluido"] {
+    right: 0;
+    left: 0;
+    width: auto;
+    align-items: center;
+  }
+
+  .painel-inferior[data-variante="concluido"] .painel-inferior-cartao {
+    max-width: 32rem;
+    min-height: min(70dvh, 34rem);
+    padding: var(--spacing-40) var(--spacing-24) var(--spacing-24);
+  }
+}
+
+/* Galeria /ui: o painel fica estático dentro do palco, sem fundo escurecido e sem a altura de 70%. */
+.galeria-palco-painel .painel-inferior-fundo {
+  display: none;
+}
+
+.galeria-palco-painel .painel-inferior[data-variante="concluido"] .painel-inferior-cartao {
+  min-height: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .painel-inferior,
-  .painel-inferior[data-visivel="false"] {
+  .painel-inferior[data-visivel="false"],
+  .painel-inferior-fundo,
+  .painel-inferior-fundo[data-visivel="false"] {
     transition: none;
+  }
+
+  .painel-inferior[data-variante="concluido"][data-visivel="true"] :is(.painel-inferior-check-circulo, .painel-inferior-check-marca, .painel-inferior-check svg) {
+    animation: none;
+  }
+
+  .painel-inferior-faisca {
+    display: none;
   }
 }

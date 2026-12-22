@@ -447,6 +447,20 @@ export default async function GaleriaDeComponentes() {
             </div>
             <span className="label-xx-small galeria-nome">pix, carregando</span>
           </div>
+          <div className="galeria-estado">
+            <div className="galeria-palco galeria-palco-painel">
+              <PainelInferior
+                variante="concluido"
+                visivel
+                titulo="Módulo 1 concluído com sucesso"
+                apoio="Você deu mais um passo. Isso conta."
+                aviso="O módulo 2 chega em 29/12."
+                rotuloIr="Ir para o painel"
+                hrefIr="/familia/programa"
+              />
+            </div>
+            <span className="label-xx-small galeria-nome">concluido</span>
+          </div>
         </div>
       </section>
 

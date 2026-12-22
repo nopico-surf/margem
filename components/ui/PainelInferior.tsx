@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
+import { traco } from "@/lib/icones-traco";
 
 // Figma: ainda não existe como componente (só as instâncias soltas nas telas de /bem-vindo). Nome
 // proposto: `painel-inferior`, com a propriedade `variant` = cookies, continuar.
@@ -19,14 +21,79 @@ import { Button } from "@/components/ui/Button";
 // uma linha de texto com o valor total e o botão Gerar Pix, que carrega sem aceitar segundo clique.
 // Como o `continuar`, só existe no mobile: no desktop o valor e o botão ficam dentro da página
 // (1545:40601).
+//
+// O `concluido` é a aba de "módulo concluído" do programa /familia: sobe até uns 70% da tela, com o
+// check se desenhando, o título, uma frase de incentivo, o aviso de quando chega o próximo módulo e um
+// só botão (`hrefIr`). Atrás dela entra um fundo escurecido; tocar nele ou apertar Esc chama `onFechar`.
+// Existe no mobile e no desktop.
 type PainelInferiorProps = { visivel: boolean } & (
   | { variante: "cookies"; onAceitar?: () => void; onRecusar?: () => void; onVerDados?: () => void }
   | { variante: "continuar"; onContinuar?: () => void; texto?: string }
   | { variante: "pix"; texto: string; onGerar?: () => void; carregando?: boolean }
+  | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onFechar?: () => void }
 );
+
+// Check do `concluido`: o mesmo desenho do GlifoCheckCircle (grade 24, traço redondo), em 96 px, com
+// o círculo e o check se desenhando um depois do outro (pathLength 1 e dash, ver painel-inferior.css).
+function CheckAnimado() {
+  return (
+    <span className="painel-inferior-check" aria-hidden="true">
+      <svg width={96} height={96} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={traco(96)} strokeLinecap="round" strokeLinejoin="round">
+        <path className="painel-inferior-check-circulo" pathLength={1} d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0" />
+        <path className="painel-inferior-check-marca" pathLength={1} d="M8 12.2l2.8 2.8L16 9.5" />
+      </svg>
+      <i className="painel-inferior-faisca" />
+      <i className="painel-inferior-faisca" />
+      <i className="painel-inferior-faisca" />
+      <i className="painel-inferior-faisca" />
+      <i className="painel-inferior-faisca" />
+      <i className="painel-inferior-faisca" />
+    </span>
+  );
+}
 
 export function PainelInferior(props: PainelInferiorProps) {
   const { visivel } = props;
+  const onFechar = props.variante === "concluido" ? props.onFechar : undefined;
+
+  // Esc fecha a aba de concluído.
+  useEffect(() => {
+    if (!visivel || !onFechar) return;
+    const aoApertar = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") onFechar();
+    };
+    window.addEventListener("keydown", aoApertar);
+    return () => window.removeEventListener("keydown", aoApertar);
+  }, [visivel, onFechar]);
+
+  if (props.variante === "concluido") {
+    return (
+      <>
+        <div className="painel-inferior-fundo" data-visivel={visivel ? "true" : "false"} onClick={props.onFechar} aria-hidden="true" />
+        <div
+          className="painel-inferior"
+          data-variante="concluido"
+          data-visivel={visivel ? "true" : "false"}
+          inert={!visivel}
+          role="dialog"
+          aria-modal="true"
+          aria-label={props.titulo}
+        >
+          <div className="painel-inferior-cartao">
+            <CheckAnimado />
+            <div className="painel-inferior-conclusao">
+              <h2 className="header-medium">{props.titulo}</h2>
+              <p className="text-large">{props.apoio}</p>
+              {props.aviso && <p className="text-medium-regular painel-inferior-aviso">{props.aviso}</p>}
+            </div>
+            <Button tamanho="medium" larguraTotal href={props.hrefIr}>
+              {props.rotuloIr}
+            </Button>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <div
