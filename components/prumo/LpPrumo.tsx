@@ -330,15 +330,15 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
 ];
 
 export function LpPrumo() {
-  // Repetido no fim dos blocos, só no desktop (no celular o botão já fica fixo no rodapé).
-  // Com as vagas abertas, o primário é o "Escolher meu valor" e o diagnóstico vira secundário, também no celular.
+  // Com as vagas abertas, o primário é o diagnóstico e o "Escolher meu valor" vira secundário, só no desktop
+  // (no celular o botão fixo no rodapé já é o diagnóstico).
   const botoesAbertas = (
     <>
-      <Button tamanho="medium" href={HREF_CHECKOUT} className="familia-lp-so-desktop">
-        {CTA_VALOR}
-      </Button>
-      <Button variante="secondary" tamanho="medium" href={HREF_DIAGNOSTICO}>
+      <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
         {CTA}
+      </Button>
+      <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT} className="familia-lp-so-desktop">
+        {CTA_VALOR}
       </Button>
     </>
   );
@@ -497,8 +497,8 @@ export function LpPrumo() {
             </Button>
           }
           abertas={
-            <Button tamanho="medium" larguraTotal href={HREF_CHECKOUT}>
-              {CTA_VALOR}
+            <Button tamanho="medium" larguraTotal href={HREF_DIAGNOSTICO}>
+              {CTA}
             </Button>
           }
         />
