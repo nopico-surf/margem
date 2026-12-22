@@ -1,5 +1,6 @@
 "use client";
 
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { Fragment, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -66,7 +67,9 @@ export function VontadePrumo() {
   const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
   const [agora, setAgora] = useState(0);
   // Crise: -1 é a primeira tela; de 0 em diante, um passo por tela; depois do último, o fim.
-  const [etapa, setEtapa] = useState(-1);
+  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl(-1, () => null);
+  const setEtapa = irPara;
+  const etapaAnterior = () => (podeVoltar ? voltarEtapa() : trocar(etapa - 1));
   const [visiveis, setVisiveis] = useState(PASSOS_POR_VEZ);
 
   useEffect(() => {
@@ -145,7 +148,7 @@ export function VontadePrumo() {
 
   function recomecar() {
     setDesfecho(null);
-    setEtapa(-1);
+    concluir(-1);
     window.scrollTo({ top: 0 });
   }
 
@@ -170,7 +173,7 @@ export function VontadePrumo() {
     );
   }
 
-  const voltar = <TopoComProgresso onVoltar={() => setEtapa(etapa - 1)} rotuloVoltar={T.voltar} />;
+  const voltar = <TopoComProgresso onVoltar={etapaAnterior} rotuloVoltar={T.voltar} />;
 
   // O que a pessoa já cadastrou para este passo: com conteúdo, ele vem em destaque (rotulo + conteudo) e a sugestão da
   // Margem fica abaixo como referência. Sem nada cadastrado, vale a sugestão e um botão para cadastrar (acao).
@@ -223,7 +226,7 @@ export function VontadePrumo() {
     const detalhe = detalheDoPasso(classificados[etapa]);
     return (
       <section className="familia-pergunta prumo-fluxo">
-        <TopoComProgresso onVoltar={() => setEtapa(etapa - 1)} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />
+        <TopoComProgresso onVoltar={etapaAnterior} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />
         {detalhe.rotulo ? (
           <>
             <h1 className="header-large">{detalhe.rotulo}</h1>

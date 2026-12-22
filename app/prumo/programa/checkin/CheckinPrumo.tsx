@@ -1,5 +1,7 @@
 "use client";
 
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { voltarPrumo } from "@/lib/prumo/voltar";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -63,7 +65,8 @@ const ZERO_A_SETE = [0, 1, 2, 3, 4, 5, 6, 7];
 export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const [lido, setLido] = useState<Lido | null>(null);
-  const [passo, setPasso] = useState<Passo>("dias");
+  // A etapa vive no histórico: setinha, gesto do celular e voltar do navegador levam à pergunta anterior.
+  const { etapa: passo, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Passo>("dias", () => null);
   const [conferencia, setConferencia] = useState<"certo" | "mais" | "menos" | null>(null);
   const [diasUso, setDiasUso] = useState<number | null>(null);
   const [vontade, setVontade] = useState<Vontade | null>(null);
@@ -101,10 +104,12 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const indice = ordem.indexOf(passo);
   const ultimaPergunta = ordem[ordem.length - 2];
 
-  const seguir = () => setPasso(ordem[indice + 1]);
+  const seguir = () => irPara(ordem[indice + 1]);
   function voltar() {
-    if (indice === 0 || passo === "devolutiva") return router.push(HREF_PAINEL_PRUMO);
-    setPasso(ordem[indice - 1]);
+    if (passo === "devolutiva") return router.push(HREF_PAINEL_PRUMO);
+    if (podeVoltar) return voltarEtapa();
+    if (indice === 0) return voltarPrumo(router.push, HREF_PAINEL_PRUMO);
+    trocar(ordem[indice - 1]);
   }
 
   // Pular não guarda nada daquela pergunta.
@@ -141,7 +146,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     }
     trackPrumo("prumo_checkin_concluido");
     void marcarPassoDaSemanaNaUrl(4);
-    setPasso("devolutiva");
+    concluir("devolutiva");
   }
 
   const topo = <TopoComProgresso onVoltar={voltar} rotuloVoltar="Voltar" atual={indice + 1} total={ordem.length} />;

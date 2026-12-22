@@ -1,5 +1,7 @@
 "use client";
 
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { voltarPrumo } from "@/lib/prumo/voltar";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Accordion } from "@/components/ui/Accordion";
@@ -67,7 +69,7 @@ export function ProblemaPrumo() {
 function Passos() {
   const router = useRouter();
   const [lido, setLido] = useState(false);
-  const [tela, setTela] = useState<Tela>(0);
+  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Tela>(0, () => null);
   const [problema, setProblema] = useState("");
   const [ideias, setIdeias] = useState<string[]>([]);
   const [novaIdeia, setNovaIdeia] = useState("");
@@ -91,7 +93,7 @@ function Passos() {
       // Com um plano salvo, abre o plano; "Resolver outro problema" começa do zero.
       if (guardado) {
         setSalvo(guardado);
-        setTela("ver");
+        trocar("ver");
       }
       setLido(true);
     })();
@@ -111,8 +113,8 @@ function Passos() {
   })() : null;
 
   function voltar() {
-    if (typeof tela === "number" && tela > 0) return setTela((tela - 1) as Tela);
-    router.push(VOLTA);
+    if (typeof tela === "number" && tela > 0) return podeVoltar ? voltarEtapa() : trocar((tela - 1) as Tela);
+    voltarPrumo(router.push, VOLTA);
   }
 
   function adicionarIdeia() {
@@ -129,7 +131,7 @@ function Passos() {
     setSalvando(false);
     if (!resposta?.ok) return;
     setSalvo(dados);
-    setTela("salvo");
+    concluir("salvo");
   }
 
   // Topo de toda tela de passos, como no check-in: voltar, barra e "Passo n de N".
@@ -191,7 +193,7 @@ function Passos() {
               setDia(null);
               setHora(null);
               setSalvo(null);
-              setTela(0);
+              trocar(0);
             }}
           >
             {TEXTOS_PROBLEMA.resolverOutro}
@@ -218,7 +220,7 @@ function Passos() {
           ))}
         </div>
         <InputText id="problema-proprio" rotulo={TEXTOS_PROBLEMA.campoProprio} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />
-        <Button tamanho="medium" larguraTotal disabled={!problema.trim()} onClick={() => setTela(1)}>
+        <Button tamanho="medium" larguraTotal disabled={!problema.trim()} onClick={() => irPara(1)}>
           {TEXTOS_PROBLEMA.continuar}
         </Button>
       </section>
@@ -244,7 +246,7 @@ function Passos() {
 
   function avancar() {
     if (tela === 3 && escolhida && riscadas.includes(escolhida)) setEscolhida("");
-    setTela((Number(tela) + 1) as Tela);
+    irPara((Number(tela) + 1) as Tela);
   }
 
   return (

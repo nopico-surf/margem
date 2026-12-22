@@ -7,6 +7,7 @@ import { SideMenu } from "@/components/layout/SideMenu";
 import { temEtapaAnterior } from "@/lib/familia/useEtapaNaUrl";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { destinoDoVoltar } from "@/lib/prumo/painel";
+import { voltarPrumo } from "@/lib/prumo/voltar";
 
 // Cabeçalho de todas as telas do /prumo: o header padrão da Margem, sem os links de Psicólogos e
 // Psiquiatras, só o menu ao lado. É o CabecalhoFamilia sem o que é
@@ -28,14 +29,13 @@ export function CabecalhoPrumo() {
       : () => {
           // Etapa empilhada por uma tela de várias etapas (lib/familia/useEtapaNaUrl.ts): volta uma etapa.
           if (temEtapaAnterior()) return window.history.back();
-          // Dentro do programa, o destino sai da rota: passo N do módulo volta ao N-1, passo da semana volta à
-          // semana, semana volta à lista, o resto ao painel (destinoDoVoltar).
+          // Dentro do programa, o destino de reserva sai da rota (destinoDoVoltar). O passo N do módulo volta ao
+          // N-1 e a lista aberta volta ao passo: trocam o endereço sem empilhar (o módulo lê o passo do endereço).
           if (noPrograma) {
             const destino = destinoDoVoltar(rota ?? HREF_PAINEL_PRUMO, new URLSearchParams(window.location.search));
-            if (destino === null) return router.push(HREF_LP_PRUMO);
-            // Mesma tela com outro passo: troca o endereço sem empilhar (o módulo lê o passo do endereço).
-            if (destino.split("?")[0] === rota) return window.history.replaceState(null, "", destino);
-            return router.push(destino);
+            if (destino !== null && destino.split("?")[0] === rota) return window.history.replaceState(null, "", destino);
+            // Senão, a regra única (lib/prumo/voltar.ts): a tela de onde a pessoa veio, ou a reserva.
+            return voltarPrumo(router.push, destino ?? HREF_LP_PRUMO);
           }
           // Fora do programa (diagnóstico, resultado, checkout): o Next guarda montadas, com display: none, as
           // páginas visitadas antes: a setinha de uma delas não vale. A da tela atual pode estar escondida pelo
@@ -44,7 +44,7 @@ export function CabecalhoPrumo() {
             (setinha) => !setinha.closest('[style*="display: none"]'),
           );
           if (daTela) daTela.click();
-          else router.push(HREF_LP_PRUMO);
+          else voltarPrumo(router.push, HREF_LP_PRUMO);
         };
 
   return (

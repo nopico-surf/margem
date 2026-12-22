@@ -12,6 +12,7 @@ import { hrefTelefone, type ContatoDoPlano } from "@/lib/familia/plano-seguranca
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { voltarPrumo } from "@/lib/prumo/voltar";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
 import { ANTES } from "@/lib/prumo/diario";
@@ -173,7 +174,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     else irPara("6");
   }
 
-  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : router.push(destinoDeSaida))} rotuloVoltar="Voltar" />;
+  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : voltarPrumo(router.push, destinoDeSaida))} rotuloVoltar="Voltar" />;
 
   const carrossel = (
     <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-escorregar" />
