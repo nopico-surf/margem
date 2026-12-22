@@ -496,11 +496,7 @@ export function LpPrumo() {
               {CTA}
             </Button>
           }
-          abertas={
-            <Button tamanho="medium" larguraTotal href={HREF_DIAGNOSTICO}>
-              {CTA}
-            </Button>
-          }
+          abertas={<div className="familia-lp-cta-dupla">{botoesAbertas}</div>}
         />
       </div>
     </div>
