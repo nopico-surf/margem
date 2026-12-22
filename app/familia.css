@@ -17,6 +17,12 @@
   z-index: var(--z-index-raised);
 }
 
+/* Com o menu lateral montado (aberto ou fechando), o cabeçalho sobe para a camada do menu: o menu mora dentro dele e,
+   a 2, ficaria abaixo da barra de abas do Prumo (20). */
+.familia-cabecalho:has(.side-menu) {
+  z-index: var(--z-index-menu);
+}
+
 /* Na LP o header fica por cima da foto do topo, transparente e com logo, botão e menu brancos
    (mesmo filtro da página do profissional). Ali ele não acompanha a rolagem. */
 .familia:has(.familia-lp:not([style*="display: none"])) .familia-cabecalho {
