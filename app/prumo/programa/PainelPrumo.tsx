@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
-import { CarrosselAvisos } from "@/components/prumo/CarrosselAvisos";
+import { Accordion } from "@/components/ui/Accordion";
 import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -390,7 +390,11 @@ export function PainelPrumo({
           (plano da vontade, check-in, combinado, meta, diário) agora está em Ferramentas. */}
       {(avisos.length > 0 || psicologos || psiquiatras) && (
         <section className="familia-secao">
-          {avisos.length > 0 && <CarrosselAvisos>{avisos.map(avisoDoPainel)}</CarrosselAvisos>}
+          {avisos.length > 0 && (
+            <Accordion titulo="Avisos importantes">
+              <div className="familia-secao">{avisos.map(avisoDoPainel)}</div>
+            </Accordion>
+          )}
           {psicologos && (
             <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-painel" />
           )}
