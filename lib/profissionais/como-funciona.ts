@@ -2,6 +2,7 @@
 // Fonte: docs/profissionais/como-funciona-conteudo.md, palavra por palavra.
 
 import { HREF_LP_FOLEGO } from "@/lib/familia/config";
+import { HREF_LP_PRUMO, PRUMO_NO_AR } from "@/lib/prumo/config";
 
 export type Link = { rotulo: string; href: string };
 export type ItemTexto = { titulo: string; texto: string };
@@ -28,6 +29,7 @@ export const LINK_VER_PSIQUIATRAS: Link = { rotulo: "Ver psiquiatras", href: "/p
 // Topo da lista em /profissionais: destino dos botões "Ver psicólogos" e "Ver psiquiatras" da própria tela.
 export const ID_LISTA_PROFISSIONAIS = "lista-profissionais";
 export const LINK_CONHECER_FOLEGO: Link = { rotulo: "Conhecer o Fôlego", href: HREF_LP_FOLEGO };
+export const LINK_CONHECER_PRUMO: Link = { rotulo: "Conhecer o Prumo", href: HREF_LP_PRUMO };
 export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas", href: "/redes-de-apoio?tipo=publicas" };
 
 // A1
@@ -140,6 +142,7 @@ export const FUNCIONA: {
         "Para o álcool, existem remédios que diminuem a chance de voltar a beber pesado, como a naltrexona e o acamprosato. Uma grande revisão de 118 estudos recomenda os dois como primeira escolha, junto com acompanhamento psicológico. Para opioides, o tratamento com remédio reduz o risco de morte, inclusive por overdose. Para cocaína e crack ainda não existe um remédio que trate a dependência diretamente, e o psiquiatra cuida do que vem junto: sono, ansiedade, tristeza, fissura.",
         "Se você bebe todo dia e quer parar, fale com um médico antes. Em alguns casos, parar de uma vez pode ser perigoso.",
       ],
+      ...(PRUMO_NO_AR ? { link: { ...LINK_CONHECER_PRUMO, complemento: "o programa de 8 semanas da Margem para quem usa" } } : {}),
     },
     {
       titulo: "Apostas",
@@ -449,6 +452,16 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
         pergunta: "Preciso remarcar. Como faço?",
         resposta: "Avise pelo WhatsApp assim que souber, e a gente combina outro horário com o profissional.",
       },
+      ...(PRUMO_NO_AR
+        ? [
+            {
+              pergunta: "Existe algo pra fazer entre uma sessão e outra?",
+              resposta:
+                "Existe o Prumo, um programa da Margem de 8 semanas pra quem quer mudar a relação com o álcool, outras drogas ou apostas, com um tema por semana e um plano pra quando a vontade apertar. Ele complementa a terapia e não a substitui.",
+              link: LINK_CONHECER_PRUMO,
+            },
+          ]
+        : []),
     ],
   },
   {

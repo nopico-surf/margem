@@ -25,7 +25,7 @@ export default function TermosPage() {
           </ModalSection>
 
           <ModalSection titulo="O que oferecemos">
-            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, pro Brasil todo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E o programa para familiares, explicado mais abaixo.</p>
+            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, pro Brasil todo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E dois programas de 8 semanas: o Prumo, para quem quer mudar a relação com o uso, e o programa para familiares, explicados mais abaixo.</p>
           </ModalSection>
 
           <ModalSection titulo="O que a Margem não faz">
@@ -38,6 +38,10 @@ export default function TermosPage() {
 
           <ModalSection titulo="Programa para familiares">
             <p>O programa é para quem convive com alguém que tem problema com álcool, outras drogas ou apostas. São 8 semanas, com um módulo novo a cada semana, exercícios e um treino de conversa com inteligência artificial. O diagnóstico do começo é grátis. Pra entrar, você faz login com sua conta do Google, da Apple ou do Facebook. A conta é sua e é pessoal. O programa ajuda você a cuidar de si e a agir de outro jeito com a pessoa de quem você cuida. Ele não garante que essa pessoa vá aceitar ajuda ou parar de usar.</p>
+          </ModalSection>
+
+          <ModalSection titulo="Prumo">
+            <p>O Prumo é para quem quer mudar a relação com o álcool, outras drogas ou apostas, seja diminuindo, dando um tempo ou parando. São 8 semanas, com um módulo novo a cada semana, exercícios e um treino de conversa com inteligência artificial. O diagnóstico do começo é grátis, assim como o plano para a vontade e os cuidados de redução de danos. Pra entrar no programa, você faz login com o link enviado ao seu e-mail ou com sua conta do Google ou do Facebook. A conta é sua e é pessoal. O Prumo não é consulta nem tratamento e não substitui profissionais de saúde. Ele não garante que você vá diminuir ou parar de usar.</p>
           </ModalSection>
 
           <ModalSection titulo="Pagamento">
@@ -63,7 +67,7 @@ export default function TermosPage() {
           <ModalSection titulo="Falar com a gente">
             <p>E-mail: vitor@somosmargem.com.br</p>
             <p>Responsável: Vitor Gaudio</p>
-            <p>Última atualização: 23 de novembro de 2026.</p>
+            <p>Última atualização: 22 de dezembro de 2026.</p>
           </ModalSection>
         </div>
         <div className="dados-modal-rodape painel-inferior-cartao">

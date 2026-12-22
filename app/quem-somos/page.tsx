@@ -8,6 +8,7 @@ import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 import type { EspecialidadeGuia } from "@/lib/guias";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
+import { HREF_LP_PRUMO, PRUMO_NO_AR } from "@/lib/prumo/config";
 
 // Quem somos (doc "Quem somos da Margem (SEO)", 19/11/2026). Existe pra o Google e as respostas de IA
 // entenderem o que a Margem é. Usa o mesmo molde dos textos do blog (/blog/[slug]), com uma imagem, sem data
@@ -45,6 +46,15 @@ const OFERTAS = [
     texto: "Na psicologia e na psiquiatria, você decide quanto pagar dentro da faixa, sem precisar justificar.",
   },
   { titulo: "Atendimento online pro Brasil todo.", texto: "Sem precisar se deslocar." },
+  ...(PRUMO_NO_AR
+    ? [
+        {
+          titulo: "Prumo, programa de 8 semanas pra quem quer mudar a relação com o uso.",
+          texto:
+            "Um módulo por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Você decide o caminho: diminuir, dar um tempo ou parar.",
+        },
+      ]
+    : []),
 ];
 
 // Um Service por oferta, com a faixa de preço. A Organization já vem do layout.
@@ -158,6 +168,11 @@ export default function QuemSomosPage() {
               <Button href="/inicio" tamanho="small">
                 Receber orientação gratuita
               </Button>
+              {PRUMO_NO_AR && (
+                <Button href={HREF_LP_PRUMO} tamanho="small" variante="secondary">
+                  Conhecer o Prumo
+                </Button>
+              )}
             </div>
           </section>
         </div>

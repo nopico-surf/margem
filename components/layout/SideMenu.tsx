@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BotaoFecharMenu } from "@/components/ui/BotaoFecharMenu";
 import { MenuContatos } from "./MenuContatos";
 import { track } from "@/lib/mixpanel";
+import { HREF_LP_PRUMO, PRUMO_NO_AR } from "@/lib/prumo/config";
 import { urlDaEspecialidade, type Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import type { TipoRede } from "@/lib/redes-apoio";
 
@@ -72,6 +73,12 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
     router.push("/quem-somos");
   }
 
+  function irParaPrumo() {
+    track("prumo_menu_clicado", { rota });
+    onClose();
+    router.push(HREF_LP_PRUMO);
+  }
+
   function irParaTelaDoAdmin(destino: string) {
     onClose();
     if (destino !== rota) router.push(destino);
@@ -93,6 +100,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
     router.prefetch("/redes-de-apoio?tipo=independentes");
     router.prefetch("/blog");
     router.prefetch("/mochila/cenarios");
+    if (PRUMO_NO_AR) router.prefetch(HREF_LP_PRUMO);
   }, [open, router, soContatos, admin]);
 
   useEffect(() => {
@@ -176,6 +184,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
                 <div className="side-menu-professionals">
                   <button type="button" onClick={irParaBlog}>Blog</button>
                   <button type="button" onClick={irParaMochila}>Mochila do rolê</button>
+                  {PRUMO_NO_AR && <button type="button" onClick={irParaPrumo}>Prumo</button>}
                   <button type="button" onClick={irParaQuemSomos}>Quem somos</button>
                 </div>
               </>

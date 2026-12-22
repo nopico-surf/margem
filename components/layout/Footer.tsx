@@ -7,6 +7,7 @@ import { ContatoLink } from "@/components/ui/ContatoLink";
 import { IconeWhatsappRodape, IconeInstagramRodape, IconeEmailRodape, IconeInstagramBotao, IconeFacebookBotao, LogoMargem } from "@/components/icons";
 import { CONTATOS, LINK_GRUPO_FACEBOOK, type TipoContato } from "@/lib/contatos";
 import { track } from "@/lib/mixpanel";
+import { HREF_LP_PRUMO, PRUMO_NO_AR } from "@/lib/prumo/config";
 
 const ICONES: Record<TipoContato, ComponentType<{ className?: string }>> = {
   whatsapp: IconeWhatsappRodape,
@@ -99,6 +100,11 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
                 <a className="app-footer-item" href="/mochila/cenarios">
                   <span>Mochila do rolê</span>
                 </a>
+                {PRUMO_NO_AR && (
+                  <a className="app-footer-item" href={HREF_LP_PRUMO}>
+                    <span>Prumo</span>
+                  </a>
+                )}
                 <a className="app-footer-item" href="/quem-somos">
                   <span>Quem somos</span>
                 </a>

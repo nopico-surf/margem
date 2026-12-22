@@ -1,3 +1,4 @@
+import { PRUMO_NO_AR } from "@/lib/prumo/config";
 // Conteúdo dos textos do blog (/blog e /blog/[slug]). Os quatro primeiros vieram aprovados do briefing de
 // 31/10/2026 e ganharam acréscimos na revisão de 06/11/2026: as regras de copy da seção 7 do CLAUDE.md não
 // valem aqui (H2 em pergunta e termos de busca como "dependência química" são de propósito).
@@ -63,6 +64,15 @@ export type Guia = {
 };
 
 const p = (texto: string): BlocoGuia => ({ tipo: "paragrafo", texto });
+
+// Link do Prumo no fim dos guias de parar ou reduzir o uso (22/12/2026). Some com PRUMO_NO_AR desligado. Nos de
+// álcool, o aviso de que parar de uma vez pode ser perigoso vem junto, antes do convite.
+const PRUMO_GERAL: BlocoGuia[] = PRUMO_NO_AR
+  ? [p("Se você quer mudar a sua relação com o uso ao longo de semanas, o Prumo é um programa da Margem de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
+  : [];
+const PRUMO_ALCOOL: BlocoGuia[] = PRUMO_NO_AR
+  ? [p("Se você bebe muito e todo dia, converse com um médico antes de parar de uma vez. Pra acompanhar a mudança ao longo de semanas, o Prumo é um programa da Margem de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
+  : [];
 
 // Âncora da seção: o título sem acento, em minúsculas e com hífen. Os links internos usam `#<isso>`.
 export function idDaSecao(titulo: string): string {
@@ -610,7 +620,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "reducao-de-danos",
     publicadoEm: "2026-11-01",
-    atualizadoEm: "2026-11-06",
+    atualizadoEm: "2026-12-22",
     title: "Redução de danos: o que é e como funciona na prática | Margem",
     descricao:
       "Redução de danos é cuidar de quem usa álcool ou outras drogas sem exigir que a pessoa pare. Entenda o que é, para quem serve e como começar.",
@@ -709,6 +719,7 @@ export const GUIAS: Guia[] = [
         blocos: [
           p("Se alguém está desacordado, com dificuldade pra respirar, tem uma convulsão, dor forte no peito ou fica muito confuso, ligue para o SAMU no 192 e, se puder, diga o que foi usado: isso ajuda no atendimento. Enquanto espera, não deixe a pessoa sozinha. Se ela estiver desacordada e respirando, deixar de lado ajuda a evitar que engasgue com vômito."),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
+          ...(PRUMO_GERAL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -756,7 +767,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "como-parar-de-beber",
     publicadoEm: "2026-11-01",
-    atualizadoEm: "2026-11-06",
+    atualizadoEm: "2026-12-22",
     title: "Como parar de beber: sinais, riscos e onde buscar apoio | Margem",
     descricao:
       "Quer parar ou diminuir a bebida? Veja quando parar de uma vez pode ser perigoso, o que acontece no corpo e onde encontrar apoio sem julgamento.",
@@ -894,6 +905,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Muita gente combina mais de um desses caminhos. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -1146,7 +1158,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "como-parar-de-fumar-maconha",
     publicadoEm: "2026-11-01",
-    atualizadoEm: "2026-11-23",
+    atualizadoEm: "2026-12-22",
     title: "Como parar de fumar maconha ou diminuir o uso | Margem",
     descricao:
       "Como parar de fumar maconha, no seu ritmo: passo a passo, o que esperar da abstinência, como diminuir riscos e onde buscar apoio sem julgamento.",
@@ -1294,6 +1306,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, o valor da sessão com psicólogo vai de R$ 75 a R$ 250, e o da consulta com psiquiatra, de R$ 130 a R$ 320. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Pra familiares, existe o Nar-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188."),
+          ...(PRUMO_GERAL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -1359,7 +1372,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "como-parar-de-usar-cocaina",
     publicadoEm: "2026-11-01",
-    atualizadoEm: "2026-11-06",
+    atualizadoEm: "2026-12-22",
     title: "Como parar de usar cocaína: abstinência e apoio | Margem",
     descricao:
       "Quer parar ou diminuir o uso de cocaína? Entenda a abstinência, a fissura, os sinais de emergência e onde encontrar apoio com sigilo e sem julgamento.",
@@ -1501,6 +1514,7 @@ export const GUIAS: Guia[] = [
         blocos: [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Se quem usa é alguém que você ama, o Nar-Anon reúne familiares, e você também pode buscar uma terapia pra você. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
+          ...(PRUMO_GERAL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -1794,7 +1808,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "como-parar-de-usar-drogas",
     publicadoEm: "2026-11-06",
-    atualizadoEm: "2026-11-06",
+    atualizadoEm: "2026-12-22",
     title: "Como parar de usar drogas: primeiros passos e apoio | Margem",
     descricao:
       "Quer parar ou diminuir o uso de drogas? Veja os primeiros passos, como lidar com a vontade, quando parar de vez é arriscado e onde buscar apoio sem julgamento.",
@@ -1933,6 +1947,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa."),
           p("Fora da Margem, o CAPS AD atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer o primeiro acolhimento, e os Narcóticos Anônimos têm reuniões presenciais e online, sem custo. Muita gente combina mais de um desses caminhos. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_GERAL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -4814,7 +4829,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "ansiedade-e-alcool",
     publicadoEm: "2026-11-23",
-    atualizadoEm: "2026-11-23",
+    atualizadoEm: "2026-12-22",
     title: "Ansiedade e álcool: por que a bebida acalma e depois piora | Margem",
     descricao:
       "Por que o álcool parece aliviar a ansiedade, por que a crise vem no dia seguinte, se quem tem ansiedade pode beber, o que fazer na hora da crise e onde encontrar apoio.",
@@ -4953,6 +4968,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
           p("Fora da Margem, a Unidade Básica de Saúde pode fazer o primeiro acolhimento da ansiedade, e o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento quem quer cuidar da relação com o álcool. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -5410,7 +5426,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "como-saber-se-sou-alcoolatra",
     publicadoEm: "2026-11-28",
-    atualizadoEm: "2026-11-28",
+    atualizadoEm: "2026-12-22",
     title: "Como saber se sou alcoólatra: sinais, teste e o que fazer | Margem",
     descricao:
       "Os sinais de que a bebida virou um problema, um teste simples, o que pensar de quem bebe todo fim de semana ou todo dia e onde encontrar apoio sem julgamento.",
@@ -5546,6 +5562,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -5607,7 +5624,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "recaida",
     publicadoEm: "2026-11-29",
-    atualizadoEm: "2026-11-29",
+    atualizadoEm: "2026-12-22",
     title: "Recaída nas drogas e no álcool: sinais, o que fazer e como seguir | Margem",
     descricao:
       "O que é recaída, a diferença entre lapso e recaída, os sinais que costumam vir antes, o cuidado mais urgente depois de voltar a usar e como retomar sem culpa.",
@@ -5751,6 +5768,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Falar de uma recaída não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, inclusive quem voltou a usar, e grupos como Narcóticos Anônimos e Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares encontram apoio no Nar-Anon e no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_GERAL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -6427,7 +6445,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "alcoolatra-funcional",
     publicadoEm: "2026-12-07",
-    atualizadoEm: "2026-12-07",
+    atualizadoEm: "2026-12-22",
     title: "Alcoólatra funcional: o que é, sinais e como buscar cuidado | Margem",
     descricao:
       "O que é o chamado alcoólatra funcional, quem bebe demais e segue trabalhando: sinais que passam despercebidos, riscos, quando parar de beber é perigoso e como buscar cuidado sem largar a rotina.",
@@ -6519,6 +6537,7 @@ export const GUIAS: Guia[] = [
         blocos: [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Dá pra marcar no horário que cabe na sua rotina, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento. Alcoólicos Anônimos e Al-Anon têm reuniões presenciais e online, sem custo. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -7461,7 +7480,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "beber-todo-final-de-semana",
     publicadoEm: "2026-12-12",
-    atualizadoEm: "2026-12-12",
+    atualizadoEm: "2026-12-22",
     title: "Quem bebe todo final de semana é alcoólatra? Sinais e riscos | Margem",
     descricao:
       "Beber todo fim de semana faz de alguém alcoólatra? O que pesa de verdade, o risco de beber muito numa noite só, os sinais de alerta, como beber com menos risco e onde buscar apoio.",
@@ -7574,6 +7593,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Conversar sobre a bebida não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Fora da Margem, o [CAPS AD](/blog/caps-ad) atende pelo SUS sem encaminhamento, a Unidade Básica de Saúde pode fazer uma primeira avaliação, e os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Familiares e amigos encontram apoio no Al-Anon. [Ver serviços públicos presenciais e online](/redes-de-apoio) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
@@ -8725,7 +8745,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "tratamento-para-alcoolismo",
     publicadoEm: "2026-12-21",
-    atualizadoEm: "2026-12-21",
+    atualizadoEm: "2026-12-22",
     title: "Alcoolismo: tratamento, etapas, duração e opções pelo SUS | Margem",
     descricao:
       "Como é o tratamento para alcoolismo na prática: a primeira consulta, os tipos de terapia, os remédios, quanto tempo leva, o que dá pra fazer sem internação e onde se tratar de graça.",
@@ -8882,6 +8902,7 @@ export const GUIAS: Guia[] = [
           p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
           p("Os Alcoólicos Anônimos têm reuniões presenciais e online, sem custo. Pra algumas pessoas é o que mais ajuda, outras não se identificam, e tudo bem procurar outro caminho. [Ler sobre os Alcoólicos Anônimos](/blog/alcoolicos-anonimos) [Ver grupos de apoio presenciais e online](/redes-de-apoio?tipo=independentes)"),
           p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_ALCOOL),
           p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
           { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
         ],
