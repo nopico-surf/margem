@@ -8949,6 +8949,214 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Um homem de camisa azul e uma psicóloga de casaco verde conversam sentados frente a frente em poltronas, com dois copos de água numa mesinha entre eles, num consultório claro com plantas e janela.",
     imagemCard: true,
   },
+  // Guia "crise de ansiedade o que fazer" (22/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do
+  // Google (docs/pesquisas-blog/crise-de-ansiedade.md). Formato dos títulos: perguntas (o anterior,
+  // tratamento-para-alcoolismo, usou afirmativos). O guia crise-de-panico já cobre o pânico e a diferença entre as
+  // duas: aqui ela aparece só em resumo, com link. Fatos conferidos contra o Einstein, o núcleo de saúde do TRF5 e os
+  // guias crise-de-panico, clonazepam, ansiedade-e-alcool e sintomas-de-abstinencia. Saco de papel fica de fora como
+  // orientação, sem doses e sem números de prevalência. Mesma exceção de copy dos outros guias.
+  {
+    slug: "crise-de-ansiedade",
+    publicadoEm: "2026-12-22",
+    atualizadoEm: "2026-12-22",
+    title: "Crise de ansiedade: o que fazer na hora, sintomas e quando procurar ajuda | Margem",
+    descricao:
+      "O que fazer numa crise de ansiedade, quais são os sintomas, como ajudar alguém, o que tomar e o que evitar, quando ir ao hospital e onde buscar apoio, inclusive pelo SUS.",
+    h1: "Crise de ansiedade: o que fazer na hora e depois",
+    abertura:
+      "O coração acelera, a respiração fica curta, os pensamentos não param e parece que alguma coisa ruim está pra acontecer. Uma crise de ansiedade pode chegar no meio do trabalho, na cama antes de dormir ou numa conversa difícil, e a sensação é de perder o chão. Se você está passando por isso agora, ou quer estar preparado pra próxima, faz sentido procurar o que fazer.\n\nNeste guia, a gente explica o que é uma crise de ansiedade, o que dá pra fazer na hora, como ajudar alguém, o que tomar e o que evitar, quando vale ir ao hospital e onde buscar apoio, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que fazer numa crise de ansiedade?",
+        blocos: [
+          p("Se a crise está acontecendo agora, comece por aqui. Nada disso desliga a ansiedade de uma vez, mas ajuda o corpo a sair do modo de alerta aos poucos:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Dar nome ao que está acontecendo. Pensar \"é uma crise de ansiedade, ela vai baixar\" ajuda a não somar medo ao medo.",
+              "Soltar o ar devagar. Puxar o ar pelo nariz contando até quatro e soltar pela boca contando até seis, por alguns minutos. Soltar mais devagar do que puxa costuma acalmar o corpo.",
+              "Apoiar os pés no chão. Sentir o peso do corpo na cadeira ou no chão, soltar os ombros e a mandíbula, abrir as mãos.",
+              "Trazer a atenção pro presente. Dizer em voz baixa cinco coisas que você vê, quatro que você toca, três sons que você ouve, dois cheiros e um gosto.",
+              "Usar o frio, se ajudar. Lavar o rosto com água fria ou segurar algo gelado pode ajudar a desacelerar.",
+              "Mudar de ambiente, se puder. Ir pra um lugar mais calmo e arejado, longe de barulho e de gente, por alguns minutos.",
+              "Chamar alguém de confiança. Mandar uma mensagem ou ligar pra alguém ficar com você, mesmo que seja só pra conversar sobre outra coisa.",
+            ],
+          },
+          p("Não precisa fazer tudo. Escolha o que funciona pra você, e vale treinar a respiração em dias tranquilos: fica mais fácil lembrar dela na hora difícil."),
+          p("Respirar dentro de um saco de papel, conselho antigo e ainda comum, não é mais recomendado: pode piorar o mal-estar e atrapalhar se a causa for outra."),
+        ],
+      },
+      {
+        titulo: "O que é uma crise de ansiedade?",
+        blocos: [
+          p("A ansiedade é uma reação normal do corpo diante de algo que parece ameaçador. Ela prepara a gente pra agir. Numa crise, esse alarme dispara forte demais e por mais tempo do que a situação pede, e o corpo inteiro entra em alerta."),
+          p("\"Crise de ansiedade\" não é um diagnóstico formal. É o nome que muita gente dá a um momento de ansiedade muito intensa, que costuma crescer aos poucos, puxado por preocupações, estresse acumulado ou uma situação difícil. Ela pode durar minutos ou se arrastar por horas. Você não precisa acertar o nome antes de procurar ajuda."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas de uma crise de ansiedade?",
+        blocos: [
+          p("Os sintomas aparecem no corpo e na cabeça ao mesmo tempo. Nem todo mundo sente todos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Coração acelerado ou batendo forte",
+              "Respiração curta, sensação de que o ar não entra direito",
+              "Aperto no peito ou na garganta",
+              "Tremores, suor, mãos frias ou formigando",
+              "Tontura ou sensação de cabeça leve",
+              "Enjoo, dor de barriga ou vontade de ir ao banheiro",
+              "Músculos tensos, principalmente nos ombros, no pescoço e na mandíbula",
+              "Pensamentos acelerados, difícil se concentrar",
+              "Sensação de que algo ruim vai acontecer, irritação, vontade de chorar ou de fugir",
+            ],
+          },
+          p("Quando a respiração fica rápida, o formigamento e a tontura podem aumentar, e isso assusta ainda mais. Soltar o ar devagar costuma quebrar esse ciclo."),
+        ],
+      },
+      {
+        titulo: "Qual a diferença entre crise de ansiedade e crise de pânico?",
+        blocos: [
+          p("Muita gente usa os dois nomes como sinônimos. Em geral, a crise de ansiedade vai crescendo, tem relação com alguma preocupação e pode durar horas. A crise de pânico chega de repente, muitas vezes sem motivo claro, vem com um medo muito forte de morrer ou de perder o controle e tem o pico em poucos minutos."),
+          p("As duas podem acontecer na mesma pessoa, e uma ansiedade alta pode desembocar numa crise de pânico. O que fazer na hora é parecido. [Ler sobre crise de pânico](/blog/crise-de-panico)"),
+        ],
+      },
+      {
+        titulo: "Quando ir ao hospital numa crise de ansiedade?",
+        blocos: [
+          p("Muitos sintomas de ansiedade se parecem com os de problemas no coração ou no pulmão. Procure atendimento ou ligue para o SAMU no 192 se:"),
+          {
+            tipo: "lista",
+            itens: [
+              "For a primeira vez que você sente algo assim",
+              "A dor no peito for forte, diferente do habitual ou se espalhar pro braço, pras costas ou pra mandíbula",
+              "A falta de ar não melhorar",
+              "Houver desmaio, confusão, fala enrolada ou fraqueza de um lado do corpo",
+              "A crise não passar ou ficar cada vez pior",
+              "Você tiver usado álcool ou outra substância e estiver passando mal",
+            ],
+          },
+          p("No pronto-socorro, a equipe costuma examinar, medir a pressão e às vezes fazer exames pra descartar outras causas. Pode ser que você ouça que era ansiedade. Isso não é exagero nem perda de tempo: é o jeito seguro de saber."),
+        ],
+      },
+      {
+        titulo: "O que tomar numa crise de ansiedade?",
+        blocos: [
+          p("Essa é uma das buscas mais comuns, e a resposta honesta é: na maior parte das vezes, o que mais ajuda na hora não é um remédio."),
+          {
+            tipo: "lista",
+            itens: [
+              "Calmante por conta própria ou de outra pessoa não é uma boa ideia. Remédios como o clonazepam costumam levar mais tempo pra agir do que o pior da crise, podem dar sonolência e o uso frequente pode levar à dependência. Se um médico já receitou um remédio pra crise, siga o que foi combinado.",
+              "Chá morno pode fazer parte do ritual de se acalmar, mas não trata a ansiedade.",
+              "\"Calmante natural\" não quer dizer sem risco. Fitoterápicos também têm efeitos e podem interagir com outros remédios. Vale conversar com um médico ou farmacêutico antes.",
+              "Água ajuda, e comer algo leve depois da crise também.",
+            ],
+          },
+          p("Se as crises estão frequentes, um psiquiatra pode avaliar se um tratamento com remédio faz sentido, junto com a terapia. [Ler sobre clonazepam](/blog/clonazepam)"),
+        ],
+      },
+      {
+        titulo: "Álcool e outras substâncias pioram a ansiedade?",
+        blocos: [
+          p("Podem piorar, e muita gente não liga uma coisa à outra. Muito café, energético e remédios estimulantes deixam o corpo mais acelerado. Maconha com muito THC, cocaína e outras substâncias também podem desencadear crises."),
+          p("Com o álcool é diferente: ele parece acalmar na hora, e por isso muita gente bebe pra aliviar a ansiedade. Quando o efeito passa, o corpo fica mais agitado, e a ansiedade do dia seguinte costuma vir maior. Em quem bebe muito todos os dias, tremor, suor e agitação podem ser abstinência. Nesse caso, não pare de uma vez por conta própria: a retirada pode ser perigosa e fica mais segura com orientação médica. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool) [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Se você usa alguma substância, vale contar na consulta, sem vergonha. Isso ajuda o profissional a entender o que está por trás das crises."),
+        ],
+      },
+      {
+        titulo: "Como ajudar alguém numa crise de ansiedade?",
+        blocos: [
+          p("A sua calma ajuda mais do que qualquer conselho. Fique por perto, fale baixo e devagar, e diga que você está ali. Evite \"se acalma\", \"isso é frescura\" ou \"é tudo coisa da sua cabeça\": a pessoa já está tentando, e ouvir isso costuma piorar."),
+          {
+            tipo: "lista",
+            itens: [
+              "Pergunte do que ela precisa, e respeite se pedir pra não ser tocada ou pra ficar em silêncio",
+              "Respire devagar junto, contando em voz alta",
+              "Se der, leve pra um lugar mais tranquilo",
+              "Ajude a trazer a atenção pro presente, falando de objetos, cores ou sons à volta",
+              "Depois que passar, ofereça água, deixe ela descansar e, em outro momento, conversem sobre procurar apoio, sem pressão",
+            ],
+          },
+          p("Se houver dor forte no peito, desmaio ou falta de ar que não melhora, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "Como evitar novas crises de ansiedade?",
+        blocos: [
+          p("Não existe garantia de nunca mais ter uma crise, mas algumas coisas costumam deixar o corpo menos em alerta no dia a dia:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Dormir o melhor que der, com horários parecidos",
+              "Diminuir café, energético e álcool, principalmente em fases difíceis",
+              "Mexer o corpo, do jeito que couber na sua rotina: caminhar já conta",
+              "Treinar a respiração lenta em dias calmos, por alguns minutos",
+              "Anotar quando as crises acontecem e o que vinha antes, pra ir percebendo os gatilhos",
+              "Ter com quem conversar sobre o que preocupa, antes de tudo transbordar",
+            ],
+          },
+          p("Nem tudo depende de você. Dívida, trabalho exaustivo, violência, falta de tempo e de dinheiro também produzem ansiedade, e cuidar disso nem sempre é escolha. Se as crises estão frequentes, buscar apoio faz parte do cuidado, e não é sinal de fraqueza. [Ler sobre burnout](/blog/burnout)"),
+        ],
+      },
+      {
+        titulo: "Crise de ansiedade tem tratamento?",
+        blocos: [
+          p("Tem, e muita gente melhora bastante. A psicoterapia é uma das bases, principalmente a terapia cognitivo-comportamental, a TCC. Nela, a pessoa entende como a ansiedade funciona no corpo, aprende a lidar com os pensamentos que alimentam a crise e encontra formas de atravessar as situações difíceis. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+          p("Quando as crises são frequentes ou atrapalham muito a vida, o psiquiatra pode indicar um remédio. Os mais usados no tratamento contínuo são alguns antidepressivos, que levam algumas semanas pra fazer efeito. Calmantes às vezes entram por pouco tempo, com acompanhamento."),
+          p("Se, junto com a ansiedade, vierem desânimo, perda de interesse ou tristeza que não passa, conte isso também. Ansiedade e depressão costumam andar juntas, e o tratamento cuida das duas. [Ler sobre sintomas de depressão](/blog/sintomas-de-depressao)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio?",
+        blocos: [
+          p("Não precisa esperar a próxima crise pra procurar ajuda. Se elas estão se repetindo, mudando a sua rotina ou deixando você com medo de sair de casa, já vale conversar com alguém."),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e indicar o caminho. Os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Se a angústia ficar pesada demais ou vierem pensamentos de não querer mais viver, o CVV atende 24 horas pelo 188, sem custo. Numa emergência, o SAMU atende no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quanto tempo dura uma crise de ansiedade?",
+        resposta:
+          "Varia muito. Algumas passam em minutos, outras se arrastam por horas, subindo e descendo. Depois que passa, é comum ficar cansado e com o corpo dolorido por um tempo.",
+      },
+      {
+        pergunta: "Crise de ansiedade pode matar?",
+        resposta:
+          "A crise de ansiedade, por si só, não é perigosa, mesmo parecendo. Mas os sintomas lembram os de problemas no coração e no pulmão. Na primeira vez, ou com dor forte no peito, desmaio ou falta de ar que não melhora, procure atendimento ou ligue para o SAMU no 192.",
+      },
+      {
+        pergunta: "Como controlar uma crise de ansiedade sozinho?",
+        resposta:
+          "Soltar o ar devagar, apoiar os pés no chão, trazer a atenção pro que você vê e ouve e lavar o rosto com água fria ajudam muita gente. Se as crises se repetem, não precisa dar conta sozinho: um psicólogo pode ajudar a montar um jeito seu de atravessar esses momentos.",
+      },
+      {
+        pergunta: "Crise de ansiedade pode acontecer à noite?",
+        resposta:
+          "Pode. Muita gente sente a ansiedade subir na hora de deitar, quando os pensamentos ficam mais altos, ou acorda no meio da noite já agitada. O que fazer é o mesmo, e vale contar isso na consulta.",
+      },
+      {
+        pergunta: "Crise de ansiedade tem cura?",
+        resposta:
+          "Muita gente passa a ter crises bem mais raras e mais leves com o tratamento, ou deixa de ter. O tempo varia de pessoa pra pessoa, e as crises podem voltar em fases difíceis. Procurar ajuda cedo, se isso acontecer, faz diferença.",
+      },
+      {
+        pergunta: "Qual médico procurar para crise de ansiedade?",
+        resposta:
+          "Você pode começar pela Unidade Básica de Saúde, por um psicólogo ou por um psiquiatra. O psicólogo faz a terapia, e o psiquiatra avalia se um remédio pode ajudar. Muitas vezes os dois trabalham juntos.",
+      },
+    ],
+    imagem: true,
+    imagemAlt: "Duas mulheres sentadas num sofá bege numa sala clara com plantas: uma, de suéter verde, está com a mão no peito, respirando devagar, e a outra, de camisa clara, oferece a ela um copo de água.",
+    imagemCard: true,
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

@@ -64,6 +64,7 @@ const RECORTES = {
   "alcoolismo-e-doenca": { sujeito: [528, 1458], topo: 110, largura: 1700 },
   "alcoolismo-e-tabagismo": { sujeito: [105, 1775], topo: 180, largura: 1760 },
   "tratamento-para-alcoolismo": { sujeito: [94, 1890], topo: 100, largura: 1880 },
+  "crise-de-ansiedade": { sujeito: [595, 1425], topo: 0, largura: 1500 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {

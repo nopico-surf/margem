@@ -19,9 +19,12 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 ### Saúde mental
 
 - como controlar a ansiedade
-- crise de ansiedade o que fazer
 - insônia como dormir
 - luto como lidar
+- ansiedade crônica
+- sertralina para que serve
+- escitalopram para que serve
+- calmante natural para ansiedade
 
 ## Publicadas
 
@@ -57,3 +60,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-19: alcoolismo e tabagismo (/blog/alcoolismo-e-tabagismo)
 - 2026-12-20: crise de pânico (/blog/crise-de-panico)
 - 2026-12-21: alcoolismo tratamento (/blog/tratamento-para-alcoolismo)
+- 2026-12-22: crise de ansiedade o que fazer (/blog/crise-de-ansiedade)
