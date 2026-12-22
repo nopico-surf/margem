@@ -370,7 +370,16 @@ export function LpPrumo() {
               </Button>
             </div>
           }
-          abertas={<div className="familia-lp-cta-topo familia-lp-cta-dupla">{botoesAbertas}</div>}
+          abertas={
+            <div className="familia-lp-cta-topo familia-lp-cta-dupla">
+              <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
+                {CTA}
+              </Button>
+              <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT}>
+                {CTA_VALOR}
+              </Button>
+            </div>
+          }
         />
       </BlocoComImagem>
 

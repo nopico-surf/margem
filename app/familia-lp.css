@@ -177,7 +177,8 @@
   width: 100%;
 }
 
-/* No celular o "Escolher meu valor e continuar" já fica na barra fixa: nos blocos sobra só o diagnóstico grátis. */
+/* No celular o diagnóstico grátis já fica na barra fixa: o botão do topo mostra só o "Escolher meu valor".
+   Classe aplicada ao diagnóstico do topo e ao "Escolher meu valor" da barra fixa e dos blocos. */
 @media (max-width: 47.99em) {
   .familia-lp .familia-lp-so-desktop {
     display: none;
