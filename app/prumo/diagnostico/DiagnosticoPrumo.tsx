@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { voltarPrumo } from "@/lib/prumo/voltar";
 import { Button } from "@/components/ui/Button";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
@@ -104,11 +105,10 @@ export function DiagnosticoPrumo() {
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : router.push(HREF_LP_PRUMO))}
+        onVoltar={() => (podeVoltar ? voltar() : voltarPrumo(router.push, HREF_LP_PRUMO))}
         rotuloVoltar="Voltar para a pergunta anterior"
         atual={indice + 1}
         total={total}
-        texto={`Pergunta ${indice + 1} de ${total}`}
       />
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />

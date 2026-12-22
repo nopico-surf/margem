@@ -626,9 +626,9 @@ export default async function GaleriaDeComponentes() {
           <MapaEmDegraus rotulo="Exemplo com um degrau" degraus={[{ titulo: "O que o uso resolve na hora", itens: ["Conseguir dormir"] }]} />
         </div>
         <p className="text-small-regular galeria-nota">
-          Padronização do Prumo, autorizada em 21/12/2026. Badge ganha a cor warning (amarelo, "Não iniciado"). ProgressoPasso é o formato único do progresso por passos: texto em cima e barra embaixo
-          (padrão "Passo n de N", com contexto, com texto próprio e com barra em fração). CarrosselAvisos põe os avisos lado a lado num trilho que arrasta (com um aviso só, largura toda).
-          TopoComProgresso põe a seta de voltar na mesma linha da barra de progresso (volta um passo; no primeiro, sai para a tela pai). LinkProfissional é a menção a médico ou psicólogo que abre o carrossel de parceiros.
+          Padronização do Prumo, autorizada em 21/12/2026. Badge ganha a cor warning (amarelo, "Não iniciado"). ProgressoPasso é o formato único do progresso por passos: barra e "n/N" na mesma linha, com o contexto em cima
+          (padrão, com contexto e com barra em fração). CarrosselAvisos põe os avisos lado a lado num trilho que arrasta (com um aviso só, largura toda).
+          TopoComProgresso põe a seta de voltar antes da barra, na mesma linha (sem opção de voltar, some só a seta) (volta um passo; no primeiro, sai para a tela pai). LinkProfissional é a menção a médico ou psicólogo que abre o carrossel de parceiros.
         </p>
         <div className="galeria-palco familia-galeria">
           <div className="familia-acoes">
@@ -638,7 +638,7 @@ export default async function GaleriaDeComponentes() {
           </div>
           <ProgressoPasso atual={2} total={5} />
           <ProgressoPasso atual={2} total={5} contexto="Semana 1" />
-          <ProgressoPasso atual={3} total={8} valor={2.5} texto="Semana 3 de 8" />
+          <ProgressoPasso atual={3} total={8} valor={2.5} contexto="Semana 3" />
           <ProgressoPasso atual={0} total={5} />
           <TopoComProgressoGaleria />
           <ItemPrumo numero={1} titulo="Ler o módulo (8 min)" naoIniciado href="/ui" />

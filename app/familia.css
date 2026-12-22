@@ -46,12 +46,12 @@
 
 /* Setinha junto da barra de progresso: ela fica, e o header volta a ser o normal, sem a seta. Sem a
    seta, o space-between leva o logo pra esquerda, e o logo é o completo. */
-.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .voltar-button,
-.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .app-logo-icone {
+.familia:has(.familia-topo-progresso .progress-bar) .app-header-com-voltar .voltar-button,
+.familia:has(.familia-topo-progresso .progress-bar) .app-header-com-voltar .app-logo-icone {
   display: none;
 }
 
-.familia:has(.familia-pergunta-topo .progress-bar) .app-header-com-voltar .app-logo-completo {
+.familia:has(.familia-topo-progresso .progress-bar) .app-header-com-voltar .app-logo-completo {
   display: block;
 }
 
@@ -288,13 +288,26 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   gap: var(--spacing-12);
 }
 
-.familia-pergunta-topo .progress-bar,
-.familia-pergunta-topo .progresso-passo {
+/* Progresso por passos: contexto em cima; embaixo a seta (quando há), a barra e o "n/N" numa linha
+   (components/ui/ProgressoPasso.tsx). */
+.progresso-passo-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.progresso-passo-linha .progress-bar {
   flex: 1;
 }
 
-/* Progresso por passos: texto em cima, barra embaixo (components/ui/ProgressoPasso.tsx). */
+.progresso-passo-contagem {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
 .progresso-passo {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);

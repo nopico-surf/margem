@@ -407,7 +407,7 @@ export function PainelPrumo({
             atual={semanaAtual.numero}
             valor={semanaAtual.numero - 1 + semanaAtual.passosFeitos.length / PASSOS_DA_SEMANA.length}
             total={TOTAL_MODULOS_PRUMO}
-            texto={T.semanaDe8(semanaAtual.numero)}
+            contexto={T.semana(semanaAtual.numero)}
           />
         )}
       </section>
