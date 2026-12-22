@@ -346,7 +346,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                   <p className="label-medium-medium">{TN.tipoRotulo}</p>
                   <p className="text-large">{T.tipos[tipo]}</p>
                 </div>
-                <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara("tipo")}>
+                <Button variante="transparent" tamanho="medium" semPadding onClick={() => irPara("tipo")}>
                   {TN.editar}
                 </Button>
               </div>
@@ -357,7 +357,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                     <p className="text-large">{DIAS.filter((dia) => dias.includes(dia.id)).map((dia) => dia.rotulo).join(", ")}</p>
                     {tipo === "limite" && <p className="text-large">{limite}</p>}
                   </div>
-                  <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara("dias")}>
+                  <Button variante="transparent" tamanho="medium" semPadding onClick={() => irPara("dias")}>
                     {TN.editar}
                   </Button>
                 </div>

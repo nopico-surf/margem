@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { IconeFeito } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 
 // Linha clicável do programa do Prumo, como o `.item` do protótipo (docs/prumo/prototipo-painel.html): bolinha
@@ -13,6 +14,8 @@ type ItemPrumoProps = {
   apoio?: ReactNode;
   numero?: ReactNode;
   aside?: ReactNode;
+  // Ação de editar, adicionar ou cadastrar: botão transparente sem padding lateral, abaixo do texto (22/12/2026).
+  acao?: string;
   feito?: boolean;
   atual?: boolean;
   bloqueado?: boolean;
@@ -21,7 +24,7 @@ type ItemPrumoProps = {
   onClick?: () => void;
 };
 
-export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, feito, atual, bloqueado, naoIniciado, href, onClick }: ItemPrumoProps) {
+export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, href, onClick }: ItemPrumoProps) {
   const conteudo = (
     <>
       {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? <IconeFeito /> : numero}</span>}
@@ -30,12 +33,20 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, feito, atual, 
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
         {naoIniciado && !feito && <span className="text-small-regular prumo-nao-iniciado">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
+        {acao && (
+          <span className="prumo-item-acao">
+            <Button variante="transparent" tamanho="medium" semPadding onClick={onClick}>
+              {acao}
+            </Button>
+          </span>
+        )}
       </span>
       {aside && <span className="prumo-item-aside label-small-medium">{aside}</span>}
     </>
   );
   const dados = { className: "prumo-item", "data-feito": feito ? "true" : undefined, "data-atual": atual ? "true" : undefined, "data-bloqueado": bloqueado ? "true" : undefined };
   // Bloqueado com href só acontece na conta de teste: aparece cinza e abre, para ver o que o cliente vê.
+  if (acao) return <div {...dados}>{conteudo}</div>;
   if (!href && (bloqueado || !onClick)) return <div {...dados}>{conteudo}</div>;
   if (href) return <Link {...dados} href={href}>{conteudo}</Link>;
   return <button {...dados} type="button" onClick={onClick}>{conteudo}</button>;

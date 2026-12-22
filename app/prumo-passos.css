@@ -14,12 +14,12 @@
   background: var(--colors-alpha-8, rgba(0, 0, 0, 0.08));
 }
 
-/* Resumo editável do mapa: a resposta à esquerda, o "Editar" à direita. */
+/* Resumo editável do mapa: a resposta em cima, o "Editar" embaixo. */
 .prumo-resumo-linha {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-12);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
 }
 
 .prumo-resumo-texto {

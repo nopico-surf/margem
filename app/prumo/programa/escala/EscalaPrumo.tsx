@@ -519,12 +519,12 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           <>
             <h1 className="header-large">Confira a sua meta</h1>
             <div className="escala-resumo">
-              <ItemPrumo rotulo={nomeDaArea(area)} titulo={texto} aside="Editar" onClick={() => irParaPasso(0)} />
+              <ItemPrumo rotulo={nomeDaArea(area)} titulo={texto} acao="Editar" onClick={() => irParaPasso(0)} />
               <ItemPrumo
                 rotulo={TEXTOS_META.campoQuandoRotulo}
                 titulo={DIAS.filter((d) => dias.includes(d.id)).map((d) => d.rotulo).join(", ")}
                 apoio={rotuloMomento}
-                aside="Editar"
+                acao="Editar"
                 onClick={() => irParaPasso(1)}
               />
             </div>

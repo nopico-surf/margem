@@ -256,7 +256,7 @@ export function EditarPlanoVontade({
             numero={indice + 1}
             titulo={item}
             apoio={dados.opcoes.includes(item) ? T.sugestaoDaMargem : T.escritoPorVoce}
-            aside="Editar"
+            acao="Editar"
             onClick={() => abrirPasso(indice)}
           />
         ))}
@@ -269,7 +269,7 @@ export function EditarPlanoVontade({
             key={campo}
             titulo={ROTULO_DO_CAMPO[campo]}
             apoio={valorDoCampo[campo] || T.ainda_nao_escrito}
-            aside={valorDoCampo[campo] ? "Editar" : T.cadastrar}
+            acao={valorDoCampo[campo] ? "Editar" : T.cadastrar}
             onClick={() => abrirCampo(campo)}
           />
         ))}
@@ -286,7 +286,7 @@ export function EditarPlanoVontade({
                 key={sugestao}
                 numero="+"
                 titulo={sugestao}
-                aside={T.adicionar}
+                acao={T.adicionar}
                 onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoSalvo)}
               />
             ))}

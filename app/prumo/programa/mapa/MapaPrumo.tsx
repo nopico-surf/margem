@@ -227,7 +227,7 @@ export function MapaPrumo() {
                 <p className="label-small-medium familia-texto-suave">{T.perguntas[campo]}</p>
                 <p className="text-large">{respondido.length ? respondido.join(", ") : NOVOS.pulada}</p>
               </div>
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara({ tela: "ultima", indice, editando: true })}>
+              <Button variante="transparent" tamanho="medium" semPadding onClick={() => irPara({ tela: "ultima", indice, editando: true })}>
                 {NOVOS.editar}
               </Button>
             </div>

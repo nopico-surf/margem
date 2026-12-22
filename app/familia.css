@@ -1314,6 +1314,11 @@ button.prumo-item:focus-visible {
   color: var(--colors-status-warning-900);
 }
 
+.prumo-item-acao {
+  display: flex;
+  justify-content: flex-start;
+}
+
 .prumo-item-aside {
   flex: none;
   white-space: nowrap;
