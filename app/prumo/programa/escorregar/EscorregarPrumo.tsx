@@ -204,8 +204,8 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         <div className="familia-cartao familia-cartao-alerta">
           <h1 className="text-large">{T.passouMal}</h1>
           <div className="familia-acoes">
-            <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
-            <Button variante="transparent" tamanho="small" href={HREF_AJUDA_AGORA}>
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
+            <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_AJUDA_AGORA}>
               {T.verOQueFazer}
             </Button>
           </div>
@@ -225,9 +225,9 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         <div className="familia-cartao familia-cartao-alerta">
           <h1 className="text-large">{T.autolesao}</h1>
           <div className="familia-acoes">
-            <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-            <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
-            <Button variante="secondary" tamanho="small" onClick={() => setPsicologos(true)}>
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setPsicologos(true)}>
               {T.verPsicologo}
             </Button>
           </div>
@@ -261,12 +261,12 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             const nome = contato.nome || contato.telefone;
             return (
               <Fragment key={indice}>
-                <ActionButton label={TEXTOS_VONTADE_PRUMO.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
-                <ActionButton label={TEXTOS_VONTADE_PRUMO.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
               </Fragment>
             );
           })}
-          <Button variante="secondary" tamanho="small" href={HREF_PLANO_VONTADE}>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PLANO_VONTADE}>
             {T.abrirPlano}
           </Button>
         </div>

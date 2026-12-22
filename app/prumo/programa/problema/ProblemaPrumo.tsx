@@ -434,8 +434,8 @@ function Pensamento() {
       {risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
-            <ActionButton label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
-            <ActionButton label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
+            <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
+            <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
           </div>
         </div>
       )}

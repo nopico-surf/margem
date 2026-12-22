@@ -110,9 +110,9 @@ export function ResultadoPrumoVisao({
           ))}
           {(aviso.ligar192 || aviso.ajudaAgora) && (
             <div className="familia-acoes">
-              {aviso.ligar192 && <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />}
+              {aviso.ligar192 && <ActionButton tamanho="medium" larguraTotal label="Ligar para o 192" icon="phone" href="tel:192" />}
               {aviso.ajudaAgora && (
-                <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
+                <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
                   Ver o que fazer numa emergência
                 </Button>
               )}
@@ -138,8 +138,8 @@ export function ResultadoPrumoVisao({
               </p>
             ))}
             <div className="familia-acoes">
-              <ActionButton label="Ligar para o 188" icon="phone" href="tel:188" />
-              <ActionButton label="Ligar para o 192" icon="phone" href="tel:192" />
+              <ActionButton tamanho="medium" larguraTotal label="Ligar para o 188" icon="phone" href="tel:188" />
+              <ActionButton tamanho="medium" larguraTotal label="Ligar para o 192" icon="phone" href="tel:192" />
             </div>
           </div>
           {profissionais && (
@@ -195,7 +195,7 @@ export function ResultadoPrumoVisao({
               <p className="familia-fala text-large">{plano.recusa.frase}</p>
             </>
           )}
-          <Button variante="secondary" tamanho="small" onClick={copiarPlano}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={copiarPlano}>
             <GlifoContentCopy size={20} />
             {copiado ? "Plano copiado" : "Copiar o meu plano"}
           </Button>
@@ -273,16 +273,16 @@ export function ResultadoPrumoVisao({
           <>
             <p className="text-medium-regular">Apagar mesmo? O resultado some deste aparelho. A cópia que a Margem guarda como estatística não tem o seu nome, contato nem data, por isso não tem como ser achada nem apagada.</p>
             <div className="familia-acoes">
-              <Button variante="secondary" tamanho="small" onClick={apagarRespostas}>
+              <Button variante="secondary" tamanho="medium" larguraTotal onClick={apagarRespostas}>
                 Apagar as respostas deste aparelho
               </Button>
-              <Button variante="transparent" tamanho="small" onClick={() => setConfirmandoApagar(false)}>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(false)}>
                 Manter as respostas
               </Button>
             </div>
           </>
         ) : (
-          <Button variante="transparent" tamanho="small" onClick={() => setConfirmandoApagar(true)}>
+          <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(true)}>
             Apagar minhas respostas deste aparelho
           </Button>
         )}

@@ -193,14 +193,14 @@ export function RedePrumoTela() {
       <div className="familia-cartao">
         <textarea className="apoio-mensagem text-large" aria-label={T.mensagensTitulo} value={texto} maxLength={280} onChange={(evento) => { setTexto(evento.target.value); setCopiada(false); }} />
         <div className="apoio-linha">
-          <Button variante="secondary" tamanho="small" onClick={copiar}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={copiar}>
             {copiada ? T.copiado : T.copiar}
           </Button>
-          <Button variante="secondary" tamanho="small" redondo href={`https://wa.me/?text=${encodeURIComponent(texto)}`} alvoExterno>
+          <Button variante="secondary" tamanho="medium" larguraTotal redondo href={`https://wa.me/?text=${encodeURIComponent(texto)}`} alvoExterno>
             <GlifoWhatsapp size={20} />
             {T.mandarWhatsapp}
           </Button>
-          <Button variante="transparent" tamanho="small" onClick={outraMensagem}>
+          <Button variante="transparent" tamanho="medium" larguraTotal onClick={outraMensagem}>
             {T.outraMensagem}
           </Button>
         </div>
@@ -211,7 +211,7 @@ export function RedePrumoTela() {
           <div className="familia-exercicio-acoes">
             <Button
               variante="secondary"
-              tamanho="small"
+              tamanho="medium" larguraTotal
               onClick={() => {
                 setVer(true);
                 window.scrollTo({ top: 0 });
@@ -219,7 +219,7 @@ export function RedePrumoTela() {
             >
               {T.verMensagens}
             </Button>
-            <Button variante="secondary" tamanho="small" onClick={() => setMandarOutra(true)}>
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setMandarOutra(true)}>
               {T.mandarOutra}
             </Button>
           </div>

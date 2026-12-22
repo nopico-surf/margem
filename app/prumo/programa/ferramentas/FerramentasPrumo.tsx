@@ -60,7 +60,7 @@ export function FerramentasPrumo() {
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
-      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+      <Button tamanho="medium" larguraTotal onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
     </div>
   );
   if (!dados) return <EsqueletoFamilia variante="painel" />;

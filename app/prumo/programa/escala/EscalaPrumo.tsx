@@ -259,7 +259,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         {atual.id === AREA_OPCIONAL && (
           <Button
             variante="transparent"
-            tamanho="small"
+            tamanho="medium" larguraTotal
             onClick={() => {
               const finais = { ...notas, [atual.id]: null };
               setNotas(finais);
@@ -489,7 +489,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                 <Button tamanho="medium" larguraTotal onClick={() => irParaPasso(0)}>
                   Ajustar minha meta da semana
                 </Button>
-                <Button variante="transparent" tamanho="small" onClick={() => setManterConfianca(true)}>
+                <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setManterConfianca(true)}>
                   Manter a meta assim
                 </Button>
               </div>

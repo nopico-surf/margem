@@ -16,7 +16,7 @@ export function DuvidasPrumo() {
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
-      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+      <Button tamanho="medium" larguraTotal onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
     </div>
   );
   if (!dados) return <EsqueletoFamilia variante="painel" />;
@@ -39,7 +39,7 @@ export function DuvidasPrumo() {
               <p key={paragrafo} className="text-medium-regular">{paragrafo}</p>
             ))}
             {duvida.links?.map((link) => (
-              <Button key={link.href} variante="secondary" tamanho="small" href={link.href}>
+              <Button key={link.href} variante="secondary" tamanho="medium" larguraTotal href={link.href}>
                 {link.rotulo}
               </Button>
             ))}
@@ -49,7 +49,7 @@ export function DuvidasPrumo() {
       </div>
 
       <p className="text-small-regular familia-texto-suave">{T.naoAchou}</p>
-      <Button variante="secondary" tamanho="medium" href="/profissionais">
+      <Button variante="secondary" tamanho="medium" larguraTotal href="/profissionais">
         Ver psicólogo parceiro
       </Button>
     </section>

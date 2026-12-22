@@ -25,7 +25,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
-      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+      <Button tamanho="medium" larguraTotal onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
     </div>
   );
   if (!semanas || !semana || fechada) return <EsqueletoFamilia variante="painel" />;
@@ -72,7 +72,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
 
       <div className="prumo-botoes-linha">
         {numero < TOTAL_MODULOS_PRUMO && seguinte?.abre && !seguinte.aparencia.fechada && (
-          <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semana(numero + 1)}>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.semana(numero + 1)}>
             {T.proximaSemana}
           </Button>
         )}

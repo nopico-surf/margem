@@ -145,13 +145,13 @@ export function EditarPlanoVontade({
           <Button tamanho="medium" larguraTotal carregando={salvando} disabled={!texto.trim()} onClick={salvarPasso}>
             {T.salvarPasso}
           </Button>
-          <Button variante="secondary" tamanho="small" onClick={() => setTela({ tipo: "lista" })}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
             {T.cancelar}
           </Button>
           {indice !== null && plano.na_hora.length > 1 && (
             <Button
               variante="transparent"
-              tamanho="small"
+              tamanho="medium" larguraTotal
               onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
             >
               {T.tirarDoPlano}
@@ -200,7 +200,7 @@ export function EditarPlanoVontade({
               </div>
             ))}
             {contatos.length < MAXIMO_CONTATOS && (
-              <Button variante="transparent" tamanho="small" onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
                 {TEXTOS_PLANO.p3Mais}
               </Button>
             )}
@@ -217,7 +217,7 @@ export function EditarPlanoVontade({
           <Button tamanho="medium" larguraTotal carregando={salvando} onClick={salvarCampo}>
             {T.salvarPasso}
           </Button>
-          <Button variante="secondary" tamanho="small" onClick={() => setTela({ tipo: "lista" })}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
             {T.cancelar}
           </Button>
         </div>
@@ -242,8 +242,8 @@ export function EditarPlanoVontade({
       {risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
-            <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-            <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
           </div>
         </div>
       )}
@@ -292,11 +292,11 @@ export function EditarPlanoVontade({
             ))}
           </div>
           {sugestoes.length > sugestoesVistas && (
-            <Button variante="secondary" tamanho="small" larguraTotal onClick={() => setSugestoesVistas(sugestoesVistas + PASSOS_POR_VEZ)}>
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setSugestoesVistas(sugestoesVistas + PASSOS_POR_VEZ)}>
               {T.verMaisSugestoes}
             </Button>
           )}
-          <Button variante="secondary" tamanho="small" larguraTotal onClick={() => abrirPasso(null)}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirPasso(null)}>
             {T.escreverOMeu}
           </Button>
         </>

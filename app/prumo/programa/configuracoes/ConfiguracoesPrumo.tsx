@@ -154,7 +154,7 @@ export function ConfiguracoesPrumo() {
         <h2 className="label-medium-medium familia-texto-suave">{T.grupoMeta}</h2>
       <div className="familia-cartao">
         {meta && <p className="text-large">{T.meta(ROTULOS_META_PRUMO[meta])}</p>}
-        <Button variante="secondary" tamanho="small" href={`${HREF_PAINEL_PRUMO}/meta`}>
+        <Button variante="secondary" tamanho="medium" larguraTotal href={`${HREF_PAINEL_PRUMO}/meta`}>
           {T.trocarMeta}
         </Button>
       </div>

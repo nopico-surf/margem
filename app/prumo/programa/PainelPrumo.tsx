@@ -161,7 +161,7 @@ export function PainelPrumo({
   if (!dados && falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
-      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+      <Button tamanho="medium" larguraTotal onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
     </div>
   );
   if (!dados) return <EsqueletoFamilia variante="painel" />;
@@ -222,8 +222,8 @@ export function PainelPrumo({
           <h2 className="header-medium">{T.autolesaoTitulo}</h2>
           <p className="text-large">{T.autolesaoTexto}</p>
           <div className="familia-acoes">
-            <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-            <Button variante="secondary" tamanho="small" onClick={() => abrirProfissionais("psicologo")}>
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirProfissionais("psicologo")}>
               {T.verPsicologo}
             </Button>
           </div>
@@ -237,7 +237,7 @@ export function PainelPrumo({
             <TextoComLinks texto={avisoAbstinencia} aoAbrir={abrirProfissionais} />
           </p>
           <div className="familia-acoes">
-            <Button variante="secondary" tamanho="small" onClick={() => abrirProfissionais("psiquiatra")}>
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirProfissionais("psiquiatra")}>
               {T.verPsiquiatra}
             </Button>
           </div>
@@ -275,7 +275,7 @@ export function PainelPrumo({
       case "escorregar":
         return (
           <section key={id} className="familia-secao">
-            <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregarDoPainel}>
+            <Button variante="transparent" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.escorregarDoPainel}>
               {T.escorregar}
             </Button>
           </section>
@@ -299,7 +299,7 @@ export function PainelPrumo({
         if (!combinado) {
           return (
             <section key={id} className="familia-secao">
-              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+              <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
                 {T.combinadoBotao}
               </Button>
             </section>
@@ -323,7 +323,7 @@ export function PainelPrumo({
                   />
                 </>
               )}
-              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+              <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
                 {T.combinadoBotao}
               </Button>
             </div>
@@ -350,7 +350,7 @@ export function PainelPrumo({
                     {TEXTOS_META.feitoRetorno}
                   </p>
                 )}
-                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.meta}>
+                <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.meta}>
                   {T.metaBotao}
                 </Button>
               </div>
@@ -370,7 +370,7 @@ export function PainelPrumo({
             <h2 className="header-medium">{T.ferramentasTitulo}</h2>
             <div className="familia-acoes">
               {ferramentas.map((ferramenta) => (
-                <Button key={ferramenta.id} variante="secondary" tamanho="small" href={ferramenta.href}>
+                <Button key={ferramenta.id} variante="secondary" tamanho="medium" larguraTotal href={ferramenta.href}>
                   {ferramenta.rotulo}
                 </Button>
               ))}
@@ -465,7 +465,7 @@ export function PainelPrumo({
               </div>
             </>
           )}
-          <Button variante="secondary" tamanho="small" larguraTotal href={HREFS_PAINEL_PRUMO.semanas}>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.semanas}>
             {T.verAs8Semanas}
           </Button>
         </section>
@@ -473,7 +473,7 @@ export function PainelPrumo({
         <section className="familia-secao">
           <div className="familia-cartao">
             <p className="text-large">{T.terminou}</p>
-            <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.semanas}>
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.semanas}>
               {T.verAs8Semanas}
             </Button>
           </div>

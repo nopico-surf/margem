@@ -118,7 +118,7 @@ export function GostaPrumo() {
       </div>
       {GRUPOS_DE_IDEIAS_PRUMO.slice(0, verTodos ? undefined : 2).map(grupo)}
       {!verTodos && (
-        <Button variante="secondary" tamanho="small" onClick={() => setVerTodos(true)}>
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setVerTodos(true)}>
           {T.verMais}
         </Button>
       )}

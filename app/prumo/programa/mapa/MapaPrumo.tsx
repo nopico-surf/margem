@@ -227,7 +227,7 @@ export function MapaPrumo() {
                 <p className="label-small-medium familia-texto-suave">{T.perguntas[campo]}</p>
                 <p className="text-large">{respondido.length ? respondido.join(", ") : NOVOS.pulada}</p>
               </div>
-              <Button variante="transparent" tamanho="small" onClick={() => irPara({ tela: "ultima", indice, editando: true })}>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara({ tela: "ultima", indice, editando: true })}>
                 {NOVOS.editar}
               </Button>
             </div>
@@ -408,8 +408,8 @@ export function MapaPrumo() {
       {ultimoDoPlano && risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
-            <ActionButton label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
-            <ActionButton label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
+            <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
+            <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
           </div>
         </div>
       )}

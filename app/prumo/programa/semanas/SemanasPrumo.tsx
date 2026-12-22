@@ -40,7 +40,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
-      <Button tamanho="medium" onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
+      <Button tamanho="medium" larguraTotal onClick={() => window.location.reload()}>{TENTAR_DE_NOVO}</Button>
     </div>
   );
   if (!semanas) return <EsqueletoFamilia variante="painel" />;

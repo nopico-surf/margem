@@ -223,7 +223,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
                 {TN.voltarPainel}
               </Button>
-              <Button variante="transparent" tamanho="small" onClick={() => escolherDia(emLinha ? 0 : null)}>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => escolherDia(emLinha ? 0 : null)}>
                 {TN.outroDia}
               </Button>
             </>
@@ -244,8 +244,8 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
             <div className="familia-cartao familia-cartao-alerta">
               <p className="text-large">{T.passouMal}</p>
               <div className="familia-acoes">
-                <ActionButton label={T.ligar192} icon="phone" href="tel:192" />
-                <Button variante="transparent" tamanho="small" href="/prumo/ajuda-agora">
+                <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
+                <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
                   {T.verOQueFazer}
                 </Button>
               </div>
@@ -260,7 +260,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <p className="label-medium-medium">{T.vontade}</p>
               <Chips rotulo={T.vontade} direcao={DIRECAO_VONTADE} opcoes={VONTADES} marcado={(valor) => Number(valor) === vontade} onEscolher={(valor) => setVontade(Number(valor))} />
 
-              <Button variante="transparent" tamanho="small" onClick={() => setContarMais((aberto) => !aberto)}>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContarMais((aberto) => !aberto)}>
                 {T.contarMais}
               </Button>
               {contarMais &&

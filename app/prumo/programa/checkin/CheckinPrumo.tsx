@@ -193,26 +193,26 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
             </p>
             {frase.sinal === "autolesao" && (
               <div className="familia-acoes">
-                <ActionButton label={TEXTOS_PAINEL_PRUMO.ligar188} icon="phone" href="tel:188" />
-                <Button variante="secondary" tamanho="small" onClick={() => abrirProfissionais("psicologo")}>
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_PAINEL_PRUMO.ligar188} icon="phone" href="tel:188" />
+                <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirProfissionais("psicologo")}>
                   {TEXTOS_PAINEL_PRUMO.verPsicologo}
                 </Button>
               </div>
             )}
             {frase.sinal === "acima" && (
               <div className="familia-acoes">
-                <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+                <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
                   {T.reverCombinado}
                 </Button>
                 {frase.duasSemanas && (
-                  <Button variante="transparent" tamanho="small" href={HREFS_PAINEL_PRUMO.escorregar}>
+                  <Button variante="transparent" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.escorregar}>
                     {T.escorregar}
                   </Button>
                 )}
               </div>
             )}
             {frase.sinal === "vontade" && (
-              <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.vontade}>
+              <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.vontade}>
                 {T.vontadeBotao}
               </Button>
             )}

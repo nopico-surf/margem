@@ -437,7 +437,7 @@ export function CheckoutPrumo() {
           <div className="plano-resumo-acoes">
             <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>
             <SeloDevolucao />
-            <Button tamanho="medium" onClick={continuarDoResumo}>
+            <Button tamanho="medium" larguraTotal onClick={continuarDoResumo}>
               Continuar para o pagamento
             </Button>
           </div>

@@ -92,7 +92,7 @@ function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel, ao
         if (bloco.tipo === "link")
           return (
             <div key={indice} className="familia-exercicio-acoes">
-              <Button variante={bloco.botao ? "secondary" : "transparent"} tamanho="small" href={bloco.href} alvoExterno={bloco.href.startsWith("http")}>
+              <Button variante={bloco.botao ? "secondary" : "transparent"} tamanho="medium" larguraTotal href={bloco.href} alvoExterno={bloco.href.startsWith("http")}>
                 {bloco.rotulo}
               </Button>
             </div>
@@ -160,7 +160,7 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
     <div className="familia-cartao">
       {meta && T.rotulosDaMeta[meta] && <p className="text-large">{T.meta(T.rotulosDaMeta[meta])}</p>}
       <div className="familia-exercicio-acoes">
-        <Button variante="secondary" tamanho="small" href={`${HREFS_PAINEL_PRUMO.vontade}?origem=modulo`}>
+        <Button variante="secondary" tamanho="medium" larguraTotal href={`${HREFS_PAINEL_PRUMO.vontade}?origem=modulo`}>
           {TEXTOS_PAINEL_PRUMO.vontade}
         </Button>
       </div>
@@ -169,7 +169,7 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
           <h3 className="header-small">{TEXTOS_PAINEL_PRUMO.combinadoTitulo}</h3>
           <DiasDaMeta dias={atual.dias} diasFeitos={atual.diasFeitos} semanaInicio={atual.semanaInicio} hoje={hoje} />
           <div className="familia-exercicio-acoes">
-            <Button variante="secondary" tamanho="small" href={HREFS_PAINEL_PRUMO.combinado}>
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
               {TEXTOS_PAINEL_PRUMO.combinadoBotao}
             </Button>
           </div>
@@ -524,7 +524,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         {ultimo && links.length > 0 && (
           <div className="familia-acoes">
             {links.map((link) => (
-              <Button key={link.href} variante="secondary" tamanho="small" href={link.href} alvoExterno={link.href.startsWith("http")}>
+              <Button key={link.href} variante="secondary" tamanho="medium" larguraTotal href={link.href} alvoExterno={link.href.startsWith("http")}>
                 {link.rotulo}
               </Button>
             ))}

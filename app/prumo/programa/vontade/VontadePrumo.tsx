@@ -213,8 +213,8 @@ export function VontadePrumo() {
           const nome = contato.nome || contato.telefone;
           return (
             <Fragment key={indice}>
-              <ActionButton label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
-              <ActionButton label={T.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
+              <ActionButton tamanho="medium" larguraTotal label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
+              <ActionButton tamanho="medium" larguraTotal label={T.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
             </Fragment>
           );
         })}
@@ -305,7 +305,7 @@ export function VontadePrumo() {
           {restanteDaEspera > 0 ? (
             <>
               <p className="text-large">{T.esperando(`${Math.floor(restanteDaEspera / 60)}:${String(restanteDaEspera % 60).padStart(2, "0")}`)}</p>
-              <Button variante="transparent" tamanho="small" onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
+              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
             </>
           ) : (
             <p className="text-large" role="status">{T.passaram15}</p>
@@ -333,15 +333,15 @@ export function VontadePrumo() {
         <div className="familia-cartao" role="status">
           <p className="text-large">{T.depoisAindaNao}</p>
           <div className="familia-acoes">
-            <ActionButton label={T.ligar188} icon="phone" href="tel:188" />
-            <Button variante="secondary" tamanho="small" onClick={recomecar}>
+            <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={recomecar}>
               {T.verDeNovo}
             </Button>
           </div>
         </div>
       )}
 
-      <Button variante="transparent" tamanho="small" href={`${HREF_VONTADE}?forma=editar`}>
+      <Button variante="transparent" tamanho="medium" larguraTotal href={`${HREF_VONTADE}?forma=editar`}>
         {T.editar}
       </Button>
     </section>

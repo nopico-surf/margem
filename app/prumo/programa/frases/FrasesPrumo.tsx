@@ -120,7 +120,7 @@ export function FrasesPrumo() {
             <div key={frase.id} className="familia-cartao">
               <p className="text-large">{frase.frase_nova}</p>
               <div className="familia-exercicio-acoes">
-                <Button variante="secondary" tamanho="small" onClick={() => copiar(frase.id, frase.frase_nova)}>
+                <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => copiar(frase.id, frase.frase_nova)}>
                   {copiada === frase.id ? T.copiado : T.copiar}
                 </Button>
               </div>
