@@ -176,23 +176,15 @@
    recorte e começa a 66,7% (fica de 40% a 100% da foto), o que põe as duas no meio. A altura é a da
    própria foto, e o translateY (percentual da altura da imagem) deixa um espaço acima do cabelo. Se o
    recorte for baixo, corta embaixo. !important porque o next/image (fill) escreve esses estilos inline. */
-.home-banner-prumo .home-hero-foto {
-  container-type: size;
-}
-
 .home-banner-prumo .home-hero-foto img {
-  /* Altura da imagem: a que mostra da cabeça às mãos inteiras (73,8% da foto) no recorte, e nunca menos
-     que o preciso pra cobrir a largura (a foto é 16:9, daí 56,25cqw). */
-  --foto-altura: max(135.5cqh, 56.25cqw);
-  top: calc(-0.1156 * var(--foto-altura)) !important;
+  top: 0 !important;
   right: auto !important;
   bottom: auto !important;
-  /* Centraliza as duas pessoas (o meio delas fica a 72,8% da largura da foto, 1,294 da altura) até onde a
-     foto deixa: nunca mostra o vazio fora dela. */
-  left: clamp(calc(100cqw - 1.778 * var(--foto-altura)), calc(50cqw - 1.294 * var(--foto-altura)), 0px) !important;
-  width: auto !important;
-  height: var(--foto-altura) !important;
+  left: -83.5% !important;
+  width: 183.5% !important;
+  height: auto !important;
   max-width: none !important;
+  transform: translateY(-14%);
 }
 
 .home-banner-texto {
