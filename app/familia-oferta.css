@@ -261,7 +261,13 @@
   cursor: pointer;
 }
 
-.oferta-programa-saiba-mais:hover {
+@media (hover: hover) {
+  .oferta-programa-saiba-mais:hover {
+    color: var(--colors-neutral-0);
+  }
+}
+
+.oferta-programa-saiba-mais:active {
   color: var(--colors-neutral-0);
 }
 
@@ -366,7 +372,13 @@
   text-decoration: underline;
 }
 
-.oferta-programa-rodape a:hover {
+@media (hover: hover) {
+  .oferta-programa-rodape a:hover {
+    color: var(--colors-brand-primary-950);
+  }
+}
+
+.oferta-programa-rodape a:active {
   color: var(--colors-brand-primary-950);
 }
 

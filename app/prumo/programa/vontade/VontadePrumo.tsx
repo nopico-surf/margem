@@ -68,7 +68,7 @@ export function VontadePrumo() {
   const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
   const [agora, setAgora] = useState(0);
   // Crise: -1 é a primeira tela; de 0 em diante, um passo por tela; depois do último, o fim.
-  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl(-1, () => null);
+  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl(-1, () => null, true);
   const setEtapa = irPara;
   const etapaAnterior = () => (podeVoltar ? voltarEtapa() : trocar(etapa - 1));
   const [visiveis, setVisiveis] = useState(PASSOS_POR_VEZ);

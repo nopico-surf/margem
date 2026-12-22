@@ -438,7 +438,13 @@ body:has(.mochila-painel-montagem) {
   cursor: pointer;
 }
 
-.mochila-cenario:hover {
+@media (hover: hover) {
+  .mochila-cenario:hover {
+    border-color: var(--colors-neutral-950);
+  }
+}
+
+.mochila-cenario:active {
   border-color: var(--colors-neutral-950);
 }
 
@@ -526,7 +532,13 @@ body:has(.mochila-painel-montagem) {
   border-radius: 0;
 }
 
-.mochila-opcao:hover {
+@media (hover: hover) {
+  .mochila-opcao:hover {
+    border-color: var(--colors-neutral-950);
+  }
+}
+
+.mochila-opcao:active {
   border-color: var(--colors-neutral-950);
 }
 

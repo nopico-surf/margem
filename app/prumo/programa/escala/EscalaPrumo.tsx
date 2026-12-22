@@ -293,7 +293,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               Comece por aqui: {nomeDaArea(sugerida)} · nota {notas[sugerida]}
             </h2>
             <Button tamanho="medium" larguraTotal onClick={() => escolherArea(sugerida)}>
-              Criar minha meta para {nomeDaArea(sugerida)}
+              Criar minha meta
             </Button>
           </div>
         )}

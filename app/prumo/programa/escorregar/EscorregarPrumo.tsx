@@ -89,7 +89,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   const parametros = useSearchParams();
   const curta = versaoCurta(parametros);
   const origem = origemDaEscorregada(parametros);
-  const { etapa, irPara, voltar, podeVoltar } = useEtapaNaUrl<Etapa>("1", codificarEtapa);
+  const { etapa, irPara, voltar, podeVoltar } = useEtapaNaUrl<Etapa>("1", codificarEtapa, true);
   const [dados, setDados] = useState<Dados | null>(null);
   const [psicologos, setPsicologos] = useState(false);
   const [salvando, setSalvando] = useState(false);

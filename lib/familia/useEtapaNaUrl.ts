@@ -11,8 +11,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 //   salvo, Pix gerado): voltar sai da tela em vez de reabrir um formulário já enviado.
 // - voltar: volta uma etapa pelo histórico. podeVoltar diz se existe etapa anterior empilhada; sem
 //   ela, a tela usa o destino de sempre (módulo, painel).
-// Recarregar no meio perde as respostas das etapas anteriores: a tela recomeça da etapa inicial, e
-// entradas do histórico de antes do recarregamento voltam pra ela.
+// Recarregar no meio, sem restaurar, perde as respostas das etapas anteriores: a tela recomeça da etapa
+// inicial, e entradas do histórico de antes do recarregamento voltam pra ela. Com restaurar, fica na mesma etapa.
 // O objeto vai no history.state sem o __NA do Next: o pushState do Next copia o estado interno
 // dele e atualiza usePathname e useSearchParams só quando o objeto não traz o __NA.
 
@@ -29,7 +29,10 @@ export function temEtapaAnterior() {
   return (marcaAtual()?.profundidade ?? 0) > 0;
 }
 
-export function useEtapaNaUrl<E>(inicial: E, codificar: (etapa: E) => string | null) {
+// restaurar (opcional): ao recarregar, a tela volta à etapa em que estava (o history.state sobrevive ao
+// recarregamento), com o voltar funcionando como antes. true restaura qualquer etapa; uma função decide
+// por etapa. Só usar quando a etapa não depende de resposta guardada apenas na memória.
+export function useEtapaNaUrl<E>(inicial: E, codificar: (etapa: E) => string | null, restaurar?: boolean | ((etapa: E) => boolean)) {
   const [etapa, setEtapa] = useState<E>(inicial);
   const [podeVoltar, setPodeVoltar] = useState(false);
   const id = useRef("");
@@ -39,8 +42,11 @@ export function useEtapaNaUrl<E>(inicial: E, codificar: (etapa: E) => string | n
   const concluindo = useRef<{ etapa: E } | null>(null);
   const codificarRef = useRef(codificar);
 
+  const restaurarRef = useRef(restaurar);
+
   useEffect(() => {
     codificarRef.current = codificar;
+    restaurarRef.current = restaurar;
   });
 
   const gravar = useCallback((nova: E, profundidade: number, empilhar: boolean) => {
@@ -60,7 +66,16 @@ export function useEtapaNaUrl<E>(inicial: E, codificar: (etapa: E) => string | n
   useEffect(() => {
     id.current = Math.random().toString(36).slice(2);
     rota.current = window.location.pathname;
-    gravar(base.current, 0, false);
+    const marca = marcaAtual<E>();
+    const regra = restaurarRef.current;
+    if (marca && regra && (regra === true || regra(marca.etapa))) {
+      // Recarregou no meio: segue na mesma etapa e na mesma pilha do histórico.
+      id.current = marca.de;
+      setEtapa(marca.etapa);
+      setPodeVoltar(marca.profundidade > 0);
+    } else {
+      gravar(base.current, 0, false);
+    }
 
     function aoNavegar() {
       // Voltar pra outra página: quem cuida é o Next.

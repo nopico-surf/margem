@@ -45,7 +45,7 @@ export const TEXTOS_APAGAR_PRUMO = {
   titulo: "Apagar a sua conta do Prumo",
   texto:
     "Tudo o que você guardou no Prumo vai ser apagado: diagnóstico, diário, planos, combinados, check-ins e anotações. Não tem como desfazer. Se você comprou o programa, o registro do pagamento fica, sem ligação com você.",
-  botao: "Apagar minha conta do Prumo permanentemente",
+  botao: "Apagar minha conta",
   desistir: "Voltar às configurações",
   erro: "Não foi possível apagar agora. Tente novamente.",
   depoisTitulo: "Sua conta do Prumo foi apagada.",

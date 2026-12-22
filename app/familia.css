@@ -574,7 +574,13 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
 }
 
 /* Sem contorno, o hover é o mesmo do card de módulo. */
-.escala-resultado-area:hover {
+@media (hover: hover) {
+  .escala-resultado-area:hover {
+    background: var(--colors-alpha-4);
+  }
+}
+
+.escala-resultado-area:active {
   background: var(--colors-alpha-4);
 }
 
@@ -862,7 +868,13 @@ button.dias-da-meta-dia:focus-visible {
   }
 }
 
-a.painel-modulo:hover {
+@media (hover: hover) {
+  a.painel-modulo:hover {
+    background: var(--colors-alpha-4);
+  }
+}
+
+a.painel-modulo:active {
   background: var(--colors-alpha-4);
 }
 
@@ -1218,8 +1230,15 @@ a.painel-modulo:focus-visible {
   cursor: pointer;
 }
 
-a.prumo-item:hover,
-button.prumo-item:hover {
+@media (hover: hover) {
+  a.prumo-item:hover,
+  button.prumo-item:hover {
+    background: var(--colors-alpha-4);
+  }
+}
+
+a.prumo-item:active,
+button.prumo-item:active {
   background: var(--colors-alpha-4);
 }
 

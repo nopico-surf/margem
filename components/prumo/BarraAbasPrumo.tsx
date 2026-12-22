@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GlifoCalendarToday, GlifoCheckCircle, GlifoHealing, GlifoMotionPhotosPaused } from "@/components/icons/glifos";
+import { GlifoAutoAwesome, GlifoCalendarToday, GlifoCheckCircle, GlifoMotionPhotosPaused } from "@/components/icons/glifos";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 
 // Barra de baixo do programa do Prumo (redesenho do painel, etapa 2): 4 lugares, sempre os mesmos. Só aparece nas
@@ -13,7 +13,7 @@ const ABAS = [
   { id: "hoje", rotulo: "Hoje", href: HREF_PAINEL_PRUMO, Icone: GlifoCheckCircle },
   { id: "programa", rotulo: "Programa", href: `${HREF_PAINEL_PRUMO}/semanas`, Icone: GlifoCalendarToday },
   { id: "vontade", rotulo: "Vontade", href: `${HREF_PAINEL_PRUMO}/vontade`, Icone: GlifoMotionPhotosPaused },
-  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoHealing },
+  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoAutoAwesome },
 ] as const;
 
 export function BarraAbasPrumo() {

@@ -58,7 +58,7 @@ const ORDENS_MARQUEE = [
   [2, 4, 1, 0, 3],
 ];
 
-const CTA = "Fazer o diagnóstico grátis (3 minutos)";
+const CTA = "Fazer o diagnóstico grátis";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
 const HREF_CHECKOUT = "/prumo/checkout";
 const CTA_VALOR = "Escolher meu valor e continuar";
