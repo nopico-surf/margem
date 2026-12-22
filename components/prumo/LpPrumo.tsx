@@ -427,7 +427,7 @@ export function LpPrumo() {
         <p className="text-medium-regular">
           O segundo pensamento não é mais bonito. Ele é mais útil: separa uma escorregada de uma derrota e devolve a você o próximo passo.
         </p>
-        <p className="text-medium-regular">São 8 semanas disso, com o seu jeito de usar e a sua rotina.</p>
+        <p className="text-medium-regular">São 8 semanas disso, com seu jeito e sua rotina.</p>
       </section>
 
       <section className="familia-lp-secao familia-lp-grade familia-lp-grade-2">

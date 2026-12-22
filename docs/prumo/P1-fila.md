@@ -830,7 +830,7 @@ export default function PrumoPage() { return <LpPrumo />; }
       - `p` "O que você vai aprender a pensar:"
       - frase em destaque: "Usei mais do que queria hoje. Eu paro aqui, e amanhã volto ao meu combinado."
       - `p` "O segundo pensamento não é mais bonito. Ele é mais útil: separa uma escorregada de uma derrota e devolve a você o próximo passo."
-      - `p` "São 8 semanas disso, com o seu jeito de usar e a sua rotina."
+      - `p` "São 8 semanas disso, com seu jeito e sua rotina."
 
    f. **Dois blocos** (`BlocoComImagem variante="bloco"` com `CardHeader`):
       - "Sem julgamento": "Aqui não tem rótulo nem julgamento. Diminuir, dar um tempo ou parar: quem escolhe o caminho é você."
