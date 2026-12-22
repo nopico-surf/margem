@@ -182,7 +182,7 @@ export const TEXTOS_VONTADE_PRUMO = {
     "A vontade vem em ondas: sobe, chega no pico e costuma passar em menos de uma hora. Você não precisa decidir nada nos próximos 15 minutos.",
   motivo: "O seu motivo:",
   ligarPara: (nome: string) => `Ligar para ${nome}`,
-  mensagemPara: (nome: string) => `Mandar mensagem para ${nome}`,
+  whatsappPara: (nome: string) => `Mandar WhatsApp para ${nome}`,
   passouPergunta: "Passou?",
   desfechos: { passou: "Passou", ainda_nao: "Ainda não", usei: "Acabei usando" } as Record<Desfecho, string>,
   depoisPassou: "Você atravessou. Isso também entra no seu mapa.",

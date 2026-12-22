@@ -171,5 +171,12 @@ export function hrefTelefone(telefone: string) {
   return `tel:${digitos}`;
 }
 
+// Abre a conversa no WhatsApp. Número com 10 ou 11 dígitos ganha o 55 do Brasil; os demais seguem como estão.
+export function hrefWhatsappContato(telefone: string) {
+  const digitos = telefone.replace(/\D/g, "");
+  const completo = digitos.length === 10 || digitos.length === 11 ? `55${digitos}` : digitos;
+  return `https://wa.me/${completo}`;
+}
+
 // Chave do rascunho, só na aba (some ao fechar). Nunca localStorage.
 export const CHAVE_RASCUNHO_PLANO = "familia-plano-seguranca-rascunho";

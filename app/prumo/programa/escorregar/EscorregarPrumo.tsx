@@ -8,7 +8,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
-import { hrefTelefone, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
+import { hrefTelefone, hrefWhatsappContato, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -78,10 +78,6 @@ function dadosDoAparelho(): { dados: Dados; temPlano: boolean } {
     }
   } catch {}
   return { dados: { ...avisosDaEscorregada(familiasDasRespostas(lerRespostasPrumo())), contatos, combinado: false, gosta }, temPlano };
-}
-
-function digitos(telefone: string) {
-  return telefone.replace(/[^\d+]/g, "");
 }
 
 export function EscorregarPrumo({ profissionais }: { profissionais: ProfissionalCadastrado[] }) {
@@ -261,8 +257,8 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             const nome = contato.nome || contato.telefone;
             return (
               <Fragment key={indice}>
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.whatsappPara(nome)} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
                 <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
-                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
               </Fragment>
             );
           })}

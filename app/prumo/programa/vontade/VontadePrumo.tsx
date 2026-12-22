@@ -8,7 +8,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { GlifoPhone } from "@/components/icons/glifos";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
-import { hrefTelefone } from "@/lib/familia/plano-seguranca";
+import { hrefTelefone, hrefWhatsappContato } from "@/lib/familia/plano-seguranca";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { clienteAuth } from "@/lib/prumo/auth-cliente";
@@ -52,10 +52,6 @@ async function mandarPendentes(dados: GuardadoNoAparelho) {
   // Só fica guardado o que não chegou por falta de rede ou falha do servidor; o que a rota recusou sai.
   if (resposta === "sem_rede" || !resposta || resposta.status >= 500) return dados;
   return { ...dados, pendentes: [] };
-}
-
-function digitos(telefone: string) {
-  return telefone.replace(/[^\d+]/g, "");
 }
 
 export function VontadePrumo() {
@@ -213,8 +209,8 @@ export function VontadePrumo() {
           const nome = contato.nome || contato.telefone;
           return (
             <Fragment key={indice}>
+              <ActionButton tamanho="medium" larguraTotal label={T.whatsappPara(nome)} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
               <ActionButton tamanho="medium" larguraTotal label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
-              <ActionButton tamanho="medium" larguraTotal label={T.mensagemPara(nome)} icon="chat" href={`sms:${digitos(contato.telefone)}`} />
             </Fragment>
           );
         })}
