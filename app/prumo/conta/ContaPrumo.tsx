@@ -18,9 +18,8 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 const TITULO = "Entrar no Prumo";
 const DESCRICAO = "Use uma conta para guardar o que você registra e abrir o programa em outro aparelho. Nada é publicado em nome de ninguém.";
 const BOTAO_EMAIL = "Receber o link de entrada por e-mail";
-const NOTA_EMAIL = "O link só abre neste aparelho e neste navegador.";
 const enviado = (email: string) =>
-  `Se este e-mail puder entrar, mandamos um link para ${email}. Abra o e-mail neste mesmo aparelho e neste mesmo navegador. Se não chegar em alguns minutos, confira o spam.`;
+  `Se este e-mail puder entrar, mandamos um link para ${email}. Você pode abrir o e-mail em qualquer aparelho. Se não chegar em alguns minutos, confira o spam.`;
 const BOTAO_OUTRO_LINK = "Pedir outro link";
 const LIMITE = "Você já pediu alguns links agora. Espere um pouco e tente de novo.";
 const ERRO = "Não foi possível abrir o login agora. Tente novamente.";
@@ -118,7 +117,6 @@ export function ContaPrumo() {
             <Button tamanho="medium" larguraTotal disabled={!emailValido} carregando={pedindo} onClick={() => pedirLink(normalizarEmail(email) ?? "")}>
               {BOTAO_EMAIL}
             </Button>
-            <p className="text-small-regular familia-texto-suave">{NOTA_EMAIL}</p>
           </div>
         )}
 

@@ -9,11 +9,12 @@ import { concluirRetorno } from "@/lib/prumo/conta-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Volta do link de entrada por e-mail e do Google ou do Facebook (fila docs/prumo/P2-P4-fila.md, P3-T03). O
-// cliente do Prumo troca o código pela sessão (PKCE). Deu certo: grava o cookie de teste se a conta é de teste e
-// segue para o programa. O link do e-mail que não abre (outro aparelho ou navegador, vencido ou já usado) mostra
+// cliente do Prumo troca o código pela sessão (PKCE) ou confere o token_hash do e-mail (verifyOtp), que vale em
+// qualquer aparelho. Deu certo: grava o cookie de teste se a conta é de teste e
+// segue para o programa. O link do e-mail que não abre (vencido ou já usado) mostra
 // o aviso abaixo; o provedor que falha volta para /prumo/conta com o erro de lá.
-const TITULO = "Este link não abriu aqui";
-const TEXTO = "O link de entrada só funciona no mesmo aparelho e no mesmo navegador em que você pediu, e vale por pouco tempo. Peça outro link por aqui.";
+const TITULO = "Este link não abriu";
+const TEXTO = "O link de entrada vale por pouco tempo e só pode ser usado uma vez. Peça outro link por aqui.";
 const BOTAO = "Pedir outro link";
 
 export function RetornoPrumo() {

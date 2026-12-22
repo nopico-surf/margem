@@ -128,6 +128,16 @@ export async function depoisDeEntrar(): Promise<FimDaEntrada> {
 export async function concluirRetorno(): Promise<FimDaEntrada> {
   const auth = clienteAuth();
   if (!auth) return { tipo: "falhou", provedor: false };
+  // Link do e-mail: o token vem no endereço e é conferido aqui (verifyOtp), sem o verificador do PKCE, por isso
+  // abre em qualquer aparelho ou navegador. O endereço é limpo antes, para o token não ficar no histórico.
+  const token = new URLSearchParams(window.location.search).get("token_hash");
+  const tipo = new URLSearchParams(window.location.search).get("type");
+  if (token && (tipo === "email" || tipo === "email_change" || tipo === "signup" || tipo === "magiclink")) {
+    window.history.replaceState(null, "", window.location.pathname);
+    const { error } = await auth.auth.verifyOtp({ token_hash: token, type: tipo });
+    if (error) return { tipo: "falhou", provedor: false };
+    return depoisDeEntrar();
+  }
   await auth.auth.getSession();
   if ((await conferirVinculo()) === "seguiu_para_o_provedor") return { tipo: "aguardar" };
 
