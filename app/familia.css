@@ -1332,6 +1332,7 @@ button.prumo-item:focus-visible {
 /* Avisos lado a lado (components/prumo/CarrosselAvisos.tsx): trilho que arrasta, como .pathway-list da home. */
 .prumo-avisos {
   display: flex;
+  align-items: flex-start;
   gap: var(--spacing-16);
   margin: 0 calc(-1 * var(--pagina-padding-lateral));
   padding: 0 var(--pagina-padding-lateral);
