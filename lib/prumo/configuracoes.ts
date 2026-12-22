@@ -16,7 +16,7 @@ export const ROTULOS_META_PRUMO: Record<MetaPrumo, string> = {
 // Notas e campo do número: os mesmos textos da primeira entrada (P3-T03), que também usa estes.
 export const TEXTOS_AVISOS_PRUMO = {
   whatsappNota: "A prévia da mensagem aparece na tela bloqueada do celular. Ligue só se ninguém mais olha o seu celular.",
-  discretoNota: 'O nome da aba vira "Anotações", e a tela fica coberta quando você volta depois de um tempo fora.',
+  discretoNota: 'O nome da aba vira "Anotações".',
   whatsappExemplo: "(11) 91234-5678",
   whatsappErro: "Confira o número, com DDD e 9 dígitos. Exemplo: (11) 91234-5678",
 };

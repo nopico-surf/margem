@@ -69,7 +69,8 @@ export function ModoDiscreto() {
     return () => observador.disconnect();
   }, [ativo, caminho]);
 
-  if (!ativo || !capa) return null;
+  // No Prumo não há capa: o modo só troca o nome e o ícone da aba.
+  if (!ativo || !capa || caminho?.startsWith("/prumo")) return null;
 
   return (
     <div className="modo-discreto-capa" role="dialog" aria-modal="true" aria-label={TITULO}>
