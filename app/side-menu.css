@@ -58,9 +58,10 @@
   position: relative;
   z-index: var(--z-index-base);
   width: min(360px, calc(100vw - var(--size-48)));
-  min-height: 100svh;
+  height: 100svh;
   padding: var(--spacing-24);
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--colors-brand-primary-100);
   will-change: transform;
 }

@@ -107,7 +107,12 @@
     flex-direction: row;
     align-items: stretch;
     gap: var(--spacing-40);
-    padding: var(--spacing-16) var(--pagina-padding-lateral) var(--spacing-32);
+    padding: var(--spacing-32) var(--pagina-padding-lateral);
+  }
+
+  /* O banner do Prumo tem o header logo acima, então o respiro de cima é menor. */
+  .home-banner-prumo .home-hero-corpo {
+    padding-top: var(--spacing-16);
   }
 
   /* 908 por 577 é a foto do frame de 1920. */
