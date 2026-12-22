@@ -219,7 +219,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           <p className="text-large">{TEXTOS_ESCALA.introTexto}</p>
         </header>
         <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "area", indice: 0 })}>
-          Começar a dar as notas
+          Dar as notas
         </Button>
       </section>
     );
@@ -487,10 +487,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                   ))}
                 </ul>
                 <Button tamanho="medium" larguraTotal onClick={() => irParaPasso(0)}>
-                  Ajustar minha meta da semana
+                  Ajustar minha meta
                 </Button>
                 <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setManterConfianca(true)}>
-                  Manter a meta assim
+                  Manter meta
                 </Button>
               </div>
             )}

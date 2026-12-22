@@ -297,7 +297,7 @@ export const TEXTOS_MAPA_PRUMO = {
   nadaPesou: "Nada pesou",
   // [PENDÊNCIA DO FUNDADOR: confirmar] A fila só traz o botão da última pergunta; este é o do Fôlego.
   continuar: "Continuar",
-  verMapa: "Ver o meu mapa",
+  verMapa: "Ver mapa",
   mapaTitulo: "O seu mapa",
   vontades: ({ passou, total }: ResumoDeVontades) =>
     passou === total
@@ -312,7 +312,7 @@ export const TEXTOS_MAPA_PRUMO = {
     `Nos últimos 14 dias, você registrou ${comUso} ${comUso === 1 ? "dia" : "dias"} com uso e ${semUso} sem. Dias sem registro não entram na conta.`,
   poucoRegistro:
     "Com mais alguns dias no diário, o mapa fica mais parecido com a sua rotina. Por enquanto, ele usa o que você contou no diagnóstico.",
-  montarPlano: "Montar um plano para um gatilho",
+  montarPlano: "Montar plano",
   planoTitulo: "Um plano para um gatilho",
   qualPreparar: "Qual destes você quer preparar primeiro?",
   qualJeito: "Que jeito você quer tentar?",
@@ -324,6 +324,6 @@ export const TEXTOS_MAPA_PRUMO = {
   maisFacil: "1 é bem fácil",
   maisDificil: "10 é bem difícil",
   puxado: "Parece puxado. Que tal um plano mais fácil? O melhor plano é o que cabe na sua semana.",
-  salvar: "Salvar o meu plano",
+  salvar: "Salvar plano",
   salvo: "Plano salvo. Ele aparece também no seu plano para a vontade.",
 };

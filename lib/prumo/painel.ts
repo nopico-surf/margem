@@ -110,9 +110,9 @@ export function moduloDaSemana(concluidos: Concluidos, testador: boolean, agora 
 // módulo (prumo_progresso); os passos ficam em prumo_passos, na conta da pessoa.
 export const PASSOS_DA_SEMANA = [
   { numero: 1, nome: "Ler o módulo", minutos: 8 },
-  { numero: 2, nome: "Fazer o exercício da semana", minutos: 5 },
+  { numero: 2, nome: "Fazer o exercício", minutos: 5 },
   { numero: 3, nome: "Anotar o que ficou para você", minutos: 2 },
-  { numero: 4, nome: "Responder o check-in da semana", minutos: 2 },
+  { numero: 4, nome: "Fazer o check-in", minutos: 2 },
 ] as const;
 
 export type EstadoDaSemana = "concluida" | "atual" | "disponivel" | "futura";
@@ -275,11 +275,11 @@ export function diaEMes(iso: string) {
 
 // Cartão 9: as ferramentas, cada uma liberada quando chega o módulo dela (rotas da P3-T05, item 7).
 export const FERRAMENTAS_PRUMO = [
-  { id: "mapa", modulo: 2, rotulo: "Ver meu mapa do uso", href: "/prumo/programa/mapa" },
+  { id: "mapa", modulo: 2, rotulo: "Ver meu mapa", href: "/prumo/programa/mapa" },
   { id: "frases", modulo: 5, rotulo: "Ver minhas frases", href: "/prumo/programa/frases" },
   { id: "problema", modulo: 6, rotulo: "Resolver um problema", href: "/prumo/programa/problema" },
-  { id: "gosta", modulo: 2, rotulo: "Ver o que me faz bem", href: "/prumo/programa/gosta" },
-  { id: "rede", modulo: 7, rotulo: "Ver minha rede de apoio", href: "/prumo/programa/rede" },
+  { id: "gosta", modulo: 2, rotulo: "Ver minha lista", href: "/prumo/programa/gosta" },
+  { id: "rede", modulo: 7, rotulo: "Ver minha rede", href: "/prumo/programa/rede" },
 ] as const;
 
 // Com `passos`, vale também a sequência (a semana anterior com os 4 passos feitos), como no servidor.
@@ -309,13 +309,13 @@ export const TEXTOS_PAINEL_PRUMO = {
   autolesaoTitulo: "Se estiver difícil agora",
   autolesaoTexto:
     "Você contou que pensou em se machucar ou em não querer mais viver. Você não precisa atravessar isso sem ninguém: ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo agora.",
-  ligar188: "Ligar para o 188",
+  ligar188: "Ligar 188",
   verPsicologo: "Ver psicólogo parceiro",
   // Cartão 2 (o texto vem do AVISO_ABSTINENCIA_ALCOOL_REMEDIOS do resultado).
   verPsiquiatra: "Ver psiquiatra parceiro",
   // Cartões 3 e 4.
-  vontade: "Abrir meu plano para a vontade",
-  escorregar: "Usei fora do que combinei",
+  vontade: "Abrir meu plano",
+  escorregar: "Contar que usei",
   // Cartão da primeira sessão paga (P4-T03).
   sessaoTitulo: "A sua primeira sessão já está paga.",
   sessaoBotao: "Escolher o psicólogo",
@@ -325,7 +325,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   checkinBotao: "Fazer meu check-in",
   // Cartão 6.
   leitura: (minutos: number) => `Leitura de ${minutos} minutos`,
-  lerModulo: (numero: number) => `Ler o módulo ${numero}`,
+  lerModulo: (numero: number) => `Ler módulo ${numero}`,
   moduloChega: (numero: number, dia: string) => `O módulo ${numero} chega em ${dia}.`,
   terminou: "Você terminou as 8 semanas. Tudo continua aqui para rever quando quiser.",
   // Cartão 7.
@@ -334,7 +334,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão da meta pequena, com os textos do cartão do Fôlego.
   metaTitulo: "Sua meta",
   metaDica: "Toque no dia para marcar que você cumpriu a meta.",
-  metaBotao: "Ver e editar minha meta",
+  metaBotao: "Editar meta",
   // Cartão 8.
   registroTitulo: "Como foi hoje?",
   // Cartão 9 (nome do cartão na fila).
@@ -347,10 +347,10 @@ export const TEXTOS_PAINEL_PRUMO = {
   semana: (numero: number) => `Semana ${numero}`,
   semanaDe8: (numero: number) => `Semana ${numero} de ${TOTAL_MODULOS_PRUMO}`,
   proximoPasso: (nome: string) => `Próximo passo: ${nome}`,
-  continuar: "Continuar de onde parei",
-  verAs8Semanas: "Ver as 8 semanas",
+  continuar: "Continuar",
+  verAs8Semanas: "Ver 8 semanas",
   tudoFeito: (data: string | null) => (data ? `Você fez tudo desta semana. A próxima libera em ${data}.` : "Você fez tudo desta semana."),
-  reverSemana: (numero: number) => `Rever a semana ${numero}`,
+  reverSemana: (numero: number) => `Rever semana ${numero}`,
   esteSemana: "Esta semana",
   programaTitulo: "Programa",
   programaIntro: "8 semanas, uma por vez. Dá para rever qualquer uma que já chegou.",
@@ -369,10 +369,10 @@ export const TEXTOS_PAINEL_PRUMO = {
   proximaLibera: (numero: number, data: string) => `A semana ${numero} libera em ${data}.`,
   proximaLiberaDepois: (numero: number, depoisDe: number) => `A semana ${numero} libera depois da semana ${depoisDe}.`,
   passoAnterior: "Passo anterior",
-  concluirEIr: "Concluir e ir ao próximo passo",
+  concluirEIr: "Concluir e seguir",
   concluirSemana: "Concluir a semana",
   voltarAoPrograma: "Voltar ao programa",
-  voltarASemana: (numero: number) => `Voltar à semana ${numero}`,
+  voltarASemana: (_numero: number) => "Voltar à semana",
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Rodapé.
   configuracoes: "Configurações",

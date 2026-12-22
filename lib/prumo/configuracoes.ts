@@ -25,7 +25,7 @@ export const TEXTOS_CONFIG_PRUMO = {
   // [PENDÊNCIA DO FUNDADOR: confirmar] A fila não traz o título da tela: é o nome do link do painel.
   titulo: "Configurações",
   meta: (rotulo: string) => `Sua meta: ${rotulo}`,
-  trocarMeta: "Trocar a minha meta",
+  trocarMeta: "Trocar meta",
   discreto: "Modo discreto neste aparelho",
   avisosEmail: "Avisos por e-mail",
   avisosWhatsapp: "Avisos por WhatsApp",
@@ -36,8 +36,8 @@ export const TEXTOS_CONFIG_PRUMO = {
   grupoAvisos: "Avisos",
   grupoDados: "Meus dados",
   baixar: "Baixar meus dados",
-  apagar: "Apagar minha conta do Prumo",
-  sair: "Sair e limpar este aparelho",
+  apagar: "Apagar conta",
+  sair: "Sair e limpar",
   sairExplicacao: "Tira deste aparelho o plano para a vontade, as respostas e a sua entrada. O que está na sua conta continua lá, e volta quando você entrar de novo.",
 };
 

@@ -263,4 +263,4 @@ Os grupos de ajuda mútua costumam ter como foco parar. Se a sua meta é outra, 
 
 @profissionais psicologo
 
-[Ver serviços perto de mim](/prumo/ajuda-agora)
+[Ver serviços](/prumo/ajuda-agora)

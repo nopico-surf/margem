@@ -16,7 +16,7 @@ export const TEXTOS_EMERGENCIA_PRUMO: string[][] = [
   ],
 ];
 
-const UNIDADES = "Ver unidades perto de mim";
+const UNIDADES = "Ver unidades próximas";
 
 export const CONTATOS_PRUMO: Contato[] = [
   {

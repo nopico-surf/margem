@@ -17,7 +17,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // lista do programa (lib/prumo/eventos.ts) não tem evento de login.
 const TITULO = "Entrar no Prumo";
 const DESCRICAO = "Use uma conta para guardar o que você registra e abrir o programa em outro aparelho. Nada é publicado em nome de ninguém.";
-const BOTAO_EMAIL = "Receber o link de entrada por e-mail";
+const BOTAO_EMAIL = "Receber link";
 const enviado = (email: string) =>
   `Se este e-mail puder entrar, mandamos um link para ${email}. Você pode abrir o e-mail em qualquer aparelho. Se não chegar em alguns minutos, confira o spam.`;
 const BOTAO_OUTRO_LINK = "Pedir outro link";

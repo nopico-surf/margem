@@ -139,7 +139,7 @@ Se você ficou dias sem usar, o corpo perde a tolerância rápido, e a quantidad
 Se a escorregada for uma perda grande, não tente recuperar apostando. Se vier o pensamento de que não tem saída, ligue 188, de graça e a qualquer hora.
 :::
 
-@botao [Ver o que fazer se escorregar](/prumo/programa/escorregar?versao=curta)
+@botao [Se eu escorregar](/prumo/programa/escorregar?versao=curta)
 
 :::se familia=alcool
 ## Para quem bebe

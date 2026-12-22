@@ -110,8 +110,8 @@ export const TEXTOS_COMBINADO_PRUMO = {
   } as Record<TipoCombinado, string>,
   limiteRotulo: "Meu limite",
   verPsiquiatra: "Ver psiquiatra parceiro",
-  verUbs: "Ver UBS perto de mim",
-  salvar: "Salvar o combinado da semana",
+  verUbs: "Ver UBS próxima",
+  salvar: "Salvar combinado",
   salvo: "Combinado salvo. Nos dias combinados, marque no painel como foi.",
   escolhasDoAviso: {
     ja_falei: "Já falei com um médico",

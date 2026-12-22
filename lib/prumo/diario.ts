@@ -106,11 +106,11 @@ export const TEXTOS_DIARIO_PRUMO = {
   // Nível 1.
   passouMal:
     "Se ainda estiver passando mal, ou alguém perto de você, ligue 192 agora: dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte são sinais de emergência.",
-  ligar192: "Ligar para o 192",
-  verOQueFazer: "Ver o que fazer agora",
+  ligar192: "Ligar 192",
+  verOQueFazer: "Ver o que fazer",
   vontade: "Antes de usar, a vontade estava...",
   salvar: "Salvar o registro",
-  contarMais: "Contar mais sobre este dia (opcional)",
+  contarMais: "Contar mais",
   perguntasContexto: {
     com_quem: "Com quem você estava?",
     onde: "Onde?",

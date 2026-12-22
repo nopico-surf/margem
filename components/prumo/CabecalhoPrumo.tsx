@@ -14,7 +14,7 @@ import { voltarPrumo } from "@/lib/prumo/voltar";
 // Cabeçalho de todas as telas do /prumo: o header padrão da Margem, sem os links de Psicólogos e
 // Psiquiatras, só o menu ao lado. É o CabecalhoFamilia sem o que é
 // só do Fôlego, e usa as mesmas classes (.familia-cabecalho, .familia-conteudo, .familia-voltar).
-// Só na LP: "Entrar" para quem ainda não está logado e "Oi [primeiro nome], acessar" para quem está.
+// Só na LP: "Entrar" para quem ainda não está logado e "Acessar" para quem está.
 // Sessão sem login (anônima, de quem só fez o diagnóstico) conta como não logado. Até a sessão ser
 // lida, o espaço fica vazio, para o botão não trocar de texto na frente da pessoa.
 type EstadoDoAcesso = { carregando: true } | { carregando: false; nome: string | null; logado: boolean };
@@ -87,7 +87,7 @@ export function CabecalhoPrumo() {
           naLp && !acesso.carregando ? (
             acesso.logado ? (
               <Button variante="transparent" tamanho="x-small" semPadding href={HREF_PAINEL_PRUMO}>
-                {acesso.nome ? `Oi ${acesso.nome}, acessar` : "Acessar"}
+                Acessar
               </Button>
             ) : (
               <Button variante="transparent" tamanho="x-small" semPadding href="/prumo/conta">

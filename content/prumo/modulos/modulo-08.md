@@ -234,7 +234,7 @@ Depois de uma escorregada:
 
 Perda grande é um momento de risco. Se vier vontade de sumir ou de se machucar, ligue 188 agora.
 
-@botao [Ver como bloquear as apostas](https://www.gov.br/autoexclusaoapostas)
+@botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
 
 :::se familia=outra

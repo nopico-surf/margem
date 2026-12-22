@@ -133,7 +133,7 @@ export function DiagnosticoPrumo() {
       </div>
       {pergunta.tipo === "multipla" && (
         <Button tamanho="medium" larguraTotal disabled={!respondida(pergunta, respostas)} onClick={() => avancar(respostas)}>
-          Ir para a próxima pergunta
+          Continuar
         </Button>
       )}
     </section>

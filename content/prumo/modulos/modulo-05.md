@@ -238,7 +238,7 @@ Aqui, a oferta vem de muitos lados: o bolão do trabalho, o grupo de palpites, a
 - Pedir a alguém de confiança para cuidar do cartão ou do acesso ao banco por um tempo.
 - O bloqueio vale para as bets autorizadas. Se loteria ou jogo do bicho fazem parte do seu caso, inclua os dois no seu mapa.
 
-@botao [Ver como bloquear as apostas](https://www.gov.br/autoexclusaoapostas)
+@botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
 
 :::se familia=outra

@@ -352,7 +352,7 @@ export function CheckoutPrumo() {
           {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
-            Continuar para o pagamento
+            Ir ao pagamento
           </Button>
         </ContainerConteudo>
       )}
@@ -398,7 +398,7 @@ export function CheckoutPrumo() {
           )}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => { setEditando(false); irPara("resumo"); }}>
-            Continuar para o pagamento
+            Ir ao pagamento
           </Button>
         </ContainerConteudo>
       )}
@@ -438,7 +438,7 @@ export function CheckoutPrumo() {
             <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>
             <SeloDevolucao />
             <Button tamanho="medium" larguraTotal onClick={continuarDoResumo}>
-              Continuar para o pagamento
+              Ir ao pagamento
             </Button>
           </div>
         </ContainerConteudo>
@@ -469,7 +469,7 @@ export function CheckoutPrumo() {
           titulo="Pague com Pix"
           descricao="Abra o app do seu banco, escolha pagar com Pix e escaneie o código ou cole o código copiado."
           segundosRestantes={segundosRestantes}
-          vencido={etapa === "expirado" ? { titulo: "O código expirou", botao: "Gerar um novo" } : null}
+          vencido={etapa === "expirado" ? { titulo: "O código expirou", botao: "Gerar novo Pix" } : null}
           codigoCopiado={codigoCopiado}
           onCopiar={() => void copiarCodigo()}
           onGerarOutro={() => void gerarPix()}
@@ -492,13 +492,13 @@ export function CheckoutPrumo() {
           </div>
           <div className="familia-acoes">
             <Button tamanho="medium" larguraTotal href={COMECAR}>
-              Começar o programa
+              Começar
             </Button>
           </div>
         </ContainerConteudo>
       )}
 
-      {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Continuar para o pagamento" onContinuar={continuarDoResumo} />}
+      {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Ir ao pagamento" onContinuar={continuarDoResumo} />}
       {etapa === "dados" && <PainelInferior variante="pix" visivel={painelVisivel && !dadosAbertos} texto={textoDoValor} onGerar={() => void gerarPix()} />}
       <Footer compacto />
     </div>

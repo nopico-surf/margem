@@ -8,7 +8,7 @@ import type { MetaPrumo } from "./painel";
 export type CenarioTreino = "oferta-de-amigo" | "oferta-na-festa" | "alguem-insiste" | "convite-para-apostar" | "pedir-apoio";
 
 // Os 5 cenários (tabela do item 3) e o item do módulo 5 de cada um. `conclui`: o item conta como feito quando o
-// retorno aparece; o "pedido" não, porque o pedido de verdade é fora do app (conclui pelo "Marcar como concluído").
+// retorno aparece; o "pedido" não, porque o pedido de verdade é fora do app (conclui pelo "Concluir").
 export const MODULO_DO_TREINO = 5;
 export const CENARIOS_TREINO_PRUMO: Array<{ id: CenarioTreino; item: string; conclui: boolean; oferta: boolean }> = [
   { id: "oferta-de-amigo", item: "treino_amigo", conclui: true, oferta: true },
@@ -101,19 +101,19 @@ export const TEXTOS_TREINO_PRUMO = {
   comecar: "Começar o treino",
   campo: "Escreva o que você diria",
   dica: (atual: number, maximo: number) => `Mensagem ${atual} de ${maximo}`,
-  terminar: "Terminar e ver o retorno",
+  terminar: "Ver retorno",
   erro: "Não foi possível carregar o treino agora.",
-  tentar: "Tentar carregar o treino de novo",
+  tentar: "Tentar de novo",
   limiteDiario: "Você chegou ao limite de treinos por hoje. Amanhã dá pra treinar de novo.",
   segurancaTitulo: "Sua segurança vem primeiro",
   segurancaTexto: "Se você ou alguém perto de você está em perigo agora, peça ajuda já. Nenhuma conversa vale mais do que a sua segurança.",
-  abrirPlano: "Abrir meu plano para a vontade",
+  abrirPlano: "Abrir meu plano",
   retornoTitulo: "Como foi o seu treino",
   retornoAviso: "Este retorno foi escrito por uma IA e pode ter erros. Use o que fizer sentido pra você.",
   funcionou: "O que funcionou",
   diferente: "O que tentar diferente",
   frase: "Uma frase para levar",
-  voltarModulo: (numero: number) => `Voltar para o módulo ${numero}`,
+  voltarModulo: (numero: number) => `Voltar ao módulo ${numero}`,
   voltarPainel: "Voltar ao painel",
   verFrases: "Ver minhas frases",
   rotuloPersonagem: "Personagem, no treino com IA",

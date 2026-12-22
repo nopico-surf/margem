@@ -110,10 +110,10 @@ export function ResultadoPrumoVisao({
           ))}
           {(aviso.ligar192 || aviso.ajudaAgora) && (
             <div className="familia-acoes">
-              {aviso.ligar192 && <ActionButton tamanho="medium" larguraTotal label="Ligar para o 192" icon="phone" href="tel:192" />}
+              {aviso.ligar192 && <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />}
               {aviso.ajudaAgora && (
                 <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
-                  Ver o que fazer numa emergência
+                  Ver emergência
                 </Button>
               )}
             </div>
@@ -139,7 +139,7 @@ export function ResultadoPrumoVisao({
             ))}
             <div className="familia-acoes">
               <ActionButton tamanho="medium" larguraTotal label="Ligar para o 188" icon="phone" href="tel:188" />
-              <ActionButton tamanho="medium" larguraTotal label="Ligar para o 192" icon="phone" href="tel:192" />
+              <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />
             </div>
           </div>
           {profissionais && (
@@ -197,7 +197,7 @@ export function ResultadoPrumoVisao({
           )}
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={copiarPlano}>
             <GlifoContentCopy size={20} />
-            {copiado ? "Plano copiado" : "Copiar o meu plano"}
+            {copiado ? "Plano copiado" : "Copiar plano"}
           </Button>
         </div>
       </section>
@@ -210,7 +210,7 @@ export function ResultadoPrumoVisao({
       </section>
 
       <section className="familia-secao">
-        <Accordion titulo="Ver os detalhes do meu resultado">
+        <Accordion titulo="Ver detalhes">
           <h2 className="header-medium">O que joga a seu favor</h2>
           <ul className="familia-lista text-large">
             {resultado.aSeuFavor.map((item) => (
@@ -274,7 +274,7 @@ export function ResultadoPrumoVisao({
             <p className="text-medium-regular">Apagar mesmo? O resultado some deste aparelho. A cópia que a Margem guarda como estatística não tem o seu nome, contato nem data, por isso não tem como ser achada nem apagada.</p>
             <div className="familia-acoes">
               <Button variante="secondary" tamanho="medium" larguraTotal onClick={apagarRespostas}>
-                Apagar as respostas deste aparelho
+                Apagar respostas
               </Button>
               <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(false)}>
                 Manter as respostas
@@ -283,7 +283,7 @@ export function ResultadoPrumoVisao({
           </>
         ) : (
           <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(true)}>
-            Apagar minhas respostas deste aparelho
+            Apagar respostas
           </Button>
         )}
       </section>

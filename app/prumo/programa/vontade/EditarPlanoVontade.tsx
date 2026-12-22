@@ -201,7 +201,7 @@ export function EditarPlanoVontade({
             ))}
             {contatos.length < MAXIMO_CONTATOS && (
               <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
-                {TEXTOS_PLANO.p3Mais}
+                {T.incluirPessoa}
               </Button>
             )}
           </>

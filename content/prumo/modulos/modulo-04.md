@@ -198,7 +198,7 @@ Bloqueios de menos de 3 meses não reduziram o gasto nos estudos. Um prazo de 1 
 
 O bloqueio vale para as bets autorizadas. Se loteria ou jogo do bicho fazem parte do seu caso, o combinado pode ser deixar o dinheiro com alguém de confiança por um tempo.
 
-@botao [Ver como bloquear as apostas](https://www.gov.br/autoexclusaoapostas)
+@botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
 
 :::se familia=outra
@@ -213,7 +213,7 @@ Escorregar durante um combinado é comum, e não desfaz os dias que deram certo.
 
 Pare onde está, saia do lugar, fale com alguém e, no dia seguinte, veja o que veio antes. Depois, refaça o combinado, se quiser menor.
 
-@botao [Ver o que fazer se escorregar](/prumo/programa/escorregar)
+@botao [Se eu escorregar](/prumo/programa/escorregar)
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
 ## Quando o combinado terminar

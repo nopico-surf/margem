@@ -73,8 +73,8 @@ test("passo 1: passar mal liga passou_mal_alerta; pensar em se machucar liga aut
 });
 
 test("textos nível 1 e contatos de emergência como na fila, sem travessão, sem palavra proibida e sem 'recaída'", () => {
-  assert.equal(T.ligar188, "Ligar para o 188");
-  assert.equal(T.ligar192, "Ligar para o 192");
+  assert.equal(T.ligar188, "Ligar 188");
+  assert.equal(T.ligar192, "Ligar 192");
   assert.match(T.passouMal, /^Ligue 192 agora se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte\./);
   assert.match(T.autolesao, /Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo\.$/);
   assert.match(T.tolerancia, /ligue 192 se houver sonolência forte ou respiração lenta\.$/);

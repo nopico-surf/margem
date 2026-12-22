@@ -49,6 +49,6 @@ export const TEXTOS_FRASES_PRUMO = {
   copiar: "Copiar",
   copiado: "Copiado",
   dica: "Toque nas que combinam com você.",
-  guardar: "Guardar as frases escolhidas",
+  guardar: "Guardar frases",
   guardada: "Guardada",
 };

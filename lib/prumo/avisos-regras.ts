@@ -45,7 +45,7 @@ export function mensagemAcessoLiberado(nome: string | null, href: string): Mensa
   return {
     assunto: "Seu acesso está liberado",
     paragrafos: [saudacao(nome), "O seu acesso na Margem está liberado. A primeira leitura tem uns 7 minutos."],
-    botao: { rotulo: "Abrir o programa", href },
+    botao: { rotulo: "Abrir programa", href },
   };
 }
 
@@ -53,7 +53,7 @@ export function mensagemLeituraNova(nome: string | null, numero: number, href: s
   return {
     assunto: "A leitura desta semana chegou",
     paragrafos: [saudacao(nome), `A leitura ${numero} já está disponível.`],
-    botao: { rotulo: `Ler a leitura ${numero}`, href },
+    botao: { rotulo: `Ler leitura ${numero}`, href },
   };
 }
 

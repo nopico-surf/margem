@@ -32,7 +32,7 @@ import { EditarPlanoVontade } from "./EditarPlanoVontade";
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10), redesenhado na etapa 3 do painel. Sempre
 // liberado, desde o primeiro dia. Duas formas: "agora" (padrão), a crise, e "editar" (?forma=editar).
 //
-// Crise: a primeira tela tem UMA ação ("Começar pelo meu plano") e o CVV 188 e o SAMU 192 em texto. Depois, um
+// Crise: a primeira tela tem UMA ação ("Começar") e o CVV 188 e o SAMU 192 em texto. Depois, um
 // passo por tela, "Passo n de N", com voltar; no fim, o que a pessoa escreveu (motivo, frase, contatos) e o
 // "Como foi?", neutro: sem culpa, sem zerar nada, sem contagem de dias. Na hora a pessoa vê 3 passos por vez e
 // pode ver os outros (até 5).
@@ -318,7 +318,7 @@ export function VontadePrumo() {
       {desfecho === null && (
         <div className="familia-opcoes" role="group" aria-label={T.comoFoi}>
           {DESFECHOS.map((opcao) => (
-            <Button key={opcao} tamanho="medium" larguraTotal variante={opcao === "passou" ? "primary" : "secondary"} onClick={() => void responder(opcao)}>
+            <Button key={opcao} tamanho="medium" larguraTotal variante="secondary" onClick={() => void responder(opcao)}>
               {T.comoFoiOpcoes[opcao]}
             </Button>
           ))}

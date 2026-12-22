@@ -145,11 +145,11 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
             <SeloDevolucao />
             <div className="oferta-programa-acoes">
               <Button tamanho="medium" larguraTotal href="/prumo/checkout" onClick={clicar("escolher_valor")}>
-                Escolher meu valor e continuar
+                Escolher valor
               </Button>
               {variante === "lp" && (
                 <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico">
-                  Começar pelo diagnóstico grátis
+                  Fazer diagnóstico grátis
                 </Button>
               )}
             </div>

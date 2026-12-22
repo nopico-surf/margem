@@ -40,7 +40,7 @@ export const TEXTOS_SESSAO_PRUMO = {
   nivel1: "Na sua situação, o psicólogo pode indicar também um atendimento presencial ou com [médico](#profissionais:psiquiatra). Isso é cuidado, não recusa.",
   // Menores de 18 anos [PENDÊNCIA JURÍDICA].
   menores: "Se você tem menos de 18 anos, conte isso ao psicólogo no primeiro contato: em alguns casos, a sessão precisa de um adulto responsável.",
-  baixarResumo: "Baixar meu resumo para mostrar ao psicólogo",
+  baixarResumo: "Baixar resumo",
   // O que a Margem faz depois da escolha.
   depois: (primeiroNome: string) =>
     `A gente avisou ${primeiroNome}. A central de agendamento da Margem vai chamar você no WhatsApp para combinar o horário.`,

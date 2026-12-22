@@ -13,7 +13,7 @@ export const TEXTOS_GOSTA_PRUMO = {
   maisUma: "Que tal mais uma?",
   salvar: "Salvar minha lista",
   contador: (n: number) => `${n} de 2`,
-  verMais: "Ver mais grupos de ideias",
+  verMais: "Ver mais ideias",
   jaEscolheu2: "Você já escolheu 2. Para trocar, toque numa das escolhidas para tirar.",
 };
 

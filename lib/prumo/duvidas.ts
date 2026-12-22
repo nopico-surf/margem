@@ -19,8 +19,8 @@ export type Duvida = {
 };
 
 const VONTADE: LinkDuvida = { rotulo: "Abrir meu plano", href: "/prumo/programa/vontade" };
-const ESCORREGAR: LinkDuvida = { rotulo: "Ver o que fazer se escorregar", href: "/prumo/programa/escorregar" };
-const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver o que fazer agora", href: "/prumo/ajuda-agora" };
+const ESCORREGAR: LinkDuvida = { rotulo: "Se eu escorregar", href: "/prumo/programa/escorregar" };
+const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver o que fazer", href: "/prumo/ajuda-agora" };
 const PSICOLOGO: LinkDuvida = { rotulo: "Ver psicólogo parceiro", href: "/profissionais" };
 const PSIQUIATRA: LinkDuvida = { rotulo: "Ver psiquiatra parceiro", href: "/profissionais/psiquiatras" };
 

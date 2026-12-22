@@ -66,7 +66,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
           onClick={() => clicarCanalPrumo(variante)}
         >
           <GlifoWhatsapp size={20} />
-          Entrar no grupo do WhatsApp
+          Entrar no grupo
         </Button>
         {secundario}
       </div>
@@ -92,7 +92,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
           <>
             {caixa(
               <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico" onClick={clicar("diagnostico")}>
-                Começar pelo diagnóstico grátis
+                Fazer diagnóstico grátis
               </Button>,
             )}
             <div className="oferta-programa-inclui">

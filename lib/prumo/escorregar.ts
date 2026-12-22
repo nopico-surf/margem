@@ -72,13 +72,13 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   // "Estou passando mal", nível 1.
   passouMal:
     "Ligue 192 agora se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte. Enquanto a ajuda não chega, não fique sem ninguém por perto.",
-  ligar192: "Ligar para o 192",
-  verOQueFazer: "Ver o que fazer agora",
-  continuarMelhor: "Continuar quando estiver melhor",
+  ligar192: "Ligar 192",
+  verOQueFazer: "Ver passos",
+  continuarMelhor: "Estou melhor, continuar",
   // "Estou pensando em me machucar", nível 1. O fluxo para aqui.
   autolesao:
     "Que bom que você contou. Você não precisa atravessar isso sem ninguém. Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo.",
-  ligar188: "Ligar para o 188",
+  ligar188: "Ligar 188",
   verPsicologo: "Ver psicólogo parceiro",
   // Passo 2.
   acontece:
@@ -88,7 +88,7 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   // O botão do passo 2 tem o mesmo texto do link do "Estou passando mal".
   // Passo 3.
   tresCoisas: "Agora, três coisas: parar por aqui, sair do lugar onde está, se der, e falar com alguém.",
-  abrirPlano: "Abrir meu plano para a vontade",
+  abrirPlano: "Abrir meu plano",
   // Aviso de tolerância do passo 3, nível 1.
   tolerancia:
     "Se você tinha ficado dias sem usar, o corpo perdeu a tolerância. A quantidade de antes pode ser demais: não use mais hoje, não fique sem ninguém por perto e ligue 192 se houver sonolência forte ou respiração lenta.",

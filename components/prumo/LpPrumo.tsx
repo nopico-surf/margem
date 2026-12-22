@@ -58,10 +58,10 @@ const ORDENS_MARQUEE = [
   [2, 4, 1, 0, 3],
 ];
 
-const CTA = "Fazer o diagnóstico grátis";
+const CTA = "Fazer diagnóstico grátis";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
 const HREF_CHECKOUT = "/prumo/checkout";
-const CTA_VALOR = "Escolher meu valor e continuar";
+const CTA_VALOR = "Escolher valor";
 // Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
@@ -323,7 +323,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
         pergunta: "E se eu estiver mal agora?",
         resposta:
           "Se você estiver passando mal ou pensando em se machucar, peça ajuda agora: ligue 192 para emergência médica ou 188 para conversar, a qualquer hora.",
-        link: { rotulo: "Ver o que fazer agora", href: "/prumo/ajuda-agora" },
+        link: { rotulo: "Ver ajuda", href: "/prumo/ajuda-agora" },
       },
     ],
   },
@@ -384,7 +384,7 @@ export function LpPrumo() {
               descricao={caminho.texto}
               icone={caminho.icone}
               href={caminho.href}
-              acao="Começar o diagnóstico grátis"
+              acao="Fazer diagnóstico grátis"
             />
           ))}
         </ActionRow>

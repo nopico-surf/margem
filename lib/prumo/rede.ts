@@ -47,6 +47,7 @@ export const TEXTOS_REDE_PRUMO = {
   copiado: "Copiado",
   mandarWhatsapp: "Mandar pelo WhatsApp",
   outraMensagem: "Ver outra mensagem",
+  verServicos: "Ver serviços próximos",
   gruposTitulo: "Um grupo de apoio",
   gruposIntro: "Existem grupos de pessoas que passam pelo mesmo. Na primeira vez, você pode só ouvir e ver como é.",
 };

@@ -60,7 +60,7 @@ export const TEXTOS_CHECKIN_PRUMO = {
   corpo: "Nesta semana, quando ficou sem usar, o corpo reagiu, com tremor, suor forte, coração disparado ou confusão?",
   passouMal: "Nesta semana, você passou mal por causa do uso?",
   reverCombinado: "Rever meu combinado",
-  escorregar: "Usei fora do que combinei",
+  escorregar: "Contar que usei",
   vontadeBotao: "Abrir meu plano",
   voltarAoPainel: "Voltar ao painel",
 };

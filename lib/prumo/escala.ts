@@ -7,6 +7,7 @@ import type { MetaPrumo } from "./painel";
 
 export const TEXTOS_ESCALA_PRUMO = {
   ...TEXTOS_ESCALA,
+  naoSeAplica: "Não se aplica",
   // Sai só a primeira frase do Fôlego, sobre quem cuida de alguém.
   // Fica claro qual ponta é a pior e qual é a melhor (21/12/2026).
   pergunta: "De 1 a 10, como está esta área da sua vida hoje? 1 é muito difícil e 10 é muito bem.",
@@ -33,6 +34,6 @@ export const OPCOES_META_PRUMO: MetaPrumo[] = ["entender", "menos_risco", "dimin
 export const TEXTOS_TELA_META_PRUMO = {
   titulo: "O que você quer agora?",
   descricao: "Não tem resposta certa, e dá para mudar depois. A meta só serve para o programa falar do que faz sentido para você.",
-  salvar: "Salvar a minha meta",
+  salvar: "Salvar meta",
   salva: "Meta salva. Você pode trocar quando quiser, em Configurações.",
 };

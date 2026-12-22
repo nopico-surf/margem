@@ -132,8 +132,8 @@ test("temTermoDeRisco do Prumo: os termos novos da P3-T12 e os do Fôlego", () =
 });
 
 test("textos: contatos de emergência como na fila, sem travessão e sem palavra proibida", () => {
-  assert.equal(TEXTOS_VONTADE_PRUMO.ligar188, "Ligar para o 188");
-  assert.equal(TEXTOS_VONTADE_PRUMO.ligar192, "Ligar para o 192");
+  assert.equal(TEXTOS_VONTADE_PRUMO.ligar188, "Ligar 188");
+  assert.equal(TEXTOS_VONTADE_PRUMO.ligar192, "Ligar 192");
   assert.match(TEXTOS_VONTADE_PRUMO.depoisAindaNao, /ligue 188 para conversar, a qualquer hora e de graça\.$/);
   const textos = Object.values(TEXTOS_VONTADE_PRUMO).flatMap((valor) =>
     typeof valor === "function" ? [valor(valor === TEXTOS_VONTADE_PRUMO.gostaLembrete ? ["Ana"] : "Ana")] : typeof valor === "object" ? Object.values(valor) : [valor],
