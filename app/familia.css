@@ -1168,12 +1168,29 @@ a.painel-modulo:focus-visible {
   align-items: center;
   gap: var(--spacing-4);
   padding: var(--spacing-8) var(--spacing-4);
-  color: var(--colors-alpha-64);
+  color: var(--colors-neutral-700);
   text-decoration: none;
 }
 
+.prumo-aba-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--radius-full);
+}
+
 .prumo-aba[aria-current="page"] {
-  color: var(--colors-brand-primary-700);
+  color: var(--colors-brand-primary-800);
+}
+
+.prumo-aba[aria-current="page"] .prumo-aba-icone {
+  background: var(--colors-brand-primary-100);
+}
+
+.prumo-aba[aria-current="page"] span {
+  font-weight: var(--font-weight-semi-bold);
 }
 
 /* Com a barra na tela, o fim do conteúdo não fica escondido atrás dela. */

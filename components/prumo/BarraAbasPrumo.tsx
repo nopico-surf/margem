@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GlifoAutoAwesome, GlifoCalendarToday, GlifoCheckCircle, GlifoMotionPhotosPaused } from "@/components/icons/glifos";
+import { GlifoBrilho, GlifoCaminho, GlifoOnda, GlifoSol } from "@/components/icons/glifos";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 
 // Barra de baixo do programa do Prumo (redesenho do painel, etapa 2): 4 lugares, sempre os mesmos. Só aparece nas
 // quatro telas de entrada, para não ficar por cima de formulário, passo a passo ou leitura. Sem faixa fixa de
 // "Estou com vontade agora": a vontade é um lugar da barra como os outros. Ícones já existentes em
-// components/icons/glifos.tsx (o de Vontade não é coração, de propósito).
+// components/icons/glifos.tsx, de traço (o de Vontade não é coração, de propósito). A aba ativa tem pílula atrás do ícone.
 const ABAS = [
-  { id: "hoje", rotulo: "Hoje", href: HREF_PAINEL_PRUMO, Icone: GlifoCheckCircle },
-  { id: "programa", rotulo: "Programa", href: `${HREF_PAINEL_PRUMO}/semanas`, Icone: GlifoCalendarToday },
-  { id: "vontade", rotulo: "Vontade", href: `${HREF_PAINEL_PRUMO}/vontade`, Icone: GlifoMotionPhotosPaused },
-  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoAutoAwesome },
+  { id: "hoje", rotulo: "Hoje", href: HREF_PAINEL_PRUMO, Icone: GlifoSol },
+  { id: "programa", rotulo: "Programa", href: `${HREF_PAINEL_PRUMO}/semanas`, Icone: GlifoCaminho },
+  { id: "vontade", rotulo: "Vontade", href: `${HREF_PAINEL_PRUMO}/vontade`, Icone: GlifoOnda },
+  { id: "ferramentas", rotulo: "Ferramentas", href: `${HREF_PAINEL_PRUMO}/ferramentas`, Icone: GlifoBrilho },
 ] as const;
 
 export function BarraAbasPrumo() {
@@ -27,7 +27,9 @@ export function BarraAbasPrumo() {
         {ABAS.map(({ id, rotulo, href, Icone }) => (
           <li key={id}>
             <Link href={href} className="prumo-aba" aria-current={id === aba.id ? "page" : undefined}>
-              <Icone size={24} />
+              <span className="prumo-aba-icone">
+                <Icone size={24} />
+              </span>
               <span className="text-small-regular">{rotulo}</span>
             </Link>
           </li>
