@@ -334,7 +334,7 @@ export function LpPrumo() {
   // Com as vagas abertas, o primário é o "Escolher meu valor" e o diagnóstico vira secundário, também no celular.
   const botoesAbertas = (
     <>
-      <Button tamanho="medium" href={HREF_CHECKOUT}>
+      <Button tamanho="medium" href={HREF_CHECKOUT} className="familia-lp-so-desktop">
         {CTA_VALOR}
       </Button>
       <Button variante="secondary" tamanho="medium" href={HREF_DIAGNOSTICO}>

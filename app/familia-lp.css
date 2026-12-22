@@ -177,6 +177,13 @@
   width: 100%;
 }
 
+/* No celular o "Escolher meu valor e continuar" já fica na barra fixa: nos blocos sobra só o diagnóstico grátis. */
+@media (max-width: 47.99em) {
+  .familia-lp .familia-lp-so-desktop {
+    display: none;
+  }
+}
+
 /* O secundário sobre a foto do topo e sobre a faixa verde-escura vira claro (como no .familia-cartao-marca). */
 .bloco-imagem[data-variante="topo"] .familia-lp-cta-dupla .btn[data-variante="secondary"],
 .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="secondary"] {
