@@ -355,6 +355,38 @@
   border-radius: var(--radius-xl);
 }
 
+/* Topo do Prumo no celular: a foto fica numa faixa própria em cima e o texto numa faixa sólida abaixo,
+   pra não cobrir os rostos. */
+@media (max-width: 47.99em) {
+  .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"]) {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .bloco-imagem[data-variante="topo"] > .bloco-imagem-foto[src="/assets/prumo-topo.webp"] {
+    position: relative;
+    inset: auto;
+    height: 70vw;
+    /* Foto ampliada (190% da largura) e encostada na borda direita: os dois aparecem do peito pra cima, com folga acima das cabeças. */
+    width: 190%;
+    max-width: none;
+    margin-left: -90%;
+    object-position: 50% 30%;
+    flex-shrink: 0;
+  }
+
+  .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"])::after {
+    inset: 0 0 auto 0;
+    height: 70vw;
+    background: linear-gradient(to top, var(--colors-neutral-800), transparent 30%);
+  }
+
+  .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"]) .bloco-imagem-texto {
+    padding: var(--spacing-8) var(--pagina-padding-lateral) var(--spacing-40);
+  }
+}
+
 @media (min-width: 48em) {
   .bloco-imagem[data-variante="topo"] {
     min-height: 100svh;
