@@ -228,7 +228,6 @@ export const TEXTOS_VONTADE_PRUMO = {
   comoFoiApoio: "Sem certo ou errado. Isso só ajuda o seu plano a ficar melhor.",
   comoFoiOpcoes: { passou: "A vontade passou", ainda_nao: "Ainda estou com vontade", usei: "Acabei usando" } as Record<Desfecho, string>,
   voltar: "Voltar",
-  editarPasso: "Editar este passo",
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Edição do plano.
   planoTitulo: "Meu plano para a vontade",

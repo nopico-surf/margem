@@ -125,6 +125,8 @@ Nunca nomear pelo lugar onde a coisa aparece. `whatsapp.svg`, não `whatsapp-men
 - [ ] Nenhum travessão
 - [ ] Todo botão e link no infinitivo
 - [ ] Nenhum CTA maior que `medium`, um só botão primário por tela
+- [ ] Tela com mais de um botão: todos no mesmo tamanho (`medium`), só a variante muda
+- [ ] Botão que liga ou chama tem ícone de telefone ou de WhatsApp
 - [ ] Nenhum valor cru de cor, espaço ou raio
 - [ ] Nenhum nome auto-gerado do Figma
 - [ ] Nenhum ícone com nome inventado, nenhum asset duplicado

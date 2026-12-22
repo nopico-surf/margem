@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { GlifoPhone } from "@/components/icons/glifos";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { hrefTelefone } from "@/lib/familia/plano-seguranca";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
@@ -177,12 +178,14 @@ export function VontadePrumo() {
 
   // O que a pessoa já cadastrou para este passo: com conteúdo, ele vem em destaque (rotulo + conteudo) e a sugestão da
   // Margem fica abaixo como referência. Sem nada cadastrado, vale a sugestão e um botão para cadastrar (acao).
-  type Detalhe = { rotulo: string | null; conteudo?: React.ReactNode; acao?: React.ReactNode };
+  type Detalhe = { rotulo: string | null; conteudo?: React.ReactNode; acao?: React.ReactNode; ligacao?: boolean };
   function detalheDoPasso(classe: PassoClassificado): Detalhe {
-    const cadastrar = (rotulo: string, href: string): Detalhe => ({
+    const cadastrar = (rotulo: string, href: string, ligacao = false): Detalhe => ({
       rotulo: null,
+      ligacao,
       acao: (
-        <Button variante="secondary" tamanho="small" href={href}>
+        <Button variante={ligacao ? "primary" : "secondary"} tamanho="medium" larguraTotal href={href}>
+          {ligacao && <GlifoPhone />}
           {rotulo}
         </Button>
       ),
@@ -194,7 +197,7 @@ export function VontadePrumo() {
       return plano.frase ? { rotulo: T.suaFrase, conteudo: <span className="familia-fala">{plano.frase}</span> } : cadastrar(T.cadastrarFrase, hrefCadastrar("frase"));
     }
     if (classe.tipo === "contatos") {
-      return contatos.length ? { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> } : cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"));
+      return contatos.length ? { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> } : cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"), true);
     }
     if (classe.tipo === "gatilho") {
       const salvo = gatilhoDoPasso(classe);
@@ -242,13 +245,14 @@ export function VontadePrumo() {
           </>
         )}
         <div className="familia-acoes">
-          <Button tamanho="medium" larguraTotal onClick={() => setEtapa(etapa + 1)}>
+          <Button variante={detalhe.ligacao ? "secondary" : "primary"} tamanho="medium" larguraTotal onClick={() => setEtapa(etapa + 1)}>
             {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
           </Button>
           {ultimoNaTela && restantes > 0 && (
             <Button
-              variante="secondary"
-              tamanho="small"
+              variante="transparent"
+              tamanho="medium"
+              larguraTotal
               onClick={() => {
                 setVisiveis(naTela + PASSOS_POR_VEZ);
                 setEtapa(etapa + 1);
@@ -257,9 +261,6 @@ export function VontadePrumo() {
               {T.verMaisPassos(restantes)}
             </Button>
           )}
-          <Button variante="transparent" tamanho="small" href={`${HREF_VONTADE}?forma=editar`}>
-            {T.editarPasso}
-          </Button>
         </div>
       </section>
     );
