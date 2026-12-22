@@ -392,7 +392,7 @@ export function PainelPrumo({
         <section className="familia-secao">
           {avisos.length > 0 && (
             <Accordion titulo="Avisos importantes">
-              <div className="familia-secao">{avisos.map(avisoDoPainel)}</div>
+              <div className="familia-secao prumo-avisos-conteudo">{avisos.map(avisoDoPainel)}</div>
             </Accordion>
           )}
           {psicologos && (

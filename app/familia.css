@@ -1364,6 +1364,16 @@ button.prumo-item:focus-visible {
   flex: 1;
 }
 
+/* Avisos dentro da sanfona "Avisos importantes": sem a margem de seção embaixo e com folga menor em volta,
+   porque os cartões já têm o próprio padding. */
+.prumo-avisos-conteudo {
+  margin-bottom: 0;
+}
+
+.accordion-conteudo:has(> .prumo-avisos-conteudo) {
+  padding: var(--spacing-8);
+}
+
 .prumo-avisos-unico {
   display: block;
   margin: 0;
