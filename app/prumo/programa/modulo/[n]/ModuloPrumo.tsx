@@ -10,6 +10,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ExercicioSemana } from "@/components/familia/ExercicioSemana";
 import { GlifoCheckCircle, GlifoClose, GlifoMenu } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { LinkProfissional, rolarAoCarrossel } from "@/components/prumo/LinkProfissional";
@@ -234,6 +235,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
+  // Aba de "semana concluída": abre só ao tocar em "Concluir semana", nunca ao reabrir uma semana já concluída.
+  const [abaConcluida, setAbaConcluida] = useState(false);
   // Carrosséis abertos pelos links "médico" e "psicólogo" do texto, no formato "passo:especialidade".
   const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
   // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
@@ -400,12 +403,13 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setConcluidoEm(agora);
     trackPrumo("prumo_modulo_concluido", { modulo: numero });
     if (passos.some((item) => item.exercicio)) void gravarPasso(numero, 2, true);
-    // Com o próximo módulo já na semana de hoje, segue direto para ele, sem tela perguntando.
-    if (numero < TOTAL_MODULOS_PRUMO) {
-      const chegada = dataDoModulo(numero + 1, numero === 1 ? agora : (dados?.concluidos[1] ?? null));
-      if (chegada && chegada.getTime() <= Date.now()) router.push(HREFS_PAINEL_PRUMO.modulo(numero + 1));
-    }
+    // A aba de conclusão abre sempre. Se o próximo módulo já chegou, o botão dela leva direto a ele.
+    setAbaConcluida(true);
   }
+
+  // Aba de conclusão: o aviso do próximo módulo e para onde o botão leva.
+  const proximoJaChegou = !!proxima && proxima.getTime() <= Date.now();
+  const avisoDaAba = depois ?? (proximoJaChegou ? `O módulo ${numero + 1} já está liberado.` : undefined);
 
   const carrossel = (especialidadesDoCarrossel: Especialidade[], chave: string) => (
     <CardProfissionais
@@ -563,6 +567,17 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
 
       {/* Parceiros: só depois de concluir a semana, fora do meio da leitura. */}
       {ultimo && concluidoEm && carrossel(especialidades.length ? especialidades : ["psicologo", "psiquiatra"], "fim")}
+
+      <PainelInferior
+        variante="concluido"
+        visivel={abaConcluida}
+        titulo={`Semana ${numero} concluída com sucesso`}
+        apoio="Você deu mais um passo. Isso conta."
+        aviso={avisoDaAba}
+        rotuloIr={proximoJaChegou ? `Ir para a semana ${numero + 1}` : "Ir para o início do programa"}
+        hrefIr={proximoJaChegou ? HREFS_PAINEL_PRUMO.modulo(numero + 1) : HREF_PAINEL_PRUMO}
+        onFechar={() => setAbaConcluida(false)}
+      />
     </article>
   );
 }
