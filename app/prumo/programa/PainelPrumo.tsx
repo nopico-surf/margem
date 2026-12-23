@@ -392,7 +392,7 @@ export function PainelPrumo({
       {/* Segurança primeiro: os alertas e a sessão paga pendente continuam no topo. O resto do que havia aqui
           (plano da vontade, check-in, combinado, meta, diário) agora está em Ferramentas. */}
       {(avisos.length > 0 || psicologos || psiquiatras) && (
-        <section className="familia-secao">
+        <section className={avisos.length > 0 ? "familia-secao prumo-avisos-secao" : "familia-secao"}>
           {avisos.length > 0 && (
             <Accordion titulo="Avisos importantes">
               <div className="familia-secao prumo-avisos-conteudo">{avisos.map(avisoDoPainel)}</div>

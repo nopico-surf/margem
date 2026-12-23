@@ -150,6 +150,16 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Posts Flux, AGENDADOS (22/12 à noite), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar: 12h post 1965423 (grupo 935649, mídia 4311765); 13h post 1965424 (grupo 935650, mídia 4311768); 14h post 1965425 (grupo 935651, mídia 4311769). Nenhum rascunho pendente. O botão Agendar da tela travou nos das 13h e 14h (sem erro); agendei pela API (flux_update_post com schedule_at). Agendar zerou o Reel de Teste do das 13h: religado e salvo depois.
 - Resultado (7 dias): a preencher em 30/12
 
+### 2026-12-24 (quinta; plano gravado em 23/12, execução diária; top 10 por alcance dos últimos 45 dias, consulta de 23/12)
+- Top 10 (IGRE11): 9.544 (cocaína + álcool, 15/12 16h55), 8.758 (Prensado, 17/12 18h), 6.528 (CK, 10/12), 4.243 (cocaína + álcool, 14/12), 3.117 (MDMA, 3/12), 2.584 (ayahuasca, 23/11), 2.249 (K9, 18/11), 2.231 (maconha, 2/12), 2.207 (cocaína no cérebro, 24/11), 1.959 (ansiedade, 25/11).
+- Rodízio: ansiedade, maconha e Prensado foram testados em 23/12; ayahuasca, cocaína no cérebro e K9 em 22/12. Os testados há mais tempo são CK, cocaína + álcool e MDMA (21/12). Por isso esses 3 (temas diferentes), com variante trocada em relação a 21/12.
+- 12h: Rabisco cocaína + cetamina, `rabisco-01-a-sem-checklist-sem-caps.mp4`, figurinha "A cocaína abafa a cetamina?" (último teste foi borda, em 21/12), motivo: 6.528 alcance, 83 salvamentos, 340 compartilhamentos (10/12). Legenda do post 1934675 no formato de 22/12.
+- 13h: Rabisco cocaína + álcool, `rabisco-02-a.mp4`, borda `#1fb87c` / `#ffffff` (último teste foi figurinha, em 21/12), motivo: 9.544 alcance, 42 salvamentos, 101 compartilhamentos (15/12). Legenda do post 1934676 no formato de 22/12.
+- 14h: MDMA (Dora), `mdma.mp4`, figurinha "Por que o MDMA dá carinho?" (último teste foi borda, em 21/12; a figurinha de 18/12 tinha outra pergunta), motivo: 3.117 alcance, 48 salvamentos, 153 compartilhamentos (3/12). Legenda do post 1934681 no formato de 22/12.
+- Variantes em `margem-reels/out/teste/2026-12-24/`.
+- Posts Flux: a preencher.
+- Resultado (7 dias): a preencher em 31/12
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool

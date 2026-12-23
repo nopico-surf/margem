@@ -1253,7 +1253,7 @@ html:has(.prumo-abas) {
   gap: var(--spacing-12);
   width: 100%;
   padding: var(--spacing-12) var(--spacing-16);
-  border: 0;
+  border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-xl);
   background: var(--colors-neutral-0);
   color: inherit;
@@ -1282,6 +1282,7 @@ button.prumo-item:focus-visible {
 }
 
 .prumo-item[data-bloqueado="true"] {
+  border-color: var(--colors-neutral-200);
   background: var(--colors-neutral-50);
   color: var(--colors-neutral-600);
   cursor: default;
@@ -1429,6 +1430,12 @@ button.prumo-item:focus-visible {
 
 .accordion-conteudo:has(> .prumo-avisos-conteudo) {
   padding: var(--spacing-8);
+}
+
+/* A seção dos avisos no painel do Prumo fica mais perto do cabeçalho (24 vira 16) e do "Hoje" (40 vira 16). */
+.familia-secao.prumo-avisos-secao {
+  margin-top: calc(-1 * var(--spacing-8));
+  margin-bottom: var(--spacing-16);
 }
 
 .prumo-avisos-unico {
