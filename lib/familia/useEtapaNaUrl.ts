@@ -125,5 +125,16 @@ export function useEtapaNaUrl<E>(inicial: E, codificar: (etapa: E) => string | n
 
   const voltar = useCallback(() => window.history.back(), []);
 
-  return { etapa, irPara, trocar, concluir, voltar, podeVoltar };
+  // Volta a um progresso guardado. `caminho`: as etapas da primeira até a atual. Sem histórico empilhado
+  // (a pessoa saiu e voltou), ele é remontado, pra o voltar levar à etapa anterior; depois de um
+  // recarregamento o histórico continua lá e só a etapa atual é trocada.
+  const retomar = useCallback(
+    (caminho: E[]) => {
+      if ((marcaAtual<E>()?.profundidade ?? 0) > 0) return trocar(caminho[caminho.length - 1]);
+      caminho.forEach((passo, indice) => gravar(passo, indice, indice > 0));
+    },
+    [gravar, trocar],
+  );
+
+  return { etapa, irPara, trocar, concluir, voltar, podeVoltar, retomar };
 }

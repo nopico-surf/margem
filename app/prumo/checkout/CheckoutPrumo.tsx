@@ -63,6 +63,32 @@ const NOTA_FIXA = "Isto não é atendimento psicológico. Com acompanhamento, a 
 
 type Etapa = "carregando" | "plano" | "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
 
+// Onde a pessoa está no checkout, só nesta aba: atualizar não volta à primeira tela nem perde o Pix gerado.
+// Nome e CPF não são guardados.
+const CHAVE_CHECKOUT = "margem-prumo-checkout";
+type Rascunho = {
+  plano: PlanoFamilia;
+  valor: number;
+  sessao: number | null;
+  etapa: Etapa;
+  pix: { apoioId: string; payload: string; imagemBase64: string; expiraEm: number } | null;
+};
+
+function lerRascunho() {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(CHAVE_CHECKOUT) ?? "null") as Rascunho | null;
+  } catch {
+    return null;
+  }
+}
+
+function guardarRascunho(rascunho: Rascunho | null) {
+  try {
+    if (rascunho) window.sessionStorage.setItem(CHAVE_CHECKOUT, JSON.stringify(rascunho));
+    else window.sessionStorage.removeItem(CHAVE_CHECKOUT);
+  } catch {}
+}
+
 function planoDaUrl(): PlanoFamilia | null {
   const plano = new URLSearchParams(window.location.search).get("plano");
   return plano === "programa" || plano === "acompanhamento" ? plano : null;
@@ -70,8 +96,10 @@ function planoDaUrl(): PlanoFamilia | null {
 
 export function CheckoutPrumo() {
   const router = useRouter();
-  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar: temEtapaAnterior } = useEtapaNaUrl<Etapa>("carregando", (e) =>
-    e === "carregando" || e === "plano" ? null : e,
+  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar: temEtapaAnterior, retomar } = useEtapaNaUrl<Etapa>(
+    "carregando",
+    (e) => (e === "carregando" || e === "plano" ? null : e),
+    true,
   );
   const [plano, setPlano] = useState<PlanoFamilia>("programa");
   const [valor, setValor] = useState<number>(valorSugerido("programa"));
@@ -124,6 +152,8 @@ export function CheckoutPrumo() {
         if (dados?.acesso && !dados.testador) return router.replace(HREF_PAINEL_PRUMO);
         if (dados?.perfil?.nome) setNome(dados.perfil.nome);
       }
+      const guardado = lerRascunho();
+      if (guardado && (!daUrl || daUrl === guardado.plano)) return continuarDe(guardado);
       if (!daUrl) return trocar("plano");
       setPlano(daUrl);
       setValor(valorSugerido(daUrl));
@@ -131,6 +161,34 @@ export function CheckoutPrumo() {
     })();
     // Só na abertura.
   }, []);
+
+  function continuarDe(r: Rascunho) {
+    setPlano(r.plano);
+    setValor(r.valor);
+    setSessao(r.sessao);
+    if (r.sessao !== null && !VALORES_SESSAO.some((opcao) => opcao === r.sessao)) {
+      setOutroValorAberto(true);
+      setOutroValor(String(r.sessao));
+    }
+    if (r.etapa === "pix" && r.pix && r.pix.expiraEm > Date.now()) {
+      mostrarPix(r.pix.apoioId, { ...r.pix, expiraEm: new Date(r.pix.expiraEm).toISOString() });
+      return retomar(["pix"]);
+    }
+    const caminho: Etapa[] = ["valor"];
+    if (r.etapa !== "valor") {
+      if (r.plano === "acompanhamento") caminho.push("sessao");
+      if (r.etapa !== "sessao") caminho.push("resumo");
+      // Um Pix vencido volta ao resumo, para gerar outro.
+      if (r.etapa === "dados") caminho.push("dados");
+    }
+    retomar(caminho);
+  }
+
+  useEffect(() => {
+    if (etapa === "carregando" || etapa === "plano") return;
+    if (etapa === "confirmado" || etapa === "expirado") return guardarRascunho(null);
+    guardarRascunho({ plano, valor, sessao, etapa, pix });
+  }, [etapa, plano, valor, sessao, pix]);
 
   // Cada troca de tela começa do topo, e cada etapa vista vai pro funil.
   useEffect(() => {

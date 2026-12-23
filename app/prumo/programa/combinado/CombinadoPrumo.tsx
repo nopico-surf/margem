@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { dataLocal, DIAS, IDS_DIAS, type Dia } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { useRascunho } from "@/lib/prumo/rascunho";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import {
   avisosDoCombinado,
@@ -71,12 +72,22 @@ const TN = {
 type Etapa = "tipo" | "dias" | "conferir";
 const ETAPAS: Etapa[] = ["tipo", "dias", "conferir"];
 
+type Rascunho = {
+  etapa: Etapa;
+  escolha: EscolhaDoAviso | null;
+  tipo: TipoCombinado | null;
+  dias: Dia[];
+  limite: string;
+  salvo: boolean;
+};
+
 type Salvo = { semana_inicio: string; tipo: TipoCombinado; dias: Dia[]; limite: string | null; medico: MedicoCombinado | null };
 type Lido = { opcoes: OpcoesDoCombinado; familias: Familia[]; atual: Salvo | null; anterior: Salvo | null };
 
 export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinencia: string; profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
-  const { etapa, irPara } = useEtapaNaUrl<Etapa>("tipo", (e) => (e === "tipo" ? null : e));
+  const { etapa, irPara, trocar, retomar } = useEtapaNaUrl<Etapa>("tipo", (e) => (e === "tipo" ? null : e), true);
+  const rascunho = useRascunho<Rascunho>("combinado");
   const [lido, setLido] = useState<Lido | null>(null);
   const [escolha, setEscolha] = useState<EscolhaDoAviso | null>(null);
   const [tipo, setTipo] = useState<TipoCombinado | null>(null);
@@ -95,7 +106,19 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       const resposta = await abrirFerramenta(router, "/prumo/programa/combinado", `${ROTA}?hoje=${dataLocal()}`);
       if (!resposta) return;
       const dados = (await resposta.json()) as Lido;
+      const guardado = await rascunho.ler();
       if (!ativo) return;
+      if (guardado) {
+        const r = guardado.dados;
+        setEscolha(r.escolha);
+        setTipo(r.tipo);
+        setDias(r.dias);
+        setLimite(r.limite);
+        setSalvo(r.salvo);
+        retomar(ETAPAS.slice(0, Math.max(ETAPAS.indexOf(r.etapa), 0) + 1));
+        return setLido(dados);
+      }
+      trocar("tipo");
       // Preenchido com o da semana ou, a partir da segunda semana, com o anterior.
       const base = dados.atual ?? dados.anterior;
       const jaFalou = base?.medico === "ja_falei" ? ("ja_falei" as const) : null;
@@ -113,6 +136,13 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     };
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);
+
+  useEffect(() => {
+    if (!lido) return;
+    const dados: Rascunho = { etapa, escolha, tipo, dias, limite, salvo };
+    if (salvo) rascunho.encerrar(dados);
+    else rascunho.guardar(dados);
+  });
 
   if (!lido) return <EsqueletoFamilia />;
 

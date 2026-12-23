@@ -11,6 +11,7 @@ import { InputText } from "@/components/ui/InputText";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { focarCampo } from "@/lib/familia/campo";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { useRascunho } from "@/lib/prumo/rascunho";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarPrumo } from "@/lib/prumo/voltar";
@@ -84,6 +85,27 @@ const OPCOES: Record<CampoUltimaVez, Opcao[]> = {
   pesou: PESOU.map((valor) => ({ valor, rotulo: valor === "nada_pesou" ? T.nadaPesou : rotuloDaOpcao("custos", valor) })),
 };
 
+type Rascunho = {
+  etapa: Etapa;
+  ultima: UltimaVez;
+  gatilho: Gatilho | null;
+  jeito: Jeito | null;
+  texto: string;
+  dificuldade: number | null;
+  salvo: boolean;
+  risco: boolean;
+};
+
+// As etapas até a guardada, para o voltar continuar levando à anterior.
+function caminhoAte(etapa: Etapa): Etapa[] {
+  const ate = (total: number) => Array.from({ length: total }, (_, indice) => indice);
+  const perguntas = (total: number) => ate(total).map((indice) => ({ tela: "ultima" as const, indice }));
+  if (etapa.tela === "ultima") return etapa.editando ? [...perguntas(PERGUNTAS_ULTIMA_VEZ.length), { tela: "resumo" }, etapa] : perguntas(etapa.indice + 1);
+  if (etapa.tela === "resumo") return [...perguntas(PERGUNTAS_ULTIMA_VEZ.length), etapa];
+  if (etapa.tela === "plano") return [{ tela: "mapa" }, ...ate(etapa.indice + 1).map((indice) => ({ tela: "plano" as const, indice }))];
+  return [etapa];
+}
+
 function codificarEtapa(etapa: Etapa) {
   if (etapa.tela === "ultima") return `ultima-vez-${etapa.indice + 1}`;
   if (etapa.tela === "resumo") return "resumo";
@@ -103,7 +125,8 @@ function levarAoPlanoDaVontade(plano: PlanoGatilho) {
 
 export function MapaPrumo() {
   const router = useRouter();
-  const { etapa, irPara, trocar, concluir, voltar, podeVoltar } = useEtapaNaUrl<Etapa>({ tela: "mapa" }, codificarEtapa);
+  const { etapa, irPara, trocar, concluir, voltar, podeVoltar, retomar } = useEtapaNaUrl<Etapa>({ tela: "mapa" }, codificarEtapa, true);
+  const rascunho = useRascunho<Rascunho>("mapa");
   const [dados, setDados] = useState<Dados | null>(null);
   const [ultima, setUltima] = useState<UltimaVez>(ULTIMA_VEZ_VAZIA);
   const [salvando, setSalvando] = useState(false);
@@ -123,7 +146,19 @@ export function MapaPrumo() {
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/mapa${window.location.search}`, ROTA);
       if (!resposta || !ativo) return;
       const lidos = (await resposta.json()) as Dados;
+      const guardado = (await rascunho.ler())?.dados;
       if (!ativo) return;
+      if (guardado) {
+        setUltima(guardado.ultima);
+        setGatilho(guardado.gatilho);
+        setJeito(guardado.jeito);
+        setTexto(guardado.texto);
+        setDificuldade(guardado.dificuldade);
+        setSalvo(guardado.salvo);
+        setRisco(guardado.risco);
+        retomar(caminhoAte(guardado.etapa));
+        return setDados(lidos);
+      }
       if (lidos.plano) {
         setGatilho(lidos.plano.gatilho);
         setJeito(lidos.plano.jeito);
@@ -132,6 +167,7 @@ export function MapaPrumo() {
       }
       if (etapaDaUrl === "ultima-vez") trocar({ tela: "ultima", indice: 0 });
       else if (etapaDaUrl === "plano") trocar({ tela: "plano", indice: 0 });
+      else trocar({ tela: "mapa" });
       setDados(lidos);
     })();
     return () => {
@@ -139,6 +175,13 @@ export function MapaPrumo() {
     };
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);
+
+  useEffect(() => {
+    if (!dados) return;
+    const rascunhoAtual: Rascunho = { etapa, ultima, gatilho, jeito, texto, dificuldade, salvo, risco };
+    if (salvo && etapa.tela === "plano") rascunho.encerrar(rascunhoAtual);
+    else rascunho.guardar(rascunhoAtual);
+  });
 
   if (!dados) return <EsqueletoFamilia />;
 

@@ -13,7 +13,7 @@ import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 // porta do painel (/api/prumo/programa/painel): sem login vai para o login, sem perfil para a primeira entrada,
 // sem acesso para o resultado ou a LP. `publicados` vem do servidor (content/prumo), o resto, da conta.
 
-export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos; iniciadas: FerramentasIniciadas };
+export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; passos: PassosFeitos; iniciadas: FerramentasIniciadas; ultimoRegistro: string | null };
 
 // Quando a leitura falha ou não responde, a tela mostra este texto e o botão de tentar de novo no lugar do esqueleto.
 export const ERRO_DO_PROGRAMA = "Não deu para abrir o programa agora. Confira a conexão e tente de novo.";
@@ -50,7 +50,7 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
         if (!resposta.ok) return setFalhou(true);
         const lidos = (await resposta.json()) as Partial<DadosDoPrograma>;
         if (!ativo) return;
-        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, passos: lidos.passos ?? {}, iniciadas: lidos.iniciadas ?? {} });
+        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, passos: lidos.passos ?? {}, iniciadas: lidos.iniciadas ?? {}, ultimoRegistro: lidos.ultimoRegistro ?? null });
       } catch {
         if (ativo) setFalhou(true);
       }
@@ -74,10 +74,14 @@ export async function gravarPasso(modulo: number, passo: number, feito: boolean)
 
 // Diário e check-in abrem pelo passo da semana com ?semana=N no endereço. Ao concluir a ação, a tela marca o
 // passo na conta. Sem ?semana (aberto por outro caminho), não marca nada. Falhar ao marcar não atrapalha a tela.
+// Devolve o número da semana quando ela ficou com os 4 passos feitos (para a aba de conclusão); senão null.
 export async function marcarPassoDaSemanaNaUrl(passo: number) {
   const semana = semanaDaUrl();
-  if (semana === null) return;
-  await gravarPasso(semana, passo, true).catch(() => false);
+  if (semana === null) return null;
+  const resposta = await chamarApi("/api/prumo/programa/passos", { method: "POST", body: JSON.stringify({ modulo: semana, passo, feito: true }) }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const { completa } = ((await resposta.json().catch(() => null)) ?? {}) as { completa?: boolean };
+  return completa ? semana : null;
 }
 
 // A semana do endereço (?semana=N), ou null quando a tela foi aberta fora de um passo. O servidor confere a trava

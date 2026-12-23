@@ -111,7 +111,7 @@ export function moduloDaSemana(concluidos: Concluidos, testador: boolean, agora 
 export const PASSOS_DA_SEMANA = [
   { numero: 1, nome: "Ler o módulo", minutos: 8 },
   { numero: 2, nome: "Fazer o exercício", minutos: 5 },
-  { numero: 3, nome: "Anotar o que ficou para você", minutos: 2 },
+  { numero: 3, nome: "Registrar como foi o dia", minutos: 2 },
   { numero: 4, nome: "Fazer o check-in", minutos: 2 },
 ] as const;
 
@@ -266,6 +266,15 @@ export function publicadosDosModulos(modulos: { numero: number; publicado: boole
 export function proximoPasso(passosFeitos: number[]): number | null {
   const passo = PASSOS_DA_SEMANA.find((item) => !passosFeitos.includes(item.numero));
   return passo ? passo.numero : null;
+}
+
+// Selo do diário, o único passo que vale a pena continuar depois de feito. Os dois dias vêm como "AAAA-MM-DD"
+// no horário de Brasília. Sem contar dias seguidos e sem apontar dia vazio.
+export function seloDoRegistro(ultimoDia: string | null | undefined, hoje: string): string | null {
+  if (!ultimoDia) return null;
+  const passados = Math.round((Date.parse(hoje) - Date.parse(ultimoDia)) / (24 * 60 * 60 * 1000));
+  const quando = passados <= 0 ? "hoje" : passados === 1 ? "ontem" : `dia ${ultimoDia.slice(8, 10)}/${ultimoDia.slice(5, 7)}`;
+  return `Feito ${quando}. Continue registrando`;
 }
 
 // "04/01", no horário de Brasília.

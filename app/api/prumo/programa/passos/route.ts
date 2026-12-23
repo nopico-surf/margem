@@ -1,7 +1,7 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
-import { conferirSemanaDoPasso } from "@/lib/prumo/ferramentas-servidor";
-import { PASSOS_DA_SEMANA, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { conferirSemanaDoPasso, situacaoDasSemanas } from "@/lib/prumo/ferramentas-servidor";
+import { PASSOS_DA_SEMANA, passosFeitosDaSemana, semanaCompleta, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 
 // Passos de cada semana do programa do Prumo (redesenho do painel, etapa 1). Só tabela prumo_passos.
 // POST { modulo, passo, feito }: marca (feito true) ou desmarca (feito false) um dos 4 passos da semana.
@@ -9,6 +9,7 @@ import { PASSOS_DA_SEMANA, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 // estar publicado e ter chegado, a semana anterior com os 4 passos feitos e, para marcar o passo P, o P-1 feito.
 // Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil", "modulo_nao_chegou", "semana_anterior_pendente"
 // ou "passo_anterior_pendente"; 404 "modulo_invalido"; 400 corpo inválido.
+// 200 { ok, completa }: `completa` diz se a semana ficou com os 4 passos feitos.
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
 
@@ -53,5 +54,7 @@ export async function POST(request: Request) {
     console.error("[prumo] passos: gravar falhou:", resultado.error.message);
     return Response.json({ error: "falha_ao_gravar" }, { status: 500, ...semCache });
   }
-  return Response.json({ ok: true }, semCache);
+  const situacao = await situacaoDasSemanas(supabase, user.id);
+  const completa = !!situacao && semanaCompleta(passosFeitosDaSemana(modulo, situacao.concluidos, situacao.passos));
+  return Response.json({ ok: true, completa }, semCache);
 }

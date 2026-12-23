@@ -63,7 +63,7 @@ export async function GET(request: Request) {
     supabase.from("prumo_rede").select("nomes, mensagens, grupos").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_problemas").select("id").eq("user_id", user.id).limit(1),
-    supabase.from("prumo_diario").select("dia").eq("user_id", user.id).limit(1),
+    supabase.from("prumo_diario").select("dia").eq("user_id", user.id).order("dia", { ascending: false }).limit(1),
     supabase.from("prumo_combinado").select("semana_inicio").eq("user_id", user.id).limit(1),
   ]);
   const iniciadas = ferramentasIniciadas({
@@ -124,6 +124,8 @@ export async function GET(request: Request) {
       concluidos,
       passos,
       iniciadas,
+      // O dia mais recente do diário, para o selo "Feito hoje / ontem / dia X".
+      ultimoRegistro: algumDiario.data?.[0] ? String(algumDiario.data[0].dia) : null,
       combinado: ultimoCombinado,
       metaSemana: metaSemana.data ?? null,
       // Cartão 8 (P3-T06): a pergunta de quantidade pela família principal e os dias já registrados.

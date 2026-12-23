@@ -26,9 +26,10 @@ import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { HREF_ACAO_PRUMO, hrefTreinoPrumo, ROTULO_ACAO_PRUMO, TEXTOS_MODULO_PRUMO as T } from "@/lib/prumo/modulo";
 import { montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
-import { diaDeMes, HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO, TOTAL_MODULOS_PRUMO, type Concluidos } from "@/lib/prumo/painel";
+import { diaDeMes, HREFS_PAINEL_PRUMO, passosFeitosDaSemana, semanaCompleta, TEXTOS_PAINEL_PRUMO, TOTAL_MODULOS_PRUMO, type Concluidos } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { UM_DIA, useRascunho } from "@/lib/prumo/rascunho";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { gravarPasso } from "../../useDadosDoPrograma";
 
@@ -44,7 +45,7 @@ type Dados = {
   meta: string | null;
   alertas: string[];
   concluidos: Concluidos;
-  testador?: boolean;
+  passos: number[];
   feitos: EstadoExercicio;
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
 };
@@ -183,7 +184,8 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
 
 // Leitura em passos (redesenho aprovado em docs/prumo/prototipo-modulo.html). O passo atual vive no endereço
 // (?passo=3, contado de 1; ?passo=exercicio abre o passo do exercício) para a seta do header voltar um passo, e o
-// último passo lido fica no aparelho (localStorage, por módulo), sem API, para a pessoa voltar de onde parou.
+// último passo lido fica no aparelho (localStorage, por módulo) e na conta (rascunho), para a pessoa voltar de
+// onde parou também em outro aparelho.
 // "Passos" abre a lista para pular (?lista=1).
 
 const TEXTOS = {
@@ -236,10 +238,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
-  // Aba de "semana concluída": abre só ao tocar em "Concluir semana", nunca ao reabrir uma semana já concluída.
+  // Aba de "semana concluída": só com os 4 passos da semana feitos. Abre ao concluir e de novo ao reler.
   const [abaConcluida, setAbaConcluida] = useState(false);
-  // Conta de teste: a aba também abre, uma vez, ao chegar ao último passo de uma semana já concluída.
-  const abaDoTestadorMostrada = useRef(false);
+  // Ao reler uma semana completa, a aba abre uma vez por visita, ao chegar ao último passo.
+  const abaDaReleituraMostrada = useRef(false);
   // Carrosséis abertos pelos links "médico" e "psicólogo" do texto, no formato "passo:especialidade".
   const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
   // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
@@ -249,6 +251,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const titulo = useRef<HTMLHeadingElement>(null);
   const jaMostrou = useRef(false);
   const rota = `/api/prumo/programa/modulo/${numero}`;
+  const rascunho = useRascunho<{ id: string | null }>(`modulo-${numero}`, 365 * UM_DIA);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -274,8 +277,11 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       }
       if (!resposta.ok) return;
       const lidos = (await resposta.json()) as Dados;
+      const naConta = (await rascunho.ler())?.dados.id;
       if (!ativo) return;
-      setPassoGuardado(lerPassoGuardado(numero));
+      const parou = naConta ?? lerPassoGuardado(numero);
+      rascunho.guardar({ id: parou });
+      setPassoGuardado(parou);
       setMeta(lidos.meta);
       setFeitos(lidos.feitos);
       setConcluidoEm(lidos.concluidos[numero] ?? null);
@@ -306,11 +312,12 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setMaisLonge((atual) => Math.max(atual, indice));
   }, [indice]);
 
-  // Conta de teste, semana já concluída ao abrir: a aba aparece uma vez ao chegar ao último passo.
+  // Semana já completa ao abrir (releitura): a aba aparece ao chegar ao último passo.
   useEffect(() => {
-    if (!dados?.testador || !dados.concluidos[numero] || daLista || !passos.length || indice !== passos.length - 1) return;
-    if (abaDoTestadorMostrada.current) return;
-    abaDoTestadorMostrada.current = true;
+    if (!dados || daLista || !passos.length || indice !== passos.length - 1) return;
+    if (!semanaCompleta(passosFeitosDaSemana(numero, dados.concluidos, { [numero]: dados.passos }))) return;
+    if (abaDaReleituraMostrada.current) return;
+    abaDaReleituraMostrada.current = true;
     setAbaConcluida(true);
   }, [dados, numero, daLista, passos.length, indice]);
 
@@ -369,6 +376,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     const posicaoAlvo = passos.indexOf(alvo);
     if (posicaoAlvo > alcance) return;
     guardarPasso(numero, alvo.id);
+    rascunho.guardar({ id: alvo.id });
     setPassoGuardado(alvo.id);
     setMaisLonge((atual) => Math.max(atual, posicaoAlvo));
     // Saiu do passo do exercício para a frente: conta o passo 2 da semana.
@@ -414,8 +422,9 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setConcluidoEm(agora);
     trackPrumo("prumo_modulo_concluido", { modulo: numero });
     if (passos.some((item) => item.exercicio)) void gravarPasso(numero, 2, true);
-    // A aba de conclusão abre sempre. Se o próximo módulo já chegou, o botão dela leva direto a ele.
-    setAbaConcluida(true);
+    // A aba de conclusão só abre se os outros passos da semana já estiverem feitos.
+    const feitosAgora = [...(dados?.passos ?? []), ...(passos.some((item) => item.exercicio) ? [2] : [])];
+    if (semanaCompleta(passosFeitosDaSemana(numero, { [numero]: agora }, { [numero]: feitosAgora }))) setAbaConcluida(true);
   }
 
   // Aba de conclusão: o aviso do próximo módulo e para onde o botão leva.

@@ -15,6 +15,25 @@ export function lerRespostasPrumo(): Respostas {
   }
 }
 
+// Em que pergunta a pessoa está (só o número), para atualizar ou voltar depois não recomeçar.
+const CHAVE_PERGUNTA = "margem-prumo-pergunta";
+
+export function lerPerguntaPrumo() {
+  try {
+    const numero = Number(window.localStorage.getItem(CHAVE_PERGUNTA));
+    return Number.isInteger(numero) && numero > 0 ? numero : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function guardarPerguntaPrumo(indice: number) {
+  try {
+    if (indice > 0) window.localStorage.setItem(CHAVE_PERGUNTA, String(indice));
+    else window.localStorage.removeItem(CHAVE_PERGUNTA);
+  } catch {}
+}
+
 export function salvarRespostasPrumo(respostas: Respostas) {
   try {
     window.localStorage.setItem(CHAVE_RESPOSTAS_PRUMO, JSON.stringify(respostas));
@@ -38,6 +57,7 @@ export function apagarRespostasPrumo() {
   estatisticaNaMemoria = null;
   try {
     window.localStorage.removeItem(CHAVE_RESPOSTAS_PRUMO);
+    window.localStorage.removeItem(CHAVE_PERGUNTA);
     window.localStorage.removeItem(CHAVE_ESTATISTICA_PRUMO);
   } catch {}
 }

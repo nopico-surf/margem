@@ -9,7 +9,7 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { limparDependentes, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
-import { enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { guardarPerguntaPrumo, enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo, lerPerguntaPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -24,7 +24,7 @@ export function DiagnosticoPrumo() {
   const router = useRouter();
   const [respostas, setRespostas] = useState<Respostas>({});
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
-  const { etapa: indice, irPara, voltar, podeVoltar } = useEtapaNaUrl(0, () => null);
+  const { etapa: indice, irPara, trocar, voltar, podeVoltar, retomar } = useEtapaNaUrl(0, () => null, true);
   const iniciou = useRef(false);
   const secao = useRef<HTMLElement>(null);
   const primeiraPergunta = useRef(true);
@@ -49,8 +49,18 @@ export function DiagnosticoPrumo() {
   useEffect(() => {
     if (recarregarSemGtm()) return;
     guardarCliqueDoAnuncio();
-    setRespostas(lerRespostasPrumo());
+    const salvas = lerRespostasPrumo();
+    setRespostas(salvas);
+    const parou = Math.min(lerPerguntaPrumo(), perguntasVisiveis(salvas).length - 1);
+    if (parou > 0) retomar(Array.from({ length: parou + 1 }, (_, numero) => numero));
   }, []);
+
+  // O primeiro render é sempre a pergunta 1: só grava depois que a pessoa sai dela.
+  const andou = useRef(false);
+  useEffect(() => {
+    if (indice > 0) andou.current = true;
+    if (andou.current) guardarPerguntaPrumo(indice);
+  }, [indice]);
 
   // Só as perguntas que valem pra estas respostas: as de abstinência e de passar mal só entram com
   // alguma substância marcada (apostas sozinha não conta).
@@ -73,6 +83,7 @@ export function DiagnosticoPrumo() {
       return;
     }
     trackPrumo("prumo_diagnostico_concluido");
+    guardarPerguntaPrumo(0);
     enviarEstatisticaPrumo(atuais);
     // Vindo do programa (?volta=programa, depois do aceite em /prumo/programa/comecar): as respostas vão para o
     // perfil, já cobertas pelo aceite, e o fim volta para o painel em vez do contato (fila P3, T03).
@@ -105,7 +116,7 @@ export function DiagnosticoPrumo() {
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : voltarPrumo(router.push, HREF_LP_PRUMO))}
+        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarPrumo(router.push, HREF_LP_PRUMO))}
         rotuloVoltar="Voltar para a pergunta anterior"
         atual={indice + 1}
         total={total}

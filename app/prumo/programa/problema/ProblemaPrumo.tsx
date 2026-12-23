@@ -1,6 +1,7 @@
 "use client";
 
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { useRascunho } from "@/lib/prumo/rascunho";
 import { voltarPrumo } from "@/lib/prumo/voltar";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -61,6 +62,19 @@ function rotuloQuando(iso: string | null) {
   return new Date(iso).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 
+type Rascunho = {
+  tela: number;
+  problema: string;
+  ideias: string[];
+  novaIdeia: string;
+  riscadas: string[];
+  escolhida: string;
+  risco: string;
+  planoB: string;
+  data: string | null;
+  hora: number | null;
+};
+
 export function ProblemaPrumo() {
   const pensamento = useSearchParams().get("etapa") === "pensamento";
   return pensamento ? <Pensamento /> : <Passos />;
@@ -69,7 +83,8 @@ export function ProblemaPrumo() {
 function Passos() {
   const router = useRouter();
   const [lido, setLido] = useState(false);
-  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Tela>(0, () => null);
+  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar, retomar } = useEtapaNaUrl<Tela>(0, () => null, true);
+  const rascunho = useRascunho<Rascunho>("problema");
   const [problema, setProblema] = useState("");
   const [ideias, setIdeias] = useState<string[]>([]);
   const [novaIdeia, setNovaIdeia] = useState("");
@@ -89,11 +104,27 @@ function Passos() {
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/problema`, ROTA);
       if (!resposta || !ativo) return;
       const { problema: guardado } = (await resposta.json()) as { problema: Problema | null };
+      const emAndamento = (await rascunho.ler())?.dados;
       if (!ativo) return;
-      // Com um plano salvo, abre o plano; "Resolver outro problema" começa do zero.
-      if (guardado) {
-        setSalvo(guardado);
-        trocar("ver");
+      if (guardado) setSalvo(guardado);
+      if (emAndamento) {
+        const r = emAndamento;
+        setProblema(r.problema);
+        setIdeias(r.ideias);
+        setNovaIdeia(r.novaIdeia);
+        setRiscadas(r.riscadas);
+        setEscolhida(r.escolhida);
+        setRisco(r.risco);
+        setPlanoB(r.planoB);
+        // O dia é guardado como data: o índice de "Hoje, Amanhã..." muda de um dia para o outro.
+        const posicao = proximosDias().findIndex((item) => item.data.toISOString() === r.data);
+        setDia(posicao < 0 ? null : posicao);
+        setHora(r.hora);
+        const ate = posicao < 0 && r.tela > 7 ? 7 : r.tela;
+        retomar(Array.from({ length: ate + 1 }, (_, indice) => indice as Tela));
+      } else {
+        // Com um plano salvo, abre o plano; "Resolver outro problema" começa do zero.
+        trocar(guardado ? "ver" : 0);
       }
       setLido(true);
     })();
@@ -102,6 +133,13 @@ function Passos() {
     };
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);
+
+  useEffect(() => {
+    if (!lido) return;
+    if (typeof tela !== "number") return rascunho.apagar();
+    const data = dia === null ? null : proximosDias()[dia].data.toISOString();
+    rascunho.guardar({ tela, problema, ideias, novaIdeia, riscadas, escolhida, risco, planoB, data, hora });
+  }, [lido, tela, problema, ideias, novaIdeia, riscadas, escolhida, risco, planoB, dia, hora]);
 
   if (!lido) return <EsqueletoFamilia />;
 

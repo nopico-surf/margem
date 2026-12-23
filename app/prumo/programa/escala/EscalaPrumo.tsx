@@ -42,6 +42,7 @@ import {
   type OrigemEscala,
 } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { useRascunho } from "@/lib/prumo/rascunho";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { TEXTOS_ESCALA_PRUMO as TEXTOS_ESCALA, TEXTOS_META_PRUMO as TEXTOS_META } from "@/lib/prumo/escala";
@@ -68,6 +69,32 @@ const ID_CAMPO_ACAO = "prumo-meta-acao";
 // Etapas da meta, sempre visíveis desde o começo (docs/prumo/prototipo-perguntas.html, família FORMULÁRIO).
 const TOTAL_PASSOS_META = 4;
 
+type Rascunho = {
+  etapa: Etapa;
+  notas: Notas;
+  anterior: Notas | null;
+  area: AreaId | null;
+  texto: string;
+  dias: Dia[];
+  momento: Momento | null;
+  confianca: number | null;
+  manterConfianca: boolean;
+  obstaculo: string;
+  seAcontecer: string;
+  editando: boolean;
+  conferidos: boolean[];
+  conferiu: boolean;
+  metaSalva: Meta | null;
+};
+
+// As etapas até a guardada, para o voltar continuar levando à anterior.
+function caminhoAte(etapa: Etapa): Etapa[] {
+  const ate = (total: number) => Array.from({ length: total }, (_, indice) => indice);
+  if (etapa.tela === "area") return [{ tela: "intro" }, ...ate(etapa.indice + 1).map((indice) => ({ tela: "area" as const, indice }))];
+  if (etapa.tela === "meta") return [{ tela: "resultado" }, ...ate(etapa.passo + 1).map((passo) => ({ tela: "meta" as const, passo }))];
+  return [etapa];
+}
+
 function codificarEtapa(etapa: Etapa) {
   if (etapa.tela === "intro") return null;
   if (etapa.tela === "meta") return `meta-${etapa.passo + 1}`;
@@ -87,7 +114,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [origem, setOrigem] = useState<OrigemEscala>("modulo1");
   // Cada tela tem endereço próprio (?tela=area-3, ?tela=resultado...). Salvar a escala ou a meta desfaz
   // as etapas no histórico: voltar não reabre o que já foi salvo.
-  const { etapa, irPara, trocar, concluir, voltar, podeVoltar } = useEtapaNaUrl<Etapa>({ tela: "intro" }, codificarEtapa);
+  const { etapa, irPara, trocar, concluir, voltar, podeVoltar, retomar } = useEtapaNaUrl<Etapa>({ tela: "intro" }, codificarEtapa, true);
+  const rascunho = useRascunho<Rascunho>("escala");
   const [notas, setNotas] = useState<Notas>({});
   // Escala anterior, pro "módulo 1 → agora" do módulo 7.
   const [anterior, setAnterior] = useState<Notas | null>(null);
@@ -121,6 +149,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (!resposta) return;
       const { escalas } = (await resposta.json()) as { escalas: Escala[] };
       const meta = await chamarApi(ROTA_META).then(async (r) => (r?.ok ? ((await r.json()) as { meta: Meta | null }).meta : null));
+      const guardado = (await rascunho.ler())?.dados;
       if (!ativo) return;
       const ultima = escalas[0]?.notas ?? null;
       setOrigem(origemDaUrl);
@@ -128,6 +157,25 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (origemDaUrl === "modulo7") setAnterior(etapaDaUrl ? (escalas[1]?.notas ?? null) : ultima);
       setMetaAtiva(meta);
       const sugerida = ultima ? areaSugerida(ultima) : null;
+      if (guardado) {
+        setNotas(guardado.notas);
+        setAnterior(guardado.anterior);
+        setArea(guardado.area);
+        setTexto(guardado.texto);
+        setDias(guardado.dias);
+        setMomento(guardado.momento);
+        setConfianca(guardado.confianca);
+        setManterConfianca(guardado.manterConfianca);
+        setObstaculo(guardado.obstaculo);
+        setSeAcontecer(guardado.seAcontecer);
+        setEditando(guardado.editando);
+        setConferidos(guardado.conferidos);
+        setConferiu(guardado.conferiu);
+        setMetaSalva(guardado.metaSalva);
+        retomar(caminhoAte(guardado.etapa));
+        return setAberta(true);
+      }
+      trocar({ tela: "intro" });
       if (etapaDaUrl === "criar" && ultima && sugerida) {
         setNotas(ultima);
         // Meta ativa na mesma área: abre preenchida, é edição.
@@ -163,6 +211,14 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     setObstaculo(partes.atrapalha);
     setSeAcontecer(partes.faz);
   }
+
+  useEffect(() => {
+    if (!aberta) return;
+    const dados: Rascunho = { etapa, notas, anterior, area, texto, dias, momento, confianca, manterConfianca, obstaculo, seAcontecer, editando, conferidos, conferiu, metaSalva };
+    // Resultado e meta salva já estão na conta: só voltam ao atualizar a página, senão não daria para refazer.
+    if (etapa.tela === "resultado" || etapa.tela === "salva") rascunho.encerrar(dados);
+    else rascunho.guardar(dados);
+  });
 
   if (!aberta) return <EsqueletoFamilia />;
 

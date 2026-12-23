@@ -1,6 +1,7 @@
 "use client";
 
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { UM_DIA, useRascunho } from "@/lib/prumo/rascunho";
 import { voltarPrumo } from "@/lib/prumo/voltar";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,6 +11,7 @@ import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/compone
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { dataLocal } from "@/lib/familia/escala";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -59,6 +61,32 @@ type Lido = {
   anterior: { acima: boolean; passouMal: boolean } | null;
 };
 
+// O que fica no rascunho. `lido` vai junto na devolutiva: relido depois de salvar, o "anterior" seria o
+// próprio check-in.
+type Rascunho = {
+  passo: Passo;
+  conferencia: "certo" | "mais" | "menos" | null;
+  diasUso: number | null;
+  vontade: Vontade | null;
+  confianca: Confianca | null;
+  phq: Array<number | null>;
+  seguranca: Seguranca | null;
+  corpo: CorpoReagiu | null;
+  passouMal: PassouMal | null;
+  lido?: Lido;
+};
+
+const ordemDosPassos = (lido: Lido): Passo[] => [
+  "dias",
+  "vontade",
+  "confianca",
+  "phq",
+  "seguranca",
+  ...(lido.passos.perguntaCorpo ? (["corpo"] as const) : []),
+  ...(lido.passos.perguntaPassouMal ? (["passou_mal"] as const) : []),
+  "devolutiva",
+];
+
 const PULAVEIS: Passo[] = ["dias", "vontade", "confianca", "phq"];
 const ZERO_A_SETE = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -66,7 +94,8 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const router = useRouter();
   const [lido, setLido] = useState<Lido | null>(null);
   // A etapa vive no histórico: setinha, gesto do celular e voltar do navegador levam à pergunta anterior.
-  const { etapa: passo, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Passo>("dias", () => null);
+  const { etapa: passo, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar, retomar } = useEtapaNaUrl<Passo>("dias", () => null, true);
+  const rascunho = useRascunho<Rascunho>("checkin", UM_DIA);
   const [conferencia, setConferencia] = useState<"certo" | "mais" | "menos" | null>(null);
   const [diasUso, setDiasUso] = useState<number | null>(null);
   const [vontade, setVontade] = useState<Vontade | null>(null);
@@ -79,6 +108,8 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const [falhou, setFalhou] = useState(false);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
+  // Número da semana que o check-in completou: abre a aba de conclusão sobre a devolutiva.
+  const [semanaConcluida, setSemanaConcluida] = useState<number | null>(null);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -87,7 +118,26 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
       const resposta = await abrirFerramenta(router, "/prumo/programa/checkin", `${ROTA}?hoje=${dataLocal()}${semanaDaUrl() ? `&semana=${semanaDaUrl()}` : ""}`);
       if (!resposta) return;
       const dados = (await resposta.json()) as Lido;
-      if (ativo) setLido(dados);
+      const guardado = await rascunho.ler();
+      if (!ativo) return;
+      if (!guardado) {
+        trocar("dias");
+        return setLido(dados);
+      }
+      const r = guardado.dados;
+      setConferencia(r.conferencia);
+      setDiasUso(r.diasUso);
+      setVontade(r.vontade);
+      setConfianca(r.confianca);
+      setPhq(r.phq);
+      setSeguranca(r.seguranca);
+      setCorpo(r.corpo);
+      setPassouMal(r.passouMal);
+      const usado = guardado.fim && r.lido ? r.lido : dados;
+      const ordemLida = ordemDosPassos(usado);
+      const posicao = ordemLida.indexOf(r.passo);
+      retomar(guardado.fim ? ["devolutiva"] : ordemLida.slice(0, Math.max(posicao, 0) + 1));
+      setLido(usado);
     })();
     return () => {
       ativo = false;
@@ -95,12 +145,16 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);
 
+  useEffect(() => {
+    if (!lido) return;
+    const dados: Rascunho = { passo, conferencia, diasUso, vontade, confianca, phq, seguranca, corpo, passouMal };
+    if (passo === "devolutiva") rascunho.encerrar({ ...dados, lido });
+    else rascunho.guardar(dados);
+  });
+
   if (!lido) return <EsqueletoFamilia />;
 
-  const ordem: Passo[] = ["dias", "vontade", "confianca", "phq", "seguranca"];
-  if (lido.passos.perguntaCorpo) ordem.push("corpo");
-  if (lido.passos.perguntaPassouMal) ordem.push("passou_mal");
-  ordem.push("devolutiva");
+  const ordem = ordemDosPassos(lido);
   const indice = ordem.indexOf(passo);
   const ultimaPergunta = ordem[ordem.length - 2];
 
@@ -124,6 +178,20 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     seguir();
   }
 
+  function devolutiva() {
+    return devolutivaDoCheckinPrumo({
+      seguranca: seguranca!,
+      corpoReagiu: corpo,
+      passouMal,
+      passouMalAntes: lido!.anterior?.passouMal === true,
+      phq: phq.every((valor) => valor !== null) ? (phq as number[]) : null,
+      acima: acimaDoCombinado(diasUso, lido!.combinado),
+      acimaAntes: lido!.anterior?.acima === true,
+      vontade,
+      confianca,
+    });
+  }
+
   async function enviar() {
     // Segundo toque enquanto grava não envia de novo.
     if (!seguranca || salvando) return;
@@ -145,7 +213,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
       return;
     }
     trackPrumo("prumo_checkin_concluido");
-    void marcarPassoDaSemanaNaUrl(4);
+    // Com alerta de segurança na devolutiva, não comemora por cima do pedido de ajuda.
+    const alerta = devolutiva().some((frase) => ["autolesao", "corpo", "passou_mal", "phq"].includes(frase.sinal));
+    void marcarPassoDaSemanaNaUrl(4).then((semana) => {
+      if (!alerta) setSemanaConcluida(semana);
+    });
     concluir("devolutiva");
   }
 
@@ -172,17 +244,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
 
   // ===== Devolutiva =====
   if (passo === "devolutiva" && seguranca) {
-    const frases = devolutivaDoCheckinPrumo({
-      seguranca,
-      corpoReagiu: corpo,
-      passouMal,
-      passouMalAntes: lido.anterior?.passouMal === true,
-      phq: phq.every((valor) => valor !== null) ? (phq as number[]) : null,
-      acima: acimaDoCombinado(diasUso, lido.combinado),
-      acimaAntes: lido.anterior?.acima === true,
-      vontade,
-      confianca,
-    });
+    const frases = devolutiva();
     return (
       <section className="familia-pergunta">
         {topo}
@@ -227,6 +289,15 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
         <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
           {T.voltarAoPainel}
         </Button>
+        <PainelInferior
+          variante="concluido"
+          visivel={semanaConcluida !== null}
+          titulo={`Semana ${semanaConcluida} concluída com sucesso`}
+          apoio="Você deu mais um passo. Isso conta."
+          rotuloIr="Ir para o início do programa"
+          hrefIr={HREF_PAINEL_PRUMO}
+          onFechar={() => setSemanaConcluida(null)}
+        />
       </section>
     );
   }
