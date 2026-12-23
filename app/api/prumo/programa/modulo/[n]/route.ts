@@ -92,7 +92,7 @@ export async function GET(request: Request, contexto: Contexto) {
       meta: metaDoPrograma(perfil.meta, respostas),
       alertas,
       concluidos,
-      // Passos feitos desta semana: com os 4, a aba de semana concluída abre (e reabre ao reler).
+      // Passos feitos desta semana: com os 4, a aba de semana concluída abre ao concluir.
       passos,
       feitos: Object.fromEntries((exercicios.data ?? []).map((linha) => [linha.item, linha.feito_em])),
       combinado: combinado?.data

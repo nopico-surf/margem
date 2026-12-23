@@ -238,12 +238,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
-  // Aba de conclusão: abre ao concluir a leitura ou o exercício. Com os 4 passos feitos é a da semana, que abre de
-  // novo ao reler. O tipo fica guardado enquanto a aba desce.
+  // Aba de conclusão: abre ao concluir a leitura ou o exercício. Com os 4 passos feitos é a da semana. Reler não
+  // reabre. O tipo fica guardado enquanto a aba desce.
   const [tipoDaAba, setTipoDaAba] = useState<"modulo" | "exercicio" | "semana">("semana");
   const [abaConcluida, setAbaConcluida] = useState(false);
-  // Ao reler uma semana completa, a aba abre uma vez por visita, ao chegar ao último passo.
-  const abaDaReleituraMostrada = useRef(false);
   // Carrosséis abertos pelos links "médico" e "psicólogo" do texto, no formato "passo:especialidade".
   const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
   // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
@@ -313,16 +311,6 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   useEffect(() => {
     setMaisLonge((atual) => Math.max(atual, indice));
   }, [indice]);
-
-  // Semana já completa ao abrir (releitura): a aba aparece ao chegar ao último passo.
-  useEffect(() => {
-    if (!dados || daLista || !passos.length || indice !== passos.length - 1) return;
-    if (!semanaCompleta(passosFeitosDaSemana(numero, dados.concluidos, { [numero]: dados.passos }))) return;
-    if (abaDaReleituraMostrada.current) return;
-    abaDaReleituraMostrada.current = true;
-    setTipoDaAba("semana");
-    setAbaConcluida(true);
-  }, [dados, numero, daLista, passos.length, indice]);
 
   // Põe o passo de verdade no endereço (quando veio sem, com "exercicio" ou fora da faixa), para a seta do header
   // saber voltar um passo.
@@ -394,7 +382,6 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   }
 
   function abrirAba(tipo: "modulo" | "exercicio" | "semana") {
-    if (tipo === "semana") abaDaReleituraMostrada.current = true;
     setTipoDaAba(tipo);
     setAbaConcluida(true);
   }
