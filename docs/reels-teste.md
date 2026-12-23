@@ -147,7 +147,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 13h: Maconha faz rir, `maconha-a2.mp4`, figurinha "Por que dá risada sem motivo?" (último teste foi borda, em 20/12; a figurinha de 17/12 tinha outra pergunta), motivo: 2.213 alcance, 27 salvamentos, 26 compartilhamentos (2/12). Legenda do post 1934449.
 - 14h: Prensado não é flor prensada (Substância 3D), `substancia-3d-v1a.mp4`, borda `#1fb87c` / `#ffffff` (último teste foi figurinha, em 20/12), motivo: 8.548 alcance, 54 salvamentos, 194 compartilhamentos (17/12 18h). Legenda do post 1934450.
 - Variantes em `margem-reels/out/teste/2026-12-23/`.
-- Posts Flux (criados em 22/12 às ~15h20), RASCUNHO, aguardando conversão em Reel de Teste (Claude in Chrome não conectado): 12h post 1965423 (grupo 935649, mídia 4311765); 13h post 1965424 (grupo 935650, mídia 4311768); 14h post 1965425 (grupo 935651, mídia 4311769). Nenhum agendado. Para concluir: abrir flux.reportei.com/post/<grupo>/edit, desligar "Compartilhar no feed", ligar "Publicar como Reel de Teste", e agendar 12h, 13h e 14h de 23/12 (agendar zera as opções: converter depois de agendar e conferir).
+- Posts Flux, AGENDADOS (22/12 à noite), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar: 12h post 1965423 (grupo 935649, mídia 4311765); 13h post 1965424 (grupo 935650, mídia 4311768); 14h post 1965425 (grupo 935651, mídia 4311769). Nenhum rascunho pendente. O botão Agendar da tela travou nos das 13h e 14h (sem erro); agendei pela API (flux_update_post com schedule_at). Agendar zerou o Reel de Teste do das 13h: religado e salvo depois.
 - Resultado (7 dias): a preencher em 30/12
 
 <!-- modelo
