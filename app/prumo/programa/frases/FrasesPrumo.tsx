@@ -10,7 +10,7 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { FRASES_PRONTAS_PRUMO, MAXIMO_FRASE_PRUMO, TEXTOS_FRASES_PRUMO as T, type FraseSalvaPrumo } from "@/lib/prumo/frases";
-import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Frases para dizer não (fila docs/prumo/P2-P4-fila.md, P3-T12, item 4), no modelo de FrasesCliente do Fôlego,
@@ -27,6 +27,7 @@ export function FrasesPrumo() {
   const [salvas, setSalvas] = useState<FraseSalvaPrumo[] | null>(null);
   const [propria, setPropria] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   const [escolhidas, setEscolhidas] = useState<string[]>([]);
   const [copiada, setCopiada] = useState<string | null>(null);
   const [voltarPara, setVoltarPara] = useState(HREF_PAINEL_PRUMO);
@@ -51,6 +52,7 @@ export function FrasesPrumo() {
 
   async function guardar() {
     setSalvando(true);
+    setNaoSalvou(false);
     const itens: Array<{ id: string } | { texto: string }> = [...escolhidas.map((id) => ({ id })), ...(propria.trim() ? [{ texto: propria }] : [])];
     let falhou = false;
     for (const frase of itens) {
@@ -63,6 +65,7 @@ export function FrasesPrumo() {
       setEscolhidas([]);
       setPropria("");
     }
+    setNaoSalvou(falhou);
     setSalvando(false);
   }
 
@@ -108,6 +111,11 @@ export function FrasesPrumo() {
         <InputText id="frase-propria" rotulo={T.campo} value={propria} maxLength={MAXIMO_FRASE_PRUMO} autoComplete="off" onChange={setPropria} />
       </div>
 
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+        </p>
+      )}
       <Button tamanho="medium" larguraTotal disabled={escolhidas.length === 0 && !propria.trim()} carregando={salvando} onClick={() => void guardar()}>
         {T.guardar}
         {escolhidas.length + (propria.trim() ? 1 : 0) > 0 ? ` (${escolhidas.length + (propria.trim() ? 1 : 0)})` : ""}

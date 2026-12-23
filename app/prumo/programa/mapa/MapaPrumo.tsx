@@ -12,6 +12,7 @@ import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { focarCampo } from "@/lib/familia/campo";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarPrumo } from "@/lib/prumo/voltar";
@@ -129,6 +130,7 @@ export function MapaPrumo() {
   const [dados, setDados] = useState<Dados | null>(null);
   const [ultima, setUltima] = useState<UltimaVez>(ULTIMA_VEZ_VAZIA);
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   // O plano em preenchimento.
   const [gatilho, setGatilho] = useState<Gatilho | null>(null);
   const [jeito, setJeito] = useState<Jeito | null>(null);
@@ -188,9 +190,10 @@ export function MapaPrumo() {
 
   async function verMapa() {
     setSalvando(true);
+    setNaoSalvou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ acao: "ultima_vez", respostas: ultima }) }).catch(() => null);
     setSalvando(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     const { mapa: novo } = (await resposta.json()) as { mapa: Mapa };
     setDados((atual) => (atual ? { ...atual, mapa: novo } : atual));
     concluir({ tela: "mapa" });
@@ -275,6 +278,11 @@ export function MapaPrumo() {
             </div>
           );
         })}
+        {naoSalvou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void verMapa()}>
           {T.verMapa}
         </Button>
@@ -340,9 +348,10 @@ export function MapaPrumo() {
     // O alerta aparece mesmo se o salvar falhar, e o plano é salvo mesmo com ele.
     setRisco(temTermoDeRisco(plano.plano));
     setSalvando(true);
+    setNaoSalvou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ acao: "plano", plano }) }).catch(() => null);
     setSalvando(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     levarAoPlanoDaVontade(plano);
     setSalvo(true);
   }
@@ -459,6 +468,11 @@ export function MapaPrumo() {
       {ultimoDoPlano && salvo && (
         <p className="text-large" role="status">
           {T.salvo}
+        </p>
+      )}
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
         </p>
       )}
       {ultimoDoPlano ? (

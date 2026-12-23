@@ -280,7 +280,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         {etapa === "tipo" && (
           <>
             <h1 className="header-large">{T.titulo}</h1>
-            <p className="text-large">{avisoAntes && !liberados.length ? T.descricaoAntesDoAviso : liberados.length === 1 && liberados[0] === "medico" && !avisoAntes ? T.descricaoSoMedico : T.descricao}</p>
+            <p className="text-large">{avisoAntes && !liberados.length ? T.descricaoAntesDoAviso : T.descricao}</p>
 
             {avisoAntes && (
               <div className="familia-cartao familia-cartao-alerta">

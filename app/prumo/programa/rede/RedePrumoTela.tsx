@@ -16,7 +16,7 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import type { Familia } from "@/lib/prumo/diagnostico";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
-import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { gruposDaRede, nomeDoGrupo, TEXTOS_REDE_PRUMO as T, type GrupoPrumoId, type RedePrumo } from "@/lib/prumo/rede";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -50,6 +50,7 @@ export function RedePrumoTela() {
   const [mandarOutra, setMandarOutra] = useState(false);
   const [ver, setVer] = useState(false);
   const [salvando, setSalvando] = useState<string | null>(null);
+  const [naoSalvou, setNaoSalvou] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -83,14 +84,24 @@ export function RedePrumoTela() {
 
   async function contar(passo: { tipo: "mensagem"; mensagem: number | null } | { tipo: "grupo"; grupo: GrupoPrumoId }) {
     setSalvando(passo.tipo === "grupo" ? passo.grupo : "mensagem");
+    setNaoSalvou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ ...passo, nomes: nomes.slice(0, MAXIMO_NOMES) }) }).catch(() => null);
     setSalvando(null);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
     if (passo.tipo === "mensagem") {
       setMandarOutra(false);
       setCopiada(false);
     }
+  }
+
+  async function guardarNomes() {
+    const digitados = nomes.map((nome) => nome.trim()).filter(Boolean);
+    if (digitados.join("\n") === (rede?.nomes ?? []).filter(Boolean).join("\n")) return;
+    setNaoSalvou(false);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ tipo: "nomes", nomes: nomes.slice(0, MAXIMO_NOMES) }) }).catch(() => null);
+    if (!resposta?.ok) return setNaoSalvou(true);
+    setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
   }
 
   function copiar() {
@@ -185,9 +196,16 @@ export function RedePrumoTela() {
           value={nome}
           maxLength={MAXIMO_NOME}
           autoComplete="off"
+          onBlur={() => void guardarNomes()}
           onChange={(valor) => setNomes((atuais) => atuais.map((atual, posicao) => (posicao === indice ? valor : atual)))}
         />
       ))}
+
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+        </p>
+      )}
 
       <h3 className="header-small">{T.mensagensTitulo}</h3>
       <div className="familia-cartao">

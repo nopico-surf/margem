@@ -70,6 +70,7 @@ export function aplicarRedePrumo(atual: RedePrumo, entrada: unknown, agora: stri
   if (!entrada || typeof entrada !== "object") return null;
   const bruto = entrada as Record<string, unknown>;
   const nomes = sanitizarNomes(bruto.nomes);
+  if (bruto.tipo === "nomes") return { ...atual, nomes };
   if (bruto.tipo === "mensagem") {
     const mensagem = typeof bruto.mensagem === "number" && Number.isInteger(bruto.mensagem) && bruto.mensagem >= 0 && bruto.mensagem < 4 ? bruto.mensagem : null;
     return { ...atual, nomes, mensagens: [...atual.mensagens, { mensagem, quando: agora }] };

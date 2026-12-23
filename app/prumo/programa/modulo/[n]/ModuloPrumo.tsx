@@ -238,6 +238,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   // Aba de conclusão: abre ao concluir a leitura ou o exercício. Com os 4 passos feitos é a da semana. Reler não
   // reabre. O tipo fica guardado enquanto a aba desce.
   const [tipoDaAba, setTipoDaAba] = useState<"modulo" | "exercicio" | "semana">("semana");
@@ -393,15 +394,24 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     if (id !== "meta") return setEscolhas((atuais) => ({ ...atuais, [id]: valor }));
     const anterior = meta;
     setMeta(valor);
-    const resposta = await chamarApi("/api/prumo/programa/meta", { method: "POST", body: JSON.stringify({ meta: valor }) });
+    setNaoSalvou(false);
+    const resposta = await chamarApi("/api/prumo/programa/meta", { method: "POST", body: JSON.stringify({ meta: valor }) }).catch(() => null);
     // Não gravou: volta ao que está no perfil, para a tela não mostrar uma meta que não vale.
-    if (!resposta?.ok) setMeta(anterior);
+    if (!resposta?.ok) {
+      setMeta(anterior);
+      setNaoSalvou(true);
+    }
   }
 
   async function marcar(item: string) {
     if (feitos[item]) return;
     setFeitos((atual) => ({ ...atual, [item]: new Date().toISOString() }));
-    await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "marcar", item }) });
+    setNaoSalvou(false);
+    const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "marcar", item }) }).catch(() => null);
+    if (!resposta?.ok) {
+      setFeitos((atual) => Object.fromEntries(Object.entries(atual).filter(([chave]) => chave !== item)));
+      setNaoSalvou(true);
+    }
   }
 
   // O próximo módulo chega 7 dias depois do 1, e a semana dele já pode ter chegado quando este é concluído.
@@ -416,9 +426,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
 
   async function concluir() {
     setConcluindo(true);
-    const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "concluir" }) });
+    setNaoSalvou(false);
+    const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "concluir" }) }).catch(() => null);
     setConcluindo(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     const agora = new Date().toISOString();
     setConcluidoEm(agora);
     trackPrumo("prumo_modulo_concluido", { modulo: numero });
@@ -574,6 +585,14 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
               {T.concluidoEm(diaMes(concluidoEm))}
             </span>
           )}
+        </div>
+      )}
+
+      {naoSalvou && (
+        <div className="prumo-leitura-corpo">
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
         </div>
       )}
 

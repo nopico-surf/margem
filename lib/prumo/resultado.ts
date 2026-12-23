@@ -92,6 +92,13 @@ function avisoAbstinencia(r: Respostas): "alcool_remedios" | "outras" | null {
   return null;
 }
 
+// Quem pode passar mal ao parar escolhe entre falar com um médico e diminuir; o passo não sugere dias sem usar.
+function blocoDoPasso(r: Respostas) {
+  const objetivo = (r.objetivo ?? "entender").toUpperCase();
+  const cuidado = avisoAbstinencia(r) === "alcool_remedios" || familiasDe(r).includes("opioide");
+  return cuidado && (objetivo === "USAR_MENOS" || objetivo === "DAR_UM_TEMPO") ? "PASSO_COM_CUIDADO" : `PASSO_${objetivo}`;
+}
+
 function avisoPassouMal(r: Respostas): boolean {
   return usaSubstancia(r) && (r.passou_mal === "uma_vez" || r.passou_mal === "mais_vezes");
 }
@@ -282,6 +289,6 @@ export function montarResultadoPrumo(respostas: Respostas, blocos: Blocos): Resu
       principal === "apostas"
         ? { titulo: texto(blocos, "RD_TITULO_APOSTAS"), intro: texto(blocos, "RD_INTRO_APOSTAS"), itens: itens(blocos, "RD_APOSTAS") }
         : { titulo: texto(blocos, "RD_TITULO_USO"), intro: texto(blocos, "RD_INTRO_USO"), itens: itens(blocos, RD_POR_SUBSTANCIA[principal]) },
-    umPasso: texto(blocos, `PASSO_${(respostas.objetivo ?? "entender").toUpperCase()}`),
+    umPasso: texto(blocos, blocoDoPasso(respostas)),
   };
 }

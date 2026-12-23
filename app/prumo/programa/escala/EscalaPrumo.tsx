@@ -40,6 +40,7 @@ import {
 } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import {
@@ -134,6 +135,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [obstaculo, setObstaculo] = useState("");
   const [seAcontecer, setSeAcontecer] = useState("");
   const [salvandoMeta, setSalvandoMeta] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
+  const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   // Veio do "Editar" da conferência: o Continuar volta pra ela.
   const [editando, setEditando] = useState(false);
   // Conferência dos 3 itens antes de salvar (M1, 3.3). O ajuste só aparece depois que a pessoa mexe na conferência.
@@ -229,9 +232,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
 
   async function terminarEscala(finais: Notas) {
     setSalvandoEscala(true);
-    const resposta = await chamarApi(ROTA_ESCALA, { method: "POST", body: JSON.stringify({ origem, notas: finais }) });
+    setNaoSalvou(false);
+    const resposta = await chamarApi(ROTA_ESCALA, { method: "POST", body: JSON.stringify({ origem, notas: finais }) }).catch(() => null);
     setSalvandoEscala(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     concluir({ tela: "resultado" });
   }
 
@@ -241,6 +245,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   }
 
   function escolherArea(nova: AreaId) {
+    setNaoSalvou(false);
     if (metaAtiva && metaAtiva.area === nova && nova !== area) {
       // Área da meta que já existe: abre preenchida, é edição.
       preencherMeta(metaAtiva);
@@ -255,15 +260,16 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   async function salvarMeta() {
     if (!area || !texto.trim() || dias.length === 0) return;
     setSalvandoMeta(true);
+    setNaoSalvou(false);
     const resposta = await chamarApi(ROTA_META, {
       method: "POST",
       body: JSON.stringify({
         meta: { area, texto, dias, momento, confianca, obstaculo_plano: juntarObstaculo(obstaculo, seAcontecer) },
         hoje: dataLocal(),
       }),
-    });
+    }).catch(() => null);
     setSalvandoMeta(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     setMetaSalva(((await resposta.json()) as { meta: Meta | null }).meta);
     concluir({ tela: "salva" });
   }
@@ -312,6 +318,11 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           legendaMinimo={TEXTOS_ESCALA.legendaMin}
           legendaMaximo={TEXTOS_ESCALA.legendaMax}
         />
+        {naoSalvou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         <Button tamanho="medium" larguraTotal disabled={typeof nota !== "number"} carregando={salvandoEscala} onClick={() => avancarArea(indice, notas)}>
           Continuar
         </Button>
@@ -597,6 +608,11 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           </>
         )}
 
+        {naoSalvou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         {ultimo ? (
           <Button tamanho="medium" larguraTotal disabled={!podeSalvar} carregando={salvandoMeta} onClick={salvarMeta}>
             Salvar meu cuidado
@@ -622,15 +638,24 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           <span className="label-small-medium familia-texto-suave">Seu cuidado · {nomeDaArea(metaSalva.area)}</span>
           <h2 className="header-small">{metaSalva.texto}</h2>
           <DiasDaMeta
+            key={marcacoesPerdidas}
             dias={metaSalva.dias}
             diasFeitos={metaSalva.dias_feitos}
             semanaInicio={metaSalva.semana_inicio ?? segundaDaSemana(hoje)}
             hoje={hoje}
             onAlternar={async (data) => {
-              const resposta = await chamarApi(ROTA_META, { method: "PATCH", body: JSON.stringify({ data, hoje }) });
-              if (resposta?.ok) setMetaSalva(((await resposta.json()) as { meta: Meta }).meta);
+              setNaoSalvou(false);
+              const resposta = await chamarApi(ROTA_META, { method: "PATCH", body: JSON.stringify({ data, hoje }) }).catch(() => null);
+              if (resposta?.ok) return setMetaSalva(((await resposta.json()) as { meta: Meta }).meta);
+              setMarcacoesPerdidas((total) => total + 1);
+              setNaoSalvou(true);
             }}
           />
+          {naoSalvou && (
+            <p className="text-small-regular familia-erro" role="alert">
+              {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+            </p>
+          )}
         </div>
       )}
       <p className="text-large">{TEXTOS_META.ondeAchar}</p>

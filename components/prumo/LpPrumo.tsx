@@ -312,7 +312,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
         resposta:
-          "As suas respostas não ficam com o seu nome: o que você respondeu é guardado sem nada que identifique você. O seu contato fica separado disso e serve só para avisar das vagas. Quando o programa abrir, o acesso vai ser por login, e você vai poder apagar tudo o que guardar lá quando quiser.",
+          "As suas respostas não ficam com o seu nome: o que você respondeu é guardado sem nada que identifique você. O seu contato fica separado disso e serve só para avisar das vagas. No programa, o acesso é por login, e você pode apagar tudo o que guardar lá quando quiser.",
       },
       {
         pergunta: "Se eu contar que uso, alguém vai ser avisado?",

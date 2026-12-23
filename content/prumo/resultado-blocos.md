@@ -300,6 +300,9 @@ Escolha um cuidado da lista de menos risco, mais abaixo, e siga na próxima vez.
 [PASSO_USAR_MENOS]
 Escolha um combinado pequeno para esta semana, como um dia a mais sem usar ou um máximo por dia, e anote no celular. No fim da semana, veja como foi, sem se julgar.
 
+[PASSO_COM_CUIDADO]
+Você escolhe como começar: falar com um médico ou diminuir aos poucos, com um máximo por dia. Anote no celular e, no fim da semana, veja como foi, sem se julgar.
+
 [PASSO_DAR_UM_TEMPO]
 Escolha quantos dias quer testar sem usar, de 3 a 30, e marque no calendário. Se o corpo reage quando você fica sem, fale com um médico antes de começar.
 

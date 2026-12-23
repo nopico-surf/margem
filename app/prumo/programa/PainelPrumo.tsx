@@ -104,6 +104,9 @@ export function PainelPrumo({
   const [falhou, setFalhou] = useState(false);
   const [deVolta, setDeVolta] = useState(false);
   const [retornoMeta, setRetornoMeta] = useState(false);
+  // Qual marcação não gravou. A contagem remonta os dias, para o "Concluído em" não ficar na tela.
+  const [naoSalvou, setNaoSalvou] = useState<"meta" | "combinado" | null>(null);
+  const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
 
@@ -193,10 +196,16 @@ export function PainelPrumo({
 
   const meta = dados.metaSemana;
 
+  function marcacaoFalhou(qual: "meta" | "combinado") {
+    setMarcacoesPerdidas((total) => total + 1);
+    setNaoSalvou(qual);
+  }
+
   async function alternarDia(data: string) {
     const marcou = !meta?.dias_feitos.includes(data);
-    const resposta = await chamarApi("/api/prumo/programa/meta-semana", { method: "PATCH", body: JSON.stringify({ data, hoje }) });
-    if (!resposta?.ok) return;
+    setNaoSalvou(null);
+    const resposta = await chamarApi("/api/prumo/programa/meta-semana", { method: "PATCH", body: JSON.stringify({ data, hoje }) }).catch(() => null);
+    if (!resposta?.ok) return marcacaoFalhou("meta");
     const { meta: nova } = (await resposta.json()) as { meta: Dados["metaSemana"] };
     setDados((anterior) => (anterior ? { ...anterior, metaSemana: nova } : anterior));
     setRetornoMeta(marcou);
@@ -204,8 +213,9 @@ export function PainelPrumo({
 
   // "Cumpri" num dia do combinado (P3-T09). Não existe "falhei": dia sem marca fica neutro.
   async function alternarDiaDoCombinado(data: string) {
-    const resposta = await chamarApi("/api/prumo/programa/combinado", { method: "PATCH", body: JSON.stringify({ data, hoje }) });
-    if (!resposta?.ok) return;
+    setNaoSalvou(null);
+    const resposta = await chamarApi("/api/prumo/programa/combinado", { method: "PATCH", body: JSON.stringify({ data, hoje }) }).catch(() => null);
+    if (!resposta?.ok) return marcacaoFalhou("combinado");
     const { combinado: novo } = (await resposta.json()) as { combinado: { dias_feitos: string[] } };
     setDados((anterior) => (anterior?.combinado ? { ...anterior, combinado: { ...anterior.combinado, diasFeitos: novo.dias_feitos } } : anterior));
   }
@@ -316,13 +326,18 @@ export function PainelPrumo({
               ) : (
                 <>
                   {combinado.tipo === "limite" && combinado.limite && <p className="text-large">{combinado.limite}</p>}
-                  <DiasDaMeta
+                  <DiasDaMeta key={marcacoesPerdidas}
                     dias={combinado.dias}
                     diasFeitos={combinado.diasFeitos}
                     semanaInicio={combinado.semanaInicio}
                     hoje={hoje}
                     onAlternar={(data) => void alternarDiaDoCombinado(data)}
                   />
+                  {naoSalvou === "combinado" && (
+                    <p className="text-small-regular familia-erro" role="alert">
+                      {T.falhaAoSalvar}
+                    </p>
+                  )}
                 </>
               )}
               <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
@@ -339,13 +354,18 @@ export function PainelPrumo({
                 <h2 className="header-small">{T.metaTitulo}</h2>
                 <span className="label-small-medium familia-texto-suave">{nomeDaArea(meta.area)}</span>
                 <p className="text-large">{meta.texto}</p>
-                <DiasDaMeta
+                <DiasDaMeta key={marcacoesPerdidas}
                   dias={meta.dias}
                   diasFeitos={meta.dias_feitos}
                   semanaInicio={meta.semana_inicio ?? segundaDaSemana(hoje)}
                   hoje={hoje}
                   onAlternar={(data) => void alternarDia(data)}
                 />
+                {naoSalvou === "meta" && (
+                  <p className="text-small-regular familia-erro" role="alert">
+                    {T.falhaAoSalvar}
+                  </p>
+                )}
                 <p className="text-medium-regular familia-texto-suave">{T.metaDica}</p>
                 {retornoMeta && (
                   <p className="text-large" role="status">

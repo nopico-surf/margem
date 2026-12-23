@@ -51,7 +51,7 @@ CONTRATO: fila P3, P3-T05. Condições: familia (vírgula = "ou", "!" nega a lis
 AÇÕES:
 - combinado (P3-T09): tipos sem_usar, limite e medico, para a semana, renovável toda semana ("Rever meu combinado").
   Quais tipos aparecem e que avisos vêm antes é regra do código (P3-T09, item 1), não deste texto: com calmante,
-  remedio_indefinido ou opioide marcados, só o combinado medico; com alerta=abstinencia (álcool, nps que reage, outra)
+  remedio_indefinido ou opioide marcados, só os combinados medico e limite; com alerta=abstinencia (álcool, nps que reage, outra)
   ou com outra marcada, o aviso e as três saídas "Já falei com um médico", "Vou falar com um médico antes" e "Prefiro
   começar diminuindo", sem bloquear.
 - marcar: para o bloqueio das apostas (a plataforma do governo é externa; o Prumo não guarda CPF nem prazo).

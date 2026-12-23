@@ -6,6 +6,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { ROTULOS_META_PRUMO } from "@/lib/prumo/configuracoes";
 import { OPCOES_META_PRUMO, TEXTOS_TELA_META_PRUMO as T } from "@/lib/prumo/escala";
@@ -26,6 +27,7 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
   const [dados, setDados] = useState<{ abstinenciaAlerta: boolean } | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   const [salva, setSalva] = useState(false);
 
   useEffect(() => {
@@ -50,9 +52,11 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
   async function salvar() {
     if (!meta) return;
     setSalvando(true);
+    setNaoSalvou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ meta }) }).catch(() => null);
     setSalvando(false);
     if (resposta?.ok) setSalva(true);
+    else setNaoSalvou(true);
   }
 
   const avisar = dados.abstinenciaAlerta && (meta === "parar" || meta === "diminuir");
@@ -94,6 +98,11 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
         </div>
       )}
 
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+        </p>
+      )}
       <Button tamanho="medium" larguraTotal disabled={!meta} carregando={salvando} onClick={() => void salvar()}>
         {T.salvar}
       </Button>

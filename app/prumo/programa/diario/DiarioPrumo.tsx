@@ -31,7 +31,7 @@ import {
   type Uso,
 } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
-import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { marcarPassoDaSemanaNaUrl, semanaDaUrl } from "../useDadosDoPrograma";
@@ -114,6 +114,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   const [contarMais, setContarMais] = useState(false);
   const [contexto, setContexto] = useState<Contexto>(CONTEXTO_VAZIO);
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState<Uso | null>(null);
   // Aba de conclusão do passo 3 (só na tela aberta pela semana). Fica com o último conteúdo enquanto desce.
   const [conclusao, setConclusao] = useState<{ semana: number; completa: boolean } | null>(null);
@@ -177,12 +178,12 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   async function salvar(usoEscolhido: Uso) {
     if (!dia) return;
     setSalvando(true);
+    setNaoSalvou(false);
     const registro =
       usoEscolhido === "nao" ? { dia, uso: usoEscolhido } : { dia, uso: usoEscolhido, quantidade, vontade, contexto: contarMais ? contexto : null };
-    const resposta = await chamarApi("/api/prumo/programa/diario", { method: "POST", body: JSON.stringify({ registro, semana: semanaDaUrl() }) });
+    const resposta = await chamarApi("/api/prumo/programa/diario", { method: "POST", body: JSON.stringify({ registro, semana: semanaDaUrl() }) }).catch(() => null);
     setSalvando(false);
-    // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     trackPrumo("prumo_diario_registrado");
     void marcarPassoDaSemanaNaUrl(3).then((passo) => {
       // Só na primeira vez que o passo entra, e sem comemorar por cima do aviso de quem passou mal.
@@ -279,6 +280,11 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
                   </Fragment>
                 ))}
 
+              {emLinha && naoSalvou && (
+                <p className="text-small-regular familia-erro" role="alert">
+                  {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+                </p>
+              )}
               {emLinha && (
                 <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void salvar(uso)}>
                   {T.salvar}
@@ -288,6 +294,11 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
           )}
           {!emLinha && (
             <div className="prumo-form-rodape prumo-form-rodape-fixo">
+              {naoSalvou && (
+                <p className="text-small-regular familia-erro" role="alert">
+                  {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+                </p>
+              )}
               <Button
                 tamanho="medium"
                 larguraTotal

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { hrefTelefone, hrefWhatsappContato, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarPrumo } from "@/lib/prumo/voltar";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
@@ -89,6 +90,8 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   const [dados, setDados] = useState<Dados | null>(null);
   const [psicologos, setPsicologos] = useState(false);
   const [salvando, setSalvando] = useState(false);
+  // O passo 1 não avisa: os contatos de emergência não dividem a tela com um erro de gravação.
+  const [naoSalvou, setNaoSalvou] = useState(false);
   // A linha de prumo_escorregadas desta vez (criada no passo 1).
   const id = useRef<string | null>(null);
 
@@ -156,7 +159,9 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
 
   async function contarAntes(valor: string) {
     setSalvando(true);
-    if (id.current) await enviar({ acao: "antes", antes: valor === PREFIRO_NAO_CONTAR ? [] : [valor] });
+    const resposta = id.current ? await enviar({ acao: "antes", antes: valor === PREFIRO_NAO_CONTAR ? [] : [valor] }) : null;
+    // Segue mesmo sem gravar; o aviso aparece na tela seguinte.
+    setNaoSalvou(!resposta?.ok);
     setSalvando(false);
     irPara(dados?.combinado ? "5" : "6");
   }
@@ -164,7 +169,8 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   async function escolherCombinado(valor: string) {
     const combinado = valor as CombinadoEscorregada;
     setSalvando(true);
-    if (id.current) await enviar({ acao: "combinado", combinado });
+    const resposta = id.current ? await enviar({ acao: "combinado", combinado }) : null;
+    setNaoSalvou(!resposta?.ok);
     setSalvando(false);
     if (combinado === "menos") router.push(HREF_COMBINADO);
     else irPara("6");
@@ -311,6 +317,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
       <section className="familia-pergunta">
         {topo}
         <h1 className="header-medium">{T.combinado}</h1>
+        {naoSalvou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         <Chips
           rotulo={T.combinado}
           opcoes={COMBINADOS_ESCORREGADA.map((valor) => ({ valor, rotulo: T.combinados[valor] }))}
@@ -328,6 +339,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
       <h1 className="text-large">
         <TextoComLinks texto={T.conversar} aoAbrir={() => rolarAoCarrossel(idProfissionaisPrumo("psicologo"))} />
       </h1>
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+        </p>
+      )}
       {carrossel}
       <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
         {T.voltarAoPainel}

@@ -22,7 +22,7 @@ import { TEXTOS_CHECKIN } from "@/lib/prumo/checkin";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
-import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import { PASSOS_PROBLEMA_PRUMO, PROBLEMAS_EXEMPLO_PRUMO, TEXTOS_PENSAMENTO_PRUMO as P, TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA } from "@/lib/prumo/problema";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
@@ -95,6 +95,7 @@ function Passos() {
   const [hora, setHora] = useState<number | null>(null);
   const [salvo, setSalvo] = useState<Problema | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -163,10 +164,11 @@ function Passos() {
 
   async function salvar() {
     setSalvando(true);
+    setNaoSalvou(false);
     const dados: Problema = { problema, ideias, riscadas, escolhida, risco, plano_b: planoB, quando };
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ dados }) }).catch(() => null);
     setSalvando(false);
-    if (!resposta?.ok) return;
+    if (!resposta?.ok) return setNaoSalvou(true);
     setSalvo(dados);
     concluir("salvo");
   }
@@ -390,6 +392,11 @@ function Passos() {
       )}
 
       <div className="familia-acoes">
+        {naoSalvou && (
+          <p className="text-small-regular familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
         {tela === 2 && novaIdeia.trim() ? (
           // Com uma ideia escrita, o botão único é o de adicionar; depois dela, volta a ser "Continuar".
           <Button tamanho="medium" larguraTotal disabled={ideias.includes(novaIdeia.replace(/\s+/g, " ").trim()) || ideias.length >= MAXIMO_IDEIAS} onClick={adicionarIdeia}>
@@ -431,6 +438,7 @@ function Pensamento() {
   const [pensamento, setPensamento] = useState("");
   const [resposta, setResposta] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState(false);
 
   useEffect(() => {
@@ -452,9 +460,11 @@ function Pensamento() {
 
   async function salvar() {
     setSalvando(true);
+    setNaoSalvou(false);
     const gravado = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ pensamento: { pensamento, resposta } }) }).catch(() => null);
     setSalvando(false);
     if (gravado?.ok) setSalvo(true);
+    else setNaoSalvou(true);
   }
 
   function escrever(definir: (valor: string) => void) {
@@ -484,6 +494,11 @@ function Pensamento() {
       {salvo && (
         <p className="text-large" role="status">
           {P.salva}
+        </p>
+      )}
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
         </p>
       )}
       {salvo ? (

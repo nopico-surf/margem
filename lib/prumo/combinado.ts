@@ -22,9 +22,9 @@ export type OpcoesDoCombinado = {
   avisoAntes: boolean;
 };
 
-// Com estas marcadas (em qualquer posição), só o combinado `medico`: com calmantes, a redução é gradual e com
-// médico; com opioide, o maior risco é a volta depois de dias sem usar.
-const SO_MEDICO: Familia[] = ["calmante", "remedio_indefinido", "opioide"];
+// Com estas marcadas (em qualquer posição), a pessoa escolhe entre falar com um médico e diminuir, nunca dias
+// sem usar: com calmantes, a redução é gradual; com opioide, o maior risco é a volta depois de dias sem usar.
+const SEM_DIAS_SEM_USAR: Familia[] = ["calmante", "remedio_indefinido", "opioide"];
 
 function corpoReage(respostas: Respostas | null | undefined) {
   const valor = respostas?.abstinencia;
@@ -37,7 +37,7 @@ export function opcoesDoCombinado(
   perfil: { abstinencia_alerta?: boolean | null } | null | undefined,
   respostas: Respostas | null | undefined,
 ): OpcoesDoCombinado {
-  if (familias.some((familia) => SO_MEDICO.includes(familia))) return { tipos: ["medico"], avisoAntes: false };
+  if (familias.some((familia) => SEM_DIAS_SEM_USAR.includes(familia))) return { tipos: ["medico", "limite"], avisoAntes: false };
   const alerta =
     (familias.includes("alcool") && perfil?.abstinencia_alerta === true) ||
     (familias.includes("nps") && corpoReage(respostas)) ||
@@ -55,6 +55,8 @@ export function tiposDepoisDoAviso(escolha: EscolhaDoAviso): TipoCombinado[] {
 }
 
 export const TEXTOS_AVISOS_COMBINADO = {
+  aosPoucos:
+    "Com calmantes e remédios para dor ou outros opioides, diminua aos poucos e, se der, com um [médico](#profissionais:psiquiatra) acompanhando. Parar de uma vez pode ser perigoso.",
   tolerancia:
     "Depois de dias sem usar, o corpo perde a tolerância. Se voltar a usar, a quantidade de antes pode ser demais: use bem menos, nunca sem ninguém por perto, sem misturar, e ligue 192 se houver sonolência forte ou respiração lenta.",
   estimulante: "Nas primeiras semanas sem usar, o humor pode cair muito. Se vier pensamento de se machucar, ligue 188 ou procure um CAPS AD.",
@@ -69,6 +71,7 @@ export function avisosDoCombinado(familias: Familia[], tipo: TipoCombinado | nul
   if (!tipo) return [];
   const semUsar = tipo === "sem_usar";
   const avisos: string[] = [];
+  if (tipo === "limite" && familias.some((familia) => SEM_DIAS_SEM_USAR.includes(familia))) avisos.push(TEXTOS_AVISOS_COMBINADO.aosPoucos);
   if (semUsar && familias.some((familia) => TOLERANCIA.includes(familia))) avisos.push(TEXTOS_AVISOS_COMBINADO.tolerancia);
   if (semUsar && familias.includes("estimulante")) avisos.push(TEXTOS_AVISOS_COMBINADO.estimulante);
   if (familias.includes("nicotina") || familias.includes("maconha")) avisos.push(TEXTOS_AVISOS_COMBINADO.remedioPsiquiatrico);
@@ -100,8 +103,6 @@ export const TEXTOS_COMBINADO_PRUMO = {
   descricao: "Escolha uma opção. Dá para mudar depois.",
   // Com o aviso de abstinência e sem resposta ainda: nenhuma opção na tela.
   descricaoAntesDoAviso: "Antes de escolher, uma pergunta para a sua segurança.",
-  // Para quem só tem o `medico`: aqui não se fala em dias sem usar.
-  descricaoSoMedico: "O primeiro passo aqui é conversar com um médico sobre como diminuir.",
   tipos: {
     sem_usar: "Ficar dias sem usar",
     limite: "Usar menos por dia",

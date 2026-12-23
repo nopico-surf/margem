@@ -42,6 +42,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
     itens: [
       { rotulo: "Mapa do meu uso", apoio: "O que vem antes, o que o uso resolve e o que ele custa", href: `${PRO}/mapa`, chave: "mapa" },
       { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema" },
+      { rotulo: "Cuidados com o uso", apoio: "Como diminuir os riscos", href: "/prumo/cuidados" },
       { rotulo: "O que me faz bem", apoio: "2 coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta" },
       ...(PRUMO_DUVIDAS_LIGADO ? [{ rotulo: "Dúvidas", apoio: "Respostas curtas sobre a vontade e o programa", href: HREF_DUVIDAS_PRUMO }] : []),
     ],

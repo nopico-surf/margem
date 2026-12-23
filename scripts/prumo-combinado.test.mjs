@@ -23,9 +23,9 @@ const { avisosDoCombinado, opcoesDoCombinado, sanitizarCombinado, TEXTOS_AVISOS_
 
 const DOIS = { tipos: ["sem_usar", "limite"], avisoAntes: false };
 const COM_AVISO = { tipos: ["sem_usar", "limite"], avisoAntes: true };
-const SO_MEDICO = { tipos: ["medico"], avisoAntes: false };
+const SO_MEDICO = { tipos: ["medico", "limite"], avisoAntes: false };
 
-test("calmante, remédio sem saber qual ou opioide, em qualquer posição: só medico", () => {
+test("calmante, remédio sem saber qual ou opioide, em qualquer posição: medico ou limite, nunca dias sem usar", () => {
   for (const familia of ["calmante", "remedio_indefinido", "opioide"]) {
     assert.deepEqual(opcoesDoCombinado([familia], null, null), SO_MEDICO);
     assert.deepEqual(opcoesDoCombinado(["maconha", familia], { abstinencia_alerta: false }, {}), SO_MEDICO);

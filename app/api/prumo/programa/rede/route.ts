@@ -6,6 +6,7 @@ import { aplicarRedePrumo, REDE_VAZIA_PRUMO, type RedePrumo } from "@/lib/prumo/
 // Rede de apoio do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4), módulo 7.
 // GET devolve a rede (ou null) e as famílias do diagnóstico, que escolhem os grupos.
 // POST { tipo: "mensagem" | "grupo", nomes, ... } grava o passo e marca os itens de ação rede.
+// POST { tipo: "nomes", nomes } só guarda os nomes, sem marcar ação.
 // Os nomes nunca vão para a IA nem para o Mixpanel.
 
 type Conferido = Exclude<Awaited<ReturnType<typeof conferirFerramentaDoModulo>>, { erro: Response }>;
@@ -40,6 +41,6 @@ export async function POST(request: Request) {
     console.error("[prumo] gravar rede falhou:", error.message);
     return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
   }
-  await marcarItensPorAcao(supabase, user.id, ["rede"]);
+  if ((corpo as { tipo?: unknown }).tipo !== "nomes") await marcarItensPorAcao(supabase, user.id, ["rede"]);
   return Response.json({ rede: nova });
 }
