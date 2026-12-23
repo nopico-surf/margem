@@ -1253,7 +1253,7 @@ html:has(.prumo-abas) {
   gap: var(--spacing-12);
   width: 100%;
   padding: var(--spacing-12) var(--spacing-16);
-  border: var(--border-width-medium) solid transparent;
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--colors-neutral-0);
   color: inherit;
@@ -1282,7 +1282,6 @@ button.prumo-item:focus-visible {
 }
 
 .prumo-item[data-bloqueado="true"] {
-  border-color: var(--colors-neutral-200);
   background: var(--colors-neutral-50);
   color: var(--colors-neutral-600);
   cursor: default;
