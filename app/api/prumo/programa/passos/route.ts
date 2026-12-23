@@ -9,7 +9,8 @@ import { PASSOS_DA_SEMANA, passosFeitosDaSemana, semanaCompleta, TOTAL_MODULOS_P
 // estar publicado e ter chegado, a semana anterior com os 4 passos feitos e, para marcar o passo P, o P-1 feito.
 // Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil", "modulo_nao_chegou", "semana_anterior_pendente"
 // ou "passo_anterior_pendente"; 404 "modulo_invalido"; 400 corpo inválido.
-// 200 { ok, completa }: `completa` diz se a semana ficou com os 4 passos feitos.
+// 200 { ok, completa, nova }: `completa` diz se a semana ficou com os 4 passos feitos; `nova`, se o passo foi marcado
+// agora (e não já estava).
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
 
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
 
   // A primeira data de conclusão é a que vale: marcar de novo não troca a data.
   const resultado = corpo.feito
-    ? await supabase.from("prumo_passos").upsert({ user_id: user.id, modulo, passo }, { onConflict: "user_id,modulo,passo", ignoreDuplicates: true })
+    ? await supabase.from("prumo_passos").upsert({ user_id: user.id, modulo, passo }, { onConflict: "user_id,modulo,passo", ignoreDuplicates: true }).select("passo")
     : await supabase.from("prumo_passos").delete().eq("user_id", user.id).eq("modulo", modulo).eq("passo", passo);
   if (resultado.error) {
     console.error("[prumo] passos: gravar falhou:", resultado.error.message);
@@ -56,5 +57,7 @@ export async function POST(request: Request) {
   }
   const situacao = await situacaoDasSemanas(supabase, user.id);
   const completa = !!situacao && semanaCompleta(passosFeitosDaSemana(modulo, situacao.concluidos, situacao.passos));
-  return Response.json({ ok: true, completa }, semCache);
+  // Com ignoreDuplicates, o banco só devolve a linha que entrou agora.
+  const nova = corpo.feito && !!resultado.data?.length;
+  return Response.json({ ok: true, completa, nova }, semCache);
 }

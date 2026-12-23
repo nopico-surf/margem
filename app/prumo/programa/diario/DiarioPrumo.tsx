@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
@@ -111,6 +112,9 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   const [contexto, setContexto] = useState<Contexto>(CONTEXTO_VAZIO);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState<Uso | null>(null);
+  // Aba de conclusão do passo 3 (só na tela aberta pela semana). Fica com o último conteúdo enquanto desce.
+  const [conclusao, setConclusao] = useState<{ semana: number; completa: boolean } | null>(null);
+  const [abaAberta, setAbaAberta] = useState(false);
 
   useEffect(() => {
     if (inicial || recarregarSemGtm()) return;
@@ -177,7 +181,12 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
     // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
     if (!resposta?.ok) return;
     trackPrumo("prumo_diario_registrado");
-    void marcarPassoDaSemanaNaUrl(3);
+    void marcarPassoDaSemanaNaUrl(3).then((passo) => {
+      // Só na primeira vez que o passo entra, e sem comemorar por cima do aviso de quem passou mal.
+      if (!passo?.nova || usoEscolhido === "passou_mal") return;
+      setConclusao(passo);
+      setAbaAberta(true);
+    });
     const diaSalvo = dia;
     setDados((atual) => (atual && !atual.registrados.includes(diaSalvo) ? { ...atual, registrados: [...atual.registrados, diaSalvo] } : atual));
     setSalvo(usoEscolhido);
@@ -310,6 +319,17 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
       <div className="familia-secao">{conteudo}</div>
     </div>
   ) : (
-    <section className="familia-secao">{conteudo}</section>
+    <section className="familia-secao">
+      {conteudo}
+      <PainelInferior
+        variante="concluido"
+        visivel={abaAberta}
+        titulo={conclusao?.completa ? `Semana ${conclusao.semana} concluída com sucesso` : "Registro concluído com sucesso"}
+        apoio="Você deu mais um passo. Isso conta."
+        rotuloIr={conclusao?.completa ? "Ir para o início do programa" : `Ir para a semana ${conclusao?.semana}`}
+        hrefIr={conclusao && !conclusao.completa ? HREFS_PAINEL_PRUMO.semana(conclusao.semana) : HREF_PAINEL_PRUMO}
+        onFechar={() => setAbaAberta(false)}
+      />
+    </section>
   );
 }

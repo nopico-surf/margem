@@ -215,8 +215,8 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     trackPrumo("prumo_checkin_concluido");
     // Com alerta de segurança na devolutiva, não comemora por cima do pedido de ajuda.
     const alerta = devolutiva().some((frase) => ["autolesao", "corpo", "passou_mal", "phq"].includes(frase.sinal));
-    void marcarPassoDaSemanaNaUrl(4).then((semana) => {
-      if (!alerta) setSemanaConcluida(semana);
+    void marcarPassoDaSemanaNaUrl(4).then((passo) => {
+      if (!alerta && passo?.completa) setSemanaConcluida(passo.semana);
     });
     concluir("devolutiva");
   }

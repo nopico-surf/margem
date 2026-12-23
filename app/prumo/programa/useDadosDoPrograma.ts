@@ -66,22 +66,23 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
   return { dados, setDados, semanas, falhou: falhou && !dados };
 }
 
-// Marca ou desmarca um passo da semana na conta. Devolve se gravou.
-export async function gravarPasso(modulo: number, passo: number, feito: boolean) {
-  const resposta = await chamarApi("/api/prumo/programa/passos", { method: "POST", body: JSON.stringify({ modulo, passo, feito }) });
-  return resposta?.ok === true;
+// Marca ou desmarca um passo da semana na conta. Devolve se a semana ficou completa e se o passo é novo, ou null
+// quando não gravou.
+export async function gravarPasso(modulo: number, passo: number, feito: boolean): Promise<{ completa: boolean; nova: boolean } | null> {
+  const resposta = await chamarApi("/api/prumo/programa/passos", { method: "POST", body: JSON.stringify({ modulo, passo, feito }) }).catch(() => null);
+  if (!resposta?.ok) return null;
+  const { completa, nova } = ((await resposta.json().catch(() => null)) ?? {}) as { completa?: boolean; nova?: boolean };
+  return { completa: completa === true, nova: nova === true };
 }
 
 // Diário e check-in abrem pelo passo da semana com ?semana=N no endereço. Ao concluir a ação, a tela marca o
 // passo na conta. Sem ?semana (aberto por outro caminho), não marca nada. Falhar ao marcar não atrapalha a tela.
-// Devolve o número da semana quando ela ficou com os 4 passos feitos (para a aba de conclusão); senão null.
+// Devolve a semana, se ela ficou completa e se o passo é novo (para a aba de conclusão); senão null.
 export async function marcarPassoDaSemanaNaUrl(passo: number) {
   const semana = semanaDaUrl();
   if (semana === null) return null;
-  const resposta = await chamarApi("/api/prumo/programa/passos", { method: "POST", body: JSON.stringify({ modulo: semana, passo, feito: true }) }).catch(() => null);
-  if (!resposta?.ok) return null;
-  const { completa } = ((await resposta.json().catch(() => null)) ?? {}) as { completa?: boolean };
-  return completa ? semana : null;
+  const gravado = await gravarPasso(semana, passo, true);
+  return gravado ? { semana, ...gravado } : null;
 }
 
 // A semana do endereço (?semana=N), ou null quando a tela foi aberta fora de um passo. O servidor confere a trava

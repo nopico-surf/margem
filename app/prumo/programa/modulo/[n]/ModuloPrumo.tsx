@@ -194,7 +194,7 @@ const TEXTOS = {
   fechar: "Fechar",
   passosDaSemana: (semana: number) => `Passos da semana ${semana}`,
   continuar: "Continuar",
-  concluirSemana: "Concluir semana",
+  concluirModulo: "Concluir módulo",
   voltarAoInicio: "Voltar ao início do programa",
 };
 
@@ -238,7 +238,9 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [feitos, setFeitos] = useState<EstadoExercicio>({});
   const [concluidoEm, setConcluidoEm] = useState<string | null>(null);
   const [concluindo, setConcluindo] = useState(false);
-  // Aba de "semana concluída": só com os 4 passos da semana feitos. Abre ao concluir e de novo ao reler.
+  // Aba de conclusão: abre ao concluir a leitura ou o exercício. Com os 4 passos feitos é a da semana, que abre de
+  // novo ao reler. O tipo fica guardado enquanto a aba desce.
+  const [tipoDaAba, setTipoDaAba] = useState<"modulo" | "exercicio" | "semana">("semana");
   const [abaConcluida, setAbaConcluida] = useState(false);
   // Ao reler uma semana completa, a aba abre uma vez por visita, ao chegar ao último passo.
   const abaDaReleituraMostrada = useRef(false);
@@ -318,6 +320,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     if (!semanaCompleta(passosFeitosDaSemana(numero, dados.concluidos, { [numero]: dados.passos }))) return;
     if (abaDaReleituraMostrada.current) return;
     abaDaReleituraMostrada.current = true;
+    setTipoDaAba("semana");
     setAbaConcluida(true);
   }, [dados, numero, daLista, passos.length, indice]);
 
@@ -380,8 +383,20 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setPassoGuardado(alvo.id);
     setMaisLonge((atual) => Math.max(atual, posicaoAlvo));
     // Saiu do passo do exercício para a frente: conta o passo 2 da semana.
-    if (passo?.exercicio && posicao > indice) void gravarPasso(numero, 2, true);
+    if (passo?.exercicio && posicao > indice) {
+      void gravarPasso(numero, 2, true).then((gravado) => {
+        // Exercício feito depois da leitura, pela tela da semana: tem a própria aba. Antes disso, entra junto com ela.
+        if (!concluidoEm || !gravado?.nova) return;
+        abrirAba(gravado.completa ? "semana" : "exercicio");
+      });
+    }
     escreverPassoNaUrl(Math.min(total, Math.max(1, posicao + 1)), false);
+  }
+
+  function abrirAba(tipo: "modulo" | "exercicio" | "semana") {
+    if (tipo === "semana") abaDaReleituraMostrada.current = true;
+    setTipoDaAba(tipo);
+    setAbaConcluida(true);
   }
 
   function abrirOuFecharLista() {
@@ -422,9 +437,9 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setConcluidoEm(agora);
     trackPrumo("prumo_modulo_concluido", { modulo: numero });
     if (passos.some((item) => item.exercicio)) void gravarPasso(numero, 2, true);
-    // A aba de conclusão só abre se os outros passos da semana já estiverem feitos.
+    // Com os outros passos já feitos, a aba é a da semana; senão, a do módulo.
     const feitosAgora = [...(dados?.passos ?? []), ...(passos.some((item) => item.exercicio) ? [2] : [])];
-    if (semanaCompleta(passosFeitosDaSemana(numero, { [numero]: agora }, { [numero]: feitosAgora }))) setAbaConcluida(true);
+    abrirAba(semanaCompleta(passosFeitosDaSemana(numero, { [numero]: agora }, { [numero]: feitosAgora })) ? "semana" : "modulo");
   }
 
   // Aba de conclusão: o aviso do próximo módulo e para onde o botão leva.
@@ -575,7 +590,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         <div className="prumo-leitura-rodape">
           {ultimo ? (
             <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
-              {TEXTOS.concluirSemana}
+              {TEXTOS.concluirModulo}
             </Button>
           ) : (
             <Button tamanho="medium" larguraTotal onClick={() => ir(indice + 1)}>
@@ -591,11 +606,13 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       <PainelInferior
         variante="concluido"
         visivel={abaConcluida}
-        titulo={`Semana ${numero} concluída com sucesso`}
+        titulo={
+          tipoDaAba === "semana" ? `Semana ${numero} concluída com sucesso` : tipoDaAba === "modulo" ? `Módulo ${numero} concluído com sucesso` : "Exercício concluído com sucesso"
+        }
         apoio="Você deu mais um passo. Isso conta."
-        aviso={avisoDaAba}
-        rotuloIr={proximoJaChegou ? `Ir para a semana ${numero + 1}` : "Ir para o início do programa"}
-        hrefIr={proximoJaChegou ? HREFS_PAINEL_PRUMO.modulo(numero + 1) : HREF_PAINEL_PRUMO}
+        aviso={tipoDaAba === "semana" ? avisoDaAba : undefined}
+        rotuloIr={tipoDaAba !== "semana" ? `Ir para a semana ${numero}` : proximoJaChegou ? `Ir para a semana ${numero + 1}` : "Ir para o início do programa"}
+        hrefIr={tipoDaAba !== "semana" ? HREFS_PAINEL_PRUMO.semana(numero) : proximoJaChegou ? HREFS_PAINEL_PRUMO.modulo(numero + 1) : HREF_PAINEL_PRUMO}
         onFechar={() => setAbaConcluida(false)}
       />
     </article>
