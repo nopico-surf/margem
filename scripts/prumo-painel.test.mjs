@@ -16,7 +16,7 @@ registerHooks({
   },
 });
 
-const { semanasDoPrograma, liberacaoDaSemana, passoLiberado, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, ferramentasIniciadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, TEXTOS_PAINEL_PRUMO } =
+const { semanasDoPrograma, liberacaoDaSemana, passoLiberado, proximoPasso, diaEMes, cartoesDoPainel, ferramentasLiberadas, ferramentasIniciadas, metaDoPrograma, moduloDaSemana, voltouDepoisDeTempo, diaDeMes, seloDoRegistro, TEXTOS_PAINEL_PRUMO } =
   await import("../lib/prumo/painel.ts");
 
 const ORDEM = ["autolesao", "abstinencia", "vontade", "escorregar", "sessao", "checkin", "modulo", "combinado", "meta", "registro", "ferramentas", "profissionais"];
@@ -264,6 +264,13 @@ test("proximoPasso: o primeiro que falta, ou null com os 4 feitos", () => {
   assert.equal(proximoPasso([]), 1);
   assert.equal(proximoPasso([1, 3]), 2);
   assert.equal(proximoPasso([1, 2, 3, 4]), null);
+});
+
+test("seloDoRegistro: hoje, ontem, a data e nada sem registro", () => {
+  assert.equal(seloDoRegistro("2026-12-23", "2026-12-23"), "Feito hoje. Continue registrando");
+  assert.equal(seloDoRegistro("2026-12-31", "2027-01-01"), "Feito ontem. Continue registrando");
+  assert.equal(seloDoRegistro("2026-12-20", "2026-12-23"), "Feito dia 20/12. Continue registrando");
+  assert.equal(seloDoRegistro(null, "2026-12-23"), null);
 });
 
 test("diaEMes: dd/mm no horário de Brasília", () => {

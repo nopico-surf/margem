@@ -1325,6 +1325,11 @@ button.prumo-item:focus-visible {
   color: var(--colors-status-warning-900);
 }
 
+/* Selo do que vale continuar fazendo: o Badge não estica na coluna. */
+.prumo-item-texto > .badge {
+  align-self: flex-start;
+}
+
 .prumo-item-acao {
   display: flex;
   justify-content: flex-start;

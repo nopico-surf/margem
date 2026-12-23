@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { IconeFeito } from "@/components/icons";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 
@@ -8,6 +9,7 @@ import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 // numerada (✓ quando feito), rótulo pequeno acima do título, título, apoio e um texto à direita ("Editar", "›").
 // `naoIniciado` escreve "Não iniciado" abaixo do título e do apoio, em texto simples (21/12/2026).
 // Estados: `feito` (bolinha cheia), `atual` (borda destacada) e `bloqueado` (cinza, sem clique).
+// `selo` é o do que vale continuar fazendo mesmo depois de feito (o diário), num Badge primário (23/12/2026).
 type ItemPrumoProps = {
   titulo: ReactNode;
   rotulo?: ReactNode;
@@ -20,11 +22,12 @@ type ItemPrumoProps = {
   atual?: boolean;
   bloqueado?: boolean;
   naoIniciado?: boolean;
+  selo?: string | null;
   href?: string;
   onClick?: () => void;
 };
 
-export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, href, onClick }: ItemPrumoProps) {
+export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, selo, href, onClick }: ItemPrumoProps) {
   const conteudo = (
     <>
       {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? <IconeFeito /> : numero}</span>}
@@ -33,6 +36,7 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, a
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
         {naoIniciado && !feito && <span className="text-small-regular prumo-nao-iniciado">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
+        {selo && <Badge>{selo}</Badge>}
         {acao && (
           <span className="prumo-item-acao">
             <Button variante="transparent" tamanho="medium" semPadding onClick={onClick}>

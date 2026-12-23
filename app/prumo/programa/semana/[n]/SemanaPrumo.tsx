@@ -6,7 +6,8 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { Button } from "@/components/ui/Button";
-import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, seloDoRegistro, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../../useDadosDoPrograma";
 
@@ -14,7 +15,7 @@ import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../../useD
 // a semana anterior e a seguinte. Semana que a pessoa não pode abrir volta para a lista do programa.
 export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: ModuloDoPainelPrumo[] }) {
   const router = useRouter();
-  const { semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
+  const { dados, semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
   const semana = semanas?.find((item) => item.numero === numero);
   const fechada = semanas !== null && !semana?.abre;
 
@@ -54,6 +55,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
           // `bloqueado` é a aparência de cliente; na conta de teste o passo aparece cinza, mas abre (passosBloqueados vazio).
           const bloqueado = !feito && semana.aparencia.passosBloqueados.includes(passo.numero);
           const fechadoDeVerdade = !feito && semana.passosBloqueados.includes(passo.numero);
+          const selo = feito && passo.numero === 3 ? seloDoRegistro(dados?.ultimoRegistro, hojeEmBrasilia()) : null;
           return (
             <ItemPrumo
               key={passo.numero}
@@ -64,7 +66,8 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
               naoIniciado={!bloqueado}
               href={fechadoDeVerdade ? undefined : destinoDoPasso(numero, passo.numero)}
               titulo={`${passo.nome} (${passo.minutos} min)`}
-              apoio={feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}
+              apoio={selo ? undefined : feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}
+              selo={selo}
             />
           );
         })}

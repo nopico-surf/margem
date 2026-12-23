@@ -685,6 +685,7 @@ export default async function GaleriaDeComponentes() {
           <ItemPrumo numero={1} titulo="Ler o módulo (8 min)" naoIniciado href="/ui" />
           <ItemPrumo numero={2} titulo="Fazer o exercício da semana" apoio="Feito. Dá para rever." feito href="/ui" />
           <ItemPrumo numero={3} titulo="Ler o módulo (8 min)" atual aside="›" href="/ui" />
+          <ItemPrumo numero={3} titulo="Registrar como foi o dia (2 min)" feito selo="Feito ontem. Continue registrando" href="/ui" />
           <ItemPrumo numero={4} titulo="Passo que ainda não chegou" apoio="Libera depois do passo 3" bloqueado />
           <CarrosselAvisos>
             <div className="familia-cartao familia-cartao-alerta">

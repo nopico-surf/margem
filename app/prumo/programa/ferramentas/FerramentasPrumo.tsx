@@ -3,7 +3,8 @@
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { HREF_DUVIDAS_PRUMO, PRUMO_DUVIDAS_LIGADO } from "@/lib/prumo/config";
-import { HREFS_PAINEL_PRUMO, type FerramentaComSelo } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, seloDoRegistro, type FerramentaComSelo } from "@/lib/prumo/painel";
+import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import { Button } from "@/components/ui/Button";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
 
@@ -79,7 +80,15 @@ export function FerramentasPrumo() {
           <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{grupo.titulo}</h3>
           <div className="prumo-itens">
             {grupo.itens.map((item) => (
-              <ItemPrumo key={item.rotulo} href={item.href} titulo={item.rotulo} apoio={item.apoio} aside="›" naoIniciado={item.chave ? dados.iniciadas[item.chave] === false : false} />
+              <ItemPrumo
+                key={item.rotulo}
+                href={item.href}
+                titulo={item.rotulo}
+                apoio={item.apoio}
+                aside="›"
+                naoIniciado={item.chave ? dados.iniciadas[item.chave] === false : false}
+                selo={item.chave === "diario" ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
+              />
             ))}
           </div>
         </div>

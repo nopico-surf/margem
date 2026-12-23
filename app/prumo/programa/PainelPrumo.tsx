@@ -18,6 +18,7 @@ import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { TEXTOS_COMBINADO_PRUMO } from "@/lib/prumo/combinado";
+import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   CHAVE_PAINEL_VISTO_PRUMO,
@@ -30,6 +31,7 @@ import {
   PASSOS_DA_SEMANA,
   proximoPasso,
   publicadosDosModulos,
+  seloDoRegistro,
   semanasDoPrograma,
   TOTAL_MODULOS_PRUMO,
   TEXTOS_PAINEL_PRUMO as T,
@@ -66,6 +68,7 @@ type Dados = {
   combinado: Combinado | null;
   metaSemana: Pick<Meta, "area" | "texto" | "dias" | "semana_inicio" | "dias_feitos"> | null;
   diario: DadosDiarioPrumo;
+  ultimoRegistro?: string | null;
 };
 
 function lerUltimaVisita() {
@@ -460,6 +463,7 @@ export function PainelPrumo({
                     apoio={
                       semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero) ? T.passoBloqueado : undefined
                     }
+                    selo={passo.numero === 3 && semanaAtual.passosFeitos.includes(3) ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
                   />
                 ))}
               </div>
