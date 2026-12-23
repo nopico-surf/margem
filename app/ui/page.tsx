@@ -437,6 +437,24 @@ export default async function GaleriaDeComponentes() {
           </div>
           <div className="galeria-estado">
             <div className="galeria-palco galeria-palco-painel">
+              <PainelInferior variante="continuar" visivel texto="Salvar minha lista" desabilitado />
+            </div>
+            <span className="label-xx-small galeria-nome">continuar, desabilitado</span>
+          </div>
+          <div className="galeria-estado">
+            <div className="galeria-palco galeria-palco-painel">
+              <PainelInferior variante="continuar" visivel texto="Salvar minha lista" carregando />
+            </div>
+            <span className="label-xx-small galeria-nome">continuar, carregando</span>
+          </div>
+          <div className="galeria-estado">
+            <div className="galeria-palco galeria-palco-painel">
+              <PainelInferior variante="continuar" visivel texto="Salvar minha lista" erro="Não deu para salvar agora. Tente de novo." />
+            </div>
+            <span className="label-xx-small galeria-nome">continuar, erro</span>
+          </div>
+          <div className="galeria-estado">
+            <div className="galeria-palco galeria-palco-painel">
               <PainelInferior variante="pix" visivel texto="Valor total: R$ 179,99 por mês" />
             </div>
             <span className="label-xx-small galeria-nome">pix</span>

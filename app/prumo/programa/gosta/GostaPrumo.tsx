@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
 import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
@@ -129,16 +130,29 @@ export function GostaPrumo() {
         {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
       </div>
 
-      <div className="apoio-rodape-fixo">
-        {falhou && (
-          <p className="text-small-regular familia-erro" role="alert">
-            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
-          </p>
-        )}
-        <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
-          {T.salvar}
-        </Button>
+      {/* No celular o botão fica no painel fixo; do tablet para cima, aqui dentro da página. */}
+      <div className="bv-continuar">
+        <div className="painel-inferior-acoes apoio-salvar">
+          {falhou && (
+            <p className="text-small-regular familia-erro" role="alert">
+              {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+            </p>
+          )}
+          <Button tamanho="medium" larguraTotal disabled={preenchidos === 0} carregando={salvando} onClick={salvar}>
+            {T.salvar}
+          </Button>
+        </div>
       </div>
+
+      <PainelInferior
+        variante="continuar"
+        visivel
+        texto={T.salvar}
+        desabilitado={preenchidos === 0}
+        carregando={salvando}
+        erro={falhou ? TEXTOS_PAINEL_PRUMO.falhaAoSalvar : undefined}
+        onContinuar={salvar}
+      />
     </section>
   );
 }

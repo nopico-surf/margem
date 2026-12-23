@@ -15,7 +15,8 @@ import { traco } from "@/lib/icones-traco";
 //
 // Os handlers são opcionais só para a galeria /ui, que é componente de servidor e não passa função.
 //
-// O `continuar` só existe no mobile: no desktop o botão está dentro da própria página.
+// O `continuar` só existe no mobile: no desktop o botão está dentro da própria página. Quando a ação
+// salva algo, aceita `desabilitado`, `carregando` e a frase de `erro`, mostrada acima do botão.
 //
 // O `pix` é a barra da tela "Seus dados para o Pix" (Figma: Experiência do produto, 1537:36746):
 // uma linha de texto com o valor total e o botão Gerar Pix, que carrega sem aceitar segundo clique.
@@ -28,7 +29,7 @@ import { traco } from "@/lib/icones-traco";
 // Existe no mobile e no desktop.
 type PainelInferiorProps = { visivel: boolean } & (
   | { variante: "cookies"; onAceitar?: () => void; onRecusar?: () => void; onVerDados?: () => void }
-  | { variante: "continuar"; onContinuar?: () => void; texto?: string }
+  | { variante: "continuar"; onContinuar?: () => void; texto?: string; desabilitado?: boolean; carregando?: boolean; erro?: string }
   | { variante: "pix"; texto: string; onGerar?: () => void; carregando?: boolean }
   | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onFechar?: () => void }
 );
@@ -137,9 +138,16 @@ export function PainelInferior(props: PainelInferiorProps) {
             </Button>
           </>
         ) : (
-          <Button tamanho="medium" larguraTotal onClick={props.onContinuar}>
-            {props.texto ?? "Continuar"}
-          </Button>
+          <>
+            {props.erro && (
+              <p className="text-small-regular familia-erro" role="alert">
+                {props.erro}
+              </p>
+            )}
+            <Button tamanho="medium" larguraTotal onClick={props.onContinuar} disabled={props.desabilitado} carregando={props.carregando}>
+              {props.texto ?? "Continuar"}
+            </Button>
+          </>
         )}
       </div>
     </div>
