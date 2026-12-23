@@ -99,7 +99,7 @@ A vontade pode voltar semanas depois de parar. É esperado, e o plano continua s
 :::se familia=alcool
 ## Se você bebe
 
-A vontade costuma vir em horários certos, como o fim do expediente. Deixe pronta outra bebida de que você goste para esses minutos.
+A vontade costuma vir em horários certos, como o fim do expediente. Deixe pronta outra bebida sem álcool de que você goste para esses minutos.
 :::
 
 :::se familia=calmante,remedio_indefinido
