@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { lerBlocos, PALAVRAS_PROIBIDAS } from "../lib/familia/resultado.ts";
-import { montarResultadoPrumo } from "../lib/prumo/resultado.ts";
+import { montarAlertaAutolesao, montarResultadoPrumo } from "../lib/prumo/resultado.ts";
 import {
   avisoAbstinencia,
   avisoPassouMal,
@@ -116,6 +116,21 @@ test("autolesão quase todos os dias: alerta frequente com 3 parágrafos", () =>
   assert.equal(resultado.alertaAutolesao.nivel, "frequente");
   assert.equal(resultado.alertaAutolesao.paragrafos.length, 3);
   assert.equal(montarResultadoPrumo(BASE, blocos).alertaAutolesao, null);
+});
+
+test("o alerta do diagnóstico é o mesmo do resultado, e só existe para quem pensou em se machucar", () => {
+  for (const [autolesao, bloco] of [["as_vezes", "ALERTA_AUTOLESAO_AS_VEZES"], ["frequente", "ALERTA_AUTOLESAO_FREQUENTE"]]) {
+    const alerta = montarAlertaAutolesao({ autolesao }, blocos);
+    assert.deepEqual(alerta, { nivel: autolesao, paragrafos: blocos.get(bloco) });
+    assert.deepEqual(alerta, montarResultadoPrumo({ ...BASE, autolesao }, blocos).alertaAutolesao);
+    assert.match(alerta.paragrafos.join(" "), /188.*192/s);
+  }
+  assert.equal(montarAlertaAutolesao({ autolesao: "nao" }, blocos), null);
+  assert.equal(montarAlertaAutolesao({}, blocos), null);
+});
+
+test("o passo da semana não diz mais 'limite por vez'", () => {
+  assert.doesNotMatch(markdown, /limite por vez/i);
 });
 
 test("só apostas: ganho e redução de danos de apostas, sem aviso", () => {

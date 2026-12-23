@@ -24,11 +24,11 @@ export async function GET(request: Request) {
   const token = searchParams.get("token") ?? "";
   const canal = searchParams.get("canal");
   if (!TOKEN.test(token) || (canal !== "email" && canal !== "whatsapp")) {
-    return pagina("Link inválido", "Esse link não funciona mais. Para desligar os avisos, use as configurações, dentro do programa.", 400);
+    return pagina("Este link não funciona mais", "Para desligar os avisos, abra o programa e vá em Configurações.", 400);
   }
   const ok = await pararAvisos(token, canal);
-  if (!ok) return pagina("Não deu para desligar agora", "Tente de novo daqui a pouco, ou use as configurações, dentro do programa.", 503);
-  return pagina("Pronto", `Você não recebe mais estes avisos por ${canal === "email" ? "e-mail" : "WhatsApp"}. Para ligar de novo, use as configurações, dentro do programa.`);
+  if (!ok) return pagina("Não deu para desligar agora", "Tente de novo daqui a pouco, ou desligue em Configurações, dentro do programa.", 503);
+  return pagina("Avisos desligados", `Você não recebe mais estes avisos por ${canal === "email" ? "e-mail" : "WhatsApp"}. Para ligar de novo, vá em Configurações, dentro do programa.`);
 }
 
 // O "List-Unsubscribe-Post" (um toque, no próprio app de e-mail) chama com POST.

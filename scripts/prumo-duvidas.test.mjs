@@ -40,7 +40,7 @@ test("os links são infinitivos e apontam para rotas que existem", () => {
     for (const link of d.links ?? []) {
       assert.ok(Object.hasOwn(rotas, link.href), `${d.id}: ${link.href}`);
       assert.ok(existsSync(new URL(`../${rotas[link.href]}`, import.meta.url)), `${link.href} sem página`);
-      assert.match(link.rotulo, /^(Abrir|Ver|Se eu) /, `${d.id}: ${link.rotulo}`);
+      assert.match(link.rotulo, /^(Abrir|Ver|Contar) /, `${d.id}: ${link.rotulo}`);
     }
   }
 });

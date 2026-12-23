@@ -31,6 +31,7 @@ const {
   TEXTOS_VONTADE_PRUMO,
   textosLivres,
   tipoDoPasso,
+  tituloAntigoDoGatilho,
   tituloDoGatilho,
 } = await import("../lib/prumo/plano-vontade.ts");
 const { temTermoDeRisco, TERMOS_RISCO_PRUMO } = await import("../lib/prumo/risco.ts");
@@ -115,9 +116,10 @@ test("textosLivres: só o que a pessoa escreveu, não as opções prontas", () =
   assert.deepEqual(textosLivres(plano, ["Tomar um banho"]), ["à noite", "eu consigo", "ouvir música"]);
 });
 
-test("tituloDoGatilho: 'Se for' com o rótulo em minúscula", () => {
-  assert.equal(tituloDoGatilho("Com estresse ou ansiedade"), "Se for com estresse ou ansiedade");
+test("tituloDoGatilho: 'Plano para' com o rótulo em minúscula, e o título antigo guardado no aparelho", () => {
+  assert.equal(tituloDoGatilho("Estresse ou ansiedade"), "Plano para: estresse ou ansiedade");
   assert.equal(tituloDoGatilho("  "), "");
+  assert.equal(tituloAntigoDoGatilho("Com estresse ou ansiedade"), "Se for com estresse ou ansiedade");
 });
 
 test("temTermoDeRisco do Prumo: os termos novos da P3-T12 e os do Fôlego", () => {

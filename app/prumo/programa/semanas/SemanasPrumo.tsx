@@ -12,16 +12,7 @@ import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDado
 
 // Programa: a lista das 8 semanas (redesenho do painel, etapa 1). O rótulo de estado fica acima do título. Três
 // estados: concluída (reabre), atual (destacada) e futura (título e data). Semana que chegou mas espera a anterior
-// terminar fica cinza, com "Libera depois da semana N". Conta de teste abre as 8.
-
-// Corta na última palavra inteira que cabe em `limite` caracteres, sem deixar pontuação solta antes das reticências.
-function cortarPorPalavra(texto: string, limite: number) {
-  if (texto.length <= limite) return texto;
-  const corte = texto.slice(0, limite);
-  const espaco = corte.lastIndexOf(" ");
-  const base = espaco > 0 ? corte.slice(0, espaco) : corte;
-  return `${base.replace(/[\s,;:.\-]+$/, "")}...`;
-}
+// terminar fica cinza, com "Abre quando você terminar a semana N". Conta de teste abre as 8.
 
 // Tudo aqui lê `aparencia`: a conta de teste abre as 8 (`abre`), mas a lista tem a cara de cliente.
 function rotuloDoEstado(semana: SemanaDoPrograma) {
@@ -72,7 +63,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
               rotulo={rotuloDoEstado(semana)}
               titulo={modulo?.titulo ?? T.semana(semana.numero)}
-              apoio={semana.aparencia.estado === "futura" ? T.apoioFutura : descricao ? cortarPorPalavra(descricao, 70) : undefined}
+              apoio={semana.aparencia.estado === "futura" ? T.apoioFutura : (descricao ?? undefined)}
             />
           );
         })}

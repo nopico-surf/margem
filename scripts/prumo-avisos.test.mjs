@@ -47,12 +47,12 @@ test("e-mail parado pela pessoa não sai", () => {
 test("textos dos dois avisos", () => {
   const acesso = mensagemAcessoLiberado("Ana", "https://x/p");
   assert.equal(acesso.assunto, "Seu acesso está liberado");
-  assert.deepEqual(acesso.paragrafos, ["Oi, Ana.", "O seu acesso na Margem está liberado. A primeira leitura tem uns 7 minutos."]);
+  assert.deepEqual(acesso.paragrafos, ["Oi, Ana.", "O seu acesso está liberado. Para começar, tem um texto de uns 8 minutos."]);
   assert.equal(acesso.botao.rotulo, "Abrir programa");
   const leitura = mensagemLeituraNova("Ana", 3, "https://x/p");
-  assert.equal(leitura.assunto, "A leitura desta semana chegou");
-  assert.deepEqual(leitura.paragrafos, ["Oi, Ana.", "A leitura 3 já está disponível."]);
-  assert.equal(leitura.botao.rotulo, "Ler leitura 3");
+  assert.equal(leitura.assunto, "A semana 3 já abriu");
+  assert.deepEqual(leitura.paragrafos, ["Oi, Ana.", "Já dá para ler o texto da semana 3. Leva uns 8 minutos."]);
+  assert.equal(leitura.botao.rotulo, "Abrir programa");
   assert.deepEqual(parametrosWhatsappLeitura(3, "https://x/p"), ["3", "https://x/p"]);
   assert.equal(mensagemLeituraNova(null, 2, "u").paragrafos[0], "Oi.");
 });

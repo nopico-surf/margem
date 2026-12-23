@@ -44,16 +44,16 @@ function saudacao(nome: string | null) {
 export function mensagemAcessoLiberado(nome: string | null, href: string): Mensagem {
   return {
     assunto: "Seu acesso está liberado",
-    paragrafos: [saudacao(nome), "O seu acesso na Margem está liberado. A primeira leitura tem uns 7 minutos."],
+    paragrafos: [saudacao(nome), "O seu acesso está liberado. Para começar, tem um texto de uns 8 minutos."],
     botao: { rotulo: "Abrir programa", href },
   };
 }
 
 export function mensagemLeituraNova(nome: string | null, numero: number, href: string): Mensagem {
   return {
-    assunto: "A leitura desta semana chegou",
-    paragrafos: [saudacao(nome), `A leitura ${numero} já está disponível.`],
-    botao: { rotulo: `Ler leitura ${numero}`, href },
+    assunto: `A semana ${numero} já abriu`,
+    paragrafos: [saudacao(nome), `Já dá para ler o texto da semana ${numero}. Leva uns 8 minutos.`],
+    botao: { rotulo: "Abrir programa", href },
   };
 }
 

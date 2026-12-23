@@ -2,8 +2,8 @@
 // texto livre e sem campo obrigatório de contexto. Textos, opções e a limpeza do que vem do navegador.
 //
 // Sem import de runtime: o teste (scripts/prumo-diario.test.mjs) roda direto no .ts. Os rótulos das perguntas
-// "O que você sentia antes?" e "O que o uso resolveu na hora?" são os de `gatilhos` e `ganho` do diagnóstico
-// (rotuloDaOpcao, na tela); aqui ficam só os valores, e o teste confere que são os mesmos do diagnóstico.
+// "O que estava acontecendo antes?" são os ROTULOS_SITUACAO daqui; os de "Na hora, usar ajudou em quê?" são os de `ganho`
+// do diagnóstico (rotuloDaOpcao, na tela). Os valores são os mesmos do diagnóstico, e o teste confere.
 
 import type { Familia, Gatilho, Respostas } from "./diagnostico";
 
@@ -22,7 +22,7 @@ export const USOS: Opcao<Uso>[] = [
 // Passo 2: a pergunta e as opções saem da família principal (a primeira marcada no diagnóstico).
 export const QUANTIDADES: Record<TipoQuantidade, { pergunta: string; opcoes: Opcao[] }> = {
   doses: {
-    pergunta: "Quantas doses, mais ou menos? Uma dose é uma lata de cerveja, uma taça de vinho ou uma dose de destilado.",
+    pergunta: "Quantas doses, mais ou menos? Conta como 1 dose: uma lata de cerveja, uma taça de vinho ou um copinho de cachaça, vodca ou uísque.",
     opcoes: [
       { valor: "1_2", rotulo: "1 ou 2" },
       { valor: "3_4", rotulo: "3 ou 4" },
@@ -40,11 +40,11 @@ export const QUANTIDADES: Record<TipoQuantidade, { pergunta: string; opcoes: Opc
     ],
   },
   costume: {
-    pergunta: "Comparado ao que costuma usar, foi...",
+    pergunta: "Foi mais ou menos do que você costuma usar?",
     opcoes: [
-      { valor: "menos", rotulo: "Menos que o costume" },
+      { valor: "menos", rotulo: "Menos" },
       { valor: "igual", rotulo: "O de sempre" },
-      { valor: "mais", rotulo: "Mais que o costume" },
+      { valor: "mais", rotulo: "Mais" },
     ],
   },
 };
@@ -69,7 +69,7 @@ export type CampoContexto = "com_quem" | "onde" | "antes" | "resolveu";
 export type Contexto = Record<CampoContexto, string[]>;
 
 export const COM_QUEM: Opcao[] = [
-  { valor: "ninguem", rotulo: "Sem ninguém" },
+  { valor: "ninguem", rotulo: "Só eu" },
   { valor: "amigos", rotulo: "Amigos" },
   { valor: "familia", rotulo: "Família" },
   { valor: "colegas", rotulo: "Colegas" },
@@ -87,6 +87,23 @@ export const ONDE: Opcao[] = [
 
 // Os valores de `gatilhos` e de `ganho` do diagnóstico, na mesma ordem.
 export const ANTES: Gatilho[] = ["estresse", "tristeza", "pessoas", "dinheiro", "tedio", "cansaco", "nao_sei"];
+
+// Os mesmos valores com rótulo curto, só para os exercícios (diário, mapa, plano e escorregão). No diagnóstico valem
+// os de lá, escritos para "Quando a vontade costuma aparecer?".
+export const ROTULOS_SITUACAO: Record<Gatilho, string> = {
+  estresse: "Estresse ou ansiedade",
+  tristeza: "Tristeza ou solidão",
+  pessoas: "Certas pessoas ou festas",
+  dinheiro: "Dinheiro na mão",
+  tedio: "Fim do dia ou tempo sobrando",
+  cansaco: "Cansaço, dor ou noite sem dormir",
+  nao_sei: "Não sei dizer",
+};
+
+export function rotuloDaSituacao(valor: string) {
+  return ROTULOS_SITUACAO[valor as Gatilho] ?? valor;
+}
+
 export const RESOLVEU: Ganho[] = ["relaxar", "esquecer", "social", "energia", "dormir", "virar_o_jogo", "nao_sei"];
 
 const VALORES_CONTEXTO: Record<CampoContexto, readonly string[]> = {
@@ -98,28 +115,28 @@ const VALORES_CONTEXTO: Record<CampoContexto, readonly string[]> = {
 
 export const CAMPOS_CONTEXTO: CampoContexto[] = ["com_quem", "onde", "antes", "resolveu"];
 
-// O título ("Como foi hoje?") é o do cartão 8 do painel, TEXTOS_PAINEL_PRUMO.registroTitulo.
 export const TEXTOS_DIARIO_PRUMO = {
-  dia: "Sobre qual dia?",
+  titulo: "Como foi o dia?",
+  dia: "Qual dia você quer registrar?",
   dias: ["Hoje", "Ontem", "Anteontem"],
-  usou: "Neste dia, você usou?",
+  usou: "Você usou neste dia?",
   // Nível 1.
   passouMal:
     "Se ainda estiver passando mal, ou alguém perto de você, ligue 192 agora: dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte são sinais de emergência.",
   ligar192: "Ligar 192",
   verOQueFazer: "Ver o que fazer",
-  vontade: "Antes de usar, a vontade estava...",
-  salvar: "Salvar o registro",
-  contarMais: "Contar mais",
+  vontade: "Antes de usar, como estava a vontade?",
+  salvar: "Salvar este dia",
+  contarMais: "Contar mais detalhes",
   perguntasContexto: {
     com_quem: "Com quem você estava?",
-    onde: "Onde?",
-    antes: "O que você sentia antes?",
-    resolveu: "O que o uso resolveu na hora?",
+    onde: "Onde você estava?",
+    antes: "O que estava acontecendo antes?",
+    resolveu: "Na hora, usar ajudou em quê?",
   } as Record<CampoContexto, string>,
-  jaRegistrado: "Você já registrou este dia. Salvar substitui o que estava.",
-  registrado: "Registrado.",
-  registradoComUso: "Registrado. Anotar os dias difíceis também é o que deixa o seu mapa honesto.",
+  jaRegistrado: "Você já registrou este dia. Se salvar de novo, vale o novo.",
+  registrado: "Dia registrado.",
+  registradoComUso: "Dia registrado. Esses dias ajudam a ver o que se repete no seu uso.",
 };
 
 // "2026-12-16" no horário de Brasília. A tela e a rota usam o mesmo relógio, para "hoje" ser o mesmo dia.

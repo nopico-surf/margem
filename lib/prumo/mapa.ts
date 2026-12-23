@@ -131,9 +131,9 @@ export function inicioDoMapa(agora: Date) {
 }
 
 export const JEITOS: Array<{ valor: Jeito; rotulo: string; descricao: string }> = [
-  { valor: "evitar", rotulo: "Evitar", descricao: "Ficar longe do que puxa a vontade, antes de ela chegar." },
-  { valor: "ambiente", rotulo: "Mudar o ambiente", descricao: "Sair do lugar ou mudar o que está ao seu redor quando a vontade vier." },
-  { valor: "outra_coisa", rotulo: "Fazer outra coisa", descricao: "Ocupar o corpo e a cabeça por uns minutos, até a onda baixar." },
+  { valor: "evitar", rotulo: "Ficar longe", descricao: "Não chegar perto do que dá vontade." },
+  { valor: "ambiente", rotulo: "Sair do lugar", descricao: "Mudar de lugar quando a vontade vier." },
+  { valor: "outra_coisa", rotulo: "Fazer outra coisa", descricao: "Ocupar uns minutos até ela baixar." },
 ];
 
 // Sugestões concretas por gatilho e por jeito, mostradas como chips na etapa do texto. Vêm de estratégias
@@ -145,7 +145,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     evitar: [
       "Nos dias de muita pressão, não passo no lugar onde costumo comprar.",
       "Deixo o que uso longe de casa nos dias mais pesados.",
-      "Separo 10 minutos no fim do trabalho antes de qualquer outra coisa.",
+      "No fim do trabalho, paro 10 minutos para respirar antes de sair.",
     ],
     ambiente: [
       "Se a tensão subir, saio do lugar e dou uma volta de 10 minutos.",
@@ -173,13 +173,13 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     outra_coisa: [
       "Mando um oi para alguém e deixo a conversa rolar, sem falar do uso.",
       "Tomo um banho e troco de roupa.",
-      "Deixo a vontade como uma onda e espero 15 minutos antes de decidir qualquer coisa.",
+      "Espero 15 minutos antes de decidir qualquer coisa.",
       "Ligo para o 188 (CVV) se estiver pesado demais, a qualquer hora.",
     ],
   },
   pessoas: {
     evitar: [
-      "Por enquanto, não aceito convite de lugar onde o uso é o centro da noite.",
+      "Por enquanto, não vou a lugar onde todo mundo vai usar.",
       "Aviso antes que não vou usar, para não ter de explicar na hora.",
       "Escolho encontros de dia ou em lugares sem bebida.",
     ],
@@ -187,7 +187,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
       "Se oferecerem, digo 'hoje não' e vou para outro canto.",
       "Chego com um horário de saída combinado e vou embora quando chegar.",
       "Fico perto de quem sabe que estou me cuidando.",
-      "Levo algo de que eu goste para ter um copo na mão.",
+      "Fico com um copo de água ou refrigerante na mão.",
     ],
     outra_coisa: [
       "Se oferecerem, digo a frase que deixei pronta e mudo de assunto.",
@@ -203,7 +203,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     ],
     ambiente: [
       "Se estiver com dinheiro na mão, vou direto para casa e pago o que preciso primeiro.",
-      "Evito o caminho onde costumo gastar com isso.",
+      "Mudo de caminho para não passar onde costumo gastar com isso.",
       "Faço as compras da semana logo que o dinheiro entra.",
     ],
     outra_coisa: [
@@ -220,7 +220,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     ],
     ambiente: [
       "Quando sobrar tempo, saio de casa e vou a algum lugar, mesmo perto.",
-      "Mudo a arrumação do cômodo onde costumo ficar parado.",
+      "Mudo os móveis do cômodo onde passo mais tempo.",
       "Vou a um lugar com movimento, como praça, mercado ou academia.",
     ],
     outra_coisa: [
@@ -234,7 +234,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     evitar: [
       "Não pulo refeição nem água, porque fome e sede aumentam a vontade.",
       "Vou deitar mais cedo nos dias em que dormi mal.",
-      "Evito decidir algo importante quando estou muito cansado(a).",
+      "Não decido nada importante quando o cansaço está grande.",
     ],
     ambiente: [
       "Deito em um lugar quieto e escuro por 20 minutos, mesmo sem dormir.",
@@ -262,8 +262,8 @@ export function gatilhosDoPlano(mapa: Mapa): Gatilho[] {
 
 export type PlanoGatilho = { gatilho: Gatilho; jeito: Jeito; plano: string; dificuldade: number };
 
-// O plano só vale completo. `gatilho` é o id do diagnóstico: o plano para a vontade escreve "Se for" mais o
-// rótulo dele em minúscula (tituloDoGatilho, lib/prumo/plano-vontade.ts).
+// O plano só vale completo. `gatilho` é o id do diagnóstico: o plano para a vontade escreve "Plano para:" mais
+// o rótulo dele em minúscula (tituloDoGatilho, lib/prumo/plano-vontade.ts).
 export function sanitizarPlanoGatilho(entrada: unknown): PlanoGatilho | null {
   if (!entrada || typeof entrada !== "object") return null;
   const bruto = entrada as Record<string, unknown>;
@@ -289,16 +289,16 @@ export const TEXTOS_MAPA_PRUMO = {
   ultimaVezTitulo: "Pense na última vez que você usou",
   perguntas: {
     onde: "Onde você estava?",
-    com_quem: "Com quem?",
-    antes: "O que você sentia logo antes?",
-    resolveu: "O que o uso resolveu na hora?",
-    pesou: "E no dia seguinte, o que pesou?",
+    com_quem: "Com quem você estava?",
+    antes: "O que estava acontecendo antes?",
+    resolveu: "Na hora, usar ajudou em quê?",
+    pesou: "No dia seguinte, o que ficou ruim?",
   } as Record<CampoUltimaVez, string>,
-  nadaPesou: "Nada pesou",
+  nadaPesou: "Nada ficou ruim",
   // [PENDÊNCIA DO FUNDADOR: confirmar] A fila só traz o botão da última pergunta; este é o do Fôlego.
   continuar: "Continuar",
   verMapa: "Ver mapa",
-  mapaTitulo: "O seu mapa",
+  mapaTitulo: "Mapa do seu uso",
   vontades: ({ passou, total }: ResumoDeVontades) =>
     passou === total
       ? total === 1
@@ -307,23 +307,24 @@ export const TEXTOS_MAPA_PRUMO = {
       : `Das ${total} vezes em que você abriu o plano para a vontade, ela passou em ${passou}.`,
   antes: (itens: string[]) => `O que costuma vir antes: ${juntar(itens)}.`,
   resolve: (ganho: string) => `O que o uso resolve na hora: ${ganho}.`,
-  cobra: (custos: string[]) => `O que ele tem cobrado: ${juntar(custos)}.`,
+  cobra: (custos: string[]) => `O que o uso tem custado: ${juntar(custos)}.`,
   dias: (comUso: number, semUso: number) =>
     `Nos últimos 14 dias, você registrou ${comUso} ${comUso === 1 ? "dia" : "dias"} com uso e ${semUso} sem. Dias sem registro não entram na conta.`,
   poucoRegistro:
-    "Com mais alguns dias no diário, o mapa fica mais parecido com a sua rotina. Por enquanto, ele usa o que você contou no diagnóstico.",
-  montarPlano: "Montar plano",
-  planoTitulo: "Um plano para um gatilho",
-  qualPreparar: "Qual destes você quer preparar primeiro?",
-  qualJeito: "Que jeito você quer tentar?",
+    "Por enquanto, o mapa usa o que você respondeu até aqui. Com mais dias no diário, ele fica mais parecido com a sua rotina.",
+  montarPlano: "Montar um plano",
+  planoTitulo: "Plano para a próxima vez",
+  qualPreparar: "Para qual situação você quer um plano?",
+  qualJeito: "O que você prefere tentar?",
   oQueFazer: "Da próxima vez que isso acontecer, o que você vai fazer?",
-  sugestoesTitulo: "Ideias para começar. Toque em uma e ajuste do seu jeito.",
+  sugestoesTitulo: "Toque numa ideia ou escreva a sua.",
   // [PENDÊNCIA DO FUNDADOR: confirmar] Rótulo de dentro do campo: a pergunta não cabe nele no celular.
-  campoPlano: "O meu plano",
-  quaoDificil: "De 1 a 10, quão difícil parece?",
+  campoPlano: "O que eu vou fazer",
+  quaoDificil: "De 1 a 10, o quanto parece difícil?",
   maisFacil: "1 é bem fácil",
   maisDificil: "10 é bem difícil",
-  puxado: "Parece puxado. Que tal um plano mais fácil? O melhor plano é o que cabe na sua semana.",
+  puxado: "Parece difícil demais. Que tal voltar e escolher algo mais fácil?",
   salvar: "Salvar plano",
-  salvo: "Plano salvo. Ele aparece também no seu plano para a vontade.",
+  salvo: "Plano salvo. Ele vai aparecer na aba Vontade.",
+  voltarInicio: "Voltar ao início",
 };

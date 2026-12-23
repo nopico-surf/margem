@@ -1,8 +1,8 @@
 ---
 numero: 8
-titulo: "Manter o que mudou, e se escorregar"
-descricao: "Montar um plano para depois das 8 semanas, saber o que fazer se escorregar e reconhecer a hora de buscar mais ajuda."
-regua: "Chegar ao fim do programa pode trazer alívio e também medo de ficar sem o apoio da semana. As duas coisas são comuns. O que você aprendeu continua aqui, e o plano da vontade e o 'Usei fora do que combinei' seguem abertos."
+titulo: "Manter o que mudou e saber o que fazer se escorregar"
+descricao: "Montar um plano para depois das 8 semanas, saber o que fazer se escorregar e quando buscar mais ajuda."
+regua: "Chegar ao fim do programa pode dar alívio e também medo de ficar sem o apoio da semana. É comum sentir os dois. O seu plano para a vontade e o botão 'Contar que usei' continuam na tela de início."
 publicado: true
 audio: ""
 video: ""
@@ -52,53 +52,53 @@ Fontes:
 - CVV 188: https://www.conass.org.br/prevencao-ao-suicidio-conta-com-ligacao-gratuita-em-todo-pais/
 Naloxona: não citada como recurso da pessoa (sem acesso a leigos no Brasil, UNODC/Cdesc). Em overdose, 192. -->
 
-## Manter pede cuidado também nos dias bons
+## O plano continua depois das 8 semanas
 
-Começar uma mudança costuma ter energia. Manter é mais silencioso: a vida aperta, ou bate a confiança de que agora está tudo sob controle.
+No começo, costuma ter mais pique. Depois, a vida aperta, ou vem a ideia de que agora está tudo sob controle, e o cuidado vai ficando de lado.
 
-Por isso, o plano continua valendo depois das 8 semanas, inclusive nos dias em que parece que não precisa mais.
+Por isso, continue com o plano, também nos dias em que parece que não precisa mais.
 
 :::se meta=entender
-Você escolheu entender. Depois destas semanas, talvez já saiba melhor o que o uso te dá e o que cobra. Se quiser mudar algo agora, o plano abaixo serve como ponto de partida.
+Você escolheu entender. Se agora quiser mudar alguma coisa no uso, o plano das próximas telas serve de começo. Aqui, escorregar é usar diferente do que você combinou.
 :::
 
 :::se meta=menos_risco
-A sua meta é usar com menos risco. Aqui, escorregar é usar sem os cuidados que você combinou, como misturar ou usar sem ninguém por perto.
+A sua meta é usar com menos risco. Aqui, escorregar é deixar de lado os cuidados que você combinou, como misturar ou usar sem ninguém por perto.
 :::
 
 :::se meta=diminuir
-A sua meta é diminuir. Aqui, escorregar é passar do limite que você combinou.
+A sua meta é usar menos. Aqui, escorregar é passar do máximo que você combinou, ou usar num dia que era sem usar.
 :::
 
 :::se meta=parar
-A sua meta é parar. Aqui, escorregar é voltar a usar, mesmo que uma vez.
+A sua meta é dar um tempo ou parar. Aqui, escorregar é voltar a usar, mesmo que uma vez.
 :::
 
-## Escorregar não é voltar ao começo
+## Escorregar não apaga o que você já fez
 
-Uma escorregada é um uso fora do combinado. Recaída é quando o uso volta a ficar sem controle. Uma pode levar à outra, e muitas vezes quem decide isso é o pensamento que vem logo depois: "já estraguei tudo, então tanto faz".
+Escorregar é usar fora do combinado, e pode acontecer com quem está mudando. Muitas vezes, o que mais atrapalha é o pensamento que vem logo depois: "já estraguei tudo, então tanto faz".
 
-Não estragou. O que aconteceu diz mais sobre a situação do que sobre quem você é. E também não é permissão para continuar: é informação para ajustar o plano.
+Você não estragou tudo. Dá para parar por aqui e voltar ao combinado.
 
-Recomeçar faz parte de qualquer caminho que vale a pena. Os dias bons que vieram antes continuam contando.
+Os dias bons que vieram antes continuam valendo.
 
-## Se escorregar, quatro passos
+## O que fazer se escorregar
 
-1. **Parar onde está e sair do lugar,** se der.
-2. **Avisar alguém** do seu plano. Não precisa explicar tudo: "Hoje foi difícil, me liga?"
-3. **Não decidir nada grande nas próximas horas.** Nem "nunca mais", nem "agora tanto faz".
-4. **No dia seguinte, olhar a cadeia:** o que veio antes, e em que ponto dava para virar.
+1. **Parar por aqui** e sair do lugar, se der.
+2. **Falar com alguém** do seu plano. Não precisa explicar tudo: "Hoje foi difícil, me liga?"
+3. **Deixar decisões grandes para depois.** Nem "nunca mais", nem "agora tanto faz".
+4. **No dia seguinte, lembrar o que veio antes:** onde você estava, com quem e o que sentiu.
 
-No painel, o "Usei fora do que combinei" fica sempre aberto e guia esses passos.
+O botão "Contar que usei" fica na tela de início, para tocar a qualquer hora. Ele mostra o que fazer, um passo de cada vez.
 
-## O seu plano para depois
+## Seu plano para os próximos meses
 
-Pense nas próximas semanas e meses:
+Pense no que vem pela frente:
 
-- **Sinais de alerta:** dormir mal, se isolar, pensar "eu dou conta", dinheiro sobrando, largar o que te faz bem.
-- **Situações que vêm aí:** festas, fim de ano, viagens, datas difíceis, uma mudança no trabalho.
+- **Sinais de que a vontade pode voltar:** dormir mal, se isolar, pensar "eu dou conta", dinheiro sobrando, largar o que te faz bem.
+- **Datas e situações que vêm aí:** festas, fim de ano, viagens, aniversário de uma perda, uma mudança no trabalho.
 - **Quem chamar:** duas pessoas, e o que pedir a cada uma.
-- **O que fazer:** abrir o plano da vontade, refazer o combinado para menos, voltar a um módulo.
+- **O que fazer:** abrir o plano para a vontade, deixar o combinado mais leve ou reler uma semana do programa.
 
 ## Quando buscar mais ajuda
 
@@ -248,21 +248,21 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 ## Exercício da semana
 
 :::exercicio id=escorregar acao=plano_vontade
-**Quem avisar se escorregar:** Confira as duas pessoas do seu plano para a vontade. São elas que aparecem no "Usei fora do que combinei".
+**Quem chamar se escorregar:** Abra o seu plano para a vontade e confira se as duas pessoas ainda são as certas. São elas que aparecem quando você toca em "Contar que usei".
 :::
 
 :::exercicio id=continuidade acao=marcar
-**O meu plano para depois:** Escreva, onde preferir, três sinais de alerta seus, uma situação que vem aí e quem chamar. Marque quando tiver feito.
+**Meu plano para os próximos meses:** No papel ou no celular, anote três sinais de que a vontade pode voltar, uma situação que vem aí e quem chamar. Exemplo: "Dormir mal. Festa de fim de ano. Minha irmã." Quando fizer, marque aqui.
 :::
 
 :::exercicio id=ajuda acao=profissional
-**Mais apoio, se quiser:** Veja os profissionais parceiros e os serviços perto de você, para ter um contato salvo antes de precisar.
+**Deixar um contato salvo:** Veja os profissionais parceiros e salve o contato de um deles antes de precisar.
 :::
 
 ## Na prática, nesta semana
 
 - Conferir as duas pessoas do plano para a vontade.
-- Escrever três sinais de alerta seus.
+- Anotar três sinais de que a vontade pode voltar.
 - Olhar o calendário e marcar uma situação de risco que vem aí, com o que fazer.
 - Combinar com duas pessoas que você pode chamar.
 - Deixar salvo um serviço ou profissional, antes de precisar.
@@ -270,15 +270,15 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 ## Onde buscar ajuda
 
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades. Em muitos lugares, dá para ir direto.
-- **UBS:** a porta de entrada do SUS, inclusive para conversar sobre remédios que ajudam.
+- **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa, inclusive sobre remédios que ajudam.
 
 :::se familia=alcool
-- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e on-line, para quem quer parar de beber.
+- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e online, para quem quer parar de beber.
 :::
 
 :::se familia=apostas
-- **Jogadores Anônimos:** grupos gratuitos, com reuniões on-line para todo o país.
-- **Meu SUS Digital:** atendimento on-line gratuito e sigiloso para quem tem problema com apostas.
+- **Jogadores Anônimos:** grupos gratuitos, com reuniões online para todo o país.
+- **Meu SUS Digital:** atendimento online gratuito e sigiloso para quem tem problema com apostas.
 :::
 
 :::se familia=nicotina
@@ -295,12 +295,12 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 
 Em emergência, ligue 192. Para conversar, a qualquer hora e de graça, 188.
 
-[Precisa de ajuda agora?](/prumo/ajuda-agora)
+[Ver ajuda agora](/prumo/ajuda-agora)
 
-## Oito semanas depois
+## Você chegou ao fim das 8 semanas
 
-Talvez muita coisa tenha mudado, talvez pouca. De qualquer jeito, você olhou de perto para algo que muita gente passa a vida sem olhar.
+Talvez muita coisa tenha mudado, talvez pouca. O que você montou continua no programa, para usar quando quiser.
 
-Mudança raramente anda em linha reta, e nada aqui é garantido. O que você construiu nestas semanas continua seu.
+Se a vontade voltar, abra o seu plano. Se escorregar, toque em "Contar que usei".
 
 @resumo

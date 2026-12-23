@@ -1,8 +1,8 @@
 ---
 numero: 5
-titulo: "Dizer não e pedir o que você precisa"
-descricao: "Recusar uma oferta sem se explicar demais, diminuir o acesso ao que puxa para o uso e pedir apoio a quem está perto."
-regua: "Dizer não costuma ser mais difícil com quem a gente gosta do que com estranhos. Nas primeiras vezes, a frase pode sair travada, e alguém pode insistir ou estranhar. Isso é comum e não quer dizer que deu errado."
+titulo: "Como dizer não e pedir ajuda"
+descricao: "Recusar quando alguém oferece, deixar o uso menos à mão e pedir ajuda a alguém de confiança."
+regua: "Falar não para um amigo costuma ser mais difícil do que para um estranho. Nas primeiras vezes, a frase pode travar, e a pessoa pode insistir ou estranhar. Isso é comum e não quer dizer que deu errado."
 publicado: true
 cenario_simulador: "oferta-de-amigo"
 audio: ""
@@ -51,97 +51,97 @@ Fontes:
 [NÃO CONFIRMADO em fonte] Não confrontar quem vende, principalmente com dívida: cuidado clínico de bom senso
 (pesquisa/modulos.md, seção 5, "Riscos"). -->
 
-## Por que treinar o não
+## Por que ensaiar antes
 
-Quase toda mudança esbarra num momento simples: alguém oferece. Um amigo, uma festa, uma mensagem no celular. Quando a resposta não está na ponta da língua, o sim sai antes de você pensar.
+Quase sempre chega uma hora em que alguém oferece: um amigo, alguém na festa, uma mensagem no celular. Sem uma resposta pronta, o sim pode sair antes de você pensar.
 
-Treinar a recusa faz parte dos programas mais estudados para quem quer mudar a relação com o uso. Treinar, aqui, é ensaiar antes, sem pressão.
+Por isso, nesta semana você ensaia como recusar. Esse ensaio faz parte dos programas mais estudados para quem quer mudar o uso.
 
 :::se meta=entender
-Você escolheu entender antes de decidir. Nesta semana, não precisa recusar nada: repare em quem oferece, quando, e como você costuma responder.
+Você escolheu entender antes de decidir. Nesta semana, repare em quem oferece, a que horas e no que você costuma responder. O treino serve para testar respostas, sem precisar recusar nada na vida real.
 :::
 
 :::se meta=menos_risco
-A sua meta é usar com menos risco. Aqui, dizer não pode ser recusar a mistura, a rodada a mais ou o uso sem ninguém por perto.
+A sua meta é usar com menos risco. O seu "não" pode ser para a mistura, para a rodada a mais ou para o uso sem ninguém por perto.
 :::
 
 :::se meta=diminuir
-A sua meta é diminuir. Aqui, o não que mais conta costuma ser o da rodada a mais, depois do seu limite.
+A sua meta é usar menos. O "não" que mais ajuda costuma ser para a rodada ou a aposta a mais, quando você já chegou no seu máximo.
 :::
 
 :::se meta=parar
-A sua meta é parar. Aqui, vale um não claro, e pedir que não ofereçam de novo.
+A sua meta é dar um tempo ou parar. Diga um "não" claro e peça que não ofereçam de novo.
 :::
 
-## Um não que funciona
+## Como dizer não
 
-- **Diga não primeiro.** Rápido, antes de procurar desculpa.
-- **Sem explicação comprida.** Quanto mais justificativa, mais espaço para insistirem.
-- **Sem "talvez depois".** Isso deixa a porta aberta para a próxima oferta.
-- **Olhe nos olhos e fale com calma.** Firmeza não precisa de grosseria.
+- **Diga não primeiro.** Antes de qualquer explicação.
+- **Sem explicação comprida.** Quanto mais você explica, mais a pessoa tem o que rebater.
+- **Sem "talvez depois".** Quem ouve isso costuma oferecer de novo.
+- **Fale olhando para a pessoa, com calma.** Dá para ter firmeza sem grosseria.
 - **Mude de assunto ou ofereça outra coisa.** "Bora comer alguma coisa?"
 - **Peça que não ofereçam mais.** "Se puder, não me oferece mais. Isso me ajuda."
 
 :::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
-Algumas frases para começar: "Não, valeu. Hoje tô de boa." "Tô dando um tempo nisso. Me acompanha num refri?"
+Frases que você pode usar: "Não, valeu. Hoje tô de boa." "Tô dando um tempo nisso. Me acompanha num refri?"
 :::
 
 :::se familia=apostas
-Algumas frases para começar: "Tô fora dessa, valeu." "Não vou entrar, mas vejo o jogo com vocês."
+Frases que você pode usar: "Tô fora dessa, valeu." "Não vou entrar, mas vejo o jogo com vocês."
 :::
 
-## Três cenas para ensaiar
+## Como é o treino de conversa
 
 :::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
-No treino de conversa, você ensaia três situações: alguém querido que oferece, uma festa ou um encontro de família, e alguém que insiste. Você responde do seu jeito e, no fim, recebe um retorno sobre o que funcionou.
+No exercício desta semana, você troca mensagens com uma inteligência artificial que faz o papel de outra pessoa. São três situações: um amigo que oferece, uma festa em família e alguém que insiste. No fim, você vê o que funcionou e o que dá para mudar.
 :::
 
 :::se familia=apostas
-No treino de conversa, você ensaia o convite para o bolão e a insistência que vem depois. Você responde do seu jeito e, no fim, recebe um retorno sobre o que funcionou.
+No exercício desta semana, você troca mensagens com uma inteligência artificial que faz o papel de um colega. Ele chama você para um bolão e depois insiste. No fim, você vê o que funcionou e o que dá para mudar.
 :::
 
 :::se familia=calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,outra
 Com quem vende, a conversa é outra, e não precisa de ensaio. Não responda, apague o contato e, se encontrar a pessoa, saia sem discutir, principalmente se houver dívida.
 :::
 
-## Diminuir o acesso
+## Deixar o uso menos à mão
 
-Recusar fica mais fácil quando a oferta chega menos. Pense de onde ela vem: quem oferece, onde você consegue, o que fica em casa, o que chega pelo celular.
+Fica mais fácil recusar quando menos gente oferece. Pense: quem costuma oferecer, onde você consegue, o que tem em casa e o que chega pelo celular.
 
 :::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
 - Silenciar ou apagar o contato de quem sempre oferece.
-- Sair de grupos de mensagem que giram em torno do uso.
+- Sair dos grupos de mensagem em que o assunto é usar.
 - Tirar de casa o que puxa para o uso.
-- Andar com menos dinheiro nos dias de mais risco.
+- Sair com pouco dinheiro nos dias em que a vontade costuma vir.
 :::
 
-Nada disso precisa ser para sempre. É um combinado com você, do tamanho desta semana.
+Escolha uma coisa para fazer nesta semana. Não precisa ser para sempre.
 
-## Pedir o que você precisa
+## Como pedir ajuda a alguém
 
-Às vezes o que mais ajuda não é recusar, é pedir. Um amigo pode chamar você para outro programa, alguém de casa pode deixar de lado o que te puxa, uma pessoa de confiança pode atender quando você mandar mensagem.
+Quem está perto pode ajudar com coisas simples. Um amigo pode chamar você para outro programa, quem mora com você pode não usar na sua frente, e uma pessoa de confiança pode responder quando você mandar mensagem.
 
-Um pedido em 4 passos:
+Um jeito de pedir, em 4 passos:
 
 1. **Comece por algo bom:** "Gosto muito de sair com você."
 2. **Fale de você:** "Tô tentando mudar uma coisa na minha vida."
 3. **Peça algo concreto:** "Me chama pra caminhar no sábado, em vez daquele rolê?"
 4. **Reconheça o lado da outra pessoa:** "Sei que pode ser estranho pra você também."
 
-Pedir é um jeito de dividir o peso. Quase toda sabedoria antiga repete a mesma coisa: ninguém se sustenta sem os outros.
+Você conta o que quiser contar. Não precisa falar de tudo.
 
 :::se familia=alcool
-## No caso do álcool
+## Recusar bebida
 
-Bebida aparece em quase todo encontro, e recusar costuma chamar atenção. Um copo de outra coisa na mão costuma diminuir as perguntas.
+Tem bebida em quase todo encontro, e recusar costuma chamar atenção. Ficar com um copo de outra coisa na mão costuma diminuir as perguntas.
 
-No acesso, o passo mais comum é não guardar bebida em casa. Comprar na hora, em vez de manter estoque, coloca uma pausa entre a vontade e o primeiro gole.
+Para deixar menos à mão, o mais comum é não guardar bebida em casa. Se precisar sair para comprar, você ganha um tempo entre a vontade e o primeiro gole.
 
 Se você bebe todos os dias ou o corpo reage quando fica sem, recusar tudo de uma vez pode não ser seguro. Converse com um [médico](#profissionais:psiquiatra) antes de cortar muito.
 :::
 
 :::se familia=calmante
-## No caso dos calmantes e remédios para dormir
+## Quando oferecem calmante ou remédio para dormir
 
 Muitas vezes o uso começou com receita, e isso não é culpa de ninguém. Aqui, dizer não costuma ser recusar o comprimido que alguém oferece "pra relaxar" e a bebida por cima do remédio: juntos, podem parar a respiração.
 
@@ -149,15 +149,15 @@ Pedir o que você precisa também vale com o [médico](#profissionais:psiquiatra
 :::
 
 :::se familia=remedio_indefinido
-## No caso dos remédios
+## Quando você não sabe qual é o remédio
 
 Quando não dá para saber bem que remédio é, o mais seguro é tratar como se pudesse dar abstinência e deixar a respiração lenta. Recuse remédio oferecido por outra pessoa e nunca misture com álcool.
 
-Um pedido que protege muito: leve a caixa ou a receita a uma UBS e pergunte o que é e como diminuir com segurança.
+Leve a caixa ou a receita a uma UBS (posto de saúde) e pergunte: "O que é este remédio? Como posso diminuir com segurança?"
 :::
 
 :::se familia=opioide
-## No caso dos opioides
+## Opioides: a dor e as misturas
 
 Se o remédio veio por causa de dor, o pedido mais importante pode ser para o [médico](#profissionais:psiquiatra): "A dor continua, e o remédio me preocupa. O que mais dá para fazer?"
 
@@ -165,73 +165,73 @@ Recuse sempre a mistura com álcool, calmantes ou remédios para dormir: juntos,
 :::
 
 :::se familia=estimulante
-## No caso da cocaína, do crack e de outros estimulantes
+## Quando oferecem cocaína, crack ou outro estimulante
 
 A oferta costuma vir junto com dinheiro na mão, e às vezes com bebida. Se para você a bebida costuma vir antes, o não mais importante pode ser para o primeiro copo. Juntas, cocaína e bebida também pesam mais no coração.
 
-No acesso: apague o contato de quem vende, saque menos dinheiro nos dias de risco e, se fizer sentido, deixe o cartão com alguém de confiança.
+Para deixar menos à mão: apague o contato de quem vende, saque menos dinheiro nos dias em que a vontade costuma vir e, se fizer sentido, deixe o cartão com alguém de confiança.
 :::
 
 :::se familia=empatogeno
-## No caso de bala e ecstasy
+## Quando oferecem bala ou ecstasy
 
-O uso costuma aparecer em festa, e a decisão quase sempre acontece lá, no meio do som e das pessoas. Ajuda decidir antes de sair, contar o combinado para quem vai com você e levar a frase na ponta da língua.
+A oferta costuma vir na festa, com música alta e todo mundo junto. Decida antes de sair, conte para quem vai com você e já leve uma frase pronta.
 
-Se oferecerem um comprimido que você não conhece, lembre que eles podem vir com outras substâncias misturadas. Recusar ali também é se proteger.
+Se oferecerem um comprimido que você não conhece, lembre que ele pode ter outras substâncias misturadas. Não aceitar também é se proteger.
 :::
 
 :::se familia=psicodelico
-## No caso dos psicodélicos
+## Quando chamam para usar psicodélico
 
-Convites para uma "experiência" muitas vezes vêm de gente querida e com boa intenção. Dá para recusar com respeito: "Não é o meu momento. Mas quero ouvir como foi pra você."
+O convite muitas vezes vem de gente querida e com boa intenção. Dá para recusar com carinho: "Agora não é pra mim. Mas quero ouvir como foi pra você."
 
-Se o que você busca é sentido ou um tempo para pensar na vida, vale dizer isso a quem está perto. Às vezes o pedido é por companhia para uma conversa longa, uma caminhada, um silêncio dividido.
+Se você usa para pensar na vida, dá para pedir companhia para isso: uma conversa longa ou uma caminhada com alguém de confiança.
 :::
 
 :::se familia=dissociativo
-## No caso da cetamina e de outros dissociativos
+## Quando oferecem cetamina ou outro dissociativo
 
-O uso costuma circular em festas e grupos pequenos, em que todo mundo se conhece. Recusar ali pode parecer sair do grupo, então vale ter a frase pronta na cabeça e uma alternativa, como sair para comer.
+Muitas vezes é sempre o mesmo grupo, em que todo mundo se conhece, e recusar pode parecer sair da turma. Leve uma frase pronta e outro convite, como sair para comer.
 
-No acesso, apague o contato de quem vende e repare em quais encontros o uso sempre aparece.
+Para deixar menos à mão, apague o contato de quem vende e repare em quais encontros sempre tem oferta.
 :::
 
 :::se familia=inalante
-## No caso dos inalantes
+## Quando oferecem loló, lança ou cola
 
-Loló, lança-perfume, cola e solventes costumam aparecer em grupo, muitas vezes entre gente bem nova. Recusar na frente dos outros pesa, então vale ter uma frase curta e um motivo para ir embora.
+Loló, lança-perfume, cola e solventes costumam aparecer em grupo. Recusar na frente dos outros é mais difícil, então leve uma frase curta e um motivo para ir embora.
 
-No acesso, tire de perto o que você usa para inalar, se der, e repare em quais lugares a oferta sempre aparece. Se você tem menos de 18 anos, o CAPS AD também atende, de graça.
+Se der, não deixe por perto o que você usa para inalar, e repare em que lugares sempre tem oferta. Se você tem menos de 18 anos, o CAPS AD, serviço do SUS para álcool e outras drogas, também atende, de graça.
 :::
 
 :::se familia=nps
-## No caso de K2, K9, spice e outras substâncias novas
+## Quando oferecem K2, K9 ou spice
 
 Elas muitas vezes chegam sem que se saiba direito o que são. Em São Paulo, já foram achados opioides muito fortes misturados em ervas vendidas desse jeito. Recusar aqui também é proteção.
 
-No acesso, apague o contato de quem vende e evite os lugares em que a oferta acontece.
+Para deixar menos à mão, apague o contato de quem vende e evite os lugares em que costumam oferecer.
 :::
 
 :::se familia=maconha
-## No caso da maconha
+## Quando a maconha está na roda
 
-A oferta costuma vir na roda, entre amigos, sem ninguém insistir muito. Mesmo assim, recusar a roda pode parecer recusar as pessoas. Dá para ficar, deixar passar e mudar de assunto, ou combinar outro programa com quem não fuma.
+A oferta costuma vir na roda, entre amigos, sem ninguém insistir muito. Mesmo assim, recusar pode parecer que você está recusando as pessoas. Dá para ficar, deixar passar e mudar de assunto, ou marcar outro programa com quem não fuma.
 
-No acesso, tire de casa seda, dichavador e o que mais estiver à mão.
+Para deixar menos à mão, não guarde em casa seda, dichavador e o que mais você usa para fumar.
 :::
 
 :::se familia=nicotina
-## No caso do cigarro
+## Quando oferecem cigarro
 
-A oferta é rápida e parece pequena: "Pega um, só um." Tenha a resposta na ponta da língua: "Não, valeu. Tô parando."
+A oferta é rápida e parece pequena: "Pega um, só um." Deixe uma resposta pronta: "Não, valeu. Tô dando um tempo."
 
-Os pedidos aqui são bem concretos: que não fumem perto de você nos primeiros dias, e que ninguém te dê cigarro mesmo se você pedir. Tirar de casa cigarros, isqueiro e cinzeiro também conta. O cigarro eletrônico tem venda proibida no Brasil e não é indicado como jeito de parar.
+Peça coisas bem claras: que não fumem perto de você nos primeiros dias e que ninguém te dê cigarro, mesmo se você pedir. Não deixe em casa cigarro, isqueiro e cinzeiro. O cigarro eletrônico tem venda proibida no Brasil e não é indicado como jeito de parar.
 :::
 
 :::se familia=apostas
-## No caso das apostas
+## Quando chamam para apostar
 
-Aqui, a oferta vem de muitos lados: o bolão do trabalho, o grupo de palpites, a propaganda, a notificação do aplicativo. Recusar pessoas é uma parte. A outra é cortar o que chega pelo celular.
+O convite vem de muitos lados: o bolão do trabalho, o grupo de palpites, a propaganda, o aviso do aplicativo. Além de recusar, dá para cortar o que chega pelo celular:
 
 - Sair dos grupos de palpites e desligar as notificações.
 - Apagar os aplicativos e bloquear os sites. A plataforma do governo bloqueia o seu CPF em todas as bets autorizadas de uma vez e corta a propaganda dirigida a você.
@@ -242,63 +242,63 @@ Aqui, a oferta vem de muitos lados: o bolão do trabalho, o grupo de palpites, a
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se o que você usa não estava na lista do diagnóstico
 
 Vale o cuidado maior: trate como se pudesse dar abstinência e deixar a respiração lenta, até um profissional dizer o que é. Recuse misturas, principalmente com álcool, e evite usar sem ninguém por perto.
 
-Contar a um profissional exatamente o que você usa é um pedido que protege. Quem atende precisa saber para poder ajudar.
+Conte a um profissional exatamente o que você usa. Quem atende precisa saber para poder ajudar.
 :::
 
 ## Exercício da semana
 
 :::exercicio id=treino_amigo acao=simulador cenario=oferta-de-amigo familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
-**Ensaiar com alguém querido que oferece:** Responda do seu jeito e veja o retorno no fim.
+**Um amigo oferece:** Treine dizer não para alguém de quem você gosta. São até 8 mensagens e, no fim, você vê o que funcionou e o que mudar.
 :::
 
 :::exercicio id=treino_festa acao=simulador cenario=oferta-na-festa familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
-**Ensaiar numa festa ou em família:** Recuse sem virar assunto e siga no encontro.
+**Alguém oferece numa festa em família:** Treine recusar rápido, com gente olhando. São até 8 mensagens.
 :::
 
 :::exercicio id=treino_insiste acao=simulador cenario=alguem-insiste familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
-**Ensaiar com alguém que insiste:** Mantenha o mesmo não, curto e calmo.
+**Alguém insiste:** Você já disse não, e a pessoa oferece de novo. Treine repetir o mesmo não, com calma. São até 8 mensagens.
 :::
 
 :::exercicio id=treino_apostas acao=simulador cenario=convite-para-apostar familia=apostas
-**Ensaiar um convite para apostar:** Responda ao convite para o bolão e à insistência que vem depois.
+**Um colega chama para apostar:** Treine recusar o bolão e a insistência que vem depois. São até 8 mensagens.
 :::
 
 :::exercicio id=frases acao=frases
-**Guardar as suas frases:** Salve as duas frases de recusa que mais combinaram com você.
+**Salvar duas frases:** Escolha duas frases prontas ou escreva as suas. Elas ficam salvas nas Ferramentas.
 :::
 
 :::exercicio id=acesso acao=marcar
-**Um passo no acesso:** Pense de onde vem a oferta para você, escolha um passo pequeno para esta semana e marque quando tiver dado.
+**Deixar o uso menos à mão:** Escolha uma coisa para fazer nesta semana, como apagar um contato ou sair de um grupo. Quando fizer, volte aqui e marque.
 :::
 
 :::exercicio id=pedido acao=marcar,simulador cenario=pedir-apoio
-**Fazer um pedido:** Escolha uma pessoa de confiança e monte, em 4 passos, um pedido concreto. Se quiser, ensaie antes no treino. Marque quando tiver feito.
+**Pedir ajuda a alguém:** Escolha uma pessoa de confiança e peça uma coisa clara, como "Me chama pra caminhar no sábado?". Se quiser, ensaie antes no treino. Depois de pedir, marque aqui.
 :::
 
 ## Na prática, nesta semana
 
 - Escolher uma frase de recusa e deixar salva no celular.
-- Ensaiar as cenas no treino de conversa.
-- Dar um passo para diminuir o acesso. Um só já conta.
-- Fazer um pedido concreto a uma pessoa de confiança.
+- Ensaiar no treino de conversa.
+- Fazer uma coisa para deixar o uso menos à mão. Uma só já conta.
+- Pedir ajuda a uma pessoa de confiança.
 - Se alguém insistir muito, ir embora mais cedo. Sair também é um jeito de dizer não.
 
 ## Onde buscar ajuda
 
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades. Em muitos lugares, dá para ir direto, sem encaminhamento.
-- **UBS:** porta de entrada do SUS para uma primeira conversa.
+- **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa.
 
 :::se familia=alcool
-- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e on-line, para quem quer parar de beber.
+- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e online, para quem quer parar de beber.
 :::
 
 :::se familia=apostas
-- **Jogadores Anônimos:** grupos gratuitos, com reuniões on-line para todo o país.
-- **Meu SUS Digital:** atendimento on-line gratuito e sigiloso para quem tem problema com apostas.
+- **Jogadores Anônimos:** grupos gratuitos, com reuniões online para todo o país.
+- **Meu SUS Digital:** atendimento online gratuito e sigiloso para quem tem problema com apostas.
 :::
 
 :::se familia=nicotina
@@ -309,10 +309,10 @@ Contar a um profissional exatamente o que você usa é um pedido que protege. Qu
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-- **Profissional:** um [psicólogo parceiro](#profissionais:psicologo) pode treinar essas conversas com você.
+- **Psicólogo:** um [psicólogo parceiro](#profissionais:psicologo) pode treinar essas conversas com você.
 
 @profissionais psicologo
 
 Se em algum momento vier vontade de se machucar, o CVV atende de graça pelo 188, a qualquer hora. Em emergência, ligue 192.
 
-[Precisa de ajuda agora?](/prumo/ajuda-agora)
+[Ver ajuda agora](/prumo/ajuda-agora)

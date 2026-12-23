@@ -8,7 +8,6 @@ import { GlifoCheckCircle } from "@/components/icons/glifos";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
-  MENOR_VALOR_OFERECIDO,
   SESSAO_MAXIMA,
   SESSAO_MINIMA,
   VALOR_SUGERIDO,
@@ -41,7 +40,6 @@ type Plano = "programa" | "acompanhamento";
 const MINIMO = VALORES_PROGRAMA[0];
 const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const MINIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[0];
-const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PROGRAMA_COM_ACOMPANHAMENTO.length - 1];
 
 // O total mínimo do programa com acompanhamento: R$ 37 + R$ 75.
 const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIMA;
@@ -49,15 +47,15 @@ const TOTAL_MINIMO_COM_ACOMPANHAMENTO = MINIMO_COM_ACOMPANHAMENTO + SESSAO_MINIM
 const CAMINHOS: Array<{ plano: Plano; titulo: string; selo?: string; preco: string; texto: string; forte?: string }> = [
   {
     plano: "programa",
-    titulo: "O Prumo",
+    titulo: "Só o programa",
     preco: `R$ ${MINIMO} a R$ ${MAXIMO}`,
-    texto: "As 8 semanas, com leitura, ferramentas e treino de conversa.",
+    texto: "As 8 semanas, com textos, exercícios, plano para a vontade e treino de conversa.",
   },
   {
     plano: "acompanhamento",
     titulo: "O Prumo com acompanhamento",
     selo: "20% de desconto no programa",
-    preco: `R$ ${MINIMO_COM_ACOMPANHAMENTO} a R$ ${MAXIMO_COM_ACOMPANHAMENTO}`,
+    preco: `A partir de R$ ${MINIMO_COM_ACOMPANHAMENTO} + sessão`,
     texto: `O programa com a primeira sessão com um psicólogo parceiro já incluída. Você escolhe o valor da sessão, de R$ ${SESSAO_MINIMA} a R$ ${SESSAO_MAXIMA}.`,
     forte: `O total começa em R$ ${TOTAL_MINIMO_COM_ACOMPANHAMENTO}, pago num Pix só.`,
   },
@@ -80,19 +78,19 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
       <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
         <div className="oferta-programa-faixa">
           <h2 id={idTitulo} className="oferta-programa-rotulo">
-            Valor para aderir ao programa:
+            Quanto custa o programa
           </h2>
           <p className="oferta-programa-preco">
-            R$ {MENOR_VALOR_OFERECIDO} a R$ {MAXIMO}
+            R$ {MINIMO} a R$ {MAXIMO}
           </p>
-          <p className="oferta-programa-apoio">Você escolhe quanto pagar, e o valor sugerido é R$ {VALOR_SUGERIDO}. Uma vez só, no Pix.</p>
-          <ComoFuncionaOValor onAbrir={() => track("prumo_oferta_clicada", { variacao: variante, plano: "saiba_mais" })} />
+          <p className="oferta-programa-apoio">Você escolhe quanto pagar. O sugerido é R$ {VALOR_SUGERIDO}, num Pix só, sem mensalidade.</p>
+          <ComoFuncionaOValor prumo onAbrir={() => track("prumo_oferta_clicada", { variacao: variante, plano: "saiba_mais" })} />
         </div>
 
         <div className="oferta-programa-corpo">
           {variante === "resultado" && modulos.length > 0 && (
             <div className="oferta-programa-modulos">
-              <h3 className="oferta-programa-subtitulo-urbanist">O que vem nas 8 semanas do Prumo</h3>
+              <h3 className="oferta-programa-subtitulo-urbanist">O que tem em cada semana</h3>
               <ol className="oferta-programa-modulos-lista">
                 {modulos.map((tituloDoModulo, indice) => (
                   <li key={tituloDoModulo}>
@@ -123,8 +121,8 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
 
           <div className="oferta-programa-inclui">
             <div className="oferta-programa-cabecalho-planos">
-              <h3 className="oferta-programa-subtitulo-urbanist">Os dois jeitos de fazer o Prumo</h3>
-              <p className="oferta-programa-nota">Você escolhe o jeito e o valor na próxima tela.</p>
+              <h3 className="oferta-programa-subtitulo-urbanist">Dois jeitos de fazer</h3>
+              <p className="oferta-programa-nota">Você escolhe na próxima tela.</p>
             </div>
             <div className="oferta-programa-planos">
               {caminhos.map((caminho) => (
@@ -156,7 +154,7 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
           </div>
 
           <div className="oferta-programa-rodape">
-            <p>Isto não é atendimento psicológico. É um programa de apoio, e você pode somar um profissional quando quiser.</p>
+            <p>O Prumo não é terapia. Você faz por conta própria e, se quiser, marca sessões com um psicólogo parceiro.</p>
           </div>
         </div>
       </section>

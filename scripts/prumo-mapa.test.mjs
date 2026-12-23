@@ -18,8 +18,8 @@ registerHooks({
 });
 
 const { lerBlocos, PALAVRAS_PROIBIDAS } = await import("../lib/familia/resultado.ts");
-const { PERGUNTAS, rotuloDaOpcao } = await import("../lib/prumo/diagnostico.ts");
-const { ANTES } = await import("../lib/prumo/diario.ts");
+const { PERGUNTAS } = await import("../lib/prumo/diagnostico.ts");
+const { ANTES, rotuloDaSituacao } = await import("../lib/prumo/diario.ts");
 const { tituloDoGatilho } = await import("../lib/prumo/plano-vontade.ts");
 const {
   alternarUltimaVez,
@@ -129,10 +129,10 @@ test("última vez: os chips de pesou são os de custos mais Nada pesou, que fica
   assert.deepEqual(sanitizarUltimaVez({ onde: ["casa", "lua"] }), { onde: ["casa"], com_quem: [], antes: [], resolveu: [], pesou: [] });
 });
 
-test("plano do gatilho: só completo, e o título no plano da vontade é Se for + rótulo em minúscula", () => {
+test("plano do gatilho: só completo, e o título no plano da vontade é Plano para + rótulo em minúscula", () => {
   const completo = { gatilho: "dinheiro", jeito: "ambiente", plano: "  Deixar o cartão   em casa ", dificuldade: 8 };
   assert.deepEqual(sanitizarPlanoGatilho(completo), { ...completo, plano: "Deixar o cartão em casa" });
-  assert.equal(tituloDoGatilho(rotuloDaOpcao("gatilhos", completo.gatilho)), "Se for quando tenho dinheiro na mão");
+  assert.equal(tituloDoGatilho(rotuloDaSituacao(completo.gatilho)), "Plano para: dinheiro na mão");
   for (const falha of [{ gatilho: "nao_sei" }, { jeito: "outro" }, { plano: " " }, { dificuldade: 0 }, { dificuldade: 11 }, { dificuldade: 2.5 }]) {
     assert.equal(sanitizarPlanoGatilho({ ...completo, ...falha }), null);
   }

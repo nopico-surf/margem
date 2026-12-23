@@ -32,7 +32,7 @@ async function Conteudo({ params }: Props) {
   // Só o que a tela mostra: a nota do personagem e o foco do retorno ficam no servidor.
   return (
     <>
-      <VoltarPrumo href="/prumo/programa" rotulo="Voltar ao início" />
+      <VoltarPrumo href="/prumo/programa" rotulo="Voltar" />
       <TreinoPrumo cenario={{ id: cenario.id, titulo: cenario.titulo, contexto: cenario.contexto, objetivo: cenario.objetivo }} />
     </>
   );

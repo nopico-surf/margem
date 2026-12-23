@@ -1,7 +1,7 @@
 ---
 id: "pedir-apoio"
-titulo: "Pedir apoio a alguém de confiança"
-contexto: "Um momento calmo com uma pessoa de confiança, sem pressa e sem mais ninguém por perto. Você quer pedir uma coisa concreta que ajude na mudança que está fazendo."
+titulo: "Pedir ajuda a alguém de confiança"
+contexto: "Um momento calmo com uma pessoa de confiança, sem mais ninguém por perto. Você quer pedir uma ajuda clara, como 'Me chama pra caminhar no sábado?'."
 objetivo_do_familiar: "Fazer um pedido em 4 passos: algo bom, falar de você, um pedido concreto e o lado da outra pessoa."
 bloqueado_em_modo_seguranca: false
 gratis: false

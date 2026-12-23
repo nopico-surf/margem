@@ -1,1 +1,7 @@
 Condições: `familia=`, `meta=` e `alerta=`, com vírgula para 'ou' e `!` para negar a lista (P3-T05, item 2), mais as escolhas `:::escolha`. O `:::escolha id=meta` grava a meta do programa. Ações: só as da tabela do item 7. Links internos: `/prumo/programa/escorregar`, `/prumo/programa/escorregar?versao=curta` e `/prumo/ajuda-agora`. Link externo: `https://www.gov.br/autoexclusaoapostas`. Cenários do treino: os arquivos de `content/prumo/cenarios`. Toda mudança passa por `npm test` (`scripts/prumo-modulos.test.mjs`).
+
+Regras de texto:
+- No máximo 3 frases por parágrafo, sem travessão e sem as palavras da lista PROIBIDAS (conferidas por `scripts/prumo-modulos.test.mjs`).
+- Cada `##` vira uma tela. Bloco `:::se` que começa com `##` vira uma tela própria.
+- Bloco `:::se` sem `##`, depois de um bloco com `##`, vira uma tela com o título do módulo: evite.
+- "Combinado" é o da semana. "Meta" é a do programa.

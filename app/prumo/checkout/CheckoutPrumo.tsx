@@ -59,7 +59,8 @@ const MINIMO_PROGRAMA = VALORES_PROGRAMA[0];
 const MAXIMO_PROGRAMA = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const COMECAR = "/prumo/programa/comecar";
 
-const NOTA_FIXA = "Isto não é atendimento psicológico. Com acompanhamento, a primeira sessão é com um psicólogo parceiro.";
+const NOTA_FIXA = "O Prumo não é terapia. A sessão, se você escolher, é com um psicólogo parceiro.";
+const NOTA_PRAZO = "Um Pix só, sem mensalidade. O programa tem 8 semanas, pode ser feito em até 10, e as ferramentas ficam liberadas para sempre.";
 
 type Etapa = "carregando" | "plano" | "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
 
@@ -360,12 +361,12 @@ export function CheckoutPrumo() {
 
       {etapa === "plano" && (
         <ContainerConteudo id="prumo-plano">
-          <CardHeader as="h1" title="Como você quer começar" />
+          <CardHeader as="h1" title="Como você quer fazer o Prumo?" />
           <div className="plano-cards">
             <CardPlano
               arranjo="opcional"
-              nome="O Prumo"
-              descricao="Você escolhe quanto pode pagar."
+              nome="Só o programa"
+              descricao="As 8 semanas, com textos, exercícios e treino de conversa."
               faixa={{ valor: `R$ ${MINIMO_PROGRAMA} a R$ ${MAXIMO_PROGRAMA}` }}
               onSelecionar={() => escolherPlano("programa")}
             />
@@ -389,8 +390,8 @@ export function CheckoutPrumo() {
         <ContainerConteudo id="prumo-valor">
           <CardHeader
             as="h1"
-            title="Quanto você quer pagar"
-            description="O conteúdo do programa é igual em qualquer valor que você escolher. Quem pode pagar mais ajuda a manter o valor mínimo baixo para quem pode menos."
+            title="Quanto você quer pagar pelo programa?"
+            description="O programa é o mesmo em qualquer valor. Quem paga mais ajuda quem pode pagar menos."
           />
           <div className="familia-chips familia-valores" role="group" aria-label="Valor do programa">
             {valoresDoPrograma(plano).map((opcao) => (
@@ -407,10 +408,10 @@ export function CheckoutPrumo() {
               </Button>
             ))}
           </div>
-          {plano === "programa" && <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>}
+          {plano === "programa" && <p className="plano-nota">{NOTA_PRAZO}</p>}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
-            Ir ao pagamento
+            {editando || plano === "programa" ? "Ver resumo" : "Escolher valor da sessão"}
           </Button>
         </ContainerConteudo>
       )}
@@ -419,8 +420,8 @@ export function CheckoutPrumo() {
         <ContainerConteudo id="prumo-sessao">
           <CardHeader
             as="h1"
-            title="Quanto você quer pagar na sessão"
-            description="A sessão é igual em qualquer valor que você escolher: o mesmo tempo e o mesmo cuidado do psicólogo parceiro. Quem pode pagar mais ajuda o profissional a manter valores baixos para quem pode menos."
+            title="Quanto você quer pagar pela sessão?"
+            description="A sessão é a mesma em qualquer valor: mesmo tempo, mesmo cuidado. Quem paga mais ajuda quem pode pagar menos."
           />
           <div className="familia-chips familia-valores" role="group" aria-label="Valor da sessão">
             {VALORES_SESSAO.map((opcao) => (
@@ -456,14 +457,14 @@ export function CheckoutPrumo() {
           )}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => { setEditando(false); irPara("resumo"); }}>
-            Ir ao pagamento
+            Ver resumo
           </Button>
         </ContainerConteudo>
       )}
 
       {etapa === "resumo" && (
         <ContainerConteudo id="prumo-resumo">
-          <CardHeader as="h1" title="Resumo do pagamento" description="Confira os valores antes de continuar" />
+          <CardHeader as="h1" title="Resumo do pagamento" description="Para trocar um valor, toque no lápis." />
           <section className="plano-resumo">
             <div className="plano-resumo-itens">
               <div className="plano-resumo-linha">
@@ -477,7 +478,7 @@ export function CheckoutPrumo() {
               </div>
               {compra.valorSessao !== null && (
                 <div className="plano-resumo-linha">
-                  <span>Primeira sessão</span>
+                  <span>Primeira sessão com psicólogo</span>
                   <span className="plano-resumo-valor">
                     R$ {compra.valorSessao}
                     <button type="button" aria-label="Trocar o valor da sessão" onClick={() => editar("sessao")}>
@@ -493,10 +494,10 @@ export function CheckoutPrumo() {
             </div>
           </section>
           <div className="plano-resumo-acoes">
-            <p className="plano-nota">Pagamento único no Pix · Acesso a 10 semanas do programa + ferramentas com acesso vitalício.</p>
+            <p className="plano-nota">{NOTA_PRAZO}</p>
             <SeloDevolucao />
             <Button tamanho="medium" larguraTotal onClick={continuarDoResumo}>
-              Ir ao pagamento
+              Preencher dados do Pix
             </Button>
           </div>
         </ContainerConteudo>
@@ -525,9 +526,9 @@ export function CheckoutPrumo() {
           id="prumo-pix"
           pix={pix}
           titulo="Pague com Pix"
-          descricao="Abra o app do seu banco, escolha pagar com Pix e escaneie o código ou cole o código copiado."
+          descricao="Quando o pagamento cair, esta tela avisa."
           segundosRestantes={segundosRestantes}
-          vencido={etapa === "expirado" ? { titulo: "O código expirou", botao: "Gerar novo Pix" } : null}
+          vencido={etapa === "expirado" ? { titulo: "Este código venceu", botao: "Gerar novo Pix" } : null}
           codigoCopiado={codigoCopiado}
           onCopiar={() => void copiarCodigo()}
           onGerarOutro={() => void gerarPix()}
@@ -545,18 +546,19 @@ export function CheckoutPrumo() {
           </div>
           <div className="familia-confirmado-textos">
             <p className="text-medium-regular">
-              O seu acesso está liberado. A primeira leitura tem uns 7 minutos, e o plano para a vontade já fica à mão desde hoje.
+              O seu acesso está aberto. A semana 1 começa com um texto de uns 8 minutos.
             </p>
+            {plano === "acompanhamento" && <p className="text-medium-regular">Depois, escolha o psicólogo da sua sessão.</p>}
           </div>
           <div className="familia-acoes">
             <Button tamanho="medium" larguraTotal href={COMECAR}>
-              Começar
+              Começar o programa
             </Button>
           </div>
         </ContainerConteudo>
       )}
 
-      {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Ir ao pagamento" onContinuar={continuarDoResumo} />}
+      {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Preencher dados do Pix" onContinuar={continuarDoResumo} />}
       {etapa === "dados" && <PainelInferior variante="pix" visivel={painelVisivel && !dadosAbertos} texto={textoDoValor} onGerar={() => void gerarPix()} />}
       <Footer compacto />
     </div>

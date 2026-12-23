@@ -1,8 +1,8 @@
 ---
 numero: 4
 titulo: "O que você vai tentar nesta semana?"
-descricao: "Combinar um teste do seu tamanho, uma semana por vez: dias sem usar, um limite por vez ou, para apostas, um bloqueio. E saber o que fazer se o combinado quebrar."
-regua: "Os primeiros dias de um combinado costumam ser os mais barulhentos: a vontade aparece mais, e a cabeça negocia. Isso não quer dizer que o combinado está errado. Use o plano para a vontade e conte os dias que deram certo, não os que faltam."
+descricao: "Ficar dias sem usar, usar menos por dia ou falar com um médico."
+regua: "Os primeiros dias costumam ser os mais difíceis: a vontade aparece mais, e você pode pensar em desistir. Quando isso acontecer, abra o seu plano para a vontade. Se um dia não der certo, os outros continuam valendo."
 publicado: true
 audio: ""
 video: ""
@@ -58,16 +58,16 @@ AÇÕES:
 - Link fixo: /prumo/programa/escorregar (fluxo "Usei fora do que combinei", P3-T11).
 -->
 
-## Um teste, não uma promessa
+## O que é o combinado?
 
-Muita gente trava diante da ideia de parar para sempre. Por isso, a proposta aqui é outra: um tempo combinado com você, do seu tamanho.
+É o que você vai tentar nesta semana. Ninguém está pedindo para parar para sempre: no fim da semana, você vê como foi e escolhe de novo.
 
-É um teste para ver como você fica, o que melhora, o que pesa e o quanto o uso ocupa. No fim, você decide o que fazer com o que aprendeu.
+A meta é o que você quer no programa todo. O combinado é o passo desta semana. Durante os dias, repare no que muda no sono, no humor, no dinheiro e na vontade.
 
 ## Três jeitos de combinar
 
-- **Dias sem usar:** em quais dias desta semana. Dá para renovar semana a semana, por um mês ou mais, se fizer sentido.
-- **Limite por vez:** quanto, quando e onde. Alguns programas sugerem começar cortando de um quinto a um terço do que você usa hoje.
+- **Ficar dias sem usar:** em quais dias desta semana. Dá para renovar semana a semana, por um mês ou mais, se fizer sentido.
+- **Usar menos por dia:** quanto, quando e onde. Alguns programas sugerem começar cortando de um quinto a um terço do que você usa hoje.
 - **Bloquear o acesso:** para apostas, além do combinado, existe o bloqueio do governo, logo abaixo.
 
 Dá para refazer o combinado toda semana, para mais ou para menos. Pedir menos não é voltar atrás.
@@ -80,7 +80,7 @@ Dá para refazer o combinado toda semana, para mais ou para menos. Pedir menos n
 - Combine algo bom para os dias que derem certo: uma comida, um passeio, um tempo seu.
 
 :::se meta=entender
-Um combinado curto também é um jeito de entender. Em poucos dias, você vê o espaço que o uso ocupa na rotina.
+Mesmo sem decidir nada, uma semana de combinado mostra em que horas a vontade vem e o que muda no seu dia.
 :::
 
 :::se meta=menos_risco
@@ -88,7 +88,7 @@ O seu combinado pode ser de cuidado: não misturar, não usar sem alguém por pe
 :::
 
 :::se meta=diminuir
-O limite por vez costuma combinar com a sua meta. Comece por um dia da semana em que o uso cresce.
+Usar menos por dia costuma combinar com a sua meta. Comece por um dia da semana em que o uso cresce.
 :::
 
 :::se meta=parar
@@ -106,13 +106,13 @@ Para você, o caminho mais seguro é diminuir aos poucos, com um [médico](#prof
 :::
 
 :::se familia=alcool alerta=!abstinencia
-## Para quem bebe
+## Se você bebe
 
 Se você não bebe todo dia e o corpo não reage quando fica sem, testar um tempo sem beber é seguro. Se no meio do caminho aparecer tremor, suor forte ou confusão, procure atendimento: o mais grave pode vir no segundo ou terceiro dia.
 :::
 
 :::se familia=calmante
-## Para quem usa calmantes ou remédios para dormir
+## Se você usa calmante ou remédio para dormir
 
 Aqui o combinado não é de dias sem usar. É seguir uma redução aos poucos, montada com o médico que receita ou numa UBS.
 
@@ -120,13 +120,13 @@ Se ainda não tem esse plano, o seu combinado desta semana pode ser marcar a con
 :::
 
 :::se familia=remedio_indefinido
-## Quando não dá para saber qual é o remédio
+## Se você não sabe qual é o remédio
 
 O combinado desta semana é levar a caixa ou a receita a uma UBS. Até lá, não pare de uma vez e não misture com álcool ou outros remédios que dão sono.
 :::
 
 :::se familia=opioide
-## Para quem usa opioides
+## Se você usa opioides
 
 Ficar dias sem por conta própria não é o caminho recomendado: o risco maior vem na volta, quando a quantidade de antes pode parar a respiração. O seu combinado desta semana pode ser conversar com um médico do CAPS AD ou da UBS sobre tratamento com remédio.
 
@@ -134,86 +134,88 @@ Até lá, não misture com álcool, calmantes ou outros remédios que dão sono.
 :::
 
 :::se familia=estimulante
-## Para quem usa cocaína, crack ou outros estimulantes
+## Se você usa cocaína, crack ou outros estimulantes
 
-Dá para testar um tempo sem usar. Nas primeiras semanas, o sono e a fome mudam, e o humor pode cair muito.
+Dá para tentar ficar uns dias sem usar. Nas primeiras semanas, o sono e a fome mudam, e o humor pode cair muito.
 
 Se vier uma tristeza pesada ou pensamento de se machucar, ligue 188 ou procure o CAPS AD. Dor no peito é caso de 192.
 :::
 
 :::se familia=empatogeno
-## Para quem usa MDMA, ecstasy ou bala
+## Se você usa MDMA, ecstasy ou bala
 
-O combinado aqui costuma ser de intervalo: quantas festas sem usar, ou quanto tempo entre uma vez e outra. Se for usar, água aos poucos, pausas para esfriar o corpo e sem misturar.
+Se você costuma usar em festa, o combinado pode ser ir à próxima sem usar. Se for usar, beba água aos poucos, faça pausas para esfriar o corpo e não misture.
 :::
 
 :::se familia=psicodelico
-## Para quem usa psicodélicos
+## Se você usa psicodélicos
 
 Não há abstinência física, então o combinado pode ser de intervalo e de contexto: quando, com quem, em que momento da vida. A tolerância vem rápido, e repetir em pouco tempo não traz o mesmo efeito.
 :::
 
 :::se familia=dissociativo
-## Para quem usa cetamina ou outros dissociativos
+## Se você usa cetamina ou outros dissociativos
 
-Dá para testar um tempo sem usar. Com cetamina, algumas pessoas sentem ansiedade, suor e coração acelerado nos primeiros dias.
+Dá para tentar ficar uns dias sem usar. Com cetamina, algumas pessoas sentem ansiedade, suor e coração acelerado nos primeiros dias.
 
-Se a bexiga ou as pernas estão dando sinal, parar costuma ajudar a bexiga a melhorar. Vale ir à UBS também.
+Se dói para urinar ou as pernas estão fracas, vá à UBS. Parar costuma ajudar a bexiga a melhorar.
 :::
 
 :::se familia=inalante
-## Para quem usa loló, lança-perfume, cola ou solventes
+## Se você usa loló, lança-perfume, cola ou solventes
 
-Dá para testar um tempo sem usar, e a vontade pode voltar com força: isso é comum, não é fracasso. Combine também de que lugares você vai ficar longe nesse tempo.
+Dá para tentar ficar uns dias sem usar. A vontade pode voltar forte, e isso é comum. Escolha também de que lugares você vai ficar longe nesses dias.
 :::
 
 :::se familia=nps alerta=!abstinencia
-## Para quem usa K2, K9, spice ou substâncias novas
+## Se você usa K2, K9, spice ou drogas novas
 
 Se o corpo não reage quando você fica sem, dá para testar um tempo sem usar. Se aparecer coração disparado, ideias estranhas ou tremor, procure o CAPS AD ou ligue 192.
 :::
 
 :::se familia=maconha
-## Para quem usa maconha
+## Se você usa maconha
 
-Dá para testar um tempo sem usar. Os primeiros 3 dias costumam ser os piores, com sono ruim, irritação e pouco apetite, e em cerca de uma semana melhora.
+Dá para tentar ficar uns dias sem usar. Os 3 primeiros costumam ser os piores, com sono ruim, irritação e pouca fome. Em cerca de uma semana, costuma melhorar.
 
 Se você fuma e toma remédio psiquiátrico, avise o médico antes: a dose pode precisar de ajuste.
 :::
 
 :::se familia=nicotina
-## Para quem fuma ou usa cigarro eletrônico
+## Se você fuma ou usa cigarro eletrônico
 
-Dá para combinar uma data para parar, de preferência com o grupo e os remédios do SUS, na UBS. A primeira semana costuma ser a mais difícil, e a irritação vai diminuindo ao longo do mês.
+Na UBS, o grupo do SUS ajuda você a parar, com remédio de graça quando for o caso. A primeira semana costuma ser a mais difícil, e a irritação vai diminuindo ao longo do mês.
 
 Se você toma remédio psiquiátrico, avise o médico antes: a dose pode precisar de ajuste.
 :::
 
 :::se familia=apostas
-## Para quem aposta: bloquear o acesso
+## Se você aposta: bloquear os sites
 
-Em gov.br/autoexclusaoapostas, com conta gov.br prata ou ouro, você bloqueia o seu CPF em todas as bets autorizadas de uma vez. O bloqueio vale de 1 a 12 meses ou sem prazo, e também corta a propaganda dirigida a você.
+No site do governo, você bloqueia o seu CPF em todas as bets autorizadas de uma vez. Precisa de conta gov.br prata ou ouro. O bloqueio também corta a propaganda que elas mandam para você.
 
-Bloqueios de menos de 3 meses não reduziram o gasto nos estudos. Um prazo de 1 a 12 meses não pode ser desfeito antes do fim, e o "sem prazo" pode ser desfeito só no primeiro mês.
+Você escolhe o prazo: de 1 a 12 meses, ou sem prazo. De 1 a 12 meses, não dá para desfazer antes do fim. Sem prazo, dá para desfazer só no primeiro mês.
 
-O bloqueio vale para as bets autorizadas. Se loteria ou jogo do bicho fazem parte do seu caso, o combinado pode ser deixar o dinheiro com alguém de confiança por um tempo.
+Nos estudos, bloqueios de menos de 3 meses não diminuíram o gasto.
+
+O bloqueio não vale para loteria e jogo do bicho. Se for o seu caso, dá para deixar o dinheiro com alguém de confiança por um tempo.
 
 @botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se a substância não está na lista
 
 Como a gente não sabe o que é, o combinado mais seguro começa por uma conversa no CAPS AD ou na UBS, antes de ficar dias sem. Até lá, não misture com álcool ou remédios que dão sono.
 :::
 
-## Se o combinado quebrar
+## Se você não cumprir o combinado
 
-Escorregar durante um combinado é comum, e não desfaz os dias que deram certo. O pensamento "já estraguei tudo" é o que mais faz um dia virar semanas.
+Acontece, e não apaga os dias que deram certo. O perigo é pensar "já estraguei tudo" e continuar usando por dias.
 
-Pare onde está, saia do lugar, fale com alguém e, no dia seguinte, veja o que veio antes. Depois, refaça o combinado, se quiser menor.
+Pare, vá para outro lugar e fale com alguém. No dia seguinte, veja o que aconteceu antes. Depois, mantenha o combinado ou deixe mais leve.
 
-@botao [Se eu escorregar](/prumo/programa/escorregar)
+@botao [Contar que usei](/prumo/programa/escorregar)
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
 ## Quando o combinado terminar
@@ -236,18 +238,17 @@ Muitas tradições falam em viver um dia de cada vez. Aqui é igual: cuide do di
 :::exercicio id=combinado acao=combinado
 **O seu combinado**
 
-Escolha o tipo e os dias desta semana. Nos dias combinados, marque no painel quando cumprir: dia sem marca fica em branco, nunca como erro.
+Escolha o tipo e os dias desta semana. Nos dias combinados, marque em Meu combinado quando cumprir: dia sem marca fica em branco, nunca como erro.
 :::
 
 :::exercicio id=bloqueio acao=marcar familia=apostas
 **Bloquear as apostas**
 
-Faça o bloqueio no site do governo, pelo botão acima, e marque aqui quando tiver feito.
+Faça o bloqueio no site do governo, em gov.br/autoexclusaoapostas. Quando terminar, volte aqui e toque em "Marcar como feito".
 :::
 
-## Onde buscar ajuda
+## Onde pedir ajuda
 
-- **Psiquiatra ou médico da UBS:** para montar um combinado seguro quando o corpo reage sem o uso.
-- **CAPS AD:** serviço do SUS, sem custo. Em muitas cidades, dá para chegar sem agendar.
-- **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
-- **CVV 188** para conversar a qualquer hora, e **SAMU 192** em emergência.
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem pela internet, com valor social.
+
+Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).

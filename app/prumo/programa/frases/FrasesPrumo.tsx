@@ -14,7 +14,7 @@ import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Frases para dizer não (fila docs/prumo/P2-P4-fila.md, P3-T12, item 4), no modelo de FrasesCliente do Fôlego,
-// sem a reescrita: as frases prontas, cada uma com "Salvar esta frase", e o campo para escrever a própria.
+// sem a reescrita: as frases prontas, para marcar e salvar juntas, e o campo para escrever a própria.
 // ?modulo=5: de onde a pessoa veio (o voltar leva ao módulo). Nada vai para a IA nem para o Mixpanel.
 //
 // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar e confirmação de frase salva: a fila não traz. Por ora o botão

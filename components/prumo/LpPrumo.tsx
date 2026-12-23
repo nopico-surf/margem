@@ -54,8 +54,8 @@ const IMAGENS_PRUMO: {
 // na tela (medido em 375 e 1280 px). Ao mudar a quantidade de fotos ou as frases, medir de novo.
 const ORDENS_MARQUEE = [
   [0, 1, 2, 3, 4],
-  [1, 2, 4, 0, 3],
-  [2, 4, 1, 0, 3],
+  [1, 0, 4, 3, 2],
+  [3, 4, 0, 1, 2],
 ];
 
 const CTA = "Fazer diagnóstico grátis";
@@ -71,19 +71,19 @@ const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PR
 const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: ReactNode }> = [
   {
     titulo: "Álcool",
-    texto: "Quando a bebida está ocupando mais espaço do que você queria.",
+    texto: "Você bebe mais, ou mais vezes, do que gostaria.",
     href: HREF_DIAGNOSTICO,
     icone: <GlifoLocalBar className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
     titulo: "Outras drogas",
-    texto: "Quando o uso está pesando na saúde, no dinheiro ou nas relações.",
+    texto: "O uso está afetando a sua saúde, o seu dinheiro ou as pessoas perto de você.",
     href: HREF_DIAGNOSTICO,
     icone: <GlifoOfflineBolt className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
-    titulo: "Apostas / bets",
-    texto: "Quando as bets estão pesando na vida e no dinheiro.",
+    titulo: "Apostas e bets",
+    texto: "As apostas estão levando o seu dinheiro, o seu tempo ou o seu sono.",
     href: HREF_DIAGNOSTICO,
     icone: <GlifoCasino className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
@@ -92,54 +92,54 @@ const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: Reac
 const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   {
     titulo: "Diagnóstico grátis",
-    texto: "Em 3 minutos, você conta como está o uso e recebe na hora um mapa e um plano para quando a vontade apertar.",
+    texto: "São uns 3 minutos de perguntas. No fim, você vê um mapa do seu uso e um plano para a hora da vontade. Antes do resultado, a gente pede seu nome, e-mail e WhatsApp.",
     icone: <GlifoFactCheck className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
-    titulo: "Um passo por semana",
-    texto: "Uma leitura curta por semana, com exercícios para encaixar no dia a dia.",
+    titulo: "Uma semana por vez",
+    texto: "Cada semana tem um texto, um exercício e perguntas curtas sobre como foi. Leva de 15 a 20 minutos.",
     icone: <GlifoCalendarToday className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
-    titulo: "Treine antes de precisar",
-    texto: "Ensaie como dizer não e como falar do que você está vivendo, antes da hora de verdade.",
+    titulo: "Treino de conversa",
+    texto: "Você ensaia por texto, com uma inteligência artificial, como recusar uma oferta ou contar a alguém o que está vivendo.",
     icone: <GlifoForum className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
-    titulo: "Profissionais por perto",
-    texto: "Psicólogos e psiquiatras parceiros da Margem, quando você quiser ou precisar.",
+    titulo: "Psicólogos e psiquiatras",
+    texto: "Se quiser atendimento, você chama um parceiro da Margem no WhatsApp. As sessões são online, com valor social, pagas à parte.",
     icone: <GlifoPsychology className="pathway-icon familia-icone-compensado" size={28} color={COR_DO_ICONE} />,
   },
 ];
 
 const APRENDIZADOS = [
-  "Entender o que o uso resolve.",
+  "Ver o que puxa você para o uso.",
   "Escolher a sua meta.",
-  "Atravessar a vontade.",
+  "Passar pela hora da vontade.",
   "Dizer não sem se explicar.",
-  "Montar uma vida que valha mais.",
+  "Ter outras coisas boas no dia.",
 ];
 
 const EIXOS = [
   {
-    titulo: "Entender o que o uso resolve",
-    texto: "Olhar para o que o uso te dá na hora e o que ele cobra depois, sem rótulo e sem julgamento.",
+    titulo: "Ver o que o uso te dá e o que ele te custa",
+    texto: "Muita gente usa para relaxar, dormir ou esquecer um problema. Você olha para o que o uso faz por você e para o que ele custa depois.",
   },
   {
     titulo: "Escolher a sua meta",
-    texto: "Diminuir, dar um tempo ou parar. Você testa o que cabe na sua vida e ajusta no caminho.",
+    texto: "Usar menos, usar com menos risco, dar um tempo ou parar. Se ainda não souber, dá para começar só entendendo melhor o seu uso. E dá para trocar depois.",
   },
   {
-    titulo: "Atravessar a vontade",
-    texto: "Ter um plano pronto para os minutos em que a vontade aperta, e saber que ela passa.",
+    titulo: "Passar pela hora da vontade",
+    texto: "Você deixa pronto o que fazer, quem chamar e o que lembrar quando a vontade vier forte.",
   },
   {
     titulo: "Dizer não sem se explicar",
-    texto: "Recusar quando oferecem, pedir apoio a quem importa e ensaiar antes num treino de conversa.",
+    texto: "Você prepara o que dizer quando oferecerem e ensaia antes, por texto.",
   },
   {
-    titulo: "Montar uma vida que valha mais",
-    texto: "Voltar a ter o que te faz bem, para o uso não ser a única saída do dia.",
+    titulo: "Ter outras coisas boas no dia",
+    texto: "Você volta a fazer coisas de que gosta, para o uso não ser o único jeito de relaxar ou se divertir.",
   },
 ];
 
@@ -149,7 +149,7 @@ type Pergunta = { pergunta: string; resposta: string; link?: { rotulo: string; h
 // Com as vagas abertas (fila P4, T01), "Quando abrem novas vagas?" sai e entra esta.
 const PERGUNTA_VAGAS_ABERTAS: Pergunta = {
   pergunta: "Como eu começo?",
-  resposta: "Faça o diagnóstico grátis, veja o seu resultado e escolha um dos dois jeitos de fazer o Prumo. Depois do Pix, o acesso abre na hora.",
+  resposta: "Faça o diagnóstico grátis e veja o resultado. Depois, escolha quanto pagar, entre com o seu e-mail ou com o Google e pague no Pix. O acesso abre assim que o pagamento cai.",
 };
 const PERGUNTA_VAGAS_ENCERRADAS = "Quando abrem novas vagas?";
 
@@ -184,12 +184,12 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que é o Prumo?",
         resposta:
-          "É um programa de 8 semanas da Margem para quem quer mudar a relação com o álcool, outras drogas ou apostas. Uma leitura curta por semana, com ferramentas para usar no dia a dia e um treino onde você ensaia as conversas difíceis antes de ter que fazer de verdade.",
+          "É um programa online de 8 semanas para quem quer usar menos, dar um tempo ou parar, com álcool, outras drogas ou apostas. Toda semana tem um texto curto, um exercício e perguntas sobre como foi. Você também monta um plano para a hora da vontade e ensaia por texto as conversas difíceis.",
       },
       {
         pergunta: "Isso é terapia?",
         resposta:
-          "Não. É um programa de apoio e aprendizado, com coisas práticas para fazer a cada semana. Se você quiser atendimento, a Margem tem psicólogos e psiquiatras parceiros, e o programa te ajuda a chegar até eles.",
+          "Não. É um programa que você faz por conta própria, com textos e exercícios. Se quiser atendimento, a Margem tem psicólogos e psiquiatras parceiros. As sessões são online e pagas à parte.",
       },
       {
         pergunta: "Isso funciona mesmo?",
@@ -204,22 +204,22 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que eu consigo ver antes de pagar?",
         resposta:
-          "O diagnóstico, o resultado inteiro com o mapa do seu uso, o seu plano para quando a vontade apertar e os cuidados para usar com menos risco. A página de ajuda, com os telefones de emergência, é aberta para qualquer pessoa, sempre.",
+          "O diagnóstico e o resultado inteiro, com o mapa do seu uso e o seu plano para a hora da vontade. Para ver o resultado, a gente pede nome, e-mail e WhatsApp. A página de ajuda, com os telefones de emergência, é aberta para qualquer pessoa.",
       },
       {
         pergunta: "Eu não tenho tempo. Dá para fazer?",
         resposta:
-          "Dá. Cada semana tem uma leitura de 5 a 7 minutos e alguns exercícios para encaixar no dia a dia. Você faz no seu ritmo, pelo celular.",
+          "Dá. São de 15 a 20 minutos por semana, somando o texto, o exercício e as perguntas. Pode ser em partes, pelo celular.",
       },
       {
         pergunta: "Já existe grupo de apoio de graça. Por que fazer o Prumo?",
         resposta:
-          "Grupos de apoio ajudam muita gente, e o próprio programa indica onde encontrar. A diferença é que aqui o foco é prático e montado para a sua situação: o seu padrão, o seu plano e o que fazer na hora. Dá para fazer os dois.",
+          "Os grupos ajudam muita gente, e o programa mostra onde achar um. No Prumo, você faz no seu horário, sem falar na frente de ninguém, e monta um plano a partir das suas respostas. Dá para fazer os dois.",
       },
       {
         pergunta: "O que acontece depois das 8 semanas?",
         resposta:
-          "O conteúdo continua disponível para você rever quando precisar, sem prazo. Os profissionais parceiros continuam por perto.",
+          "As ferramentas ficam liberadas para sempre, como o seu plano para a vontade e o seu mapa. E, se precisar de mais tempo, as 8 semanas podem ser feitas em até 10.",
       },
     ],
   },
@@ -229,7 +229,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Eu não sei se tenho um problema. Serve para mim?",
         resposta:
-          "Serve. Você não precisa se encaixar em rótulo nenhum para começar. O primeiro módulo é justamente sobre olhar o que o uso te dá e o que ele cobra, e decidir se quer mudar alguma coisa.",
+          "Serve. Você não precisa saber isso para começar. Na primeira semana, você olha o que o uso te dá e o que ele te custa, e decide se quer mudar alguma coisa.",
       },
       {
         pergunta: "Uso todo dia. Posso começar por conta própria?",
@@ -237,19 +237,19 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
           "Pode começar o programa, sim. Só não pare de uma vez se você bebe todos os dias ou usa calmantes ou remédios para dor há um tempo: parar de repente pode ser perigoso. Nesse caso, o primeiro passo é falar com um médico, e o diagnóstico já mostra isso.",
       },
       {
-        pergunta: "Já tentei parar e voltei. Tem jeito?",
+        pergunta: "Já tentei parar e voltei. Serve para mim?",
         resposta:
-          "Tem. Voltar a usar depois de um tempo é comum e não apaga o que você conseguiu. O programa trabalha o que fazer quando isso acontece, sem culpa, e como retomar mais rápido.",
+          "Serve. Voltar a usar é comum e não apaga o que você já conseguiu. O programa tem um passo a passo para essa hora: como parar por ali, com quem falar e o que mudar no plano.",
       },
       {
         pergunta: "Já faço tratamento. Faz sentido?",
         resposta:
-          "Faz. O Prumo pode somar ao que você já faz com o seu profissional ou serviço de saúde, com ferramentas para usar entre uma consulta e outra. Se quiser, mostre o programa para quem te acompanha.",
+          "Faz. Dá para usar o Prumo entre uma consulta e outra. Conte para quem te atende e, se quiser, mostre o que você anotou.",
       },
       {
-        pergunta: "Funciona para apostas?",
+        pergunta: "Serve para apostas?",
         resposta:
-          "Sim. O programa tem conteúdo específico para apostas, inclusive sobre proteger o seu dinheiro. As abordagens do Prumo foram mais estudadas em álcool e outras drogas do que em apostas, e em apostas o apoio de um profissional faz ainda mais diferença.",
+          "O programa tem partes só para apostas, como bloquear os sites e proteger o seu dinheiro. Os métodos do Prumo foram mais estudados com álcool e outras drogas do que com apostas. Por isso, em apostas, vale ainda mais ter um profissional junto.",
       },
       {
         pergunta: "Tenho menos de 18 anos. Posso fazer?",
@@ -264,22 +264,22 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Como funciona o treino de conversa?",
         resposta:
-          "Você conversa por texto com um personagem que oferece bebida ou droga, ou que puxa o assunto do seu uso, e treina como responder. No fim, recebe um retorno sobre o que funcionou e o que tentar da próxima vez. É um treino: não é uma pessoa real e não é um profissional.",
+          "Você troca mensagens com um personagem que te oferece bebida ou droga, ou que pergunta sobre o seu uso, e treina o que responder. No fim, vê o que funcionou e o que tentar da próxima vez. Quem responde é uma inteligência artificial.",
       },
       {
         pergunta: "Tem inteligência artificial no Prumo?",
         resposta:
-          "Só no treino de conversa. Ela segue regras para não sair do método, sem dar diagnóstico nem orientação médica. O resto do programa é conteúdo fixo, igual para todo mundo na mesma situação.",
+          "Só no treino de conversa, e só se você aceitar antes. Ela não dá diagnóstico nem orientação médica. Os textos e os exercícios já vêm prontos e mudam conforme o que você respondeu.",
       },
       {
         pergunta: "Como falo com um profissional?",
         resposta:
-          "Pelo próprio programa, você vê os psicólogos e psiquiatras parceiros da Margem e fala com quem escolher pelo WhatsApp, para combinar o atendimento.\nAs sessões são pagas direto ao profissional, no valor social que você escolher dentro da faixa de cada um. A exceção é a primeira sessão do Prumo com acompanhamento, que entra no mesmo Pix do programa.",
+          "Dentro do programa, você vê os psicólogos e psiquiatras parceiros, escolhe um e chama no WhatsApp para marcar. A sessão é paga direto ao profissional, num valor social dentro da faixa dele.\nSe você comprar o Prumo com acompanhamento, a primeira sessão já vai no mesmo Pix.",
       },
     ],
   },
   {
-    titulo: "Preço e pagamento",
+    titulo: "Valor e pagamento",
     perguntas: [
       {
         pergunta: "Quando abrem novas vagas?",
@@ -289,7 +289,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       },
       {
         pergunta: "Quanto custa?",
-        resposta: `Você escolhe quanto pagar, entre R$ ${MENOR_VALOR_OFERECIDO} e R$ ${MAXIMO}, em pagamento único no Pix. O valor sugerido é R$ ${VALOR_SUGERIDO}, e o conteúdo é o mesmo em qualquer valor.`,
+        resposta: `Você escolhe. Só o programa: de R$ ${VALORES_PROGRAMA[0]} a R$ ${MAXIMO}, com valor sugerido de R$ ${VALOR_SUGERIDO}. Com a primeira sessão com um psicólogo: a partir de R$ ${MENOR_VALOR_OFERECIDO} + sessão. É um Pix só, sem mensalidade, e o programa é o mesmo em qualquer valor.`,
       },
       {
         pergunta: "O que é o Prumo com acompanhamento?",
@@ -297,7 +297,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       },
       {
         pergunta: "E se eu me arrepender?",
-        resposta: `Você tem ${DIAS_PARA_DESISTIR} dias para pedir o seu dinheiro de volta, num toque, sem precisar explicar por quê.`,
+        resposta: `Você tem ${DIAS_PARA_DESISTIR} dias para pedir o seu dinheiro de volta, sem precisar explicar por quê.`,
       },
     ],
   },
@@ -307,7 +307,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Alguém vai ver isso no meu celular?",
         resposta:
-          "O programa se chama Prumo justamente para não denunciar o assunto na tela. Você pode apagar as respostas do diagnóstico deste aparelho quando quiser, no fim do resultado.",
+          "O nome Prumo não diz do que se trata, e os avisos nunca falam de álcool, drogas ou apostas. Dentro do programa, dá para trocar o nome da aba por \"Anotações\". O histórico do navegador ainda mostra o endereço do site. As respostas do diagnóstico você apaga no fim do resultado.",
       },
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
@@ -317,7 +317,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Se eu contar que uso, alguém vai ser avisado?",
         resposta:
-          "Não. A Margem não avisa ninguém: nem família, nem polícia, nem serviço de saúde. As respostas do diagnóstico são guardadas sem o seu nome.",
+          "Não. A Margem não avisa ninguém: nem família, nem polícia, nem serviço de saúde.",
       },
       {
         pergunta: "E se eu estiver mal agora?",
@@ -388,7 +388,7 @@ export function LpPrumo() {
       </BlocoComImagem>
 
       <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">O que você quer cuidar hoje?</h2>
+        <h2 className="home-secao-titulo">Para quem é o Prumo</h2>
         <ActionRow className="pathway-list">
           {CAMINHOS.map((caminho) => (
             <CardHomeHeader
@@ -430,24 +430,23 @@ export function LpPrumo() {
 
       {/* Amostra do conteúdo. Sem botão e sem ícone. */}
       <section className="familia-lp-secao">
-        <h2 className="home-secao-titulo">O que você vai aprender, na prática</h2>
-        <p className="text-medium-regular">O que costuma passar pela cabeça:</p>
+        <h2 className="home-secao-titulo">Um exemplo do que você treina</h2>
+        <p className="text-medium-regular">Depois de usar mais do que queria, é comum pensar:</p>
         <p className="text-large familia-lp-amostra-frase">&ldquo;Já usei um pouco mesmo, agora tanto faz. Estraguei tudo.&rdquo;</p>
-        <p className="text-medium-regular">O que você vai aprender a pensar:</p>
+        <p className="text-medium-regular">No programa, você treina pensar assim:</p>
         <p className="text-large familia-lp-amostra-frase familia-lp-amostra-frase-destaque">
           &ldquo;Usei mais do que queria hoje. Eu paro aqui, e amanhã volto ao meu combinado.&rdquo;
         </p>
         <p className="text-medium-regular">
-          O segundo pensamento não é mais bonito. Ele é mais útil: separa uma escorregada de uma derrota e devolve a você o próximo passo.
+          O primeiro pensamento empurra para continuar usando. O segundo ajuda a parar por ali.
         </p>
-        <p className="text-medium-regular">São 8 semanas disso, com seu jeito e sua rotina.</p>
       </section>
 
       <section className="familia-lp-secao familia-lp-grade familia-lp-grade-2">
         <BlocoComImagem variante="bloco" imagem={IMAGENS_PRUMO.semJulgamento}>
           <CardHeader
             title="Sem julgamento"
-            description="Aqui não tem rótulo nem julgamento. Diminuir, dar um tempo ou parar: quem escolhe o caminho é você."
+            description="Para começar, você não precisa dizer que tem um problema nem prometer que vai parar."
           />
         </BlocoComImagem>
         <BlocoComImagem variante="bloco" imagem={IMAGENS_PRUMO.privacidade}>
@@ -461,14 +460,14 @@ export function LpPrumo() {
 
       <section className="familia-lp-secao">
         <div className="familia-lp-modulos-cabecalho">
-          <h2 className="home-secao-titulo">{`Os ${MODULOS_PRUMO.length} módulos`}</h2>
-          <p className="text-medium-regular">Um módulo por semana, com uma leitura curta e exercícios para encaixar no dia a dia.</p>
+          <h2 className="home-secao-titulo">{`As ${MODULOS_PRUMO.length} semanas`}</h2>
+          <p className="text-medium-regular">A próxima semana abre 7 dias depois, quando você termina os passos da atual.</p>
         </div>
         <div className="familia-lp-grade familia-lp-grade-4 familia-lp-grade-eixos">
           {MODULOS_PRUMO.map((modulo) => (
             <CardsLp
               key={modulo.numero}
-              icone={<span className="label-small-medium familia-texto-suave">Módulo {modulo.numero}</span>}
+              icone={<span className="label-small-medium familia-texto-suave">Semana {modulo.numero}</span>}
               titulo={modulo.titulo}
               texto={modulo.descricao}
             />

@@ -16,7 +16,7 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarPrumo } from "@/lib/prumo/voltar";
 import { rotuloDaOpcao, type Gatilho } from "@/lib/prumo/diagnostico";
-import { ANTES, COM_QUEM, ONDE, RESOLVEU, type Opcao } from "@/lib/prumo/diario";
+import { ANTES, COM_QUEM, ONDE, RESOLVEU, rotuloDaSituacao, type Opcao } from "@/lib/prumo/diario";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import {
   alternarUltimaVez,
@@ -38,7 +38,6 @@ import {
   type UltimaVez,
 } from "@/lib/prumo/mapa";
 import { TEXTOS_CHECKIN } from "@/lib/prumo/checkin";
-import { TEXTOS_MODULO_PRUMO } from "@/lib/prumo/modulo";
 import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado, tituloDoGatilho, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -69,10 +68,10 @@ const TOTAL_PLANO = 4;
 // [TEXTOS NOVOS, a aprovar] Do protótipo aprovado (docs/prumo/prototipo-perguntas.html).
 const NOVOS = {
   resumoTitulo: "Confira o que você contou",
-  resumoApoio: "Toque em Editar para mudar uma resposta. Nada é enviado até você salvar.",
+  resumoApoio: "Toque em Editar para mudar uma resposta.",
   editar: "Editar",
-  pulada: "Pulada",
-  oQueVemAgora: "O que você contou fica guardado e dá para refazer quando quiser.",
+  pulada: "Sem resposta",
+  oQueVemAgora: "Dá para refazer quando quiser.",
 };
 
 type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, string>; vontades?: ResumoDeVontades | null };
@@ -80,7 +79,7 @@ type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, 
 const OPCOES: Record<CampoUltimaVez, Opcao[]> = {
   onde: ONDE,
   com_quem: COM_QUEM,
-  antes: ANTES.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) })),
+  antes: ANTES.map((valor) => ({ valor, rotulo: rotuloDaSituacao(valor) })),
   resolveu: RESOLVEU.map((valor) => ({ valor, rotulo: rotuloDaOpcao("ganho", valor) })),
   pesou: PESOU.map((valor) => ({ valor, rotulo: valor === "nada_pesou" ? T.nadaPesou : rotuloDaOpcao("custos", valor) })),
 };
@@ -118,7 +117,7 @@ function levarAoPlanoDaVontade(plano: PlanoGatilho) {
   try {
     const guardado = lerGuardado(window.localStorage.getItem(CHAVE_PLANO_VONTADE_PRUMO));
     if (!guardado) return;
-    const gatilho = { titulo: tituloDoGatilho(rotuloDaOpcao("gatilhos", plano.gatilho)), plano: plano.plano };
+    const gatilho = { titulo: tituloDoGatilho(rotuloDaSituacao(plano.gatilho)), plano: plano.plano };
     window.localStorage.setItem(CHAVE_PLANO_VONTADE_PRUMO, JSON.stringify({ ...guardado, gatilho }));
   } catch {}
 }
@@ -218,8 +217,8 @@ export function MapaPrumo() {
           podeVoltar ? voltar() : editando ? trocar({ tela: "resumo" }) : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : voltarPrumo(router.push, HREF_MODULO),
         )}
         <header className="familia-titulo">
-          <h1 className="header-large">{T.ultimaVezTitulo}</h1>
-          <p className="text-large">{T.perguntas[campo]}</p>
+          <p className="text-medium-regular familia-texto-suave">{T.ultimaVezTitulo}</p>
+          <h1 className="header-large">{T.perguntas[campo]}</h1>
         </header>
         <Chips
           rotulo={T.perguntas[campo]}
@@ -287,11 +286,11 @@ export function MapaPrumo() {
   if (etapa.tela === "mapa") {
     return (
       <section className="familia-secao">
-        <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={TEXTOS_MODULO_PRUMO.voltar} />
+        <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={T.voltarInicio} />
         <h1 className="header-large">{T.mapaTitulo}</h1>
         {mapa.antecedentes.length > 0 && (
           <div className="familia-cartao">
-            <p className="text-large">{T.antes(mapa.antecedentes.map((valor) => noMeioDaFrase(rotuloDaOpcao("gatilhos", valor))))}</p>
+            <p className="text-large">{T.antes(mapa.antecedentes.map((valor) => noMeioDaFrase(rotuloDaSituacao(valor))))}</p>
           </div>
         )}
         {mapa.resolve && (
@@ -321,7 +320,7 @@ export function MapaPrumo() {
           {T.montarPlano}
         </Button>
         <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {TEXTOS_MODULO_PRUMO.voltar}
+          {T.voltarInicio}
         </Button>
       </section>
     );
@@ -359,14 +358,14 @@ export function MapaPrumo() {
         podeVoltar ? voltar() : passoDoPlano ? trocar({ tela: "plano", indice: passoDoPlano - 1 }) : voltarPrumo(router.push, HREF_MODULO),
       )}
       <header className="familia-titulo">
-        <h1 className="header-large">{T.planoTitulo}</h1>
-        <p className="text-large">{perguntaDoPlano}</p>
+        <p className="text-medium-regular familia-texto-suave">{T.planoTitulo}</p>
+        <h1 className="header-large">{perguntaDoPlano}</h1>
       </header>
 
       {passoDoPlano === 0 && (
         <Chips
           rotulo={T.qualPreparar}
-          opcoes={opcoesDeGatilho.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) }))}
+          opcoes={opcoesDeGatilho.map((valor) => ({ valor, rotulo: rotuloDaSituacao(valor) }))}
           marcado={(valor) => valor === gatilho}
           onEscolher={(valor) => {
             setGatilho(valor as Gatilho);
@@ -473,7 +472,7 @@ export function MapaPrumo() {
       )}
       {ultimoDoPlano && salvo && (
         <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {TEXTOS_MODULO_PRUMO.voltar}
+          {T.voltarInicio}
         </Button>
       )}
     </section>

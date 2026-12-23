@@ -22,13 +22,14 @@ import { apagarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import type { AvisoPrumo, ResultadoPrumo } from "@/lib/prumo/resultado";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { trackPrumo } from "@/lib/prumo/eventos";
+import { AlertaAutolesao } from "./AlertaAutolesao";
 
 // O desenho do resultado do Prumo (fila P1, T04), com as classes do ResultadoVisao do Fôlego. Ordem:
 // acolhimento, alerta de se machucar, avisos de segurança (antes do plano, porque o plano pode sugerir
 // dar um tempo), a seu favor e ponto de atenção, ganho e custos, plano, redução de danos, um passo,
 // vagas encerradas e o rodapé de apagar as respostas. Os eventos do Mixpanel vão sem propriedade.
-// Os avisos vêm na ordem da fila P1b, T05. O de cigarro e vape não é de segurança ("aqui não existe
-// emergência"), então sozinho não liga a frase de segurança das vagas.
+// Os avisos vêm na ordem da fila P1b, T05. O de cigarro e vape não é de segurança,
+// então sozinho não liga a frase de segurança das vagas.
 export function ResultadoPrumoVisao({
   resultado,
   respostas,
@@ -40,18 +41,17 @@ export function ResultadoPrumoVisao({
 }) {
   const router = useRouter();
   // As escolhas da pessoa, nas palavras do formulário. "Não sei" e "nada ainda" não viram chip.
-  // [PENDÊNCIA DO FUNDADOR] Os títulos dos degraus vêm das frases do mapa do programa (TEXTOS_MAPA_PRUMO), sem os dois pontos.
   const degraus: DegrauDoMapa[] = [
     {
-      titulo: "O que costuma vir antes",
+      titulo: "Quando a vontade aparece",
       itens: (respostas.gatilhos ?? []).filter((valor) => valor !== "nao_sei").map((valor) => rotuloDaOpcao("gatilhos", valor)),
     },
     {
-      titulo: "O que o uso resolve na hora",
+      titulo: "O que o uso te dá",
       itens: respostas.ganho && respostas.ganho !== "nao_sei" ? [rotuloDaOpcao("ganho", respostas.ganho)] : [],
     },
     {
-      titulo: "O que ele tem cobrado",
+      titulo: "O que o uso já te custou",
       itens: (respostas.custos ?? []).filter((valor) => valor !== "nada_ainda").map((valor) => rotuloDaOpcao("custos", valor)),
     },
   ];
@@ -63,12 +63,12 @@ export function ResultadoPrumoVisao({
 
   async function copiarPlano() {
     const texto = [
-      "Meu plano para quando a vontade apertar",
+      "Meu plano para a vontade",
       "",
       ...plano.naHora.map((item, indice) => `${indice + 1}. ${item}`),
       "",
       plano.frase,
-      ...(plano.recusa ? [plano.recusa.frase] : []),
+      ...(plano.recusa ? [`Se alguém oferecer: ${plano.recusa.frase}`] : []),
     ].join("\n");
     try {
       await navigator.clipboard.writeText(texto);
@@ -113,7 +113,7 @@ export function ResultadoPrumoVisao({
               {aviso.ligar192 && <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />}
               {aviso.ajudaAgora && (
                 <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
-                  Ver emergência
+                  Ver ajuda agora
                 </Button>
               )}
             </div>
@@ -125,23 +125,13 @@ export function ResultadoPrumoVisao({
   return (
     <>
       <section className="familia-secao familia-resultado-topo">
-        <h1 className="header-large">Seu mapa do uso</h1>
+        <h1 className="header-large">Seu resultado</h1>
         <p className="text-large">{resultado.acolhimento.join(" ")}</p>
       </section>
 
       {alertaAutolesao && (
         <section className="familia-secao">
-          <div className="familia-cartao familia-cartao-alerta">
-            {alertaAutolesao.paragrafos.map((paragrafo) => (
-              <p key={paragrafo} className="text-large">
-                {paragrafo}
-              </p>
-            ))}
-            <div className="familia-acoes">
-              <ActionButton tamanho="medium" larguraTotal label="Ligar para o 188" icon="phone" href="tel:188" />
-              <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />
-            </div>
-          </div>
+          <AlertaAutolesao paragrafos={alertaAutolesao.paragrafos} />
           {profissionais && (
             <CardProfissionais profissionais={profissionais} variante="home" id="prumo-profissionais-alerta" origem="prumo-resultado" />
           )}
@@ -150,13 +140,13 @@ export function ResultadoPrumoVisao({
 
       {degraus.some((degrau) => degrau.itens.length > 0) && (
         <section className="familia-secao">
-          <MapaEmDegraus degraus={degraus} rotulo="Seu mapa do uso" />
+          <MapaEmDegraus degraus={degraus} rotulo="Mapa do seu uso" />
         </section>
       )}
 
       {avisos.length > 0 && (
         <section className="familia-secao">
-          <h2 className="header-medium">Antes de qualquer plano</h2>
+          <h2 className="header-medium">Cuidados para o seu caso</h2>
           <CarrosselAvisos>{limite.abertos.map(cartaoDeAviso)}</CarrosselAvisos>
           {limite.outros.length > 0 && (
             <Accordion titulo={rotuloOutrosCuidados(limite.outros.length)}>
@@ -177,8 +167,8 @@ export function ResultadoPrumoVisao({
 
       <section className="familia-secao">
         <div id="plano" className="familia-cartao familia-cartao-destaque">
-          <h2 className="header-medium">Seu plano para quando a vontade apertar</h2>
-          <h3 className="header-small">Quando ela costuma aparecer</h3>
+          <h2 className="header-medium">Seu plano para a vontade</h2>
+          <h3 className="header-small">Quando a vontade costuma aparecer</h3>
           <p className="text-large">{plano.quando}</p>
           <h3 className="header-small">O que fazer na hora</h3>
           <ol className="familia-lista text-large">
@@ -186,7 +176,7 @@ export function ResultadoPrumoVisao({
               <li key={item}>{item}</li>
             ))}
           </ol>
-          <h3 className="header-small">Uma frase para dizer a você</h3>
+          <h3 className="header-small">Uma frase para repetir na hora</h3>
           <p className="familia-fala text-large">{plano.frase}</p>
           {plano.recusa && (
             <>
@@ -211,14 +201,14 @@ export function ResultadoPrumoVisao({
 
       <section className="familia-secao">
         <Accordion titulo="Ver detalhes">
-          <h2 className="header-medium">O que joga a seu favor</h2>
+          <h2 className="header-medium">O que já ajuda você</h2>
           <ul className="familia-lista text-large">
             {resultado.aSeuFavor.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
           <div className="familia-cartao familia-cartao-alerta">
-            <h3 className="header-small">Ponto de atenção</h3>
+            <h3 className="header-small">Bom saber</h3>
             <p className="text-large">{resultado.pontoDeAtencao}</p>
           </div>
 

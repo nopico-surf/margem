@@ -59,7 +59,7 @@ export const TEXTOS_AVISOS_COMBINADO = {
     "Depois de dias sem usar, o corpo perde a tolerância. Se voltar a usar, a quantidade de antes pode ser demais: use bem menos, nunca sem ninguém por perto, sem misturar, e ligue 192 se houver sonolência forte ou respiração lenta.",
   estimulante: "Nas primeiras semanas sem usar, o humor pode cair muito. Se vier pensamento de se machucar, ligue 188 ou procure um CAPS AD.",
   remedioPsiquiatrico: "Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) antes de parar ou diminuir muito: a dose pode precisar de ajuste.",
-  apostas: "Para dar um tempo de verdade, dá para bloquear o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.",
+  apostas: "Se quiser ajuda para cumprir, dá para bloquear o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.",
   alcool:
     "Se você bebia todos os dias, passar bem no primeiro dia não quer dizer que o risco passou: os sinais mais graves podem vir no segundo ou terceiro dia. Com tremor, confusão ou convulsão, ligue 192.",
 };
@@ -97,27 +97,36 @@ export function sanitizarCombinado(entrada: unknown, permitidos: TipoCombinado[]
 
 export const TEXTOS_COMBINADO_PRUMO = {
   titulo: "O que você vai tentar nesta semana?",
-  descricao: "Pode ser um limite, como até 2 latas, ou alguns dias sem usar. Se ficar pesado, dá para escolher menos na semana que vem.",
+  descricao: "Escolha uma opção. Dá para mudar depois.",
+  // Com o aviso de abstinência e sem resposta ainda: nenhuma opção na tela.
+  descricaoAntesDoAviso: "Antes de escolher, uma pergunta para a sua segurança.",
   // Para quem só tem o `medico`: aqui não se fala em dias sem usar.
   descricaoSoMedico: "O primeiro passo aqui é conversar com um médico sobre como diminuir.",
   tipos: {
-    sem_usar: "Dias sem usar",
-    limite: "Um limite por vez",
-    medico: "Conversar com um médico sobre como diminuir",
+    sem_usar: "Ficar dias sem usar",
+    limite: "Usar menos por dia",
+    medico: "Falar com um médico",
+  } as Record<TipoCombinado, string>,
+  // Embaixo de cada opção.
+  tiposApoio: {
+    sem_usar: "Você escolhe os dias. Por exemplo: segunda, terça e quarta.",
+    limite: "Você escolhe o seu máximo. Por exemplo: até 2 latas.",
+    medico: "Para diminuir aos poucos, com alguém acompanhando.",
   } as Record<TipoCombinado, string>,
   apoios: {
-    sem_usar: "Escolha em quais dias da semana você não vai usar.",
-    limite: "Escolha os dias e escreva o seu limite, com as suas palavras. Por exemplo: até 2 latas, só até meia-noite, até R$ 50.",
+    sem_usar: "Toque nos dias. Um só já vale.",
+    limite: "É o quanto você aceita usar, no máximo, em cada dia que marcar.",
     medico: "Diminuir aos poucos, com um [médico](#profissionais:psiquiatra), é o jeito seguro. Na UBS é de graça, e os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online.",
   } as Record<TipoCombinado, string>,
-  limiteRotulo: "Meu limite",
+  limiteRotulo: "Qual é o seu máximo por dia?",
   verPsiquiatra: "Ver psiquiatra parceiro",
   verUbs: "Ver UBS próxima",
   salvar: "Salvar combinado",
-  salvo: "Combinado salvo. Nos dias combinados, marque no painel como foi.",
+  salvo: "Combinado salvo. Nos dias que você escolheu, marque se conseguiu.",
+  salvoMedico: "Combinado salvo. Agora é marcar a conversa com o médico.",
   escolhasDoAviso: {
-    ja_falei: "Já falei com um médico",
-    vou_falar: "Vou falar com um médico antes",
+    ja_falei: "Já falei",
+    vou_falar: "Ainda não, vou falar antes",
     diminuindo: "Prefiro começar diminuindo",
   } as Record<EscolhaDoAviso, string>,
 };

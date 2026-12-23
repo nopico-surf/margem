@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
+import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoInfo } from "@/components/icons/glifos";
 import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
@@ -11,7 +12,7 @@ import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
-import { dataLocal, DIAS, IDS_DIAS, type Dia } from "@/lib/familia/escala";
+import { dataLocal, DIAS, IDS_DIAS, segundaDaSemana, type Dia } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -30,42 +31,45 @@ import {
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import type { Familia } from "@/lib/prumo/diagnostico";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
+import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
-// Combinado de dias (fila docs/prumo/P2-P4-fila.md, P3-T09, módulo 4), em três etapas sempre visíveis: Tipo, Dias e
-// limite, Conferir. Os tipos e o aviso de abstinência saem de opcoesDoCombinado (lib/prumo/combinado.ts), pela rota.
+// Combinado de dias (fila docs/prumo/P2-P4-fila.md, P3-T09, módulo 4), em três etapas sempre visíveis: Escolher,
+// Detalhar, Conferir. Os tipos e o aviso de abstinência saem de opcoesDoCombinado (lib/prumo/combinado.ts), pela rota.
 // Aberta pelo módulo 4 e pelo "Rever meu combinado" do painel: vem preenchida com o combinado da semana ou, sem ele,
-// com o anterior. O "Cumpri" de cada dia é no painel. Nenhum evento: a lista fechada da P3-T01 não tem um para o combinado.
+// com o anterior. Com o combinado da semana salvo, os dias se marcam aqui (tela inicial saiu, 23/12/2026), com o mesmo
+// DiasDaMeta e o mesmo PATCH de antes. Nenhum evento: a lista fechada da P3-T01 não tem um para o combinado.
 // Com o aviso de abstinência, uma pergunta por vez: os tipos só entram depois da resposta, e só os que ela libera.
-// O "Vou falar com um médico antes" deixou de gravar na hora: grava junto com o resto, no "Salvar", depois da conferência.
-//
-// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
+// O "Ainda não, vou falar antes" deixou de gravar na hora: grava junto com o resto, no "Salvar", depois da conferência.
+// Erro ao salvar ou ao marcar um dia: usa o texto falhaAoSalvar do painel (lib/prumo/painel.ts).
 
 const ROTA = "/api/prumo/programa/combinado";
 
 // TEXTOS NOVOS (do protótipo prototipo-perguntas.html, famílias (b)), a aprovar.
 const TN = {
-  etapas: ["Tipo", "Dias e limite", "Conferir"],
+  etapas: ["Escolher", "Detalhar", "Conferir"],
   avisoCurto: "Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.",
-  perguntaAviso: "Você já falou com um médico sobre isso?",
-  entender: "Entender o porquê",
+  perguntaAviso: "Você já falou com um médico sobre parar ou diminuir?",
+  entender: "Entender o perigo",
   continuar: "Continuar",
-  diasTitulo: "Quando vale o combinado?",
-  diasRotulo: "Dias",
+  detalharTitulo: {
+    sem_usar: "Em quais dias você não vai usar?",
+    limite: "Escolha o seu máximo",
+    medico: "Com quem falar para diminuir",
+  } as Record<TipoCombinado, string>,
+  diasRotulo: { sem_usar: "Dias sem usar", limite: "Em quais dias ele vale?" },
   limiteExemplos: ["até 2 latas", "só até meia-noite", "até R$ 50"],
-  erroDias: "Escolha pelo menos um dia. O resto do que você fez continua aqui.",
-  erroLimite: "Escreva o seu limite com as suas palavras, do jeito que fizer sentido.",
-  conferirTitulo: "Confira o combinado",
+  erroDias: "Escolha pelo menos um dia.",
+  erroLimite: "Escreva o seu máximo. Por exemplo: até 2 latas.",
+  conferirTitulo: "Confira o seu combinado",
   editar: "Editar",
   mudar: "Dá para mudar quando precisar.",
-  tipoRotulo: "Tipo",
-  salvoSelo: "Salvo",
-  ondeAchar: "Onde achar",
-  ondeAcharTexto: "No painel, no cartão do combinado. Dá para abrir de novo e mudar quando precisar.",
-  oQueVem: "O que vem agora",
-  oQueVemTexto: "Seguir o passo da semana e, nos dias combinados, marcar como foi.",
-  voltarPainel: "Voltar ao painel",
+  conferirTipo: "O que vou tentar",
+  conferirDias: "Em quais dias",
+  conferirLimite: "Meu máximo",
+  ondeAchar: "Ele fica em Ferramentas, em Meu combinado. Dá para mudar quando precisar.",
+  voltarInicio: "Voltar ao início",
 };
 
 type Etapa = "tipo" | "dias" | "conferir";
@@ -80,7 +84,7 @@ type Rascunho = {
   salvo: boolean;
 };
 
-type Salvo = { semana_inicio: string; tipo: TipoCombinado; dias: Dia[]; limite: string | null; medico: MedicoCombinado | null };
+type Salvo = { semana_inicio: string; tipo: TipoCombinado; dias: Dia[]; limite: string | null; medico: MedicoCombinado | null; dias_feitos: string[] };
 type Lido = { opcoes: OpcoesDoCombinado; familias: Familia[]; atual: Salvo | null; anterior: Salvo | null };
 
 export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinencia: string; profissionais: ProfissionalCadastrado[] }) {
@@ -96,6 +100,10 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   const [limiteTocado, setLimiteTocado] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  const [falhou, setFalhou] = useState(false);
+  // Quantas marcações de dia falharam: remonta os dias, para o "Concluído em" do toque que não gravou sumir.
+  const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
+  const [falhouAoMarcar, setFalhouAoMarcar] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
 
   useEffect(() => {
@@ -168,18 +176,39 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   async function salvar() {
     if (!tipo || !podeSalvar) return;
     setSalvando(true);
+    setFalhou(false);
+    const hoje = dataLocal();
     const combinado = {
       tipo,
       dias: tipo === "medico" ? [] : dias,
       limite: tipo === "limite" ? limite : undefined,
       medico: tipo === "medico" ? (medico ?? "vou_falar") : medico,
     };
-    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ combinado, hoje: dataLocal() }) }).catch(() => null);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ combinado, hoje }) }).catch(() => null);
     setSalvando(false);
-    if (resposta?.ok) {
-      setSalvo(true);
-      window.scrollTo({ top: 0 });
+    if (!resposta?.ok) return setFalhou(true);
+    // O servidor grava por cima do combinado da semana e mantém os dias já marcados.
+    setLido((anterior) =>
+      anterior
+        ? {
+            ...anterior,
+            atual: { semana_inicio: segundaDaSemana(hoje), tipo, dias: combinado.dias, limite: combinado.limite ?? null, medico: combinado.medico, dias_feitos: anterior.atual?.dias_feitos ?? [] },
+          }
+        : anterior,
+    );
+    setSalvo(true);
+    window.scrollTo({ top: 0 });
+  }
+
+  async function marcarDia(data: string) {
+    setFalhouAoMarcar(false);
+    const resposta = await chamarApi(ROTA, { method: "PATCH", body: JSON.stringify({ data, hoje: dataLocal() }) }).catch(() => null);
+    const novo = resposta?.ok ? ((await resposta.json().catch(() => null)) as { combinado: { dias_feitos: string[] } } | null) : null;
+    if (!novo) {
+      setMarcacoesPerdidas((total) => total + 1);
+      return setFalhouAoMarcar(true);
     }
+    setLido((anterior) => (anterior?.atual ? { ...anterior, atual: { ...anterior.atual, dias_feitos: novo.combinado.dias_feitos } } : anterior));
   }
 
   function escolherDoAviso(opcao: EscolhaDoAviso) {
@@ -203,22 +232,40 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     </ol>
   );
 
+  // Os dias do combinado já salvo desta semana, para marcar. O `medico` não tem dias.
+  const atual = lido.atual;
+  const marcacao =
+    atual && atual.tipo !== "medico" ? (
+      <div className="familia-cartao">
+        <h2 className="header-small">{TEXTOS_PAINEL_PRUMO.combinadoTitulo}</h2>
+        {atual.tipo === "limite" && atual.limite && <p className="text-large">{atual.limite}</p>}
+        <DiasDaMeta
+          key={marcacoesPerdidas}
+          dias={atual.dias}
+          diasFeitos={atual.dias_feitos}
+          semanaInicio={atual.semana_inicio}
+          hoje={dataLocal()}
+          onAlternar={(data) => void marcarDia(data)}
+        />
+        {falhouAoMarcar && (
+          <p className="familia-erro" role="alert">
+            {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+          </p>
+        )}
+      </div>
+    ) : null;
+
   if (salvo) {
     return (
       <section className="familia-secao">
         {passos}
-        <p className="label-medium-medium" role="status">
-          ✓ {TN.salvoSelo}
-        </p>
-        <h1 className="header-large">{T.salvo}</h1>
-        <div className="familia-cartao">
-          <p className="label-medium-medium">{TN.ondeAchar}</p>
-          <p className="text-large">{TN.ondeAcharTexto}</p>
-          <p className="label-medium-medium">{TN.oQueVem}</p>
-          <p className="text-large">{TN.oQueVemTexto}</p>
+        <div role="status">
+          <h1 className="header-large">{tipo === "medico" ? T.salvoMedico : T.salvo}</h1>
         </div>
+        {marcacao}
+        <p className="text-large">{TN.ondeAchar}</p>
         <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {TN.voltarPainel}
+          {TN.voltarInicio}
         </Button>
       </section>
     );
@@ -228,11 +275,12 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     <>
       {etapa === "tipo" && <VoltarPrumo href="/prumo/programa/ferramentas" rotulo="Voltar às ferramentas" />}
       <section className="familia-secao">
+        {etapa === "tipo" && marcacao}
         {passos}
         {etapa === "tipo" && (
           <>
             <h1 className="header-large">{T.titulo}</h1>
-            <p className="text-large">{liberados.length === 1 && liberados[0] === "medico" && !avisoAntes ? T.descricaoSoMedico : T.descricao}</p>
+            <p className="text-large">{avisoAntes && !liberados.length ? T.descricaoAntesDoAviso : liberados.length === 1 && liberados[0] === "medico" && !avisoAntes ? T.descricaoSoMedico : T.descricao}</p>
 
             {avisoAntes && (
               <div className="familia-cartao familia-cartao-alerta">
@@ -263,16 +311,12 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
             {liberados.length > 0 && (
               <div className="familia-acoes" role="group" aria-label={T.titulo}>
                 {liberados.map((opcao) => (
-                  <Button
-                    key={opcao}
-                    tamanho="medium"
-                    larguraTotal
-                    variante={tipo === opcao ? "primary" : "secondary"}
-                    aria-pressed={tipo === opcao}
-                    onClick={() => setTipo(opcao)}
-                  >
-                    {T.tipos[opcao]}
-                  </Button>
+                  <div key={opcao} className="prumo-form-campo">
+                    <Button tamanho="medium" larguraTotal variante={tipo === opcao ? "primary" : "secondary"} aria-pressed={tipo === opcao} onClick={() => setTipo(opcao)}>
+                      {T.tipos[opcao]}
+                    </Button>
+                    <p className="text-medium-regular familia-texto-suave">{T.tiposApoio[opcao]}</p>
+                  </div>
                 ))}
               </div>
             )}
@@ -282,7 +326,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
 
         {etapa === "dias" && tipo && (
           <>
-            <h1 className="header-large">{TN.diasTitulo}</h1>
+            <h1 className="header-large">{TN.detalharTitulo[tipo]}</h1>
             <p className="text-large">
               <TextoComLinks texto={T.apoios[tipo]} aoAbrir={abrirProfissionais} />
             </p>
@@ -305,8 +349,8 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                   if (!evento.currentTarget.contains(evento.relatedTarget)) setDiasTocados(true);
                 }}
               >
-                <p className="label-medium-medium">{TN.diasRotulo}</p>
-                <div className="familia-chips escala-chips" role="group" aria-label={TN.diasRotulo}>
+                <p className="label-medium-medium">{TN.diasRotulo[tipo]}</p>
+                <div className="familia-chips escala-chips" role="group" aria-label={TN.diasRotulo[tipo]}>
                   {DIAS.map((dia) => (
                     <Button
                       key={dia.id}
@@ -370,7 +414,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
             <div className="familia-cartao">
               <div className="prumo-form-linha">
                 <div>
-                  <p className="label-medium-medium">{TN.tipoRotulo}</p>
+                  <p className="label-medium-medium">{TN.conferirTipo}</p>
                   <p className="text-large">{T.tipos[tipo]}</p>
                 </div>
                 <Button variante="transparent" tamanho="medium" semPadding onClick={() => irPara("tipo")}>
@@ -380,9 +424,14 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
               {tipo !== "medico" && (
                 <div className="prumo-form-linha">
                   <div>
-                    <p className="label-medium-medium">{TN.diasRotulo}</p>
+                    <p className="label-medium-medium">{TN.conferirDias}</p>
                     <p className="text-large">{DIAS.filter((dia) => dias.includes(dia.id)).map((dia) => dia.rotulo).join(", ")}</p>
-                    {tipo === "limite" && <p className="text-large">{limite}</p>}
+                    {tipo === "limite" && (
+                      <>
+                        <p className="label-medium-medium">{TN.conferirLimite}</p>
+                        <p className="text-large">{limite}</p>
+                      </>
+                    )}
                   </div>
                   <Button variante="transparent" tamanho="medium" semPadding onClick={() => irPara("dias")}>
                     {TN.editar}
@@ -405,6 +454,11 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         )}
 
         <div className="prumo-form-rodape">
+          {etapa === "conferir" && falhou && (
+            <p className="familia-erro" role="alert">
+              {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+            </p>
+          )}
           {etapa === "conferir" ? (
             <Button tamanho="medium" larguraTotal carregando={salvando} disabled={!podeSalvar} onClick={() => void salvar()}>
               {T.salvar}

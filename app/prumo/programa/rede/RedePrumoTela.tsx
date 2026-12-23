@@ -20,7 +20,7 @@ import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { gruposDaRede, nomeDoGrupo, TEXTOS_REDE_PRUMO as T, type GrupoPrumoId, type RedePrumo } from "@/lib/prumo/rede";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
-// "A sua rede de apoio" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4), cópia de RedeCliente do Fôlego com os
+// "Quem me apoia" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4), cópia de RedeCliente do Fôlego com os
 // grupos de quem usa (lib/prumo/rede.ts). "Copiar mensagem" só copia: a Margem não envia nada. Os nomes não vão
 // para a IA nem para o Mixpanel.
 //
@@ -46,7 +46,7 @@ export function RedePrumoTela() {
   const [base, setBase] = useState(0);
   const [texto, setTexto] = useState(MENSAGENS_DA_REDE[0]);
   const [copiada, setCopiada] = useState(false);
-  // "Mandar outra": mostra de novo o "Contar que mandei" depois de já ter contado uma.
+  // "Mandar outra mensagem": mostra de novo o "Marcar que mandei" depois de já ter contado uma.
   const [mandarOutra, setMandarOutra] = useState(false);
   const [ver, setVer] = useState(false);
   const [salvando, setSalvando] = useState<string | null>(null);

@@ -1,8 +1,8 @@
 ---
 id: "oferta-na-festa"
-titulo: "Recusar numa festa ou em família"
-contexto: "Um aniversário cheio de gente, música alta. Alguém da família passa com a rodada e para na sua frente: 'Bora, todo mundo já pegou.' Tem gente olhando."
-objetivo_do_familiar: "Recusar rápido, sem virar assunto da festa, e seguir no encontro."
+titulo: "Alguém oferece numa festa em família"
+contexto: "Aniversário na família, cheio de gente, música alta. Alguém passa oferecendo e para na sua frente: 'Bora, todo mundo já pegou.' Tem gente olhando."
+objetivo_do_familiar: "Recusar rápido, sem explicar o motivo na frente dos outros, e continuar na festa."
 bloqueado_em_modo_seguranca: false
 gratis: false
 nota_do_personagem: "Nesta cena você é alguém da família, de bom humor, numa festa. A pressão vem de brincadeira e do grupo, nunca de briga, no tom destas falas: 'Ih, vai fazer desfeita no aniversário?', 'Uma não faz mal, é dia de festa.', 'Gente, olha só quem resolveu ficar de fora.'. Se o não vier curto e leve, com algo na mão ou outra proposta, como pegar um refri ou ir comer, deixe pra lá e puxe outro assunto. Se vier explicação longa, faça uma piada e ofereça de novo. Nunca exponha a pessoa de verdade, nunca pergunte do uso dela na frente dos outros, nunca ameace e nunca fique agressivo."

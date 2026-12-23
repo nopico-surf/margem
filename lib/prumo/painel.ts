@@ -109,10 +109,10 @@ export function moduloDaSemana(concluidos: Concluidos, testador: boolean, agora 
 // Redesenho do painel (etapa 1): as 8 semanas com estado, e os 4 passos de cada uma. A conclusão da semana é a do
 // módulo (prumo_progresso); os passos ficam em prumo_passos, na conta da pessoa.
 export const PASSOS_DA_SEMANA = [
-  { numero: 1, nome: "Ler o módulo", minutos: 8 },
+  { numero: 1, nome: "Ler o texto", minutos: 8 },
   { numero: 2, nome: "Fazer o exercício", minutos: 5 },
-  { numero: 3, nome: "Registrar como foi o dia", minutos: 2 },
-  { numero: 4, nome: "Fazer o check-in", minutos: 2 },
+  { numero: 3, nome: "Anotar meu dia", minutos: 2 },
+  { numero: 4, nome: "Contar minha semana", minutos: 2 },
 ] as const;
 
 export type EstadoDaSemana = "concluida" | "atual" | "disponivel" | "futura";
@@ -273,8 +273,8 @@ export function proximoPasso(passosFeitos: number[]): number | null {
 export function seloDoRegistro(ultimoDia: string | null | undefined, hoje: string): string | null {
   if (!ultimoDia) return null;
   const passados = Math.round((Date.parse(hoje) - Date.parse(ultimoDia)) / (24 * 60 * 60 * 1000));
-  const quando = passados <= 0 ? "hoje" : passados === 1 ? "ontem" : `dia ${ultimoDia.slice(8, 10)}/${ultimoDia.slice(5, 7)}`;
-  return `Feito ${quando}. Continue registrando`;
+  const quando = passados <= 0 ? "hoje" : passados === 1 ? "ontem" : `${ultimoDia.slice(8, 10)}/${ultimoDia.slice(5, 7)}`;
+  return `Último registro: ${quando}`;
 }
 
 // "04/01", no horário de Brasília.
@@ -326,8 +326,8 @@ export const TEXTOS_PAINEL_PRUMO = {
   vontade: "Abrir plano para vontade",
   escorregar: "Contar que usei",
   // Cartão da primeira sessão paga (P4-T03).
-  sessaoTitulo: "A sua primeira sessão já está paga.",
-  sessaoBotao: "Escolher o psicólogo",
+  sessaoTitulo: "A sua primeira sessão já está paga",
+  sessaoBotao: "Escolher psicólogo",
   // Cartão 5.
   checkinTitulo: "Seu check-in da semana",
   checkinApoio: "2 minutos",
@@ -335,8 +335,8 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão 6.
   leitura: (minutos: number) => `Leitura de ${minutos} minutos`,
   lerModulo: (numero: number) => `Ler módulo ${numero}`,
-  moduloChega: (numero: number, dia: string) => `O módulo ${numero} chega em ${dia}.`,
-  terminou: "Você terminou as 8 semanas. Tudo continua aqui para rever quando quiser.",
+  moduloChega: (numero: number, dia: string) => `A semana ${numero} abre em ${dia}.`,
+  terminou: "Você terminou as 8 semanas. Dá para rever tudo quando quiser.",
   // Cartão 7.
   combinadoTitulo: "Seu combinado desta semana",
   combinadoBotao: "Rever meu combinado",
@@ -355,28 +355,29 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Redesenho do painel (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
   semana: (numero: number) => `Semana ${numero}`,
   semanaDe8: (numero: number) => `Semana ${numero} de ${TOTAL_MODULOS_PRUMO}`,
-  proximoPasso: (nome: string) => `Próximo passo: ${nome}`,
+  proximoPasso: (minutos: number) => `Próximo passo, uns ${minutos} minutos`,
   continuar: "Continuar",
-  verAs8Semanas: "Ver 8 semanas",
-  tudoFeito: (data: string | null) => (data ? `Você fez tudo desta semana. A próxima libera em ${data}.` : "Você fez tudo desta semana."),
+  verAs8Semanas: "Ver as 8 semanas",
+  tudoFeito: (data: string | null) => (data ? `Você fez os 4 passos desta semana. A próxima abre em ${data}.` : "Você fez os 4 passos desta semana."),
   reverSemana: (numero: number) => `Rever semana ${numero}`,
   esteSemana: "Esta semana",
+  passosTitulo: "Os 4 passos desta semana",
   programaTitulo: "Programa",
-  programaIntro: "8 semanas, uma por vez. Dá para rever qualquer uma que já chegou.",
-  hojeTitulo: "Bom ver você",
-  apoioFutura: "Você poderá ler esta semana a partir da data. Enquanto isso, dá para rever a anterior.",
+  programaIntro: "A próxima semana abre 7 dias depois, quando você termina os 4 passos da atual. As que já abriram, dá para rever.",
+  hojeTitulo: "Hoje",
+  apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",
   naoIniciado: "Não iniciado",
-  disponivel: "Disponível",
-  emBreve: "Em breve",
-  liberaEm: (data: string) => `Libera em ${data}`,
-  liberaDepois: (numero: number) => `Libera depois da semana ${numero}`,
-  passoBloqueado: "Libera depois do passo anterior",
+  disponivel: "Aberta",
+  emBreve: "Ainda não abriu",
+  liberaEm: (data: string) => `Abre em ${data}`,
+  liberaDepois: (numero: number) => `Abre quando você terminar a semana ${numero}`,
+  passoBloqueado: "Abre depois do passo anterior",
   passosDaSemana: "Passos da semana",
   passoFeito: "Feito. Dá para rever.",
   proximaSemana: "Próxima semana",
-  proximaLibera: (numero: number, data: string) => `A semana ${numero} libera em ${data}.`,
-  proximaLiberaDepois: (numero: number, depoisDe: number) => `A semana ${numero} libera depois da semana ${depoisDe}.`,
+  proximaLibera: (numero: number, data: string) => `A semana ${numero} abre em ${data}.`,
+  proximaLiberaDepois: (numero: number, depoisDe: number) => `A semana ${numero} abre quando você terminar a semana ${depoisDe}.`,
   passoAnterior: "Passo anterior",
   concluirEIr: "Concluir e seguir",
   concluirSemana: "Concluir a semana",

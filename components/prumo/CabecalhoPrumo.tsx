@@ -87,7 +87,7 @@ export function CabecalhoPrumo() {
           naLp && !acesso.carregando ? (
             acesso.logado ? (
               <Button variante="transparent" tamanho="x-small" semPadding href={HREF_PAINEL_PRUMO}>
-                Acessar
+                Abrir programa
               </Button>
             ) : (
               <Button variante="transparent" tamanho="x-small" semPadding href="/prumo/conta">

@@ -2,8 +2,8 @@
 // (decisão de 10/12/2026).
 
 export const ITENS_INCLUIDOS_PRUMO = [
-  "8 módulos, um por semana, de 5 a 7 minutos de leitura",
-  "Diário do uso e um mapa do seu padrão",
-  "Plano para quando a vontade apertar, sempre à mão",
-  "Treino de conversa, para ensaiar como dizer não",
+  "8 semanas, cada uma com um texto e um exercício",
+  "Um registro rápido do dia e um mapa do que puxa você para o uso",
+  "Um plano para a hora da vontade, que abre a qualquer momento",
+  "Treino de conversa por texto, para ensaiar como dizer não",
 ];

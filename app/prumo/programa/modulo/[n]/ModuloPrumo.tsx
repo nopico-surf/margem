@@ -37,7 +37,7 @@ import { gravarPasso } from "../../useDadosDoPrograma";
 // sem apelido, sem oferta, sem áudio e vídeo. O ":::escolha id=meta" grava a meta no perfil e muda na hora os
 // blocos ":::se meta=". O resto dos ":::escolha" vive só na tela.
 
-type Cabecalho = { numero: number; titulo: string; minutos: number | null };
+type Cabecalho = { numero: number; titulo: string };
 
 type Dados = {
   modulo: ModuloPrumoDados;
@@ -186,16 +186,16 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
 // (?passo=3, contado de 1; ?passo=exercicio abre o passo do exercício) para a seta do header voltar um passo, e o
 // último passo lido fica no aparelho (localStorage, por módulo) e na conta (rascunho), para a pessoa voltar de
 // onde parou também em outro aparelho.
-// "Passos" abre a lista para pular (?lista=1).
+// "Ver partes" abre a lista para pular (?lista=1).
 
 const TEXTOS = {
   contexto: (semana: number) => `Semana ${semana}`,
-  passos: "Passos",
+  verPartes: "Ver partes",
   fechar: "Fechar",
-  passosDaSemana: (semana: number) => `Passos da semana ${semana}`,
+  partesDoTexto: "Partes do texto",
   continuar: "Continuar",
-  concluirModulo: "Concluir módulo",
-  voltarAoInicio: "Voltar ao início do programa",
+  concluirModulo: "Concluir leitura",
+  voltarAoInicio: "Voltar ao início",
 };
 
 const chaveDoPasso = (modulo: number) => `prumo-modulo-${modulo}-passo`;
@@ -332,7 +332,6 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     <header className="familia-titulo">
       <span className="label-small-medium familia-texto-suave">
         {T.rotulo(numero)}
-        {dados && cabecalho.minutos ? T.leitura(cabecalho.minutos) : ""}
       </span>
       <h1 className="header-large">{cabecalho.titulo}</h1>
     </header>
@@ -431,7 +430,12 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
 
   // Aba de conclusão: o aviso do próximo módulo e para onde o botão leva.
   const proximoJaChegou = !!proxima && proxima.getTime() <= Date.now();
-  const avisoDaAba = depois ?? (proximoJaChegou ? `O módulo ${numero + 1} já está liberado.` : undefined);
+  const textosDaAba = {
+    modulo: { titulo: "Você terminou a leitura", apoio: "Veja o que falta para terminar a semana." },
+    exercicio: { titulo: "Você terminou os exercícios", apoio: "O que você respondeu fica salvo em Ferramentas." },
+    semana: { titulo: `Você terminou a semana ${numero}`, apoio: "O texto e os exercícios continuam aqui para rever." },
+  }[tipoDaAba];
+  const avisoDaAba = depois ?? (proximoJaChegou ? `A semana ${numero + 1} já abriu.` : undefined);
 
   const carrossel = (especialidadesDoCarrossel: Especialidade[], chave: string) => (
     <CardProfissionais
@@ -460,7 +464,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     );
   }
 
-  // O topo é o mesmo com a lista fechada ou aberta: a seta, a barra e "Passos" com o menu (ou "Fechar" com o X quando
+  // O topo é o mesmo com a lista fechada ou aberta: a seta, a barra e "Ver partes" com o menu (ou "Fechar" com o X quando
   // aberta). A seta fecha a lista; com ela fechada, volta um passo e, no primeiro, sai para a semana.
   const primeiroPasso = indice === 0 && !daLista;
   const voltarUmPasso = () => {
@@ -478,7 +482,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       acao={
         <Button variante="secondary" tamanho="small" aria-expanded={daLista} onClick={abrirOuFecharLista}>
           {daLista ? <GlifoClose size={16} /> : <GlifoMenu size={16} />}
-          {daLista ? TEXTOS.fechar : TEXTOS.passos}
+          {daLista ? TEXTOS.fechar : TEXTOS.verPartes}
         </Button>
       }
     />
@@ -489,7 +493,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       <article className="familia-secao familia-modulo prumo-leitura">
         {topoDaLeitura}
         <h1 ref={titulo} tabIndex={-1} className="header-large">
-          {TEXTOS.passosDaSemana(numero)}
+          {TEXTOS.partesDoTexto}
         </h1>
         <div className="prumo-leitura-lista">
           {passos.map((item, posicao) => (
@@ -593,12 +597,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       <PainelInferior
         variante="concluido"
         visivel={abaConcluida}
-        titulo={
-          tipoDaAba === "semana" ? `Semana ${numero} concluída com sucesso` : tipoDaAba === "modulo" ? `Módulo ${numero} concluído com sucesso` : "Exercício concluído com sucesso"
-        }
-        apoio="Você deu mais um passo. Isso conta."
+        titulo={textosDaAba.titulo}
+        apoio={textosDaAba.apoio}
         aviso={tipoDaAba === "semana" ? avisoDaAba : undefined}
-        rotuloIr={tipoDaAba !== "semana" ? `Ir para a semana ${numero}` : proximoJaChegou ? `Ir para a semana ${numero + 1}` : "Ir para o início do programa"}
+        rotuloIr={tipoDaAba !== "semana" ? `Ver semana ${numero}` : proximoJaChegou ? `Abrir semana ${numero + 1}` : "Voltar ao início"}
         hrefIr={tipoDaAba !== "semana" ? HREFS_PAINEL_PRUMO.semana(numero) : proximoJaChegou ? HREFS_PAINEL_PRUMO.modulo(numero + 1) : HREF_PAINEL_PRUMO}
         onFechar={() => setAbaConcluida(false)}
       />

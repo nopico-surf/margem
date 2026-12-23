@@ -13,12 +13,14 @@ import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { clienteAuth } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
+import { rotuloDaSituacao } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   DESFECHOS,
   PASSOS_POR_VEZ,
   TEXTOS_VONTADE_PRUMO as T,
   tipoDoPasso,
+  tituloAntigoDoGatilho,
   tituloDoGatilho,
   type Desfecho,
   type GuardadoNoAparelho,
@@ -32,13 +34,13 @@ import { EditarPlanoVontade } from "./EditarPlanoVontade";
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10), redesenhado na etapa 3 do painel. Sempre
 // liberado, desde o primeiro dia. Duas formas: "agora" (padrão), a crise, e "editar" (?forma=editar).
 //
-// Crise: a primeira tela tem UMA ação ("Começar") e o CVV 188 e o SAMU 192 em texto. Depois, um
+// Crise: a primeira tela tem UMA ação ("Ver primeiro passo") e o CVV 188 e o SAMU 192 em texto. Depois, um
 // passo por tela, "Passo n de N", com voltar; no fim, o que a pessoa escreveu (motivo, frase, contatos) e o
-// "Como foi?", neutro: sem culpa, sem zerar nada, sem contagem de dias. Na hora a pessoa vê 3 passos por vez e
+// "Como está a vontade agora?", neutro: sem culpa, sem zerar nada, sem contagem de dias. Na hora a pessoa vê 3 passos por vez e
 // pode ver os outros (até 5).
 //
 // Sem rede: depois da primeira leitura, o plano fica também no aparelho (CHAVE_PLANO_VONTADE_PRUMO), e a forma
-// "agora" abre de lá. O "Como foi?" sem rede fica guardado com a hora e vai na próxima abertura.
+// "agora" abre de lá. Essa resposta sem rede fica guardado com a hora e vai na próxima abertura.
 // ?origem=painel ou ?origem=modulo manda o prumo_plano_aberto (sem nada do plano).
 
 const HREF_ESCORREGAR_DO_PLANO = "/prumo/programa/escorregar?origem=plano";
@@ -121,9 +123,12 @@ export function VontadePrumo() {
   const contatos = plano.contatos.filter((contato) => contato.telefone);
   const passos = plano.na_hora;
   const classificados = passos.map((passo) => tipoDoPasso(passo, guardado.opcoes));
-  // O plano salvo para o gatilho do passo (o título "Se for ..." tem de ser o mesmo).
-  const gatilhoDoPasso = (classe: PassoClassificado) =>
-    classe.gatilho && guardado.gatilho && guardado.gatilho.titulo === tituloDoGatilho(rotuloDaOpcao("gatilhos", classe.gatilho)) ? guardado.gatilho : null;
+  // O plano salvo para a situação do passo (pelo título, no jeito de hoje ou no antigo que ficou no aparelho).
+  const gatilhoDoPasso = (classe: PassoClassificado) => {
+    if (!classe.gatilho || !guardado.gatilho) return null;
+    const titulos = [tituloDoGatilho(rotuloDaSituacao(classe.gatilho)), tituloAntigoDoGatilho(rotuloDaOpcao("gatilhos", classe.gatilho))];
+    return titulos.includes(guardado.gatilho.titulo) ? guardado.gatilho : null;
+  };
   const gatilhoCoberto = classificados.some((classe) => gatilhoDoPasso(classe));
   const cobertos = (tipo: PassoClassificado["tipo"]) => classificados.some((classe) => classe.tipo === tipo);
   const naTela = Math.min(visiveis, passos.length);
@@ -187,7 +192,7 @@ export function VontadePrumo() {
       ),
     });
     if (classe.tipo === "motivo") {
-      return plano.motivo ? { rotulo: T.motivoRotulo, conteudo: plano.motivo } : cadastrar(T.cadastrarMotivo, hrefCadastrar("motivo"));
+      return plano.motivo ? { rotulo: T.seuMotivo, conteudo: plano.motivo } : cadastrar(T.cadastrarMotivo, hrefCadastrar("motivo"));
     }
     if (classe.tipo === "frase") {
       return plano.frase ? { rotulo: T.suaFrase, conteudo: <span className="familia-fala">{plano.frase}</span> } : cadastrar(T.cadastrarFrase, hrefCadastrar("frase"));
@@ -262,7 +267,7 @@ export function VontadePrumo() {
     );
   }
 
-  // ===== Crise: o que a pessoa escreveu e "Como foi?" =====
+  // ===== Crise: o que a pessoa escreveu e como está a vontade =====
   return (
     <section className="familia-pergunta prumo-fluxo">
       {voltar}

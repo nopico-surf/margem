@@ -248,6 +248,9 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     return (
       <section className="familia-pergunta">
         {topo}
+        <header className="familia-titulo">
+          <h1 className="header-large">{T.feitoTitulo}</h1>
+        </header>
         {frases.map((frase) => (
           <div key={frase.sinal} className={frase.sinal === "autolesao" ? "familia-cartao familia-cartao-alerta" : "familia-cartao"}>
             <p className="text-large">
@@ -292,9 +295,9 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
         <PainelInferior
           variante="concluido"
           visivel={semanaConcluida !== null}
-          titulo={`Semana ${semanaConcluida} concluída com sucesso`}
-          apoio="Você deu mais um passo. Isso conta."
-          rotuloIr="Ir para o início do programa"
+          titulo={T.semanaConcluida(semanaConcluida ?? 0)}
+          apoio={T.semanaConcluidaApoio}
+          rotuloIr={T.voltarAoPainel}
           hrefIr={HREF_PAINEL_PRUMO}
           onFechar={() => setSemanaConcluida(null)}
         />
@@ -348,7 +351,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     respondida = confianca !== null;
     corpoDoPasso = escolhas(OPCOES_CONFIANCA, confianca, setConfianca, titulo, DIRECAO_CONFIANCA);
   } else if (passo === "phq") {
-    titulo = TEXTOS_CHECKIN.phqTitulo;
+    titulo = T.phqTitulo;
     respondida = phq.every((valor) => valor !== null);
     corpoDoPasso = (
       <>
@@ -396,11 +399,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
           </p>
         )}
         <Button tamanho="medium" larguraTotal disabled={!respondida} carregando={ultimo && salvando} onClick={() => (ultimo ? void enviar() : seguir())}>
-          {TEXTOS_CHECKIN.continuar}
+          {ultimo ? T.enviar : TEXTOS_CHECKIN.continuar}
         </Button>
         {PULAVEIS.includes(passo) && (
           <Button variante="transparent" tamanho="medium" larguraTotal onClick={pular}>
-            {TEXTOS_CHECKIN.pular}
+            {passo === "phq" ? T.pularPhq : TEXTOS_CHECKIN.pular}
           </Button>
         )}
       </div>

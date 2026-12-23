@@ -108,6 +108,12 @@ test("sanitizarCheckinPrumo: segurança obrigatória, o resto pode faltar, 5b e 
   });
 });
 
+test("dias do diário no check-in: zero, um e mais", () => {
+  assert.equal(TEXTOS_CHECKIN_PRUMO.diasDiario(0), "No diário, você não marcou nenhum dia com uso nos últimos 7 dias. Está certo?");
+  assert.equal(TEXTOS_CHECKIN_PRUMO.diasDiario(1), "No diário, você marcou 1 dia com uso nos últimos 7 dias. Está certo?");
+  assert.equal(TEXTOS_CHECKIN_PRUMO.diasDiario(3), "No diário, você marcou 3 dias com uso nos últimos 7 dias. Está certo?");
+});
+
 test("textos sem travessão e sem palavra proibida", () => {
   const todos = JSON.stringify([TEXTOS_CHECKIN_PRUMO, F, TEXTOS_CHECKIN_PRUMO.diasDiario(3)]);
   assert.ok(!todos.includes("\u2014"));

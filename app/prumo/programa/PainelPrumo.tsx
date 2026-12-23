@@ -25,7 +25,6 @@ import {
   cartoesDoPainel,
   destinoDoPasso,
   diaDeMes,
-  diaEMes,
   ferramentasLiberadas,
   HREFS_PAINEL_PRUMO,
   PASSOS_DA_SEMANA,
@@ -85,10 +84,10 @@ function guardarVisita() {
   } catch {}
 }
 
-// "04/01" da semana seguinte, quando ela ainda não chegou e tem data.
+// "4 de janeiro" da semana seguinte, quando ela ainda não chegou e tem data.
 function proximaData(semanas: ReturnType<typeof semanasDoPrograma>, numero: number) {
   const seguinte = semanas.find((semana) => semana.numero === numero + 1);
-  return seguinte?.data ? diaEMes(seguinte.data) : null;
+  return seguinte?.data ? diaDeMes(seguinte.data) : null;
 }
 
 export function PainelPrumo({
@@ -425,12 +424,12 @@ export function PainelPrumo({
             <p className="text-small-regular">{T.semana(semanaAtual.numero)}</p>
             <h2 className="header-medium">{moduloAtual?.titulo ?? T.semana(semanaAtual.numero)}</h2>
             {!semanaAtual.abre ? (
-              <p className="text-large">{semanaAtual.data ? T.liberaEm(diaEMes(semanaAtual.data)) : T.emBreve}</p>
+              <p className="text-large">{semanaAtual.data ? T.liberaEm(diaDeMes(semanaAtual.data)) : T.emBreve}</p>
             ) : proximoPasso(semanaAtual.passosFeitos) !== null ? (
               <>
-                <p className="text-large">{T.proximoPasso(PASSOS_DA_SEMANA[(proximoPasso(semanaAtual.passosFeitos) ?? 1) - 1].nome)}</p>
+                <p className="text-large">{T.proximoPasso(PASSOS_DA_SEMANA[(proximoPasso(semanaAtual.passosFeitos) ?? 1) - 1].minutos)}</p>
                 <Button variante="secondary" tamanho="medium" larguraTotal href={destinoDoPasso(semanaAtual.numero, proximoPasso(semanaAtual.passosFeitos) ?? 1)}>
-                  {T.continuar}
+                  {PASSOS_DA_SEMANA[(proximoPasso(semanaAtual.passosFeitos) ?? 1) - 1].nome}
                 </Button>
               </>
             ) : (
@@ -444,7 +443,7 @@ export function PainelPrumo({
           </div>
           {semanaAtual.abre && (
             <>
-              <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.esteSemana}</h3>
+              <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosTitulo}</h3>
               <div className="prumo-itens">
                 {PASSOS_DA_SEMANA.map((passo) => (
                   <ItemPrumo

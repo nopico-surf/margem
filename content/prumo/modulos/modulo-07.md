@@ -1,8 +1,8 @@
 ---
 numero: 7
-titulo: "Uma vida que valha mais do que o uso"
-descricao: "Dar notas de novo para a sua vida, encontrar outros jeitos de ter o que o uso dava e chegar perto de pessoas e grupos que apoiam."
-regua: "Olhar para a vida depois de semanas olhando para o uso pode mostrar buracos que estavam escondidos: tempo sobrando, amizades que se afastaram, coisas que você deixou de fazer. Isso não é sinal de que piorou. É o mapa do que dá para construir agora."
+titulo: "O que colocar no lugar do uso"
+descricao: "Dar notas de novo para a sua vida, escolher coisas que te fazem bem e chegar perto de quem apoia."
+regua: "Quando o uso diminui, pode aparecer um vazio: tempo sobrando, amizades que se afastaram, coisas que você deixou de fazer. Isso não quer dizer que piorou. Nesta semana, você começa a preencher esse tempo."
 publicado: true
 audio: ""
 video: ""
@@ -41,158 +41,158 @@ Fontes:
 - Comunidades terapêuticas não entram como primeiro passo: pesquisa/modulos.md, seção 12.
 [NÃO CONFIRMADO] Coletivos de redução de danos em festa e serviços de renegociação de dívida: fora do texto. -->
 
-## O que fica no lugar
+## O que fazer com o tempo que sobra
 
-Quando o uso diminui, sobra um espaço: o tempo, o alívio rápido, às vezes a turma. Se nada ocupa esse lugar, a vontade volta a ocupar.
+Quando você usa menos, sobra tempo. Também podem fazer falta o alívio rápido e, às vezes, a turma. Se nada entrar nesse lugar, fica mais fácil voltar a usar como antes.
 
-Por isso, mudar não se resume a tirar. É também colocar coisas na vida que deem parte do que o uso dava, e que não cobrem tanto depois.
+Por isso, nesta semana você escolhe coisas que dão um pouco do que o uso dava e não te cobram tanto depois.
 
 :::se meta=entender
-Você escolheu entender antes de decidir. Este módulo serve mesmo sem mudança no uso: ver o que te faz bem ajuda a decidir com mais clareza.
+Você escolheu entender antes de decidir. Esta semana serve mesmo se você não mudar o uso: saber o que te faz bem ajuda a decidir.
 :::
 
 :::se meta=menos_risco
-A sua meta é usar com menos risco. Ter outras coisas boas na semana costuma deixar mais fácil manter os cuidados nos dias de uso.
+A sua meta é usar com menos risco. Ter outras coisas boas na semana costuma ajudar a manter os cuidados nos dias de uso.
 :::
 
 :::se meta=diminuir
-A sua meta é diminuir. Cada noite com outro programa é uma noite a menos que o uso precisa preencher.
+A sua meta é usar menos. Cada noite com outro programa pode ser uma noite sem usar.
 :::
 
 :::se meta=parar
-A sua meta é parar. Uma vida que vale a pena sem o uso é o que mais sustenta essa decisão nos dias difíceis.
+A sua meta é dar um tempo ou parar. Ter outras coisas boas na semana ajuda a manter essa decisão nos dias difíceis.
 :::
 
 ## Como está a sua vida agora
 
-No módulo 1, você deu notas para as áreas da sua vida. Agora, dê de novo e veja as duas lado a lado.
+Na semana 1, você deu notas para 8 áreas da sua vida. Agora, dê de novo e compare.
 
-Não é prova. Algumas notas sobem, outras descem, e as duas coisas dizem algo. O que importa é enxergar onde a vida está pedindo mais cuidado.
+Algumas notas podem subir e outras descer. Assim você vê o que melhorou e o que ainda precisa de cuidado.
 
-## O que mais traz o que o uso traz
+## Outros jeitos de ter o que o uso te dava
 
-Pense no que o uso te dava: relaxar, esquecer, se sentir parte, ter energia, dormir, a esperança de virar o jogo. Agora, faça três listas curtas:
+Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia, dormir, a esperança de ganhar. Agora, anote onde preferir três listas curtas:
 
 - o que você já faz e te faz bem;
 - o que você fazia e deixou de fazer;
 - o que sempre teve vontade de experimentar.
 
-Depois, marque o que é de graça, o que fica perto e o que dá para fazer nesta semana. Uma caminhada na praça, uma pelada, a biblioteca, cozinhar para alguém, aprender algo pelo celular.
+Depois, marque o que é de graça, o que fica perto e o que dá para fazer nesta semana. Alguns exemplos: caminhar na praça, jogar uma pelada, ir à biblioteca, cozinhar para alguém, aprender algo pelo celular.
 
-Trocar o uso por outra coisa que dê parte do que ele dava é a técnica que mais aparece ligada a menos uso em programas digitais, ainda com poucos estudos. Não precisa ser grandioso: precisa caber na sua semana.
+No exercício, você escolhe duas dessas coisas para esta semana. Pode ser algo bem simples.
 
-## Pelo menos uma pessoa
+## Uma pessoa que não usa
 
-Quem muda a relação com o uso às vezes percebe que boa parte das pessoas por perto também usa. Vale procurar pelo menos uma pessoa que não use: um parente, um amigo antigo, alguém do trabalho, do bairro, de uma comunidade de fé ou de um grupo.
+Às vezes, quase todo mundo por perto também usa. Procure pelo menos uma pessoa que não use: um parente, um amigo antigo, alguém do trabalho, do bairro, da sua religião ou de um grupo.
 
-Se agora não vem ninguém à cabeça, tudo bem. Um grupo ou um serviço pode ser esse primeiro contato.
+Se não vier ninguém à cabeça, tudo bem. Você pode começar por um grupo de apoio ou por um serviço.
 
-## O que dá sentido aos seus dias
+## O que te deixa em paz
 
-Tem gente que encontra sentido na fé, outras pessoas na natureza, na música, no silêncio, em cuidar de alguém. Não importa o nome: importa voltar para perto do que te sustenta.
+Tem gente que encontra paz na fé. Outras pessoas, na natureza, na música, no silêncio ou cuidando de alguém. E você?
 
-O uso costuma ocupar esse lugar sem que a gente perceba. Reabrir esse espaço também é parte do cuidado.
+Separe um momento para isso nesta semana, mesmo que sejam 10 minutos.
 
 :::se familia=alcool
-## No caso do álcool
+## Se você bebe para relaxar ou se enturmar
 
-Quando o ganho é relaxar no fim do dia ou ficar à vontade com as pessoas, ajuda ter um ritual de fim de dia e um encontro que não gire em torno do bar.
+Escolha algo para fazer no fim do dia, na hora em que você costuma beber, como um banho ou uma caminhada. E marque um encontro fora do bar.
 
-O AA é o grupo com mais estudos: para quem quer parar de beber, frequentar está ligado a ficar mais tempo sem beber. Se a sua meta é diminuir, o CAPS AD e a UBS também acolhem.
+O AA (Alcoólicos Anônimos) é o grupo com mais estudos: para quem quer parar de beber, frequentar está ligado a ficar mais tempo sem beber. Se a sua meta é usar menos, o CAPS AD (serviço do SUS para álcool e outras drogas) e a UBS também atendem.
 :::
 
 :::se familia=calmante
-## No caso dos calmantes e remédios para dormir
+## Se você toma calmante para dormir ou se acalmar
 
-Muitas vezes o ganho é dormir ou aliviar a ansiedade. Vale incluir na lista o que acalma no fim do dia, como um banho, uma música, uma conversa, uma rotina para a hora de deitar.
+Coloque na lista o que te acalma no fim do dia: um banho, uma música, uma conversa, deitar sempre no mesmo horário.
 
 Isso não substitui o acompanhamento: diminuir o remédio continua sendo um plano com o [médico](#profissionais:psiquiatra).
 :::
 
 :::se familia=remedio_indefinido
-## No caso dos remédios
+## Se você toma um remédio que não sabe qual é
 
-Quando o ganho é dormir, acalmar ou aliviar dor, vale incluir na lista o que já ajudou um pouco nisso, mesmo que não resolva tudo.
+Coloque na lista o que já te ajudou um pouco a dormir, se acalmar ou aliviar dor, mesmo que não resolva tudo.
 
-E uma pessoa de confiança pode acompanhar você até a UBS para entender o que é o remédio e como diminuir com segurança.
+Peça a uma pessoa de confiança para ir com você à UBS. Lá, pergunte que remédio é esse e como diminuir com segurança.
 :::
 
 :::se familia=opioide
-## No caso dos opioides
+## Opioides: a dor e o tratamento
 
-Se o uso começou por dor, a dor também merece outro cuidado: fale com o [médico](#profissionais:psiquiatra) sobre o que mais pode ajudar.
+Se o uso começou por dor, fale com o [médico](#profissionais:psiquiatra) sobre o que mais pode ajudar com ela.
 
 O NA tem grupos em muitas cidades e material em português. E existe tratamento com remédio para quem usa opioide: vale conversar sobre isso com um [médico](#profissionais:psiquiatra) ou no CAPS AD.
 :::
 
 :::se familia=estimulante
-## No caso da cocaína, do crack e de outros estimulantes
+## Se você usa para ter energia ou aguentar o ritmo
 
-Quando o ganho é energia ou aguentar o ritmo, vale olhar para o ritmo também: dá para descansar mais em algum dia da semana?
+Veja onde dá para descansar mais, mesmo que seja uma hora num dia da semana.
 
-Dinheiro na mão costuma ser um gatilho forte. Planejar a semana com programas baratos, e com o dinheiro já separado, ajuda. O NA e o CAPS AD acolhem quem usa estimulantes.
+Dinheiro na mão costuma dar vontade. Separe antes o dinheiro das contas e escolha programas baratos. O NA (Narcóticos Anônimos) e o CAPS AD recebem quem usa cocaína, crack e outros estimulantes.
 :::
 
 :::se familia=empatogeno
-## No caso de bala e ecstasy
+## Se você usa bala para curtir a festa
 
-Se o que você gosta é da música, de dançar e de estar com as pessoas, existem festas, rodas e encontros em que o uso não é o centro.
+Se você gosta da música, de dançar e de estar com as pessoas, procure festas e encontros em que o uso não é o principal.
 
-Vale procurar pelo menos um amigo para ir junto nessa outra versão da noite.
+Chame pelo menos um amigo que também vá sem usar.
 :::
 
 :::se familia=psicodelico
-## No caso dos psicodélicos
+## Se você usa psicodélico para pensar na vida
 
-Quando o que você busca é sentido, abertura ou um jeito diferente de ver a vida, isso também pode vir de meditação, de longas caminhadas, de arte, de conversas profundas.
+Isso também pode vir de outros jeitos: meditar, caminhar sem pressa, fazer ou ver arte, conversar com calma com alguém.
 
-Se a busca anda junto de muita angústia, um [psicólogo](#profissionais:psicologo) pode ser uma boa companhia para ela.
+Se vem muita angústia junto, um [psicólogo](#profissionais:psicologo) pode ajudar.
 :::
 
 :::se familia=dissociativo
-## No caso da cetamina e de outros dissociativos
+## Se você usa cetamina para desligar
 
-Quando o ganho é desligar, vale listar outros jeitos de dar uma pausa na cabeça: dormir mais cedo, um banho demorado, música alta no fone, uma atividade que exija o corpo inteiro.
+Anote outros jeitos de dar uma pausa na cabeça: dormir mais cedo, um banho demorado, música no fone, um esporte.
 
 Se o seu caso é o óxido nitroso, o gás dos balões, formigamento ou fraqueza nas pernas são motivo para procurar a UBS logo.
 :::
 
 :::se familia=inalante
-## No caso dos inalantes
+## Se você inala com a turma ou no tempo livre
 
-Quando o uso acontece em grupo e no tempo livre, a lista do que te faz bem pode incluir esporte, música, oficinas e o que mais acontecer de graça no seu bairro.
+Procure o que acontece de graça no seu bairro: esporte, música, oficinas.
 
 O CAPS AD atende pessoas de todas as idades, de graça.
 :::
 
 :::se familia=nps
-## No caso de K2, K9, spice e outras substâncias novas
+## Se você usa K2, K9 ou spice para relaxar
 
-Quando o ganho é relaxar ou passar o tempo, vale uma lista de coisas baratas e perto, para os horários em que a vontade costuma aparecer.
+Faça uma lista de coisas baratas e perto de você para os horários em que a vontade costuma aparecer.
 
-O CAPS AD acolhe quem usa essas substâncias, e o NA também.
+O CAPS AD e o NA (Narcóticos Anônimos) recebem quem usa essas substâncias.
 :::
 
 :::se familia=maconha
-## No caso da maconha
+## Se você fuma maconha para relaxar, dormir ou passar o tempo
 
-Os ganhos mais comuns são relaxar, dormir e aliviar o tédio. Para cada um, vale ter pelo menos uma outra opção na lista: algo para o fim do dia, algo para a hora de deitar, algo para quando sobra tempo.
+Escolha outra opção para cada momento: uma para o fim do dia, uma para a hora de deitar e uma para quando sobra tempo.
 
-O NA acolhe quem quer parar de usar maconha, e o CAPS AD também.
+O NA (Narcóticos Anônimos) recebe quem quer parar de usar maconha, e o CAPS AD também.
 :::
 
 :::se familia=nicotina
-## No caso do cigarro
+## Se o cigarro vem com o café ou com a pausa
 
-O cigarro costuma estar grudado em rotinas, como o café ou a pausa do trabalho. Vale trocar o que acontece nesses minutos: outra bebida, outra pausa, uma caminhada curta.
+Mude o que acontece nesses minutos: outra bebida, outro lugar para a pausa, uma caminhada curta.
 
 Na UBS, o SUS oferece grupo para parar de fumar, com 4 encontros semanais e acompanhamento por até um ano. Quando indicado, há adesivo, goma e pastilha de nicotina e outro remédio, de graça.
 :::
 
 :::se familia=apostas
-## No caso das apostas
+## Tempo livre e dinheiro, para quem aposta
 
-Aqui, o tempo livre e o dinheiro precisam de plano. Na lista do que te faz bem, prefira o que é de graça e perto: a aposta costuma ocupar exatamente esse espaço.
+A aposta costuma ocupar o tempo livre. Na sua lista, prefira o que é de graça e perto.
 
 Para o dinheiro, um começo possível:
 
@@ -204,25 +204,25 @@ Os Jogadores Anônimos têm reuniões on-line para todo o país. Se a dívida tr
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se o que você usa não estava na lista do diagnóstico
 
-Pense no que o uso te dava e procure pelo menos uma outra coisa que dê parte disso, mesmo pequena.
+Pense no que o uso te dava e procure outra coisa que dê um pouco disso, mesmo pequena.
 
-O CAPS AD e a UBS acolhem quem quer cuidar do próprio uso, de qualquer substância. Contar exatamente o que você usa ajuda quem atende.
+O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que você usa: isso ajuda quem atende.
 :::
 
 ## Exercício da semana
 
 :::exercicio id=escala acao=refazer_escala
-**Como está a sua vida agora:** Dê notas de novo para as áreas da sua vida e veja, lado a lado, as notas de agora e as do módulo 1.
+**Como está a sua vida agora:** Dê notas de 1 a 10 para 8 áreas da sua vida e compare com as da semana 1. Leva uns 2 minutos.
 :::
 
 :::exercicio id=bem acao=gosta
-**O que te faz bem:** Pense nas três listas, escolha duas coisas de graça e perto e salve aqui as duas para esta semana.
+**O que te faz bem:** Escolha duas coisas para fazer nesta semana, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
 :::
 
 :::exercicio id=rede acao=rede
-**Pelo menos uma pessoa:** Escolha uma pessoa que não use ou um grupo, e faça o primeiro contato: uma mensagem, uma ligação, uma visita.
+**Uma pessoa que não usa:** Escolha uma pessoa ou um grupo e faça o primeiro contato: uma mensagem, uma ligação ou uma visita.
 :::
 
 :::exercicio id=dinheiro acao=marcar familia=apostas
@@ -231,24 +231,24 @@ O CAPS AD e a UBS acolhem quem quer cuidar do próprio uso, de qualquer substân
 
 ## Na prática, nesta semana
 
-- Refazer a escala e comparar com a do módulo 1.
+- Dar notas de novo para a sua vida e comparar com as da semana 1.
 - Escrever as três listas do que te faz bem.
 - Colocar duas atividades na agenda, de preferência de graça e perto.
 - Mandar uma mensagem para uma pessoa que não use, ou conhecer um grupo.
-- Reservar alguns minutos para o que dá sentido aos seus dias.
+- Reservar alguns minutos para o que te deixa em paz.
 
 ## Onde buscar ajuda
 
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades.
-- **UBS:** a porta de entrada do SUS para uma primeira conversa.
+- **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa.
 
 :::se familia=alcool
-- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e on-line, para quem quer parar de beber.
+- **Alcoólicos Anônimos (AA):** grupos gratuitos, presenciais e online, para quem quer parar de beber.
 :::
 
 :::se familia=apostas
-- **Jogadores Anônimos:** grupos gratuitos, com reuniões on-line para todo o país.
-- **Meu SUS Digital:** atendimento on-line gratuito e sigiloso para quem tem problema com apostas.
+- **Jogadores Anônimos:** grupos gratuitos, com reuniões online para todo o país.
+- **Meu SUS Digital:** atendimento online gratuito e sigiloso para quem tem problema com apostas.
 :::
 
 :::se familia=nicotina
@@ -259,8 +259,8 @@ O CAPS AD e a UBS acolhem quem quer cuidar do próprio uso, de qualquer substân
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-Os grupos de ajuda mútua costumam ter como foco parar. Se a sua meta é outra, o CAPS AD, a UBS e um [psicólogo](#profissionais:psicologo) também acolhem.
+Esses grupos costumam ser para quem quer parar. Se a sua meta é outra, o CAPS AD, a UBS e um [psicólogo](#profissionais:psicologo) também atendem.
 
 @profissionais psicologo
 
-[Ver serviços](/prumo/ajuda-agora)
+[Ver ajuda agora](/prumo/ajuda-agora)

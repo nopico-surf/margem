@@ -58,35 +58,33 @@ export function hrefTreinoPrumo(cenario: string, modulo: number) {
 // A fila não traz o rótulo dos botões: cada um sai de um texto que já existe (painel, módulos da P2 ou Fôlego).
 // [PENDÊNCIA DO FUNDADOR: confirmar]
 export const ROTULO_ACAO_PRUMO: Record<string, string> = {
-  marcar: "Concluir",
+  marcar: "Marcar como feito",
   escala: "Dar notas",
   refazer_escala: "Refazer notas",
   meta_programa: "Trocar meta",
-  meta_pequena: "Criar minha meta",
-  diario: "Registrar o dia",
-  ultima_vez: "Lembrar última vez",
+  meta_pequena: "Escolher um cuidado",
+  diario: "Anotar meu dia",
+  ultima_vez: "Responder 5 perguntas",
   mapa: "Ver meu mapa",
-  plano_gatilho: "Planejar gatilho",
+  plano_gatilho: "Escolher uma situação",
   plano_vontade: "Abrir plano para vontade",
-  combinado: "Combinar um teste",
+  combinado: "Fazer meu combinado",
   frases: "Ver minhas frases",
   problema: "Resolver um problema",
-  pensamento: "Responder pensamento",
-  gosta: "Ver meus gostos",
+  pensamento: "Responder ao pensamento",
+  gosta: "Fazer minha lista",
   rede: "Escolher meu apoio",
-  escorregar: "Se eu escorregar",
-  servicos: "Ver serviços",
+  escorregar: "Contar que usei",
+  servicos: "Ver contatos de ajuda",
 };
 
 // Textos da tela. Os de cabeçalho e rodapé são os do módulo do Fôlego (a fila pede a cópia enxuta); os do fim
 // do módulo, do resumo e da régua vêm da fila ou do mesmo lugar.
 export const TEXTOS_MODULO_PRUMO = {
-  rotulo: (numero: number) => `Módulo ${numero}`,
-  leitura: (minutos: number) => ` · ${minutos} min de leitura`,
-  regua: "O que costuma acontecer nesta semana",
-  concluir: (numero: number) => `Concluir módulo ${numero}`,
+  rotulo: (numero: number) => `Semana ${numero}`,
+  regua: "O que você pode sentir nesta semana",
   concluidoEm: (dia: string) => `Concluído em ${dia}`,
-  voltar: "Voltar ao painel",
+  voltar: "Voltar ao início",
   profissionais: "Profissionais que podem atender você",
   // Resumo do módulo 8. Rótulos da meta: os da tela de meta (P3-T07).
   meta: (rotulo: string) => `Sua meta: ${rotulo}`,

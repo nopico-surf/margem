@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
+import { focarCampo } from "@/lib/familia/campo";
 import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -108,11 +108,7 @@ export function GostaPrumo() {
         <p className="text-large">{T.intro}</p>
       </header>
 
-      <div className="familia-cartao">
-        <p className="text-large">{T.semDiario}</p>
-      </div>
-
-      <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
+      <p className="text-medium-regular familia-texto-suave">{T.sugestoes}</p>
       <div className="apoio-contador" role="status">
         <p className="label-medium-medium">{T.contador(preenchidos)}</p>
         {tocouComTudoCheio && preenchidos === 2 && <p className="text-medium-regular familia-texto-suave">{T.jaEscolheu2}</p>}
@@ -126,7 +122,7 @@ export function GostaPrumo() {
 
       <div className="escala-meta-grupo">
         <InputText id="gosta-1" rotulo={T.campoRotulo} descricao={T.campoDica} value={itens[0]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([valor, itens[1]])} />
-        <InputText id="gosta-2" rotulo={T.campoRotulo} value={itens[1]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([itens[0], valor])} />
+        <InputText id="gosta-2" rotulo={T.campoRotulo2} value={itens[1]} maxLength={MAXIMO_ITEM_GOSTA} autoComplete="off" onChange={(valor) => setItens([itens[0], valor])} />
         {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
       </div>
 

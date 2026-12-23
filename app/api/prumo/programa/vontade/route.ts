@@ -4,7 +4,8 @@ import path from "node:path";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { lerBlocos } from "@/lib/familia/resultado";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
-import { rotuloDaOpcao, sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { rotuloDaSituacao } from "@/lib/prumo/diario";
 import { marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 import { opcoesNaHora, planoInicial, sanitizarDesfecho, sanitizarPlano, tituloDoGatilho } from "@/lib/prumo/plano-vontade";
 
@@ -69,7 +70,7 @@ export async function GET(request: Request) {
     {
       plano,
       salvo: Boolean(salvo.data),
-      gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaOpcao("gatilhos", textoDoGatilho)), plano: planoDoGatilho } : null,
+      gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaSituacao(textoDoGatilho)), plano: planoDoGatilho } : null,
       opcoes: opcoesNaHora(blocos),
       gosta: sanitizarGosta({ itens: gosta.data?.itens })?.itens ?? [],
     },

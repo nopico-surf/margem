@@ -16,13 +16,15 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // e-mail pode criar conta. Com a sessão já aberta (de login), segue direto. Nenhum evento no Mixpanel aqui: a
 // lista do programa (lib/prumo/eventos.ts) não tem evento de login.
 const TITULO = "Entrar no Prumo";
-const DESCRICAO = "Use uma conta para guardar o que você registra e abrir o programa em outro aparelho. Nada é publicado em nome de ninguém.";
+const DESCRICAO = "Digite o seu e-mail e a gente manda um link para você entrar, sem senha. Se for a primeira vez, a conta é criada nessa hora.";
 const BOTAO_EMAIL = "Receber link";
 const enviado = (email: string) =>
-  `Se este e-mail puder entrar, mandamos um link para ${email}. Você pode abrir o e-mail em qualquer aparelho. Se não chegar em alguns minutos, confira o spam.`;
+  `Mandamos um link para ${email}. Toque nele para entrar, neste aparelho ou em outro. Se não chegar em alguns minutos, olhe o spam.`;
 const BOTAO_OUTRO_LINK = "Pedir outro link";
-const LIMITE = "Você já pediu alguns links agora. Espere um pouco e tente de novo.";
-const ERRO = "Não foi possível abrir o login agora. Tente novamente.";
+const ESPERA_OUTRO_LINK = "Dá para pedir outro em 1 minuto.";
+const LIMITE = "Você já pediu vários links. Espere 1 hora para pedir outro, ou use uma das opções abaixo.";
+const ERRO_LINK = "Não deu para mandar o link agora. Tente de novo em alguns minutos.";
+const ERRO_LOGIN = "O login não abriu. Tente de novo ou use o link por e-mail.";
 
 const ESPERA_OUTRO_LINK_MS = 60_000;
 
@@ -39,7 +41,7 @@ export function ContaPrumo() {
   const [esperando, setEsperando] = useState(false);
   const [pedindo, setPedindo] = useState(false);
   const [entrando, setEntrando] = useState<"google" | "facebook" | null>(null);
-  const [aviso, setAviso] = useState<string | null>(busca.get("erro") === "login" ? ERRO : null);
+  const [aviso, setAviso] = useState<string | null>(busca.get("erro") === "login" ? ERRO_LOGIN : null);
   const espera = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const emailValido = normalizarEmail(email) !== null;
@@ -71,7 +73,7 @@ export function ContaPrumo() {
       return;
     }
     if (resultado === "erro") {
-      setAviso(ERRO);
+      setAviso(ERRO_LINK);
       return;
     }
     setEnviadoPara(destino);
@@ -85,7 +87,7 @@ export function ContaPrumo() {
     setAviso(null);
     if (!(await entrarComProvedor(provedor))) {
       setEntrando(null);
-      setAviso(ERRO);
+      setAviso(ERRO_LOGIN);
     }
   }
 
@@ -102,6 +104,7 @@ export function ContaPrumo() {
             <Button tamanho="medium" larguraTotal disabled={esperando} carregando={pedindo} onClick={() => pedirLink(enviadoPara)}>
               {BOTAO_OUTRO_LINK}
             </Button>
+            {esperando && <p className="text-small-regular familia-texto-suave">{ESPERA_OUTRO_LINK}</p>}
           </div>
         ) : (
           <div className="familia-login-formulario">

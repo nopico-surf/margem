@@ -14,8 +14,8 @@ import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarPrumo } from "@/lib/prumo/voltar";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
-import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
-import { ANTES } from "@/lib/prumo/diario";
+import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { ANTES, rotuloDaSituacao } from "@/lib/prumo/diario";
 import {
   avisosDaEscorregada,
   COMBINADOS_ESCORREGADA,
@@ -45,7 +45,7 @@ import { Chips } from "../diario/DiarioPrumo";
 // os contatos saem do plano para a vontade guardado no aparelho e os avisos, do diagnóstico do aparelho.
 // O que não chega ao servidor sem rede não volta a ser mandado.
 // Interpretações, a confirmar: o passo 4 é um toque (o gatilho escolhido ou "Prefiro não contar agora") e grava o
-// dia no diário nos dois casos; o passo 5 só aparece com combinado nesta semana; "Deixar mais leve" abre o
+// dia no diário nos dois casos; o passo 5 só aparece com combinado nesta semana; "Mudar meu combinado" abre o
 // combinado (P3-T09) sem passar pelo passo 6.
 
 const ROTA = "/api/prumo/programa/escorregar";
@@ -297,7 +297,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         <h1 className="header-medium">{T.contarAntes}</h1>
         <Chips
           rotulo={T.contarAntes}
-          opcoes={[...ANTES.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) })), { valor: PREFIRO_NAO_CONTAR, rotulo: T.prefiroNaoContar }]}
+          opcoes={[...ANTES.map((valor) => ({ valor, rotulo: rotuloDaSituacao(valor) })), { valor: PREFIRO_NAO_CONTAR, rotulo: T.prefiroNaoContar }]}
           marcado={() => false}
           onEscolher={salvando ? () => {} : (valor) => void contarAntes(valor)}
         />

@@ -8,7 +8,9 @@ import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { limparDependentes, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { limparDependentes, nivelAutolesao, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { montarAlertaAutolesao } from "@/lib/prumo/resultado";
+import { AlertaAutolesao } from "../resultado/AlertaAutolesao";
 import { guardarPerguntaPrumo, enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo, lerPerguntaPrumo } from "@/lib/prumo/respostas-cliente";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { trackPrumo } from "@/lib/prumo/eventos";
@@ -19,8 +21,10 @@ import { guardarCliqueDoAnuncio } from "@/lib/meta-conversao";
 // progresso e botão voltar. As respostas ficam no aparelho. Ao fechar a última pergunta, vão como estatística,
 // sem nada da pessoa; o contato vai depois, em outro clique e por outra rota, em /prumo/entrar (fila P1b, T01).
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
+// Quem responde que pensou em se machucar vê na hora o alerta do resultado (188 e 192) e segue no "Continuar": a
+// tela não avança sozinha nesse caso, para o alerta não passar sem ser visto. Isso não gera evento nem envio.
 // Quem vem de anúncio entra direto aqui: o código do clique fica guardado pra conversão no resultado.
-export function DiagnosticoPrumo() {
+export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
   const [respostas, setRespostas] = useState<Respostas>({});
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
@@ -68,6 +72,17 @@ export function DiagnosticoPrumo() {
   const total = visiveis.length;
   const pergunta = visiveis[Math.min(indice, total - 1)];
 
+  const alerta = pergunta.chave === "autolesao" ? montarAlertaAutolesao(respostas, new Map(Object.entries(blocosAlerta))) : null;
+
+  // Ao escolher a resposta, o alerta entra na área visível: no celular ele nasce abaixo das opções.
+  const caixaDoAlerta = useRef<HTMLDivElement>(null);
+  const mostrarAlerta = useRef(false);
+  useEffect(() => {
+    if (!mostrarAlerta.current) return;
+    mostrarAlerta.current = false;
+    caixaDoAlerta.current?.scrollIntoView({ block: "nearest" });
+  }, [respostas]);
+
   function atualizar(novas: Respostas) {
     setRespostas(novas);
     salvarRespostasPrumo(novas);
@@ -99,8 +114,10 @@ export function DiagnosticoPrumo() {
   function escolher(valor: string) {
     if (pergunta.tipo === "unica") {
       const novas = limparDependentes({ ...respostas, [pergunta.chave]: valor });
+      const pedeAlerta = pergunta.chave === "autolesao" && nivelAutolesao(novas) !== null;
+      mostrarAlerta.current = pedeAlerta;
       atualizar(novas);
-      avancar(novas);
+      if (!pedeAlerta) avancar(novas);
       return;
     }
     const atual = (respostas[pergunta.chave] as string[] | undefined) ?? [];
@@ -117,12 +134,12 @@ export function DiagnosticoPrumo() {
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
         onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarPrumo(router.push, HREF_LP_PRUMO))}
-        rotuloVoltar="Voltar para a pergunta anterior"
+        rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : "Voltar para o início"}
         atual={indice + 1}
         total={total}
       />
 
-      <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Você pode marcar mais de uma." : undefined)} />
+      <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Pode marcar mais de uma." : undefined)} />
 
       <div className="familia-opcoes" data-tipo={pergunta.tipo} role={pergunta.tipo === "unica" ? "radiogroup" : "group"} aria-label={pergunta.titulo}>
         {pergunta.opcoes.map((opcao) => (
@@ -142,7 +159,12 @@ export function DiagnosticoPrumo() {
           </Button>
         ))}
       </div>
-      {pergunta.tipo === "multipla" && (
+      {alerta && (
+        <div ref={caixaDoAlerta} role="alert">
+          <AlertaAutolesao paragrafos={alerta.paragrafos} />
+        </div>
+      )}
+      {(pergunta.tipo === "multipla" || alerta) && (
         <Button tamanho="medium" larguraTotal disabled={!respondida(pergunta, respostas)} onClick={() => avancar(respostas)}>
           Continuar
         </Button>

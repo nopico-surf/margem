@@ -1,8 +1,8 @@
 ---
 id: "alguem-insiste"
-titulo: "Quando alguém insiste"
-contexto: "Sábado à noite, um encontro com um grupo conhecido. Você já disse não uma vez, e a mesma pessoa volta a oferecer: 'Ah, para, só hoje.'"
-objetivo_do_familiar: "Manter o mesmo não, curto e calmo, e pedir que não ofereçam mais."
+titulo: "Alguém insiste"
+contexto: "Sábado à noite, com um grupo de conhecidos. Você já disse não uma vez, e a mesma pessoa oferece de novo: 'Ah, para, só hoje.'"
+objetivo_do_familiar: "Repetir o mesmo não, curto e calmo, e pedir que não ofereçam mais."
 bloqueado_em_modo_seguranca: false
 gratis: false
 nota_do_personagem: "Nesta cena você insiste mais do que o normal, mas sem raiva. Volte a oferecer duas ou três vezes, trocando o argumento, no tom destas falas: 'Só hoje, ninguém vai saber.', 'Você mudou, hein? Antes era mais divertido.', 'Faz isso por mim, vai.'. Pare de insistir quando ouvir o mesmo não repetido com calma, um pedido para não oferecer mais ou a decisão de ir embora: aí diga algo como 'Tá bom, tá bom, não ofereço mais' e mude de assunto. Se a pessoa discutir, se justificar muito ou ficar agressiva, insista mais uma vez. Nunca ameace, nunca humilhe e nunca fique agressivo."

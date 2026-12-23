@@ -22,16 +22,16 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Daqui vai só o contato (/api/prumo/contato). As respostas não vão junto: a estatística já saiu, sem nada da
 // pessoa, quando o diagnóstico fechou (fila P1b, T01).
 const TITULO = "Seu resultado está pronto";
-const DESCRICAO = "Preencha seus dados para ver o resultado.";
+const DESCRICAO = "Preencha nome, e-mail e WhatsApp para ver.";
 const BOTAO = "Ver meu resultado";
-const LOGIN_CHAMADA = "Ou entre para preencher mais rápido";
+const LOGIN_CHAMADA = "Ou use uma conta para preencher nome e e-mail";
 const WHATSAPP_EXEMPLO = "(11) 91234-5678";
 const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
 const EMAIL_ERRO = "Confira o e-mail. Exemplo: nome@email.com";
 const FINALIDADE = "Usamos o seu contato só para avisar das vagas do Prumo.";
-const LINK_PRIVACIDADE = "Ver privacidade";
-const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
-const ERRO_LOGIN = "Não foi possível abrir o login agora. Tente novamente.";
+const LINK_PRIVACIDADE = "Ver política de privacidade";
+const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
+const ERRO_LOGIN = "O login não abriu. Tente de novo ou preencha os campos acima.";
 const RETORNO_LOGIN = "/prumo/entrar/retorno";
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

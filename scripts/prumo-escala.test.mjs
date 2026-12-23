@@ -11,19 +11,32 @@ registerHooks({
   },
 });
 
-const { TEXTOS_ESCALA_PRUMO, TEXTOS_META_PRUMO, TEXTOS_TELA_META_PRUMO, OPCOES_META_PRUMO } = await import("../lib/prumo/escala.ts");
-const { AREAS, exemplosDaArea } = await import("../lib/familia/escala.ts");
+const { AREAS_PRUMO, EXEMPLOS_META_PRUMO, nomeDaAreaPrumo, TEXTOS_ESCALA_PRUMO, TEXTOS_META_PRUMO, TEXTOS_TELA_META_PRUMO, OPCOES_META_PRUMO } = await import("../lib/prumo/escala.ts");
+const { AREAS, MAXIMO_ACAO } = await import("../lib/familia/escala.ts");
 
 test("nenhum texto fala de outra pessoa, usa apelido ou travessão", () => {
   const textos = JSON.stringify([
     TEXTOS_ESCALA_PRUMO,
     TEXTOS_META_PRUMO,
     TEXTOS_TELA_META_PRUMO,
-    AREAS,
-    AREAS.map((area) => exemplosDaArea(area.id, [])),
+    AREAS_PRUMO,
+    EXEMPLOS_META_PRUMO,
   ]);
   for (const proibido of ["{{apelido}}", "pessoa que você ama", "Quem cuida de alguém", "—", "–"]) {
     assert.ok(!textos.includes(proibido), proibido);
+  }
+});
+
+test("áreas do Prumo: os mesmos ids do Fôlego, com nome, dica e exemplos sem frequência", () => {
+  assert.deepEqual(AREAS_PRUMO.map((area) => area.id), AREAS.map((area) => area.id));
+  assert.equal(nomeDaAreaPrumo("SENTIDO"), "Paz e fé");
+  for (const { id, nome, dica } of AREAS_PRUMO) {
+    assert.ok(nome && dica, id);
+    assert.equal(EXEMPLOS_META_PRUMO[id].length, 4, id);
+    for (const exemplo of EXEMPLOS_META_PRUMO[id]) {
+      assert.ok(exemplo.length <= MAXIMO_ACAO, exemplo);
+      assert.doesNotMatch(exemplo, /em \d (dias?|noites?)|\d vez$/, exemplo);
+    }
   }
 });
 

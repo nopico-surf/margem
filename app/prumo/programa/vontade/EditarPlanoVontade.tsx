@@ -61,7 +61,7 @@ export function EditarPlanoVontade({
 
   const plano = dados.plano;
 
-  // ?campo=motivo (ou contatos, frase, quando): vem de um botão "Escrever agora" de um passo do plano.
+  // ?campo=motivo (ou contatos, frase, quando): vem de um botão "Escrever motivo" de um passo do plano.
   useEffect(() => {
     if (campoInicial === "motivo" || campoInicial === "frase" || campoInicial === "quando" || campoInicial === "contatos") {
       abrirCampo(campoInicial);
@@ -215,7 +215,7 @@ export function EditarPlanoVontade({
         )}
         <div className="familia-acoes">
           <Button tamanho="medium" larguraTotal carregando={salvando} onClick={salvarCampo}>
-            {T.salvarPasso}
+            {T.salvarCampo[campo]}
           </Button>
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
             {T.cancelar}

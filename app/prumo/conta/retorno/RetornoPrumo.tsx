@@ -13,8 +13,8 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // qualquer aparelho. Deu certo: grava o cookie de teste se a conta é de teste e
 // segue para o programa. O link do e-mail que não abre (vencido ou já usado) mostra
 // o aviso abaixo; o provedor que falha volta para /prumo/conta com o erro de lá.
-const TITULO = "Este link não abriu";
-const TEXTO = "O link de entrada vale por pouco tempo e só pode ser usado uma vez. Peça outro link por aqui.";
+const TITULO = "Este link não vale mais";
+const TEXTO = "Cada link dura pouco tempo e só abre uma vez. Peça outro para entrar.";
 const BOTAO = "Pedir outro link";
 
 export function RetornoPrumo() {

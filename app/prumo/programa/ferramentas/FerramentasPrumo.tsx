@@ -17,41 +17,41 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
   {
     titulo: "Quando a vontade aperta",
     itens: [
-      { rotulo: "Meu plano para a vontade", apoio: "Passos curtos para a hora da vontade", href: `${HREFS_PAINEL_PRUMO.vontade}?forma=editar`, chave: "vontade" },
-      { rotulo: "Se eu escorregar", apoio: "O que fazer, passo a passo", href: HREFS_PAINEL_PRUMO.escorregar },
+      { rotulo: "Meu plano para a vontade", apoio: "Veja e mude os passos que aparecem na hora da vontade", href: `${HREFS_PAINEL_PRUMO.vontade}?forma=editar`, chave: "vontade" },
+      { rotulo: "Se eu escorregar", apoio: "Usou quando não queria? Veja o que fazer agora", href: HREFS_PAINEL_PRUMO.escorregar },
     ],
   },
   {
-    titulo: "Meu plano",
+    titulo: "O que eu escolhi",
     itens: [
-      { rotulo: "Meu combinado", apoio: "Dias, limite e o que fazer se quebrar", href: HREFS_PAINEL_PRUMO.combinado, chave: "combinado" },
+      { rotulo: "Meu combinado", apoio: "O que você vai tentar nesta semana", href: HREFS_PAINEL_PRUMO.combinado, chave: "combinado" },
       { rotulo: "Minha meta", apoio: "Onde você quer chegar", href: HREFS_PAINEL_PRUMO.meta, chave: "meta" },
-      { rotulo: "Minhas frases", apoio: "As que ajudam na hora", href: `${PRO}/frases`, chave: "frases" },
+      { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases" },
     ],
   },
   {
-    titulo: "Registrar",
+    titulo: "Contar como foi",
     itens: [
-      { rotulo: "Como foi hoje", apoio: "Leva menos de 1 minuto", href: HREFS_PAINEL_PRUMO.diario, chave: "diario" },
-      { rotulo: "Check-in da semana", apoio: "Algumas perguntas curtas", href: HREFS_PAINEL_PRUMO.checkin, chave: "checkin" },
+      { rotulo: "Diário", apoio: "Conte se usou hoje, ontem ou anteontem", href: HREFS_PAINEL_PRUMO.diario, chave: "diario" },
+      { rotulo: "Check-in da semana", apoio: "Como foi a sua semana, em 2 minutos", href: HREFS_PAINEL_PRUMO.checkin, chave: "checkin" },
     ],
   },
   {
-    titulo: "Entender melhor",
+    titulo: "Entender e resolver",
     itens: [
-      { rotulo: "Mapa do meu padrão", apoio: "O que vem antes e o que o uso dá", href: `${PRO}/mapa`, chave: "mapa" },
-      { rotulo: "Resolver um problema", apoio: "Um passo de cada vez", href: `${PRO}/problema`, chave: "problema" },
-      { rotulo: "O que me faz bem", apoio: "A lista de coisas que ajudam", href: `${PRO}/gosta`, chave: "gosta" },
+      { rotulo: "Mapa do meu uso", apoio: "O que vem antes, o que o uso resolve e o que ele custa", href: `${PRO}/mapa`, chave: "mapa" },
+      { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema" },
+      { rotulo: "O que me faz bem", apoio: "2 coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta" },
       ...(PRUMO_DUVIDAS_LIGADO ? [{ rotulo: "Dúvidas", apoio: "Respostas curtas sobre a vontade e o programa", href: HREF_DUVIDAS_PRUMO }] : []),
     ],
   },
   {
     titulo: "Apoio",
     itens: [
-      { rotulo: "Pessoas do meu apoio", apoio: "Quem sabe e como falar com essa pessoa", href: `${PRO}/rede`, chave: "rede" },
-      { rotulo: "Ver psicólogo parceiro", apoio: "Uma conversa para você, no seu ritmo", href: "/profissionais" },
-      { rotulo: "Ver psiquiatra parceiro", apoio: "Para conversar sobre medicação e o que o corpo sente", href: "/profissionais/psiquiatras" },
-      { rotulo: "Configurações", apoio: "Contato, dados e consentimentos", href: HREFS_PAINEL_PRUMO.configuracoes },
+      { rotulo: "Quem me apoia", apoio: "Nomes, mensagens prontas e grupos", href: `${PRO}/rede`, chave: "rede" },
+      { rotulo: "Ver psicólogo parceiro", apoio: "Atendimento online, com valor social", href: "/profissionais" },
+      { rotulo: "Ver psiquiatra parceiro", apoio: "Para falar de remédio ou de como o corpo reage", href: "/profissionais/psiquiatras" },
+      { rotulo: "Configurações", apoio: "Seu contato, seus dados e sua conta", href: HREFS_PAINEL_PRUMO.configuracoes },
     ],
   },
 ];
@@ -70,10 +70,10 @@ export function FerramentasPrumo() {
     <section className="familia-pergunta">
       <header className="familia-titulo">
         <h1 className="header-large">Ferramentas</h1>
-        <p className="text-medium-regular familia-texto-suave">Tudo o que você montou, num lugar só.</p>
+        <p className="text-medium-regular familia-texto-suave">Aqui ficam os exercícios, os registros e quem pode ajudar.</p>
       </header>
       <div className="prumo-itens">
-        <ItemPrumo href={HREFS_PAINEL_PRUMO.ajudaAgora} titulo="Precisa de ajuda agora" aside="›" />
+        <ItemPrumo href={HREFS_PAINEL_PRUMO.ajudaAgora} titulo="Precisa de ajuda agora?" aside="›" />
       </div>
       {GRUPOS.map((grupo) => (
         <div key={grupo.titulo} className="familia-pergunta">

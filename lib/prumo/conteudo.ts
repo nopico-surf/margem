@@ -48,7 +48,7 @@ export async function lerModulo(numero: number): Promise<ModuloPrumoDados | null
   }
   return {
     numero,
-    titulo: texto(dados.titulo) ?? `Módulo ${numero}`,
+    titulo: texto(dados.titulo) ?? `Semana ${numero}`,
     descricao: texto(dados.descricao),
     regua: texto(dados.regua),
     publicado: dados.publicado === true,
@@ -79,7 +79,7 @@ export async function modulosDoPainel() {
       const modulo = await lerModulo(numero);
       return {
         numero,
-        titulo: modulo?.titulo ?? `Módulo ${numero}`,
+        titulo: modulo?.titulo ?? `Semana ${numero}`,
         descricao: modulo?.descricao ?? null,
         minutos: modulo?.minutos ?? null,
         publicado: modulo?.publicado ?? false,

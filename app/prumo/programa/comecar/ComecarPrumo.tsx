@@ -32,16 +32,17 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // vão junto, cobertas pela caixa 1; sem ele, a pessoa faz o diagnóstico depois do aceite, e o fim dele volta para
 // o painel. A caixa 4 (contato humano breve, P3-T15) só aparece com PRUMO_CONTATO_HUMANO_LIGADO.
 const TITULO = "Antes de começar";
-const PARAGRAFO_1 = "O Prumo vai uma semana por vez. São uns 15 minutos por semana de leitura e exercício, e um registro rápido nos dias que der.";
+const PARAGRAFO_1 = "São 8 semanas. Em cada uma, você lê um texto, faz um exercício, anota como foi o dia e conta como foi a semana. Leva de 15 a 20 minutos. A próxima semana abre 7 dias depois, quando você termina esses 4 passos.";
 const PARAGRAFO_2 =
-  'Não existe jeito certo de fazer. Se sumir por uns dias, dá para voltar de onde parou. Se a vontade apertar ou se você escorregar, o plano e o "Se escorregar" ficam sempre à mão, em qualquer semana.';
-const SUBTITULO = "Como a Margem pode te lembrar";
-const LINHA_AVISOS = "Por e-mail, a Margem avisa quando chega o módulo da semana. Nunca fala de álcool, drogas ou apostas no aviso.";
-const WHATSAPP_ROTULO = "Também avisar pelo WhatsApp";
-const DISCRETO_ROTULO = "Ligar o modo discreto neste aparelho";
+  'Se ficar uns dias sem entrar, dá para voltar de onde parou. Se a vontade apertar, toque em Vontade, na barra de baixo. Se você usar fora do combinado, abra "Se eu escorregar", em Ferramentas.';
+const NOTA_CAIXAS = "Só a primeira caixa é obrigatória.";
+const SUBTITULO = "Aviso de semana nova";
+const LINHA_AVISOS = "A gente manda um e-mail quando abre uma semana nova. O aviso nunca fala de álcool, drogas ou apostas.";
+const WHATSAPP_ROTULO = "Avisar também pelo WhatsApp";
+const DISCRETO_ROTULO = 'Trocar o nome da aba por "Anotações"';
 const BOTAO = "Começar o programa";
-// Campo do número e erro de salvar: os mesmos textos de /prumo/entrar.
-const ERRO_SALVAR = "Não foi possível salvar seus dados agora. Tente novamente.";
+// Erro de salvar: o mesmo texto de /prumo/entrar.
+const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
 
 export function ComecarPrumo() {
   const router = useRouter();
@@ -131,6 +132,7 @@ export function ComecarPrumo() {
       <CardHeader as="h1" title={TITULO} />
       <p className="text-medium-regular">{PARAGRAFO_1}</p>
       <p className="text-medium-regular">{PARAGRAFO_2}</p>
+      <p className="text-medium-regular familia-texto-suave">{NOTA_CAIXAS}</p>
 
       <div className="figma-checklist">
         <CheckBoxGroup item={TEXTO_CONSENTIMENTO_DADOS_PRUMO} selected={dados} onChange={setDados} />

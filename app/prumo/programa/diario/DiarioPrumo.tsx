@@ -19,6 +19,7 @@ import {
   ONDE,
   QUANTIDADES,
   RESOLVEU,
+  rotuloDaSituacao,
   TEXTOS_DIARIO_PRUMO as T,
   USOS,
   DIRECAO_VONTADE,
@@ -30,27 +31,29 @@ import {
   type Uso,
 } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
-import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { marcarPassoDaSemanaNaUrl, semanaDaUrl } from "../useDadosDoPrograma";
 
 // Diário de uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T06): um registro por dia, em até 3 toques. A mesma
-// peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8, "Como foi hoje?"). No painel, os dados
+// peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8). No painel, os dados
 // vêm da leitura única do painel (`inicial`); na tela, de GET /api/prumo/programa/diario.
 // Sem texto livre, sem campo obrigatório, sem cobrança por dia vazio e nada em cor de erro.
 
 // TEXTOS NOVOS (do protótipo prototipo-perguntas.html, família (c)), só da tela, a aprovar.
 const TN = {
-  selo: "Salvo",
-  ondeAchar: "Onde achar",
-  ondeAcharTexto: "No painel, no cartão de registro do dia. Dá para abrir o dia de novo e mudar.",
-  oQueVem: "O que vem agora",
-  oQueVemTexto: "Nada a fazer. O próximo passo da semana está no painel.",
-  voltarPainel: "Voltar ao painel",
+  ondeAchar: "Ele fica em Ferramentas, no Diário. Dá para mudar até 2 dias depois.",
+  voltarInicio: "Voltar ao início",
   outroDia: "Registrar outro dia",
   dicaDia: "Escolha o dia.",
-  dicaUso: "Escolha uma opção. Não usei já salva com um toque.",
+  dicaUso: 'Se tocar em "Não usei", já fica salvo.',
+  // Aba de conclusão do passo 3.
+  diaRegistrado: "Dia registrado",
+  semanaConcluida: (semana: number) => `Semana ${semana} concluída`,
+  faltaCheckin: "Falta só o check-in para fechar a semana.",
+  fezOs4: "Você fez os 4 passos desta semana.",
+  verSemana: (semana: number) => `Ver semana ${semana}`,
 };
 
 export type DadosDiarioPrumo = { tipo: TipoQuantidade; registrados: string[] };
@@ -58,7 +61,7 @@ export type DadosDiarioPrumo = { tipo: TipoQuantidade; registrados: string[] };
 const OPCOES_CONTEXTO: Record<CampoContexto, Opcao[]> = {
   com_quem: COM_QUEM,
   onde: ONDE,
-  antes: ANTES.map((valor) => ({ valor, rotulo: rotuloDaOpcao("gatilhos", valor) })),
+  antes: ANTES.map((valor) => ({ valor, rotulo: rotuloDaSituacao(valor) })),
   resolveu: RESOLVEU.map((valor) => ({ valor, rotulo: rotuloDaOpcao("ganho", valor) })),
 };
 
@@ -201,7 +204,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
 
   const conteudo = (
     <>
-      <Titulo className={emLinha ? "header-small" : "header-large"}>{TEXTOS_PAINEL_PRUMO.registroTitulo}</Titulo>
+      <Titulo className={emLinha ? "header-small" : "header-large"}>{T.titulo}</Titulo>
 
       <p className="label-medium-medium">{T.dia}</p>
       <Chips
@@ -213,24 +216,14 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
 
       {salvo ? (
         <>
-          {!emLinha && (
-            <p className="label-medium-medium" role="status">
-              ✓ {TN.selo}
-            </p>
-          )}
-          <p className="text-large" role={emLinha ? "status" : undefined}>
+          <p className="text-large" role="status">
             {salvo === "nao" ? T.registrado : T.registradoComUso}
           </p>
           {!emLinha && (
             <>
-              <div className="familia-cartao">
-                <p className="label-medium-medium">{TN.ondeAchar}</p>
-                <p className="text-large">{TN.ondeAcharTexto}</p>
-                <p className="label-medium-medium">{TN.oQueVem}</p>
-                <p className="text-large">{TN.oQueVemTexto}</p>
-              </div>
+              <p className="text-large">{TN.ondeAchar}</p>
               <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-                {TN.voltarPainel}
+                {TN.voltarInicio}
               </Button>
               <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => escolherDia(emLinha ? 0 : null)}>
                 {TN.outroDia}
@@ -324,9 +317,9 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
       <PainelInferior
         variante="concluido"
         visivel={abaAberta}
-        titulo={conclusao?.completa ? `Semana ${conclusao.semana} concluída com sucesso` : "Registro concluído com sucesso"}
-        apoio="Você deu mais um passo. Isso conta."
-        rotuloIr={conclusao?.completa ? "Ir para o início do programa" : `Ir para a semana ${conclusao?.semana}`}
+        titulo={conclusao?.completa ? TN.semanaConcluida(conclusao.semana) : TN.diaRegistrado}
+        apoio={conclusao?.completa ? TN.fezOs4 : TN.faltaCheckin}
+        rotuloIr={conclusao && !conclusao.completa ? TN.verSemana(conclusao.semana) : TN.voltarInicio}
         hrefIr={conclusao && !conclusao.completa ? HREFS_PAINEL_PRUMO.semana(conclusao.semana) : HREF_PAINEL_PRUMO}
         onFechar={() => setAbaAberta(false)}
       />

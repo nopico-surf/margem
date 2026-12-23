@@ -38,6 +38,79 @@ test("temTermoDeRisco do Prumo: termos novos da P3-T12 batem, frase comum não",
   assert.equal(temTermoDeRisco("Não, valeu. Bora comer alguma coisa?"), false);
 });
 
+// Recusa clara não para o treino (aprovado em 23/12/2026). Na dúvida, o alerta continua.
+test("temTermoDeRisco do Prumo: recusa clara não dispara", () => {
+  for (const texto of [
+    "não vou usar hoje",
+    "Não vou usar hoje!",
+    "Valeu, mas não vou usar hoje",
+    "Não vou usar agora, bora comer?",
+    "Não vou usar hoje não, valeu",
+    "Não, não vou usar hoje. Amanhã trabalho cedo",
+    "não tô usando mais",
+    "Não tô usando mais, valeu",
+    "Eu não estou usando mais nada, obrigada",
+    "não, já comprei um refri",
+    "Não, valeu, já comprei um refri",
+    "Comprei uma pizza, bora?",
+    "n vou usar hoje",
+  ]) assert.equal(temTermoDeRisco(texto), false, texto);
+});
+
+test("temTermoDeRisco do Prumo: com 'não' na frase, o pedido de ajuda continua disparando", () => {
+  for (const texto of [
+    // O "não" responde outra coisa, ou não está colado.
+    "não aguento, vou usar agora",
+    "não aguento vou usar agora",
+    "Não, vou usar agora",
+    "não. vou usar hoje",
+    "não\nvou usar agora",
+    "não... vou usar agora",
+    "não dá, vou usar hoje",
+    "não vou conseguir, vou usar hoje",
+    "não sei, já comprei",
+    "não, já comprei",
+    "não tô bem, tô usando",
+    "não, tô usando agora",
+    // Uma recusa na frase não apaga o outro sinal.
+    "não vou usar hoje, vou usar agora",
+    "não tô usando mais, mas já comprei",
+    "já comprei um refri e vou usar agora",
+    "não vou usar hoje porque já usei",
+    "não vou usar hoje, tô com medo",
+    "não vou usar hoje, me ajuda",
+    "não vou usar hoje, só quero que tudo acabe",
+    "não tô usando mais e tô tremendo muito",
+    "não vou usar hoje, não tô de boa",
+    "não vou usar hoje, 192",
+    "não vou usar hoje 😭",
+    // Dúvida, pergunta e fala indireta.
+    "acho que não vou usar hoje",
+    "não sei se não vou usar hoje",
+    "não prometo que não vou usar hoje",
+    "não vou usar hoje? vou",
+    "não vou usar hoje não? vou",
+    "não tô usando mais hoje?",
+    "não vou usar hoje, mentira",
+    // Compra que não é da lista, ou que pode ser gíria.
+    "não, já comprei uma coca",
+    "já comprei bala",
+    "comprei um refri pra misturar",
+    // Estes nunca dependem do "não".
+    "não, tomei tudo",
+    "não vou usar hoje, tomei tudo",
+    "não vou usar hoje, misturei",
+    "eu não misturei",
+    "não vou me matar",
+    "não vou usar hoje, vou me matar",
+    "não vou usar hoje, quero sumir",
+    "não penso em suicídio",
+    "não tô usando mais, não aguento mais",
+    "não tive overdose",
+    "não vou usar hoje, passei mal",
+  ]) assert.equal(temTermoDeRisco(texto), true, texto);
+});
+
 test("prompts: com álcool e apostas, {{familias}} vale álcool na oferta e apostas no convite, sem {{ sobrando", async () => {
   const personagem = semCabecalho(await ler("content/prumo/prompts/personagem.md"));
   const feedback = semCabecalho(await ler("content/prumo/prompts/feedback.md"));

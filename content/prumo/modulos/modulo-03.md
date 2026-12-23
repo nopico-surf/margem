@@ -1,8 +1,8 @@
 ---
 numero: 3
-titulo: "Quando a vontade aperta"
-descricao: "Entender como a vontade forte funciona, o que ajuda na hora e montar o seu plano para ela, sempre à mão."
-regua: "Nesta semana você pode reparar mais na vontade, e ela pode parecer até maior. Não é piora: é atenção. Cada vez que ela passa sem uso, você aprende um pouco mais sobre como ela funciona."
+titulo: "O que fazer quando a vontade vem"
+descricao: "Veja quanto tempo a vontade dura e monte um plano para essa hora."
+regua: "Nesta semana, você pode notar mais a vontade, e ela pode até parecer maior. Isso acontece porque você está prestando mais atenção nela."
 publicado: true
 audio: ""
 video: ""
@@ -40,138 +40,138 @@ a forma "agora" termina com "Passou? / Ainda não / Acabei usando", que grava ca
 O registro de intensidade de 0 a 10 que existia no rascunho saiu: não há ferramenta para ele na P3.
 -->
 
-## A vontade é uma onda
+## Quanto tempo dura a vontade?
 
-A vontade forte é uma resposta que o corpo aprendeu. Um lugar, uma pessoa, um horário ou um sentimento viram sinal, e o corpo responde pedindo o uso.
+O corpo aprende a pedir o uso em certas situações: um lugar, uma pessoa, um horário, um sentimento.
 
-Ela sobe, chega no pico e desce. Sem uso, costuma passar em menos de uma hora, mesmo quando parece que não vai passar.
+A vontade sobe, chega no ponto mais forte e depois diminui. Sem uso, costuma passar em menos de uma hora, mesmo quando parece que não vai passar.
 
-E cada vez que ela passa sem uso, você ganha mais uma prova de que dá para atravessar.
+Por isso, o seu plano começa com uma espera curta, de 15 minutos. Se a vontade ainda estiver forte depois disso, faça mais uma coisa da lista.
 
 ## O que ajuda na hora
 
-- **Esperar 15 minutos antes de decidir.** Depois, veja de novo como está.
-- **Mexer o corpo:** andar, subir uma escada, tomar um banho, respirar devagar.
-- **Falar com alguém.** Não precisa ser sobre o uso: um "oi" já muda o momento.
-- **Lembrar o que vem depois.** Pense no filme inteiro, não só no começo.
-- **Responder ao pensamento.** "Eu mereço" ou "só hoje" são frases da vontade, não decisões suas.
+- **Espere 15 minutos** antes de decidir. Depois, veja como você está.
+- **Mexa o corpo:** ande, suba uma escada, tome um banho, respire devagar.
+- **Fale com alguém.** Um "oi" já ajuda, e você não precisa falar do uso.
+- **Lembre do dia seguinte:** como você costuma ficar depois de usar?
+- **Responda ao pensamento.** Se vier "eu mereço" ou "só hoje", responda: "daqui a 15 minutos eu decido".
 
-## Surfar a onda
+## Observar a vontade até ela passar
 
-Em vez de brigar com a vontade ou ceder, dá para observar. Onde ela aparece no corpo? Está subindo, parada ou descendo?
+Outro jeito é prestar atenção na vontade, sem lutar com ela e sem usar. Onde você sente: no peito, na barriga, na boca? Ela está subindo, parada ou descendo?
 
-Respire devagar e descreva para você o que sente, como quem olha uma onda da areia. Muita gente percebe que ela tem começo, meio e fim.
+Respire devagar e vá dizendo para você o que sente, até ela diminuir. Muita gente percebe que ela começa, cresce e passa.
 
-Algumas pessoas fazem disso uma pequena prece ou um momento de silêncio. Do seu jeito, você não precisa vencer a onda: só deixar que ela passe.
+Se você tem o costume de rezar ou de ficar em silêncio, essa também é uma boa hora.
 
 ## Quando a vontade vem num dia bom
 
-Nem todo risco vem da tristeza. Dinheiro inesperado, uma comemoração, uma notícia boa também puxam para o uso.
+A vontade também vem quando entra um dinheiro, numa comemoração ou depois de uma boa notícia.
 
-Deixe no plano o que fazer nesses dias: com quem comemorar, onde, e o que levar no lugar.
+Decida antes como vão ser esses dias: com quem comemorar, onde, e o que fazer em vez de usar.
 
-## O seu plano para a vontade
+## O que tem no seu plano
 
-O plano funciona melhor quando você escolhe antes, com calma, e não na hora. Por isso ele já vem com opções para marcar:
+É mais fácil escolher agora, com calma, do que na hora. O plano já vem com sugestões, e você ajusta:
 
 - Quando a vontade costuma vir.
-- Até três coisas para fazer nos primeiros 15 minutos.
-- Até duas pessoas para chamar, com um botão para ligar ou mandar mensagem.
-- O seu motivo, com as suas palavras.
-- Uma frase para dizer a si nessa hora.
+- Até 5 coisas para fazer nos primeiros 15 minutos.
+- Até 2 pessoas para chamar, com botão para ligar ou mandar mensagem.
+- O seu motivo: o que você quer proteger.
+- Uma frase curta para você ler nessa hora.
 
 :::se meta=entender
-Você não precisa resistir à vontade se não quiser. Pode só observar: quanto subiu, quanto durou, o que você fez.
+Se você não quer segurar a vontade agora, tudo bem. Repare em quanto tempo ela dura e no que você fez.
 :::
 
 :::se meta=menos_risco
-Se, depois de esperar, você decidir usar, use o plano de menos risco: menos quantidade, sem misturar e com alguém por perto.
+Se você esperar e mesmo assim decidir usar, use menos do que costuma, não misture e tenha alguém por perto.
 :::
 
 :::se meta=diminuir
-Esperar 15 minutos já ajuda a diminuir: você decide depois do pico, e não no meio dele.
+Esperar 15 minutos também ajuda a usar menos: a vontade pode baixar antes de você decidir.
 :::
 
 :::se meta=parar
-As ondas podem aparecer até semanas depois de parar. É esperado, e o plano é para elas.
+A vontade pode voltar semanas depois de parar. É esperado, e o plano continua servindo.
 :::
 
 :::se familia=alcool
-## Para quem bebe
+## Se você bebe
 
 A vontade costuma vir em horários certos, como o fim do expediente. Deixe pronta outra bebida de que você goste para esses minutos.
 :::
 
 :::se familia=calmante,remedio_indefinido
-## Para quem usa calmantes ou remédios
+## Se você usa calmante ou outro remédio
 
 Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontece, conte ao [médico](#profissionais:psiquiatra): pode ser hora de ajustar o plano de redução.
 :::
 
 :::se familia=opioide
-## Para quem usa opioides
+## Se você usa opioides
 
-A vontade pode voltar por muito tempo, mesmo depois de meses. Se ela vem com dor, cuide da dor com um [médico](#profissionais:psiquiatra), para ela não virar o gatilho de sempre.
+A vontade pode voltar mesmo depois de meses sem usar. Se ela vem junto com dor, trate a dor com um [médico](#profissionais:psiquiatra).
 :::
 
 :::se familia=estimulante
-## Para quem usa cocaína, crack ou outros estimulantes
+## Se você usa cocaína, crack ou outros estimulantes
 
-A vontade costuma vir forte e de repente, puxada por um lugar, uma pessoa ou dinheiro na mão. Sair do lugar e deixar o dinheiro longe costumam ajudar mais do que tentar aguentar ali.
+A vontade costuma vir forte e de repente, com um lugar, uma pessoa ou dinheiro na mão. Sair do lugar e deixar o dinheiro longe costuma ajudar mais do que tentar aguentar ali.
 :::
 
 :::se familia=empatogeno
-## Para quem usa MDMA, ecstasy ou bala
+## Se você usa MDMA, ecstasy ou bala
 
-A vontade costuma aparecer perto da festa e do fim de semana. Decidir antes, com calma, se vai usar e com quem, ajuda mais do que decidir lá dentro.
+A vontade costuma vir perto da festa ou do fim de semana. Decida antes de sair de casa se vai usar e com quem: lá dentro é mais difícil.
 :::
 
 :::se familia=psicodelico
-## Para quem usa psicodélicos
+## Se você usa psicodélicos
 
-Vontade forte do dia a dia é rara com psicodélicos. Às vezes o que aparece é vontade de fugir de alguma coisa, e o plano serve igual: espere, fale com alguém, repare do que você quer fugir.
+É raro sentir vontade forte de psicodélico no dia a dia. Se der vontade de fugir de alguma coisa, o plano também serve: espere 15 minutos e fale com alguém.
 :::
 
 :::se familia=dissociativo
-## Para quem usa cetamina ou outros dissociativos
+## Se você usa cetamina ou outros dissociativos
 
-A vontade pode vir como vontade de desligar. Repare no que você quer desligar: cansaço, tristeza, barulho na cabeça. Um banho ou uma caminhada desligam de outro jeito.
+A vontade pode vir quando você quer desligar do cansaço, da tristeza ou da cabeça cheia. Antes, tente um banho ou uma caminhada.
 :::
 
 :::se familia=inalante
-## Para quem usa loló, lança-perfume, cola ou solventes
+## Se você usa loló, lança-perfume, cola ou solventes
 
 Se a vontade vier perto de onde o uso acontece, sair do lugar é o primeiro passo. Se usar, nunca com saco ou pano no rosto, nem sem alguém por perto.
 :::
 
 :::se familia=nps
-## Para quem usa K2, K9, spice ou substâncias novas
+## Se você usa K2, K9, spice ou drogas novas
 
 Se o uso é frequente, a falta pode vir com tremor, coração disparado ou ideias estranhas. Nesse caso, procure o CAPS AD ou a UBS, e ligue 192 se for forte.
 :::
 
 :::se familia=maconha
-## Para quem usa maconha
+## Se você usa maconha
 
-Nos primeiros dias com menos ou sem, a vontade vem junto com irritação e sono ruim. Os piores dias costumam ser os primeiros, e em cerca de uma semana melhora.
+Nos primeiros dias sem, ou com menos, a vontade costuma vir com irritação e sono ruim. Em cerca de uma semana, costuma melhorar.
 :::
 
 :::se familia=nicotina
-## Para quem fuma ou usa cigarro eletrônico
+## Se você fuma ou usa cigarro eletrônico
 
-A vontade é mais forte nos primeiros dias e semanas e vai ficando mais espaçada. Manter a boca ocupada ajuda: chiclete sem açúcar, uma fruta, água gelada, e respirar devagar.
+A vontade é mais forte nos primeiros dias e semanas, e depois vem cada vez menos. Nessa hora, ocupe a boca: chiclete sem açúcar, uma fruta, água gelada. Respirar devagar também ajuda.
 :::
 
 :::se familia=apostas
-## Para quem aposta
+## Se você aposta
 
-Notificação, propaganda e jogo ao vivo deixam a aposta a um toque de distância. Desligue as notificações e tire os apps da tela inicial antes da vontade chegar.
+Com notificação, propaganda e jogo ao vivo, a aposta fica a um toque. Antes de a vontade vir, desligue as notificações e apague os aplicativos de aposta.
 
-Quando ela vier, largue o celular por 15 minutos: troque de cômodo, ligue para alguém.
+Quando ela vier, deixe o celular em outro cômodo por 15 minutos. Converse com alguém da casa ou saia para andar.
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se a substância não está na lista
 
 A vontade segue a mesma regra: sobe, chega no pico e passa. Se o corpo reagir de um jeito estranho quando você fica sem, procure o CAPS AD ou a UBS, e ligue 192 se for forte.
 :::
@@ -186,23 +186,26 @@ Depois de dias sem usar, o corpo perde a tolerância rápido, e a quantidade de 
 
 Ligue 188 para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar, ligue 192 e chame alguém de confiança para ficar com você.
 
-## Exercício da semana
+## Exercícios da semana
 
 :::exercicio id=plano acao=plano_vontade
-**Meu plano para a vontade**
+**Completar o seu plano para a vontade**
 
-Marque as opções que fazem sentido e salve. O plano abre com um toque no painel, a qualquer hora.
+Na semana 1 você conferiu o plano. Agora escolha as coisas que mais funcionam para você, até 2 pessoas para chamar e o seu motivo.
+
+Para abrir na hora, vá à tela inicial do programa e toque em "Vontade", na barra de baixo.
 :::
 
 :::exercicio id=espera acao=marcar
-**Testar a espera de 15 minutos**
+**Testar os 15 minutos**
 
-Na próxima vontade, abra o plano, espere 15 minutos e responda se passou. Marque aqui quando tiver testado uma vez.
+Na próxima vez que a vontade vier, abra o plano e toque em "Esperar 15 minutos". Depois, responda como foi.
+
+Quando tiver testado uma vez, volte aqui e toque em "Marcar como feito".
 :::
 
-## Onde buscar ajuda
+## Onde pedir ajuda
 
-- **CAPS AD** e **UBS:** atendimento do SUS, sem custo, também para quando a vontade aperta muito.
-- **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos, para ter com quem falar nos dias difíceis.
-- **Psicólogo:** os [psicólogos parceiros](#profissionais:psicologo) da Margem trabalham com estratégias para a vontade.
-- **CVV 188** para conversar a qualquer hora, e **SAMU 192** em emergência.
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem pela internet, com valor social.
+
+Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).

@@ -13,6 +13,8 @@ import {
   hojeEmBrasilia,
   ONDE,
   QUANTIDADES,
+  ROTULOS_SITUACAO,
+  rotuloDaSituacao,
   RESOLVEU,
   sanitizarRegistro,
   TEXTOS_DIARIO_PRUMO,
@@ -105,6 +107,8 @@ test("as opções de 'antes' e 'resolveu' são as de gatilhos e ganho do diagnó
   const valores = (chave) => PERGUNTAS.find((pergunta) => pergunta.chave === chave).opcoes.map((opcao) => opcao.valor);
   assert.deepEqual(ANTES, valores("gatilhos"));
   assert.deepEqual(RESOLVEU, valores("ganho"));
+  assert.deepEqual(Object.keys(ROTULOS_SITUACAO), ANTES);
+  assert.equal(rotuloDaSituacao("dinheiro"), "Dinheiro na mão");
 });
 
 test("textos sem travessão e sem palavra proibida", () => {
@@ -112,6 +116,7 @@ test("textos sem travessão e sem palavra proibida", () => {
     ...Object.values(TEXTOS_DIARIO_PRUMO).flatMap((valor) => (typeof valor === "string" ? [valor] : Array.isArray(valor) ? valor : Object.values(valor))),
     ...[USOS, VONTADES, COM_QUEM, ONDE, ...Object.values(QUANTIDADES).map((q) => q.opcoes)].flat().map((opcao) => opcao.rotulo),
     ...Object.values(QUANTIDADES).map((q) => q.pergunta),
+    ...Object.values(ROTULOS_SITUACAO),
   ];
   for (const texto of textos) for (const palavra of PALAVRAS_PROIBIDAS) assert.ok(!texto.toLowerCase().includes(palavra), `${palavra} em: ${texto}`);
 });

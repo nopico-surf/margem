@@ -182,8 +182,8 @@ test("textos do painel exatamente como na fila, sem travessão", () => {
     "Você contou que pensou em se machucar ou em não querer mais viver. Você não precisa atravessar isso sem ninguém: ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo agora.",
   );
   assert.equal(TEXTOS_PAINEL_PRUMO.deVolta, "Que bom ter você aqui de novo. Dá para seguir de onde parou.");
-  assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Tudo continua aqui para rever quando quiser.");
-  assert.equal(TEXTOS_PAINEL_PRUMO.moduloChega(3, diaDeMes("2026-12-22T15:00:00Z")), "O módulo 3 chega em 22 de dezembro.");
+  assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Dá para rever tudo quando quiser.");
+  assert.equal(TEXTOS_PAINEL_PRUMO.moduloChega(3, diaDeMes("2026-12-22T15:00:00Z")), "A semana 3 abre em 22 de dezembro.");
   for (const valor of Object.values(TEXTOS_PAINEL_PRUMO)) {
     const texto = typeof valor === "function" ? valor(1, "1 de janeiro") : valor;
     assert.ok(!texto.includes("—"), texto);
@@ -267,9 +267,9 @@ test("proximoPasso: o primeiro que falta, ou null com os 4 feitos", () => {
 });
 
 test("seloDoRegistro: hoje, ontem, a data e nada sem registro", () => {
-  assert.equal(seloDoRegistro("2026-12-23", "2026-12-23"), "Feito hoje. Continue registrando");
-  assert.equal(seloDoRegistro("2026-12-31", "2027-01-01"), "Feito ontem. Continue registrando");
-  assert.equal(seloDoRegistro("2026-12-20", "2026-12-23"), "Feito dia 20/12. Continue registrando");
+  assert.equal(seloDoRegistro("2026-12-23", "2026-12-23"), "Último registro: hoje");
+  assert.equal(seloDoRegistro("2026-12-31", "2027-01-01"), "Último registro: ontem");
+  assert.equal(seloDoRegistro("2026-12-20", "2026-12-23"), "Último registro: 20/12");
   assert.equal(seloDoRegistro(null, "2026-12-23"), null);
 });
 

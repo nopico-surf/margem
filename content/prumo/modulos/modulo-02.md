@@ -1,8 +1,8 @@
 ---
 numero: 2
-titulo: "Entender o seu padrão"
-descricao: "Pensar na última vez que você usou, ver o que vem antes e o que o uso dá, e montar um plano para um gatilho desta semana."
-regua: "Lembrar da última vez pode trazer de volta a vontade ou um pouco de vergonha. Isso acontece quando a gente olha de perto. Por isso o módulo termina com um plano, e não só com o mapa."
+titulo: "Descobrir o que traz a vontade"
+descricao: "Lembre da última vez e decida o que fazer quando ela se repetir."
+regua: "Lembrar da última vez pode dar vergonha ou até um pouco de vontade. Se ficar difícil, pare e volte depois: a leitura abre de onde você parou."
 publicado: true
 audio: ""
 video: ""
@@ -37,195 +37,200 @@ CONTRATO: fila P3, P3-T05. Condições: familia (vírgula = "ou") e meta. Açõe
 continua no módulo 7) e plano_gatilho (P3-T08: gatilho, um dos 3 jeitos e a nota de dificuldade de 1 a 10).
 -->
 
-## O uso tem um antes e um depois
+## Por que olhar para a última vez?
 
-Parece que acontece do nada, mas quase sempre existe um padrão. Quando você enxerga o padrão, descobre onde dá para agir.
+Parece que a vontade vem do nada. Mas quase sempre ela vem em situações parecidas: a mesma hora, o mesmo lugar, as mesmas pessoas. Sabendo quais são as suas, dá para se preparar antes.
 
-## Pense na última vez
+## A sua última vez
 
-Não precisa ter anotado nada. Pense na última vez que você usou ou apostou e responda com calma:
+No exercício desta semana, você responde 5 perguntas sobre a última vez que usou ou apostou. É para marcar opções, e dá para pular. Veja um exemplo:
 
-1. Onde você estava, com quem, e que horas eram?
-2. O que você sentia logo antes?
-3. O que passou pela sua cabeça?
-4. O que o uso te deu na hora?
-5. O que ele cobrou depois, no mesmo dia e nos seguintes?
+- **Onde você estava?** Em casa.
+- **Com quem?** Sem ninguém.
+- **O que você sentia logo antes?** Estresse.
+- **O que o uso te deu na hora?** Relaxei.
+- **E no dia seguinte, o que pesou?** O sono e o dinheiro.
 
-Se quiser, faça o mesmo com mais uma ou duas vezes. Quando as respostas começam a se repetir, o padrão aparece.
+No fim, as respostas viram o seu mapa: um resumo do que costuma vir antes da vontade, do que o uso te dá e do que ele tira.
 
-Se você tem registros no diário, eles entram junto no mapa: os dias com uso, as vontades mais fortes e o que costuma vir antes.
+Se você já anotou alguns dias, essas anotações entram no mapa também.
 
-## O que vem antes
+## O que costuma vir antes
 
-Umas coisas são de fora: lugares, horários, pessoas, dinheiro na mão, o celular. Outras são de dentro: estresse, tédio, solidão, raiva, vontade de comemorar.
+Pode ser algo em volta de você: um lugar, um horário, certas pessoas, dinheiro na mão, uma mensagem no celular. Pode ser algo que você sente: estresse, tédio, solidão, raiva, vontade de comemorar.
 
-Nada disso é desculpa. É pista.
+Saber quais são as suas ajuda a se preparar para a próxima vez.
 
-## As escolhas que parecem pequenas
+## Decisões pequenas que levam ao uso
 
-Muitas vezes o uso começa bem antes, numa decisão que parecia não ter importância. Guardar bebida em casa, passar onde tem "para dar um oi", não contar a ninguém que está tentando, deixar a noite livre sem nada combinado.
+Às vezes o uso começa horas antes, numa decisão que parecia boba. Por exemplo: deixar bebida em casa, passar "para dar um oi" num lugar onde tem, não contar a ninguém que está tentando mudar ou ficar com a noite livre.
 
-Repare também em frases como "eu dou conta", "não faz diferença" ou "eu tenho que passar lá". Elas costumam aparecer pouco antes do uso.
+Repare quando pensar "eu dou conta", "não faz diferença" ou "eu tenho que passar lá". Se um desses pensamentos vier, espere um pouco antes de decidir.
 
-## O que o uso dá, e outros jeitos de ter isso
+## Outros jeitos de conseguir o mesmo
 
-Se o uso te ajuda a relaxar, o que mais relaxa? Se ajuda a ficar à vontade com as pessoas, com quem você fica à vontade sem ele?
+Se você usa para relaxar, o que mais te relaxa? Se usa para se soltar com as pessoas, com quem você já fica à vontade sem usar?
 
-Em estudos com programas digitais para álcool, trocar o uso por outra atividade apareceu entre as estratégias mais ligadas a beber menos, ainda com poucos estudos. Anote uma ou duas ideias, mesmo pequenas.
+Pense em duas coisas pequenas, como um banho demorado ou ligar para alguém. Você salva essas duas no exercício.
 
-## Um plano para um gatilho
+## Um plano para uma situação
 
-Escolha um gatilho que deve aparecer nesta semana e um jeito de lidar com ele:
+Escolha uma situação que deve acontecer nesta semana, como a sexta à noite ou o dia do pagamento. Depois, escolha um destes três jeitos de lidar com ela:
 
-- **Evitar:** não ir, mudar o caminho, sair mais cedo.
-- **Mudar o ambiente:** tirar a bebida de casa, deixar o cartão em casa, apagar um contato, silenciar um grupo.
-- **Fazer outra coisa:** algo que não combine com o uso, na hora em que ele costuma acontecer.
+- **Evitar:** resolver antes. Exemplo: não ir, mudar de caminho, silenciar um grupo.
+- **Mudar o ambiente:** sair do lugar quando a vontade vier. Exemplo: ir para a rua ou para outro cômodo.
+- **Fazer outra coisa:** ocupar o corpo ou a cabeça até a vontade baixar. Exemplo: tomar banho, caminhar, ligar para alguém.
 
-Dê uma nota de 1 a 10 para a dificuldade. Se passar de 7, escolha um plano mais fácil: o melhor plano é o que cabe na sua semana.
+No fim, você dá uma nota de 1 a 10 para a dificuldade, e 10 é muito difícil. Se passar de 7, escolha um plano mais fácil.
 
 :::se meta=entender
-Você não precisa mudar nada ainda. O plano pode ser um teste pequeno, para ver o que acontece.
+Você não precisa parar nem diminuir agora. Escolha algo pequeno para testar, como chegar uma hora mais tarde no lugar onde costuma usar, e veja o que muda.
 :::
 
 :::se meta=menos_risco
-Repare em que momentos o risco cresce: quando mistura, quando está sem ninguém por perto, quando tem mais dinheiro à mão. O plano pode mirar um deles.
+O seu plano pode ser um cuidado. Por exemplo: quando estiver com os amigos, não misturar e levar menos dinheiro.
 :::
 
 :::se meta=diminuir
-O mapa mostra onde o uso cresce: em que dias, com quem, a partir de que hora. É ali que um limite tem mais chance de funcionar.
+Pense em que dias e com quem você usa mais. Na semana 4, você vai fazer um combinado, e dá para começar por esses dias.
 :::
 
 :::se meta=parar
-Comece pelo gatilho que mais vai aparecer nas próximas semanas. É nele que o plano vai fazer mais falta.
+Comece pela situação que mais vai se repetir nas próximas semanas. É nela que você mais vai precisar do plano.
 :::
 
 :::se familia=alcool
-## Para quem bebe
+## Se você bebe
 
-O que costuma vir antes: o fim do dia, festas, estresse. O que o álcool costuma dar: relaxar, dormir, ficar à vontade com as pessoas.
+A vontade de beber costuma vir no fim do dia, em festas ou com estresse. Muita gente bebe para relaxar, dormir ou se soltar com as pessoas.
 
-Mudar o ambiente, aqui, pode ser não ter bebida em casa nos dias de mais risco.
+Um plano possível é não ter bebida em casa nos dias em que a vontade costuma vir.
 :::
 
 :::se familia=calmante
-## Para quem usa calmantes ou remédios para dormir
+## Se você usa calmante ou remédio para dormir
 
-O que o remédio costuma dar: dormir e aliviar a ansiedade. Por isso o gatilho muitas vezes é a noite, a cama ou um pensamento que não para.
+Muita gente toma para dormir ou para baixar a ansiedade. Por isso, a vontade costuma vir à noite, na hora de deitar, ou com um pensamento que não para.
 
 Não mude a dose por conta própria. O plano mira o que vem antes, e o [médico](#profissionais:psiquiatra) ajuda com o resto.
 :::
 
 :::se familia=remedio_indefinido
-## Quando não dá para saber qual é o remédio
+## Se você não sabe qual é o remédio
 
-O mapa já ajuda: anote o nome da caixa, quando toma e o que sente antes. Leve isso à UBS, junto com a receita, se tiver.
+Anote no celular o nome que está na caixa, a hora em que você toma e o que sente antes. Leve essa anotação à UBS, junto com a receita, se tiver.
 :::
 
 :::se familia=opioide
-## Para quem usa opioides
+## Se você usa opioides
 
-Muita gente começou por causa de uma dor. Repare se o gatilho é a dor, o medo de sentir a falta ou outra coisa, como estresse ou lugares.
+Muita gente começou por causa de uma dor. Repare no que vem antes: a dor, o medo de passar mal sem o remédio, o estresse ou um lugar.
 
-A vontade de opioide pode voltar por muito tempo. Por isso o mapa vale também para depois.
+A vontade de opioide pode voltar por muito tempo. O mapa fica salvo, e dá para voltar a ele daqui a alguns meses.
 :::
 
 :::se familia=estimulante
-## Para quem usa cocaína, crack ou outros estimulantes
+## Se você usa cocaína, crack ou outros estimulantes
 
-O que costuma dar: energia e aguentar o ritmo. Gatilhos comuns: dinheiro na mão, certas pessoas e lugares, e o álcool, que muitas vezes abre a porta.
+A vontade costuma vir com dinheiro na mão, certas pessoas e certos lugares. Muitas vezes, ela começa depois de beber.
 
-Se o álcool vem antes, ele também entra no plano.
+Se com você é assim, faça o plano para a hora da bebida.
 :::
 
 :::se familia=empatogeno
-## Para quem usa MDMA, ecstasy ou bala
+## Se você usa MDMA, ecstasy ou bala
 
-O uso costuma ser de festa, então o padrão é de ocasião. Pergunte ao mapa: com que frequência, em que tipo de festa, com quem, e como ficam os dias seguintes.
+O uso costuma ser em festa. Pense em quantas vezes por mês você usa, em que festas, com quem, e como fica nos dias seguintes.
 :::
 
 :::se familia=psicodelico
-## Para quem usa psicodélicos
+## Se você usa psicodélicos
 
-O uso costuma ser ocasional e ligado a curiosidade, busca de sentido ou vontade de fugir de algo. Se o mapa apontar para fugir, vale olhar do quê: é ali que mora o que pede cuidado.
+Muita gente usa de vez em quando, por curiosidade, para buscar sentido ou para fugir de alguma coisa. Se for para fugir, pense do que você quer fugir. Um [psicólogo](#profissionais:psicologo) pode ajudar com isso.
 :::
 
 :::se familia=dissociativo
-## Para quem usa cetamina ou outros dissociativos
+## Se você usa cetamina ou outros dissociativos
 
-Repare no contexto: festa, noite em casa, vontade de desligar. Anote também o que o corpo cobra depois, como dor ou ardência ao urinar, que é sinal para ir à UBS.
+Pense em onde você costuma usar: numa festa, ou em casa à noite, para desligar. Repare também no corpo: dor ou ardência ao urinar é sinal para ir à UBS.
 :::
 
 :::se familia=inalante
-## Para quem usa loló, lança-perfume, cola ou solventes
+## Se você usa loló, lança-perfume, cola ou solventes
 
-O uso muitas vezes é em grupo e pode ter começado cedo. O mapa mostra com quem e onde, e mudar o ambiente pode ser ficar longe desses lugares por um tempo.
+Muita gente usa em grupo e começou cedo. Pense com quem e onde você usa: o seu plano pode ser ficar longe desses lugares por um tempo.
 
 Se for usar, nunca com saco ou pano no rosto, nem sem alguém por perto.
 :::
 
 :::se familia=nps
-## Para quem usa K2, K9, spice ou substâncias novas
+## Se você usa K2, K9, spice ou drogas novas
 
 Repare de onde vem e o que vem junto. "Comprei de alguém diferente" também é sinal de risco, porque pode haver opioide forte misturado: use bem menos e nunca sem alguém por perto.
 :::
 
 :::se familia=maconha
-## Para quem usa maconha
+## Se você usa maconha
 
-O que costuma dar: relaxar, dormir, aliviar o tédio. Repare se o uso está grudado na hora de dormir ou no tempo livre.
+Muita gente usa para relaxar, dormir ou passar o tempo. Repare se você usa sempre na mesma hora, como antes de dormir ou quando não tem nada para fazer.
 
-Se você mistura com tabaco, a falta pode pesar mais quando diminuir, e vale incluir isso no plano.
+Se você mistura com tabaco, o corpo também pode sentir falta da nicotina quando você diminuir. Pense nisso no seu plano.
 :::
 
 :::se familia=nicotina
-## Para quem fuma ou usa cigarro eletrônico
+## Se você fuma ou usa cigarro eletrônico
 
-Repare em que momentos do dia você acende e o que estava fazendo logo antes. Quando o padrão aparece, o plano fica mais fácil de montar.
+Repare em que horas do dia você fuma e no que estava fazendo logo antes. Escolha uma dessas horas para o seu plano.
 :::
 
 :::se familia=apostas
-## Para quem aposta
+## Se você aposta
 
-O que costuma vir antes: dia de pagamento, jogo de futebol, madrugada com o celular, notificação e propaganda, vontade de recuperar uma perda.
+A vontade costuma vir no dia do pagamento, na hora do futebol, de madrugada no celular ou com uma propaganda. Também vem quando a pessoa quer recuperar o que perdeu.
 
-Se der, olhe os extratos do banco e do cartão dos últimos meses: eles contam o padrão melhor que a memória. Mudar o ambiente pode ser tirar o app e deixar menos dinheiro à mão.
+Se der, olhe o extrato do banco e do cartão dos últimos meses: ele mostra os dias e os valores. Um plano possível é apagar o aplicativo de aposta e deixar menos dinheiro à mão.
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se a substância não está na lista
 
-Repare de onde vem a substância e o que vem junto. Anote também o que o corpo sente depois: isso ajuda um profissional do CAPS AD a te orientar.
+Anote no celular de onde vem a substância, com o que você mistura e o que o corpo sente depois. Isso ajuda alguém do CAPS AD a te orientar.
 :::
 
-## Se olhar trouxe vontade
+## Se a vontade vier agora
 
-Lembrar pode acordar a vontade. Se acontecer, abra o plano para a vontade no painel: espere 15 minutos, faça alguma coisa com o corpo, fale com alguém.
+Lembrar do uso pode dar vontade. Espere 15 minutos antes de decidir, ande um pouco e mande mensagem para alguém. O seu plano ajuda: vá à tela inicial do programa e toque em "Vontade", na barra de baixo.
 
 Olhar para si com gentileza também é cuidado. Muitas tradições chamam isso de se conhecer.
 
-## Exercício da semana
+## Exercícios da semana
 
 :::exercicio id=mapa acao=ultima_vez
-**O mapa da última vez**
+**A sua última vez**
 
-Responda às perguntas sobre a última vez e veja o seu mapa. Se você tem registros no diário, eles aparecem junto.
+Serve para ver o que costuma vir antes da vontade. Marque as respostas de 5 perguntas sobre a última vez que você usou. Dá para pular qualquer uma.
+
+No fim, elas viram o seu mapa, que fica em Ferramentas.
 :::
 
 :::exercicio id=gosta acao=gosta
-**Outros jeitos de ter o que o uso dá**
+**O que te faz bem**
 
-Anote 1 ou 2 coisas que te dão um pouco do que o uso dá. A lista continua nas próximas semanas.
+Escolha 2 coisas que você gosta de fazer sem usar, como caminhar ou ouvir música. Tem uma lista de ideias, ou você escreve a sua.
+
+As duas aparecem na tela na hora da vontade, para te lembrar.
 :::
 
 :::exercicio id=gatilho acao=plano_gatilho
-**Plano para um gatilho**
+**Um plano para uma situação**
 
-Escolha um gatilho desta semana, um jeito de lidar com ele e a nota de dificuldade.
+Escolha uma situação em que a vontade costuma vir e diga o que você vai fazer. Exemplo: no fim do dia, eu caminho 15 minutos antes de ir para casa.
+
+Ele aparece junto com o seu plano para a vontade.
 :::
 
-## Onde buscar ajuda
+## Onde pedir ajuda
 
-- **Psicólogo:** na terapia para o uso, montar esse mapa costuma ser um dos primeiros passos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem podem ajudar.
-- **CAPS AD** e **UBS:** atendimento do SUS, sem custo.
-- **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
-- **CVV 188** se o peso ficar grande, e **SAMU 192** em emergência.
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem pela internet, com valor social.
+
+Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).

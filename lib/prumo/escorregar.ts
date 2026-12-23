@@ -73,8 +73,8 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   passouMal:
     "Ligue 192 agora se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte. Enquanto a ajuda não chega, não fique sem ninguém por perto.",
   ligar192: "Ligar 192",
-  verOQueFazer: "Ver passos",
-  continuarMelhor: "Estou melhor, continuar",
+  verOQueFazer: "Ver o que fazer",
+  continuarMelhor: "Continuar, já melhorei",
   // "Estou pensando em me machucar", nível 1. O fluxo para aqui.
   autolesao:
     "Que bom que você contou. Você não precisa atravessar isso sem ninguém. Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo.",
@@ -82,27 +82,28 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   verPsicologo: "Ver psicólogo parceiro",
   // Passo 2.
   acontece:
-    "Usar fora do combinado acontece com muita gente que está mudando. Uma escorregada não apaga o que você já fez. O que aconteceu diz mais sobre a situação do que sobre quem você é.",
+    "Usar quando não queria acontece com muita gente que está mudando. Isso não apaga o que você já fez.",
   aconteceApostas:
     "Voltar a apostar acontece com muita gente que está mudando. O mais perigoso agora é tentar recuperar o que perdeu: isso costuma aumentar a perda. Uma escorregada não apaga o que você já fez.",
   // O botão do passo 2 tem o mesmo texto do link do "Estou passando mal".
   // Passo 3.
-  tresCoisas: "Agora, três coisas: parar por aqui, sair do lugar onde está, se der, e falar com alguém.",
+  tresCoisas: "Três coisas para agora: pare por aqui, saia do lugar onde está, se der, e fale com alguém.",
   abrirPlano: "Abrir plano para vontade",
   // Aviso de tolerância do passo 3, nível 1.
   tolerancia:
     "Se você tinha ficado dias sem usar, o corpo perdeu a tolerância. A quantidade de antes pode ser demais: não use mais hoje, não fique sem ninguém por perto e ligue 192 se houver sonolência forte ou respiração lenta.",
   // [PENDÊNCIA DO FUNDADOR: confirmar] A fila não traz o botão do passo 3 para o 4; é o "Continuar" do Fôlego.
   continuar: "Continuar",
-  // [PENDÊNCIA DO FUNDADOR: confirmar] Fim da versão curta (módulo 1): a fila não traz; é o "Voltar ao módulo" do Fôlego.
-  voltarAoModulo: "Voltar ao módulo",
+  // [PENDÊNCIA DO FUNDADOR: confirmar] Fim da versão curta (módulo 1): a fila não traz; é o "Voltar ao módulo" do Fôlego, com o
+  // nome que o programa usa.
+  voltarAoModulo: "Voltar à semana",
   // Passo 4 (opcional).
-  contarAntes: "Se quiser, conte o que estava acontecendo antes. Isso entra no seu mapa.",
+  contarAntes: "O que estava acontecendo antes? Ajuda a montar o seu mapa.",
   prefiroNaoContar: "Prefiro não contar agora",
   // Passo 5 (opcional, só com combinado nesta semana).
-  combinado: "E o combinado desta semana?",
-  combinados: { menos: "Deixar mais leve", manter: "Manter como está" } as Record<CombinadoEscorregada, string>,
+  combinado: "Quer mudar o combinado desta semana?",
+  combinados: { menos: "Mudar meu combinado", manter: "Manter como está" } as Record<CombinadoEscorregada, string>,
   // Passo 6.
   conversar: "Se quiser conversar com alguém sobre isso, os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem online, no valor social.",
-  voltarAoPainel: "Voltar ao painel",
+  voltarAoPainel: "Voltar ao início",
 };

@@ -6,7 +6,7 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { ComoFuncionaOValor } from "@/components/familia/ComoFuncionaOValor";
 import { GlifoCheckCircle, GlifoWhatsapp } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
-import { MENOR_VALOR_OFERECIDO, VALOR_SUGERIDO, VALORES_PROGRAMA } from "@/lib/familia/oferta";
+import { VALOR_SUGERIDO, VALORES_PROGRAMA } from "@/lib/familia/oferta";
 import { track } from "@/lib/mixpanel";
 import { clicarCanalPrumo } from "@/lib/prumo/canal";
 import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
@@ -14,7 +14,7 @@ import { ITENS_INCLUIDOS_PRUMO } from "@/lib/prumo/oferta";
 
 // Prumo com vagas encerradas (fila P1, T06): o que entra no lugar da compra, com o desenho da
 // VagasEncerradas do Fôlego. Duas variações:
-// - lp: no lugar do bloco "Valor para aderir ao programa:" da LP.
+// - lp: no lugar do bloco "Quanto custa o programa" da LP.
 // - resultado: no fim do resultado do diagnóstico.
 // Nunca em modal, sem barra fixa e sem nada que pressione a compra. Os eventos levam só a variação e a
 // ação, nunca nada do diagnóstico.
@@ -29,6 +29,7 @@ type VagasPrumoProps = {
   profissionais?: ProfissionalCadastrado[];
 };
 
+const MINIMO = VALORES_PROGRAMA[0];
 const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 
 export function VagasPrumo({ variante, modulos = [], seguranca = false, profissionais }: VagasPrumoProps) {
@@ -45,7 +46,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
       <div className="vagas-encerradas-chamada">
         <h3 className="header-large">Vagas encerradas</h3>
         <p className="text-large vagas-encerradas-texto">
-          Entre no grupo do Prumo no WhatsApp para saber quando vamos liberar novas vagas.
+          Entre no grupo do Prumo no WhatsApp para saber quando abrir de novo.
         </p>
         {variante === "resultado" && seguranca && (
           <>
@@ -78,13 +79,13 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
     <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
       <div className="oferta-programa-faixa">
         <h2 id={idTitulo} className="oferta-programa-rotulo">
-          Valor para aderir ao programa:
+          Quanto custa o programa
         </h2>
         <p className="oferta-programa-preco">
-          R$ {MENOR_VALOR_OFERECIDO} a R$ {MAXIMO}
+          R$ {MINIMO} a R$ {MAXIMO}
         </p>
-        <p className="oferta-programa-apoio">Você escolhe quanto pagar, e o valor sugerido é R$ {VALOR_SUGERIDO}. Uma vez só, no Pix.</p>
-        <ComoFuncionaOValor onAbrir={clicar("saiba_mais")} />
+        <p className="oferta-programa-apoio">Você escolhe quanto pagar. O sugerido é R$ {VALOR_SUGERIDO}, num Pix só, sem mensalidade.</p>
+        <ComoFuncionaOValor prumo onAbrir={clicar("saiba_mais")} />
       </div>
 
       <div className="oferta-programa-corpo">
@@ -107,18 +108,17 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
               </ul>
             </div>
             <div className="oferta-programa-rodape">
-              <p>Enquanto isso, o diagnóstico, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.</p>
+              <p>Enquanto isso, o diagnóstico, o seu plano para a vontade e a página de ajuda continuam de graça.</p>
             </div>
           </>
         ) : (
           <>
             <p className="oferta-programa-texto">
-              Você já tem o mapa do seu uso e um plano para quando a vontade apertar. Nas 8 semanas do Prumo, você aprende e treina o resto, um módulo por
-              semana.
+              Você já tem o mapa do seu uso e um plano para a vontade. Nas 8 semanas, você treina o resto, uma semana por vez.
             </p>
             {modulos.length > 0 && (
               <div className="oferta-programa-modulos">
-                <h3 className="oferta-programa-subtitulo-urbanist">O que vem nas 8 semanas do Prumo</h3>
+                <h3 className="oferta-programa-subtitulo-urbanist">O que tem em cada semana</h3>
                 <ol className="oferta-programa-modulos-lista">
                   {modulos.map((tituloDoModulo, indice) => (
                     <li key={tituloDoModulo}>

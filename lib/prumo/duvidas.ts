@@ -19,8 +19,8 @@ export type Duvida = {
 };
 
 const VONTADE: LinkDuvida = { rotulo: "Abrir plano para vontade", href: "/prumo/programa/vontade" };
-const ESCORREGAR: LinkDuvida = { rotulo: "Se eu escorregar", href: "/prumo/programa/escorregar" };
-const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver o que fazer", href: "/prumo/ajuda-agora" };
+const ESCORREGAR: LinkDuvida = { rotulo: "Contar que usei", href: "/prumo/programa/escorregar" };
+const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver ajuda agora", href: "/prumo/ajuda-agora" };
 const PSICOLOGO: LinkDuvida = { rotulo: "Ver psicólogo parceiro", href: "/profissionais" };
 const PSIQUIATRA: LinkDuvida = { rotulo: "Ver psiquiatra parceiro", href: "/profissionais/psiquiatras" };
 
@@ -126,10 +126,10 @@ export const DUVIDAS_PRUMO: Duvida[] = [
 
 export const TEXTOS_DUVIDAS_PRUMO = {
   titulo: "Dúvidas",
-  intro: "Respostas curtas, feitas a partir do programa. Não substituem o atendimento de um profissional.",
-  campo: "Buscar uma dúvida",
-  nenhuma: "Nenhuma dúvida encontrada para essa busca. Tente outra palavra.",
-  naoAchou: "Se a sua dúvida não está aqui, um psicólogo parceiro pode ajudar.",
+  intro: "Respostas curtas sobre a vontade, o uso e onde ter ajuda. Não substituem uma consulta.",
+  campo: "O que você quer saber?",
+  nenhuma: 'Não achei nada com essas palavras. Tente uma só, como "vontade" ou "médico".',
+  naoAchou: "Não achou? Um psicólogo parceiro pode responder numa sessão, paga à parte.",
 };
 
 // Tira acento e caixa para a busca achar "abstinencia" em "abstinência".

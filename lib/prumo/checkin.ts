@@ -23,16 +23,16 @@ export const DIRECAO_VONTADE_CHECKIN = "Da menor para a maior frequência";
 export const DIRECAO_CONFIANCA = "Da menor para a maior confiança";
 
 export const OPCOES_VONTADE: Opcao<Vontade>[] = [
-  { id: "nenhuma", rotulo: "Nenhuma vez" },
-  { id: "alguns", rotulo: "Alguns dias" },
-  { id: "quase_todos", rotulo: "Quase todos os dias" },
+  { id: "nenhuma", rotulo: "Em nenhum dia" },
+  { id: "alguns", rotulo: "Em alguns dias" },
+  { id: "quase_todos", rotulo: "Em quase todos os dias" },
 ];
 
 export const OPCOES_CONFIANCA: Opcao<Confianca>[] = [
-  { id: "pouca", rotulo: "Pouca" },
-  { id: "alguma", rotulo: "Alguma" },
-  { id: "bastante", rotulo: "Bastante" },
-  { id: "total", rotulo: "Total" },
+  { id: "pouca", rotulo: "Acho difícil" },
+  { id: "alguma", rotulo: "Talvez" },
+  { id: "bastante", rotulo: "Acho que sim" },
+  { id: "total", rotulo: "Com certeza" },
 ];
 
 export const OPCOES_CORPO: Opcao<CorpoReagiu>[] = [
@@ -47,22 +47,31 @@ export const OPCOES_PASSOU_MAL: Opcao<PassouMal>[] = [
 ];
 
 export const TEXTOS_CHECKIN_PRUMO = {
-  diasDiario: (dias: number) => `Nesta semana você registrou ${dias} dias com uso. Está certo?`,
+  // O período é o que o check-in olha: hoje e os 6 dias antes.
+  diasDiario: (dias: number) =>
+    `No diário, você ${dias === 0 ? "não marcou nenhum dia" : `marcou ${dias} ${dias === 1 ? "dia" : "dias"}`} com uso nos últimos 7 dias. Está certo?`,
   diasCerto: "Está certo",
   diasMais: "Foram mais dias",
   diasMenos: "Foram menos dias",
-  diasQuantos: "Em quantos dias, mais ou menos?",
-  diasSemDiario: "Em quantos dias desta semana você usou?",
-  vontade: "Nesta semana, a vontade ficou forte...",
-  confiancaCombinado: "Quanta confiança você tem de seguir o seu combinado na semana que vem?",
-  confiancaMeta: "Quanta confiança você tem de seguir a sua meta na semana que vem?",
+  diasQuantos: "Em quantos dias você usou, mais ou menos?",
+  diasSemDiario: "Nos últimos 7 dias, em quantos você usou?",
+  vontade: "Nos últimos 7 dias, a vontade ficou forte?",
+  confiancaCombinado: "Você acha que consegue seguir o seu combinado na semana que vem?",
+  confiancaMeta: "Você acha que consegue seguir a sua meta do programa na semana que vem?",
   seguranca: "Nesta semana, você pensou em se machucar ou em não querer mais viver?",
   corpo: "Nesta semana, quando ficou sem usar, o corpo reagiu, com tremor, suor forte, coração disparado ou confusão?",
-  passouMal: "Nesta semana, você passou mal por causa do uso?",
+  passouMal: "Nos últimos 7 dias, você passou mal por causa do uso?",
   reverCombinado: "Rever meu combinado",
   escorregar: "Contar que usei",
   vontadeBotao: "Abrir plano para vontade",
-  voltarAoPainel: "Voltar ao painel",
+  voltarAoPainel: "Voltar ao início",
+  // Os três primeiros valem no lugar dos textos do Fôlego (TEXTOS_CHECKIN).
+  phqTitulo: "Como você tem se sentido?",
+  enviar: "Enviar check-in",
+  pularPhq: "Pular estas perguntas",
+  feitoTitulo: "Check-in feito",
+  semanaConcluida: (semana: number) => `Semana ${semana} concluída`,
+  semanaConcluidaApoio: "Você fez os 4 passos desta semana.",
 };
 
 // As frases da devolutiva, na ordem da tabela do item 3.
@@ -72,9 +81,9 @@ export const FRASES_CHECKIN_PRUMO = {
   corpo: "Quando o corpo reage sem o uso, parar ou diminuir pede um [médico](#profissionais:psiquiatra) junto. Os [psiquiatras parceiros](#profissionais:psiquiatra) e a UBS podem ajudar.",
   passouMal: "Se acontecer de novo, ligue 192 se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.",
   passouMalDuasSemanas: "Vale contar isso a um [médico](#profissionais:psiquiatra).",
-  acima: "Nesta semana ficou acima do combinado. Isso mostra o que ainda está pesado, e dá para deixar o combinado da semana que vem mais leve.",
-  vontade: "Foi uma semana de vontade forte. Deixe o seu plano para a vontade à mão nos próximos dias.",
-  feito: "Check-in feito. Até a semana que vem.",
+  acima: "Você usou em mais dias do que tinha combinado. Acontece. Se ficou pesado, combine menos dias na próxima semana.",
+  vontade: "A vontade veio forte em quase todos os dias. O seu plano para ela fica na aba Vontade, a qualquer hora.",
+  feito: "Obrigado por contar. O próximo check-in é na semana que vem.",
 };
 
 // 5b "Sim" liga o abstinencia_alerta com estas (regra da P1c-T07, como a fila lista no P3-T14): a pergunta 5b sem

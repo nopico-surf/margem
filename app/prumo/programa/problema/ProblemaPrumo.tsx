@@ -15,7 +15,6 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import {
   MAXIMO_IDEIAS,
   MAXIMO_TEXTO_PROBLEMA,
-  TEXTOS_PROBLEMA,
   TOTAL_PASSOS_PROBLEMA,
   type Problema,
 } from "@/lib/familia/problema";
@@ -25,7 +24,7 @@ import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
-import { PASSOS_PROBLEMA_PRUMO, PROBLEMAS_EXEMPLO_PRUMO, TEXTOS_PENSAMENTO_PRUMO as P } from "@/lib/prumo/problema";
+import { PASSOS_PROBLEMA_PRUMO, PROBLEMAS_EXEMPLO_PRUMO, TEXTOS_PENSAMENTO_PRUMO as P, TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA } from "@/lib/prumo/problema";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -296,13 +295,13 @@ function Passos() {
         {passo.dica && <p className="text-medium-regular familia-texto-suave">{passo.dica}</p>}
       </header>
 
-      {tela === 1 && <InputText id="problema-parte" rotulo={TEXTOS_PROBLEMA.campoResposta} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />}
+      {tela === 1 && <InputText id="problema-parte" rotulo={TEXTOS_PROBLEMA.campos[1]} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />}
 
       {tela === 2 && (
         <>
           <InputText
             id="problema-ideia"
-            rotulo={TEXTOS_PROBLEMA.campoResposta}
+            rotulo={TEXTOS_PROBLEMA.campos[2]}
             value={novaIdeia}
             maxLength={MAXIMO_TEXTO_PROBLEMA}
             autoComplete="off"
@@ -326,7 +325,7 @@ function Passos() {
       )}
 
       {tela === 3 && (
-        <div className="familia-chips escala-chips" role="group" aria-label={passo.pergunta}>
+        <div className="familia-chips escala-chips" role="group" aria-label={passo.titulo}>
           {ideias.map((ideia) => (
             <Button
               key={ideia}
@@ -343,7 +342,7 @@ function Passos() {
       )}
 
       {tela === 4 && (
-        <div className="familia-chips escala-chips" role="radiogroup" aria-label={passo.pergunta}>
+        <div className="familia-chips escala-chips" role="radiogroup" aria-label={passo.titulo}>
           {livres.map((ideia) => (
             <Button key={ideia} tamanho="small" redondo variante={escolhida === ideia ? "primary" : "secondary"} onClick={() => setEscolhida(ideia)}>
               {ideia}
@@ -352,8 +351,8 @@ function Passos() {
         </div>
       )}
 
-      {tela === 5 && <InputText id="problema-risco" rotulo={TEXTOS_PROBLEMA.campoResposta} value={risco} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setRisco} />}
-      {tela === 6 && <InputText id="problema-planob" rotulo={TEXTOS_PROBLEMA.campoResposta} value={planoB} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setPlanoB} />}
+      {tela === 5 && <InputText id="problema-risco" rotulo={TEXTOS_PROBLEMA.campos[5]} value={risco} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setRisco} />}
+      {tela === 6 && <InputText id="problema-planob" rotulo={TEXTOS_PROBLEMA.campos[6]} value={planoB} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setPlanoB} />}
 
       {tela === 7 && (
         <>
@@ -380,13 +379,15 @@ function Passos() {
         </>
       )}
 
-      <Accordion titulo={TEXTOS_PROBLEMA.verExemplo}>
-        <ul className="familia-lista text-large">
-          {passo.exemplo.map((linha) => (
-            <li key={linha}>{linha}</li>
-          ))}
-        </ul>
-      </Accordion>
+      {passo.exemplo.length > 0 && (
+        <Accordion titulo={TEXTOS_PROBLEMA.verExemplo}>
+          <ul className="familia-lista text-large">
+            {passo.exemplo.map((linha) => (
+              <li key={linha}>{linha}</li>
+            ))}
+          </ul>
+        </Accordion>
+      )}
 
       <div className="familia-acoes">
         {tela === 2 && novaIdeia.trim() ? (
@@ -466,9 +467,12 @@ function Pensamento() {
   return (
     <section className="familia-pergunta">
       <TopoComProgresso onVoltar={() => router.push(VOLTA)} rotuloVoltar="Voltar" />
-      <h1 className="header-large">{P.titulo}</h1>
-      <InputText id="pensamento" rotulo={P.pensamento} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setPensamento)} />
-      <InputText id="pensamento-resposta" rotulo={P.resposta} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
+      <header className="familia-titulo">
+        <h1 className="header-large">{P.titulo}</h1>
+        <p className="text-large">{P.explicacao}</p>
+      </header>
+      <InputText id="pensamento" rotulo={P.pensamento} descricao={P.pensamentoExemplo} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setPensamento)} />
+      <InputText id="pensamento-resposta" rotulo={P.resposta} descricao={P.respostaExemplo} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
       {risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
@@ -476,6 +480,11 @@ function Pensamento() {
             <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
           </div>
         </div>
+      )}
+      {salvo && (
+        <p className="text-large" role="status">
+          {P.salva}
+        </p>
       )}
       {salvo ? (
         <Button tamanho="medium" larguraTotal href={VOLTA}>

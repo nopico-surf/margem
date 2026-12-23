@@ -176,28 +176,28 @@ const Q_A = [
   ["remedio", null, "Remédio de farmácia"],
   ["outra_droga", null, "Outra droga"],
   ["nicotina", "nicotina", "Cigarro ou vape"],
-  ["apostas", "apostas", "Apostas"],
+  ["apostas", "apostas", "Apostas (bets, loteria, jogo do bicho)"],
 ];
 const Q_B = [
   ["calmante", "calmante", "Calmante ou remédio para dormir (clonazepam, alprazolam, zolpidem, barbitúricos, pregabalina, gabapentina, GHB ou G)"],
-  ["remedio_dor", "opioide", "Remédio para dor com opioide (tramadol, codeína, morfina, oxicodona)"],
-  ["remedio_atencao", "estimulante", "Remédio para a atenção fora da receita (Ritalina, Venvanse)"],
+  ["remedio_dor", "opioide", "Remédio forte para dor (tramadol, codeína, morfina, oxicodona)"],
+  ["remedio_atencao", "estimulante", "Remédio para atenção (Ritalina, Venvanse), sem receita ou acima da dose"],
   ["outro_remedio", "outra", "Outro remédio"],
   ["nao_sei_remedio", "remedio_indefinido", "Não sei qual"],
 ];
 const Q_C = [
   ["metanfetamina", "estimulante", "Metanfetamina (cristal, ice)"],
-  ["mdma", "empatogeno", "Ecstasy, MD ou bala"],
+  ["mdma", "empatogeno", "Ecstasy, MD, MDMA ou bala"],
   ["psicodelico", "psicodelico", "LSD, cogumelo, ayahuasca ou DMT"],
   ["cetamina", "dissociativo", "Cetamina (K, keta)"],
   ["ghb", "calmante", "GHB ou G"],
-  ["oxido_nitroso", "dissociativo", "Balão, o gás do riso"],
+  ["oxido_nitroso", "dissociativo", "Balão (gás do riso)"],
   ["poppers", "nitrito", "Poppers"],
   ["opioide_ilicito", "opioide", "Heroína ou fentanil"],
   ["inalante", "inalante", "Lança-perfume, loló, cola ou tinner"],
   ["nps", "nps", 'Algo que você não sabe o que era, ou "maconha sintética" (K2, K4)'],
-  ["outra", "outra", "Outra"],
-  ["nao_sei", "outra", "Não sei"],
+  ["outra", "outra", "Outra, fora desta lista"],
+  ["nao_sei", "outra", "Não sei ou prefiro não dizer"],
 ];
 
 for (const [nome, chave, tabela] of [["Q-A", "substancias", Q_A], ["Q-B", "tipo_remedio", Q_B], ["Q-C", "qual_droga", Q_C]]) {
@@ -323,11 +323,11 @@ const pergunta = (chave) => PERGUNTAS.find((p) => p.chave === chave);
 const chavesVisiveis = (respostas) => perguntasVisiveis(respostas).map((p) => p.chave);
 
 test("T04: títulos e apoios das três perguntas de substância, como na fila", () => {
-  assert.equal(pergunta("substancias").titulo, "Quais dessas fazem parte do seu uso?");
-  assert.equal(pergunta("substancias").apoio, "Pode marcar mais de uma.");
+  assert.equal(pergunta("substancias").titulo, "O que você usa?");
+  assert.equal(pergunta("substancias").apoio, "Marque tudo, começando pelo que mais te preocupa. Se você já parou, marque o que usava.");
   assert.equal(pergunta("tipo_remedio").titulo, "Qual tipo de remédio?");
-  assert.equal(pergunta("tipo_remedio").apoio, "Se não souber o nome, tudo bem, dá para marcar 'não sei qual'.");
-  assert.equal(pergunta("qual_droga").titulo, "Qual delas?");
+  assert.equal(pergunta("tipo_remedio").apoio, 'Pode marcar mais de um. Se não souber o nome, marque "Não sei qual".');
+  assert.equal(pergunta("qual_droga").titulo, "Qual outra droga?");
   assert.equal(pergunta("qual_droga").apoio, "Pode marcar mais de uma.");
 });
 

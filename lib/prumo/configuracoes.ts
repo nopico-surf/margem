@@ -15,8 +15,8 @@ export const ROTULOS_META_PRUMO: Record<MetaPrumo, string> = {
 
 // Notas e campo do número: os mesmos textos da primeira entrada (P3-T03), que também usa estes.
 export const TEXTOS_AVISOS_PRUMO = {
-  whatsappNota: "A prévia da mensagem aparece na tela bloqueada do celular. Ligue só se ninguém mais olha o seu celular.",
-  discretoNota: 'O nome da aba vira "Anotações".',
+  whatsappNota: "A mensagem aparece na tela bloqueada. Se mais alguém olha o seu celular, melhor deixar desligado.",
+  discretoNota: "Quem olhar as abas do navegador não vê o nome Prumo. Vale só neste aparelho.",
   whatsappExemplo: "(11) 91234-5678",
   whatsappErro: "Confira o número, com DDD e 9 dígitos. Exemplo: (11) 91234-5678",
 };
@@ -24,33 +24,35 @@ export const TEXTOS_AVISOS_PRUMO = {
 export const TEXTOS_CONFIG_PRUMO = {
   // [PENDÊNCIA DO FUNDADOR: confirmar] A fila não traz o título da tela: é o nome do link do painel.
   titulo: "Configurações",
-  meta: (rotulo: string) => `Sua meta: ${rotulo}`,
   trocarMeta: "Trocar meta",
-  discreto: "Modo discreto neste aparelho",
-  avisosEmail: "Avisos por e-mail",
-  avisosWhatsapp: "Avisos por WhatsApp",
-  ia: "Usar o treino de conversa com inteligência artificial",
-  comunicacoes: "Receber conteúdos e novidades da Margem por e-mail",
+  discreto: 'Trocar o nome da aba por "Anotações"',
+  avisosEmail: "Avisar por e-mail quando abrir uma semana nova",
+  avisosWhatsapp: "Avisar também pelo WhatsApp",
+  ia: "Usar inteligência artificial no treino de conversa",
+  comunicacoes: "Receber novidades da Margem por e-mail",
   contatoHumano: "Receber a mensagem da equipe nas semanas 1 e 3",
   grupoMeta: "Minha meta",
   grupoAvisos: "Avisos",
   grupoDados: "Meus dados",
   baixar: "Baixar meus dados",
-  apagar: "Apagar conta",
-  sair: "Sair e limpar",
-  sairExplicacao: "Tira deste aparelho o plano para a vontade, as respostas e a sua entrada. O que está na sua conta continua lá, e volta quando você entrar de novo.",
+  baixarExplicacao: "Um arquivo com tudo o que você respondeu e anotou no Prumo.",
+  erroSalvar: "Não deu para salvar agora. Tente de novo.",
+  erroBaixar: "Não deu para baixar agora. Tente de novo.",
+  apagar: "Apagar minha conta",
+  sair: "Sair deste aparelho",
+  sairExplicacao: "Sai da sua conta e apaga deste aparelho o plano e as respostas. O que está na conta volta quando você entrar de novo.",
 };
 
 export const TEXTOS_APAGAR_PRUMO = {
   titulo: "Apagar a sua conta do Prumo",
   texto:
     "Tudo o que você guardou no Prumo vai ser apagado: diagnóstico, diário, planos, combinados, check-ins e anotações. Não tem como desfazer. Se você comprou o programa, o registro do pagamento fica, sem ligação com você.",
-  botao: "Apagar minha conta",
+  botao: "Apagar para sempre",
   desistir: "Voltar às configurações",
-  erro: "Não foi possível apagar agora. Tente novamente.",
+  erro: "Não deu para apagar agora. Tente de novo.",
   depoisTitulo: "Sua conta do Prumo foi apagada.",
   depoisTexto: "Se quiser voltar um dia, o diagnóstico grátis continua aberto.",
-  inicio: "Ir para o início",
+  inicio: "Voltar ao site",
 };
 
 export type Preferencia = "ia" | "comunicacoes" | "avisos_email" | "avisos_whatsapp" | "contato_humano";

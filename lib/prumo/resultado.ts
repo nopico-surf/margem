@@ -240,6 +240,12 @@ function favores(r: Respostas, estagio: Estagio) {
   return escolhidos;
 }
 
+// O alerta de quem pensou em se machucar. O diagnóstico usa o mesmo, na hora da resposta.
+export function montarAlertaAutolesao(respostas: Respostas, blocos: Blocos): ResultadoPrumo["alertaAutolesao"] {
+  const nivel = nivelAutolesao(respostas);
+  return nivel ? { nivel, paragrafos: linhas(blocos, nivel === "frequente" ? "ALERTA_AUTOLESAO_FREQUENTE" : "ALERTA_AUTOLESAO_AS_VEZES") } : null;
+}
+
 export function montarResultadoPrumo(respostas: Respostas, blocos: Blocos): ResultadoPrumo {
   const estagio = respostas.estagio ?? "AINDA_NAO_SEI";
   const principal = substanciaPrincipal(respostas);
@@ -249,15 +255,12 @@ export function montarResultadoPrumo(respostas: Respostas, blocos: Blocos): Resu
   if (respostas.estagio === "AINDA_NAO_SEI") acolhimento.push(texto(blocos, "ACOLHIMENTO_EXTRA_AINDA_NAO_SEI"));
   if (respostas.estagio === "VOLTOU") acolhimento.push(texto(blocos, "ACOLHIMENTO_EXTRA_VOLTOU"));
 
-  const nivel = nivelAutolesao(respostas);
   const marcados = respostas.custos ?? [];
   const [orientacaoRecusa, fraseRecusa] = respostas.gatilhos?.includes("pessoas") ? linhas(blocos, "RECUSA") : [];
 
   return {
     acolhimento,
-    alertaAutolesao: nivel
-      ? { nivel, paragrafos: linhas(blocos, nivel === "frequente" ? "ALERTA_AUTOLESAO_FREQUENTE" : "ALERTA_AUTOLESAO_AS_VEZES") }
-      : null,
+    alertaAutolesao: montarAlertaAutolesao(respostas, blocos),
     avisos: avisos(respostas, blocos),
     aSeuFavor: favores(respostas, estagio).map((id) => texto(blocos, id)),
     pontoDeAtencao: texto(blocos, `ATENCAO_${estagio}`),

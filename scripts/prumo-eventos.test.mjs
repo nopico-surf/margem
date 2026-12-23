@@ -130,6 +130,6 @@ test("funil público: eventos sem propriedade e posição da pergunta só como n
 test("Sair e limpar: o texto explica o que sai do aparelho, sem travessão", async () => {
   const { TEXTOS_CONFIG_PRUMO } = await import("../lib/prumo/configuracoes.ts");
   assert.match(TEXTOS_CONFIG_PRUMO.sair, /^Sair /);
-  assert.match(TEXTOS_CONFIG_PRUMO.sairExplicacao, /conta continua/);
+  assert.match(TEXTOS_CONFIG_PRUMO.sairExplicacao, /está na conta volta/);
   assert.ok(!/[—–]/.test(TEXTOS_CONFIG_PRUMO.sair + TEXTOS_CONFIG_PRUMO.sairExplicacao));
 });

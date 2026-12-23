@@ -39,16 +39,15 @@ export function sanitizarFrasePrumo(entrada: unknown) {
   return { frase_antes_id: null, frase_antes_texto: limpo, frase_nova: limpo };
 }
 
-// Textos da tela. Os da fila: titulo, salvar, campo e pedido. Os outros são os do Fôlego (lib/familia/frases.ts).
+// Textos da tela.
 export const TEXTOS_FRASES_PRUMO = {
   titulo: "Frases para dizer não",
-  salvar: "Salvar esta frase",
-  campo: "Escrever a minha frase",
-  pedido: "Para pedir apoio:",
+  campo: "Ou escreva a sua",
+  pedido: "Para pedir ajuda a alguém:",
   minhas: "Minhas frases",
   copiar: "Copiar",
   copiado: "Copiado",
-  dica: "Toque nas que combinam com você.",
-  guardar: "Guardar frases",
-  guardada: "Guardada",
+  dica: "Toque nas que você usaria e salve. Elas ficam no fim desta tela.",
+  guardar: "Salvar frases",
+  guardada: "Salva",
 };

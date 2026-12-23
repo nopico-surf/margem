@@ -1,8 +1,8 @@
 ---
 numero: 6
-titulo: "Os pensamentos que puxam para o uso"
-descricao: "Reconhecer os pensamentos que dão permissão para usar, responder a eles e resolver, passo a passo, os problemas que costumam estar por trás da vontade."
-regua: "Prestar atenção nos próprios pensamentos pode incomodar no começo: alguns parecem bobos, outros trazem culpa. Isso é comum. A ideia não é brigar com a cabeça, é perceber o que ela diz e escolher o que fazer com isso."
+titulo: "Pensamentos que vêm antes de usar"
+descricao: "Perceber os pensamentos que dão vontade, responder a eles e resolver um problema que está por trás."
+regua: "Prestar atenção nos próprios pensamentos pode incomodar no começo: alguns parecem bobos, outros trazem culpa. Isso é comum. Você só precisa perceber que eles apareceram e escolher o que fazer."
 publicado: true
 audio: ""
 video: ""
@@ -18,8 +18,8 @@ seção 6: resolução de problemas segue associada a menos consumo em interven�
 cognitiva isolada tem resultado fraco).
 
 Contrato: fila P3, P3-T05 (familia com vírgula = "ou"; meta). Ferramentas (P3-T13):
-- problema: a ferramenta de passos do Fôlego (8 telas) com exemplos do Prumo. O texto ensina o método em 5 passos
-  (Carroll); a ferramenta é a versão guiada do mesmo método, por isso o texto não promete "5 passos" na ferramenta.
+- problema: a ferramenta de passos do Fôlego (8 telas) com exemplos do Prumo. O texto resume o método de
+  Carroll em 4 itens sem número; a ferramenta é a versão guiada do mesmo método, com mais telas.
 - pensamento: registro curto de 2 campos (o pensamento e a resposta). Texto livre passa por temTermoDeRisco com os
   termos da P3-T12.
 
@@ -50,115 +50,124 @@ Fontes:
 [NÃO CONFIRMADO] Serviços de dívida (Defensoria, Procon, renegociação): ficaram de fora do texto do Prumo por falta
 de fonte nesta pesquisa. -->
 
-## A cabeça também negocia
+## O que passa na cabeça antes de usar
 
-Antes do uso, quase sempre passa um pensamento rápido, como "eu mereço, depois de hoje", "uma vez só não faz diferença" ou "eu dou conta".
+Antes de usar, quase sempre passa um pensamento rápido, como "eu mereço, depois de hoje", "uma vez só não faz diferença" ou "eu dou conta".
 
-Esses pensamentos não são ordens. São hábitos da cabeça, que aprendeu um atalho. Perceber que eles chegaram já abre um espaço entre a vontade e o que você faz com ela.
+Você não precisa obedecer a eles. Quando percebe que um apareceu, dá para parar um instante e escolher o que fazer.
 
 :::se meta=entender
-Você escolheu entender antes de decidir. Nesta semana, não precisa responder a nenhum pensamento: anote os que aparecem e veja se eles se repetem.
+Você escolheu entender antes de decidir. Nesta semana, anote os pensamentos que aparecem e veja se eles se repetem. No exercício, responder a um deles é um teste, e não obriga você a mudar nada.
 :::
 
 :::se meta=menos_risco
-A sua meta é usar com menos risco. Um pensamento que costuma atrapalhar aqui é "já que vou usar, tanto faz como". Não faz: o cuidado que você mantém continua contando.
+A sua meta é usar com menos risco. Repare no pensamento "já que vou usar, tanto faz como". Cada cuidado que você mantém continua valendo.
 :::
 
 :::se meta=diminuir
-A sua meta é diminuir. Um pensamento que costuma atrapalhar aqui é "já passei do combinado, agora tanto faz". É ele que faz uma noite fora do plano virar uma semana.
+A sua meta é usar menos. Repare no pensamento "já passei do combinado, agora tanto faz". É com ele que uma noite fora do combinado pode virar uma semana.
 :::
 
 :::se meta=parar
-A sua meta é parar. Um pensamento que costuma atrapalhar aqui é "uma vez só não conta". Vale perguntar: na última vez, uma virou quantas?
+A sua meta é dar um tempo ou parar. Repare no pensamento "uma vez só não conta". Antes de decidir, lembre como foi da última vez.
 :::
 
-## Decisões que parecem pequenas
+## Pequenas decisões que levam ao uso
 
 Alguns pensamentos nem falam de usar: "vou passar lá rapidinho pra dar um oi", "deixa isso guardado, vai que precisa", "não preciso contar pra ninguém que estou mudando".
 
-Cada um parece inofensivo. Juntos, levam você para perto do uso sem que pareça uma escolha. Quando aparecer um desses, vale perguntar se ele aproxima ou afasta do que você combinou.
+Um de cada vez, eles parecem pequenos, mas levam você até o lugar, com tudo à mão. Quando aparecer um, pergunte: isso me deixa mais perto ou mais longe de usar?
 
-## Responder ao pensamento
+## Como responder ao pensamento
 
-Quatro jeitos que costumam ajudar:
+Escolha um destes quatro jeitos:
 
-- **Seguir o filme até o fim.** Não pare na primeira cena. Pense na hora seguinte, na noite, no dia seguinte.
-- **Perguntar como você responderia a alguém querido** que dissesse a mesma coisa.
-- **Lembrar o seu motivo,** com as suas palavras.
-- **Mudar de lugar ou falar com alguém.** Às vezes, sair do cômodo já muda o pensamento.
+- **Pensar no que vem depois.** Vá além do alívio da hora: como você vai estar mais tarde e no dia seguinte?
+- **Pensar no que você diria a um amigo** que tivesse o mesmo pensamento.
+- **Lembrar o seu motivo para mudar,** com as suas palavras.
+- **Sair do lugar ou falar com alguém.** Às vezes, ir para outro cômodo já ajuda.
 
 Se o que aparece é culpa pesada ou vontade de sumir, isso não é para atravessar sem companhia. O CVV atende de graça pelo 188, a qualquer hora.
 
-## Quando o problema é a vida
+## Quando tem um problema por trás da vontade
 
-Muitas vezes, o que puxa para o uso não é o pensamento, é um problema real: uma conta, uma briga, o trabalho, a solidão. O uso alivia por algumas horas, e o problema continua lá no dia seguinte.
+Muitas vezes, a vontade vem por causa de um problema: uma conta, uma briga, o trabalho, a solidão. Usar alivia por algumas horas, e no dia seguinte o problema continua lá.
 
-Resolver problemas em passos é uma das técnicas que mais aparecem ligadas a menos uso nos programas digitais estudados. Funciona assim:
+Nesta semana, você escolhe um problema pequeno e monta um plano para ele. O exercício faz uma pergunta por tela. Antes, veja como funciona:
 
-1. **Reconhecer que existe um problema.** O corpo tenso, o sono ruim e a vontade mais forte costumam avisar.
-2. **Definir e quebrar em partes.** "A vida tá uma bagunça" é grande demais. "Chego do trabalho com a cabeça cheia e a vontade aparece" dá para trabalhar.
-3. **Listar muitas ideias, sem julgar.** Quantidade antes de qualidade. "Não fazer nada ainda" também é uma opção.
-4. **Escolher uma,** pesando o que pode dar certo e o que pode atrapalhar.
-5. **Fazer, e depois avaliar.** Se não deu certo, volte à lista e tente outra.
+- **Escolher um pedaço do problema.** "Minha vida está uma bagunça" é grande demais. "Chego do trabalho com a cabeça cheia e a vontade aparece" já dá para resolver.
+- **Anotar várias ideias,** até as que parecem ruins.
+- **Escolher uma** e pensar no que pode atrapalhar.
+- **Testar e ver como foi.** Se não der certo, tentar outra da lista.
 
-Um exemplo:
+## Um exemplo de plano
 
-- **Problema:** chegar em casa às 19h com a cabeça cheia.
-- **Ideias:** tomar banho antes de qualquer coisa, ligar para alguém no caminho, caminhar dez minutos, mudar o caminho de volta.
+- **Problema:** chego em casa às 19h com a cabeça cheia, e a vontade aparece.
+- **Ideias:** tomar banho assim que chegar, ligar para alguém no caminho, caminhar 10 minutos, voltar por outra rua.
 - **Escolha:** banho e ligação na terça e na quinta.
-- **Avaliação:** no domingo, ver como foi e ajustar.
+- **Como foi:** no domingo, ver se ajudou e mudar o que precisar.
 
-Nem todo problema se resolve nesta semana. Alguns pedem paciência, outros pedem ajuda, e separar uns dos outros já alivia.
+Se o problema for grande demais para uma semana, escolha uma parte menor ou peça ajuda a alguém.
 
 :::se familia=alcool
-## No caso do álcool
+## Pensamentos comuns antes de beber
+
+Veja se algum destes é seu:
 
 - "Eu mereço uma depois de hoje."
 - "Sem beber eu não relaxo."
 - "Uma só não faz mal."
 
-Uma resposta possível: "Eu mereço descansar. Beber é um dos jeitos, e o que vem depois eu conheço."
+Uma resposta possível: "Eu mereço descansar. Posso descansar de outro jeito, sem a ressaca de amanhã."
 
 Se o pensamento for "vou parar de uma vez amanhã" e você bebe todos os dias, segure essa decisão até falar com um [médico](#profissionais:psiquiatra). Parar de repente pode trazer tremores e convulsão.
 :::
 
 :::se familia=calmante
-## No caso dos calmantes e remédios para dormir
+## Pensamentos comuns antes de tomar calmante
+
+Veja se algum destes é seu:
 
 - "Sem o remédio eu não durmo."
 - "Vou tomar mais um pra garantir."
 - "Amanhã eu corto tudo."
 
-Uma resposta possível: "Aumentar por conta própria me põe em risco. O sono é uma conversa para ter com o [médico](#profissionais:psiquiatra)."
+Uma resposta possível: "Tomar mais por conta própria é arriscado. Vou falar do meu sono com o [médico](#profissionais:psiquiatra)."
 
 E cortar tudo de uma vez também não é seguro: com calmante, pode dar convulsão. O plano mais seguro é diminuir aos poucos, com acompanhamento.
 :::
 
 :::se familia=remedio_indefinido
-## No caso dos remédios
+## Pensamentos comuns com um remédio que você não sabe qual é
+
+Veja se algum destes é seu:
 
 - "Não sei bem o que é, mas funciona."
 - "Se um ajuda, dois ajudam mais."
 
-Uma resposta possível: "Não sei o que é, então não aumento e não misturo. Primeiro, descubro com alguém da UBS."
+Uma resposta possível: "Não sei o que é, então não aumento a quantidade nem misturo. Primeiro, vou perguntar na UBS."
 
-Um bom problema para resolver nesta semana é exatamente esse: levar a caixa ou a receita para uma consulta.
+Esse já é um bom problema para o exercício: levar a caixa ou a receita a uma UBS e descobrir o que é.
 :::
 
 :::se familia=opioide
-## No caso dos opioides
+## Pensamentos comuns antes de usar opioide
+
+Veja se algum destes é seu:
 
 - "A dor justifica."
 - "Só hoje, depois eu volto ao plano."
 - "Fiquei uns dias sem, então aguento o mesmo de antes."
 
-Uma resposta possível: "A dor é real e merece cuidado. O uso a mais não cuida dela, só adia."
+Uma resposta possível: "A dor é real e merece cuidado. Tomar a mais não cuida dela, só adia."
 
 O terceiro pensamento é perigoso. Depois de dias sem usar, o corpo perde a tolerância, e a quantidade de antes pode parar a respiração.
 :::
 
 :::se familia=estimulante
-## No caso da cocaína, do crack e de outros estimulantes
+## Pensamentos comuns antes de usar cocaína, crack ou outro estimulante
+
+Veja se algum destes é seu:
 
 - "Só um pouco e vou embora."
 - "Preciso pra aguentar o ritmo."
@@ -170,41 +179,49 @@ Nas primeiras semanas sem usar, o humor pode cair muito, e os pensamentos ficam 
 :::
 
 :::se familia=empatogeno
-## No caso de bala e ecstasy
+## Pensamentos comuns antes de usar bala
+
+Veja se algum destes é seu:
 
 - "Festa sem bala não tem graça."
 - "Uso de vez em quando, não faz mal."
 - "Eu sei o que estou tomando."
 
-Uma resposta possível: "Do que eu gosto na festa? Da música, das pessoas, de dançar. O que disso dá para ter sem?"
+Uma resposta possível: "O que eu gosto na festa é da música, das pessoas e de dançar. Isso eu posso ter sem bala."
 
 Sobre o terceiro pensamento: nem sempre se sabe. Os comprimidos podem vir com outras substâncias misturadas.
 :::
 
 :::se familia=psicodelico
-## No caso dos psicodélicos
+## Pensamentos comuns antes de usar psicodélico
+
+Veja se algum destes é seu:
 
 - "Preciso de outra experiência para entender minha vida."
 - "Quero fugir um pouco de tudo."
 
-Uma resposta possível: "O que eu procuro é sentido, ou é um descanso do que dói? Os dois podem ser buscados de outros jeitos."
+Uma resposta possível: "Eu quero entender a minha vida ou fugir de uma coisa que dói? Com quem eu posso conversar sobre isso?"
 
 Se percepções voltam sem usar ou pensamentos estranhos não passam, isso pede cuidado profissional, num CAPS.
 :::
 
 :::se familia=dissociativo
-## No caso da cetamina e de outros dissociativos
+## Pensamentos comuns antes de usar cetamina
+
+Veja se algum destes é seu:
 
 - "Quero desligar um pouco."
 - "Esse incômodo para fazer xixi passa."
 
-Uma resposta possível: "Desligar é o que eu procuro. Que outro jeito me dá isso por meia hora?"
+Uma resposta possível: "O que eu quero é desligar. O que mais me dá uma pausa de meia hora?"
 
 Dor ou sangue ao urinar não é para esperar passar: é motivo para procurar a UBS.
 :::
 
 :::se familia=inalante
-## No caso dos inalantes
+## Pensamentos comuns antes de inalar
+
+Veja se algum destes é seu:
 
 - "É barato e passa rápido."
 - "Não faz mal, todo mundo usa."
@@ -215,7 +232,9 @@ Inalar pode fazer o coração sair do ritmo no momento do uso. Não é um dano s
 :::
 
 :::se familia=nps
-## No caso de K2, K9, spice e outras substâncias novas
+## Pensamentos comuns antes de usar K2, K9 ou spice
+
+Veja se algum destes é seu:
 
 - "É tipo maconha."
 - "Já usei antes e deu certo."
@@ -226,45 +245,51 @@ Em São Paulo, já foram achados opioides muito fortes misturados nessas ervas. 
 :::
 
 :::se familia=maconha
-## No caso da maconha
+## Pensamentos comuns antes de fumar maconha
+
+Veja se algum destes é seu:
 
 - "Sem fumar eu não durmo."
 - "É natural, não faz mal."
 - "Hoje tô de boa, mereço."
 
-Uma resposta possível: "O que eu quero agora é descansar. Do que mais eu preciso para isso?"
+Uma resposta possível: "O que eu quero é descansar. O que mais me ajuda a descansar hoje?"
 
-Quando a pessoa diminui, os primeiros dias costumam ser os piores, com sono ruim e irritação, e isso costuma melhorar em cerca de uma semana. Lembrar disso ajuda a responder ao "não vou aguentar".
+Quando você diminui, os primeiros dias costumam ser os piores, com sono ruim e irritação. Isso costuma melhorar em cerca de uma semana. Lembre disso se pensar "não vou aguentar".
 :::
 
 :::se familia=nicotina
-## No caso do cigarro
+## Pensamentos comuns antes do cigarro
+
+Veja se algum destes é seu:
 
 - "Um só não faz diferença."
 - "Hoje foi difícil, depois eu paro."
 
-Uma resposta possível: "A vontade é forte agora e vai ficando mais fraca. Eu espero esta passar."
+Uma resposta possível: "A vontade está forte agora, mas passa. Vou esperar."
 
-A vontade costuma ser mais forte nos primeiros dias e semanas. Episódios leves podem voltar meses depois, e isso não quer dizer que você voltou ao começo.
+A vontade costuma ser mais forte nos primeiros dias e semanas. Ela pode voltar de leve meses depois, e isso não quer dizer que você voltou ao começo.
 :::
 
 :::se familia=apostas
-## No caso das apostas
+## Pensamentos comuns antes de apostar
 
-Alguns pensamentos aparecem em quase todo mundo que aposta:
+Veja se algum destes é seu, e o que dá para responder:
 
 - **"Eu entendo do assunto, sei escolher."** Saber do assunto não controla o resultado.
-- **"Tá quase saindo."** O resultado anterior não muda o próximo.
-- **"Mais uma, pra recuperar o que perdi."** Esse é o pensamento que mais aprofunda o prejuízo.
-- **"Hoje é meu dia."** Dia nenhum muda as chances.
+- **"Tá quase saindo."** O resultado de antes não muda o próximo.
+- **"Mais uma, pra recuperar o que perdi."** É com esse pensamento que a perda costuma aumentar.
+- **"Hoje é meu dia."** As chances são as mesmas todo dia.
 
-Só saber disso costuma mudar pouco. Junte a resposta a uma ação: dinheiro longe, aplicativo fora do celular, alguém avisado.
+Só saber disso costuma mudar pouco. Junte uma ação: deixar o dinheiro com alguém, apagar o aplicativo ou avisar uma pessoa de confiança.
 
 A dívida é um bom problema para resolver em passos: listar todas, ver a mais urgente, pensar em quem pode ajudar a negociar. Se ela trouxer vontade de sumir ou de se machucar, ligue 188 agora.
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Pensamentos comuns com uma substância que você não conhece bem
+
+Veja se algum destes é seu:
 
 - "Isso é leve."
 - "Eu sei o que estou usando."
@@ -277,11 +302,11 @@ Enquanto um profissional não disser o que é, vale o cuidado maior: não mistur
 ## Exercício da semana
 
 :::exercicio id=problema acao=problema
-**Resolver um problema passo a passo:** Escolha um problema real desta semana, de preferência um que costuma vir antes da vontade. A ferramenta vai com você, um passo por tela.
+**Resolver um problema:** Escolha um problema pequeno desta semana, de preferência um que costuma vir antes da vontade. É uma pergunta por tela, e no fim o seu plano fica salvo.
 :::
 
 :::exercicio id=pensamento acao=pensamento
-**Responder a um pensamento:** Escreva um pensamento que costuma aparecer antes do uso e uma resposta para ele, com as suas palavras.
+**Responder a um pensamento:** Escreva um pensamento que costuma vir antes de usar e o que você responderia a ele. Exemplo: "Eu mereço" e "Mereço descansar, e posso descansar de outro jeito".
 :::
 
 ## Na prática, nesta semana
@@ -294,16 +319,16 @@ Enquanto um profissional não disser o que é, vale o cuidado maior: não mistur
 
 ## Onde buscar ajuda
 
-- **Psicólogo:** a terapia cognitivo-comportamental trabalha exatamente com pensamentos e problemas como estes.
+- **Psicólogo:** pode ajudar você com pensamentos e problemas como estes.
 
 @profissionais psicologo
 
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça, em muitos lugares sem precisar de encaminhamento.
-- **UBS:** a porta de entrada do SUS para uma primeira conversa.
+- **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa.
 
 :::se familia=apostas
-- **Meu SUS Digital:** atendimento on-line gratuito e sigiloso para quem tem problema com apostas.
-- **Jogadores Anônimos:** grupos gratuitos, com reuniões on-line para todo o país.
+- **Meu SUS Digital:** atendimento online gratuito e sigiloso para quem tem problema com apostas.
+- **Jogadores Anônimos:** grupos gratuitos, com reuniões online para todo o país.
 :::
 
 :::se familia=alcool
@@ -320,4 +345,4 @@ Enquanto um profissional não disser o que é, vale o cuidado maior: não mistur
 
 Se pensamentos de se machucar aparecerem, ligue 188 (CVV, de graça, a qualquer hora). Em emergência, 192.
 
-[Precisa de ajuda agora?](/prumo/ajuda-agora)
+[Ver ajuda agora](/prumo/ajuda-agora)

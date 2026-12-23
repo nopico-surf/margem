@@ -2,7 +2,7 @@ import { REDE_VAZIA, sanitizarNomes, TEXTOS_REDE } from "../familia/rede";
 import { CONTATOS_PRUMO } from "./ajuda";
 import type { Familia } from "./diagnostico";
 
-// "A sua rede de apoio" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4). Nomes, mensagens prontas e a
+// "Quem me apoia" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4). Nomes, mensagens prontas e a
 // limpeza dos nomes são os do Fôlego (lib/familia/rede.ts); os grupos são de quem usa. Os nomes escritos pela
 // pessoa nunca vão para a IA nem para o Mixpanel.
 
@@ -25,8 +25,8 @@ const servico = (nome: string) => CONTATOS_PRUMO.find((contato) => contato.nome 
 // [PENDÊNCIA DO FUNDADOR: conferir os endereços oficiais do AA, do NA e do JA] Até lá, só o nome e a busca no mapa.
 // O endereço do Meu SUS Digital é o aprovado no Fôlego em 11/11/2026.
 const GRUPOS: Array<GrupoPrumo & { vale: (familias: Familia[]) => boolean }> = [
-  { id: "aa", nome: "Alcoólicos Anônimos", texto: "Grupos de ajuda mútua para quem quer parar de beber, presenciais e online, sem custo.", href: mapa("Alcoólicos Anônimos"), mapa: true, vale: (f) => f.includes("alcool") },
-  { id: "na", nome: "Narcóticos Anônimos", texto: "Grupos de ajuda mútua para quem quer parar de usar drogas, presenciais e online, sem custo.", href: mapa("Narcóticos Anônimos"), mapa: true, vale: (f) => f.some((familia) => !SEM_NA.includes(familia)) },
+  { id: "aa", nome: "Alcoólicos Anônimos", texto: "Grupos de pessoas que se ajudam a parar de beber. Presenciais e online, sem custo.", href: mapa("Alcoólicos Anônimos"), mapa: true, vale: (f) => f.includes("alcool") },
+  { id: "na", nome: "Narcóticos Anônimos", texto: "Grupos de pessoas que se ajudam a parar de usar drogas. Presenciais e online, sem custo.", href: mapa("Narcóticos Anônimos"), mapa: true, vale: (f) => f.some((familia) => !SEM_NA.includes(familia)) },
   { id: "ja", nome: "Jogadores Anônimos", texto: "Grupos para quem quer parar de apostar, com reuniões online para todo o país.", href: mapa("Jogadores Anônimos"), mapa: true, vale: (f) => f.includes("apostas") },
   { id: "meu_sus", nome: "Meu SUS Digital", texto: "Atendimento on-line gratuito e sigiloso do SUS para quem tem problema com apostas, depois de um teste curto no aplicativo.", href: "https://meususdigital.saude.gov.br/", mapa: false, vale: (f) => f.includes("apostas") },
   { id: "tabagismo", nome: "Grupo de tabagismo da UBS", texto: "Encontros gratuitos para quem quer parar de fumar, com remédio quando indicado.", href: mapa("UBS"), mapa: true, vale: (f) => f.includes("nicotina") },
@@ -40,16 +40,29 @@ export function gruposDaRede(familias: Familia[]): GrupoPrumo[] {
 
 export const nomeDoGrupo = (id: GrupoPrumoId) => GRUPOS.find((grupo) => grupo.id === id)?.nome;
 
-// [PENDÊNCIA DO FUNDADOR: confirmar] O título e o texto dos grupos falavam de familiares.
 export const TEXTOS_REDE_PRUMO = {
   ...TEXTOS_REDE,
+  titulo: "Quem me apoia",
+  quemTitulo: "Em quem você confia?",
+  intro: "Escreva 1 ou 2 nomes. Depois, mande uma mensagem para começar. Não precisa contar tudo.",
+  nomeRotulo: (n: number) => (n === 1 ? "Primeira pessoa" : "Segunda pessoa (opcional)"),
+  nomeDica: `${TEXTOS_REDE.nomeDica} Só você vê.`,
+  mensagensTitulo: "Uma mensagem pronta para mandar",
+  contarMandei: "Marcar que mandei",
+  verMensagens: "Ver meu apoio",
+  mandarOutra: "Mandar outra mensagem",
+  contarFui: "Marcar que fui",
+  outroPasso: "Voltar às mensagens",
+  voltar: "Voltar à semana",
   copiar: "Copiar",
   copiado: "Copiado",
   mandarWhatsapp: "Mandar pelo WhatsApp",
   outraMensagem: "Ver outra mensagem",
-  verServicos: "Ver serviços próximos",
-  gruposTitulo: "Um grupo de apoio",
-  gruposIntro: "Existem grupos de pessoas que passam pelo mesmo. Na primeira vez, você pode só ouvir e ver como é.",
+  verServicos: "Ver no mapa",
+  // O único com endereço próprio, fora do mapa, é o Meu SUS Digital.
+  verReunioes: "Abrir Meu SUS Digital",
+  gruposTitulo: "Grupos e serviços gratuitos",
+  gruposIntro: "Nos grupos, dá para só ouvir na primeira vez. CAPS AD e UBS são do SUS.",
 };
 
 // Como aplicarRede do Fôlego, com os grupos do Prumo.

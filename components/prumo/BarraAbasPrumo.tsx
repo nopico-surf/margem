@@ -22,7 +22,7 @@ export function BarraAbasPrumo() {
   if (!aba) return null;
 
   return (
-    <nav className="prumo-abas" aria-label="Programa">
+    <nav className="prumo-abas" aria-label="Partes do programa">
       <ul className="prumo-abas-lista">
         {ABAS.map(({ id, rotulo, href, Icone }) => (
           <li key={id}>

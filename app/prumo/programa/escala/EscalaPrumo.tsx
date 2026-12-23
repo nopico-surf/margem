@@ -15,22 +15,19 @@ import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
-import { focarCampo, TEXTO_SUGESTOES } from "@/lib/familia/campo";
+import { focarCampo } from "@/lib/familia/campo";
 import {
   AREA_OPCIONAL,
-  AREAS,
   areaMuitoBaixa,
   areaSugerida,
   CONFIANCA_MINIMA,
   dataLocal,
   DIAS,
-  exemplosDaArea,
   MAXIMO_ACAO,
   juntarObstaculo,
   MAXIMO_PARTE_OBSTACULO,
   separarObstaculo,
   MOMENTOS,
-  nomeDaArea,
   segundaDaSemana,
   tudoAlto,
   type AreaId,
@@ -45,7 +42,13 @@ import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { TEXTOS_ESCALA_PRUMO as TEXTOS_ESCALA, TEXTOS_META_PRUMO as TEXTOS_META } from "@/lib/prumo/escala";
+import {
+  AREAS_PRUMO as AREAS,
+  EXEMPLOS_META_PRUMO,
+  nomeDaAreaPrumo as nomeDaArea,
+  TEXTOS_ESCALA_PRUMO as TEXTOS_ESCALA,
+  TEXTOS_META_PRUMO as TEXTOS_META,
+} from "@/lib/prumo/escala";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -269,7 +272,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   if (etapa.tela === "intro") {
     return (
       <section className="familia-pergunta">
-        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar ao módulo" />
+        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar à semana" />
         <header className="familia-titulo">
           <h1 className="header-large">{origem === "modulo7" ? TEXTOS_ESCALA.introTituloModulo7 : TEXTOS_ESCALA.introTitulo}</h1>
           <p className="text-large">{TEXTOS_ESCALA.introTexto}</p>
@@ -337,7 +340,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     const textoResultado = tudoAlto(notas) ? TEXTOS_ESCALA.tudoAlto : comparar ? TEXTOS_ESCALA.resultadoTextoModulo7 : TEXTOS_ESCALA.resultadoTexto;
     return (
       <section className="familia-pergunta">
-        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar ao módulo" />
+        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar à semana" />
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_ESCALA.resultadoTitulo}</h1>
           <p className="text-large">{textoResultado}</p>
@@ -346,7 +349,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         {sugerida && (
           <div className="familia-cartao familia-cartao-destaque">
             <h2 className="header-small">
-              Comece por aqui: {nomeDaArea(sugerida)} · nota {notas[sugerida]}
+              {TEXTOS_ESCALA.notaMaisBaixa(nomeDaArea(sugerida), notas[sugerida])}
             </h2>
             <Button tamanho="medium" larguraTotal onClick={() => escolherArea(sugerida)}>
               Criar minha meta
@@ -403,8 +406,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   // ===== Tela 11: meta da semana, em 4 etapas =====
   if (etapa.tela === "meta" && area) {
     const passo = etapa.passo;
-    // Sem os problemas do Fôlego: o exemplo que fala da outra pessoa não entra.
-    const exemplos = exemplosDaArea(area, []);
+    const exemplos = EXEMPLOS_META_PRUMO[area];
     const podeSalvar = Boolean(texto.trim()) && dias.length > 0;
     const confiancaBaixa = confianca !== null && confianca < CONFIANCA_MINIMA && !manterConfianca;
     const podeContinuar = passo === 0 ? Boolean(texto.trim()) : passo === 1 ? dias.length > 0 : true;
@@ -445,28 +447,15 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                 Escolher outra área
               </Button>
             </div>
-            <p className="text-large">Uma meta pequena cumprida vale mais do que uma grande abandonada.</p>
-            <Accordion titulo="Entender o porquê">
-              <h2 className="header-small">{TEXTOS_META.porQueTitulo}</h2>
+            <p className="text-large">{TEXTOS_META.apoio}</p>
+            <Accordion titulo={TEXTOS_META.porQueTitulo}>
               {TEXTOS_META.porQueTexto.map((paragrafo) => (
                 <p key={paragrafo} className="text-large">
                   {paragrafo}
                 </p>
               ))}
-              <p className="text-large">Uma meta que funciona é assim:</p>
-              <ul className="familia-lista text-large">
-                <li>
-                  <strong>cabe na sua semana de verdade</strong>, até num dia ruim;
-                </li>
-                <li>
-                  <strong>tem dia marcado</strong>;
-                </li>
-                <li>
-                  <strong>{TEXTOS_META.dependeDeVoce}</strong>.
-                </li>
-              </ul>
             </Accordion>
-            <p className="text-medium-regular familia-texto-suave">{TEXTO_SUGESTOES}</p>
+            <p className="text-medium-regular familia-texto-suave">{TEXTOS_META.campoAcaoDica}</p>
             <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos de meta para ${nomeDaArea(area)}`}>
               {exemplos.map((exemplo) => (
                 <Button
@@ -483,7 +472,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                 </Button>
               ))}
             </div>
-            <InputText id={ID_CAMPO_ACAO} rotulo={TEXTOS_META.campoAcaoRotulo} descricao={TEXTOS_META.campoAcaoDica} value={texto} maxLength={MAXIMO_ACAO} autoComplete="off" onChange={setTexto} />
+            <InputText id={ID_CAMPO_ACAO} rotulo={TEXTOS_META.campoAcaoRotulo} value={texto} maxLength={MAXIMO_ACAO} autoComplete="off" onChange={setTexto} />
           </>
         )}
 
@@ -543,10 +532,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                   ))}
                 </ul>
                 <Button tamanho="medium" larguraTotal onClick={() => irParaPasso(0)}>
-                  Ajustar minha meta
+                  {TEXTOS_META.maisFacil}
                 </Button>
                 <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setManterConfianca(true)}>
-                  Manter meta
+                  {TEXTOS_META.manter}
                 </Button>
               </div>
             )}
@@ -625,7 +614,6 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const hoje = dataLocal();
   return (
     <section className="familia-pergunta">
-      <span className="escala-selo label-small-medium">✓ Salvo</span>
       <p className="header-small" role="status">
         {TEXTOS_META.salva}
       </p>
@@ -645,18 +633,13 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           />
         </div>
       )}
-      <div className="familia-cartao">
-        <p className="label-medium-medium">Onde achar</p>
-        <p className="text-large">No painel, no cartão da meta. Dá para abrir de novo e mudar quando precisar.</p>
-        <p className="label-medium-medium">O que vem agora</p>
-        <p className="text-large">Voltar ao módulo e seguir o passo da semana. Nos dias combinados, toque no dia para marcar.</p>
-      </div>
+      <p className="text-large">{TEXTOS_META.ondeAchar}</p>
       <div className="familia-acoes">
         <Button tamanho="medium" larguraTotal href={`/prumo/programa/modulo/${moduloDeVolta}`}>
-          Voltar ao módulo
+          Voltar à semana
         </Button>
         <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          Ver meu painel
+          Voltar ao início
         </Button>
       </div>
     </section>

@@ -24,9 +24,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Configurações do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T16), no padrão das configurações do
 // Fôlego. Modo discreto é do aparelho; o resto é da conta (PATCH /api/prumo/perfil), gravado na hora. Também é
 // por aqui que a pessoa baixa e apaga os próprios dados (LGPD art. 8º, §5º e art. 18).
-//
-// [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar ou ao baixar: a fila não traz. Por ora o interruptor volta ao
-// que estava e o botão de baixar só volta a ficar disponível.
+// Se salvar falhar, o interruptor volta ao que estava e a tela avisa.
 
 const HREF_APAGAR = `${HREF_PAINEL_PRUMO}/configuracoes/apagar`;
 
@@ -59,6 +57,8 @@ export function ConfiguracoesPrumo() {
   const [numeroTocado, setNumeroTocado] = useState(false);
   const [baixando, setBaixando] = useState(false);
   const [saindo, setSaindo] = useState(false);
+  const [erroSalvar, setErroSalvar] = useState<Preferencia | null>(null);
+  const [erroBaixar, setErroBaixar] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -93,12 +93,16 @@ export function ConfiguracoesPrumo() {
   async function mudar(campo: Preferencia, ligado: boolean, whatsapp?: string) {
     const coluna = COLUNA[campo];
     const antes = perfil?.[coluna] ?? false;
+    setErroSalvar(null);
     setPerfil((atual) => (atual ? { ...atual, [coluna]: ligado } : atual));
     const resposta = await chamarApi("/api/prumo/perfil", {
       method: "PATCH",
       body: JSON.stringify({ campo, ligado, ...(whatsapp ? { whatsapp } : {}) }),
     }).catch(() => null);
-    if (!resposta?.ok) setPerfil((atual) => (atual ? { ...atual, [coluna]: antes } : atual));
+    if (!resposta?.ok) {
+      setPerfil((atual) => (atual ? { ...atual, [coluna]: antes } : atual));
+      setErroSalvar(campo);
+    }
   }
 
   function mudarWhatsapp(ligado: boolean) {
@@ -125,6 +129,7 @@ export function ConfiguracoesPrumo() {
 
   async function baixar() {
     setBaixando(true);
+    setErroBaixar(false);
     const resposta = await chamarApi("/api/prumo/conta/dados").catch(() => null);
     if (resposta?.ok) {
       const endereco = URL.createObjectURL(await resposta.blob());
@@ -134,13 +139,18 @@ export function ConfiguracoesPrumo() {
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(endereco), 1000);
       trackPrumo("prumo_dados_baixados");
-    }
+    } else setErroBaixar(true);
     setBaixando(false);
   }
 
   if (!perfil) return <EsqueletoFamilia />;
 
   const meta: MetaPrumo | null = metaDoPrograma(perfil.meta, perfil.respostas ? sanitizarRespostas(perfil.respostas) : null);
+  const avisoDeErro = (texto: string) => (
+    <p className="text-small-regular familia-erro" role="alert">
+      {texto}
+    </p>
+  );
   const numeroInvalido = numeroTocado && numero !== "" && normalizarWhatsapp(numero) === null;
 
   return (
@@ -153,7 +163,7 @@ export function ConfiguracoesPrumo() {
       <div className="apoio-grupo">
         <h2 className="label-medium-medium familia-texto-suave">{T.grupoMeta}</h2>
       <div className="familia-cartao">
-        {meta && <p className="text-large">{T.meta(ROTULOS_META_PRUMO[meta])}</p>}
+        {meta && <p className="text-large">{ROTULOS_META_PRUMO[meta]}</p>}
         <Button variante="secondary" tamanho="medium" larguraTotal href={`${HREF_PAINEL_PRUMO}/meta`}>
           {T.trocarMeta}
         </Button>
@@ -195,6 +205,7 @@ export function ConfiguracoesPrumo() {
             erro={numeroInvalido ? TEXTOS_AVISOS_PRUMO.whatsappErro : undefined}
           />
         )}
+        {(erroSalvar === "avisos_email" || erroSalvar === "avisos_whatsapp") && avisoDeErro(T.erroSalvar)}
       </div>
 
       {PRUMO_CONTATO_HUMANO_LIGADO && (
@@ -202,6 +213,7 @@ export function ConfiguracoesPrumo() {
           <div className="figma-checklist">
             <CheckBoxGroup item={T.contatoHumano} selected={perfil.contato_humano} onChange={(ligado) => void mudar("contato_humano", ligado)} />
           </div>
+          {erroSalvar === "contato_humano" && avisoDeErro(T.erroSalvar)}
         </div>
       )}
 
@@ -215,18 +227,22 @@ export function ConfiguracoesPrumo() {
         </div>
         {/* Ligar grava este texto como aceito: por isso ele fica na tela. */}
         <p className="text-medium-regular familia-texto-suave">{TEXTO_CONSENTIMENTO_IA_PRUMO}</p>
+        {erroSalvar === "ia" && avisoDeErro(T.erroSalvar)}
       </div>
 
       <div className="familia-cartao">
         <div className="figma-checklist">
           <CheckBoxGroup item={T.comunicacoes} selected={perfil.consentimento_comunicacoes} onChange={(ligado) => void mudar("comunicacoes", ligado)} />
         </div>
+        {erroSalvar === "comunicacoes" && avisoDeErro(T.erroSalvar)}
       </div>
 
         <div className="familia-cartao">
           <Button variante="secondary" tamanho="medium" larguraTotal carregando={baixando} onClick={() => void baixar()}>
             {T.baixar}
           </Button>
+          <p className="text-small-regular familia-texto-suave">{T.baixarExplicacao}</p>
+          {erroBaixar && avisoDeErro(T.erroBaixar)}
         </div>
 
         <div className="familia-cartao">

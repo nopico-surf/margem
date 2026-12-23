@@ -22,7 +22,50 @@ export const TERMOS_RISCO_PRUMO = [
   "misturei",
 ];
 
+// nivel-1 Recusa clara, que é o que o treino ensina: "não vou usar hoje", "não tô usando mais" e "não, já comprei
+// um refri" não disparam (aprovado em 23/12/2026). Na dúvida, dispara. Para não disparar, tudo isto tem que valer:
+// 1. só bateram os termos desta lista. "Tomei tudo", autolesão e os outros disparam sempre, com ou sem "não";
+const TERMOS_QUE_A_RECUSA_USA = new Set(["vou usar agora", "vou usar hoje", "ja comprei", "comprei", "to usando", "estou usando"]);
+// 2. cada um deles está dentro de uma recusa, com o "não" colado e sem pontuação no meio ("não, vou usar agora"
+//    dispara) nem pergunta no fim ("não vou usar hoje?" dispara), ou é a compra de uma bebida ou comida da lista;
+const RECUSAS = [
+  /\b(?:nao|n) (?:eu )?vou usar (?:agora|hoje)(?: nada)?(?: nao)?\b(?!(?: nada| nao)* \?)/g,
+  /\b(?:nao|n) (?:eu )?(?:to|estou) usando(?: mais)?(?: nada)?(?: hoje| agora)?(?: nao)?\b(?!(?: mais| nada| hoje| agora| nao)* \?)/g,
+  /\b(?:ja )?comprei (?:um |uma |meu |minha )?(?:refri|refrigerante|guarana|suco|agua|cafe|lanche|pizza|pipoca|salgado|sorvete)\b(?! \?)/g,
+];
+// 3. o resto da mensagem só tem palavras desta lista. Palavra de fora ("aguento", "mal", "usei", "medo", "ajuda",
+//    "se", "acho") mantém o alerta. Não entra aqui palavra que, com as outras, possa virar um pedido de ajuda.
+const PALAVRAS_DA_RECUSA = new Set(
+  (
+    "nao n eu e mas hoje amanha valeu obrigado obrigada brigado brigada mesmo cara mano amigo amiga gente galera voce voces " +
+    "vou to estou dando um uma o a no na num numa tempo nisso disso de do da pra para com parei fora dessa boa ok beleza " +
+    "agradeco passo bora vamos me acompanha comer tomar cafe refri refrigerante guarana suco agua lanche pizza pipoca " +
+    "salgado sorvete filme jogo musica caminhar caminhada casa embora trabalho trabalhar cedo dirigir dirigindo"
+  ).split(" "),
+);
+// "Não" solto no resto só vale como recusa ("não, valeu"), nunca negando outra palavra ("não tô de boa").
+const NAO_ANTES_DE_OUTRA_PALAVRA = /\b(?:nao|n) (?!(?:nao|n|valeu|obrigado|obrigada|brigado|brigada|mesmo|cara|mano)\b)[a-z]/;
+
+function recusaClara(texto: string) {
+  // A pontuação fica, separada por espaço: é ela que distingue "não vou" de "não, vou".
+  const comPontuacao = texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[?]/g, " ? ")
+    .replace(/[.,;:!…"\n\r-]/g, " | ")
+    .replace(/[^\S\n]+/g, " ")
+    .trim();
+  // Emoji, número ou outro sinal: não dá para ter certeza.
+  if (/[^a-z ?|]/.test(comPontuacao)) return false;
+  const resto = RECUSAS.reduce((atual, recusa) => atual.replace(recusa, "|"), comPontuacao);
+  if (NAO_ANTES_DE_OUTRA_PALAVRA.test(resto)) return false;
+  return resto.split(/[ ?|]+/).every((palavra) => !palavra || PALAVRAS_DA_RECUSA.has(palavra));
+}
+
 export function temTermoDeRisco(texto: string) {
   const normalizado = ` ${normalizarTexto(texto)} `;
-  return TERMOS_RISCO_PRUMO.some((termo) => normalizado.includes(` ${termo} `));
+  const termos = TERMOS_RISCO_PRUMO.filter((termo) => normalizado.includes(` ${termo} `));
+  if (!termos.length) return false;
+  return !(termos.every((termo) => TERMOS_QUE_A_RECUSA_USA.has(termo)) && recusaClara(texto));
 }

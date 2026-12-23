@@ -129,11 +129,21 @@ export function sanitizarDesfecho(entrada: unknown, agora = Date.now()): { desfe
   return { desfecho: bruto.desfecho as Desfecho, quando: new Date(quando).toISOString() };
 }
 
-// O título do plano do gatilho na forma "agora": "Se for {gatilho}". O gatilho é o id do diagnóstico (rótulo
-// em minúscula) ou o texto que a P3-T08 gravar.
-export function tituloDoGatilho(rotulo: string) {
+const comMinuscula = (inicio: string, rotulo: string) => {
   const limpo = rotulo.trim();
-  return limpo ? `Se for ${limpo.charAt(0).toLocaleLowerCase("pt-BR")}${limpo.slice(1)}` : "";
+  return limpo ? `${inicio} ${limpo.charAt(0).toLocaleLowerCase("pt-BR")}${limpo.slice(1)}` : "";
+};
+
+// O título do plano da situação na forma "agora": "Plano para: {situação}", com o rótulo dos exercícios
+// (rotuloDaSituacao, lib/prumo/diario.ts) em minúscula.
+export function tituloDoGatilho(rotulo: string) {
+  return comMinuscula("Plano para:", rotulo);
+}
+
+// O título de antes de 23/12/2026, com o rótulo do diagnóstico. Pode estar guardado no aparelho, e a tela compara
+// pelo título: por isso ele segue valendo na leitura.
+export function tituloAntigoDoGatilho(rotuloDoDiagnostico: string) {
+  return comMinuscula("Se for", rotuloDoDiagnostico);
 }
 
 // O que fica neste aparelho (localStorage): o último plano lido ou salvo e os desfechos que ainda não foram.
@@ -177,90 +187,80 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
 
 export const TEXTOS_VONTADE_PRUMO = {
   // Forma "agora".
-  agoraTitulo: "Agora, a vontade",
-  agoraLinha1:
-    "A vontade vem em ondas: sobe, chega no pico e costuma passar em menos de uma hora. Você não precisa decidir nada nos próximos 15 minutos.",
   motivo: "O seu motivo:",
   ligarPara: (nome: string) => `Ligar para ${nome}`,
   whatsappPara: (nome: string) => `Mandar WhatsApp para ${nome}`,
-  passouPergunta: "Passou?",
-  desfechos: { passou: "Passou", ainda_nao: "Ainda não", usei: "Acabei usando" } as Record<Desfecho, string>,
-  depoisPassou: "Você atravessou. Isso também entra no seu mapa.",
+  depoisPassou: "Que bom que passou. Essa vez entra no seu mapa.",
   depoisAindaNao:
     "Tudo bem. Faça mais um item da lista ou fale com alguém agora. Se estiver difícil demais, ligue 188 para conversar, a qualquer hora e de graça.",
   ligar188: "Ligar 188",
   ligar192: "Ligar 192",
-  verDeNovo: "Ver de novo",
+  verDeNovo: "Repetir os passos",
   editar: "Editar plano",
   // Forma "editar".
-  quandoRotulo: "Quando a vontade costuma vir",
-  quandoAjuda: "Vem preenchido do seu diagnóstico. Ajuste com as suas palavras.",
-  naHoraRotulo: "O que fazer nos primeiros 15 minutos",
-  naHoraAjuda: "Escolha até 5, ou escreva os seus.",
-  // [PENDÊNCIA DO FUNDADOR: confirmar] Rótulo do campo para escrever um item próprio: a fila não traz; sai da ajuda
-  // do campo ("ou escreva os seus").
-  naHoraEscrever: "Ou escreva o seu",
-  contatosRotulo: "Quem chamar (até 2)",
-  contatosAjuda: "Nome e telefone de quem pode te ouvir nessa hora. Fica só na sua conta.",
-  motivoRotulo: "O seu motivo",
-  motivoAjuda: "O que você quer proteger, com as suas palavras.",
-  fraseRotulo: "A frase para dizer a si",
-  fraseAjuda: "Vem preenchida do seu resultado.",
-  salvar: "Salvar plano",
-  salvo: "Plano salvo. Ele abre em um toque no topo do painel.",
+  quandoRotulo: "Quando a vontade costuma vir?",
+  quandoAjuda: "Já veio com o que você respondeu no início. Mude se quiser.",
+  contatosRotulo: "Quem você pode chamar? (até 2 pessoas)",
+  contatosAjuda: "Nome e telefone de quem pode te ouvir nessa hora. Fica guardado na sua conta e neste aparelho.",
+  motivoRotulo: "Por que você quer segurar a vontade?",
+  motivoAjuda: "Por exemplo: minha filha, meu emprego, dormir bem.",
+  fraseRotulo: "Uma frase para dizer a você",
+  fraseAjuda: "Já veio uma pronta. Troque pela sua, se quiser.",
   // Redesenho do painel, etapa 3 (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
   criseTitulo: "Estou com vontade agora",
-  criseApoio:
-    "A vontade forte costuma passar em menos de uma hora. Vamos atravessar juntos, um passo por vez.",
-  comecar: "Começar",
+  criseApoio: "A vontade forte costuma passar em menos de uma hora. Faça um passo de cada vez.",
+  comecar: "Ver primeiro passo",
   criseEmergencia: "Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.",
   proximoPasso: "Próximo passo",
-  irParaOFim: "Ir ao fim",
+  irParaOFim: "Terminar os passos",
   verMaisPassos: (quantos: number) => `Ver mais passos (${quantos})`,
   // [O que me faz bem] Os itens que a pessoa escreveu na lista, lembrados na crise e depois de escorregar.
-  gostaLembrete: (itens: string[]) => `Algo que você disse que te faz bem: ${itens.join(" e ")}.`,
+  gostaLembrete: (itens: string[]) => `Você contou que isto te faz bem: ${itens.join(" e ")}.`,
   // Espera de 15 minutos (módulo 3): só uma contagem na tela, sem aviso nem notificação.
   esperar: "Esperar 15 minutos",
   esperando: (restante: string) => `Faltam ${restante}. Você não precisa decidir nada agora.`,
   pararEspera: "Parar a contagem",
-  passaram15: "Passaram 15 minutos. Como está a vontade agora?",
-  comoFoi: "Como foi?",
-  comoFoiApoio: "Sem certo ou errado. Isso só ajuda o seu plano a ficar melhor.",
+  passaram15: "Passaram 15 minutos.",
+  comoFoi: "Como está a vontade agora?",
+  comoFoiApoio: "Não tem certo ou errado. A resposta entra no seu mapa.",
   comoFoiOpcoes: { passou: "A vontade passou", ainda_nao: "Ainda estou com vontade", usei: "Acabei usando" } as Record<Desfecho, string>,
   voltar: "Voltar",
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Edição do plano.
   planoTitulo: "Meu plano para a vontade",
-  planoApoio: "É isto que aparece nos primeiros 15 minutos da vontade. Escolha até 5, entre as sugestões ou os seus.",
-  passosDoPlano: "Passos, na ordem em que aparecem",
+  planoApoio: "Na hora da vontade, estes passos aparecem um por vez. Dá para ter até 5: os nossos ou os seus.",
+  passosDoPlano: "Seus passos, nesta ordem",
   sugestaoDaMargem: "Sugestão da Margem",
   escritoPorVoce: "Escrito por você",
   sugestoesTitulo: (escolhidos: number) => `Sugestões para você (${escolhidos} de ${MAXIMO_NA_HORA} escolhidos)`,
   adicionar: "Adicionar",
-  incluirPessoa: "Incluir pessoa",
+  incluirPessoa: "Adicionar pessoa",
   verMaisSugestoes: "Ver mais sugestões",
-  escreverOMeu: "Escrever passo",
-  planoCheio: `Você já escolheu ${MAXIMO_NA_HORA} passos. Para trocar um, toque nele e tire do plano. As sugestões voltam a aparecer.`,
-  verComoFica: "Ver prévia",
+  escreverOMeu: "Escrever meu passo",
+  planoCheio: `Você já tem ${MAXIMO_NA_HORA} passos. Para trocar, toque em um deles e tire do plano.`,
+  verComoFica: "Ver como fica",
   passoSalvo: "Passo salvo",
   planoSalvoCurto: "Salvo",
   passoTirado: "Passo tirado do plano",
-  passoPergunta: "O que ajuda você nesse passo?",
-  passoDica: "Frases curtas funcionam melhor na hora da vontade.",
-  salvarPasso: "Salvar este passo",
+  passoPergunta: "O que você vai fazer neste passo?",
+  passoDica: "Escreva curto. Por exemplo: tomar um banho.",
+  salvarPasso: "Salvar passo",
+  // O botão de salvar das outras partes do plano.
+  salvarCampo: { quando: "Salvar resposta", motivo: "Salvar motivo", contatos: "Salvar pessoas", frase: "Salvar frase" },
   cancelar: "Cancelar",
   tirarDoPlano: "Tirar passo",
   voltarAoPlano: "Voltar ao plano",
-  outrosCampos: "Outras partes do plano",
-  ainda_nao_escrito: "Ainda não escrito",
-  cadastrar: "Escrever agora",
+  outrosCampos: "O que mais entra no plano",
+  ainda_nao_escrito: "Ainda em branco",
+  cadastrar: "Preencher",
   // Passos que mostram o que a pessoa já cadastrou.
-  suaFrase: "A sua frase",
-  seuPlanoDoGatilho: "O seu plano para este gatilho",
-  sugestaoEditada: "Sugestão da Margem, que você já ajustou",
+  seuMotivo: "Lembre por que você quer segurar",
+  suaFrase: "Diga para você",
+  seuPlanoDoGatilho: "O que você planejou fazer",
+  sugestaoEditada: "Sugestão da Margem",
   cadastrarMotivo: "Escrever motivo",
   cadastrarContatos: "Escolher quem chamar",
   cadastrarFrase: "Escrever frase",
   cadastrarGatilho: "Montar plano",
-  quemChamar: "Quem você escolheu para chamar",
+  quemChamar: "Quem você pode chamar agora",
 };

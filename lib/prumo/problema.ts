@@ -1,8 +1,8 @@
-import { PASSOS_PROBLEMA, type PassoProblema } from "../familia/problema";
+import { PASSOS_PROBLEMA, TEXTOS_PROBLEMA, type PassoProblema } from "../familia/problema";
 
 // "Resolver um problema em 8 passos" e o registro de pensamento do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13,
-// itens 1 e 2). Os passos, os textos da tela e a limpeza do plano são os do Fôlego (lib/familia/problema.ts);
-// aqui ficam os exemplos de quem usa. Os textos da pessoa nunca vão para a IA nem para o Mixpanel.
+// itens 1 e 2). Os 8 passos e a limpeza do plano são os do Fôlego (lib/familia/problema.ts);
+// aqui ficam os textos e os exemplos de quem usa. Os textos da pessoa nunca vão para a IA nem para o Mixpanel.
 
 export const PROBLEMAS_EXEMPLO_PRUMO = [
   "Chegar em casa no fim do dia e ter vontade",
@@ -14,24 +14,61 @@ export const PROBLEMAS_EXEMPLO_PRUMO = [
 
 // [PENDÊNCIA DO FUNDADOR: confirmar] A fila não traz o exemplo de cada passo: o mesmo problema do início ao fim.
 const EXEMPLOS = [
-  ["Chegar em casa no fim do dia e ter vontade.", "Não é: nunca mais sentir vontade."],
+  ["Chegar em casa no fim do dia e ter vontade.", "Grande demais: nunca mais sentir vontade."],
   ["Tomar banho assim que chegar", "Jantar logo", "Voltar por outro caminho", "Ligar para alguém", "Ficar no sofá esperando a vontade"],
-  ["Riscar: ficar no sofá esperando a vontade."],
+  ["Risquei: ficar no sofá esperando a vontade."],
   ["Tomar banho e jantar assim que chegar."],
   ["Chegar tarde e não ter nada pronto para comer."],
   ["Comer algo simples e ligar para alguém."],
   ["Segunda, 18h: chego e vou direto para o banho."],
-  ["Terça de manhã: como foi a noite? O que ajustar?"],
+  // O passo 8 é a conferência: sem exemplo.
+  [],
 ];
 
-export const PASSOS_PROBLEMA_PRUMO: PassoProblema[] = PASSOS_PROBLEMA.map((passo, indice) => ({ ...passo, exemplo: EXEMPLOS[indice] }));
+// Título (a pergunta) e a linha de apoio de cada passo, no lugar dos do Fôlego.
+const TITULOS = [
+  ["O que depende de você?", "Reescreva o problema só com a parte que você pode mudar."],
+  ["O que dá para fazer?", "Escreva todas as ideias que vierem. Vale qualquer uma."],
+  ["O que não dá para fazer?", "Toque para riscar o que é impossível ou cansa demais."],
+  ["Qual você vai testar?", "Escolha uma para esta semana."],
+  ["O que pode atrapalhar?", "Opcional."],
+  ["O que você faz se atrapalhar?", "Opcional."],
+  ["Quando você começa?", "Escolha o dia e a hora."],
+  ["Confira o seu plano", "Se quiser mudar algo, volte."],
+];
 
-// Registro de pensamento (módulo 6): as duas perguntas da fila.
+export const PASSOS_PROBLEMA_PRUMO: PassoProblema[] = PASSOS_PROBLEMA.map(({ n }, indice) => ({
+  n,
+  titulo: TITULOS[indice][0],
+  pergunta: TITULOS[indice][1],
+  exemplo: EXEMPLOS[indice],
+}));
+
+export const TEXTOS_PROBLEMA_PRUMO = {
+  ...TEXTOS_PROBLEMA,
+  titulo0: "Qual problema você quer resolver?",
+  texto0: "Escolha um problema pequeno, que esteja acontecendo agora. Em uns 5 minutos, você sai com um plano.",
+  verExemplo: "Ver um exemplo",
+  // O nome do campo, nos passos que têm um.
+  campos: { 1: "A parte que depende de mim", 2: "Escreva uma ideia", 5: "O que pode atrapalhar", 6: "O que eu faço" },
+  planoTitulo: "Seu plano para este problema",
+  planoIdeia: "O que vou fazer",
+  planoB: "Se atrapalhar",
+  planoQuando: "Quando começo",
+  salvar: "Salvar meu plano",
+  confirmacaoVoltar: "Voltar à semana",
+};
+
+// Registro de pensamento (módulo 6). Os exemplos são os do texto do módulo.
 export const TEXTOS_PENSAMENTO_PRUMO = {
   titulo: "Responder a um pensamento",
-  pensamento: "Qual pensamento costuma aparecer antes do uso?",
-  resposta: "O que você responderia a esse pensamento?",
-  salvar: "Salvar",
+  explicacao: "Antes de usar, quase sempre passa uma frase pela cabeça. Escreva a sua e o que você diria de volta.",
+  pensamento: "Que frase costuma passar pela sua cabeça?",
+  pensamentoExemplo: "Por exemplo: uma vez só não faz diferença.",
+  resposta: "O que você diria de volta?",
+  respostaExemplo: "Por exemplo: na última vez, uma virou quantas?",
+  salvar: "Salvar resposta",
+  salva: "Resposta salva.",
 };
 
 export function sanitizarPensamento(entrada: unknown) {
