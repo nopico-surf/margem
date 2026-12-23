@@ -26,6 +26,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
     itens: [
       { rotulo: "Meu combinado", apoio: "O que você vai tentar nesta semana", href: HREFS_PAINEL_PRUMO.combinado, chave: "combinado" },
       { rotulo: "Minha meta", apoio: "Onde você quer chegar", href: HREFS_PAINEL_PRUMO.meta, chave: "meta" },
+      { rotulo: "Cuidado da semana", apoio: "Uma coisa pequena para fazer nesta semana", href: HREFS_PAINEL_PRUMO.cuidado },
       { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases" },
     ],
   },

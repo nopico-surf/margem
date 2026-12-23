@@ -48,6 +48,7 @@ export const TEXTOS_ESCALA_PRUMO = {
 
 export const TEXTOS_META_PRUMO = {
   ...TEXTOS_META,
+  titulo: "Seu cuidado desta semana",
   apoio: "Escolha uma coisa pequena, que dê para fazer até numa semana ruim.",
   porQueTitulo: "Ver como escolher",
   porQueTexto: ["Prefira algo que dê para responder com fiz ou não fiz. \"Caminhar 15 minutos\" dá. \"Me cuidar mais\" não tem fim, e sempre parece pouco."],
@@ -67,10 +68,9 @@ export const TEXTOS_META_PRUMO = {
   seAcontecerRotulo: "O que você faz se acontecer?",
   seAcontecerDica: "Opcional. Exemplo: faço só 5 minutos antes de dormir.",
   conferencia: ["No fim da semana, vou saber dizer se fiz", "Cabe na minha semana, até num dia puxado", "Depende só de mim"],
-  conferenciaAjuste: "Ficou algum sem marcar? Dá para deixar a meta menor ou mais clara.",
-  salva: "Meta salva. Se já fez hoje, toque no dia para marcar.",
-  // É para onde o item "Minha meta" de Ferramentas leva hoje (HREFS_PAINEL_PRUMO.meta).
-  ondeAchar: "Ela fica em Ferramentas, em Minha meta. Dá para mudar quando precisar.",
+  conferenciaAjuste: "Ficou algum sem marcar? Dá para deixar o cuidado menor ou mais claro.",
+  salva: "Cuidado salvo. Se já fez hoje, toque no dia para marcar.",
+  ondeAchar: "Ele fica em Ferramentas, em Cuidado da semana. Dá para mudar quando precisar.",
 };
 
 export const OPCOES_META_PRUMO: MetaPrumo[] = ["entender", "menos_risco", "diminuir", "parar"];

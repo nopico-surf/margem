@@ -341,9 +341,9 @@ export const TEXTOS_PAINEL_PRUMO = {
   combinadoTitulo: "Seu combinado desta semana",
   combinadoBotao: "Rever meu combinado",
   // Cartão da meta pequena, com os textos do cartão do Fôlego.
-  metaTitulo: "Sua meta",
-  metaDica: "Toque no dia para marcar que você cumpriu a meta.",
-  metaBotao: "Editar meta",
+  metaTitulo: "Cuidado da semana",
+  metaDica: "Toque no dia para marcar que você fez.",
+  metaBotao: "Editar cuidado",
   // Cartão 8.
   registroTitulo: "Como foi hoje?",
   // Cartão 9 (nome do cartão na fila).
@@ -406,7 +406,8 @@ export const HREFS_PAINEL_PRUMO = {
   diario: "/prumo/programa/diario",
   combinado: "/prumo/programa/combinado",
   sessao: "/prumo/programa/sessao",
-  meta: "/prumo/programa/escala?etapa=editar",
+  meta: "/prumo/programa/meta",
+  cuidado: "/prumo/programa/escala?etapa=editar",
   configuracoes: "/prumo/programa/configuracoes",
   ajudaAgora: "/prumo/ajuda-agora",
 };

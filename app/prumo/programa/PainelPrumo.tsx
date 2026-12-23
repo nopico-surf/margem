@@ -352,7 +352,7 @@ export function PainelPrumo({
                     {TEXTOS_META.feitoRetorno}
                   </p>
                 )}
-                <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.meta}>
+                <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.cuidado}>
                   {T.metaBotao}
                 </Button>
               </div>

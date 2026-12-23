@@ -352,7 +352,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               {TEXTOS_ESCALA.notaMaisBaixa(nomeDaArea(sugerida), notas[sugerida])}
             </h2>
             <Button tamanho="medium" larguraTotal onClick={() => escolherArea(sugerida)}>
-              Criar minha meta
+              Criar meu cuidado
             </Button>
           </div>
         )}
@@ -456,7 +456,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               ))}
             </Accordion>
             <p className="text-medium-regular familia-texto-suave">{TEXTOS_META.campoAcaoDica}</p>
-            <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos de meta para ${nomeDaArea(area)}`}>
+            <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos para ${nomeDaArea(area)}`}>
               {exemplos.map((exemplo) => (
                 <Button
                   key={exemplo}
@@ -562,7 +562,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
 
         {passo === 3 && (
           <>
-            <h1 className="header-large">Confira a sua meta</h1>
+            <h1 className="header-large">Confira o seu cuidado</h1>
             <div className="escala-resumo">
               <ItemPrumo rotulo={nomeDaArea(area)} titulo={texto} acao="Editar" onClick={() => irParaPasso(0)} />
               <ItemPrumo
@@ -599,7 +599,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
 
         {ultimo ? (
           <Button tamanho="medium" larguraTotal disabled={!podeSalvar} carregando={salvandoMeta} onClick={salvarMeta}>
-            Salvar minha meta
+            Salvar meu cuidado
           </Button>
         ) : (
           <Button tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={continuar}>
@@ -619,7 +619,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       </p>
       {metaSalva && (
         <div className="familia-cartao">
-          <span className="label-small-medium familia-texto-suave">Sua meta · {nomeDaArea(metaSalva.area)}</span>
+          <span className="label-small-medium familia-texto-suave">Seu cuidado · {nomeDaArea(metaSalva.area)}</span>
           <h2 className="header-small">{metaSalva.texto}</h2>
           <DiasDaMeta
             dias={metaSalva.dias}

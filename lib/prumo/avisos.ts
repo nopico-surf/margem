@@ -8,6 +8,7 @@ import estilo from "@/lib/familia/avisos-estilo.json";
 import { enviarEmailSimples } from "@/lib/familia/avisos";
 import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
 import { HREF_PAINEL_PRUMO, PRUMO_CONTATO_HUMANO_LIGADO } from "./config";
+import { liberacaoDaSemana } from "./painel";
 import {
   canaisDoPerfil,
   listaDoContato,
@@ -180,6 +181,25 @@ export async function avisarLeituraNova(perfil: PerfilDeAviso, numero: number) {
   return mandou;
 }
 
+// A mesma regra da tela (liberacaoDaSemana). Falha ao ler: não avisa.
+async function semanaAbriu(userId: string, numero: number, modulo1ConcluidoEm: string, agora: number) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const [progresso, feitos] = await Promise.all([
+    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", userId),
+    supabase.from("prumo_passos").select("modulo, passo").eq("user_id", userId),
+  ]);
+  if (progresso.error || feitos.error) {
+    console.error("[prumo] ler passos para aviso falhou:", (progresso.error ?? feitos.error)?.message);
+    return false;
+  }
+  const concluidos: Record<number, string | null> = { 1: modulo1ConcluidoEm };
+  for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
+  const passos: Record<number, number[]> = {};
+  for (const linha of feitos.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
+  return liberacaoDaSemana(numero, undefined, concluidos, passos, false, agora).abre;
+}
+
 // Percorre quem tem a leitura 1 concluída e avisa a leitura mais recente que chegou (de 2 a 8), só se chegou há
 // poucos dias e ainda não houve aviso.
 export async function avisarLeiturasDaSemana(agora = Date.now()) {
@@ -204,6 +224,8 @@ export async function avisarLeiturasDaSemana(agora = Date.now()) {
     if (!numero) continue;
     const chegou = dataDoModulo(numero, concluido)?.getTime() ?? 0;
     if (agora - chegou > JANELA_DO_MODULO_MS) continue;
+    // Só avisa a semana que abre de verdade: quem não terminou os passos da anterior não recebe nada.
+    if (!(await semanaAbriu(linha.user_id as string, numero, concluido, agora))) continue;
     const perfil = await buscarPerfilDeAviso(linha.user_id as string);
     if (!perfil) continue;
     resumo.perfis += 1;
