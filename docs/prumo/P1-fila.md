@@ -776,7 +776,7 @@ export const DESCRICAO_PRUMO =
 export const MODULOS_PRUMO = [
   { numero: 1, titulo: "O que o uso resolve, e o que ele cobra", descricao: "Olhar com honestidade para o que o uso te dá e o que tem custado, sem julgamento, e escolher a sua meta: entender, diminuir, dar um tempo ou parar." },
   { numero: 2, titulo: "Entender o seu padrão", descricao: "Descobrir quando, onde e com quem a vontade aparece, o que vem antes e o que vem depois, a partir do que você anotou no diário." },
-  { numero: 3, titulo: "Um tempo combinado com você", descricao: "Testar por alguns dias a sua meta, diminuir ou dar um tempo, com um combinado que cabe na sua vida e um jeito de saber se está funcionando." },
+  { numero: 3, titulo: "O que você vai tentar nesta semana?", descricao: "Testar por alguns dias a sua meta, diminuir ou dar um tempo, com um combinado que cabe na sua vida e um jeito de saber se está funcionando." },
   { numero: 4, titulo: "Quando a vontade aperta", descricao: "Entender que a vontade vem em ondas e passa, e montar o seu plano para atravessar esses minutos sem se cobrar." },
   { numero: 5, titulo: "Dizer não e pedir o que você precisa", descricao: "Recusar sem se explicar demais, falar do que você está vivendo com quem importa e ensaiar antes num treino de conversa." },
   { numero: 6, titulo: "Os pensamentos que puxam para o uso", descricao: "Reconhecer as ideias que abrem caminho para o uso, as pequenas decisões que levam até ele, e resolver um problema por vez." },

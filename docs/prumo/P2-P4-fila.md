@@ -365,7 +365,7 @@ Fontes: canabinoide sintético, abstinência com psicose em 9, convulsão em 5 e
 | 1 | O que o uso resolve, e o que ele cobra | Escala de 8 áreas, meta do programa, meta pequena, primeiro registro do diário e versão curta de "Se escorregar". Sem balança de prós e contras | P3-T07, P3-T06, P3-T11 |
 | 2 | Entender o seu padrão | Começa por "pense na última vez", mapa do uso, fecha com o plano para um gatilho | P3-T08 |
 | 3 | Quando a vontade aperta | Plano para a vontade forte, versão completa | P3-T10 |
-| 4 | Um tempo combinado com você | Combinado de dias sem usar ou de limite por vez | P3-T09 |
+| 4 | O que você vai tentar nesta semana? | Combinado de dias sem usar ou de limite por vez | P3-T09 |
 | 5 | Dizer não e pedir o que você precisa | Treino de recusa e frases | P3-T12 |
 | 6 | Os pensamentos que puxam para o uso | Registro de pensamento e 8 passos | P3-T13 |
 | 7 | Uma vida que valha mais do que o uso | O que te faz bem e rede de apoio | P3-T13 |
@@ -646,7 +646,7 @@ Pré-requisito: P3-T04.
 | 1 | O que o uso resolve, e o que ele cobra | Olhar com honestidade para o que o uso te dá e o que tem custado, sem julgamento, escolher a sua meta e já saber o que fazer se escorregar. |
 | 2 | Entender o seu padrão | Partir da última vez que você usou para descobrir o que vem antes, o que vem depois e montar um plano para um gatilho. |
 | 3 | Quando a vontade aperta | Entender que a vontade vem em ondas e passa, e montar o seu plano para atravessar esses minutos sem se cobrar. |
-| 4 | Um tempo combinado com você | Testar por alguns dias a sua meta, diminuir ou dar um tempo, com um combinado que cabe na sua vida e um jeito de saber se está funcionando. |
+| 4 | O que você vai tentar nesta semana? | Testar por alguns dias a sua meta, diminuir ou dar um tempo, com um combinado que cabe na sua vida e um jeito de saber se está funcionando. |
 | 5 a 7 | sem mudança | sem mudança |
 | 8 | Manter o que mudou, e se escorregar | Cuidar do que você conquistou, saber o que fazer se voltar a usar e quando e onde buscar mais ajuda. |
 
@@ -807,8 +807,9 @@ Pré-requisito: P3-T07 e P3-T10.
 
 | Peça | Texto |
 |---|---|
-| Título | Um tempo combinado com você |
-| Descrição | Escolha um combinado pequeno para esta semana. Pedir menos na semana seguinte não é voltar atrás. |
+| Título | O que você vai tentar nesta semana? |
+| Descrição | Pode ser um limite, como até 2 latas, ou alguns dias sem usar. Se ficar pesado, dá para escolher menos na semana que vem. |
+| Descrição, só `medico` | O primeiro passo aqui é conversar com um médico sobre como diminuir. |
 | Tipo `sem_usar` | Dias sem usar |
 | Apoio do `sem_usar` | Escolha em quais dias da semana você não vai usar. |
 | Tipo `limite` | Um limite por vez |
@@ -2110,7 +2111,7 @@ Na próxima vontade, abra o plano, espere 15 minutos e responda se passou. Marqu
 <<<<< ARQUIVO content/prumo/modulos/modulo-04.md
 ---
 numero: 4
-titulo: "Um tempo combinado com você"
+titulo: "O que você vai tentar nesta semana?"
 descricao: "Combinar um teste do seu tamanho, uma semana por vez: dias sem usar, um limite por vez ou, para apostas, um bloqueio. E saber o que fazer se o combinado quebrar."
 regua: "Os primeiros dias de um combinado costumam ser os mais barulhentos: a vontade aparece mais, e a cabeça negocia. Isso não quer dizer que o combinado está errado. Use o plano para a vontade e conte os dias que deram certo, não os que faltam."
 publicado: false

@@ -28,7 +28,7 @@ Evidência que entra na LP, conferida em 10/12/2026: no ensaio da OMS do Alcohol
 | 1 | O que o uso resolve, e o que ele cobra | Entrevista motivacional, escala de satisfação do CRA | Escala de 8 áreas da vida e meta pequena (a mesma do Fôlego); escolha da meta do programa; começo do diário de uso |
 | 2 | Entender o seu padrão | Análise funcional do CRA | Mapa do uso a partir do diário: gatilhos, o que vem antes, o que ganha na hora, o que cobra depois |
 | 3 | Quando a vontade aperta | TCC de Carroll (fissura) | Plano para a vontade forte, salvo e sempre à mão (versão completa do que o resultado entrega de graça) |
-| 4 | Um tempo combinado com você | Teste de um tempo do CRA, redução de danos | Combinado de dias sem usar ou de limite por vez, com check nos dias (a mesma mecânica dos dias da meta do Fôlego) |
+| 4 | O que você vai tentar nesta semana? | Teste de um tempo do CRA, redução de danos | Combinado de dias sem usar ou de limite por vez, com check nos dias (a mesma mecânica dos dias da meta do Fôlego) |
 | 5 | Dizer não e pedir o que você precisa | Treino de recusa e comunicação do CRA | Treino de conversa (o simulador do Fôlego, com cenários de oferta e de conversa com alguém próximo) e frases salvas |
 | 6 | Os pensamentos que puxam para o uso | TCC de Carroll, resolução de problemas do CRA | Registro de pensamento e os 8 passos para resolver um problema (a mesma ferramenta do Fôlego) |
 | 7 | Uma vida que valha mais do que o uso | Aconselhamento social e de lazer do CRA | Lista do que te faz bem e rede de apoio (a mesma ferramenta de rede do Fôlego) |

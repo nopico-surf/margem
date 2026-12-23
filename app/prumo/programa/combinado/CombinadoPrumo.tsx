@@ -21,7 +21,6 @@ import {
   HREF_UBS_COMBINADO,
   MAXIMO_LIMITE,
   TEXTOS_COMBINADO_PRUMO as T,
-  TIPOS_COMBINADO,
   tiposDepoisDoAviso,
   type EscolhaDoAviso,
   type MedicoCombinado,
@@ -38,8 +37,8 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 // limite, Conferir. Os tipos e o aviso de abstinência saem de opcoesDoCombinado (lib/prumo/combinado.ts), pela rota.
 // Aberta pelo módulo 4 e pelo "Rever meu combinado" do painel: vem preenchida com o combinado da semana ou, sem ele,
 // com o anterior. O "Cumpri" de cada dia é no painel. Nenhum evento: a lista fechada da P3-T01 não tem um para o combinado.
-// Nada aparece nem some por condição: o que ainda não vale fica desativado. O "Vou falar com um médico antes" deixou
-// de gravar na hora: grava junto com o resto, no "Salvar", depois da conferência.
+// Com o aviso de abstinência, uma pergunta por vez: os tipos só entram depois da resposta, e só os que ela libera.
+// O "Vou falar com um médico antes" deixou de gravar na hora: grava junto com o resto, no "Salvar", depois da conferência.
 //
 // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
 
@@ -48,8 +47,8 @@ const ROTA = "/api/prumo/programa/combinado";
 // TEXTOS NOVOS (do protótipo prototipo-perguntas.html, famílias (b)), a aprovar.
 const TN = {
   etapas: ["Tipo", "Dias e limite", "Conferir"],
-  etapa: (n: number) => `Etapa ${n} de 3`,
   avisoCurto: "Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.",
+  perguntaAviso: "Você já falou com um médico sobre isso?",
   entender: "Entender o porquê",
   continuar: "Continuar",
   diasTitulo: "Quando vale o combinado?",
@@ -147,8 +146,6 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   if (!lido) return <EsqueletoFamilia />;
 
   const avisoAntes = lido.opcoes.avisoAntes;
-  // Os tipos ficam todos na tela; os que o aviso ainda não libera ficam desativados.
-  const tipos = avisoAntes ? TIPOS_COMBINADO : lido.opcoes.tipos;
   const liberados = avisoAntes ? (escolha ? tiposDepoisDoAviso(escolha) : []) : lido.opcoes.tipos;
   const avisos = avisosDoCombinado(lido.familias, tipo);
   // Os links "médico" do texto habilitam o carrossel de psiquiatras, nas duas etapas (tipo e dias).
@@ -232,27 +229,21 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       {etapa === "tipo" && <VoltarPrumo href="/prumo/programa/ferramentas" rotulo="Voltar às ferramentas" />}
       <section className="familia-secao">
         {passos}
-        <p className="text-medium-regular familia-texto-suave">{TN.etapa(indice + 1)}</p>
-
         {etapa === "tipo" && (
           <>
             <h1 className="header-large">{T.titulo}</h1>
-            <p className="text-large">{T.descricao}</p>
+            <p className="text-large">{liberados.length === 1 && liberados[0] === "medico" && !avisoAntes ? T.descricaoSoMedico : T.descricao}</p>
 
             {avisoAntes && (
               <div className="familia-cartao familia-cartao-alerta">
                 <p className="text-large">{TN.avisoCurto}</p>
-                <Accordion titulo={TN.entender}>
-                  <p className="text-large">
-                    <TextoComLinks texto={avisoAbstinencia} aoAbrir={abrirProfissionais} />
-                  </p>
-                </Accordion>
-                <div className="familia-chips" role="group" aria-label={TN.avisoCurto}>
+                <p className="label-medium-medium">{TN.perguntaAviso}</p>
+                <div className="familia-acoes" role="group" aria-label={TN.perguntaAviso}>
                   {ESCOLHAS_DO_AVISO.map((opcao) => (
                     <Button
                       key={opcao}
-                      tamanho="small"
-                      redondo
+                      tamanho="medium"
+                      larguraTotal
                       variante={escolha === opcao ? "primary" : "secondary"}
                       aria-pressed={escolha === opcao}
                       onClick={() => escolherDoAviso(opcao)}
@@ -261,24 +252,30 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                     </Button>
                   ))}
                 </div>
+                <Accordion titulo={TN.entender}>
+                  <p className="text-large">
+                    <TextoComLinks texto={avisoAbstinencia} aoAbrir={abrirProfissionais} />
+                  </p>
+                </Accordion>
               </div>
             )}
 
-            <div className="familia-chips" role="group" aria-label={T.titulo}>
-              {tipos.map((opcao) => (
-                <Button
-                  key={opcao}
-                  tamanho="small"
-                  redondo
-                  variante={tipo === opcao ? "primary" : "secondary"}
-                  aria-pressed={tipo === opcao}
-                  disabled={!liberados.includes(opcao)}
-                  onClick={() => setTipo(opcao)}
-                >
-                  {T.tipos[opcao]}
-                </Button>
-              ))}
-            </div>
+            {liberados.length > 0 && (
+              <div className="familia-acoes" role="group" aria-label={T.titulo}>
+                {liberados.map((opcao) => (
+                  <Button
+                    key={opcao}
+                    tamanho="medium"
+                    larguraTotal
+                    variante={tipo === opcao ? "primary" : "secondary"}
+                    aria-pressed={tipo === opcao}
+                    onClick={() => setTipo(opcao)}
+                  >
+                    {T.tipos[opcao]}
+                  </Button>
+                ))}
+              </div>
+            )}
             {carrossel}
           </>
         )}

@@ -96,8 +96,10 @@ export function sanitizarCombinado(entrada: unknown, permitidos: TipoCombinado[]
 }
 
 export const TEXTOS_COMBINADO_PRUMO = {
-  titulo: "Um tempo combinado com você",
-  descricao: "Escolha um combinado pequeno para esta semana. Pedir menos na semana seguinte não é voltar atrás.",
+  titulo: "O que você vai tentar nesta semana?",
+  descricao: "Pode ser um limite, como até 2 latas, ou alguns dias sem usar. Se ficar pesado, dá para escolher menos na semana que vem.",
+  // Para quem só tem o `medico`: aqui não se fala em dias sem usar.
+  descricaoSoMedico: "O primeiro passo aqui é conversar com um médico sobre como diminuir.",
   tipos: {
     sem_usar: "Dias sem usar",
     limite: "Um limite por vez",

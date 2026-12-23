@@ -1,6 +1,6 @@
 ---
 numero: 4
-titulo: "Um tempo combinado com você"
+titulo: "O que você vai tentar nesta semana?"
 descricao: "Combinar um teste do seu tamanho, uma semana por vez: dias sem usar, um limite por vez ou, para apostas, um bloqueio. E saber o que fazer se o combinado quebrar."
 regua: "Os primeiros dias de um combinado costumam ser os mais barulhentos: a vontade aparece mais, e a cabeça negocia. Isso não quer dizer que o combinado está errado. Use o plano para a vontade e conte os dias que deram certo, não os que faltam."
 publicado: true
