@@ -67,7 +67,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               numero={semana.numero}
               feito={semana.estado === "concluida"}
               atual={semana.aparencia.estado === "atual"}
-              bloqueado={semana.aparencia.fechada}
+              bloqueado={semana.aparencia.fechada && semana.estado !== "concluida"}
               naoIniciado={!semana.aparencia.fechada && semana.estado !== "concluida" && semana.passosFeitos.length === 0}
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
               rotulo={rotuloDoEstado(semana)}

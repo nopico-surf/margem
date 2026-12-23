@@ -258,6 +258,12 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   background: var(--colors-status-warning-50);
 }
 
+/* Todo botão dentro do aviso amarelo é totalmente arredondado, com ou sem a prop `redondo`
+   (pedido do fundador em 23/12/2026). */
+.familia-cartao-alerta .btn {
+  border-radius: var(--radius-full);
+}
+
 .familia-acoes {
   display: flex;
   flex-direction: column;

@@ -157,7 +157,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 13h: Rabisco cocaína + álcool, `rabisco-02-a.mp4`, borda `#1fb87c` / `#ffffff` (último teste foi figurinha, em 21/12), motivo: 9.544 alcance, 42 salvamentos, 101 compartilhamentos (15/12). Legenda do post 1934676 no formato de 22/12.
 - 14h: MDMA (Dora), `mdma.mp4`, figurinha "Por que o MDMA dá carinho?" (último teste foi borda, em 21/12; a figurinha de 18/12 tinha outra pergunta), motivo: 3.117 alcance, 48 salvamentos, 153 compartilhamentos (3/12). Legenda do post 1934681 no formato de 22/12.
 - Variantes em `margem-reels/out/teste/2026-12-24/`.
-- Posts Flux: a preencher.
+- Posts Flux, AGENDADOS (23/12 às ~8h35), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1972181 (grupo 938612, mídia 4322092); 13h post 1972182 (grupo 938613, mídia 4322094); 14h post 1972183 (grupo 938614, mídia 4322097). Nenhum rascunho pendente.
 - Resultado (7 dias): a preencher em 31/12
 
 <!-- modelo
