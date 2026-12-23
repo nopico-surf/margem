@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoCheckCircle } from "@/components/icons/glifos";
 import { AudioDoModulo } from "@/components/familia/AudioDoModulo";
@@ -192,6 +192,9 @@ export function ModuloCliente({
   const [concluindo, setConcluindo] = useState(false);
   // Aba de "módulo concluído": abre só ao tocar em "Concluir", nunca ao reabrir um módulo já concluído.
   const [abaConcluido, setAbaConcluido] = useState(false);
+  // Conta de teste com o módulo já concluído ao abrir: a aba aparece uma vez, quando o fim do módulo entra na tela.
+  const [abrirAbaNoFim, setAbrirAbaNoFim] = useState(false);
+  const fimDoModulo = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<EstadoExercicio>({});
   const [anotacoes, setAnotacoes] = useState<AnotacaoContada[]>([]);
   // Frases reescritas (módulo 3) e itens deixados para depois (módulo 4).
@@ -229,6 +232,7 @@ export function ModuloCliente({
       const modulos = progresso?.ok ? ((await progresso.json()) as { modulos: Record<string, { concluido_em: string | null }> }).modulos : {};
       const concluidoM1 = modulos[1]?.concluido_em ?? null;
       setAcessoLiberado(liberado);
+      setAbrirAbaNoFim(lidoPerfil?.testador === true && Boolean(modulos[moduloBase.numero]?.concluido_em));
       setModulo1ConcluidoEm(concluidoM1);
       setConcluidoEm(modulos[moduloBase.numero]?.concluido_em ?? null);
 
@@ -329,6 +333,18 @@ export function ModuloCliente({
       void chamarApi("/api/familia/progresso", { method: "POST", body: JSON.stringify({ modulo: moduloBase.numero, acao: "iniciar" }) });
     })();
   }, [moduloBase.numero, router, emRevisao]);
+
+  useEffect(() => {
+    const alvo = fimDoModulo.current;
+    if (!abrirAbaNoFim || acesso !== "aberto" || !alvo) return;
+    const observador = new IntersectionObserver((entradas) => {
+      if (!entradas.some((entrada) => entrada.isIntersecting)) return;
+      setAbaConcluido(true);
+      setAbrirAbaNoFim(false);
+    });
+    observador.observe(alvo);
+    return () => observador.disconnect();
+  }, [abrirAbaNoFim, acesso]);
 
   if (!diagnostico || !acesso) {
     return (
@@ -520,7 +536,7 @@ export function ModuloCliente({
         />
       )}
 
-      <div className="familia-acoes">
+      <div className="familia-acoes" ref={fimDoModulo}>
         {concluidoEm ? (
           <span className="familia-status label-small-medium" data-estado="feito" role="status">
             <GlifoCheckCircle size={20} color="var(--colors-status-success-500)" />

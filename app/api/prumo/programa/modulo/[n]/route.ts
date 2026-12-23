@@ -59,13 +59,13 @@ async function conferir(request: Request, { params }: Contexto) {
     return { erro: Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 }) };
   }
   if (motivo === "sequencia") return { erro: Response.json({ error: "semana_anterior_pendente" }, { status: 403 }) };
-  return { modulo, user, supabase, perfil: perfil.data, concluidos };
+  return { modulo, user, supabase, perfil: perfil.data, concluidos, testador: acesso.testador };
 }
 
 export async function GET(request: Request, contexto: Contexto) {
   const conferido = await conferir(request, contexto);
   if ("erro" in conferido) return conferido.erro;
-  const { modulo, user, supabase, perfil, concluidos } = conferido;
+  const { modulo, user, supabase, perfil, concluidos, testador } = conferido;
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
 
   const temResumo = modulo.blocos.some((bloco) => bloco.tipo === "resumo");
@@ -92,6 +92,8 @@ export async function GET(request: Request, contexto: Contexto) {
       meta: metaDoPrograma(perfil.meta, respostas),
       alertas,
       concluidos,
+      // Só a conta de teste: a aba de semana concluída reabre ao chegar ao fim de uma semana já concluída.
+      testador,
       feitos: Object.fromEntries((exercicios.data ?? []).map((linha) => [linha.item, linha.feito_em])),
       combinado: combinado?.data
         ? { semanaInicio: String(combinado.data.semana_inicio), dias: combinado.data.dias ?? [], diasFeitos: combinado.data.dias_feitos ?? [] }

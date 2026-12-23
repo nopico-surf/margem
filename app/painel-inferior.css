@@ -101,7 +101,13 @@
   transition: opacity var(--duration-350) ease, visibility 0s var(--duration-350);
 }
 
+/* O invólucro cobre a largura toda no desktop: só o cartão recebe toque, o resto chega ao fundo e fecha a aba. */
+.painel-inferior[data-variante="concluido"] {
+  pointer-events: none;
+}
+
 .painel-inferior[data-variante="concluido"] .painel-inferior-cartao {
+  pointer-events: auto;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-24);

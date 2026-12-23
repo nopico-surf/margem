@@ -44,6 +44,7 @@ type Dados = {
   meta: string | null;
   alertas: string[];
   concluidos: Concluidos;
+  testador?: boolean;
   feitos: EstadoExercicio;
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
 };
@@ -237,6 +238,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const [concluindo, setConcluindo] = useState(false);
   // Aba de "semana concluída": abre só ao tocar em "Concluir semana", nunca ao reabrir uma semana já concluída.
   const [abaConcluida, setAbaConcluida] = useState(false);
+  // Conta de teste: a aba também abre, uma vez, ao chegar ao último passo de uma semana já concluída.
+  const abaDoTestadorMostrada = useRef(false);
   // Carrosséis abertos pelos links "médico" e "psicólogo" do texto, no formato "passo:especialidade".
   const [profissionaisAbertos, setProfissionaisAbertos] = useState<string[]>([]);
   // Último passo lido neste aparelho: vale quando o endereço não pede um passo.
@@ -302,6 +305,14 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   useEffect(() => {
     setMaisLonge((atual) => Math.max(atual, indice));
   }, [indice]);
+
+  // Conta de teste, semana já concluída ao abrir: a aba aparece uma vez ao chegar ao último passo.
+  useEffect(() => {
+    if (!dados?.testador || !dados.concluidos[numero] || daLista || !passos.length || indice !== passos.length - 1) return;
+    if (abaDoTestadorMostrada.current) return;
+    abaDoTestadorMostrada.current = true;
+    setAbaConcluida(true);
+  }, [dados, numero, daLista, passos.length, indice]);
 
   // Põe o passo de verdade no endereço (quando veio sem, com "exercicio" ou fora da faixa), para a seta do header
   // saber voltar um passo.
