@@ -61,7 +61,7 @@ export const TEXTOS_CHECKIN_PRUMO = {
   passouMal: "Nesta semana, você passou mal por causa do uso?",
   reverCombinado: "Rever meu combinado",
   escorregar: "Contar que usei",
-  vontadeBotao: "Abrir meu plano",
+  vontadeBotao: "Abrir plano para vontade",
   voltarAoPainel: "Voltar ao painel",
 };
 

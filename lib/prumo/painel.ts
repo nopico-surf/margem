@@ -323,7 +323,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão 2 (o texto vem do AVISO_ABSTINENCIA_ALCOOL_REMEDIOS do resultado).
   verPsiquiatra: "Ver psiquiatra parceiro",
   // Cartões 3 e 4.
-  vontade: "Abrir meu plano",
+  vontade: "Abrir plano para vontade",
   escorregar: "Contar que usei",
   // Cartão da primeira sessão paga (P4-T03).
   sessaoTitulo: "A sua primeira sessão já está paga.",

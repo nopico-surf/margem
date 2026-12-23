@@ -88,7 +88,7 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   // O botão do passo 2 tem o mesmo texto do link do "Estou passando mal".
   // Passo 3.
   tresCoisas: "Agora, três coisas: parar por aqui, sair do lugar onde está, se der, e falar com alguém.",
-  abrirPlano: "Abrir meu plano",
+  abrirPlano: "Abrir plano para vontade",
   // Aviso de tolerância do passo 3, nível 1.
   tolerancia:
     "Se você tinha ficado dias sem usar, o corpo perdeu a tolerância. A quantidade de antes pode ser demais: não use mais hoje, não fique sem ninguém por perto e ligue 192 se houver sonolência forte ou respiração lenta.",

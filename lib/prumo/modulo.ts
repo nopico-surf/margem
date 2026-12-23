@@ -67,7 +67,7 @@ export const ROTULO_ACAO_PRUMO: Record<string, string> = {
   ultima_vez: "Lembrar última vez",
   mapa: "Ver meu mapa",
   plano_gatilho: "Planejar gatilho",
-  plano_vontade: "Abrir meu plano",
+  plano_vontade: "Abrir plano para vontade",
   combinado: "Combinar um teste",
   frases: "Ver minhas frases",
   problema: "Resolver um problema",

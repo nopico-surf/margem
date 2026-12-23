@@ -182,6 +182,7 @@ Não são preferência de estilo. São critério de aceite.
 
 - **Zero travessão** (`—`) em qualquer texto de interface. Sinaliza texto gerado por IA.
 - **CTA sempre no infinitivo e sempre específico.** "Ver psicólogo parceiro", nunca "Ver profissional", nunca "Clique aqui", nunca "Saiba mais" solto.
+- **CTA com no máximo 3 palavras.** Se com 3 não der para entender, pode ir até 4.
 - **CTA nunca maior que o necessário.** Usar no máximo o tamanho `medium` do `Button`, sem aumentar altura, fonte ou padding por conta própria. Um botão primário por tela; os demais em `secondary`, `small` ou `transparent`. O destaque vem de cor e posição, nunca de tamanho. Se um botão pedir mais que `medium`, perguntar antes.
 - **Tela com mais de um botão: mesmo tamanho em todos.** Decidido em 22/12/2026. Todos em `medium`, `larguraTotal` quando empilhados; o que diferencia é só a variante. Primário é a ação principal da tela (um só), secundário é a alternativa, `transparent` é o que a pessoa pode pular (ex.: "Ver mais passos"). Se um passo tem uma ação que vem antes de avançar (ex.: "Escolher quem chamar"), ela é o primário e "Seguir" cai para secundário. Link de edição ou de configuração não entra numa tela de fluxo com vários botões.
 - **Botão que liga ou chama leva ícone.** Telefone (`GlifoPhone`) ou WhatsApp (`GlifoWhatsapp`), para se distinguir dos outros botões da tela. Nunca o mesmo ícone para os dois.

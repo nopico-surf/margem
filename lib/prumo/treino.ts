@@ -107,7 +107,7 @@ export const TEXTOS_TREINO_PRUMO = {
   limiteDiario: "Você chegou ao limite de treinos por hoje. Amanhã dá pra treinar de novo.",
   segurancaTitulo: "Sua segurança vem primeiro",
   segurancaTexto: "Se você ou alguém perto de você está em perigo agora, peça ajuda já. Nenhuma conversa vale mais do que a sua segurança.",
-  abrirPlano: "Abrir meu plano",
+  abrirPlano: "Abrir plano para vontade",
   retornoTitulo: "Como foi o seu treino",
   retornoAviso: "Este retorno foi escrito por uma IA e pode ter erros. Use o que fizer sentido pra você.",
   funcionou: "O que funcionou",
