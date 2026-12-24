@@ -211,7 +211,7 @@ export function ModuloCliente({
   // só aparece com a resposta. `acesso` "bloqueado": sem compra; "chega_em": comprou, mas a semana do
   // módulo ainda não chegou.
   const [acessoLiberado, setAcessoLiberado] = useState<boolean | null>(null);
-  const [modulo1ConcluidoEm, setModulo1ConcluidoEm] = useState<string | null>(null);
+  const [modulo1IniciadoEm, setModulo1IniciadoEm] = useState<string | null>(null);
   const [acesso, setAcesso] = useState<"aberto" | "bloqueado" | "chega_em" | null>(null);
 
   useEffect(() => {
@@ -229,11 +229,11 @@ export function ModuloCliente({
       const lido = (await resposta.json()) as Diagnostico;
       const lidoPerfil = perfil?.ok ? ((await perfil.json()) as { acessoLiberado: boolean; testador?: boolean }) : null;
       const liberado = lidoPerfil?.acessoLiberado ?? false;
-      const modulos = progresso?.ok ? ((await progresso.json()) as { modulos: Record<string, { concluido_em: string | null }> }).modulos : {};
-      const concluidoM1 = modulos[1]?.concluido_em ?? null;
+      const modulos = progresso?.ok ? ((await progresso.json()) as { modulos: Record<string, { iniciado_em: string; concluido_em: string | null }> }).modulos : {};
+      const inicioM1 = modulos[1]?.iniciado_em ?? null;
       setAcessoLiberado(liberado);
       setAbrirAbaNoFim(lidoPerfil?.testador === true && Boolean(modulos[moduloBase.numero]?.concluido_em));
-      setModulo1ConcluidoEm(concluidoM1);
+      setModulo1IniciadoEm(inicioM1);
       setConcluidoEm(modulos[moduloBase.numero]?.concluido_em ?? null);
 
       // Todos os módulos só com a compra (briefing 01b), e do 2 ao 8 depois da semana deles. No
@@ -244,7 +244,7 @@ export function ModuloCliente({
         ? "aberto"
         : !liberado
           ? "bloqueado"
-          : moduloChegou(moduloBase.numero, concluidoM1) && !emRevisao
+          : moduloChegou(moduloBase.numero, inicioM1) && !emRevisao
             ? "aberto"
             : "chega_em";
 
@@ -393,7 +393,7 @@ export function ModuloCliente({
   // Comprou, mas a semana do módulo ainda não chegou: a liberação semanal continua valendo.
   if (acesso === "chega_em") {
     // Em revisão, a data da semana pode já ter passado: sem data, pra não prometer o que não dá.
-    const chegaEm = emRevisao ? null : dataDoModulo(modulo.numero, modulo1ConcluidoEm);
+    const chegaEm = emRevisao ? null : dataDoModulo(modulo.numero, modulo1IniciadoEm);
     return (
       <article className="familia-secao familia-modulo">
         <header className="familia-titulo">
@@ -439,8 +439,8 @@ export function ModuloCliente({
     if (resposta?.ok) {
       const agora = new Date().toISOString();
       setConcluidoEm(agora);
-      // A semana do módulo 2 conta a partir daqui: sem isso a data do aviso sairia vazia.
-      if (modulo.numero === 1) setModulo1ConcluidoEm((atual) => atual ?? agora);
+      // Na primeira abertura do módulo 1 a leitura ainda não traz o começo: sem isso a data do aviso sairia vazia.
+      if (modulo.numero === 1) setModulo1IniciadoEm((atual) => atual ?? agora);
       setAbaConcluido(true);
       track("modulo_concluido", { modulo: modulo.numero });
     }
@@ -448,7 +448,7 @@ export function ModuloCliente({
 
   // Aviso da aba de concluído: quando chega o próximo módulo (ou o fim do programa, no 8).
   const proximo = modulo.numero + 1;
-  const chegadaDoProximo = modulo.numero < 8 ? dataDoModulo(proximo, modulo1ConcluidoEm) : null;
+  const chegadaDoProximo = modulo.numero < 8 ? dataDoModulo(proximo, modulo1IniciadoEm) : null;
   const avisoDoProximo =
     modulo.numero >= 8
       ? "Você chegou ao fim do programa."

@@ -67,21 +67,21 @@ export function validarCompra(entrada: unknown): Compra | null {
   return montarCompra("acompanhamento", valor as number, valorSessao);
 }
 
-// Liberação semanal (briefing 01: a compra não pula a semana). O módulo 2 chega 7 dias depois da
-// conclusão do módulo 1, e cada módulo seguinte, 7 dias depois do anterior. Sem o módulo 1 concluído,
-// ainda não há data.
+// Liberação semanal (briefing 01: a compra não pula a semana). O módulo 2 chega 7 dias depois do dia em
+// que a pessoa começou o módulo 1 (iniciado_em), e cada seguinte, 7 dias depois do anterior, tenha ela
+// terminado a semana ou não. Sem o módulo 1 começado, ainda não há data.
 const SEMANA_MS = 7 * 24 * 60 * 60 * 1000;
 
-export function dataDoModulo(numero: number, modulo1ConcluidoEm: string | null): Date | null {
+export function dataDoModulo(numero: number, modulo1IniciadoEm: string | null): Date | null {
   if (numero <= 1) return new Date(0);
-  if (!modulo1ConcluidoEm) return null;
-  const base = new Date(modulo1ConcluidoEm).getTime();
+  if (!modulo1IniciadoEm) return null;
+  const base = new Date(modulo1IniciadoEm).getTime();
   if (!Number.isFinite(base)) return null;
   return new Date(base + (numero - 1) * SEMANA_MS);
 }
 
-export function moduloChegou(numero: number, modulo1ConcluidoEm: string | null, agora = Date.now()) {
-  const data = dataDoModulo(numero, modulo1ConcluidoEm);
+export function moduloChegou(numero: number, modulo1IniciadoEm: string | null, agora = Date.now()) {
+  const data = dataDoModulo(numero, modulo1IniciadoEm);
   return data !== null && data.getTime() <= agora;
 }
 

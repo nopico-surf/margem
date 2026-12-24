@@ -461,7 +461,7 @@ export function LpPrumo() {
       <section className="familia-lp-secao">
         <div className="familia-lp-modulos-cabecalho">
           <h2 className="home-secao-titulo">{`As ${MODULOS_PRUMO.length} semanas`}</h2>
-          <p className="text-medium-regular">A próxima semana abre 7 dias depois, quando você termina os passos da atual.</p>
+          <p className="text-medium-regular">A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual.</p>
         </div>
         <div className="familia-lp-grade familia-lp-grade-4 familia-lp-grade-eixos">
           {MODULOS_PRUMO.map((modulo) => (

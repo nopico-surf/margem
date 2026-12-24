@@ -45,6 +45,7 @@ type Dados = {
   meta: string | null;
   alertas: string[];
   concluidos: Concluidos;
+  inicioSemana1: string | null;
   passos: number[];
   feitos: EstadoExercicio;
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
@@ -414,9 +415,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     }
   }
 
-  // O próximo módulo chega 7 dias depois do 1, e a semana dele já pode ter chegado quando este é concluído.
-  const conclusaoDoPrimeiro = numero === 1 ? concluidoEm : (dados.concluidos[1] ?? null);
-  const proxima = concluidoEm && numero < TOTAL_MODULOS_PRUMO ? dataDoModulo(numero + 1, conclusaoDoPrimeiro) : null;
+  // O próximo módulo chega 7 dias depois do começo do 1, e a semana dele já pode ter chegado quando este é
+  // concluído. Na primeira abertura do 1 a data ainda não veio na leitura.
+  const inicioDoPrimeiro = dados.inicioSemana1 ?? (numero === 1 ? concluidoEm : null);
+  const proxima = concluidoEm && numero < TOTAL_MODULOS_PRUMO ? dataDoModulo(numero + 1, inicioDoPrimeiro) : null;
   const depois =
     numero === TOTAL_MODULOS_PRUMO
       ? TEXTOS_PAINEL_PRUMO.terminou

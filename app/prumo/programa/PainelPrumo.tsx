@@ -63,6 +63,7 @@ type Dados = {
   meta: MetaPrumo | null;
   checkinPendente: boolean;
   concluidos: Concluidos;
+  inicioSemana1?: string | null;
   passos?: PassosFeitos;
   combinado: Combinado | null;
   metaSemana: Pick<Meta, "area" | "texto" | "dias" | "semana_inicio" | "dias_feitos"> | null;
@@ -176,8 +177,8 @@ export function PainelPrumo({
   const combinado = dados.combinado && dados.combinado.semanaInicio === segundaDaSemana(hoje) ? dados.combinado : null;
   // P3-T09, item 5: a partir da segunda semana, o "Rever meu combinado" abre com o anterior preenchido.
   const combinadoAnterior = !combinado && dados.combinado !== null && dados.combinado.semanaInicio < segundaDaSemana(hoje);
-  const ferramentas = ferramentasLiberadas(dados.concluidos, dados.testador, Date.now(), dados.passos ?? {});
-  const semanas = semanasDoPrograma(publicadosDosModulos(modulos), dados.concluidos, dados.passos ?? {}, dados.testador);
+  const ferramentas = ferramentasLiberadas(dados.concluidos, dados.inicioSemana1 ?? null, dados.testador, Date.now(), dados.passos ?? {});
+  const semanas = semanasDoPrograma(publicadosDosModulos(modulos), dados.concluidos, dados.passos ?? {}, dados.inicioSemana1 ?? null, dados.testador);
   // A semana de hoje; sem ela aberta (a seguinte ainda não chegou), a primeira não concluída, que mostra quando libera.
   const semanaAtual = semanas.find((semana) => semana.estado === "atual") ?? semanas.find((semana) => semana.estado !== "concluida") ?? null;
   const moduloAtual = semanaAtual ? modulos.find((item) => item.numero === semanaAtual.numero) : null;

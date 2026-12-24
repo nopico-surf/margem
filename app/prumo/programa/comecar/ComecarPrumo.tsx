@@ -32,7 +32,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // vão junto, cobertas pela caixa 1; sem ele, a pessoa faz o diagnóstico depois do aceite, e o fim dele volta para
 // o painel. A caixa 4 (contato humano breve, P3-T15) só aparece com PRUMO_CONTATO_HUMANO_LIGADO.
 const TITULO = "Antes de começar";
-const PARAGRAFO_1 = "São 8 semanas. Em cada uma, você lê um texto, faz um exercício, anota como foi o dia e conta como foi a semana. Leva de 15 a 20 minutos. A próxima semana abre 7 dias depois, quando você termina esses 4 passos.";
+const PARAGRAFO_1 = "São 8 semanas. Em cada uma, você lê um texto, faz um exercício, anota como foi o dia e conta como foi a semana. Leva de 15 a 20 minutos. A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual.";
 const PARAGRAFO_2 =
   'Se ficar uns dias sem entrar, dá para voltar de onde parou. Se a vontade apertar, toque em Vontade, na barra de baixo. Se você usar fora do combinado, abra "Se eu escorregar", em Ferramentas.';
 const NOTA_CAIXAS = "Só a primeira caixa é obrigatória.";

@@ -176,21 +176,21 @@ export function PainelCliente({
   const redeConcluidaEm = primeiroPasso(rede);
   const temConvite = Boolean(convite && convite.passo > 0);
   const hoje = dataLocal();
-  const modulo1ConcluidoEm = progresso[1]?.concluido_em ?? null;
+  const modulo1IniciadoEm = progresso[1]?.iniciado_em ?? null;
   // Fila N15, T02: o cartão discreto só sem o alerta.
   const mostrarHistoricoAutolesao = !alertaAutolesao && autolesaoHistorico;
 
   // Em modo de segurança, os módulos marcados como bloqueados ficam guardados.
   const guardado = (modulo: ModuloDoPainel) => safetyMode && modulo.bloqueadoEmModoSeguranca;
   // Desde o briefing 01b o módulo 1 também pede compra (moduloChegou(1) é sempre verdadeiro).
-  const chegou = (modulo: ModuloDoPainel) => !travar || (perfil.acessoLiberado && moduloChegou(modulo.numero, modulo1ConcluidoEm));
+  const chegou = (modulo: ModuloDoPainel) => !travar || (perfil.acessoLiberado && moduloChegou(modulo.numero, modulo1IniciadoEm));
   const aberto = (modulo: ModuloDoPainel) => modulo.liberado && chegou(modulo) && !guardado(modulo);
   // Sem compra, o cadeado leva à página de módulo bloqueado, com a oferta.
   const levaAOferta = (modulo: ModuloDoPainel) => !aberto(modulo) && !guardado(modulo) && !perfil.acessoLiberado;
   // Com compra, a data em que o módulo chega (só quando o conteúdo já pode sair).
   const chegaEm = (modulo: ModuloDoPainel) => {
     if (!perfil.acessoLiberado || aberto(modulo) || guardado(modulo) || !modulo.liberado) return null;
-    const data = dataDoModulo(modulo.numero, modulo1ConcluidoEm);
+    const data = dataDoModulo(modulo.numero, modulo1IniciadoEm);
     return data ? diaMes(data.toISOString()) : null;
   };
   // As ferramentas são parte paga do programa (briefings 01b e 01c): sem compra, só os módulos com cadeado.

@@ -36,7 +36,7 @@ async function conferir(request: Request, { params }: Contexto) {
       .select("consentimento_dados_em, respostas, meta, autolesao_alerta, abstinencia_alerta, passou_mal_alerta")
       .eq("user_id", user.id)
       .maybeSingle(),
-    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
+    supabase.from("prumo_progresso").select("modulo, iniciado_em, concluido_em").eq("user_id", user.id),
     supabase.from("prumo_passos").select("modulo, passo").eq("user_id", user.id),
   ]);
   if (perfil.error || progresso.error || passosDaConta.error) {
@@ -48,24 +48,26 @@ async function conferir(request: Request, { params }: Contexto) {
   const concluidos: Record<number, string | null> = {};
   for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
 
+  const inicio = (progresso.data?.find((linha) => Number(linha.modulo) === 1)?.iniciado_em as string | undefined) ?? null;
+
   const passos: PassosFeitos = {};
   for (const linha of passosDaConta.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
 
   // Mesma regra de liberação do painel (liberacaoDaSemana); a conta de teste abre todos.
-  const { motivo } = liberacaoDaSemana(modulo.numero, modulo.publicado, concluidos, passos, acesso.testador);
+  const { motivo } = liberacaoDaSemana(modulo.numero, modulo.publicado, concluidos, passos, inicio, acesso.testador);
   if (motivo === "nao_publicada") return { erro: Response.json({ error: "modulo_invalido" }, { status: 404 }) };
   if (motivo === "data") {
-    const chegaEm = dataDoModulo(modulo.numero, concluidos[1] ?? null)?.toISOString() ?? null;
+    const chegaEm = dataDoModulo(modulo.numero, inicio)?.toISOString() ?? null;
     return { erro: Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 }) };
   }
   if (motivo === "sequencia") return { erro: Response.json({ error: "semana_anterior_pendente" }, { status: 403 }) };
-  return { modulo, user, supabase, perfil: perfil.data, concluidos, passos: passos[modulo.numero] ?? [] };
+  return { modulo, user, supabase, perfil: perfil.data, concluidos, inicio, passos: passos[modulo.numero] ?? [] };
 }
 
 export async function GET(request: Request, contexto: Contexto) {
   const conferido = await conferir(request, contexto);
   if ("erro" in conferido) return conferido.erro;
-  const { modulo, user, supabase, perfil, concluidos, passos } = conferido;
+  const { modulo, user, supabase, perfil, concluidos, inicio, passos } = conferido;
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
 
   const temResumo = modulo.blocos.some((bloco) => bloco.tipo === "resumo");
@@ -92,6 +94,7 @@ export async function GET(request: Request, contexto: Contexto) {
       meta: metaDoPrograma(perfil.meta, respostas),
       alertas,
       concluidos,
+      inicioSemana1: inicio,
       // Passos feitos desta semana: com os 4, a aba de semana concluída abre ao concluir.
       passos,
       feitos: Object.fromEntries((exercicios.data ?? []).map((linha) => [linha.item, linha.feito_em])),

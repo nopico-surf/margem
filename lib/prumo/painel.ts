@@ -80,8 +80,8 @@ export function metaDoPrograma(meta: unknown, respostas: Respostas | null | unde
 }
 
 // Cartão 6. Com o módulo disponível e não concluído, ele; com o próximo ainda não chegado, a data; depois do 8
-// concluído, o fim. A liberação semanal é a do Fôlego (lib/familia/oferta.ts): o 2 chega 7 dias depois da
-// conclusão do 1, e cada seguinte 7 dias depois do anterior. A conta de teste abre todos.
+// concluído, o fim. A liberação semanal é a do Fôlego (lib/familia/oferta.ts): o 2 chega 7 dias depois do
+// começo do 1 (inicio), e cada seguinte 7 dias depois do anterior. A conta de teste abre todos.
 export type ModuloDaSemana =
   | { tipo: "ler"; numero: number }
   | { tipo: "chega"; numero: number; data: string }
@@ -90,17 +90,17 @@ export type ModuloDaSemana =
 // Progresso por número do módulo: a data da conclusão, ou null.
 export type Concluidos = Record<number, string | null | undefined>;
 
-function chegou(numero: number, concluidos: Concluidos, testador: boolean, agora: number) {
-  return testador || moduloChegou(numero, concluidos[1] ?? null, agora);
+function chegou(numero: number, inicio: string | null, testador: boolean, agora: number) {
+  return testador || moduloChegou(numero, inicio, agora);
 }
 
-export function moduloDaSemana(concluidos: Concluidos, testador: boolean, agora = Date.now()): ModuloDaSemana {
+export function moduloDaSemana(concluidos: Concluidos, inicio: string | null, testador: boolean, agora = Date.now()): ModuloDaSemana {
   if (concluidos[TOTAL_MODULOS_PRUMO]) return { tipo: "terminou" };
   for (let numero = 1; numero <= TOTAL_MODULOS_PRUMO; numero++) {
     if (concluidos[numero]) continue;
-    if (chegou(numero, concluidos, testador, agora)) return { tipo: "ler", numero };
-    const data = dataDoModulo(numero, concluidos[1] ?? null);
-    // Sem o módulo 1 concluído não há data, e o 1 sempre chega: este caso não acontece.
+    if (chegou(numero, inicio, testador, agora)) return { tipo: "ler", numero };
+    const data = dataDoModulo(numero, inicio);
+    // Sem o módulo 1 começado não há data, e o 1 sempre chega: este caso não acontece.
     return data ? { tipo: "chega", numero, data: data.toISOString() } : { tipo: "ler", numero: 1 };
   }
   return { tipo: "terminou" };
@@ -123,9 +123,9 @@ export type SemanaDoPrograma = {
   // Dá para abrir: o módulo chegou, está publicado (ou a conta é de teste) e a semana anterior está com os 4
   // passos feitos (regra única: liberacaoDaSemana, a mesma do servidor).
   abre: boolean;
-  // Quando a semana libera (só para a futura, e só depois de o módulo 1 estar concluído).
+  // Quando a semana libera (só para a futura, e só depois de o módulo 1 ter sido começado).
   data: string | null;
-  // Semana que precisa terminar antes desta (sequência, ou módulo 1 ainda não concluído); senão null.
+  // Semana que precisa terminar antes desta (sequência); senão null.
   liberaDepoisDe: number | null;
   // Passos feitos (1 a 4). O passo 1 vale também quando o módulo foi concluído.
   passosFeitos: number[];
@@ -171,13 +171,14 @@ export function liberacaoDaSemana(
   publicado: boolean | undefined,
   concluidos: Concluidos,
   passos: PassosFeitos,
+  inicio: string | null,
   testador: boolean,
   agora = Date.now(),
 ): { abre: boolean; motivo: MotivoDaSemanaFechada | null } {
   if (testador) return { abre: true, motivo: null };
   // A sequência vem primeiro: quem ainda não terminou a semana anterior espera por ela, com ou sem data.
   if (numero > 1 && !semanaCompleta(passosFeitosDaSemana(numero - 1, concluidos, passos))) return { abre: false, motivo: "sequencia" };
-  if (!chegou(numero, concluidos, false, agora)) return { abre: false, motivo: "data" };
+  if (!chegou(numero, inicio, false, agora)) return { abre: false, motivo: "data" };
   if (publicado === false) return { abre: false, motivo: "nao_publicada" };
   return { abre: true, motivo: null };
 }
@@ -186,6 +187,7 @@ export function semanasDoPrograma(
   publicados: Record<number, boolean>,
   concluidos: Concluidos,
   passos: PassosFeitos,
+  inicio: string | null,
   testador: boolean,
   agora = Date.now(),
 ): SemanaDoPrograma[] {
@@ -197,14 +199,14 @@ export function semanasDoPrograma(
   }
   for (let numero = 1; numero <= TOTAL_MODULOS_PRUMO; numero++) {
     const feitos = passosFeitosDaSemana(numero, concluidos, passos);
-    const chegouAgora = chegou(numero, concluidos, testador, agora);
-    const { abre, motivo } = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, testador, agora);
+    const chegouAgora = chegou(numero, inicio, testador, agora);
+    const { abre, motivo } = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, inicio, testador, agora);
     const estado: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouAgora ? "futura" : vez === numero ? "atual" : "disponivel";
-    const data = estado === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
-    const comoCliente = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, false, agora);
-    const chegouComoCliente = chegou(numero, concluidos, false, agora);
+    const data = estado === "futura" ? dataDoModulo(numero, inicio) : null;
+    const comoCliente = liberacaoDaSemana(numero, publicados[numero] === true, concluidos, passos, inicio, false, agora);
+    const chegouComoCliente = chegou(numero, inicio, false, agora);
     const estadoComoCliente: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouComoCliente ? "futura" : vez === numero ? "atual" : "disponivel";
-    const dataComoCliente = estadoComoCliente === "futura" ? dataDoModulo(numero, concluidos[1] ?? null) : null;
+    const dataComoCliente = estadoComoCliente === "futura" ? dataDoModulo(numero, inicio) : null;
     semanas.push({
       numero,
       estado,
@@ -292,9 +294,9 @@ export const FERRAMENTAS_PRUMO = [
 ] as const;
 
 // Com `passos`, vale também a sequência (a semana anterior com os 4 passos feitos), como no servidor.
-export function ferramentasLiberadas(concluidos: Concluidos, testador: boolean, agora = Date.now(), passos?: PassosFeitos) {
+export function ferramentasLiberadas(concluidos: Concluidos, inicio: string | null, testador: boolean, agora = Date.now(), passos?: PassosFeitos) {
   return FERRAMENTAS_PRUMO.filter((ferramenta) =>
-    passos ? liberacaoDaSemana(ferramenta.modulo, undefined, concluidos, passos, testador, agora).abre : chegou(ferramenta.modulo, concluidos, testador, agora),
+    passos ? liberacaoDaSemana(ferramenta.modulo, undefined, concluidos, passos, inicio, testador, agora).abre : chegou(ferramenta.modulo, inicio, testador, agora),
   );
 }
 
@@ -363,7 +365,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   esteSemana: "Esta semana",
   passosTitulo: "Os 4 passos desta semana",
   programaTitulo: "Programa",
-  programaIntro: "A próxima semana abre 7 dias depois, quando você termina os 4 passos da atual. As que já abriram, dá para rever.",
+  programaIntro: "A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. As que já abriram, dá para rever.",
   hojeTitulo: "Hoje",
   apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",

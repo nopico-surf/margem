@@ -15,8 +15,8 @@ export async function acessoAoModulo(supabase: SupabaseClient, user: User, modul
   // Conta sem login nunca é testadora: o e-mail dela foi só digitado.
   if (!user.is_anonymous && ehTestador(user.email ?? perfil?.email)) return { ok: true, testador: true, safetyMode };
   if (!perfil?.acesso_liberado_em) return { ok: false, erro: "sem_acesso" };
-  const { data: progresso } = await supabase.from("familia_progresso").select("concluido_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle();
-  if (!moduloChegou(modulo.numero, (progresso?.concluido_em as string | null) ?? null)) return { ok: false, erro: "modulo_nao_chegou" };
+  const { data: progresso } = await supabase.from("familia_progresso").select("iniciado_em").eq("user_id", user.id).eq("modulo", 1).maybeSingle();
+  if (!moduloChegou(modulo.numero, (progresso?.iniciado_em as string | null) ?? null)) return { ok: false, erro: "modulo_nao_chegou" };
   if (safetyMode && modulo.bloqueadoEmModoSeguranca) return { ok: false, erro: "modulo_bloqueado" };
   return { ok: true, testador: false, safetyMode };
 }

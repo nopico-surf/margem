@@ -182,7 +182,7 @@ export async function avisarLeituraNova(perfil: PerfilDeAviso, numero: number) {
 }
 
 // A mesma regra da tela (liberacaoDaSemana). Falha ao ler: não avisa.
-async function semanaAbriu(userId: string, numero: number, modulo1ConcluidoEm: string, agora: number) {
+async function semanaAbriu(userId: string, numero: number, modulo1IniciadoEm: string, agora: number) {
   const supabase = getServerClient();
   if (!supabase) return false;
   const [progresso, feitos] = await Promise.all([
@@ -193,39 +193,39 @@ async function semanaAbriu(userId: string, numero: number, modulo1ConcluidoEm: s
     console.error("[prumo] ler passos para aviso falhou:", (progresso.error ?? feitos.error)?.message);
     return false;
   }
-  const concluidos: Record<number, string | null> = { 1: modulo1ConcluidoEm };
+  const concluidos: Record<number, string | null> = {};
   for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
   const passos: Record<number, number[]> = {};
   for (const linha of feitos.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
-  return liberacaoDaSemana(numero, undefined, concluidos, passos, false, agora).abre;
+  return liberacaoDaSemana(numero, undefined, concluidos, passos, modulo1IniciadoEm, false, agora).abre;
 }
 
-// Percorre quem tem a leitura 1 concluída e avisa a leitura mais recente que chegou (de 2 a 8), só se chegou há
+// Percorre quem começou a leitura 1 e avisa a leitura mais recente que chegou (de 2 a 8), só se chegou há
 // poucos dias e ainda não houve aviso.
 export async function avisarLeiturasDaSemana(agora = Date.now()) {
   const resumo = { perfis: 0, avisados: 0 };
   if (!emailAtivo() && !whatsappAtivo()) return resumo;
   const supabase = getServerClient();
   if (!supabase) return resumo;
-  const { data: progresso, error } = await supabase.from("prumo_progresso").select("user_id, concluido_em").eq("modulo", 1).not("concluido_em", "is", null);
+  const { data: progresso, error } = await supabase.from("prumo_progresso").select("user_id, iniciado_em").eq("modulo", 1);
   if (error) {
     console.error("[prumo] ler progresso para aviso falhou:", error.message);
     return resumo;
   }
   for (const linha of progresso ?? []) {
-    const concluido = linha.concluido_em as string;
+    const inicio = linha.iniciado_em as string;
     let numero = 0;
     for (let n = 8; n >= 2; n -= 1) {
-      if (moduloChegou(n, concluido, agora)) {
+      if (moduloChegou(n, inicio, agora)) {
         numero = n;
         break;
       }
     }
     if (!numero) continue;
-    const chegou = dataDoModulo(numero, concluido)?.getTime() ?? 0;
+    const chegou = dataDoModulo(numero, inicio)?.getTime() ?? 0;
     if (agora - chegou > JANELA_DO_MODULO_MS) continue;
     // Só avisa a semana que abre de verdade: quem não terminou os passos da anterior não recebe nada.
-    if (!(await semanaAbriu(linha.user_id as string, numero, concluido, agora))) continue;
+    if (!(await semanaAbriu(linha.user_id as string, numero, inicio, agora))) continue;
     const perfil = await buscarPerfilDeAviso(linha.user_id as string);
     if (!perfil) continue;
     resumo.perfis += 1;

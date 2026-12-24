@@ -48,7 +48,7 @@ export async function conferirFerramentaDoModulo(request: Request, numero: numbe
   }
   if (!perfil.data?.consentimento_dados_em) return { erro: Response.json({ error: "sem_perfil" }, { status: 403 }) };
   // A ferramenta do módulo abre com a semana dele liberada (data e sequência; a publicação não entra aqui).
-  const liberacao = liberacaoDaSemana(numero, undefined, situacao.concluidos, situacao.passos, acesso.testador);
+  const liberacao = liberacaoDaSemana(numero, undefined, situacao.concluidos, situacao.passos, situacao.inicio, acesso.testador);
   if (!liberacao.abre) {
     return { erro: Response.json({ error: liberacao.motivo === "sequencia" ? "semana_anterior_pendente" : "modulo_nao_chegou" }, { status: 403 }) };
   }
@@ -58,7 +58,7 @@ export async function conferirFerramentaDoModulo(request: Request, numero: numbe
 // Progresso e passos da conta, no formato das regras de lib/prumo/painel.ts. `null` quando a leitura falha.
 export async function situacaoDasSemanas(supabase: Supabase, userId: string) {
   const [progresso, passosDaConta] = await Promise.all([
-    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", userId),
+    supabase.from("prumo_progresso").select("modulo, iniciado_em, concluido_em").eq("user_id", userId),
     supabase.from("prumo_passos").select("modulo, passo").eq("user_id", userId),
   ]);
   if (progresso.error || passosDaConta.error) {
@@ -69,7 +69,8 @@ export async function situacaoDasSemanas(supabase: Supabase, userId: string) {
   for (const linha of progresso.data ?? []) concluidos[Number(linha.modulo)] = (linha.concluido_em as string | null) ?? null;
   const passos: PassosFeitos = {};
   for (const linha of passosDaConta.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
-  return { concluidos, passos };
+  const inicio = (progresso.data?.find((linha) => Number(linha.modulo) === 1)?.iniciado_em as string | undefined) ?? null;
+  return { concluidos, passos, inicio };
 }
 
 // A semana que a tela manda (?semana=N ou corpo): ausente vale null (aberto fora de um passo), inválida vale "invalida".
@@ -96,12 +97,12 @@ export async function conferirSemanaDoPasso(supabase: Supabase, userId: string, 
   if (testador) return null;
   const situacao = await situacaoDasSemanas(supabase, userId);
   if (!situacao) return Response.json({ error: "falha_ao_ler" }, { status: 500 });
-  const { concluidos, passos } = situacao;
+  const { concluidos, passos, inicio } = situacao;
   const publicado = (await lerModulo(semana))?.publicado === true;
-  const liberacao = liberacaoDaSemana(semana, publicado, concluidos, passos, false);
+  const liberacao = liberacaoDaSemana(semana, publicado, concluidos, passos, inicio, false);
   if (liberacao.motivo === "nao_publicada") return Response.json({ error: "modulo_invalido" }, { status: 404 });
   if (liberacao.motivo === "data") {
-    const chegaEm = dataDoModulo(semana, concluidos[1] ?? null)?.toISOString() ?? null;
+    const chegaEm = dataDoModulo(semana, inicio)?.toISOString() ?? null;
     return Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 });
   }
   if (liberacao.motivo === "sequencia") return Response.json({ error: "semana_anterior_pendente" }, { status: 403 });

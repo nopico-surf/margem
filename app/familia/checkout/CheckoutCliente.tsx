@@ -186,7 +186,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
     return () => cancelAnimationFrame(quadro);
   }, [etapa]);
 
-  // Na confirmação, a data do módulo 2 (7 dias depois da conclusão do módulo 1) e o último dia pra pedir
+  // Na confirmação, a data do módulo 2 (7 dias depois do começo do módulo 1) e o último dia pra pedir
   // o dinheiro de volta (briefing 01b), contado de quando o Pix caiu. Se o perfil ainda não trouxer a
   // compra, conta de agora: o acesso acabou de ser liberado.
   useEffect(() => {
@@ -199,8 +199,8 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
         if (comprada?.pagoEm) setDevolucaoAte(fimDoPrazo(comprada.pagoEm));
       }
       if (!resposta?.ok) return;
-      const { modulos } = (await resposta.json()) as { modulos: Record<string, { concluido_em: string | null }> };
-      setModulo2Em(dataDoModulo(2, modulos[1]?.concluido_em ?? null));
+      const { modulos } = (await resposta.json()) as { modulos: Record<string, { iniciado_em: string }> };
+      setModulo2Em(dataDoModulo(2, modulos[1]?.iniciado_em ?? null));
     })();
   }, [etapa]);
 

@@ -47,7 +47,7 @@ export async function GET(request: Request) {
 
   const diasDoDiario = diasRegistraveis(hojeEmBrasilia());
   const [progresso, passosDaConta, ultimoCheckin, combinado, diario, metaSemana, sessaoPendente] = await Promise.all([
-    supabase.from("prumo_progresso").select("modulo, concluido_em").eq("user_id", user.id),
+    supabase.from("prumo_progresso").select("modulo, iniciado_em, concluido_em").eq("user_id", user.id),
     supabase.from("prumo_passos").select("modulo, passo").eq("user_id", user.id),
     supabase.from("prumo_checkins").select("criado_em").eq("user_id", user.id).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio, tipo, dias, limite, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle(),
@@ -88,6 +88,9 @@ export async function GET(request: Request) {
     if (Number.isInteger(modulo) && modulo >= 1 && modulo <= TOTAL_MODULOS_PRUMO) concluidos[modulo] = (linha.concluido_em as string | null) ?? null;
   }
 
+  // Os 7 dias de cada semana contam do dia em que a semana 1 foi começada.
+  const inicioSemana1 = (progresso.data?.find((linha) => Number(linha.modulo) === 1)?.iniciado_em as string | undefined) ?? null;
+
   // Passos feitos de cada semana (redesenho do painel). Falha na leitura vira lista vazia, já registrada acima.
   const passos: Record<number, number[]> = {};
   for (const linha of passosDaConta.data ?? []) {
@@ -114,6 +117,7 @@ export async function GET(request: Request) {
   return Response.json(
     {
       testador: acesso.testador,
+      inicioSemana1,
       autolesaoAlerta: perfil.autolesao_alerta === true,
       abstinenciaAlerta: perfil.abstinencia_alerta === true,
       // P4-T03: comprou o acompanhamento e ainda não escolheu o psicólogo da primeira sessão.

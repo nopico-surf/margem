@@ -57,7 +57,7 @@ type Dados = {
   convite: Convite | null;
   devolver: (Devolver & { id: string }) | null;
   problema: (Problema & { id: string }) | null;
-  progressoM1: string | null;
+  inicioM1: string | null;
   anotouDiario: boolean;
   temPlanoSeguranca: boolean;
 };
@@ -97,7 +97,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
         lerJson<{ convite: Convite | null }>("/api/familia/convite", { convite: null }),
         lerJson<{ devolver: (Devolver & { id: string }) | null }>("/api/familia/devolver", { devolver: null }),
         lerJson<{ problema: (Problema & { id: string }) | null }>("/api/familia/problema", { problema: null }),
-        lerJson<{ modulos: Record<string, { concluido_em: string | null }> }>("/api/familia/progresso", { modulos: {} }),
+        lerJson<{ modulos: Record<string, { iniciado_em: string }> }>("/api/familia/progresso", { modulos: {} }),
         lerJson<{ anotacoes: Array<{ quando: string }> }>("/api/familia/diario", { anotacoes: [] }),
         // Só para o botão do cartão de segurança da devolutiva: "Ver meu plano" ou "Fazer meu plano".
         lerJson<{ plano: unknown | null }>("/api/familia/plano-seguranca", { plano: null }),
@@ -110,7 +110,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
         convite: convite.convite,
         devolver: devolver.devolver,
         problema: problema.problema,
-        progressoM1: progresso.modulos[1]?.concluido_em ?? null,
+        inicioM1: progresso.modulos[1]?.iniciado_em ?? null,
         anotouDiario: diario.anotacoes.some((anotacao) => String(anotacao.quando).slice(0, 10) >= inicioDaSemana),
         temPlanoSeguranca: Boolean(planoSeguranca.plano),
       });
@@ -475,9 +475,9 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
   const ligouSafety = casaLigaSafety(casa);
   const pessoaFalouEmSeMachucar = casa.casa_pessoa_autolesao === "sim";
   const faixa = faixaDoPhq(phq.every((valor) => valor !== null) ? (phq as number[]) : null);
-  const concluidoM1 = dados.progressoM1;
-  const proximo = modulos.find((modulo) => modulo.numero > 1 && !moduloChegou(modulo.numero, concluidoM1)) ?? null;
-  const modulo7Chegou = moduloChegou(7, concluidoM1);
+  const inicioM1 = dados.inicioM1;
+  const proximo = modulos.find((modulo) => modulo.numero > 1 && !moduloChegou(modulo.numero, inicioM1)) ?? null;
+  const modulo7Chegou = moduloChegou(7, inicioM1);
   const frases = devolutiva({
     feitos: dados.meta ? feitos : null,
     planejados: dados.meta ? planejados : null,

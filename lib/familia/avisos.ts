@@ -220,29 +220,29 @@ export async function avisarModuloNovo(perfil: PerfilDeAviso, numero: number) {
   return mandou;
 }
 
-// Percorre quem tem acesso e o módulo 1 concluído e avisa o módulo mais recente que chegou (de 2 a 8),
+// Percorre quem tem acesso e começou o módulo 1 e avisa o módulo mais recente que chegou (de 2 a 8),
 // só se chegou há poucos dias e ainda não houve aviso.
 export async function avisarModulosDaSemana(agora = Date.now()) {
   const resumo = { perfis: 0, avisados: 0 };
   if (!emailAtivo() && !whatsappAtivo()) return resumo;
   const supabase = getServerClient();
   if (!supabase) return resumo;
-  const { data: progresso, error } = await supabase.from("familia_progresso").select("user_id, concluido_em").eq("modulo", 1).not("concluido_em", "is", null);
+  const { data: progresso, error } = await supabase.from("familia_progresso").select("user_id, iniciado_em").eq("modulo", 1);
   if (error) {
     console.error("[familia] ler progresso para aviso falhou:", error.message);
     return resumo;
   }
   for (const linha of progresso ?? []) {
-    const concluido = linha.concluido_em as string;
+    const inicio = linha.iniciado_em as string;
     let numero = 0;
     for (let n = 8; n >= 2; n -= 1) {
-      if (moduloChegou(n, concluido, agora)) {
+      if (moduloChegou(n, inicio, agora)) {
         numero = n;
         break;
       }
     }
     if (!numero) continue;
-    const chegou = dataDoModulo(numero, concluido)?.getTime() ?? 0;
+    const chegou = dataDoModulo(numero, inicio)?.getTime() ?? 0;
     if (agora - chegou > JANELA_DO_MODULO_MS) continue;
     const perfil = await buscarPerfilDeAviso(linha.user_id as string);
     if (!perfil?.acesso_liberado_em) continue;
