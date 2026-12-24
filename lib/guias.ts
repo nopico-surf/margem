@@ -486,9 +486,9 @@ export const GUIAS: Guia[] = [
     slug: "como-saber-se-o-psicologo-e-registrado",
     publicadoEm: "2026-10-31",
     atualizadoEm: "2026-11-07",
-    title: "Psicólogo tem CRM? Veja como consultar CRP e CRM | Margem",
+    title: "Psicólogo tem CRM? Como conferir o registro pelo nome | Margem",
     descricao:
-      "Não: psicólogo tem CRP, e CRM é de médico, como o psiquiatra. Veja como conferir os dois registros de graça e como saber se estão ativos.",
+      "Psicólogo tem CRP, e CRM é de médico. Consulte pelo nome, de graça, se o registro está ativo, e veja os sinais de alerta.",
     h1: "Como saber se o psicólogo ou o psiquiatra é registrado",
     abertura:
       "Quando o atendimento é barato e online, é normal bater a dúvida: será que essa pessoa é profissional mesmo? Desconfiar é um jeito de se cuidar. A boa notícia é que dá pra conferir sozinho, de graça, em poucos minutos.",
@@ -6602,9 +6602,9 @@ export const GUIAS: Guia[] = [
     slug: "alcoolico-ou-alcoolatra",
     publicadoEm: "2026-12-07",
     atualizadoEm: "2026-12-07",
-    title: "Alcoólico ou alcoólatra: a diferença e como escrever certo | Margem",
+    title: "Alcoólico ou alcoólatra: qual usar pra falar de alguém | Margem",
     descricao:
-      "Qual é a diferença entre alcoólico e alcoólatra, o que querem dizer alcoolista e etilista, como escrever sem erro e por que a palavra escolhida pode aproximar ou afastar alguém do cuidado.",
+      "Pra bebida, é alcoólico. Pra pessoa, as duas existem, mas uma pesa mais. Veja qual usar, como escrever sem erro e o que é alcoolista.",
     h1: "Alcoólico ou alcoólatra: o que cada palavra quer dizer e qual usar",
     abertura:
       "Alcoólico ou alcoólatra? A dúvida parece só de português, mas muitas vezes aparece num momento delicado: na hora de escrever uma mensagem pra alguém da família, de preencher um formulário, de entender o que um médico anotou ou de pensar sobre a própria relação com a bebida.\n\nNeste guia, a gente explica a diferença entre as duas palavras, o que querem dizer alcoolista e etilista, como escrever sem erro e por que muitos profissionais de saúde preferem outros termos. No fim, se a sua pergunta for menos sobre a palavra e mais sobre o que está acontecendo, mostramos por onde seguir.",
