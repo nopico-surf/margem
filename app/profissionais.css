@@ -26,7 +26,8 @@
 }
 
 /* Título em header-medium (ver estilos-de-texto.css), maior que o padrão de CardHeader. */
-.profissionais-cabecalho h1 {
+.profissionais-cabecalho h1,
+.profissionais-cabecalho h2 {
   font: 600 var(--font-size-xl) / var(--line-height-3xl) var(--font-urbanist), sans-serif;
 }
 

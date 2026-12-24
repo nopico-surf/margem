@@ -36,7 +36,8 @@ export function RedesApoioCarregando() {
       <Header onOpenMenu={() => {}} hrefDoLogo="/inicio" />
 
       <ContainerConteudo id="redes-de-apoio">
-        <CardHeader as="h1" title="Redes de apoio" />
+        {/* h2: o esqueleto vai no HTML junto com a página, que já tem o h1. */}
+        <CardHeader title="Redes de apoio" />
         {/* Vindo do menu (navegação no cliente), a URL já é conhecida e o filtro nasce certo. Só no
             HTML estático, que não conhece a query, vale o fallback em Públicas até a resposta chegar. */}
         <Suspense fallback={<Filtro tipo="publicas" />}>

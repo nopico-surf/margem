@@ -19,7 +19,7 @@ const QUANTIDADE_DE_SKELETONS = 6;
 function Cabecalho({ especialidade }: { especialidade: Especialidade }) {
   return (
     <>
-      <CardHeader as="h1" title={especialidade === "psiquiatra" ? H1_PSIQUIATRAS : H1_PSICOLOGOS} />
+      <CardHeader title={especialidade === "psiquiatra" ? H1_PSIQUIATRAS : H1_PSICOLOGOS} />
       <FiltroEspecialidade opcoes={OPCOES_ESPECIALIDADE} selecionada={especialidade} onChange={() => {}} />
       <ValorSessaoPsicologos especialidade={especialidade} />
     </>

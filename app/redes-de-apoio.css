@@ -19,7 +19,8 @@
 }
 
 /* Título em header-medium (ver estilos-de-texto.css), maior que o padrão de CardHeader. */
-.redes-apoio-pagina .figma-section-heading h1 {
+.redes-apoio-pagina .figma-section-heading h1,
+.redes-apoio-pagina .figma-section-heading h2 {
   font: 600 var(--font-size-xl) / var(--line-height-3xl) var(--font-urbanist), sans-serif;
 }
 

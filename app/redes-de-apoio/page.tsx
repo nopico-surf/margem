@@ -6,7 +6,7 @@ import { buscarRedesIndependentes, buscarRedesPublicas } from "@/lib/supabase";
 import { CATEGORIA_PADRAO, paraCardResource } from "@/lib/recursos";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
 
-const TITULO = "Redes de apoio";
+const TITULO = "Redes de apoio | Margem";
 // Mesma frase que abre os serviços públicos na /conversa.
 const DESCRICAO = "Acolhimento, saúde e assistência pública para cuidar e apoiar pessoas em uso de substâncias e familiares";
 

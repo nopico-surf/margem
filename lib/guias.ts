@@ -3574,7 +3574,7 @@ export const GUIAS: Guia[] = [
     slug: "cannabis-medicinal",
     publicadoEm: "2026-11-13",
     atualizadoEm: "2026-11-13",
-    title: "Cannabis medicinal: para que serve, riscos, lei e como ter acesso | Margem",
+    title: "Cannabis medicinal: usos, riscos, lei e acesso | Margem",
     descricao:
       "Entenda o que é a cannabis medicinal, a diferença entre CBD e THC, para que serve, os riscos, o que diz a Anvisa em 2026 e como ter acesso, inclusive sem pagar.",
     h1: "Cannabis medicinal: para que serve, riscos e como ter acesso no Brasil",
@@ -3800,7 +3800,7 @@ export const GUIAS: Guia[] = [
     slug: "comunidade-terapeutica",
     publicadoEm: "2026-11-14",
     atualizadoEm: "2026-11-14",
-    title: "Comunidade terapêutica: o que é, como funciona e o que conferir | Margem",
+    title: "Comunidade terapêutica: o que é e o que conferir | Margem",
     descricao:
       "Entenda o que é uma comunidade terapêutica, a diferença pra clínica, se ela pode internar contra a vontade, como conseguir vaga gratuita e o que conferir antes de escolher.",
     h1: "Comunidade terapêutica: o que é, como funciona e o que conferir antes de escolher",
