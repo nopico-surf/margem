@@ -55,6 +55,20 @@
     color: var(--colors-brand-primary-300);
   }
 
+  /* Hover e pressionado do transparente: as regras de botao.css são mais específicas que a de cima e
+     traziam de volta o verde escuro do claro. Os seletores repetem os de lá. */
+  @media (hover: hover) {
+    .btn[data-variante="transparent"]:hover:not(:disabled):not([data-carregando="true"]),
+    [data-estado-forcado="hover"] .btn[data-variante="transparent"] {
+      color: var(--colors-brand-primary-200);
+    }
+  }
+
+  .btn[data-variante="transparent"]:active:not(:disabled):not([data-carregando="true"]),
+  [data-estado-forcado="pressed"] .btn[data-variante="transparent"] {
+    color: var(--colors-brand-primary-100);
+  }
+
   .btn[data-tamanho="xx-small"][data-variante="secondary"]:not(:disabled):not([data-carregando="true"]) {
     color: var(--colors-brand-primary-200);
   }
@@ -79,13 +93,6 @@
   /* Home. */
   .home-hero {
     background: var(--escuro-0b2a1f);
-  }
-
-  /* Fotos de fundo claro (o abraço e a cannabis medicinal) acendem demais no escuro. A do banner do
-     Prumo já é escura, e a mochila não é foto. */
-  .home-hero:not(.home-banner-prumo) .home-hero-foto img,
-  .bloco-cannabis-foto:not(.bloco-mochila-fundo) img {
-    filter: brightness(0.7);
   }
 
   .pathway-card-acao,

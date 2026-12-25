@@ -1,10 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MessageInput } from "./MessageInput";
 import { IdentityBadge } from "./IdentityBadge";
 import { Header } from "@/components/layout/Header";
+
+// No tema escuro, a versão com o fundo escurecido (scripts/fotos-escuras.mjs).
+const { props: fotoEscura } = getImageProps({ src: "/assets/dois-amigos-abracando-escuro.webp", alt: "", fill: true, sizes: "(min-width: 48em) 50vw, 1vw" });
 
 // Figma: "Frame 197" da home (header + Container) e, com o campo aberto, o frame "Home" de 628 de
 // altura no mobile (1365:9790).
@@ -222,7 +225,10 @@ export function HomeHero({ text, onChangeText, onSubmit, onOpenMenu, onExpandir,
         {expandido && <Header onOpenMenu={onOpenMenu} onFechar={fechar} />}
         <div className="home-hero-corpo">
           <div className="home-hero-foto" ref={fotoRef}>
-            <Image src="/assets/dois-amigos-abracando.webp" alt="Duas pessoas se abraçam com carinho" fill sizes="(min-width: 48em) 50vw, 1vw" />
+            <picture style={{ position: "absolute", inset: 0 }}>
+              <source media="screen and (prefers-color-scheme: dark)" srcSet={fotoEscura.srcSet} sizes={fotoEscura.sizes} />
+              <Image src="/assets/dois-amigos-abracando.webp" alt="Duas pessoas se abraçam com carinho" fill sizes="(min-width: 48em) 50vw, 1vw" />
+            </picture>
           </div>
           <div className="home-hero-coluna">
             <div className="home-hero-texto" ref={textoRef}>

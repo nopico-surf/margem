@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Button } from "@/components/ui/Button";
 import { IconeAgendarWhatsapp } from "@/components/icons";
 import { GlifoCannabis } from "@/components/icons/glifos";
@@ -28,6 +28,9 @@ export function SeloGiratorio() {
   );
 }
 
+// No tema escuro, a versão com o fundo escurecido (scripts/fotos-escuras.mjs).
+const { props: fotoEscura } = getImageProps({ src: "/assets/mulher-cannabis-medicinal-escuro.webp", alt: "", fill: true, sizes: "(min-width: 48em) 50vw, 100vw" });
+
 export function BlocoCannabis() {
   return (
     <section className="bloco-cannabis" aria-labelledby="bloco-cannabis-titulo">
@@ -52,12 +55,15 @@ export function BlocoCannabis() {
         </div>
       </div>
       <div className="bloco-cannabis-foto">
-        <Image
-          src="/assets/mulher-cannabis-medicinal.webp"
-          alt="Pessoa sorri enquanto segura um frasco de óleo e um conta-gotas"
-          fill
-          sizes="(min-width: 48em) 50vw, 100vw"
-        />
+        <picture style={{ position: "absolute", inset: 0 }}>
+          <source media="screen and (prefers-color-scheme: dark)" srcSet={fotoEscura.srcSet} sizes={fotoEscura.sizes} />
+          <Image
+            src="/assets/mulher-cannabis-medicinal.webp"
+            alt="Pessoa sorri enquanto segura um frasco de óleo e um conta-gotas"
+            fill
+            sizes="(min-width: 48em) 50vw, 100vw"
+          />
+        </picture>
       </div>
     </section>
   );
