@@ -8,7 +8,8 @@ export function MixpanelPageView() {
   const pathname = usePathname();
 
   useEffect(() => {
-    track("pagina_visualizada", { rota: pathname });
+    const tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    track("pagina_visualizada", { rota: pathname, tema });
   }, [pathname]);
 
   return null;

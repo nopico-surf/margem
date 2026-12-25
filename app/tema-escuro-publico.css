@@ -1,0 +1,159 @@
+/* Tema escuro: ajustes da área publico. A base fica em tema-escuro.css. */
+
+@media screen and (prefers-color-scheme: dark) {
+  /* /privacidade e /termos: o branco fixo do dados-privacidade-modal.css. */
+  .dados-page,
+  .dados-modal {
+    background: var(--layout-page-background);
+  }
+
+  .dados-modal-close {
+    --colors-brand-primary-950: var(--colors-brand-primary-100);
+  }
+
+  /* Perfil: no computador o profissional-detalhe.css tira o branco do header, que ali é transparente e
+     agora fica sobre fundo escuro. */
+  .profissional-pagina .app-header img,
+  .profissional-pagina .app-header svg {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Verdes usados como texto ou ícone: no escuro, o 300. */
+  .figma-action-row,
+  .figma-checkbox-selected,
+  .consent-checkbox-selected,
+  .message-component {
+    --colors-brand-primary-800: var(--colors-brand-primary-300);
+  }
+
+  .figma-checklist input {
+    accent-color: var(--colors-brand-primary-300);
+  }
+
+  .guia-texto a:not(.btn) {
+    color: var(--colors-brand-primary-300);
+  }
+
+  /* Balão da pessoa continua verde claro, com o texto escuro de sempre. */
+  .figma-user-message {
+    color: var(--colors-brand-primary-950);
+  }
+
+  /* Menu lateral. */
+  .side-menu-panel {
+    background: var(--escuro-0b2a1f);
+  }
+
+  .side-menu-backdrop {
+    background: rgb(0 0 0 / 64%);
+  }
+
+  /* Campo livre. */
+  .message-component-focused,
+  .message-component-filed {
+    background: var(--colors-brand-primary-950);
+  }
+
+  .message-component .message-component-acessorio[aria-pressed="true"] {
+    background: var(--colors-brand-primary-900);
+  }
+
+  .message-component-meta button:not(:disabled):not(.message-component-acessorio) {
+    background: var(--colors-brand-primary-400);
+    color: var(--colors-brand-primary-950);
+  }
+
+  /* Campos de formulário (/receber, /pagar, /agendar, busca do blog). */
+  .input-text .input-text-caixa {
+    --colors-brand-primary-50: var(--colors-brand-primary-950);
+    --colors-status-error-900: var(--colors-status-error-200);
+    --colors-status-success-900: var(--colors-status-success-200);
+  }
+
+  .input-text[data-erro="true"] .input-text-descricao {
+    color: var(--colors-status-error-200);
+  }
+
+  .input-text[data-sucesso="true"] .input-text-descricao {
+    color: var(--colors-status-success-200);
+  }
+
+  /* Pagamentos (/plano, /pagar, /receber, /agendar): títulos e ícones verdes ou vermelhos escuros. */
+  .plano-pagina {
+    --colors-status-success-900: var(--colors-status-success-200);
+    --colors-status-success-700: var(--colors-status-success-300);
+    --colors-status-error-900: var(--colors-status-error-200);
+  }
+
+  /* Cartões verde-limão continuam claros, então o texto deles continua escuro. */
+  .contador-pix p,
+  .plano-autorizar .figma-section-heading h2,
+  .plano-autorizar .figma-section-heading p {
+    color: var(--colors-brand-secondary-950);
+  }
+
+  /* Dígitos do contador: caixinhas brancas sobre o verde-limão, como no claro. E o QR do Pix precisa de
+     fundo branco para a câmera ler. */
+  .contador-pix-tempo span:not(.contador-pix-separador),
+  .cartao-pix-qr-imagem {
+    background: var(--escuro-ffffff);
+  }
+
+  /* A Mochila do Rolê é o quadriculado verde-limão, claro de propósito: dentro dela valem de novo os
+     valores claros de tokens.css e do botao.css. */
+  .mochila {
+    color-scheme: light;
+    --colors-alpha-0: rgb(255 255 255 / 80%);
+    --colors-alpha-4: rgb(23 27 24 / 4%);
+    --colors-alpha-8: rgb(23 27 24 / 8%);
+    --colors-alpha-16: rgb(23 27 24 / 16%);
+    --colors-alpha-24: rgb(23 27 24 / 24%);
+    --colors-alpha-32: rgb(23 27 24 / 32%);
+    --colors-alpha-40: rgb(23 27 24 / 40%);
+    --colors-alpha-48: rgb(23 27 24 / 48%);
+    --colors-alpha-56: rgb(23 27 24 / 56%);
+    --colors-alpha-64: rgb(23 27 24 / 64%);
+    --colors-alpha-72: rgb(23 27 24 / 72%);
+    --colors-alpha-80: rgb(23 27 24 / 80%);
+    --colors-alpha-88: rgb(23 27 24 / 88%);
+    --colors-neutral-0: var(--escuro-ffffff);
+    --colors-neutral-50: var(--escuro-f4f6f4);
+    --colors-neutral-100: var(--escuro-e9ecea);
+    --colors-neutral-200: var(--escuro-dee3e0);
+    --colors-neutral-300: var(--escuro-d3dad6);
+    --colors-neutral-400: var(--escuro-aeb4b0);
+    --colors-neutral-600: var(--escuro-6c746f);
+    --colors-neutral-700: var(--escuro-515854);
+    --colors-neutral-800: var(--escuro-373d39);
+    --colors-neutral-900: var(--escuro-242925);
+    --colors-neutral-950: var(--escuro-171b18);
+    --layout-page-background: var(--escuro-ffffff);
+    --shadow-elevated: var(--escuro-sombra-elevada-clara);
+    --shadow-glow: var(--escuro-sombra-brilho-clara);
+  }
+
+  /* O menu aberto dentro da mochila segue o mesmo claro. */
+  .mochila .side-menu-panel {
+    background: var(--colors-brand-primary-100);
+  }
+
+  .mochila img.app-logo {
+    filter: none;
+  }
+
+  .mochila .app-header a,
+  .mochila .app-header button {
+    color: var(--colors-brand-primary-800);
+  }
+
+  .mochila .btn[data-variante="primary"]:not(:disabled) {
+    --btn-fundo: var(--colors-brand-primary-800);
+    --btn-agua: var(--colors-brand-primary-900);
+    color: var(--colors-neutral-0);
+  }
+
+  .mochila .btn[data-variante="secondary"]:not(:disabled),
+  .mochila .btn[data-variante="transparent"]:not(:disabled) {
+    color: var(--colors-brand-primary-800);
+  }
+}

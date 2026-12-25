@@ -340,6 +340,57 @@
      o navegador arredonda pra 1px com a cor cheia, o dobro da tinta. Lá a cor cai pela metade, que é
      como o Figma desenha 0.5px numa tela 1x. Usar com color-mix na cor da borda. */
   --border-hairline-forca: 100%;
+
+  /* Tema escuro (app/tema-escuro*.css). Não são variáveis do Figma: o nome é o próprio valor. */
+  --escuro-000000: #000000;
+  --escuro-055c40: #055c40;
+  --escuro-0b2a1f: #0b2a1f;
+  --escuro-10271f: #10271f;
+  --escuro-10272a: #10272a;
+  --escuro-10292e: #10292e;
+  --escuro-111412: #111412;
+  --escuro-12291f: #12291f;
+  --escuro-132a20: #132a20;
+  --escuro-143337: #143337;
+  --escuro-163528: #163528;
+  --escuro-171b18: #171b18;
+  --escuro-173a2b: #173a2b;
+  --escuro-1b201d: #1b201d;
+  --escuro-1d3a2c: #1d3a2c;
+  --escuro-232926: #232926;
+  --escuro-242925: #242925;
+  --escuro-2b2112: #2b2112;
+  --escuro-2e1917: #2e1917;
+  --escuro-2e3531: #2e3531;
+  --escuro-33270f: #33270f;
+  --escuro-373d39: #373d39;
+  --escuro-3a2c16: #3a2c16;
+  --escuro-3a423d: #3a423d;
+  --escuro-3d201d: #3d201d;
+  --escuro-515854: #515854;
+  --escuro-5a635e: #5a635e;
+  --escuro-6c746f: #6c746f;
+  --escuro-89908b: #89908b;
+  --escuro-8ed5b7: #8ed5b7;
+  --escuro-9ad4d1: #9ad4d1;
+  --escuro-a8e4c9: #a8e4c9;
+  --escuro-aeb4b0: #aeb4b0;
+  --escuro-b0e0df: #b0e0df;
+  --escuro-c5ccc8: #c5ccc8;
+  --escuro-d3dad6: #d3dad6;
+  --escuro-dee3e0: #dee3e0;
+  --escuro-e5a39e: #e5a39e;
+  --escuro-e6c27f: #e6c27f;
+  --escuro-e9ecea: #e9ecea;
+  --escuro-f4f6f4: #f4f6f4;
+  --escuro-f9dd9c: #f9dd9c;
+  --escuro-ffc4bd: #ffc4bd;
+  --escuro-ffffff: #ffffff;
+  --escuro-sombra-elevada: 0 8px 24px -8px rgb(0 0 0 / 50%);
+  --escuro-sombra-brilho: 0 0 32px rgb(0 0 0 / 50%);
+  /* As do claro, para a Mochila do rolê, que continua clara sobre o quadriculado. */
+  --escuro-sombra-elevada-clara: 0 8px 24px -8px rgb(23 27 24 / 8%);
+  --escuro-sombra-brilho-clara: 0 0 32px rgb(23 27 24 / 16%);
 }
 
 @media (max-resolution: 1.5dppx) {

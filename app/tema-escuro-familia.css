@@ -1,0 +1,175 @@
+/* Tema escuro: ajustes da área familia. A base fica em tema-escuro.css.
+   Aqui o que os tokens invertidos não resolvem sozinhos: branco escrito como neutral-0, fundos 50 e 100
+   das cores (que continuam claros) e textos verdes, vermelhos e amarelos escuros. Várias classes daqui
+   também aparecem no Prumo, e valem lá do mesmo jeito. */
+
+@media screen and (prefers-color-scheme: dark) {
+  /* ===== Cabeçalho ===== */
+
+  /* O símbolo sozinho (header com a seta) não é .app-logo, e ficava preto. */
+  .familia .app-header img.app-logo-icone {
+    filter: brightness(0) invert(1);
+  }
+
+  .familia:has(.familia-lp:not([style*="display: none"])) .app-header .btn {
+    color: var(--escuro-ffffff);
+  }
+
+  /* ===== Textos verdes: 700 e 800 viram 300 ===== */
+
+  .painel-reembolso-link,
+  .accordion-conteudo a,
+  .marquee-frase,
+  .oferta-programa-modulo-numero,
+  .oferta-programa-rodape a,
+  .prumo-aba[aria-current="page"],
+  .prumo-item-n {
+    color: var(--colors-brand-primary-300);
+  }
+
+  @media (hover: hover) {
+    .oferta-programa-rodape a:hover {
+      color: var(--colors-brand-primary-100);
+    }
+  }
+
+  .oferta-programa-rodape a:active {
+    color: var(--colors-brand-primary-100);
+  }
+
+  /* Os certos da lista "O que está incluído" recebem o verde 800 no componente. */
+  .oferta-programa-lista {
+    --colors-brand-primary-800: var(--colors-brand-primary-300);
+  }
+
+  .selo-devolucao p {
+    color: var(--colors-brand-primary-100);
+  }
+
+  .accordion-titulo:focus-visible,
+  a.painel-modulo:focus-visible,
+  button.dias-da-meta-dia:focus-visible,
+  a.prumo-item:focus-visible,
+  button.prumo-item:focus-visible,
+  .audio-player-botao:focus-visible {
+    outline-color: var(--colors-brand-primary-300);
+  }
+
+  .audio-player-trilho {
+    accent-color: var(--colors-brand-primary-300);
+  }
+
+  /* ===== Branco sobre fundo escuro ou verde continua branco ===== */
+
+  .familia-lp-faixa-verde h2,
+  .oferta-programa-preco,
+  .oferta-programa .oferta-programa-titulo,
+  .oferta-programa-saiba-mais:active,
+  .audio-player-botao,
+  .familia-cartao-marca,
+  .familia-cartao-marca :is(h2, p),
+  .prumo-item[data-feito="true"] .prumo-item-n {
+    color: var(--escuro-ffffff);
+  }
+
+  @media (hover: hover) {
+    .oferta-programa-saiba-mais:hover {
+      color: var(--escuro-ffffff);
+    }
+  }
+
+  /* Texto escuro sobre o amarelo da Margem. */
+  .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="primary"]:not(:active) {
+    color: var(--escuro-171b18);
+  }
+
+  /* Topo da LP e blocos "Sem julgamento" e "Sua privacidade": cinza escuro com texto branco. */
+  .bloco-imagem {
+    background: var(--escuro-232926);
+    color: var(--escuro-ffffff);
+  }
+
+  .bloco-imagem .text-medium-regular,
+  .bloco-imagem h1,
+  .bloco-imagem h2,
+  .bloco-imagem .figma-section-heading p,
+  .bloco-imagem .familia-lp-rotulo {
+    color: var(--escuro-ffffff);
+  }
+
+  .bloco-imagem:has(> .bloco-imagem-foto)::after {
+    background: linear-gradient(to top, rgb(23 27 24 / 72%), transparent 70%);
+  }
+
+  @media (max-width: 47.99em) {
+    .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"])::after {
+      background: linear-gradient(to top, var(--escuro-232926), transparent 30%);
+    }
+  }
+
+  /* ===== Fundos verdes claros ===== */
+
+  .familia-cartao-destaque,
+  .painel-modulo[data-atual="true"],
+  .audio-player,
+  .familia-exercicio-item[data-feito="true"],
+  .oferta-programa-corpo .oferta-programa-seguranca {
+    background: var(--escuro-132a20);
+  }
+
+  .familia-resultado-topo {
+    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-132a20);
+    background: var(--escuro-132a20);
+  }
+
+  .escala-chip,
+  .prumo-aviso-salvo,
+  .prumo-aba[aria-current="page"] .prumo-aba-icone {
+    background: var(--escuro-1d3a2c);
+  }
+
+  /* ===== Avisos: amarelo, azul e erro ===== */
+
+  .familia-cartao-alerta,
+  .familia-variacao {
+    background: var(--escuro-33270f);
+  }
+
+  .prumo-nao-iniciado {
+    color: var(--colors-status-warning-200);
+  }
+
+  .familia-aviso-ia {
+    background: var(--escuro-10292e);
+    color: var(--colors-status-info-100);
+  }
+
+  .familia-erro {
+    color: var(--colors-status-error-300);
+  }
+
+  .familia-status[data-estado="feito"] {
+    color: var(--colors-status-success-300);
+  }
+
+  /* ===== Outros ===== */
+
+  .familia-video {
+    background: var(--escuro-000000);
+  }
+
+  /* Modo discreto: a capa é um app de notas, lisa e clara nos dois temas, sem as cores da Margem.
+     Os tokens voltam aos valores claros só dentro dela. */
+  .modo-discreto-capa {
+    color-scheme: light;
+    --colors-neutral-0: var(--escuro-ffffff);
+    --colors-neutral-800: var(--escuro-373d39);
+    --colors-alpha-8: rgb(23 27 24 / 8%);
+    --colors-alpha-16: rgb(23 27 24 / 16%);
+    --colors-alpha-24: rgb(23 27 24 / 24%);
+  }
+
+  .modo-discreto-capa .btn[data-variante="secondary"]:not(:disabled) {
+    color: var(--colors-brand-primary-800);
+  }
+}

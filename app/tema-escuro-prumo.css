@@ -1,0 +1,173 @@
+/* Tema escuro: ajustes da área prumo. A base fica em tema-escuro.css.
+   Tudo preso em .prumo (app/prumo/layout.tsx) ou nas fotos /assets/prumo-. */
+
+@media screen and (prefers-color-scheme: dark) {
+  /* Fundos de estado escuros e o texto deles claro. */
+  .prumo {
+    --colors-brand-primary-50: var(--escuro-12291f);
+    --colors-status-success-50: var(--escuro-10271f);
+    --colors-status-success-100: var(--escuro-163528);
+    --colors-status-success-700: var(--escuro-8ed5b7);
+    --colors-status-success-900: var(--escuro-a8e4c9);
+    --colors-status-warning-50: var(--escuro-2b2112);
+    --colors-status-warning-100: var(--escuro-3a2c16);
+    --colors-status-warning-700: var(--escuro-e6c27f);
+    --colors-status-warning-900: var(--escuro-f9dd9c);
+    --colors-status-error-50: var(--escuro-2e1917);
+    --colors-status-error-100: var(--escuro-3d201d);
+    --colors-status-error-700: var(--escuro-e5a39e);
+    --colors-status-error-900: var(--escuro-ffc4bd);
+    --colors-status-info-50: var(--escuro-10272a);
+    --colors-status-info-100: var(--escuro-143337);
+    --colors-status-info-700: var(--escuro-9ad4d1);
+    --colors-status-info-900: var(--escuro-b0e0df);
+  }
+
+  /* Ícones no mesmo verde do texto ao lado; no botão primário, no escuro do texto dele. */
+  .prumo svg {
+    --colors-brand-primary-700: var(--colors-brand-primary-300);
+    --colors-brand-primary-800: var(--colors-brand-primary-300);
+    --colors-brand-primary-900: var(--colors-brand-primary-300);
+  }
+
+  .prumo .btn[data-variante="primary"]:not(:disabled) svg {
+    --colors-brand-primary-800: var(--colors-brand-primary-950);
+  }
+
+  /* Cabeçalho e menu lateral. */
+  .prumo img.app-logo-icone {
+    filter: brightness(0) invert(1);
+  }
+
+  .prumo .painel-inferior-fundo {
+    background: rgb(0 0 0 / 64%);
+  }
+
+  .prumo .side-menu-close svg {
+    --colors-neutral-0: var(--escuro-ffffff);
+  }
+
+  .familia.prumo:has(.familia-lp:not([style*="display: none"])) .app-header .btn {
+    color: var(--escuro-ffffff);
+  }
+
+  .prumo .dados-page {
+    background: var(--layout-page-background);
+  }
+
+  /* Texto sobre foto e sobre verde-escuro continua branco. */
+  .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"]) {
+    background: var(--escuro-1b201d);
+    color: var(--escuro-ffffff);
+  }
+
+  .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"]) :is(h1, h2, .text-medium-regular, .familia-lp-rotulo, .figma-section-heading p) {
+    color: var(--escuro-ffffff);
+  }
+
+  .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"])::after {
+    background: linear-gradient(to top, rgb(23 27 24 / 72%), transparent 70%);
+  }
+
+  @media (max-width: 47.99em) {
+    .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"])::after {
+      background: linear-gradient(to top, var(--escuro-1b201d), transparent 30%);
+    }
+  }
+
+  .prumo .familia-lp-faixa-verde h2,
+  .prumo .oferta-programa .oferta-programa-preco,
+  .prumo .oferta-programa .oferta-programa-titulo,
+  .prumo .oferta-programa-saiba-mais:is(:hover, :active),
+  .prumo .familia-cartao-marca,
+  .prumo .familia-cartao-marca :is(h2, p),
+  .prumo .prumo-item[data-feito="true"] .prumo-item-n,
+  .prumo .audio-player-botao {
+    color: var(--escuro-ffffff);
+  }
+
+  /* Botão verde-limão sobre a faixa: texto escuro, como no claro. */
+  .prumo .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="primary"]:not(:disabled) {
+    color: var(--escuro-171b18);
+  }
+
+  /* Verdes usados como texto. */
+  .prumo .marquee-frase,
+  .prumo .accordion-conteudo a,
+  .prumo .oferta-programa-modulo-numero,
+  .prumo .oferta-programa-rodape a,
+  .prumo .painel-reembolso-link,
+  .prumo .prumo-aba[aria-current="page"],
+  .prumo .prumo-item-n,
+  .prumo .apoio-sel-marca {
+    color: var(--colors-brand-primary-300);
+  }
+
+  .prumo .oferta-programa-rodape a:is(:hover, :active) {
+    color: var(--colors-brand-primary-200);
+  }
+
+  .prumo .selo-devolucao p {
+    color: var(--colors-brand-primary-100);
+  }
+
+  .prumo :is(.accordion-titulo, .prumo-item, .audio-player-botao, button.dias-da-meta-dia):focus-visible {
+    outline-color: var(--colors-brand-primary-300);
+  }
+
+  .prumo .apoio-sel[aria-pressed="true"] {
+    border-color: var(--colors-brand-primary-400);
+  }
+
+  /* Fundos claros de marca. */
+  .prumo .prumo-aba[aria-current="page"] .prumo-aba-icone {
+    background: var(--colors-brand-primary-900);
+  }
+
+  .prumo .prumo-aviso-salvo {
+    background: var(--escuro-173a2b);
+  }
+
+  .prumo .familia-resultado-topo {
+    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-12291f);
+    background: var(--escuro-12291f);
+  }
+
+  .prumo .dias-da-meta-acao,
+  .prumo .dias-da-meta-dia[data-estado="livre"] {
+    color: var(--escuro-89908b);
+  }
+
+  /* Faixas verde-limão do Pix: seguem com texto escuro e caixinhas brancas. */
+  .prumo .contador-pix p,
+  .prumo .plano-autorizar .figma-section-heading :is(h2, p) {
+    color: rgb(23 27 24 / 88%);
+  }
+
+  .prumo .contador-pix-tempo {
+    color: var(--escuro-171b18);
+  }
+
+  .prumo .contador-pix-tempo span:not(.contador-pix-separador) {
+    background: var(--escuro-ffffff);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  /* O selo dos 14 dias tem o check verde-escuro sobre a estrela clara. */
+  .prumo .selo-devolucao svg {
+    --colors-brand-primary-800: var(--escuro-055c40);
+  }
+
+  /* Na janela "Por que pedimos esses dados?". */
+  .prumo .dados-page svg {
+    --colors-brand-primary-950: var(--colors-brand-primary-100);
+  }
+}
+
+/* No celular o texto do topo fica numa faixa escura: o secundário ganha um tom acima pra não sumir nela. */
+@media screen and (prefers-color-scheme: dark) and (max-width: 47.99em) {
+  .prumo .bloco-imagem[data-variante="topo"] .familia-lp-cta-dupla .btn[data-variante="secondary"] {
+    --btn-fundo: var(--colors-neutral-200);
+  }
+}

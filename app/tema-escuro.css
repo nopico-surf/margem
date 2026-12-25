@@ -1,0 +1,100 @@
+/* Tema escuro, para quem usa o aparelho no escuro (prefers-color-scheme). Não há botão no site.
+   Aqui fica a base: os tokens de app/tokens.css com outros valores, e o que vale em toda tela. O que é
+   só de uma área mora em tema-escuro-publico.css, tema-escuro-familia.css e tema-escuro-prumo.css.
+   "screen": impressão continua clara. */
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --colors-alpha-4: rgb(240 245 242 / 4%);
+    --colors-alpha-8: rgb(240 245 242 / 8%);
+    --colors-alpha-16: rgb(240 245 242 / 16%);
+    --colors-alpha-24: rgb(240 245 242 / 24%);
+    --colors-alpha-32: rgb(240 245 242 / 32%);
+    --colors-alpha-40: rgb(240 245 242 / 40%);
+    --colors-alpha-48: rgb(240 245 242 / 48%);
+    --colors-alpha-56: rgb(240 245 242 / 56%);
+    --colors-alpha-64: rgb(240 245 242 / 64%);
+    --colors-alpha-72: rgb(240 245 242 / 72%);
+    --colors-alpha-80: rgb(240 245 242 / 80%);
+    --colors-alpha-88: rgb(240 245 242 / 88%);
+    --colors-alpha-0: rgb(23 27 24 / 80%);
+
+    --colors-neutral-0: var(--escuro-1b201d);
+    --colors-neutral-50: var(--escuro-111412);
+    --colors-neutral-100: var(--escuro-232926);
+    --colors-neutral-200: var(--escuro-2e3531);
+    --colors-neutral-300: var(--escuro-3a423d);
+    --colors-neutral-400: var(--escuro-5a635e);
+    --colors-neutral-600: var(--escuro-aeb4b0);
+    --colors-neutral-700: var(--escuro-c5ccc8);
+    --colors-neutral-800: var(--escuro-dee3e0);
+    --colors-neutral-900: var(--escuro-e9ecea);
+    --colors-neutral-950: var(--escuro-f4f6f4);
+
+    --layout-page-background: var(--escuro-111412);
+    --shadow-elevated: var(--escuro-sombra-elevada);
+    --shadow-glow: var(--escuro-sombra-brilho);
+  }
+
+  html,
+  body {
+    background: var(--layout-page-background);
+    color: var(--colors-neutral-950);
+  }
+
+  .btn[data-variante="primary"]:not(:disabled) {
+    --btn-fundo: var(--colors-brand-primary-400);
+    --btn-agua: var(--colors-brand-primary-300);
+    color: var(--colors-brand-primary-950);
+  }
+
+  .btn[data-variante="secondary"]:not(:disabled),
+  .btn[data-variante="transparent"]:not(:disabled) {
+    color: var(--colors-brand-primary-300);
+  }
+
+  .btn[data-tamanho="xx-small"][data-variante="secondary"]:not(:disabled):not([data-carregando="true"]) {
+    color: var(--colors-brand-primary-200);
+  }
+
+  img.app-logo,
+  img.app-logo-icone,
+  img.app-footer-logo,
+  img.dados-modal-logo {
+    filter: brightness(0) invert(1);
+  }
+
+  .app-header a,
+  .app-header button {
+    color: var(--colors-brand-primary-100);
+  }
+
+  /* Ícone de card no mesmo verde do link "Buscar apoio", como no claro. */
+  .pathway-icon {
+    --colors-brand-primary-700: var(--colors-brand-primary-300);
+  }
+
+  /* Home. */
+  .home-hero {
+    background: var(--escuro-0b2a1f);
+  }
+
+  /* Fotos de fundo claro (o abraço e a cannabis medicinal) acendem demais no escuro. A do banner do
+     Prumo já é escura, e a mochila não é foto. */
+  .home-hero:not(.home-banner-prumo) .home-hero-foto img,
+  .bloco-cannabis-foto:not(.bloco-mochila-fundo) img {
+    filter: brightness(0.7);
+  }
+
+  .pathway-card-acao,
+  .home-importante .home-importante-dados.btn {
+    color: var(--colors-brand-primary-300);
+  }
+
+  .faixa-atalho .faixa-item-titulo,
+  .faixa-passo-numero {
+    color: var(--escuro-ffffff);
+  }
+}
