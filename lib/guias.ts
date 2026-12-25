@@ -9157,6 +9157,177 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Duas mulheres sentadas num sofá bege numa sala clara com plantas: uma, de suéter verde, está com a mão no peito, respirando devagar, e a outra, de camisa clara, oferece a ela um copo de água.",
     imagemCard: true,
   },
+  // Guia "alcoolismo no brasil" (25/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/alcoolismo-no-brasil.md). Formato dos títulos: afirmativo (o anterior, crise-de-ansiedade,
+  // usou perguntas). É o guia de dados: sinais, tratamento e CID têm guia próprio e aqui aparecem só com link. Números
+  // conferidos na página do álcool da Senad/Obid (Lenad III, Vigitel e Covitel 2023, custos, desigualdade), no
+  // Panorama 2025 do CISA (mortes do DATASUS/SIM em 2023, internações em 2024, abstinência declarada em 2025) e na
+  // estimativa do Global Burden of Disease citada pelo CISA (cerca de 2,9% em 2021). Ficaram de fora o "10% da
+  // população" e o "1 em cada 9" por não terem a base explicada. Mesma exceção de copy dos outros guias.
+  {
+    slug: "alcoolismo-no-brasil",
+    publicadoEm: "2026-12-25",
+    atualizadoEm: "2026-12-25",
+    title: "Alcoolismo no Brasil: dados, mortes, quem mais sofre e onde buscar ajuda | Margem",
+    descricao:
+      "Os números do alcoolismo no Brasil explicados sem alarme: quantas pessoas bebem e quantas têm problema com a bebida, mortes, internações, quem mais sofre os danos e onde buscar ajuda pelo SUS.",
+    h1: "Alcoolismo no Brasil: o que os números mostram e onde buscar ajuda",
+    abertura:
+      "O álcool é a substância que mais se usa no Brasil e, ao mesmo tempo, uma das que menos se discute. Ele está na festa, no futebol, no almoço de domingo e no fim do expediente. Por isso, muita gente só percebe o tamanho do problema quando ele chega perto: em casa, no trabalho ou no próprio corpo.\n\nNeste guia, a gente reúne os números mais recentes sobre o alcoolismo no Brasil, explica por que eles às vezes parecem não bater e mostra quem mais sofre os danos. E, como por trás de cada número tem uma pessoa, o guia termina com os caminhos de cuidado que existem no país, inclusive de graça.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O alcoolismo no Brasil em números",
+        blocos: [
+          p("Os dados vêm de pesquisas diferentes, feitas de jeitos diferentes. Juntos, eles dão um retrato do país:"),
+          {
+            tipo: "tabela",
+            legenda: "Principais números sobre álcool e alcoolismo no Brasil e de onde eles vêm",
+            colunas: ["O que se mede", "Número", "Fonte"],
+            linhas: [
+              ["Adultos que beberam no último ano", "44,2%", "Lenad III, levantamento nacional da Unifesp com a Senad (2023)"],
+              ["Adultos que beberam muito de uma vez no último mês", "Cerca de 1 em cada 5", "Vigitel e Covitel (2023)"],
+              ["Pessoas com transtorno por uso de álcool", "Cerca de 3% da população", "Estimativa do Global Burden of Disease (2021)"],
+              ["Mortes associadas ao álcool", "73.019 em 2023", "DATASUS, reunido no Panorama 2025 do CISA"],
+              ["Internações relacionadas ao álcool", "418.467 em 2024", "DATASUS, reunido no Panorama 2025 do CISA"],
+              ["Custo pro país", "Cerca de R$ 19 bilhões", "Estimativa da Senad, somando gastos do SUS e perdas na economia"],
+            ],
+          },
+          p("Na prática, são mais de 8 mortes por hora ligadas ao álcool e mais de mil internações por dia."),
+        ],
+      },
+      {
+        titulo: "Beber muito de uma vez é o risco mais comum",
+        blocos: [
+          p("Quando se fala em alcoolismo, muita gente imagina alguém que bebe todo dia. Mas o padrão de risco mais frequente no Brasil é outro: beber muito numa mesma ocasião, como no fim de semana ou numa festa."),
+          p("As pesquisas chamam isso de consumo pesado ou abusivo: 4 doses ou mais numa ocasião, pra mulheres, e 5 ou mais, pra homens. Uma dose é uma lata de cerveja, uma taça de vinho ou uma dose de destilado. Em 2023, cerca de 1 em cada 5 adultos contou ter bebido assim pelo menos uma vez no mês anterior."),
+          p("Esse jeito de beber aumenta o risco de acidente, briga, violência, apagão e intoxicação, mesmo em quem não bebe durante a semana. [Ler se quem bebe todo final de semana tem um problema](/blog/beber-todo-final-de-semana)"),
+        ],
+      },
+      {
+        titulo: "Quantas pessoas têm alcoolismo depende de como se mede",
+        blocos: [
+          p("Alcoolismo é o nome popular do que os profissionais chamam de transtorno por uso de álcool. Não é a quantidade que define, e sim o quanto a bebida passou a mandar: perder o controle, precisar de mais pra sentir o mesmo efeito, passar mal sem beber, continuar mesmo com prejuízo. [Entender por que o alcoolismo é considerado uma doença](/blog/alcoolismo-e-doenca)"),
+          p("Por isso os números variam tanto. Uma estimativa internacional, o Global Burden of Disease, calcula cerca de 3% da população brasileira com o transtorno em 2021. Outros levantamentos e sites de saúde falam em números bem maiores, porque usam critérios mais amplos ou contam também quem bebe de um jeito arriscado, sem o quadro completo."),
+          p("Nenhum desses números diz, sozinho, se você ou alguém próximo tem um problema com a bebida. O que vale é o que a bebida tem feito na vida da pessoa. [Ler os sinais de que a bebida virou um problema](/blog/como-saber-se-sou-alcoolatra)"),
+        ],
+      },
+      {
+        titulo: "Mortes e internações ainda são altas",
+        blocos: [
+          p("Em 2023, o sistema de mortalidade do SUS registrou 73.019 mortes associadas ao uso de álcool. Entram aí doenças do fígado, do coração e alguns tipos de câncer, além de mortes no trânsito, por violência e por intoxicação."),
+          p("Na década passada, as mortes ligadas ao álcool vinham caindo. A partir da pandemia, voltaram a subir. As internações relacionadas ao álcool também cresceram: foram 418.467 em 2024, quase um quarto a mais do que em 2010."),
+          p("O álcool também é a substância mais encontrada em vítimas de mortes violentas e de trânsito, segundo pesquisa da Faculdade de Medicina da USP com a Senad. Beber e dirigir continua sendo uma das combinações mais perigosas."),
+        ],
+      },
+      {
+        titulo: "Quem mais sofre os danos",
+        blocos: [
+          p("Os homens são a grande maioria das mortes e das internações ligadas ao álcool, e a presença das mulheres nas internações vem crescendo. Na gravidez, não existe quantidade segura. [Ler sobre a síndrome alcoólica fetal](/blog/sindrome-alcoolica-fetal)"),
+          p("Os dados mostram também uma desigualdade. O consumo de álcool aparece mais entre quem estudou mais. Mas, segundo a Senad, as internações e as mortes pesam mais sobre pessoas com menos escolaridade e sobre pessoas pretas e pardas."),
+          p("Ou seja, o dano não depende só de quanto se bebe. Acesso a saúde, condições de trabalho e de moradia, violência e a demora pra conseguir cuidado também pesam. Falar de alcoolismo no Brasil é falar disso também, e não só de escolha individual."),
+        ],
+      },
+      {
+        titulo: "O álcool é muito presente na vida brasileira",
+        blocos: [
+          p("O álcool é barato, vendido em quase todo lugar e aparece em quase toda comemoração. A propaganda também ajuda: a lei que limita a publicidade de bebidas no Brasil vale só pras que têm mais de 13 graus, o que deixa a cerveja de fora."),
+          p("Isso faz a bebida parecer inofensiva e dificulta perceber quando o consumo passou do ponto. Também faz quem decide beber menos, ou parar, precisar explicar a escolha o tempo todo."),
+          p("Nada disso tira a responsabilidade de ninguém, mas ajuda a entender por que tanta gente bebe mais do que gostaria. A Organização Mundial da Saúde diz que não existe quantidade de álcool sem risco: quanto menos, menor o risco."),
+        ],
+      },
+      {
+        titulo: "Mais gente tem escolhido beber menos",
+        blocos: [
+          p("Ao mesmo tempo, há sinais de mudança. Numa pesquisa Ipsos-Ipec de 2025, 64% dos brasileiros disseram não ter bebido naquele ano, contra 55% em 2023. Entre jovens de 18 a 24 anos, a mudança foi ainda maior: de 46% pra 64%."),
+          p("Pesquisas de opinião e levantamentos de saúde medem coisas diferentes, então os números não se comparam direto. Mas a tendência mostra que não beber, ou beber menos, ficou mais comum e mais aceito."),
+          p("Pra quem quer mudar a relação com a bebida, isso é uma boa notícia. Diminuir já reduz riscos, mesmo antes de parar. [Ler sobre redução de danos](/blog/reducao-de-danos)"),
+        ],
+      },
+      {
+        titulo: "O que o país faz a respeito",
+        blocos: [
+          p("Algumas medidas já existem, e outras estão em debate:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Lei Seca, de 2008, que proíbe dirigir depois de beber e prevê fiscalização com bafômetro",
+              "Proibição de vender, servir ou dar bebida alcoólica a menores de 18 anos",
+              "Imposto Seletivo, criado na reforma tributária, que vai incidir sobre bebidas alcoólicas. A OMS considera o preço uma das medidas mais eficazes pra reduzir o consumo nocivo",
+              "Debate sobre a venda por aplicativo, a publicidade nas redes e o acesso de adolescentes",
+              "Rede de atenção psicossocial do SUS, com os CAPS AD, que atendem pessoas com problemas com álcool e outras drogas",
+            ],
+          },
+          p("Política pública ajuda a diminuir os danos no país inteiro. Mas quem está vivendo o problema agora precisa de cuidado agora, e ele existe."),
+        ],
+      },
+      {
+        titulo: "Por trás de cada número tem uma pessoa",
+        blocos: [
+          p("Quando o assunto é álcool, a conversa muitas vezes vem carregada de preconceito. Palavras como \"bêbado\" ou \"alcoólatra\" usadas como xingamento afastam justamente quem mais precisa de ajuda. Muita gente demora anos pra procurar cuidado por vergonha. [Entender a diferença entre alcoólico e alcoólatra](/blog/alcoolico-ou-alcoolatra)"),
+          p("O alcoolismo tem tratamento, e muita gente consegue diminuir ou parar e retomar a saúde, os vínculos e os planos. Não dá pra prometer resultado, mas dá pra começar de onde você está. [Ver como funciona o tratamento para alcoolismo](/blog/tratamento-para-alcoolismo)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar ajuda no Brasil",
+        blocos: [
+          p("Se a bebida está pesando na sua vida, ou na de alguém que você ama, estas portas estão abertas:"),
+          {
+            tipo: "lista",
+            itens: [
+              "CAPS AD: serviço do SUS especializado em álcool e outras drogas. Atende sem encaminhamento e sem custo, com equipe de várias áreas",
+              "Unidade Básica de Saúde: faz a primeira avaliação, acompanha a saúde e indica outros serviços",
+              "Grupos de apoio, como os Alcoólicos Anônimos, e o Al-Anon, pra quem convive com alguém que bebe. Sem custo, presenciais e online",
+              "Atendimento psicológico e psiquiátrico, no SUS, em clínicas-escola ou com valor social",
+            ],
+          },
+          p("Se você bebe muito e todo dia, não pare de uma vez por conta própria: converse antes com um médico, a UBS ou o CAPS AD, porque a abstinência pode ser perigosa. Convulsão, confusão mental ou ver e ouvir coisas que não estão ali são sinais de emergência: ligue para o SAMU no 192. [Ler sobre os sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. Procurar esse cuidado não leva a internação, e o que você conta fica em sigilo. [Entender como funciona o atendimento pra álcool e outras drogas](/blog/psicologo-alcool-e-drogas)"),
+          p("Se a preocupação é com alguém próximo, você também pode buscar apoio pra você. [Ler como ajudar uma pessoa que bebe demais](/blog/como-ajudar-alcoolatra) [Entender como funciona o CAPS AD](/blog/caps-ad) [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se precisa conversar agora, o CVV atende 24 horas pelo 188. Numa emergência de saúde, o SAMU atende no 192."),
+          ...(PRUMO_ALCOOL),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Quantas pessoas têm alcoolismo no Brasil?",
+        resposta:
+          "Depende de como se mede. Uma estimativa internacional, o Global Burden of Disease, calcula cerca de 3% da população com transtorno por uso de álcool em 2021. Outros levantamentos encontram números maiores, porque usam critérios mais amplos. Além disso, cerca de 1 em cada 5 adultos bebe muito de uma vez pelo menos uma vez por mês.",
+      },
+      {
+        pergunta: "Quantas pessoas morrem por causa do álcool no Brasil?",
+        resposta:
+          "Em 2023, foram 73.019 mortes associadas ao uso de álcool, segundo o sistema de mortalidade do SUS. É mais de 8 por hora. Entram aí doenças como as do fígado, acidentes de trânsito, violência e intoxicação.",
+      },
+      {
+        pergunta: "O brasileiro está bebendo mais ou menos?",
+        resposta:
+          "As duas coisas aparecem. Mais gente diz que não bebe, principalmente entre os jovens, mas quem bebe ainda bebe muito de uma vez, e as internações ligadas ao álcool cresceram desde 2010.",
+      },
+      {
+        pergunta: "Quais são as 4 fases do alcoolismo?",
+        resposta:
+          "Muitos sites dividem o alcoolismo em fases, mas esse modelo é antigo. Hoje os profissionais avaliam o transtorno por uso de álcool como leve, moderado ou grave, conforme quantos sinais aparecem. E não é uma escada obrigatória: dá pra buscar ajuda em qualquer momento.",
+      },
+      {
+        pergunta: "Existe quantidade segura de álcool?",
+        resposta:
+          "Segundo a Organização Mundial da Saúde, não existe quantidade sem risco. Quanto menos se bebe, menor o risco. Beber muito de uma vez, beber na gravidez e beber antes de dirigir são as situações mais perigosas.",
+      },
+      {
+        pergunta: "Onde tratar o alcoolismo de graça no Brasil?",
+        resposta:
+          "No CAPS AD, que atende pelo SUS sem encaminhamento, ou na Unidade Básica de Saúde do seu bairro. Os Alcoólicos Anônimos e o Al-Anon, pra familiares, também têm reuniões sem custo, presenciais e online.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

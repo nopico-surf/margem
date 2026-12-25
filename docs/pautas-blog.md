@@ -13,8 +13,8 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 - como parar de usar crack
 - como ajudar alguém que usa drogas
 - amigo alcoólatra
-- alcoolismo no brasil
 - alcoolismo tem cura
+- sintomas de alcoolismo
 
 ### Saúde mental
 
@@ -61,3 +61,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-20: crise de pânico (/blog/crise-de-panico)
 - 2026-12-21: alcoolismo tratamento (/blog/tratamento-para-alcoolismo)
 - 2026-12-22: crise de ansiedade o que fazer (/blog/crise-de-ansiedade)
+- 2026-12-25: alcoolismo no brasil (/blog/alcoolismo-no-brasil)
