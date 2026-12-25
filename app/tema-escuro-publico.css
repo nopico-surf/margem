@@ -41,7 +41,7 @@
 
   /* Menu lateral. */
   .side-menu-panel {
-    background: var(--escuro-0b2a1f);
+    background: var(--colors-status-success-950);
   }
 
   .side-menu-backdrop {
@@ -96,7 +96,7 @@
      fundo branco para a câmera ler. */
   .contador-pix-tempo span:not(.contador-pix-separador),
   .cartao-pix-qr-imagem {
-    background: var(--escuro-ffffff);
+    background: var(--escuro-neutro-0);
   }
 
   /* A Mochila do Rolê é o quadriculado verde-limão, claro de propósito: dentro dela valem de novo os
@@ -116,18 +116,18 @@
     --colors-alpha-72: rgb(23 27 24 / 72%);
     --colors-alpha-80: rgb(23 27 24 / 80%);
     --colors-alpha-88: rgb(23 27 24 / 88%);
-    --colors-neutral-0: var(--escuro-ffffff);
-    --colors-neutral-50: var(--escuro-f4f6f4);
-    --colors-neutral-100: var(--escuro-e9ecea);
-    --colors-neutral-200: var(--escuro-dee3e0);
-    --colors-neutral-300: var(--escuro-d3dad6);
-    --colors-neutral-400: var(--escuro-aeb4b0);
-    --colors-neutral-600: var(--escuro-6c746f);
-    --colors-neutral-700: var(--escuro-515854);
-    --colors-neutral-800: var(--escuro-373d39);
-    --colors-neutral-900: var(--escuro-242925);
-    --colors-neutral-950: var(--escuro-171b18);
-    --layout-page-background: var(--escuro-ffffff);
+    --colors-neutral-0: var(--escuro-neutro-0);
+    --colors-neutral-50: var(--escuro-neutro-50);
+    --colors-neutral-100: var(--escuro-neutro-100);
+    --colors-neutral-200: var(--escuro-neutro-200);
+    --colors-neutral-300: var(--escuro-neutro-300);
+    --colors-neutral-400: var(--escuro-neutro-400);
+    --colors-neutral-600: var(--escuro-neutro-600);
+    --colors-neutral-700: var(--escuro-neutro-700);
+    --colors-neutral-800: var(--escuro-neutro-800);
+    --colors-neutral-900: var(--escuro-neutro-900);
+    --colors-neutral-950: var(--escuro-neutro-950);
+    --layout-page-background: var(--escuro-neutro-0);
     --shadow-elevated: var(--escuro-sombra-elevada-clara);
     --shadow-glow: var(--escuro-sombra-brilho-clara);
   }
@@ -155,5 +155,16 @@
   .mochila .btn[data-variante="secondary"]:not(:disabled),
   .mochila .btn[data-variante="transparent"]:not(:disabled) {
     color: var(--colors-brand-primary-800);
+  }
+
+  /* A mochila é clara: hover e pressionado voltam aos verdes escuros, por cima dos de tema-escuro.css. */
+  @media (hover: hover) {
+    .mochila .btn[data-variante="transparent"]:hover:not(:disabled):not([data-carregando="true"]) {
+      color: var(--colors-brand-primary-900);
+    }
+  }
+
+  .mochila .btn[data-variante="transparent"]:active:not(:disabled):not([data-carregando="true"]) {
+    color: var(--colors-brand-primary-950);
   }
 }

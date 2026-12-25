@@ -341,51 +341,34 @@
      como o Figma desenha 0.5px numa tela 1x. Usar com color-mix na cor da borda. */
   --border-hairline-forca: 100%;
 
-  /* Tema escuro (app/tema-escuro*.css). Não são variáveis do Figma: o nome é o próprio valor. */
-  --escuro-000000: #000000;
-  --escuro-055c40: #055c40;
-  --escuro-0b2a1f: #0b2a1f;
-  --escuro-10271f: #10271f;
-  --escuro-10272a: #10272a;
-  --escuro-10292e: #10292e;
-  --escuro-111412: #111412;
-  --escuro-12291f: #12291f;
-  --escuro-132a20: #132a20;
-  --escuro-143337: #143337;
-  --escuro-163528: #163528;
-  --escuro-171b18: #171b18;
-  --escuro-173a2b: #173a2b;
-  --escuro-1b201d: #1b201d;
-  --escuro-1d3a2c: #1d3a2c;
-  --escuro-232926: #232926;
-  --escuro-242925: #242925;
-  --escuro-2b2112: #2b2112;
-  --escuro-2e1917: #2e1917;
-  --escuro-2e3531: #2e3531;
-  --escuro-33270f: #33270f;
-  --escuro-373d39: #373d39;
-  --escuro-3a2c16: #3a2c16;
-  --escuro-3a423d: #3a423d;
-  --escuro-3d201d: #3d201d;
-  --escuro-515854: #515854;
-  --escuro-5a635e: #5a635e;
-  --escuro-6c746f: #6c746f;
-  --escuro-89908b: #89908b;
-  --escuro-8ed5b7: #8ed5b7;
-  --escuro-9ad4d1: #9ad4d1;
-  --escuro-a8e4c9: #a8e4c9;
-  --escuro-aeb4b0: #aeb4b0;
-  --escuro-b0e0df: #b0e0df;
-  --escuro-c5ccc8: #c5ccc8;
-  --escuro-d3dad6: #d3dad6;
-  --escuro-dee3e0: #dee3e0;
-  --escuro-e5a39e: #e5a39e;
-  --escuro-e6c27f: #e6c27f;
-  --escuro-e9ecea: #e9ecea;
-  --escuro-f4f6f4: #f4f6f4;
-  --escuro-f9dd9c: #f9dd9c;
-  --escuro-ffc4bd: #ffc4bd;
-  --escuro-ffffff: #ffffff;
+  /* Tema escuro (app/tema-escuro*.css). Feito à mão: estas cores não são variáveis do Figma.
+     Só entra cor que a paleta acima não cobre. Os neutros repetem o valor do claro porque o escuro
+     inverte os --colors-neutral-*. */
+  --escuro-borda: #2e3531;
+  --escuro-borda-forte: #5a635e;
+  --escuro-fundo-aviso: #33270f;
+  --escuro-fundo-aviso-suave: #2b2112;
+  --escuro-fundo-cartao: #1b201d;
+  --escuro-fundo-erro: #3d201d;
+  --escuro-fundo-erro-suave: #2e1917;
+  --escuro-fundo-info: #143337;
+  --escuro-fundo-pagina: #111412;
+  --escuro-fundo-verde: #12291f;
+  --escuro-fundo-verde-forte: #163528;
+  --escuro-neutro-0: #ffffff;
+  --escuro-neutro-50: #f4f6f4;
+  --escuro-neutro-100: #e9ecea;
+  --escuro-neutro-200: #dee3e0;
+  --escuro-neutro-300: #d3dad6;
+  --escuro-neutro-400: #aeb4b0;
+  --escuro-neutro-600: #6c746f;
+  --escuro-neutro-700: #515854;
+  --escuro-neutro-800: #373d39;
+  --escuro-neutro-900: #242925;
+  --escuro-neutro-950: #171b18;
+  --escuro-preto: #000000;
+  --escuro-texto-apoio: #c5ccc8;
+  --escuro-verde-800: #055c40;
   --escuro-sombra-elevada: 0 8px 24px -8px rgb(0 0 0 / 50%);
   --escuro-sombra-brilho: 0 0 32px rgb(0 0 0 / 50%);
   /* As do claro, para a Mochila do rolê, que continua clara sobre o quadriculado. */

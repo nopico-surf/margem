@@ -4,23 +4,28 @@
 @media screen and (prefers-color-scheme: dark) {
   /* Fundos de estado escuros e o texto deles claro. */
   .prumo {
-    --colors-brand-primary-50: var(--escuro-12291f);
-    --colors-status-success-50: var(--escuro-10271f);
-    --colors-status-success-100: var(--escuro-163528);
-    --colors-status-success-700: var(--escuro-8ed5b7);
-    --colors-status-success-900: var(--escuro-a8e4c9);
-    --colors-status-warning-50: var(--escuro-2b2112);
-    --colors-status-warning-100: var(--escuro-3a2c16);
-    --colors-status-warning-700: var(--escuro-e6c27f);
-    --colors-status-warning-900: var(--escuro-f9dd9c);
-    --colors-status-error-50: var(--escuro-2e1917);
-    --colors-status-error-100: var(--escuro-3d201d);
-    --colors-status-error-700: var(--escuro-e5a39e);
-    --colors-status-error-900: var(--escuro-ffc4bd);
-    --colors-status-info-50: var(--escuro-10272a);
-    --colors-status-info-100: var(--escuro-143337);
-    --colors-status-info-700: var(--escuro-9ad4d1);
-    --colors-status-info-900: var(--escuro-b0e0df);
+    --colors-brand-primary-50: var(--escuro-fundo-verde);
+    --colors-status-success-50: var(--escuro-fundo-verde);
+    --colors-status-success-100: var(--escuro-fundo-verde-forte);
+    --colors-status-success-700: var(--colors-status-success-300);
+    --colors-status-success-900: var(--colors-status-success-200);
+    --colors-status-warning-50: var(--escuro-fundo-aviso-suave);
+    --colors-status-warning-100: var(--escuro-fundo-aviso);
+    --colors-status-warning-700: var(--colors-status-warning-300);
+    --colors-status-warning-900: var(--colors-status-warning-200);
+    --colors-status-error-50: var(--escuro-fundo-erro-suave);
+    --colors-status-error-100: var(--escuro-fundo-erro);
+    --colors-status-error-700: var(--colors-status-error-300);
+    --colors-status-error-900: var(--colors-status-error-200);
+    --colors-status-info-50: var(--colors-status-info-950);
+    --colors-status-info-100: var(--escuro-fundo-info);
+    --colors-status-info-700: var(--colors-status-info-300);
+    --colors-status-info-900: var(--colors-status-info-200);
+  }
+
+  /* No Prumo o info-100 é um fundo escuro: o texto do aviso de IA usa o 900, que aqui é o claro. */
+  .prumo .familia-aviso-ia {
+    color: var(--colors-status-info-900);
   }
 
   /* Ícones no mesmo verde do texto ao lado; no botão primário, no escuro do texto dele. */
@@ -44,11 +49,11 @@
   }
 
   .prumo .side-menu-close svg {
-    --colors-neutral-0: var(--escuro-ffffff);
+    --colors-neutral-0: var(--escuro-neutro-0);
   }
 
   .familia.prumo:has(.familia-lp:not([style*="display: none"])) .app-header .btn {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   .prumo .dados-page {
@@ -57,12 +62,12 @@
 
   /* Texto sobre foto e sobre verde-escuro continua branco. */
   .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"]) {
-    background: var(--escuro-1b201d);
-    color: var(--escuro-ffffff);
+    background: var(--escuro-fundo-cartao);
+    color: var(--escuro-neutro-0);
   }
 
   .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"]) :is(h1, h2, .text-medium-regular, .familia-lp-rotulo, .figma-section-heading p) {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   .bloco-imagem:has(> .bloco-imagem-foto[src^="/assets/prumo-"])::after {
@@ -71,7 +76,7 @@
 
   @media (max-width: 47.99em) {
     .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"])::after {
-      background: linear-gradient(to top, var(--escuro-1b201d), transparent 30%);
+      background: linear-gradient(to top, var(--escuro-fundo-cartao), transparent 30%);
     }
   }
 
@@ -83,12 +88,12 @@
   .prumo .familia-cartao-marca :is(h2, p),
   .prumo .prumo-item[data-feito="true"] .prumo-item-n,
   .prumo .audio-player-botao {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   /* Botão verde-limão sobre a faixa: texto escuro, como no claro. */
   .prumo .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="primary"]:not(:disabled) {
-    color: var(--escuro-171b18);
+    color: var(--escuro-neutro-950);
   }
 
   /* Verdes usados como texto. */
@@ -125,17 +130,17 @@
   }
 
   .prumo .prumo-aviso-salvo {
-    background: var(--escuro-173a2b);
+    background: var(--escuro-fundo-verde-forte);
   }
 
   .prumo .familia-resultado-topo {
-    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-12291f);
-    background: var(--escuro-12291f);
+    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-fundo-verde);
+    background: var(--escuro-fundo-verde);
   }
 
   .prumo .dias-da-meta-acao,
   .prumo .dias-da-meta-dia[data-estado="livre"] {
-    color: var(--escuro-89908b);
+    color: var(--colors-neutral-500);
   }
 
   /* Faixas verde-limão do Pix: seguem com texto escuro e caixinhas brancas. */
@@ -145,18 +150,18 @@
   }
 
   .prumo .contador-pix-tempo {
-    color: var(--escuro-171b18);
+    color: var(--escuro-neutro-950);
   }
 
   .prumo .contador-pix-tempo span:not(.contador-pix-separador) {
-    background: var(--escuro-ffffff);
+    background: var(--escuro-neutro-0);
   }
 }
 
 @media screen and (prefers-color-scheme: dark) {
   /* O selo dos 14 dias tem o check verde-escuro sobre a estrela clara. */
   .prumo .selo-devolucao svg {
-    --colors-brand-primary-800: var(--escuro-055c40);
+    --colors-brand-primary-800: var(--escuro-verde-800);
   }
 
   /* Na janela "Por que pedimos esses dados?". */

@@ -12,7 +12,7 @@
   }
 
   .familia:has(.familia-lp:not([style*="display: none"])) .app-header .btn {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   /* ===== Textos verdes: 700 e 800 viram 300 ===== */
@@ -69,24 +69,24 @@
   .familia-cartao-marca,
   .familia-cartao-marca :is(h2, p),
   .prumo-item[data-feito="true"] .prumo-item-n {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   @media (hover: hover) {
     .oferta-programa-saiba-mais:hover {
-      color: var(--escuro-ffffff);
+      color: var(--escuro-neutro-0);
     }
   }
 
   /* Texto escuro sobre o amarelo da Margem. */
   .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="primary"]:not(:active) {
-    color: var(--escuro-171b18);
+    color: var(--escuro-neutro-950);
   }
 
   /* Topo da LP e blocos "Sem julgamento" e "Sua privacidade": cinza escuro com texto branco. */
   .bloco-imagem {
-    background: var(--escuro-232926);
-    color: var(--escuro-ffffff);
+    background: var(--escuro-neutro-900);
+    color: var(--escuro-neutro-0);
   }
 
   .bloco-imagem .text-medium-regular,
@@ -94,7 +94,7 @@
   .bloco-imagem h2,
   .bloco-imagem .figma-section-heading p,
   .bloco-imagem .familia-lp-rotulo {
-    color: var(--escuro-ffffff);
+    color: var(--escuro-neutro-0);
   }
 
   .bloco-imagem:has(> .bloco-imagem-foto)::after {
@@ -103,7 +103,7 @@
 
   @media (max-width: 47.99em) {
     .bloco-imagem[data-variante="topo"]:has(> .bloco-imagem-foto[src="/assets/prumo-topo.webp"])::after {
-      background: linear-gradient(to top, var(--escuro-232926), transparent 30%);
+      background: linear-gradient(to top, var(--escuro-neutro-900), transparent 30%);
     }
   }
 
@@ -114,25 +114,25 @@
   .audio-player,
   .familia-exercicio-item[data-feito="true"],
   .oferta-programa-corpo .oferta-programa-seguranca {
-    background: var(--escuro-132a20);
+    background: var(--escuro-fundo-verde);
   }
 
   .familia-resultado-topo {
-    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-132a20);
-    background: var(--escuro-132a20);
+    --familia-faixa-topo: 0 0 0 100vmax var(--escuro-fundo-verde);
+    background: var(--escuro-fundo-verde);
   }
 
   .escala-chip,
   .prumo-aviso-salvo,
   .prumo-aba[aria-current="page"] .prumo-aba-icone {
-    background: var(--escuro-1d3a2c);
+    background: var(--escuro-fundo-verde-forte);
   }
 
   /* ===== Avisos: amarelo, azul e erro ===== */
 
   .familia-cartao-alerta,
   .familia-variacao {
-    background: var(--escuro-33270f);
+    background: var(--escuro-fundo-aviso);
   }
 
   .prumo-nao-iniciado {
@@ -140,7 +140,7 @@
   }
 
   .familia-aviso-ia {
-    background: var(--escuro-10292e);
+    background: var(--colors-status-info-950);
     color: var(--colors-status-info-100);
   }
 
@@ -155,15 +155,15 @@
   /* ===== Outros ===== */
 
   .familia-video {
-    background: var(--escuro-000000);
+    background: var(--escuro-preto);
   }
 
   /* Modo discreto: a capa é um app de notas, lisa e clara nos dois temas, sem as cores da Margem.
      Os tokens voltam aos valores claros só dentro dela. */
   .modo-discreto-capa {
     color-scheme: light;
-    --colors-neutral-0: var(--escuro-ffffff);
-    --colors-neutral-800: var(--escuro-373d39);
+    --colors-neutral-0: var(--escuro-neutro-0);
+    --colors-neutral-800: var(--escuro-neutro-800);
     --colors-alpha-8: rgb(23 27 24 / 8%);
     --colors-alpha-16: rgb(23 27 24 / 16%);
     --colors-alpha-24: rgb(23 27 24 / 24%);
