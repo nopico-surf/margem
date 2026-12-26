@@ -75,7 +75,7 @@ Pense no que o uso dá para você. Sabendo isso, dá para procurar outro jeito d
 
 ## O que o uso tira de você?
 
-Pense em cada pergunta com calma. Se ajudar, escreva num papel ou no bloco de notas do celular:
+Pense em cada pergunta com calma. No fim desta semana, você escreve as respostas no exercício "Meus motivos":
 
 - O que ficaria melhor na sua vida se você usasse menos?
 - O que você quer proteger? Pode ser uma pessoa, a saúde, o dinheiro ou o trabalho.
@@ -289,6 +289,12 @@ Essas respostas entram no seu mapa, na semana 2. Se esquecer um dia, tudo bem.
 É uma lista curta do que fazer quando a vontade vier. Ela já vem montada com o que você contou no começo. Veja se faz sentido, mude o que quiser e salve.
 
 Para abrir na hora, vá à tela inicial do programa e toque em "Vontade", na barra de baixo.
+:::
+
+:::exercicio id=motivos acao=ficha_motivos
+**Meus motivos**
+
+Responda às três perguntas sobre o que o uso tira de você. As respostas ficam salvas nas Ferramentas.
 :::
 
 ## Onde pedir ajuda

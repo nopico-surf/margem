@@ -10,6 +10,7 @@ import { chamarApi } from "@/lib/familia/auth-cliente";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { AUTOEXCLUSAO_URL, MEDIDAS_DINHEIRO, TEXTOS_DINHEIRO } from "@/lib/familia/dinheiro";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Cuidar do dinheiro da casa" (briefing M6, C9; fila N13, T08). Seis medidas em cards recolhíveis, e a pessoa
 // escolhe uma para a semana. Quem marcou apostas vê primeiro o bloco da autoexclusão. O item do módulo 6 só
@@ -75,7 +76,7 @@ export function DinheiroCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => router.push("/familia/programa/modulo/6")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => voltarTela(router, "/familia/programa/modulo/6")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

@@ -56,6 +56,7 @@ export const TEXTOS_PROBLEMA_PRUMO = {
   planoB: "Se atrapalhar",
   planoQuando: "Quando começo",
   salvar: "Salvar meu plano",
+  comoFoi: "Testou? Como foi?",
   confirmacaoVoltar: "Voltar à semana",
 };
 
@@ -69,7 +70,45 @@ export const TEXTOS_PENSAMENTO_PRUMO = {
   respostaExemplo: "Por exemplo: na última vez, uma virou quantas?",
   salvar: "Salvar resposta",
   salva: "Resposta salva.",
+  comuns: "Toque em um parecido ou escreva o seu.",
+  jeitos: "Para montar a resposta, escolha um jeito.",
+  outro: "Escrever outro",
+  meus: "Meus pensamentos",
+  vezes: (total: number) => `Apareceu ${total} vezes`,
 };
+
+// Os exemplos e os quatro jeitos de responder são os do texto do módulo 6.
+export const PENSAMENTOS_COMUNS_PRUMO = [
+  "Eu mereço, depois de hoje",
+  "Uma vez só não faz diferença",
+  "Eu dou conta",
+  "Vou passar lá rapidinho",
+  "Já passei do combinado, agora tanto faz",
+];
+
+export const JEITOS_DE_RESPONDER_PRUMO = [
+  { id: "depois", rotulo: "Pensar no depois", pergunta: "Como você vai estar mais tarde e no dia seguinte?" },
+  { id: "amigo", rotulo: "Falar como amigo", pergunta: "O que você diria a um amigo com o mesmo pensamento?" },
+  { id: "motivo", rotulo: "Lembrar o motivo", pergunta: "Qual é o seu motivo para mudar, com as suas palavras?" },
+  { id: "sair", rotulo: "Sair ou chamar", pergunta: "Para onde você vai ou com quem vai falar?" },
+];
+
+export const AVALIACOES_PROBLEMA_PRUMO = ["Ajudou", "Ajudou em parte", "Não ajudou"];
+
+export type PensamentoSalvo = { id: string; pensamento: string; resposta: string; criado_em: string };
+
+// Um cartão por pensamento (o mesmo texto, sem contar maiúscula e ponto final, soma), com a resposta mais nova.
+// Recebe os registros do mais novo para o mais antigo.
+export function agruparPensamentos(registros: PensamentoSalvo[]) {
+  const grupos = new Map<string, PensamentoSalvo & { vezes: number }>();
+  for (const registro of registros) {
+    const chave = registro.pensamento.toLowerCase().replace(/[.!\s]+$/, "");
+    const grupo = grupos.get(chave);
+    if (grupo) grupo.vezes += 1;
+    else grupos.set(chave, { ...registro, vezes: 1 });
+  }
+  return [...grupos.values()];
+}
 
 export function sanitizarPensamento(entrada: unknown) {
   if (!entrada || typeof entrada !== "object") return null;

@@ -39,6 +39,7 @@ import { ITEM_NOVO_CONVITE_M8 } from "@/lib/familia/modulo8";
 import { fotoPequena } from "@/lib/foto-pequena";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Preparar o convite" (briefing M5, C6): 5 passos, um por tela, com "Passo X de 5". Cada passo grava
 // ao avançar, e voltar a esta tela abre no passo seguinte ao último concluído. Com os 5 passos feitos,
@@ -148,7 +149,7 @@ export function ConviteCliente({ profissionais, temTreino }: { profissionais: Pr
   // Passos empilhados voltam pelo histórico. Abrindo no meio (passo salvo), volta pro passo de antes.
   const voltarUmPasso = () => {
     if (podeVoltar) return voltar();
-    if (tela === "intro" || tela === 1) return router.push(`/familia/programa/modulo/${modulo}`);
+    if (tela === "intro" || tela === 1) return voltarTela(router, `/familia/programa/modulo/${modulo}`);
     trocar((tela - 1) as Tela);
     window.scrollTo({ top: 0 });
   };

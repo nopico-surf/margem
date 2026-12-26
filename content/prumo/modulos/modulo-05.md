@@ -271,8 +271,8 @@ Conte a um profissional exatamente o que você usa. Quem atende precisa saber pa
 **Salvar duas frases:** Escolha duas frases prontas ou escreva as suas. Elas ficam salvas nas Ferramentas.
 :::
 
-:::exercicio id=acesso acao=marcar
-**Deixar o uso menos à mão:** Escolha uma coisa para fazer nesta semana, como apagar um contato ou sair de um grupo. Quando fizer, volte aqui e marque.
+:::exercicio id=acesso acao=ficha_ambiente
+**Deixar o uso menos à mão:** Escolha uma coisa para fazer nesta semana, como apagar um contato ou sair de um grupo, e escreva na ficha.
 :::
 
 :::exercicio id=pedido acao=marcar,simulador cenario=pedir-apoio
@@ -281,7 +281,7 @@ Conte a um profissional exatamente o que você usa. Quem atende precisa saber pa
 
 ## Na prática, nesta semana
 
-- Escolher uma frase de recusa e deixar salva no celular.
+- Escolher uma frase de recusa e deixar salva em Frases para dizer não.
 - Ensaiar no treino de conversa.
 - Fazer uma coisa para deixar o uso menos à mão. Uma só já conta.
 - Pedir ajuda a uma pessoa de confiança.

@@ -13,7 +13,7 @@ import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { ANTES, rotuloDaSituacao } from "@/lib/prumo/diario";
@@ -176,7 +176,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     else irPara("6");
   }
 
-  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : voltarPrumo(router.push, destinoDeSaida))} rotuloVoltar="Voltar" />;
+  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : voltarTela(router, destinoDeSaida))} rotuloVoltar="Voltar" />;
 
   const carrossel = (
     <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-escorregar" />

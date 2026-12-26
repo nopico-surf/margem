@@ -11,7 +11,7 @@ import { focarCampo } from "@/lib/familia/campo";
 import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { GRUPOS_DE_IDEIAS_PRUMO, TEXTOS_GOSTA_PRUMO as T } from "@/lib/prumo/gosta";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
@@ -54,7 +54,7 @@ export function GostaPrumo() {
   if (!lido) return <EsqueletoFamilia />;
 
   const preenchidos = itens.filter((item) => item.trim()).length;
-  const voltar = () => voltarPrumo(router.push, HREF_PAINEL_PRUMO);
+  const voltar = () => voltarTela(router, HREF_PAINEL_PRUMO);
 
   // Tocar numa ideia entra no primeiro campo vazio. Com os dois cheios, não apaga nada.
   function usarIdeia(ideia: string) {

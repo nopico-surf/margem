@@ -2,7 +2,7 @@
 numero: 8
 titulo: "Manter o que mudou e saber o que fazer se escorregar"
 descricao: "Montar um plano para depois das 8 semanas, saber o que fazer se escorregar e quando buscar mais ajuda."
-regua: "Chegar ao fim do programa pode dar alívio e também medo de ficar sem o apoio da semana. É comum sentir os dois. O seu plano para a vontade e o botão 'Contar que usei' continuam na tela de início."
+regua: "Chegar ao fim do programa pode dar alívio e também medo de ficar sem o apoio da semana. É comum sentir os dois. O seu plano para a vontade continua na aba Vontade, e o 'Se eu escorregar', em Ferramentas."
 publicado: true
 audio: ""
 video: ""
@@ -20,8 +20,7 @@ que fica sempre disponível no painel.
 
 Contrato: fila P3, P3-T05 (familia com vírgula = "ou"; meta). Ferramentas:
 - plano_vontade (P3-T10): conferir as duas pessoas do plano, que são as mesmas que o "Usei fora do que combinei" mostra.
-- marcar: o plano para depois (sinais, situações, quem chamar) é escrito onde a pessoa preferir; o Prumo não tem
-  ferramenta para ele nesta versão.
+- ficha_continuidade: o plano para depois (sinais, situações, quem chamar), na ficha do Prumo (lib/prumo/fichas.ts).
 - profissional: carrossel de profissionais (ação já tratada pelo ExercicioSemana, P3-T05).
 - @resumo: o resumo das 8 semanas do Prumo (P3-T05, item 8).
 
@@ -89,7 +88,7 @@ Os dias bons que vieram antes continuam valendo.
 3. **Deixar decisões grandes para depois.** Nem "nunca mais", nem "agora tanto faz".
 4. **No dia seguinte, lembrar o que veio antes:** onde você estava, com quem e o que sentiu.
 
-O botão "Contar que usei" fica na tela de início, para tocar a qualquer hora. Ele mostra o que fazer, um passo de cada vez.
+O botão "Se eu escorregar" fica em Ferramentas, para tocar a qualquer hora. Ele mostra o que fazer, um passo de cada vez.
 
 ## Seu plano para os próximos meses
 
@@ -248,11 +247,11 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 ## Exercício da semana
 
 :::exercicio id=escorregar acao=plano_vontade
-**Quem chamar se escorregar:** Abra o seu plano para a vontade e confira se as duas pessoas ainda são as certas. São elas que aparecem quando você toca em "Contar que usei".
+**Quem chamar se escorregar:** Abra o seu plano para a vontade e confira se as duas pessoas ainda são as certas. São elas que aparecem quando você toca em "Se eu escorregar", em Ferramentas.
 :::
 
-:::exercicio id=continuidade acao=marcar
-**Meu plano para os próximos meses:** No papel ou no celular, anote três sinais de que a vontade pode voltar, uma situação que vem aí e quem chamar. Exemplo: "Dormir mal. Festa de fim de ano. Minha irmã." Quando fizer, marque aqui.
+:::exercicio id=continuidade acao=ficha_continuidade
+**Meu plano para os próximos meses:** Escreva três sinais de que a vontade pode voltar, uma situação que vem aí e quem chamar. Exemplo: "Dormir mal. Festa de fim de ano. Minha irmã."
 :::
 
 :::exercicio id=ajuda acao=profissional
@@ -301,6 +300,6 @@ Em emergência, ligue 192. Para conversar, a qualquer hora e de graça, 188.
 
 Talvez muita coisa tenha mudado, talvez pouca. O que você montou continua no programa, para usar quando quiser.
 
-Se a vontade voltar, abra o seu plano. Se escorregar, toque em "Contar que usei".
+Se a vontade voltar, abra o seu plano. Se escorregar, toque em "Se eu escorregar", em Ferramentas.
 
 @resumo

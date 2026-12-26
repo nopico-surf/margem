@@ -14,6 +14,7 @@ import { TextoComLinks } from "@/components/prumo/LinkProfissional";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import type { MetaPrumo as Meta } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { voltarTela } from "@/lib/voltar";
 
 // Meta do programa (fila docs/prumo/P2-P4-fila.md, P3-T07): a mesma rota do ":::escolha id=meta" do módulo 1.
 // Pré-seleciona a meta atual ou a sugestão do diagnóstico. O aviso de abstinência não bloqueia o salvar.
@@ -64,7 +65,7 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => router.push(HREF_PAINEL_PRUMO)}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => voltarTela(router, HREF_PAINEL_PRUMO)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

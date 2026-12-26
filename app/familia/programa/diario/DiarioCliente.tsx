@@ -33,6 +33,7 @@ import {
 } from "@/lib/familia/diario";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // Diário do programa (briefing M2). Uma pergunta por tela, no padrão do diagnóstico e da escala, com
 // "Pular" em todas. Telas: abertura (só na primeira vez), o que anotar, quando, as perguntas do tipo,
@@ -183,7 +184,7 @@ export function DiarioCliente({ profissionais }: { profissionais: ProfissionalCa
         className="familia-voltar"
         type="button"
         aria-label="Voltar"
-        onClick={() => (podeVoltar ? voltar() : router.push("/familia/programa"))}
+        onClick={() => (podeVoltar ? voltar() : voltarTela(router, "/familia/programa"))}
       >
         <GlifoArrowBack size={24} />
       </button>

@@ -241,6 +241,12 @@ Muitas tradições falam em viver um dia de cada vez. Aqui é igual: cuide do di
 Escolha o tipo e os dias desta semana. Nos dias combinados, marque em Meu combinado quando cumprir: dia sem marca fica em branco, nunca como erro.
 :::
 
+:::exercicio id=ambiente acao=ficha_ambiente
+**Arrumar o ambiente**
+
+Escreva o que tirar de casa, que contato silenciar, onde deixar o dinheiro e quais são os dias mais difíceis.
+:::
+
 :::exercicio id=bloqueio acao=marcar familia=apostas
 **Bloquear as apostas**
 

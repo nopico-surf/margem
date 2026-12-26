@@ -118,7 +118,7 @@ Não mude a dose por conta própria. O plano mira o que vem antes, e o [médico]
 :::se familia=remedio_indefinido
 ## Se você não sabe qual é o remédio
 
-Anote no celular o nome que está na caixa, a hora em que você toma e o que sente antes. Leve essa anotação à UBS, junto com a receita, se tiver.
+No exercício "Levar ao serviço de saúde", escreva o nome que está na caixa, a hora em que você toma e o que sente antes. Mostre na UBS, junto com a receita, se tiver.
 :::
 
 :::se familia=opioide
@@ -194,7 +194,7 @@ Se der, olhe o extrato do banco e do cartão dos últimos meses: ele mostra os d
 :::se familia=outra
 ## Se a substância não está na lista
 
-Anote no celular de onde vem a substância, com o que você mistura e o que o corpo sente depois. Isso ajuda alguém do CAPS AD a te orientar.
+No exercício "Levar ao serviço de saúde", escreva de onde vem a substância, com o que você mistura e o que o corpo sente depois. Isso ajuda alguém do CAPS AD a te orientar.
 :::
 
 ## Se a vontade vier agora
@@ -204,6 +204,12 @@ Lembrar do uso pode dar vontade. Espere 15 minutos antes de decidir, ande um pou
 Olhar para si com gentileza também é cuidado. Muitas tradições chamam isso de se conhecer.
 
 ## Exercícios da semana
+
+:::exercicio id=saude acao=ficha_saude familia=remedio_indefinido,outra
+**Levar ao serviço de saúde**
+
+Preencha o que você souber sobre o que usa. A ficha fica salva nas Ferramentas, para mostrar na UBS ou no CAPS AD.
+:::
 
 :::exercicio id=mapa acao=ultima_vez
 **A sua última vez**

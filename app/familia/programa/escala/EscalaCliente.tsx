@@ -42,6 +42,7 @@ import {
   type OrigemEscala,
 } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { voltarTela } from "@/lib/voltar";
 
 // Escala "Como está a sua vida" + meta da semana (componentes-parte1, C1), no padrão "uma pergunta
 // por tela" do diagnóstico. Telas: 1 abertura, 2 a 9 uma área por tela, 10 resultado, 11 criar a
@@ -207,7 +208,7 @@ export function EscalaCliente({ profissionais }: { profissionais: ProfissionalCa
     return (
       <section className="familia-pergunta">
         <div className="familia-pergunta-topo">
-          <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => router.push(`/familia/programa/modulo/${moduloDeVolta}`)}>
+          <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => voltarTela(router, `/familia/programa/modulo/${moduloDeVolta}`)}>
             <GlifoArrowBack size={24} />
           </button>
         </div>
@@ -356,7 +357,7 @@ export function EscalaCliente({ profissionais }: { profissionais: ProfissionalCa
     return (
       <section className="familia-pergunta">
         <div className="familia-pergunta-topo">
-          <button className="familia-voltar" type="button" aria-label="Voltar para o resultado" onClick={() => (podeVoltar ? voltar() : irPara({ tela: "resultado" }))}>
+          <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => (podeVoltar ? voltar() : voltarTela(router, `/familia/programa/modulo/${moduloDeVolta}`))}>
             <GlifoArrowBack size={24} />
           </button>
         </div>

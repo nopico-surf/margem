@@ -4,7 +4,8 @@ import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-
 // Meta pequena da semana do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T07), em prumo_meta_semana. Mesmas regras
 // da /api/familia/meta. A meta do programa é outra rota (../meta).
 // GET: a meta ativa (ou null). POST { meta, hoje }: cria a da semana de `hoje` ou edita a ativa, e marca os
-// itens de ação escala e meta_pequena. PATCH { data, hoje }: marca ou desmarca um dia.
+// itens de ação escala e meta_pequena. PATCH { data, hoje }: marca ou desmarca um dia; numa semana nova, fecha a
+// linha antiga e abre outra com o mesmo cuidado.
 
 const CAMPOS = "id, area, texto, dias, momento, confianca, obstaculo_plano, semana_inicio, status, dias_feitos";
 
@@ -54,9 +55,23 @@ export async function PATCH(request: Request) {
   const { user, supabase } = conferido;
   const corpo = (await request.json().catch(() => null)) as { hoje?: unknown; data?: unknown } | null;
   if (!dataValida(corpo?.hoje) || !dataValida(corpo?.data)) return Response.json({ error: "data_invalida" }, { status: 400 });
-  const atual = await metaAtiva(conferido);
+  let atual = await metaAtiva(conferido);
   if (atual.falhou) return falhaAoLer();
   if (!atual.meta) return Response.json({ error: "sem_meta" }, { status: 404 });
+  const semana = segundaDaSemana(corpo.hoje as string);
+  if (atual.meta.semana_inicio < semana) {
+    const { id, area, texto, dias, momento, confianca, obstaculo_plano, dias_feitos: feitos } = atual.meta;
+    const fechada = await supabase
+      .from("prumo_meta_semana")
+      .update({ status: feitos.length ? "parcial" : "nao_deu", atualizado_em: new Date().toISOString() })
+      .eq("id", id)
+      .eq("user_id", user.id);
+    if (fechada.error) return falhaAoSalvar(fechada.error.message);
+    const aberta = await supabase.from("prumo_meta_semana").insert({ user_id: user.id, area, texto, dias, momento, confianca, obstaculo_plano, semana_inicio: semana });
+    if (aberta.error) return falhaAoSalvar(aberta.error.message);
+    atual = await metaAtiva(conferido);
+    if (atual.falhou || !atual.meta) return falhaAoLer();
+  }
   const dias_feitos = alternarDiaFeito(atual.meta, corpo.data as string, corpo.hoje as string);
   if (!dias_feitos) return Response.json({ error: "dia_fora_da_semana" }, { status: 400 });
   const { error } = await supabase

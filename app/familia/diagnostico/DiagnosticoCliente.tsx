@@ -14,6 +14,7 @@ import { lerRespostasLocais, salvarRespostasLocais, temSessao } from "@/lib/fami
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 const PROBLEMAS_DA_LP: Problema[] = ["alcool", "outras_drogas", "apostas"];
 
@@ -106,7 +107,7 @@ export function DiagnosticoCliente() {
           className="familia-voltar"
           type="button"
           aria-label="Voltar para a pergunta anterior"
-          onClick={() => (podeVoltar ? voltar() : router.push(HREF_LP_FOLEGO))}
+          onClick={() => (podeVoltar ? voltar() : voltarTela(router, HREF_LP_FOLEGO))}
         >
           <GlifoArrowBack size={24} />
         </button>

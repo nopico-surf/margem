@@ -27,7 +27,7 @@ const { trackPrumo } = await import("../lib/prumo/eventos.ts");
 const { ROTA_COM_RESPOSTAS } = await import("../lib/sem-medicao.ts");
 const { rotaComModoDiscreto } = await import("../lib/familia/modo-discreto.ts");
 const { acessoAoPrograma } = await import("../lib/prumo/acesso.ts");
-const { programaPrumoFechado } = await import("../lib/prumo/config.ts");
+const { programaPrumoFechado, PRUMO_PROGRAMA_LIGADO } = await import("../lib/prumo/config.ts");
 
 const enviados = () => globalThis.__eventos;
 const limpar = () => (globalThis.__eventos.length = 0);
@@ -98,7 +98,7 @@ test("com o programa desligado, só a produção fica fechada", () => {
   const antes = process.env.VERCEL_ENV;
   try {
     process.env.VERCEL_ENV = "production";
-    assert.equal(programaPrumoFechado(), true);
+    assert.equal(programaPrumoFechado(), !PRUMO_PROGRAMA_LIGADO);
     for (const ambiente of ["preview", "development"]) {
       process.env.VERCEL_ENV = ambiente;
       assert.equal(programaPrumoFechado(), false, ambiente);

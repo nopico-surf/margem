@@ -2,7 +2,7 @@
 
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Accordion } from "@/components/ui/Accordion";
@@ -24,7 +24,17 @@ import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
-import { PASSOS_PROBLEMA_PRUMO, PROBLEMAS_EXEMPLO_PRUMO, TEXTOS_PENSAMENTO_PRUMO as P, TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA } from "@/lib/prumo/problema";
+import {
+  agruparPensamentos,
+  AVALIACOES_PROBLEMA_PRUMO,
+  JEITOS_DE_RESPONDER_PRUMO,
+  PASSOS_PROBLEMA_PRUMO,
+  PENSAMENTOS_COMUNS_PRUMO,
+  PROBLEMAS_EXEMPLO_PRUMO,
+  TEXTOS_PENSAMENTO_PRUMO as P,
+  TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA,
+  type PensamentoSalvo,
+} from "@/lib/prumo/problema";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -152,7 +162,7 @@ function Passos() {
 
   function voltar() {
     if (typeof tela === "number" && tela > 0) return podeVoltar ? voltarEtapa() : trocar((tela - 1) as Tela);
-    voltarPrumo(router.push, VOLTA);
+    voltarTela(router, VOLTA);
   }
 
   function adicionarIdeia() {
@@ -171,6 +181,20 @@ function Passos() {
     if (!resposta?.ok) return setNaoSalvou(true);
     setSalvo(dados);
     concluir("salvo");
+  }
+
+  async function avaliar(avaliacao: string) {
+    if (!salvo) return;
+    setNaoSalvou(false);
+    // O plano recém-salvo ainda não tem id: lê de volta antes de avaliar.
+    let id = salvo.id;
+    if (!id) {
+      const lido = await chamarApi(ROTA).catch(() => null);
+      if (lido?.ok) id = ((await lido.json()) as { problema: Problema | null }).problema?.id;
+    }
+    const resposta = id ? await chamarApi(ROTA, { method: "PATCH", body: JSON.stringify({ id, avaliacao }) }).catch(() => null) : null;
+    if (!resposta?.ok) return setNaoSalvou(true);
+    setSalvo({ ...salvo, id, avaliacao });
   }
 
   // Topo de toda tela de passos, como no check-in: voltar, barra e "Passo n de N".
@@ -214,6 +238,23 @@ function Passos() {
           <h1 className="header-large">{TEXTOS_PROBLEMA.planoTitulo}</h1>
         </header>
         {salvo && cartaoDoPlano(salvo)}
+        {salvo && (
+          <div className="familia-secao">
+            <p className="label-medium-medium">{TEXTOS_PROBLEMA.comoFoi}</p>
+            <div className="familia-chips" role="radiogroup" aria-label={TEXTOS_PROBLEMA.comoFoi}>
+              {AVALIACOES_PROBLEMA_PRUMO.map((opcao) => (
+                <Button key={opcao} tamanho="small" redondo variante={salvo.avaliacao === opcao ? "primary" : "secondary"} onClick={() => void avaliar(opcao)}>
+                  {opcao}
+                </Button>
+              ))}
+            </div>
+            {naoSalvou && (
+              <p className="text-small-regular familia-erro" role="alert">
+                {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
+              </p>
+            )}
+          </div>
+        )}
         <div className="familia-acoes">
           <Button tamanho="medium" larguraTotal href={VOLTA}>
             {TEXTOS_PROBLEMA.confirmacaoVoltar}
@@ -440,13 +481,21 @@ function Pensamento() {
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  const [salvos, setSalvos] = useState<PensamentoSalvo[]>([]);
+  const [jeito, setJeito] = useState<string | null>(null);
+
+  async function lerSalvos(resposta: Response | null) {
+    if (resposta?.ok) setSalvos(((await resposta.json()) as { pensamentos: PensamentoSalvo[] }).pensamentos);
+  }
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
     let ativo = true;
     (async () => {
       const aberta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/problema?etapa=pensamento`, ROTA);
-      if (aberta && ativo) setLido(true);
+      if (!aberta || !ativo) return;
+      await lerSalvos(aberta);
+      if (ativo) setLido(true);
     })();
     return () => {
       ativo = false;
@@ -463,8 +512,9 @@ function Pensamento() {
     setNaoSalvou(false);
     const gravado = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ pensamento: { pensamento, resposta } }) }).catch(() => null);
     setSalvando(false);
-    if (gravado?.ok) setSalvo(true);
-    else setNaoSalvou(true);
+    if (!gravado?.ok) return setNaoSalvou(true);
+    setSalvo(true);
+    await lerSalvos(await chamarApi(ROTA).catch(() => null));
   }
 
   function escrever(definir: (valor: string) => void) {
@@ -476,13 +526,29 @@ function Pensamento() {
 
   return (
     <section className="familia-pergunta">
-      <TopoComProgresso onVoltar={() => router.push(VOLTA)} rotuloVoltar="Voltar" />
+      <TopoComProgresso onVoltar={() => voltarTela(router, VOLTA)} rotuloVoltar="Voltar" />
       <header className="familia-titulo">
         <h1 className="header-large">{P.titulo}</h1>
         <p className="text-large">{P.explicacao}</p>
       </header>
+      <p className="text-medium-regular familia-texto-suave">{P.comuns}</p>
+      <div className="familia-chips" role="group" aria-label={P.comuns}>
+        {PENSAMENTOS_COMUNS_PRUMO.map((frase) => (
+          <Button key={frase} tamanho="small" redondo variante={pensamento === frase ? "primary" : "secondary"} onClick={() => escrever(setPensamento)(frase)}>
+            {frase}
+          </Button>
+        ))}
+      </div>
       <InputText id="pensamento" rotulo={P.pensamento} descricao={P.pensamentoExemplo} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setPensamento)} />
-      <InputText id="pensamento-resposta" rotulo={P.resposta} descricao={P.respostaExemplo} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
+      <p className="text-medium-regular familia-texto-suave">{P.jeitos}</p>
+      <div className="familia-chips" role="radiogroup" aria-label={P.jeitos}>
+        {JEITOS_DE_RESPONDER_PRUMO.map((item) => (
+          <Button key={item.id} tamanho="small" redondo variante={jeito === item.id ? "primary" : "secondary"} onClick={() => setJeito(jeito === item.id ? null : item.id)}>
+            {item.rotulo}
+          </Button>
+        ))}
+      </div>
+      <InputText id="pensamento-resposta" rotulo={P.resposta} descricao={JEITOS_DE_RESPONDER_PRUMO.find((item) => item.id === jeito)?.pergunta ?? P.respostaExemplo} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
       {risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
@@ -502,13 +568,42 @@ function Pensamento() {
         </p>
       )}
       {salvo ? (
-        <Button tamanho="medium" larguraTotal href={VOLTA}>
-          {TEXTOS_PROBLEMA.confirmacaoVoltar}
-        </Button>
+        <div className="familia-acoes">
+          <Button tamanho="medium" larguraTotal href={VOLTA}>
+            {TEXTOS_PROBLEMA.confirmacaoVoltar}
+          </Button>
+          <Button
+            variante="secondary"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              setPensamento("");
+              setResposta("");
+              setJeito(null);
+              setSalvo(false);
+            }}
+          >
+            {P.outro}
+          </Button>
+        </div>
       ) : (
         <Button tamanho="medium" larguraTotal disabled={!pensamento.trim() || !resposta.trim()} carregando={salvando} onClick={() => void salvar()}>
           {P.salvar}
         </Button>
+      )}
+      {salvos.length > 0 && (
+        <>
+          <h2 className="header-medium">{P.meus}</h2>
+          {agruparPensamentos(salvos).map((item) => (
+            <div key={item.id} className="familia-cartao">
+              <p className="text-large">
+                <strong>{item.pensamento}</strong>
+              </p>
+              <p className="text-large">{item.resposta}</p>
+              {item.vezes > 1 && <p className="text-medium-regular familia-texto-suave">{P.vezes(item.vezes)}</p>}
+            </div>
+          ))}
+        </>
       )}
     </section>
   );

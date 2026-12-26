@@ -25,6 +25,7 @@ import type { FraseSalva } from "@/lib/familia/frases";
 import type { Resultado } from "@/lib/familia/resultado";
 import { SAI_PARA_SE_PROTEGER } from "@/lib/familia/diario";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Como foi a conversa" (briefing M1, item 2): uma tela de rolagem curta e o retorno depois de salvar.
 //
@@ -113,7 +114,7 @@ export function ConversaCliente() {
 
   const topo = (
     <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => router.push(hrefModulo)}>
+      <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => voltarTela(router, hrefModulo)}>
         <GlifoArrowBack size={24} />
       </button>
     </div>

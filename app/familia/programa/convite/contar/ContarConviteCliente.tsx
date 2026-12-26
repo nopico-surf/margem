@@ -10,6 +10,7 @@ import { chamarApi } from "@/lib/familia/auth-cliente";
 import { alvoDoAgendar, OPCOES_DO_PAINEL, RESPOSTAS_DO_CONVITE, TEXTOS_CONVITE, type Convite, type ProfissionalDoConvite, type ResultadoConvite } from "@/lib/familia/convite";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Contar como foi o convite" (briefing M5). No módulo: Aceitou · Disse que vai pensar · Disse não. No
 // painel (?origem=painel): Sim · Vou pensar · Não · Ainda não convidei. Tocar numa resposta já grava (o
@@ -71,7 +72,7 @@ export function ContarConviteCliente({ profissionais }: { profissionais: Profiss
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => router.push(destino)}>
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => voltarTela(router, destino)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

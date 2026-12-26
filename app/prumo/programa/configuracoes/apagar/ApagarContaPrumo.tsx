@@ -13,6 +13,7 @@ import { TEXTOS_APAGAR_PRUMO as T } from "@/lib/prumo/configuracoes";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { voltarTela } from "@/lib/voltar";
 
 // Confirmação de apagar a conta do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T16), no modelo do ApagarContaCliente
 // do Fôlego. Depois de apagar: sai da sessão só neste aparelho (a saída geral derrubaria o Fôlego de quem tem os
@@ -67,7 +68,7 @@ export function ApagarContaPrumo() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => router.push(HREF_CONFIGURACOES)}>
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => voltarTela(router, HREF_CONFIGURACOES)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

@@ -15,7 +15,7 @@ import { useRascunho } from "@/lib/prumo/rascunho";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { rotuloDaOpcao, type Gatilho } from "@/lib/prumo/diagnostico";
 import { ANTES, COM_QUEM, ONDE, RESOLVEU, rotuloDaSituacao, type Opcao } from "@/lib/prumo/diario";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
@@ -217,7 +217,7 @@ export function MapaPrumo() {
     return (
       <section className="familia-pergunta">
         {topoDePassos(indice + 1, total, () =>
-          podeVoltar ? voltar() : editando ? trocar({ tela: "resumo" }) : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : voltarPrumo(router.push, HREF_MODULO),
+          podeVoltar ? voltar() : editando ? trocar({ tela: "resumo" }) : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : voltarTela(router, HREF_MODULO),
         )}
         <header className="familia-titulo">
           <p className="text-medium-regular familia-texto-suave">{T.ultimaVezTitulo}</p>
@@ -364,7 +364,7 @@ export function MapaPrumo() {
   return (
     <section className="familia-pergunta">
       {topoDePassos(passoDoPlano + 1, TOTAL_PLANO, () =>
-        podeVoltar ? voltar() : passoDoPlano ? trocar({ tela: "plano", indice: passoDoPlano - 1 }) : voltarPrumo(router.push, HREF_MODULO),
+        podeVoltar ? voltar() : passoDoPlano ? trocar({ tela: "plano", indice: passoDoPlano - 1 }) : voltarTela(router, HREF_MODULO),
       )}
       <header className="familia-titulo">
         <p className="text-medium-regular familia-texto-suave">{T.planoTitulo}</p>

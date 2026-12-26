@@ -52,6 +52,7 @@ import {
 } from "@/lib/prumo/escala";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { voltarTela } from "@/lib/voltar";
 
 // Escala "Como está a sua vida" + meta pequena do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T07): cópia do
 // EscalaCliente do Fôlego, sem apelido. Telas: 1 abertura, 2 a 9 uma área por tela, 10 resultado, 11 criar a
@@ -143,6 +144,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [conferidos, setConferidos] = useState([false, false, false]);
   const [conferiu, setConferiu] = useState(false);
   const [metaSalva, setMetaSalva] = useState<Meta | null>(null);
+  // Aberta por "Cuidado da semana" com um cuidado já salvo: mostra os dias para marcar, sem o texto de "salvo".
+  const [vendo, setVendo] = useState(false);
   // Meta ativa ao abrir a tela: ao escolher a mesma área, "Ver e editar" parte dela em vez de um campo vazio.
   const [metaAtiva, setMetaAtiva] = useState<Meta | null>(null);
 
@@ -163,6 +166,14 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (origemDaUrl === "modulo7") setAnterior(etapaDaUrl ? (escalas[1]?.notas ?? null) : ultima);
       setMetaAtiva(meta);
       const sugerida = ultima ? areaSugerida(ultima) : null;
+      if (etapaDaUrl === "editar" && meta && (!guardado || guardado.etapa.tela === "salva" || guardado.etapa.tela === "resultado")) {
+        if (ultima) setNotas(ultima);
+        preencherMeta(meta);
+        setMetaSalva(meta);
+        setVendo(true);
+        trocar({ tela: "salva" });
+        return setAberta(true);
+      }
       if (guardado) {
         setNotas(guardado.notas);
         setAnterior(guardado.anterior);
@@ -191,10 +202,6 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       } else if (etapaDaUrl === "criar" && ultima) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
-      } else if (etapaDaUrl === "editar" && meta) {
-        if (ultima) setNotas(ultima);
-        preencherMeta(meta);
-        trocar({ tela: "meta", passo: 0 });
       } else if (etapaDaUrl === "meta" && ultima) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
@@ -442,9 +449,9 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
             } else if (podeVoltar) voltar();
             else if (passo > 0) trocar({ tela: "meta", passo: passo - 1 });
-            else irPara({ tela: "resultado" });
+            else voltarTela(router, `/prumo/programa/modulo/${moduloDeVolta}`);
           }}
-          rotuloVoltar={passo === 0 ? "Voltar para o resultado" : "Voltar para a etapa anterior"}
+          rotuloVoltar={passo === 0 ? "Voltar" : "Voltar para a etapa anterior"}
           atual={passo + 1}
           total={TOTAL_PASSOS_META}
         />
@@ -454,7 +461,11 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             <h1 className="header-large">{TEXTOS_META.titulo}</h1>
             <div className="escala-meta-area">
               <span className="escala-chip label-small-medium">{nomeDaArea(area)}</span>
-              <Button variante="transparent" tamanho="small" onClick={() => (podeVoltar ? voltar() : irPara({ tela: "resultado" }))}>
+              <Button variante="transparent" tamanho="small" onClick={() => {
+                if (podeVoltar && !editando) return voltar();
+                setEditando(false);
+                irPara({ tela: "resultado" });
+              }}>
                 Escolher outra área
               </Button>
             </div>
@@ -628,11 +639,19 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
 
   // ===== Tela 12: meta salva =====
   const hoje = dataLocal();
+  const semana = segundaDaSemana(hoje);
+  // Cuidado de uma semana que já passou: os dias mostrados são os desta, ainda em branco.
+  const destaSemana = metaSalva?.semana_inicio === semana;
   return (
     <section className="familia-pergunta">
-      <p className="header-small" role="status">
-        {TEXTOS_META.salva}
-      </p>
+      {vendo && <VoltarPrumo href="/prumo/programa/ferramentas" rotulo="Voltar" />}
+      {vendo ? (
+        <h1 className="header-large">Cuidado da semana</h1>
+      ) : (
+        <p className="header-small" role="status">
+          {TEXTOS_META.salva}
+        </p>
+      )}
       {metaSalva && (
         <div className="familia-cartao">
           <span className="label-small-medium familia-texto-suave">Seu cuidado · {nomeDaArea(metaSalva.area)}</span>
@@ -640,8 +659,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           <DiasDaMeta
             key={marcacoesPerdidas}
             dias={metaSalva.dias}
-            diasFeitos={metaSalva.dias_feitos}
-            semanaInicio={metaSalva.semana_inicio ?? segundaDaSemana(hoje)}
+            diasFeitos={destaSemana ? metaSalva.dias_feitos : []}
+            semanaInicio={semana}
             hoje={hoje}
             onAlternar={async (data) => {
               setNaoSalvou(false);
@@ -658,15 +677,31 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           )}
         </div>
       )}
-      <p className="text-large">{TEXTOS_META.ondeAchar}</p>
-      <div className="familia-acoes">
-        <Button tamanho="medium" larguraTotal href={`/prumo/programa/modulo/${moduloDeVolta}`}>
-          Voltar à semana
+      {vendo ? (
+        <Button
+          variante="secondary"
+          tamanho="medium"
+          larguraTotal
+          onClick={() => {
+            setVendo(false);
+            irPara({ tela: "meta", passo: 0 });
+          }}
+        >
+          Editar cuidado
         </Button>
-        <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          Voltar ao início
-        </Button>
-      </div>
+      ) : (
+        <>
+          <p className="text-large">{TEXTOS_META.ondeAchar}</p>
+          <div className="familia-acoes">
+            <Button tamanho="medium" larguraTotal href={`/prumo/programa/modulo/${moduloDeVolta}`}>
+              Voltar à semana
+            </Button>
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+              Voltar ao início
+            </Button>
+          </div>
+        </>
+      )}
     </section>
   );
 }

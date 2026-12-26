@@ -27,6 +27,7 @@ import { marcarFeito } from "@/lib/familia/exercicio-cliente";
 import { ITEM_FRASE_M8 } from "@/lib/familia/modulo8";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Reescrever minhas frases" (briefing M3, ferramenta C3). Telas: abertura, escolher a frase de antes,
 // exemplo e a frase nova, conferir, frase salva; e a lista "Minhas frases".
@@ -87,7 +88,7 @@ export function FrasesCliente() {
   const fraseAntes = modelo ? modelo.antes : propria.trim();
 
   // Etapas empilhadas voltam pelo histórico; a primeira volta ao módulo.
-  const voltarUmaEtapa = () => (podeVoltar ? voltar() : router.push(hrefModulo));
+  const voltarUmaEtapa = () => (podeVoltar ? voltar() : voltarTela(router, hrefModulo));
 
   function recomecar() {
     setModelo(null);
@@ -171,7 +172,7 @@ export function FrasesCliente() {
   if (tela === "lista") {
     return (
       <section className="familia-pergunta">
-        {topo(() => router.push(hrefModulo), TEXTOS_FRASES.voltar)}
+        {topo(() => voltarTela(router, hrefModulo), TEXTOS_FRASES.voltar)}
         <h1 className="header-large">{TEXTOS_FRASES.tituloLista}</h1>
         {salvas.map((frase) => (
           <div key={frase.id} className="familia-cartao">
@@ -203,7 +204,7 @@ export function FrasesCliente() {
   if (tela === "intro") {
     return (
       <section className="familia-pergunta">
-        {topo(() => router.push(hrefModulo), TEXTOS_FRASES.voltar)}
+        {topo(() => voltarTela(router, hrefModulo), TEXTOS_FRASES.voltar)}
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_FRASES.titulo}</h1>
           <p className="text-large">{TEXTOS_FRASES.intro}</p>

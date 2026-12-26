@@ -12,6 +12,7 @@ import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { minuscula, resumirSemana, valorUnico, type Anotacao } from "@/lib/familia/diario";
 import { BUSCA_DO_DIARIO, GRUPOS_DE_IDEIAS, MAXIMO_ITEM_GOSTA, TEXTOS_GOSTA, type BuscaId } from "@/lib/familia/valorizar";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Do que {{apelido}} gosta" (briefing M4, ferramenta A). Duas coisas que a pessoa gosta de fazer sem
 // usar, com ideias agrupadas pela busca do diário (a mais marcada abre primeiro; as outras ficam em
@@ -115,7 +116,7 @@ export function GostaCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => router.push("/familia/programa/modulo/4")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => voltarTela(router, "/familia/programa/modulo/4")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

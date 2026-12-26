@@ -9,6 +9,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // Configurações e privacidade (fila N13, T10). Modo discreto (preferência do aparelho), avisos por e-mail e
 // WhatsApp (da conta) e o caminho para apagar a conta.
@@ -60,7 +61,7 @@ export function ConfiguracoesCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => router.push("/familia/programa")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao programa" onClick={() => voltarTela(router, "/familia/programa")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

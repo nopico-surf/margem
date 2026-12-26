@@ -21,6 +21,7 @@ import {
 } from "@/lib/prumo/plano-vontade";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE } from "./armazenamento";
+import { voltarTela } from "@/lib/voltar";
 
 // Edição do plano para a vontade (redesenho do painel, etapa 3): uma lista, e cada passo abre uma tela só dele
 // (um campo, salvar, cancelar, tirar do plano). Cada salvamento grava o plano inteiro, como antes, e mostra o
@@ -228,7 +229,7 @@ export function EditarPlanoVontade({
   // ===== A lista =====
   return (
     <section className="familia-pergunta prumo-fluxo">
-      {voltar(() => router.push("/prumo/programa/ferramentas"), "Voltar às ferramentas")}
+      {voltar(() => voltarTela(router, "/prumo/programa/ferramentas"), "Voltar às ferramentas")}
       <header className="familia-titulo">
         <h1 className="header-large">{T.planoTitulo}</h1>
         <p className="text-large">{T.planoApoio}</p>

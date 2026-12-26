@@ -9,7 +9,7 @@ import { temEtapaAnterior } from "@/lib/familia/useEtapaNaUrl";
 import { clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { destinoDoVoltar } from "@/lib/prumo/painel";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 
 // Cabeçalho de todas as telas do /prumo: o header padrão da Margem, sem os links de Psicólogos e
 // Psiquiatras, só o menu ao lado. É o CabecalhoFamilia sem o que é
@@ -63,8 +63,8 @@ export function CabecalhoPrumo() {
           if (noPrograma) {
             const destino = destinoDoVoltar(rota ?? HREF_PAINEL_PRUMO, new URLSearchParams(window.location.search));
             if (destino !== null && destino.split("?")[0] === rota) return window.history.replaceState(null, "", destino);
-            // Senão, a regra única (lib/prumo/voltar.ts): a tela de onde a pessoa veio, ou a reserva.
-            return voltarPrumo(router.push, destino ?? HREF_LP_PRUMO);
+            // Senão, a regra única (lib/voltar.ts): a tela de onde a pessoa veio, ou a reserva.
+            return voltarTela(router, destino ?? HREF_LP_PRUMO);
           }
           // Fora do programa (diagnóstico, resultado, checkout): o Next guarda montadas, com display: none, as
           // páginas visitadas antes: a setinha de uma delas não vale. A da tela atual pode estar escondida pelo
@@ -73,7 +73,7 @@ export function CabecalhoPrumo() {
             (setinha) => !setinha.closest('[style*="display: none"]'),
           );
           if (daTela) daTela.click();
-          else voltarPrumo(router.push, HREF_LP_PRUMO);
+          else voltarTela(router, HREF_LP_PRUMO);
         };
 
   return (

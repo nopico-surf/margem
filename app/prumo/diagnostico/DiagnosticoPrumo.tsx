@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { Button } from "@/components/ui/Button";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
@@ -133,7 +133,7 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarPrumo(router.push, HREF_LP_PRUMO))}
+        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarTela(router, HREF_LP_PRUMO))}
         rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : "Voltar para o início"}
         atual={indice + 1}
         total={total}

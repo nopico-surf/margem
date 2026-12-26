@@ -9,6 +9,7 @@ import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import type { ModuloDoPainelPrumo } from "../PainelPrumo";
 import { Button } from "@/components/ui/Button";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
+import { voltarTela } from "@/lib/voltar";
 
 // Programa: a lista das 8 semanas (redesenho do painel, etapa 1). O rótulo de estado fica acima do título. Três
 // estados: concluída (reabre), atual (destacada) e futura (título e data). Semana que chegou mas espera a anterior
@@ -39,7 +40,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao início" onClick={() => router.push(HREF_PAINEL_PRUMO)}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao início" onClick={() => voltarTela(router, HREF_PAINEL_PRUMO)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

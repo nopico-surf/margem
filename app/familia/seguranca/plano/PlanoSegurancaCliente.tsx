@@ -25,6 +25,8 @@ import {
   type DadosPlano,
 } from "@/lib/familia/plano-seguranca";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 
 // Plano de segurança (fila N13, T09). Abre sem compra e sem conta, e só guarda com conta. Sem conta, o
 // que a pessoa preenche fica em sessionStorage (some ao salvar ou ao fechar a aba). Nada vai para
@@ -58,7 +60,7 @@ function apagarRascunho() {
 
 export function PlanoSegurancaCliente() {
   const router = useRouter();
-  const [tela, setTela] = useState<Tela>("carregando");
+  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Tela>("carregando", () => null);
   const [dados, setDados] = useState<DadosPlano>(planoVazio());
   const [logado, setLogado] = useState(false);
   const [salvando, setSalvando] = useState(false);
@@ -76,19 +78,19 @@ export function PlanoSegurancaCliente() {
         // Voltou do login com o plano em andamento: segue do último passo, pronto para guardar.
         if (rascunho) {
           setDados(rascunho);
-          return setTela(5);
+          return trocar(5);
         }
         if (lido) {
           setDados(lido);
           setGuardado(true);
-          return setTela("ver");
+          return trocar("ver");
         }
-        return setTela("abertura");
+        return trocar("abertura");
       }
       if (rascunho) setDados(rascunho);
-      setTela(rascunho ? 5 : "abertura");
+      trocar(rascunho ? 5 : "abertura");
     })();
-  }, []);
+  }, [trocar]);
 
   function mudar(proximo: Partial<DadosPlano>) {
     const novo = { ...dados, ...proximo };
@@ -101,9 +103,10 @@ export function PlanoSegurancaCliente() {
   }
 
   function voltar() {
-    if (typeof tela !== "number") return router.push("/familia/seguranca");
-    if (tela === 1) return setTela("abertura");
-    setTela((tela - 1) as Tela);
+    if (podeVoltar) return voltarEtapa();
+    if (typeof tela !== "number") return voltarTela(router, "/familia/seguranca");
+    if (tela === 1) return trocar("abertura");
+    trocar((tela - 1) as Tela);
   }
 
   async function salvar() {
@@ -118,7 +121,7 @@ export function PlanoSegurancaCliente() {
     void marcarFeito(1, "conversa");
     setGuardado(true);
     setRecemSalvo(true);
-    setTela("ver");
+    concluir("ver");
   }
 
   function entrarParaGuardar() {
@@ -156,7 +159,7 @@ export function PlanoSegurancaCliente() {
         <div className="familia-cartao">
           <p className="text-large">{TEXTOS_PLANO.avisoPrivacidade}</p>
         </div>
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(1)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara(1)}>
           {TEXTOS_PLANO.comecar}
         </Button>
       </section>
@@ -191,7 +194,7 @@ export function PlanoSegurancaCliente() {
           <InputText id="plano-sinal-outro" rotulo={TEXTOS_PLANO.p1OutroRotulo} value={dados.sinal_outro} maxLength={80} autoComplete="off" onChange={(valor) => mudar({ sinal_outro: valor })} />
         )}
         <p className="text-medium-regular familia-texto-suave">{TEXTOS_PLANO.p1Apoio}</p>
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(2)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara(2)}>
           {TEXTOS_PLANO.continuar}
         </Button>
       </section>
@@ -209,7 +212,7 @@ export function PlanoSegurancaCliente() {
         </header>
         <InputText id="plano-fora" rotulo={TEXTOS_PLANO.p2ForaRotulo} placeholder={TEXTOS_PLANO.p2ForaExemplo} value={dados.lugar_fora} maxLength={200} autoComplete="off" onChange={(valor) => mudar({ lugar_fora: valor })} />
         <InputText id="plano-dentro" rotulo={TEXTOS_PLANO.p2DentroRotulo} descricao={TEXTOS_PLANO.p2DentroApoio} value={dados.lugar_dentro} maxLength={200} autoComplete="off" onChange={(valor) => mudar({ lugar_dentro: valor })} />
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(3)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara(3)}>
           {TEXTOS_PLANO.continuar}
         </Button>
       </section>
@@ -241,7 +244,7 @@ export function PlanoSegurancaCliente() {
           </Button>
         )}
         <InputText id="plano-palavra" rotulo={TEXTOS_PLANO.p3PalavraRotulo} descricao={TEXTOS_PLANO.p3PalavraApoio} value={dados.palavra} maxLength={100} autoComplete="off" onChange={(valor) => mudar({ palavra: valor })} />
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(4)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara(4)}>
           {TEXTOS_PLANO.continuar}
         </Button>
       </section>
@@ -272,7 +275,7 @@ export function PlanoSegurancaCliente() {
             </Button>
           ))}
         </div>
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(5)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara(5)}>
           {TEXTOS_PLANO.continuar}
         </Button>
       </section>
@@ -321,7 +324,7 @@ export function PlanoSegurancaCliente() {
             <Button tamanho="medium" larguraTotal onClick={entrarParaGuardar}>
               {TEXTOS_PLANO.semContaBotao}
             </Button>
-            <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setTela("ver")}>
+            <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara("ver")}>
               {TEXTOS_PLANO.semContaVer}
             </Button>
           </>
@@ -339,7 +342,7 @@ export function PlanoSegurancaCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar à página de segurança" onClick={() => router.push("/familia/seguranca")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar à página de segurança" onClick={() => voltarTela(router, "/familia/seguranca")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>
@@ -447,7 +450,7 @@ export function PlanoSegurancaCliente() {
       </div>
 
       <div className="familia-acoes">
-        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela(1)}>
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => irPara(1)}>
           {TEXTOS_PLANO.editar}
         </Button>
         <Button variante="transparent" tamanho="medium" larguraTotal href="/familia/seguranca">

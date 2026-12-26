@@ -10,6 +10,7 @@ import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoP
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../../useDadosDoPrograma";
+import { voltarTela } from "@/lib/voltar";
 
 // Uma semana do programa (redesenho do painel, etapa 1): o resumo do módulo, os 4 passos marcáveis e a ida para
 // a semana anterior e a seguinte. Semana que a pessoa não pode abrir volta para a lista do programa.
@@ -38,7 +39,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label={T.voltarAoPrograma} onClick={() => router.push(HREFS_PAINEL_PRUMO.semanas)}>
+        <button className="familia-voltar" type="button" aria-label={T.voltarAoPrograma} onClick={() => voltarTela(router, HREFS_PAINEL_PRUMO.semanas)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

@@ -196,7 +196,7 @@ Na semana 1 você conferiu o plano. Agora escolha as coisas que mais funcionam p
 Para abrir na hora, vá à tela inicial do programa e toque em "Vontade", na barra de baixo.
 :::
 
-:::exercicio id=espera acao=marcar
+:::exercicio id=espera acao=marcar,vontade_agora
 **Testar os 15 minutos**
 
 Na próxima vez que a vontade vier, abra o plano e toque em "Esperar 15 minutos". Depois, responda como foi.

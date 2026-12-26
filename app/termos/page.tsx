@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { ModalHeader } from "@/components/protecao-de-dados/ModalHeader";
 import { ModalSection } from "@/components/protecao-de-dados/ModalSection";
 import { ModalFooter } from "@/components/protecao-de-dados/ModalFooter";
+import { voltarTela } from "@/lib/voltar";
 
 // Termos de uso (23/11/2026), pedidos pela Meta pro login com Facebook. Mesmo molde da /privacidade.
 export default function TermosPage() {
@@ -12,7 +13,7 @@ export default function TermosPage() {
   return (
     <main className="dados-page">
       <div className="dados-modal" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
-        <ModalHeader onClose={() => router.back()} />
+        <ModalHeader onClose={() => voltarTela(router, "/inicio")} />
         <div className="dados-modal-body">
           <h1 id="termos-titulo">Termos de uso da Margem</h1>
 
@@ -71,7 +72,7 @@ export default function TermosPage() {
           </ModalSection>
         </div>
         <div className="dados-modal-rodape painel-inferior-cartao">
-          <ModalFooter onClose={() => router.back()} />
+          <ModalFooter onClose={() => voltarTela(router, "/inicio")} />
         </div>
       </div>
     </main>

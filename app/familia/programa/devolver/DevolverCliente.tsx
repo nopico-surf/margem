@@ -22,6 +22,8 @@ import {
   type Devolver,
 } from "@/lib/familia/devolver";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 
 // "Devolver o que é de {{apelido}}" (briefing M6, C7; fila N13, T08). Três telas: o que você faz hoje, uma
 // escolha com 4 perguntas (qualquer "Não" pede outra; o quarto "Não" sugere um psicólogo parceiro) e o
@@ -38,7 +40,7 @@ export function DevolverCliente() {
   const buscar = useSearchParams();
   const [dados, setDados] = useState<Lido | null>(null);
   const [atual, setAtual] = useState<(Devolver & { id: string }) | null>(null);
-  const [tela, setTela] = useState<Tela>(1);
+  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Tela>(1, () => null);
   const [marcados, setMarcados] = useState<string[]>([]);
   const [outro, setOutro] = useState("");
   const [escolhido, setEscolhido] = useState<string | null>(null);
@@ -62,11 +64,11 @@ export function DevolverCliente() {
         setEscolhido(guardado.item);
         setRespostas([true, true, true, true]);
         setFrase(guardado.frase);
-        setTela(3);
+        trocar(3);
       }
       setDados(lido);
     })();
-  }, [router, buscar]);
+  }, [router, buscar, trocar]);
 
   if (!dados) return <EsqueletoFamilia />;
 
@@ -82,9 +84,10 @@ export function DevolverCliente() {
   }
 
   function voltar() {
-    if (tela === 2) return setTela(1);
-    if (tela === 3 && !atual) return setTela(2);
-    router.push("/familia/programa/modulo/6");
+    if (podeVoltar) return voltarEtapa();
+    if (tela === 2) return trocar(1);
+    if (tela === 3 && !atual) return trocar(2);
+    voltarTela(router, "/familia/programa/modulo/6");
   }
 
   function escolherOutra() {
@@ -103,7 +106,7 @@ export function DevolverCliente() {
     if (!resposta?.ok) return;
     // Só o evento, nunca o texto.
     track("devolver_salvo", { item: escolhido });
-    setTela("salvo");
+    concluir("salvo");
   }
 
   const topo = (
@@ -136,7 +139,7 @@ export function DevolverCliente() {
         {marcados.includes("outro") && (
           <InputText id="devolver-outro" rotulo={TEXTOS_DEVOLVER.outroRotulo} value={outro} maxLength={MAXIMO_OUTRO_DEVOLVER} autoComplete="off" onChange={setOutro} />
         )}
-        <Button tamanho="medium" larguraTotal disabled={marcadosValidos.length === 0} onClick={() => setTela(2)}>
+        <Button tamanho="medium" larguraTotal disabled={marcadosValidos.length === 0} onClick={() => irPara(2)}>
           {TEXTOS_DEVOLVER.continuar}
         </Button>
       </section>
@@ -212,7 +215,7 @@ export function DevolverCliente() {
             larguraTotal
             onClick={() => {
               if (!frase) setFrase(fraseInicial(escolhido));
-              setTela(3);
+              irPara(3);
               focarCampo("devolver-frase");
             }}
           >

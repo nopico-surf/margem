@@ -306,13 +306,13 @@ Enquanto um profissional não disser o que é, vale o cuidado maior: não mistur
 :::
 
 :::exercicio id=pensamento acao=pensamento
-**Responder a um pensamento:** Escreva um pensamento que costuma vir antes de usar e o que você responderia a ele. Exemplo: "Eu mereço" e "Mereço descansar, e posso descansar de outro jeito".
+**Responder a um pensamento:** Escreva um pensamento que costuma vir antes de usar e o que você responderia a ele. Exemplo: "Eu mereço" e "Mereço descansar, e posso descansar de outro jeito". As respostas ficam salvas, para você reler.
 :::
 
 ## Na prática, nesta semana
 
 - Anotar um pensamento que costuma vir antes do uso.
-- Escrever uma resposta curta para ele e deixar no celular.
+- Escrever uma resposta curta para ele no exercício "Responder a um pensamento".
 - Reparar em um "vou só..." e perguntar se ele aproxima ou afasta do seu combinado.
 - Escolher um problema real e resolver passo a passo.
 - Avaliar no fim da semana, sem se julgar.

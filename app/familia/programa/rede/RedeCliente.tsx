@@ -13,6 +13,7 @@ import { chamarApi } from "@/lib/familia/auth-cliente";
 import { diaMes } from "@/lib/familia/escala";
 import { GRUPOS_DA_REDE, gruposEmOrdem, MAXIMO_NOME, MAXIMO_NOMES, MENSAGENS_DA_REDE, TEXTOS_REDE, type GrupoId, type Rede } from "@/lib/familia/rede";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "A sua rede de apoio" (briefing M7, C10). Uma página com as duas partes do briefing, uma embaixo da
 // outra: alguém de confiança (nomes, 4 mensagens prontas e "Contar que mandei") e um grupo para
@@ -76,7 +77,7 @@ export function RedeCliente() {
 
   const topo = (
     <div className="familia-pergunta-topo">
-      <button className="familia-voltar" type="button" aria-label={TEXTOS_REDE.voltar} onClick={() => router.push(voltarPara)}>
+      <button className="familia-voltar" type="button" aria-label={TEXTOS_REDE.voltar} onClick={() => voltarTela(router, voltarPara)}>
         <GlifoArrowBack size={24} />
       </button>
     </div>

@@ -2,7 +2,7 @@
 
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { UM_DIA, useRascunho } from "@/lib/prumo/rascunho";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -162,7 +162,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   function voltar() {
     if (passo === "devolutiva") return router.push(HREF_PAINEL_PRUMO);
     if (podeVoltar) return voltarEtapa();
-    if (indice === 0) return voltarPrumo(router.push, HREF_PAINEL_PRUMO);
+    if (indice === 0) return voltarTela(router, HREF_PAINEL_PRUMO);
     trocar(ordem[indice - 1]);
   }
 

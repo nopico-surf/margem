@@ -10,6 +10,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi, clienteAuth } from "@/lib/familia/auth-cliente";
 import { fimDoPrazo, podeDesistir } from "@/lib/familia/oferta";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // Apagar a conta e tudo o que a pessoa guardou (fila N13, T10). O botão só habilita com a caixa marcada.
 // Depois de apagar: sai da sessão, limpa as chaves folego_* e familia_* do navegador e vai para
@@ -74,7 +75,7 @@ export function ApagarContaCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => router.push("/familia/programa/configuracoes")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar" onClick={() => voltarTela(router, "/familia/programa/configuracoes")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

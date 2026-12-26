@@ -25,6 +25,7 @@ import {
 } from "@/lib/familia/valorizar";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Quando o combinado fica para outro dia" (briefing M4, C5). Começa pela pergunta de segurança: com
 // "Sim" ou "Não sei" a ferramenta para e o exercício fica "Deixado para depois". Com "Não": escolher a
@@ -119,7 +120,7 @@ export function AdiarCliente({ profissionais }: { profissionais: ProfissionalCad
   if (tela === "clima") {
     return (
       <section className="familia-pergunta">
-        {topo(voltarAoModulo)}
+        {topo(() => voltarTela(router, "/familia/programa/modulo/4"))}
         <h1 className="header-large">{TEXTOS_ADIAR.titulo}</h1>
         <p className="header-small">{t(TEXTOS_ADIAR.climaPergunta)}</p>
         <div className="familia-chips escala-chips" role="radiogroup" aria-label={t(TEXTOS_ADIAR.climaPergunta)}>

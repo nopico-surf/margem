@@ -9,6 +9,7 @@ import { chamarApi } from "@/lib/familia/auth-cliente";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { ANOTACOES_PARA_CONCLUIR, ITEM_RESUMO_M2, juntar, minuscula, resumirSemana, type Anotacao, type ResumoDaSemana } from "@/lib/familia/diario";
 import { marcarFeito } from "@/lib/familia/exercicio-cliente";
+import { voltarTela } from "@/lib/voltar";
 
 // Resumo da semana (briefing M2). Um cartão por pista, e a pista só aparece se houver dado. Abrir o
 // resumo com 3 anotações ou mais conclui o item "Ver o resumo da semana" do módulo 2.
@@ -51,7 +52,7 @@ export function ResumoCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao painel" onClick={() => router.push("/familia/programa")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao painel" onClick={() => voltarTela(router, "/familia/programa")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

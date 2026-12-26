@@ -9,6 +9,7 @@ import { temEtapaAnterior } from "@/lib/familia/useEtapaNaUrl";
 // Só pela carga: aplica o ?vagas=0 e o ?vagas=1 em qualquer tela do programa (fila N14).
 import "@/lib/familia/vagas";
 import { SairRapido } from "./SairRapido";
+import { voltarTela } from "@/lib/voltar";
 
 // Pra onde a seta do header leva quando a tela não tem setinha própria. Pela rota, nunca
 // router.back(): quem chegou por link direto sairia do site. Na LP (a /familia e a /familia/vagas, fila
@@ -53,7 +54,7 @@ export function CabecalhoFamilia() {
           (setinha) => !setinha.closest('[style*="display: none"]'),
         );
         if (daTela) daTela.click();
-        else router.push(destino);
+        else voltarTela(router, destino);
       }
     : undefined;
 

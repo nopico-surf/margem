@@ -71,13 +71,13 @@ Algumas notas podem subir e outras descer. Assim você vê o que melhorou e o qu
 
 ## Outros jeitos de ter o que o uso te dava
 
-Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia, dormir, a esperança de ganhar. Agora, anote onde preferir três listas curtas:
+Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia, dormir, a esperança de ganhar. No exercício desta semana, você monta três listas curtas:
 
 - o que você já faz e te faz bem;
 - o que você fazia e deixou de fazer;
 - o que sempre teve vontade de experimentar.
 
-Depois, marque o que é de graça, o que fica perto e o que dá para fazer nesta semana. Alguns exemplos: caminhar na praça, jogar uma pelada, ir à biblioteca, cozinhar para alguém, aprender algo pelo celular.
+Depois, veja o que é de graça, o que fica perto e o que dá para fazer nesta semana. Alguns exemplos: caminhar na praça, jogar uma pelada, ir à biblioteca, cozinhar para alguém, aprender algo pelo celular.
 
 No exercício, você escolhe duas dessas coisas para esta semana. Pode ser algo bem simples.
 
@@ -152,7 +152,7 @@ Se vem muita angústia junto, um [psicólogo](#profissionais:psicologo) pode aju
 :::se familia=dissociativo
 ## Se você usa cetamina para desligar
 
-Anote outros jeitos de dar uma pausa na cabeça: dormir mais cedo, um banho demorado, música no fone, um esporte.
+Coloque na lista outros jeitos de dar uma pausa na cabeça: dormir mais cedo, um banho demorado, música no fone, um esporte.
 
 Se o seu caso é o óxido nitroso, o gás dos balões, formigamento ou fraqueza nas pernas são motivo para procurar a UBS logo.
 :::
@@ -217,6 +217,12 @@ O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que 
 **Como está a sua vida agora:** Dê notas de 1 a 10 para 8 áreas da sua vida e compare com as da semana 1. Leva uns 2 minutos.
 :::
 
+:::exercicio id=listas acao=ficha_listas
+**Três listas do que te faz bem**
+
+Escreva o que você já faz, o que deixou de fazer e o que sempre quis experimentar.
+:::
+
 :::exercicio id=bem acao=gosta
 **O que te faz bem:** Escolha duas coisas para fazer nesta semana, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
 :::
@@ -225,8 +231,8 @@ O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que 
 **Uma pessoa que não usa:** Escolha uma pessoa ou um grupo e faça o primeiro contato: uma mensagem, uma ligação ou uma visita.
 :::
 
-:::exercicio id=dinheiro acao=marcar familia=apostas
-**Um plano para o dinheiro:** Liste as dívidas, onde preferir, e escolha quem pode cuidar do cartão ou da conta por um tempo. Marque quando tiver feito.
+:::exercicio id=dinheiro acao=ficha_dividas familia=apostas
+**Um plano para o dinheiro:** Liste as dívidas e escolha quem pode cuidar do cartão ou da conta por um tempo.
 :::
 
 ## Na prática, nesta semana

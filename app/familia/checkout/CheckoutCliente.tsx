@@ -52,6 +52,8 @@ import {
   type PlanoFamilia,
 } from "@/lib/familia/oferta";
 import { track } from "@/lib/mixpanel";
+import { HREF_LP_FOLEGO } from "@/lib/familia/config";
+import { voltarTela } from "@/lib/voltar";
 
 // Checkout do programa para familiares (briefing 01): plano, valor (ou valor da sessão, no plano com
 // acompanhamento), dados para o Pix, Pix e confirmação. Os cards de plano são o CardPlano do /plano; a
@@ -267,7 +269,7 @@ export function CheckoutCliente({ profissionais }: { profissionais: Profissional
   function voltar() {
     track("checkout_voltou", { de: etapa });
     if (temEtapaAnterior) voltarEtapa();
-    else router.back();
+    else voltarTela(router, HREF_LP_FOLEGO);
   }
 
   function mudarCampo(campo: Campo, texto: string) {

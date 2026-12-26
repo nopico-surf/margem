@@ -124,6 +124,8 @@ export const TABELAS_DA_CONTA_PRUMO: Array<[tabela: string, ordem: string[]]> = 
   ["prumo_avisos", ["tipo", "referencia", "canal"]],
   // Rascunho das telas em passos (0080).
   ["prumo_rascunhos", ["tela"]],
+  // Fichas (0082).
+  ["prumo_fichas", ["ficha"]],
   // Primeira sessão paga (0077, P4-T03).
   ["prumo_primeira_sessao", ["escolhido_em", "id"]],
 ];

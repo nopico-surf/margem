@@ -8,6 +8,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { chamarApi } from "@/lib/familia/auth-cliente";
 import { aplicarApelido } from "@/lib/familia/diagnostico";
 import { campoOutro, CAMPOS_DO_TIPO, OUTRO, PERGUNTAS_BOM, PERGUNTAS_DIFICIL, TEXTOS_DIARIO, type Anotacao } from "@/lib/familia/diario";
+import { voltarTela } from "@/lib/voltar";
 
 // Todas as anotações do diário, da mais recente pra mais antiga. Cada uma tem "Editar" (abre o diário
 // preenchido) e "Apagar" (em dois toques, pra não apagar sem querer).
@@ -57,7 +58,7 @@ export function AnotacoesCliente() {
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao painel" onClick={() => router.push("/familia/programa")}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao painel" onClick={() => voltarTela(router, "/familia/programa")}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

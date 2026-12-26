@@ -24,6 +24,7 @@ import {
   type PlanoValorizar,
 } from "@/lib/familia/valorizar";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
 
 // "Como você vai valorizar nesta semana" (briefing M4, ferramenta B). Escolher 2 formas, ver os elogios
 // (que funcionam e que soam como cobrança) se escolher "Um elogio sincero", e marcar quando. Salvar
@@ -130,7 +131,7 @@ export function ValorizarCliente({ temTreinoDeElogio }: { temTreinoDeElogio: boo
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
-        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={voltarAoModulo}>
+        <button className="familia-voltar" type="button" aria-label="Voltar ao módulo" onClick={() => voltarTela(router, hrefModulo)}>
           <GlifoArrowBack size={24} />
         </button>
       </div>

@@ -37,6 +37,8 @@ import type { Convite } from "@/lib/familia/convite";
 import type { Problema } from "@/lib/familia/problema";
 import { track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { voltarTela } from "@/lib/voltar";
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 
 // Check-in semanal (briefing M8b; fila N13, T12). Uma pergunta por tela, barra "Passo X de 6". Só aparecem as
 // perguntas das ferramentas que a pessoa abriu, e todas podem ser puladas. O PHQ-4 fica numa tela só, sem número,
@@ -76,8 +78,8 @@ const lerJson = async <T,>(caminho: string, padrao: T): Promise<T> => {
 export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Props) {
   const router = useRouter();
   const [dados, setDados] = useState<Dados | null>(null);
-  const [tela, setTela] = useState<Tela>(1);
-  const [indice, setIndice] = useState(0);
+  const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<{ tela: Tela; indice: number }>({ tela: 1, indice: 0 }, () => null);
+  const { tela, indice } = etapa;
   const [respostas, setRespostas] = useState<RespostasCheckin>({});
   const [problemaTexto, setProblemaTexto] = useState("");
   const [phq, setPhq] = useState<Array<number | null>>([null, null, null, null]);
@@ -139,9 +141,9 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
   const semMeta = dados ? !dados.meta || dados.meta.dias.length === 0 : false;
   useEffect(() => {
     if (!dados) return;
-    if (tela === 1 && semMeta) setTela(2);
-    else if (tela === 2 && perguntas.length === 0) setTela(3);
-  }, [dados, tela, semMeta, perguntas.length]);
+    if (tela === 1 && semMeta) trocar({ tela: 2, indice: 0 });
+    else if (tela === 2 && perguntas.length === 0) trocar({ tela: 3, indice: 0 });
+  }, [dados, tela, semMeta, perguntas.length, trocar]);
 
   if (!dados) return <EsqueletoFamilia />;
 
@@ -162,9 +164,9 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
   }
 
   function voltar() {
-    if (tela === 2 && indice > 0) return setIndice(indice - 1);
-    if (tela === 1 || tela === "cvv" || tela === 6) return router.push("/familia/programa");
-    setTela((Number(tela) - 1) as Tela);
+    // Sem etapa empilhada (tela pulada por não ter pergunta), sai do check-in.
+    if (podeVoltar) return voltarEtapa();
+    voltarTela(router, "/familia/programa");
   }
 
   const topo = (
@@ -176,8 +178,8 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
   );
 
   function proximaPergunta() {
-    if (indice + 1 < perguntas.length) setIndice(indice + 1);
-    else setTela(3);
+    if (indice + 1 < perguntas.length) irPara({ tela: 2, indice: indice + 1 });
+    else irPara({ tela: 3, indice });
   }
 
   // Pular não guarda nada daquela pergunta (e as que dependem dela saem).
@@ -192,8 +194,8 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
     setRespostas(novo);
     // As perguntas seguintes dependem da lista nova, então saltamos sobre as que ficaram para trás.
     const seguinte = perguntas.findIndex((pergunta, i) => i > indice && pergunta !== "valorizar_reacao" && pergunta !== "devolver_como");
-    if (seguinte === -1) setTela(3);
-    else setIndice(seguinte);
+    if (seguinte === -1) irPara({ tela: 3, indice });
+    else irPara({ tela: 2, indice: seguinte });
   }
 
   async function enviar() {
@@ -209,7 +211,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
     setSalvando(false);
     if (!resposta?.ok) return;
     track("checkin_concluido");
-    setTela(seguranca === "nao" ? 6 : "cvv");
+    concluir({ tela: seguranca === "nao" ? 6 : "cvv", indice: 0 });
   }
 
   const botaoCarrossel = (titulo: string) => (
@@ -226,7 +228,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
         <header className="familia-titulo">
           <h1 className="header-large">{feitos > 0 ? TEXTOS_CHECKIN.metaDias(feitos, planejados) : TEXTOS_CHECKIN.metaZero}</h1>
         </header>
-        <Button tamanho="medium" larguraTotal onClick={() => setTela(2)}>
+        <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: 2, indice: 0 })}>
           {TEXTOS_CHECKIN.continuar}
         </Button>
       </section>
@@ -373,7 +375,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
             </div>
           </div>
         ))}
-        <Button tamanho="medium" larguraTotal disabled={phq.some((valor) => valor === null)} onClick={() => setTela(4)}>
+        <Button tamanho="medium" larguraTotal disabled={phq.some((valor) => valor === null)} onClick={() => irPara({ tela: 4, indice })}>
           {TEXTOS_CHECKIN.continuar}
         </Button>
       </section>
@@ -407,7 +409,7 @@ export function CheckinCliente({ modulos, profissionais, alertaAutolesao }: Prop
             </div>
           </div>
         ))}
-        <Button tamanho="medium" larguraTotal disabled={PERGUNTAS_CASA.some((pergunta) => !casa[pergunta.id])} onClick={() => setTela(5)}>
+        <Button tamanho="medium" larguraTotal disabled={PERGUNTAS_CASA.some((pergunta) => !casa[pergunta.id])} onClick={() => irPara({ tela: 5, indice })}>
           {TEXTOS_CHECKIN.continuar}
         </Button>
       </section>

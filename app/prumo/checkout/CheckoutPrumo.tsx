@@ -45,6 +45,7 @@ import { chamarApi, sessaoSemLogin } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { vagasAbertas } from "@/lib/prumo/vagas";
+import { voltarTela } from "@/lib/voltar";
 
 // Checkout do Prumo (fila docs/prumo/P2-P4-fila.md, P4-T02). Cópia enxuta de app/familia/checkout/CheckoutCliente.tsx
 // (o Prumo não refatora o Fôlego): as mesmas etapas, os mesmos componentes do /plano (CardPlano, FormularioDadosPix,
@@ -256,7 +257,7 @@ export function CheckoutPrumo() {
 
   function voltar() {
     if (temEtapaAnterior) voltarEtapa();
-    else router.back();
+    else voltarTela(router, HREF_LP_PRUMO);
   }
 
   function mudarCampo(campo: Campo, texto: string) {

@@ -20,6 +20,8 @@ import {
   type Problema,
 } from "@/lib/familia/problema";
 import { track } from "@/lib/mixpanel";
+import { voltarTela } from "@/lib/voltar";
+import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 
 // "Resolver um problema em 8 passos" (briefing M6, C8; fila N13, T08). Um passo por tela, com a barra
 // "Passo X de 8" e o card "Ver o exemplo", que segue o mesmo problema do início ao fim. O passo 8 (avaliar
@@ -54,7 +56,7 @@ export function ProblemaCliente() {
   const router = useRouter();
   const buscar = useSearchParams();
   const [apelido, setApelido] = useState<string | null>(null);
-  const [tela, setTela] = useState<Tela>(0);
+  const { etapa: tela, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl<Tela>(0, () => null);
   const [problema, setProblema] = useState("");
   const [ideias, setIdeias] = useState<string[]>([]);
   const [novaIdeia, setNovaIdeia] = useState("");
@@ -78,11 +80,11 @@ export function ProblemaCliente() {
       // "Ver meu plano" abre o último plano; "Resolver outro problema" (?novo=1) começa do zero.
       if (guardado && buscar.get("novo") !== "1") {
         setSalvo(guardado);
-        setTela("ver");
+        trocar("ver");
       }
       setApelido(lido.apelido);
     })();
-  }, [router, buscar]);
+  }, [router, buscar, trocar]);
 
   if (apelido === null) return <EsqueletoFamilia />;
 
@@ -95,8 +97,9 @@ export function ProblemaCliente() {
   })() : null;
 
   function voltar() {
-    if (typeof tela === "number" && tela > 0) return setTela((tela - 1) as Tela);
-    router.push("/familia/programa/modulo/6");
+    if (podeVoltar) return voltarEtapa();
+    if (typeof tela === "number" && tela > 0) return trocar((tela - 1) as Tela);
+    voltarTela(router, "/familia/programa/modulo/6");
   }
 
   function adicionarIdeia() {
@@ -115,7 +118,7 @@ export function ProblemaCliente() {
     // Só o evento, nunca o texto.
     track("problema_8_passos_salvo");
     setSalvo(dados);
-    setTela("salvo");
+    concluir("salvo");
   }
 
   const topo = (
@@ -174,7 +177,7 @@ export function ProblemaCliente() {
               setDia(null);
               setHora(null);
               setSalvo(null);
-              setTela(0);
+              irPara(0);
             }}
           >
             {TEXTOS_PROBLEMA.resolverOutro}
@@ -201,7 +204,7 @@ export function ProblemaCliente() {
           ))}
         </div>
         <InputText id="problema-proprio" rotulo={TEXTOS_PROBLEMA.campoProprio} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />
-        <Button tamanho="medium" larguraTotal disabled={!problema.trim()} onClick={() => setTela(1)}>
+        <Button tamanho="medium" larguraTotal disabled={!problema.trim()} onClick={() => irPara(1)}>
           {TEXTOS_PROBLEMA.continuar}
         </Button>
       </section>
@@ -227,7 +230,7 @@ export function ProblemaCliente() {
 
   function avancar() {
     if (tela === 3 && escolhida && riscadas.includes(escolhida)) setEscolhida("");
-    setTela((Number(tela) + 1) as Tela);
+    irPara((Number(tela) + 1) as Tela);
   }
 
   return (

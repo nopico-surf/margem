@@ -156,7 +156,7 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
       "Respiro devagar: puxo o ar contando 4 e solto contando 6, por 5 minutos.",
       "Ponho uma música e caminho até ela acabar.",
       "Faço alguns alongamentos ou uns minutos de exercício.",
-      "Escrevo no celular o que me estressou, só para tirar da cabeça.",
+      "Conto para alguém o que me estressou, só para tirar da cabeça.",
     ],
   },
   tristeza: {
@@ -209,14 +209,14 @@ export const SUGESTOES_PLANO: Record<Exclude<Gatilho, "nao_sei">, Record<Jeito, 
     outra_coisa: [
       "Quando o dinheiro entrar, separo o das contas antes de qualquer outra coisa.",
       "Ligo para alguém de confiança e conto que o dinheiro entrou, antes de decidir.",
-      "Espero 15 minutos antes de gastar e uso esse tempo para anotar o que preciso comprar.",
+      "Espero 15 minutos antes de gastar e uso esse tempo para lembrar o que preciso comprar.",
     ],
   },
   tedio: {
     evitar: [
       "Encho o fim do dia com um compromisso fixo, como treino, curso ou encontro com alguém.",
       "No horário em que a vontade costuma vir, não fico em casa sem programação.",
-      "Deixo uma lista no celular do que posso fazer quando sobrar tempo.",
+      "Deixo pensado o que posso fazer quando sobrar tempo.",
     ],
     ambiente: [
       "Quando sobrar tempo, saio de casa e vou a algum lugar, mesmo perto.",

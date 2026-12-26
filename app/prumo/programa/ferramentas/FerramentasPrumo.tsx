@@ -28,6 +28,8 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
       { rotulo: "Minha meta", apoio: "Onde você quer chegar", href: HREFS_PAINEL_PRUMO.meta, chave: "meta" },
       { rotulo: "Cuidado da semana", apoio: "Uma coisa pequena para fazer nesta semana", href: HREFS_PAINEL_PRUMO.cuidado },
       { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases" },
+      { rotulo: "Arrumar o ambiente", apoio: "Deixe o uso menos à mão", href: `${PRO}/ficha?id=ambiente` },
+      { rotulo: "Meu plano para os próximos meses", apoio: "Sinais, situações de risco e quem chamar", href: `${PRO}/ficha?id=continuidade` },
     ],
   },
   {
@@ -42,8 +44,13 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
     itens: [
       { rotulo: "Mapa do meu uso", apoio: "O que vem antes, o que o uso resolve e o que ele custa", href: `${PRO}/mapa`, chave: "mapa" },
       { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema" },
+      { rotulo: "Meus pensamentos", apoio: "Responda ao que passa na cabeça antes de usar", href: `${PRO}/problema?etapa=pensamento` },
       { rotulo: "Cuidados com o uso", apoio: "Como diminuir os riscos", href: "/prumo/cuidados" },
       { rotulo: "O que me faz bem", apoio: "2 coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta" },
+      { rotulo: "Três listas do que me faz bem", apoio: "O que você faz, deixou de fazer e quer experimentar", href: `${PRO}/ficha?id=listas` },
+      { rotulo: "Meus motivos", apoio: "O que você quer proteger", href: `${PRO}/ficha?id=motivos` },
+      { rotulo: "Plano para o dinheiro", apoio: "Dívidas e quem pode cuidar do cartão", href: `${PRO}/ficha?id=dividas` },
+      { rotulo: "Levar ao serviço de saúde", apoio: "O que você usa, para mostrar na UBS ou no CAPS AD", href: `${PRO}/ficha?id=saude` },
       ...(PRUMO_DUVIDAS_LIGADO ? [{ rotulo: "Dúvidas", apoio: "Respostas curtas sobre a vontade e o programa", href: HREF_DUVIDAS_PRUMO }] : []),
     ],
   },

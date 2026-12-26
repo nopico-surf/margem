@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { voltarPrumo } from "@/lib/prumo/voltar";
+import { voltarTela } from "@/lib/voltar";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
@@ -483,7 +483,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const voltarUmPasso = () => {
     if (daLista) return abrirOuFecharLista();
     if (indice > 0) return ir(indice - 1);
-    voltarPrumo(router.push, HREFS_PAINEL_PRUMO.semana(numero));
+    voltarTela(router, HREFS_PAINEL_PRUMO.semana(numero));
   };
   const topoDaLeitura = (
     <TopoComProgresso
