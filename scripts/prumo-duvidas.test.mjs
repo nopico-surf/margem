@@ -38,8 +38,10 @@ test("os links são infinitivos e apontam para rotas que existem", () => {
   const rotas = { "/prumo/programa/vontade": "app/prumo/programa/vontade/page.tsx", "/prumo/programa/escorregar": "app/prumo/programa/escorregar/page.tsx", "/prumo/ajuda-agora": "app/prumo/ajuda-agora/page.tsx", "/profissionais": "app/profissionais/page.tsx", "/profissionais/psiquiatras": "app/profissionais/psiquiatras/page.tsx" };
   for (const d of DUVIDAS_PRUMO) {
     for (const link of d.links ?? []) {
-      assert.ok(Object.hasOwn(rotas, link.href), `${d.id}: ${link.href}`);
-      assert.ok(existsSync(new URL(`../${rotas[link.href]}`, import.meta.url)), `${link.href} sem página`);
+      // O ?de=prumo diz de onde a pessoa veio e não faz parte da rota.
+      const rota = link.href.split("?")[0];
+      assert.ok(Object.hasOwn(rotas, rota), `${d.id}: ${link.href}`);
+      assert.ok(existsSync(new URL(`../${rotas[rota]}`, import.meta.url)), `${link.href} sem página`);
       assert.match(link.rotulo, /^(Abrir|Ver|Contar) /, `${d.id}: ${link.rotulo}`);
     }
   }
