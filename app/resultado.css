@@ -852,6 +852,30 @@
   z-index:var(--z-index-base);
 }
 
+/* Os botões do card e do perfil ("Agendar pelo site" e WhatsApp), empilhados. O texto fica numa
+   linha só: quebrar "Agendar por WhatsApp" em duas linhas não pode acontecer. */
+.figma-professional-acoes {
+  display:flex;
+  flex-direction:column;
+  gap:var(--spacing-8);
+}
+
+.figma-professional-acoes .btn {
+  white-space:nowrap;
+}
+
+/* /agendar: o aviso fica a 8 do subtítulo, não os 16 entre blocos. */
+#agendar-horarios .familia-aviso-ia {
+  margin-top:calc(-1 * var(--spacing-8));
+}
+
+/* /agendar: um bloco de horários por dia escolhido. */
+.agendar-dia {
+  display:flex;
+  flex-direction:column;
+  gap:var(--spacing-8);
+}
+
 /* CardHeader variante=cartao. Figma: `card-header`, o cartão branco com título e texto (Sobre, em
    /profissionais/[slug]). O texto vai inteiro, sem o corte de 3 linhas da variante padrão. O
    `text-box` tira o espaço vazio em cima e embaixo das letras, como o text-box-trim do Figma; no
@@ -929,4 +953,15 @@
 
 .figma-formacoes[data-variante="cartao"] li:not(:last-child) p:last-child {
   text-box:trim-both cap alphabetic;
+}
+
+/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+@media (max-width: 47.99em) {
+  .figma-result-main {
+    padding-top: var(--spacing-8);
+  }
+
+  .app-header + .figma-result-band {
+    padding-top: var(--spacing-8);
+  }
 }

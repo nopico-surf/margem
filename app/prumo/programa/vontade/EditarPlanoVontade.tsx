@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
@@ -14,6 +15,7 @@ import {
   MAXIMO_TEXTO_PLANO,
   PASSOS_POR_VEZ,
   sanitizarPlano,
+  semNumero,
   TEXTOS_VONTADE_PRUMO as T,
   textosLivres,
   type GuardadoNoAparelho,
@@ -136,6 +138,7 @@ export function EditarPlanoVontade({
           <h1 className="header-large">{T.passoPergunta}</h1>
           <p className="text-medium-regular familia-texto-suave">{T.passoDica}</p>
         </header>
+        <ExemplosTocaveis exemplos={T.passoExemplos} valor={texto} idCampo="vontade-passo" rotulo={T.passoPergunta} onEscolher={setTexto} />
         <InputText id="vontade-passo" rotulo={T.passoPergunta} value={texto} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={setTexto} />
         {falhou && (
           <p className="familia-erro" role="alert">
@@ -200,6 +203,11 @@ export function EditarPlanoVontade({
                 />
               </div>
             ))}
+            {semNumero(sanitizarPlano({ contatos: plano.contatos }).contatos).map((contato) => (
+              <p key={contato.nome} className="text-medium-regular familia-texto-suave">
+                {T.semNumero(contato.nome)}
+              </p>
+            ))}
             {contatos.length < MAXIMO_CONTATOS && (
               <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
                 {T.incluirPessoa}
@@ -207,7 +215,12 @@ export function EditarPlanoVontade({
             )}
           </>
         ) : (
-          <InputText id="vontade-campo" rotulo={ROTULO_DO_CAMPO[campo]} value={texto} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={setTexto} />
+          <>
+            {campo === "motivo" && (
+              <ExemplosTocaveis exemplos={T.motivoExemplos} valor={texto} idCampo="vontade-campo" rotulo={ROTULO_DO_CAMPO[campo]} onEscolher={setTexto} />
+            )}
+            <InputText id="vontade-campo" rotulo={ROTULO_DO_CAMPO[campo]} value={texto} maxLength={MAXIMO_TEXTO_PLANO} autoComplete="off" onChange={setTexto} />
+          </>
         )}
         {falhou && (
           <p className="familia-erro" role="alert">

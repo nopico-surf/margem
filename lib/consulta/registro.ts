@@ -1,4 +1,6 @@
+import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 import { getServerClient } from "@/lib/supabase";
+import type { ContatoDoAgendamento } from "./agendamento";
 import type { Especialidade } from "./valores";
 
 // Gravação dos pagamentos de consulta (tabela pagamentos_consulta) e da subconta do profissional.
@@ -162,6 +164,27 @@ export async function buscarStatusPagamento(id: string): Promise<{ status: Statu
   if (error) console.error("[consulta] buscarStatusPagamento falhou:", error.message);
   if (!data) return null;
   return { status: data.status as StatusPagamento, pago: data.status === "pago" };
+}
+
+// WhatsApp do profissional de um pagamento confirmado (app/api/consulta/[id]/contato).
+export async function buscarContatoDoPagamento(id: string, profissionalId: string): Promise<ContatoDoAgendamento | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("pagamentos_consulta")
+    .select("valor_centavos, pago_em, profissionais_cadastrados (telefone)")
+    .eq("id", id)
+    .eq("profissional_id", profissionalId)
+    .eq("status", "pago")
+    .maybeSingle();
+  if (error) console.error("[consulta] buscarContatoDoPagamento falhou:", error.message);
+  if (!data) return null;
+  const profissional = (Array.isArray(data.profissionais_cadastrados) ? data.profissionais_cadastrados[0] : data.profissionais_cadastrados) as
+    | { telefone: string | null }
+    | null;
+  const telefone = normalizarWhatsapp(profissional?.telefone);
+  if (!telefone) return null;
+  return { telefone, valorCentavos: data.valor_centavos, pagoEm: data.pago_em };
 }
 
 // Mesmo registro de eventos dos apoios (eventos_asaas), apontando pro pagamento de consulta.

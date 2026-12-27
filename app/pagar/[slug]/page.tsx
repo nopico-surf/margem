@@ -35,7 +35,7 @@ async function Conteudo({ params }: Props) {
   return (
     <PagarCliente
       slug={slug}
-      profissional={{ nome: profissional.nome, minimo: faixa.minimo, maximo: faixa.maximo, opcoes: [...faixa.opcoes] }}
+      profissional={{ nome: profissional.nome, especialidade: profissional.especialidade, minimo: faixa.minimo, maximo: faixa.maximo, opcoes: [...faixa.opcoes] }}
     />
   );
 }

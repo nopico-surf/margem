@@ -120,10 +120,6 @@
     outline-color: var(--colors-brand-primary-300);
   }
 
-  .prumo .apoio-sel[aria-pressed="true"] {
-    border-color: var(--colors-brand-primary-400);
-  }
-
   /* Fundos claros de marca. */
   .prumo .prumo-aba[aria-current="page"] .prumo-aba-icone {
     background: var(--colors-brand-primary-900);

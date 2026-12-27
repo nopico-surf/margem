@@ -11,6 +11,7 @@ import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/compone
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
+import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { dataLocal, DIAS, IDS_DIAS, segundaDaSemana, type Dia } from "@/lib/familia/escala";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
@@ -375,6 +376,17 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
 
             {tipo === "limite" && (
               <div className="prumo-form-campo">
+                <p className="text-medium-regular familia-texto-suave">Toque num exemplo ou escreva o seu.</p>
+                <ExemplosTocaveis
+                  exemplos={TN.limiteExemplos}
+                  valor={limite}
+                  idCampo="combinado-limite"
+                  rotulo={T.limiteRotulo}
+                  onEscolher={(exemplo) => {
+                    setLimite(exemplo);
+                    setLimiteTocado(true);
+                  }}
+                />
                 <InputText
                   id="combinado-limite"
                   rotulo={T.limiteRotulo}
@@ -385,22 +397,6 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                   onChange={setLimite}
                   onBlur={() => setLimiteTocado(true)}
                 />
-                <div className="familia-chips">
-                  {TN.limiteExemplos.map((exemplo) => (
-                    <Button
-                      key={exemplo}
-                      tamanho="small"
-                      redondo
-                      variante="secondary"
-                      onClick={() => {
-                        setLimite(exemplo);
-                        setLimiteTocado(true);
-                      }}
-                    >
-                      {exemplo}
-                    </Button>
-                  ))}
-                </div>
               </div>
             )}
 

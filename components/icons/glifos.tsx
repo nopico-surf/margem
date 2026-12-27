@@ -47,6 +47,7 @@
 //   GlifoCasino               casino
 //   GlifoFactCheck            fact_check
 //   GlifoCalendarToday        calendar_today
+//   GlifoLanguage             language
 //   GlifoForum                forum
 //   GlifoPsychology           psychology
 //   GlifoAutoAwesome          auto_awesome        (sem par no Figma ainda)
@@ -505,6 +506,15 @@ export function GlifoCalendarToday({ className, color = "currentColor", opacity 
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M7 5h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM3 10h18M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function GlifoLanguage({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
+  // Globo do "Agendar pelo site".
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" />
     </svg>
   );
 }

@@ -160,6 +160,55 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Posts Flux, AGENDADOS (23/12 às ~8h35), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1972181 (grupo 938612, mídia 4322092); 13h post 1972182 (grupo 938613, mídia 4322094); 14h post 1972183 (grupo 938614, mídia 4322097). Nenhum rascunho pendente.
 - Resultado (7 dias): a preencher em 31/12
 
+### 2026-12-25 (sexta; plano gravado em 23/12, execução com data alvo; números de alcance da consulta de 23/12)
+- Rodízio: ayahuasca, cocaína no cérebro e K9 (testados em 22/12), com variante trocada em relação a 22/12.
+- 12h: Ayahuasca (Dora), `ayahuasca-90-a.mp4`, figurinha "A ayahuasca é só um chá?" (último teste foi borda), motivo: 2.584 alcance, 30 salvamentos, 47 compartilhamentos (23/11). Legenda do post 1954187 no formato de 22/12.
+- 13h: Cocaína, cérebro leva meses (Dora), `cocaina-cerebro.mp4`, borda `#055c40` / `#e2ff97` (último teste foi figurinha), motivo: 2.207 alcance, 47 salvamentos, 69 compartilhamentos (24/11). Legenda do post 1954189 no formato de 22/12.
+- 14h: K9 (Dora), `k9-final.mp4`, borda `#067550` / `#cdff66` (último teste foi figurinha), motivo: 2.249 alcance, 29 salvamentos, 51 compartilhamentos (18/11). Legenda do post 1954191 no formato de 22/12.
+- Variantes em `margem-reels/out/teste/2026-12-25/`.
+- Posts Flux, AGENDADOS (23/12 às ~14h), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor: 12h post 1975848 (grupo 940342, mídia 4328414); 13h post 1975849 (grupo 940343, mídia 4328416); 14h post 1975854 (grupo 940346, mídia 4328417). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 1/1
+
+### 2026-12-26 (sábado; plano gravado em 23/12, execução com data alvo)
+- Rodízio: ansiedade, maconha e Prensado (testados em 23/12), com variante trocada em relação a 23/12.
+- 12h: Ansiedade (Dora), `ansiedade.mp4`, figurinha "Por que a ansiedade acorda de madrugada?" (último teste foi borda), motivo: 1.959 alcance, 24 salvamentos, 16 compartilhamentos (25/11). Legenda do post 1965423 no formato de 22/12.
+- 13h: Maconha faz rir, `maconha-a2.mp4`, borda `#242925` / `#7ce5b0` (último teste foi figurinha), motivo: 2.231 alcance, 27 salvamentos, 26 compartilhamentos (2/12). Legenda do post 1965424 no formato de 22/12.
+- 14h: Prensado não é flor prensada (Substância 3D), `substancia-3d-v1a.mp4`, figurinha "Prensado é a mesma coisa que flor?" (último teste foi borda), motivo: 8.758 alcance, 54 salvamentos, 194 compartilhamentos (17/12 18h). Legenda do post 1965425 no formato de 22/12.
+- Variantes em `margem-reels/out/teste/2026-12-26/`.
+- Posts Flux, AGENDADOS (23/12 às ~14h), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor: 12h post 1975855 (grupo 940347, mídia 4328419); 13h post 1975856 (grupo 940348, mídia 4328420); 14h post 1975857 (grupo 940349, mídia 4328422). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 2/1
+
+### 2026-12-27 (domingo; plano gravado em 23/12, execução com data alvo)
+- Rodízio: CK, cocaína + álcool e MDMA (testados em 24/12), com variante trocada em relação a 24/12.
+- 12h: Rabisco cocaína + cetamina, `rabisco-01-a-sem-checklist-sem-caps.mp4`, borda `#242925` / `#7ce5b0` (último teste foi figurinha), motivo: 6.528 alcance, 83 salvamentos, 340 compartilhamentos (10/12). Legenda do post 1972181.
+- 13h: Rabisco cocaína + álcool, `rabisco-02-a.mp4`, figurinha "Por que o álcool entra junto com a cocaína?" (último teste foi borda), motivo: 9.544 alcance, 42 salvamentos, 101 compartilhamentos (15/12). Legenda do post 1972182.
+- 14h: MDMA (Dora), `mdma.mp4`, borda `#067550` / `#cdff66` (último teste foi figurinha), motivo: 3.117 alcance, 48 salvamentos, 153 compartilhamentos (3/12). Legenda do post 1972183.
+- Variantes em `margem-reels/out/teste/2026-12-27/`.
+- Posts Flux, AGENDADOS (23/12 às ~14h), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor: 12h post 1975868 (grupo 940354, mídia 4328424); 13h post 1975869 (grupo 940355, mídia 4328426); 14h post 1975870 (grupo 940356, mídia 4328429). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 3/1
+
+### 2026-12-28 (segunda; plano gravado em 23/12, execução com data alvo)
+- Rodízio: ayahuasca, cocaína no cérebro e K9 (testados em 25/12), com variante trocada em relação a 25/12.
+- 12h: Ayahuasca (Dora), `ayahuasca-90-a.mp4`, borda `#055c40` / `#e2ff97` (último teste foi figurinha), motivo e legenda iguais aos de 25/12.
+- 13h: Cocaína, cérebro leva meses (Dora), `cocaina-cerebro.mp4`, figurinha "Por que o cérebro demora a se recuperar?" (último teste foi borda), motivo e legenda iguais aos de 25/12.
+- 14h: K9 (Dora), `k9-final.mp4`, figurinha "O que tem dentro da K9?" (último teste foi borda), motivo e legenda iguais aos de 25/12.
+- Variantes em `margem-reels/out/teste/2026-12-28/`. A figurinha do K9 saiu com 67 MB (acima do limite de 50 MB do bucket) e foi reencodada a crf 27 / maxrate 2,5M (38 MB).
+- Posts Flux, AGENDADOS (23/12 às ~14h), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor: 12h post 1975882 (grupo 940363, mídia 4328431); 13h post 1975885 (grupo 940365, mídia 4328434); 14h post 1975892 (grupo 940369, mídia 4328435). Nenhum rascunho pendente.
+- Resultado (7 dias): a preencher em 4/1
+- Dicas de execução (23/12): o editor do Flux está em `flux.reportei.com/post/<asset_group_id>/edit`, e as opções ficam em "Outras preferências" (`#share_to_feed` e `#trial_reel`); Continuar salva e volta ao calendário sem mexer em legenda nem agendamento. Sempre pelo Chrome. O upload do `supabase-temp.cjs` cai com ECONNRESET nesta máquina: subir com `curl --data-binary` (limite do bucket: 50 MB).
+
+### 2026-12-24 (execução das 15h, D = 25/12)
+- Nada a agendar: o Flux já tinha os 3 posts de 25/12 às 12h, 13h e 14h (1975848, 1975849, 1975854, status scheduled), do plano gravado em 23/12. Pulei os três horários.
+- Resultado de 7 dias de 16/12 e 17/12: a consulta do Metricool (IGRE02/11/12/21/23, 16 a 18/12) não traz linhas nos horários dos Trial Reels (12h a 14h), então não deu para ligar alcance, salvamentos e compartilhamentos às variantes. Fica pendente, a conferir no Instagram ou no Flux.
+
+### 2026-12-25 (execução das 15h, D = 26/12)
+- Nada a agendar: o Flux já tinha os 3 posts de 26/12 às 12h, 13h e 14h (1975855, 1975856, 1975857, status scheduled), do plano gravado em 23/12. Também já estavam agendados 27/12 (1975868, 1975869, 1975870) e 28/12 (1975882, 1975885, 1975892). Por isso não criei as tarefas de domingo e segunda da regra da sexta, que só encontrariam tudo pronto.
+- Resultado de 7 dias (16/12 a 18/12) segue pendente: a consulta do Metricool não traz linhas nos horários dos Trial Reels, conferir no Instagram ou no Flux.
+
+### 2026-12-26 (execução das 15h, D = 27/12)
+- Nada a agendar: o Flux já tinha os 3 posts de 27/12 às 12h, 13h e 14h (1975868, 1975869, 1975870, status scheduled), do plano gravado em 23/12. Pulei os três horários. Hoje é sábado, então a regra da sexta não se aplica. Também já estão agendados 28/12 (1975882, 1975885, 1975892).
+- Resultado de 7 dias segue pendente: a consulta do Metricool não traz linhas nos horários dos Trial Reels, conferir no Instagram ou no Flux.
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool

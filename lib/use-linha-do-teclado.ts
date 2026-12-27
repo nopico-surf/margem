@@ -7,7 +7,8 @@ import { useEffect } from "react";
 // (.familia-simulador-rodape, desde 11/11/2026).
 //
 // CÓPIA da detecção do campo aberto da home (components/app/MessageInput.tsx), de propósito: a home
-// não é tocada por causa do blog (pedido de 07/11/2026). As mesmas variações valem aqui: o Chrome e o
+// não é tocada por causa do blog (pedido de 07/11/2026). A altura guardada do teclado é a mesma nos
+// dois (a home importa daqui). As mesmas variações valem aqui: o Chrome e o
 // Safari encolhem o visualViewport, alguns webviews encolhem a janela inteira, outros (ex: navegador
 // interno do Instagram) não informam nada, e no Chrome do Android dá pra baixar o teclado sem tirar o
 // foco do campo. Se mudar uma, olhar a outra.
@@ -25,10 +26,10 @@ const ESTIMATIVA_TECLADO = 0.38;
 // provisória na próxima abertura, antes de o navegador informar de novo. Fica guardada no aparelho
 // (só esse número de layout, nada da pessoa): sem isso, a primeira abertura depois de carregar a
 // página usava a estimativa, e num teclado mais baixo que ela o campo subia além do ponto e voltava.
-let tecladoMedido: { largura: number; altura: number } | null = null;
+export let tecladoMedido: { largura: number; altura: number } | null = null;
 const CHAVE_TECLADO = "margem-teclado";
 
-function lerTecladoGuardado() {
+export function lerTecladoGuardado() {
   if (tecladoMedido) return;
   try {
     const guardado = JSON.parse(window.localStorage.getItem(CHAVE_TECLADO) ?? "null") as { largura?: unknown; altura?: unknown } | null;
@@ -38,7 +39,7 @@ function lerTecladoGuardado() {
   } catch {}
 }
 
-function guardarTeclado(medida: { largura: number; altura: number }) {
+export function guardarTeclado(medida: { largura: number; altura: number }) {
   if (tecladoMedido?.largura === medida.largura && tecladoMedido.altura === medida.altura) return;
   tecladoMedido = medida;
   try {

@@ -472,9 +472,10 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   color: var(--colors-status-info-900);
 }
 
+/* O ícone (20) é mais alto que a linha do texto: sobe a metade da diferença pra ficar no meio da primeira linha. */
 .familia-aviso-ia-icone {
   flex: 0 0 auto;
-  margin-top: var(--spacing-2);
+  margin-top: calc((var(--line-height-lg) - 20px) / 2);
 }
 
 .familia-conversa {
@@ -1450,4 +1451,28 @@ button.prumo-item:focus-visible {
   padding: 0;
   overflow: visible;
   cursor: auto;
+}
+
+/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+@media (max-width: 47.99em) {
+  .familia-conteudo {
+    padding-top: var(--spacing-8);
+  }
+
+  .familia-resultado-topo {
+    margin-top: calc(-1 * var(--spacing-8));
+    padding-top: var(--spacing-8);
+  }
+
+  .familia-secao.prumo-avisos-secao {
+    margin-top: 0;
+  }
+
+  .familia-simulador-rolagem {
+    padding-top: var(--spacing-8);
+  }
+
+  .familia-checkout > .figma-result-band:first-of-type {
+    padding-top: var(--spacing-8);
+  }
 }

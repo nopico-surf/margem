@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { fotoPequena } from "@/lib/foto-pequena";
+import { mascararWhatsapp } from "@/lib/familia/whatsapp";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
 import { Button } from "@/components/ui/Button";
+import { GlifoLanguage } from "@/components/icons/glifos";
 import { avisarMeta } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
+import { nomeDoAtendimento } from "@/lib/consulta/agendamento";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { slugDoNome } from "@/lib/slug-profissional";
 import { ehTagDoTema, tagsComTemaPrimeiro } from "@/lib/tags-profissional";
@@ -44,10 +48,19 @@ export function hrefWhatsappProfissional(profissional: ProfissionalCadastrado, o
   const digitos = profissional.whatsapp_link?.replace(/\D/g, "");
   if (!digitos) return undefined;
   const mensagem = veioDoPrograma(origem)
-    ? `Olá! Achei ${profissional.nome} na Margem. Estou fazendo o programa para familiares e queria agendar uma sessão para mim.\n\nOs horários que ficam bons pra mim são: `
-    : `Oi! Encontrei ${profissional.nome} na Margem e gostaria de agendar uma sessão.\n\nOs dias e horários que funcionam melhor pra mim são: `;
+    ? `Olá! Achei ${profissional.nome} na Margem. Estou fazendo o programa para familiares e queria agendar uma ${nomeDoAtendimento(profissional.especialidade)} para mim.\n\nOs dias e horários que funcionam melhor pra mim são: `
+    : `Oi! Encontrei ${profissional.nome} na Margem e gostaria de agendar uma ${nomeDoAtendimento(profissional.especialidade)}.\n\nOs dias e horários que funcionam melhor pra mim são: `;
   return `https://wa.me/${digitos}?text=${encodeURIComponent(mensagem)}`;
 }
+
+// Agendamento pelo site: só pra quem recebe pela Margem. Quem vem do programa leva a origem junto.
+export function hrefAgendarPeloSite(profissional: ProfissionalCadastrado, origem?: string | null) {
+  if (!profissional.recebe_pela_margem) return undefined;
+  return `/agendar/${slugDoNome(profissional.nome)}${veioDoPrograma(origem) ? `?origem=${origem}` : ""}`;
+}
+
+// Depois do pagamento (/agendar): o número direto do profissional e a mensagem pronta.
+export type ContatoPago = { telefone: string; mensagem: string };
 
 // Modo de escolha (fila N13, T07): o card oferece "Escolher {primeiro nome}" no lugar do WhatsApp.
 export type EscolhaDeProfissional = {
@@ -69,9 +82,11 @@ type CardProfissionaisCompletoProps = {
   // a página do HTML (ver lib/anos-experiencia.ts). Montado só no navegador, pode faltar.
   anoAtual?: number;
   escolha?: EscolhaDeProfissional;
+  contatoPago?: ContatoPago;
 };
 
-export function CardProfissionaisCompleto({ profissional, estado = "default", posicao, origem, anoAtual, escolha }: CardProfissionaisCompletoProps) {
+export function CardProfissionaisCompleto({ profissional, estado = "default", posicao, origem, anoAtual, escolha, contatoPago }: CardProfissionaisCompletoProps) {
+  const [copiada, setCopiada] = useState(false);
   const pathname = usePathname();
   const tagsRef = useTagsPreenchendo<HTMLDivElement>(profissional?.tags.join("|") ?? "");
 
@@ -92,6 +107,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
   if (!profissional) return null;
 
   const whatsappHref = hrefWhatsappProfissional(profissional, origem);
+  const hrefSite = hrefAgendarPeloSite(profissional, origem);
   // A página do perfil precisa saber que a pessoa veio do programa, pra mensagem do WhatsApp de lá.
   const hrefPerfil = `/profissionais/${slugDoNome(profissional.nome)}${veioDoPrograma(origem) ? `?origem=${origem}` : ""}`;
 
@@ -133,7 +149,26 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
         </div>
       )}
       {profissional.bio && <p>{profissional.bio}</p>}
-      {escolha ? (
+      {contatoPago ? (
+        <div className="figma-professional-acoes">
+          <p>WhatsApp: {mascararWhatsapp(contatoPago.telefone)}</p>
+          <BotaoAgendar
+            tamanho="medium"
+            label="Chamar no WhatsApp"
+            href={`https://wa.me/${contatoPago.telefone}?text=${encodeURIComponent(contatoPago.mensagem)}`}
+          />
+          <Button
+            tamanho="medium"
+            larguraTotal
+            variante="secondary"
+            onClick={() => {
+              void navigator.clipboard?.writeText(contatoPago.mensagem).then(() => setCopiada(true));
+            }}
+          >
+            {copiada ? "Mensagem copiada" : "Copiar mensagem"}
+          </Button>
+        </div>
+      ) : escolha ? (
         <Button
           larguraTotal
           carregando={escolha.carregandoId === profissional.id}
@@ -143,7 +178,28 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
           Escolher {profissional.nome.split(" ")[0]}
         </Button>
       ) : (
+      <div className="figma-professional-acoes">
+      {hrefSite && (
+        <Button
+          larguraTotal
+          href={hrefSite}
+          onClick={() =>
+            track("agendar_site_clicado", {
+              rota: pathname,
+              profissional_id: profissional.id,
+              recurso_nome: profissional.nome,
+              especialidade: profissional.especialidade,
+              posicao: posicao ?? null,
+              ...(origem ? { origem } : {}),
+            })
+          }
+        >
+          <GlifoLanguage size={16} />
+          Agendar pelo site
+        </Button>
+      )}
       <BotaoAgendar
+        variante={hrefSite ? "secondary" : "primary"}
         label="Agendar por WhatsApp"
         href={whatsappHref}
         disabled={!whatsappHref}
@@ -163,6 +219,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
           avisarMeta("agendar_whatsapp");
         }}
       />
+      </div>
       )}
     </article>
   );

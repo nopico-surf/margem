@@ -43,6 +43,9 @@ export type ProfissionalCadastrado = {
   whatsapp_link: string | null;
   ativo: boolean;
   categoria_resposta_relevante: string | null;
+  // Tem onde receber pelo Pix da Margem: o card oferece "Agendar pelo site".
+  recebe_pela_margem?: boolean;
+  pronome?: "ela" | "ele" | null;
 };
 
 export type NaturezaServico = "saude_drogas" | "saude_mental" | "saude_geral" | "assistencia_social" | "seguranca";
@@ -69,7 +72,7 @@ export type InstituicaoApoio = {
 // Lista explícita: telefone, email, localizacao, token_apoio e o caminho do cadastro (status, datas,
 // observação) existem na tabela mas nunca podem chegar ao navegador.
 const COLUNAS_PROFISSIONAL =
-  "id, nome, especialidade, especialidade_rotulo, registro_profissional, ano_inicio_experiencia, foto_url, bio, tags, whatsapp_link, ativo, categoria_resposta_relevante, abordagem, formacoes";
+  "id, nome, especialidade, especialidade_rotulo, registro_profissional, ano_inicio_experiencia, foto_url, bio, tags, whatsapp_link, ativo, categoria_resposta_relevante, abordagem, formacoes, recebe_pela_margem, pronome";
 
 // Quem aparece no site (docs/apoio-telas.md): quem já estava na Margem antes da cobrança (gratuito), ou
 // quem pagou (status ativo ou inadimplente) e ainda está dentro do mês pago (pago_ate) mais 7 dias de

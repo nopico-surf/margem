@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { guardarTeclado, lerTecladoGuardado, tecladoMedido } from "@/lib/use-linha-do-teclado";
 
 type MessageInputProps = {
   value: string;
@@ -37,10 +38,6 @@ const MAX_HEIGHT = 76; // 3 linhas (60px de texto + 16px de padding vertical)
 const TEMPO_SEM_SINAL = 500;
 // Fração da altura da tela. No Instagram (Android) o teclado mediu ~36%; a sobra cobre teclados um pouco mais altos.
 const ESTIMATIVA_TECLADO = 0.38;
-
-// Altura do teclado na última vez que o navegador informou, na mesma largura de tela. Serve de reserva
-// provisória na próxima abertura, antes de o navegador informar de novo.
-let tecladoMedido: { largura: number; altura: number } | null = null;
 
 type VirtualKeyboardApi = EventTarget & { overlaysContent: boolean; boundingRect: DOMRect };
 
@@ -118,6 +115,14 @@ export function MessageInput({
       update();
     };
 
+    // A altura guardada no aparelho (a mesma do treino de conversa e do blog, ver
+    // lib/use-linha-do-teclado.ts): sem ela, a primeira abertura depois de carregar a página usava a
+    // estimativa, e num teclado mais baixo que ela o campo subia além do ponto e voltava.
+    lerTecladoGuardado();
+    let maiorNaAbertura = 0;
+    const reservaProvisoria = () =>
+      tecladoMedido?.largura === larguraAtual ? tecladoMedido.altura : alturaSemTeclado * ESTIMATIVA_TECLADO;
+
     const alturaVisivel = () => (viewport ? viewport.height : window.innerHeight);
     const campoFocado = () => {
       const el = document.activeElement;
@@ -151,8 +156,7 @@ export function MessageInput({
         // faz o campo, que desliza pra tela cheia, ir direto pra perto do lugar final, em vez de ir até
         // o pé da tela e depois saltar pra cima do teclado. Sem ligar a API do teclado aqui.
         modo = "provisorio";
-        const reserva = tecladoMedido?.largura === larguraAtual ? tecladoMedido.altura : alturaSemTeclado * ESTIMATIVA_TECLADO;
-        linhaDoTeclado = window.innerHeight - reserva;
+        linhaDoTeclado = window.innerHeight - reservaProvisoria();
       } else if (focado && (virtualKeyboardInformou || viewportInformou)) {
         // O navegador já provou que informa o teclado e agora diz que não tem: foi fechado sem tirar o foco.
         modo = "fechado";
@@ -170,7 +174,17 @@ export function MessageInput({
       // rola ao abrir o teclado: o topo visível é o offsetTop do visualViewport.
       if (aberto) {
         const topo = modo === "real" && viewport && tecladoReal > 120 ? viewport.offsetTop : 0;
-        if (modo === "real") tecladoMedido = { largura: larguraAtual, altura: window.innerHeight - (linhaDoTeclado - topo) };
+        if (modo === "real") {
+          const altura = window.innerHeight - (linhaDoTeclado - topo);
+          const reserva = reservaProvisoria();
+          const subindo = touch && performance.now() - focoEm < TEMPO_SEM_SINAL;
+          // Guarda a maior altura desta abertura: a do meio da animação (abrindo ou fechando) é menor.
+          // Logo depois do toque, uma altura menor que a reserva é o teclado ainda subindo: não guarda.
+          maiorNaAbertura = Math.max(maiorNaAbertura, altura);
+          if (!subindo || maiorNaAbertura >= reserva) guardarTeclado({ largura: larguraAtual, altura: maiorNaAbertura });
+          // E não puxa o campo pra baixo da reserva: ele desceria e subiria de novo.
+          if (subindo && altura < reserva) linhaDoTeclado = window.innerHeight + topo - reserva;
+        }
         root.style.setProperty("--teclado-topo", `${topo}px`);
         root.style.setProperty("--teclado-linha", `${linhaDoTeclado}px`);
       } else {
@@ -206,6 +220,7 @@ export function MessageInput({
 
     function tecladoAbrindo() {
       focoEm = performance.now();
+      maiorNaAbertura = 0;
       timers.forEach(window.clearTimeout);
       // Se até aqui o navegador não informou teclado nenhum, entra a estimativa.
       timers = [TEMPO_SEM_SINAL + 50, TEMPO_SEM_SINAL + 500].map((ms) => window.setTimeout(update, ms));

@@ -15,8 +15,8 @@ Revisão clínica antes de abrir vagas. Trechos de apostas sobre dívida e de ni
 
 Contrato: fila P3, P3-T05 (familia com vírgula = "ou"; meta). Ferramentas:
 - refazer_escala (P3-T07): refazer a escala do módulo 1 e comparar lado a lado (8 áreas, como no Fôlego).
-- gosta (P3-T13): a lista "o que te faz bem" do Fôlego, que guarda até 2 coisas. As três listas do texto são para
-  pensar; a ferramenta guarda as 2 escolhidas para a semana.
+- gosta (P3-T13): a lista "o que te faz bem" do Fôlego, que guarda até 2 coisas até a semana 7 e até 6 dela em
+  diante. As três perguntas do texto são para pensar; a ferramenta guarda o que a pessoa escolher.
 - rede (P3-T13): pessoas e grupos do Prumo por família (AA, NA, JA só com apostas) e serviços. Sem ninguém marcado, a
   ferramenta mostra grupo e serviço, nunca o campo vazio.
 - marcar: o plano do dinheiro (só apostas). O Prumo não guarda lista de dívidas.
@@ -71,7 +71,7 @@ Algumas notas podem subir e outras descer. Assim você vê o que melhorou e o qu
 
 ## Outros jeitos de ter o que o uso te dava
 
-Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia, dormir, a esperança de ganhar. No exercício desta semana, você monta três listas curtas:
+Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia, dormir, a esperança de ganhar. Para escolher, pense em três coisas:
 
 - o que você já faz e te faz bem;
 - o que você fazia e deixou de fazer;
@@ -79,7 +79,7 @@ Pense no que o uso te dava: relaxar, esquecer, fazer parte da turma, ter energia
 
 Depois, veja o que é de graça, o que fica perto e o que dá para fazer nesta semana. Alguns exemplos: caminhar na praça, jogar uma pelada, ir à biblioteca, cozinhar para alguém, aprender algo pelo celular.
 
-No exercício, você escolhe duas dessas coisas para esta semana. Pode ser algo bem simples.
+No exercício, você coloca na sua lista até 6 coisas. Pode ser algo bem simples.
 
 ## Uma pessoa que não usa
 
@@ -217,14 +217,8 @@ O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que 
 **Como está a sua vida agora:** Dê notas de 1 a 10 para 8 áreas da sua vida e compare com as da semana 1. Leva uns 2 minutos.
 :::
 
-:::exercicio id=listas acao=ficha_listas
-**Três listas do que te faz bem**
-
-Escreva o que você já faz, o que deixou de fazer e o que sempre quis experimentar.
-:::
-
 :::exercicio id=bem acao=gosta
-**O que te faz bem:** Escolha duas coisas para fazer nesta semana, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
+**O que te faz bem:** Coloque na lista até 6 coisas que te fazem bem, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
 :::
 
 :::exercicio id=rede acao=rede
@@ -238,7 +232,7 @@ Escreva o que você já faz, o que deixou de fazer e o que sempre quis experimen
 ## Na prática, nesta semana
 
 - Dar notas de novo para a sua vida e comparar com as da semana 1.
-- Escrever as três listas do que te faz bem.
+- Colocar na sua lista as coisas que te fazem bem.
 - Colocar duas atividades na agenda, de preferência de graça e perto.
 - Mandar uma mensagem para uma pessoa que não use, ou conhecer um grupo.
 - Reservar alguns minutos para o que te deixa em paz.

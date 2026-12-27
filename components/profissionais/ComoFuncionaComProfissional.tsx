@@ -25,7 +25,7 @@ export function ComoFuncionaComProfissional({ profissional }: { profissional: Pr
         <section className="familia-lp-secao">
           <h2 className="home-secao-titulo">{tituloComoFuncionaCom(nome)}</h2>
           <ActionRow className="pathway-list">
-            {passosComProfissional(nome, variante).map((passo, indice) => (
+            {passosComProfissional(nome, variante, profissional.recebe_pela_margem).map((passo, indice) => (
               <CardHomeHeader
                 key={passo.titulo}
                 titulo={passo.titulo}

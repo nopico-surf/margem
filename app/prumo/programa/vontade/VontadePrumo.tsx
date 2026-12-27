@@ -18,6 +18,7 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   DESFECHOS,
   PASSOS_POR_VEZ,
+  semNumero,
   TEXTOS_VONTADE_PRUMO as T,
   tipoDoPasso,
   tituloAntigoDoGatilho,
@@ -198,7 +199,9 @@ export function VontadePrumo() {
       return plano.frase ? { rotulo: T.suaFrase, conteudo: <span className="familia-fala">{plano.frase}</span> } : cadastrar(T.cadastrarFrase, hrefCadastrar("frase"));
     }
     if (classe.tipo === "contatos") {
-      return contatos.length ? { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> } : cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"), true);
+      if (contatos.length) return { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> };
+      const escolher = cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"), true);
+      return { ...escolher, acao: <>{<AvisoSemNumero />}{escolher.acao}</> };
     }
     if (classe.tipo === "gatilho") {
       const salvo = gatilhoDoPasso(classe);
@@ -207,9 +210,18 @@ export function VontadePrumo() {
     return { rotulo: null };
   }
 
+  function AvisoSemNumero() {
+    return semNumero(plano.contatos).map((contato) => (
+      <p key={contato.nome} className="text-medium-regular familia-texto-suave">
+        {T.semNumero(contato.nome)}
+      </p>
+    ));
+  }
+
   function ContatosDoPasso() {
     return (
       <div className="familia-acoes">
+        <AvisoSemNumero />
         {contatos.map((contato, indice) => {
           const nome = contato.nome || contato.telefone;
           return (
@@ -288,7 +300,7 @@ export function VontadePrumo() {
 
       {plano.frase && !cobertos("frase") && <p className="familia-fala text-large">{plano.frase}</p>}
 
-      {contatos.length > 0 && !cobertos("contatos") && <ContatosDoPasso />}
+      {plano.contatos.length > 0 && !cobertos("contatos") && <ContatosDoPasso />}
 
       {guardado.gosta && guardado.gosta.length > 0 && (
         <div className="familia-cartao">

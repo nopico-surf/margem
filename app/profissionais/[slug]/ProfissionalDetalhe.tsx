@@ -7,10 +7,12 @@ import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { CardFormacoes } from "@/components/conversa/CardFormacoes";
-import { hrefWhatsappProfissional, registroLabel, rotuloEspecialidade, veioDoPrograma } from "@/components/conversa/CardProfissionaisCompleto";
+import { hrefAgendarPeloSite, hrefWhatsappProfissional, registroLabel, rotuloEspecialidade, veioDoPrograma } from "@/components/conversa/CardProfissionaisCompleto";
 import { Avatar } from "@/components/ui/Avatar";
 import { ValorSessaoPsicologos } from "@/components/ui/ValorSessaoPsicologos";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
+import { GlifoLanguage } from "@/components/icons/glifos";
+import { Button } from "@/components/ui/Button";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
 import { avisarMeta } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
@@ -125,6 +127,7 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
   }, []);
 
   const whatsappHref = hrefWhatsappProfissional(profissional, origem);
+  const hrefSite = hrefAgendarPeloSite(profissional, origem);
   const formacoes = profissional.formacoes ?? [];
 
   function agendar() {
@@ -146,7 +149,36 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
   function botaoAgendar(className: string) {
     return (
       <div className={className}>
-        <BotaoAgendar tamanho="medium" label="Agendar por WhatsApp" href={whatsappHref} disabled={!whatsappHref} onClick={agendar} />
+        <div className="figma-professional-acoes">
+          {hrefSite && (
+            <Button
+              tamanho="medium"
+              larguraTotal
+              href={hrefSite}
+              onClick={() =>
+                track("agendar_site_clicado", {
+                  rota,
+                  profissional_id: profissional.id,
+                  recurso_nome: profissional.nome,
+                  especialidade: profissional.especialidade,
+                  posicao: null,
+                  ...(origem ? { origem } : {}),
+                })
+              }
+            >
+              <GlifoLanguage size={20} />
+              Agendar pelo site
+            </Button>
+          )}
+          <BotaoAgendar
+            tamanho="medium"
+            variante={hrefSite ? "secondary" : "primary"}
+            label="Agendar por WhatsApp"
+            href={whatsappHref}
+            disabled={!whatsappHref}
+            onClick={agendar}
+          />
+        </div>
       </div>
     );
   }

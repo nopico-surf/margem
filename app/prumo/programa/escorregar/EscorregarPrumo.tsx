@@ -30,7 +30,7 @@ import {
 } from "@/lib/prumo/escorregar";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
-import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
+import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado, semNumero, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -259,6 +259,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         {topo}
         <h1 className="text-large">{T.tresCoisas}</h1>
         <div className="familia-acoes">
+          {semNumero(dados.contatos).map((contato) => (
+            <p key={contato.nome} className="text-medium-regular familia-texto-suave">
+              {TEXTOS_VONTADE_PRUMO.semNumero(contato.nome)}
+            </p>
+          ))}
           {contatos.map((contato, indice) => {
             const nome = contato.nome || contato.telefone;
             return (

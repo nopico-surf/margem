@@ -14,12 +14,12 @@ export const PROBLEMAS_EXEMPLO_PRUMO = [
 
 // [PENDÊNCIA DO FUNDADOR: confirmar] A fila não traz o exemplo de cada passo: o mesmo problema do início ao fim.
 const EXEMPLOS = [
-  ["Chegar em casa no fim do dia e ter vontade.", "Grande demais: nunca mais sentir vontade."],
-  ["Tomar banho assim que chegar", "Jantar logo", "Voltar por outro caminho", "Ligar para alguém", "Ficar no sofá esperando a vontade"],
+  ["Chegar em casa no fim do dia e ter vontade"],
+  ["Tomar banho assim que chegar", "Jantar logo", "Voltar por outro caminho", "Ligar para alguém"],
   ["Risquei: ficar no sofá esperando a vontade."],
   ["Tomar banho e jantar assim que chegar."],
-  ["Chegar tarde e não ter nada pronto para comer."],
-  ["Comer algo simples e ligar para alguém."],
+  ["Chegar tarde e não ter nada pronto para comer"],
+  ["Comer algo simples e ligar para alguém"],
   ["Segunda, 18h: chego e vou direto para o banho."],
   // O passo 8 é a conferência: sem exemplo.
   [],
@@ -49,6 +49,8 @@ export const TEXTOS_PROBLEMA_PRUMO = {
   titulo0: "Qual problema você quer resolver?",
   texto0: "Escolha um problema pequeno, que esteja acontecendo agora. Em uns 5 minutos, você sai com um plano.",
   verExemplo: "Ver um exemplo",
+  // Linha antes dos exemplos tocáveis, quando a tela não explica o que são.
+  toqueExemplo: "Toque num exemplo ou escreva o seu.",
   // O nome do campo, nos passos que têm um.
   campos: { 1: "A parte que depende de mim", 2: "Escreva uma ideia", 5: "O que pode atrapalhar", 6: "O que eu faço" },
   planoTitulo: "Seu plano para este problema",
@@ -65,33 +67,32 @@ export const TEXTOS_PENSAMENTO_PRUMO = {
   titulo: "Responder a um pensamento",
   explicacao: "Antes de usar, quase sempre passa uma frase pela cabeça. Escreva a sua e o que você diria de volta.",
   pensamento: "Que frase costuma passar pela sua cabeça?",
-  pensamentoExemplo: "Por exemplo: uma vez só não faz diferença.",
   resposta: "O que você diria de volta?",
-  respostaExemplo: "Por exemplo: na última vez, uma virou quantas?",
+  respostaExemplo: "Na última vez, uma virou quantas?",
   salvar: "Salvar resposta",
   salva: "Resposta salva.",
   comuns: "Toque em um parecido ou escreva o seu.",
-  jeitos: "Para montar a resposta, escolha um jeito.",
+  respostasProntas: "Toque em uma resposta ou escreva a sua.",
+  comecos: "Toque em um começo e complete a frase.",
   outro: "Escrever outro",
   meus: "Meus pensamentos",
   vezes: (total: number) => `Apareceu ${total} vezes`,
 };
 
-// Os exemplos e os quatro jeitos de responder são os do texto do módulo 6.
-export const PENSAMENTOS_COMUNS_PRUMO = [
-  "Eu mereço, depois de hoje",
-  "Uma vez só não faz diferença",
-  "Eu dou conta",
-  "Vou passar lá rapidinho",
-  "Já passei do combinado, agora tanto faz",
-];
+// Os exemplos são os do texto do módulo 6. As respostas passaram por leitura sem contexto (27/12/2026).
+// [PENDÊNCIA DO FUNDADOR: revisão clínica antes de abrir vagas]
+export const RESPOSTAS_SUGERIDAS_PRUMO: Record<string, string[]> = {
+  "Eu mereço, depois de hoje": ["Mereço um alívio que não me faça mal amanhã", "Hoje foi pesado. Vou ligar para alguém e contar"],
+  "Uma vez só não faz diferença": ["Já pensei isso antes, e não parei em uma", "Depois que começo, fica mais difícil parar"],
+  "Eu dou conta": ["Já achei que dava conta, e não dei", "Não preciso me testar hoje"],
+  "Vou passar lá rapidinho": ["Se eu for até lá, é bem provável que eu use", "Se eu for, já decido agora que horas vou embora"],
+  "Já passei do combinado, agora tanto faz": ["Daqui para frente, quanto menos, melhor", "Vou tomar água, comer alguma coisa e ir para casa"],
+};
 
-export const JEITOS_DE_RESPONDER_PRUMO = [
-  { id: "depois", rotulo: "Pensar no depois", pergunta: "Como você vai estar mais tarde e no dia seguinte?" },
-  { id: "amigo", rotulo: "Falar como amigo", pergunta: "O que você diria a um amigo com o mesmo pensamento?" },
-  { id: "motivo", rotulo: "Lembrar o motivo", pergunta: "Qual é o seu motivo para mudar, com as suas palavras?" },
-  { id: "sair", rotulo: "Sair ou chamar", pergunta: "Para onde você vai ou com quem vai falar?" },
-];
+export const PENSAMENTOS_COMUNS_PRUMO = Object.keys(RESPOSTAS_SUGERIDAS_PRUMO);
+
+// Para o pensamento que a pessoa escreveu.
+export const COMECOS_DE_RESPOSTA_PRUMO = ["Amanhã eu quero acordar sem", "Em vez de fazer isso agora, eu posso"];
 
 export const AVALIACOES_PROBLEMA_PRUMO = ["Ajudou", "Ajudou em parte", "Não ajudou"];
 

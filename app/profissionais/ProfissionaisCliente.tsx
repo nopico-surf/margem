@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { voltarTela } from "@/lib/voltar";
 import { rolarAteSecao } from "@/components/ui/SectionJump";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
@@ -41,6 +43,11 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
   // fica sem a lista. O primeiro quadro usa a aba da rota, que já vem certa nos dois links do menu.
   const [especialidadeSelecionada, setEspecialidadeSelecionada] = useState<Especialidade>(especialidadeInicial);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Aberta pelo Prumo (?de=prumo), a lista ganha o cabeçalho com a seta de voltar.
+  const router = useRouter();
+  const [doPrumo, setDoPrumo] = useState(false);
+  useEffect(() => setDoPrumo(new URLSearchParams(window.location.search).get("de") === "prumo"), []);
 
   // Link antigo (?especialidade=, já redirecionado pra rota da aba): aplica a aba e limpa o endereço.
   useEffect(() => {
@@ -93,7 +100,9 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
 
   function trocarEspecialidade(especialidade: Especialidade) {
     setEspecialidadeSelecionada(especialidade);
-    window.history.replaceState(null, "", urlDaEspecialidade(especialidade));
+    // O ?de=prumo continua no endereço, para a seta não sumir ao voltar de um perfil.
+    const veioDoPrumo = new URLSearchParams(window.location.search).get("de") === "prumo";
+    window.history.replaceState(null, "", urlDaEspecialidade(especialidade) + (veioDoPrumo ? "?de=prumo" : ""));
     document.title = especialidade === "psiquiatra" ? TITULO_PSIQUIATRAS : TITULO_PSICOLOGOS;
   }
 
@@ -126,6 +135,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
         hrefDoLogo="/inicio"
         onLogoClick={() => track("logo_clicado", { rota: "/profissionais" })}
         mostrarProfissionais={false}
+        onVoltar={doPrumo ? () => voltarTela(router, "/prumo/programa") : undefined}
       />
       <SideMenu
         open={menuOpen}

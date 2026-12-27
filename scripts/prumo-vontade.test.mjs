@@ -158,9 +158,9 @@ test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é 
   assert.deepEqual(tipoDoPasso("Meu texto", opcoes), { tipo: "texto" });
 });
 
-test("lerGuardado: a lista do que faz bem vem com até 2 itens, e sem ela fica vazia", () => {
+test("lerGuardado: a lista do que faz bem vem com até 6 itens, e sem ela fica vazia", () => {
   const base = JSON.parse(JSON.stringify(lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [] }))));
   assert.deepEqual(base.gosta, []);
-  const com = lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [], gosta: ["Caminhar", "", 3, "Ligar para minha irmã", "terceiro"] }));
-  assert.deepEqual(com.gosta, ["Caminhar", "Ligar para minha irmã"]);
+  const com = lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [], gosta: ["Caminhar", "", 3, "Ligar para minha irmã", "terceiro", "4", "5", "6", "sétimo"] }));
+  assert.deepEqual(com.gosta, ["Caminhar", "Ligar para minha irmã", "terceiro", "4", "5", "6"]);
 });

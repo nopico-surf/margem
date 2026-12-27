@@ -19,7 +19,7 @@ O tom e as palavras a evitar estão em [`tom-de-voz.md`](tom-de-voz.md). Aqui fi
 
 | Use | Não use |
 |---|---|
-| Ver psicólogo parceiro, Ver psiquiatra parceiro | Ver profissional |
+| Ver psicólogos parceiros, Ver psiquiatras parceiros (botão que abre uma lista) | Ver profissional |
 
 ## Valor e pagamento
 
@@ -66,3 +66,13 @@ Decidido em 24/12/2026. Os 7 dias contam do começo da semana 1, no Prumo e no F
 | Editar cuidado | alterar, mudar o cuidado |
 
 Decidido em 26/12/2026. Todo exercício tem ferramenta dentro do Prumo. As fichas de texto ficam em `lib/prumo/fichas.ts`.
+
+## Exemplos de preenchimento
+
+- "Toque num exemplo ou escreva o seu."
+
+## Pessoas do Prumo (uma lista só)
+
+- "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
+- "Mandar WhatsApp para {nome}"
+- "Para mudar, abra Meu plano para a vontade, em Ferramentas."

@@ -3,9 +3,10 @@
 // a do profissional cadastrar onde recebe (/receber). O pagamento nunca se liga à sessão da conversa,
 // e o endereço do /pagar leva o nome do profissional: a Meta não pode saber quem paga qual psiquiatra.
 // Ver docs/apoio-telas.md.
+// O agendamento pelo site (/agendar/<slug>) termina no mesmo pagamento e fica sem medição também.
 // Também o admin (/admin) e a área do profissional (/profissional), que mostram nome e contato de
 // pacientes (fila docs/pacientes/P1-fila.md, T06). "/profissionais" (lista pública) continua medida.
-export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|receber|admin|profissional)(\/|$)/;
+export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|agendar|receber|admin|profissional)(\/|$)/;
 
 // Telas do Prumo que mostram as respostas ou o contato da pessoa (nome, e-mail e WhatsApp em /prumo/entrar): sem o GTM (e o Clarity e o pixel que vêm por ele).
 // A de cuidados entra porque mostra só as substâncias marcadas, o que já diz o que a pessoa respondeu.

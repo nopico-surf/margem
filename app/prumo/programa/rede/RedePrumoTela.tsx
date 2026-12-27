@@ -11,7 +11,10 @@ import { InputText } from "@/components/ui/InputText";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { diaMes } from "@/lib/familia/escala";
-import { MAXIMO_NOME, MAXIMO_NOMES, MENSAGENS_DA_REDE } from "@/lib/familia/rede";
+import { MENSAGENS_DA_REDE } from "@/lib/familia/rede";
+import { hrefWhatsappContato, TEXTOS_PLANO, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
+import { MAXIMO_CONTATOS, semNumero, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
+import { guardarNoAparelho, lerDoAparelho, ROTA_VONTADE } from "../vontade/armazenamento";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import type { Familia } from "@/lib/prumo/diagnostico";
@@ -21,8 +24,8 @@ import { gruposDaRede, nomeDoGrupo, TEXTOS_REDE_PRUMO as T, type GrupoPrumoId, t
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // "Quem me apoia" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4), cópia de RedeCliente do Fôlego com os
-// grupos de quem usa (lib/prumo/rede.ts). "Copiar mensagem" só copia: a Margem não envia nada. Os nomes não vão
-// para a IA nem para o Mixpanel.
+// grupos de quem usa (lib/prumo/rede.ts). As pessoas são as do plano para a vontade: editar aqui muda lá.
+// "Copiar mensagem" só copia: a Margem não envia nada. Nomes e telefones não vão para a IA nem para o Mixpanel.
 //
 // [PENDÊNCIA DO FUNDADOR] Texto ao copiar e texto de erro ao salvar: a fila não traz.
 
@@ -42,7 +45,8 @@ export function RedePrumoTela() {
   const router = useRouter();
   const [familias, setFamilias] = useState<Familia[] | null>(null);
   const [rede, setRede] = useState<RedePrumo | null>(null);
-  const [nomes, setNomes] = useState<string[]>(["", ""]);
+  const [contatos, setContatos] = useState<ContatoDoPlano[]>([]);
+  const [salvos, setSalvos] = useState<ContatoDoPlano[]>([]);
   const [base, setBase] = useState(0);
   const [texto, setTexto] = useState(MENSAGENS_DA_REDE[0]);
   const [copiada, setCopiada] = useState(false);
@@ -58,12 +62,11 @@ export function RedePrumoTela() {
     (async () => {
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/rede`, ROTA);
       if (!resposta || !ativo) return;
-      const lido = (await resposta.json()) as { rede: RedePrumo | null; familias: Familia[] };
+      const lido = (await resposta.json()) as { rede: RedePrumo | null; contatos: ContatoDoPlano[]; familias: Familia[] };
       if (!ativo) return;
-      if (lido.rede) {
-        setRede(lido.rede);
-        setNomes([lido.rede.nomes[0] ?? "", lido.rede.nomes[1] ?? ""]);
-      }
+      if (lido.rede) setRede(lido.rede);
+      setContatos(Array.from({ length: MAXIMO_CONTATOS }, (_, indice) => lido.contatos[indice] ?? { nome: "", telefone: "" }));
+      setSalvos(lido.contatos);
       setFamilias(lido.familias);
     })();
     return () => {
@@ -85,7 +88,7 @@ export function RedePrumoTela() {
   async function contar(passo: { tipo: "mensagem"; mensagem: number | null } | { tipo: "grupo"; grupo: GrupoPrumoId }) {
     setSalvando(passo.tipo === "grupo" ? passo.grupo : "mensagem");
     setNaoSalvou(false);
-    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ ...passo, nomes: nomes.slice(0, MAXIMO_NOMES) }) }).catch(() => null);
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify(passo) }).catch(() => null);
     setSalvando(null);
     if (!resposta?.ok) return setNaoSalvou(true);
     setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
@@ -95,13 +98,21 @@ export function RedePrumoTela() {
     }
   }
 
-  async function guardarNomes() {
-    const digitados = nomes.map((nome) => nome.trim()).filter(Boolean);
-    if (digitados.join("\n") === (rede?.nomes ?? []).filter(Boolean).join("\n")) return;
+  async function guardarContatos() {
+    const digitados = contatos.filter((contato) => contato.nome.trim() || contato.telefone.trim());
+    if (JSON.stringify(digitados) === JSON.stringify(salvos)) return;
     setNaoSalvou(false);
-    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ tipo: "nomes", nomes: nomes.slice(0, MAXIMO_NOMES) }) }).catch(() => null);
+    const resposta = await chamarApi(ROTA_VONTADE, { method: "POST", body: JSON.stringify({ acao: "contatos", contatos: digitados }) }).catch(() => null);
     if (!resposta?.ok) return setNaoSalvou(true);
-    setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
+    const { plano } = (await resposta.json()) as { plano: { contatos: ContatoDoPlano[] } };
+    setSalvos(plano.contatos);
+    // A crise abre sem rede com a cópia do aparelho: ela precisa das mesmas pessoas.
+    const guardado = lerDoAparelho();
+    if (guardado) guardarNoAparelho({ ...guardado, plano: { ...guardado.plano, contatos: plano.contatos } });
+  }
+
+  function mudarContato(indice: number, campo: keyof ContatoDoPlano, valor: string) {
+    setContatos((atuais) => atuais.map((atual, posicao) => (posicao === indice ? { ...atual, [campo]: valor } : atual)));
   }
 
   function copiar() {
@@ -121,7 +132,7 @@ export function RedePrumoTela() {
 
   // ===== Ver meu apoio =====
   if (ver && rede) {
-    const nomesSalvos = rede.nomes.filter(Boolean);
+    const nomesSalvos = salvos.map((contato) => contato.nome).filter(Boolean);
     return (
       <section className="familia-pergunta">
         {topo}
@@ -187,18 +198,33 @@ export function RedePrumoTela() {
         <h2 className="header-medium">{T.quemTitulo}</h2>
         <p className="text-large">{T.intro}</p>
       </div>
-      {nomes.map((nome, indice) => (
-        <InputText
-          key={indice}
-          id={`rede-nome-${indice}`}
-          rotulo={T.nomeRotulo(indice + 1)}
-          descricao={indice === 0 ? T.nomeDica : undefined}
-          value={nome}
-          maxLength={MAXIMO_NOME}
-          autoComplete="off"
-          onBlur={() => void guardarNomes()}
-          onChange={(valor) => setNomes((atuais) => atuais.map((atual, posicao) => (posicao === indice ? valor : atual)))}
-        />
+      {contatos.map((contato, indice) => (
+        <div key={indice} className="escala-meta-grupo">
+          <InputText
+            id={`rede-nome-${indice}`}
+            rotulo={TEXTOS_PLANO.p3Nome}
+            value={contato.nome}
+            maxLength={60}
+            autoComplete="off"
+            onBlur={() => void guardarContatos()}
+            onChange={(valor) => mudarContato(indice, "nome", valor)}
+          />
+          <InputText
+            id={`rede-tel-${indice}`}
+            rotulo={TEXTOS_PLANO.p3Telefone}
+            value={contato.telefone}
+            maxLength={20}
+            inputMode="tel"
+            autoComplete="off"
+            onBlur={() => void guardarContatos()}
+            onChange={(valor) => mudarContato(indice, "telefone", valor)}
+          />
+        </div>
+      ))}
+      {semNumero(salvos).map((contato) => (
+        <p key={contato.nome} className="text-medium-regular familia-texto-suave">
+          {TEXTOS_VONTADE_PRUMO.semNumero(contato.nome)}
+        </p>
       ))}
 
       {naoSalvou && (
@@ -214,10 +240,22 @@ export function RedePrumoTela() {
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={copiar}>
             {copiada ? T.copiado : T.copiar}
           </Button>
-          <Button variante="secondary" tamanho="medium" larguraTotal redondo href={`https://wa.me/?text=${encodeURIComponent(texto)}`} alvoExterno>
-            <GlifoWhatsapp size={20} />
-            {T.mandarWhatsapp}
-          </Button>
+          {salvos
+            .filter((contato) => contato.telefone)
+            .map((contato, indice) => (
+              <Button
+                key={indice}
+                variante="secondary"
+                tamanho="medium"
+                larguraTotal
+                redondo
+                href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(texto)}`}
+                alvoExterno
+              >
+                <GlifoWhatsapp size={20} />
+                {TEXTOS_VONTADE_PRUMO.whatsappPara(contato.nome || contato.telefone)}
+              </Button>
+            ))}
           <Button variante="transparent" tamanho="medium" larguraTotal onClick={outraMensagem}>
             {T.outraMensagem}
           </Button>

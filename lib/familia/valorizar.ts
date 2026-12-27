@@ -196,10 +196,11 @@ function textoCurto(valor: unknown, maximo: number) {
   return typeof valor === "string" && valor.trim() ? valor.trim().slice(0, maximo) : null;
 }
 
-export function sanitizarGosta(entrada: unknown) {
+// `maximo`: o Fôlego guarda 2; o Prumo chega a 6 a partir da semana 7.
+export function sanitizarGosta(entrada: unknown, maximo = 2) {
   if (!entrada || typeof entrada !== "object") return null;
   const bruto = entrada as Record<string, unknown>;
-  const itens = (Array.isArray(bruto.itens) ? bruto.itens : []).map((item) => textoCurto(item, MAXIMO_ITEM_GOSTA)).filter((item): item is string => Boolean(item)).slice(0, 2);
+  const itens = (Array.isArray(bruto.itens) ? bruto.itens : []).map((item) => textoCurto(item, MAXIMO_ITEM_GOSTA)).filter((item): item is string => Boolean(item)).slice(0, maximo);
   if (itens.length === 0) return null;
   const busca = GRUPOS_DE_IDEIAS.find((grupo) => grupo.id === bruto.busca_relacionada)?.id ?? null;
   return { itens, busca_relacionada: busca };

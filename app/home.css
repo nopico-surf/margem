@@ -243,6 +243,13 @@ html.home-campo-aberto {
   transition: padding-bottom var(--duration-420) var(--easing-out-expo);
 }
 
+/* No toque, o campo vai na hora pra cima da linha do teclado, sem animar: se ainda estivesse subindo
+   quando o teclado termina de abrir, o Chrome do Android o veria coberto e empurraria a tela inteira
+   pra cima (e de volta). Mesma regra do treino de conversa, em familia.css. */
+html[data-keyboard-mode="provisorio"] .home-hero[data-expandido="true"] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero[data-expandido="true"] {
     transition: none;
@@ -1296,5 +1303,12 @@ html.keyboard-cramped .home-hero[data-expandido="true"] .home-hero-texto {
 
   .home-osso-cannabis-copy {
     padding: var(--spacing-12) var(--spacing-24);
+  }
+}
+
+/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+@media (max-width: 47.99em) {
+  .home-hero .app-header + .home-hero-corpo {
+    padding-top: var(--spacing-8);
   }
 }

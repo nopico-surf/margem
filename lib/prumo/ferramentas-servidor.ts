@@ -52,7 +52,7 @@ export async function conferirFerramentaDoModulo(request: Request, numero: numbe
   if (!liberacao.abre) {
     return { erro: Response.json({ error: liberacao.motivo === "sequencia" ? "semana_anterior_pendente" : "modulo_nao_chegou" }, { status: 403 }) };
   }
-  return { user, supabase, perfil: perfil.data };
+  return { user, supabase, perfil: perfil.data, testador: acesso.testador, situacao };
 }
 
 // Progresso e passos da conta, no formato das regras de lib/prumo/painel.ts. `null` quando a leitura falha.

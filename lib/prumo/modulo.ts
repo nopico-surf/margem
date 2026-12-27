@@ -27,7 +27,6 @@ export const ACOES_PRUMO = [
   "ficha_motivos",
   "ficha_ambiente",
   "ficha_saude",
-  "ficha_listas",
   "ficha_dividas",
   "ficha_continuidade",
 ] as const;
@@ -61,7 +60,6 @@ export const HREF_ACAO_PRUMO: Record<string, string> = {
   ficha_motivos: "/prumo/programa/ficha?id=motivos",
   ficha_ambiente: "/prumo/programa/ficha?id=ambiente",
   ficha_saude: "/prumo/programa/ficha?id=saude",
-  ficha_listas: "/prumo/programa/ficha?id=listas",
   ficha_dividas: "/prumo/programa/ficha?id=dividas",
   ficha_continuidade: "/prumo/programa/ficha?id=continuidade",
 };
@@ -95,7 +93,6 @@ export const ROTULO_ACAO_PRUMO: Record<string, string> = {
   ficha_motivos: "Escrever meus motivos",
   ficha_ambiente: "Arrumar o ambiente",
   ficha_saude: "Preencher a ficha",
-  ficha_listas: "Montar minhas listas",
   ficha_dividas: "Listar as dívidas",
   ficha_continuidade: "Montar meu plano",
 };

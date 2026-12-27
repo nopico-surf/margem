@@ -6,17 +6,23 @@ import type { BuscaId } from "../familia/valorizar";
 
 export const TEXTOS_GOSTA_PRUMO = {
   titulo: "O que te faz bem",
-  intro: "Escolha até 2 coisas que você gosta de fazer sem usar. Elas aparecem para você na hora da vontade. Se não vier nada, pense no que você curtia antes.",
+  intro: (maximo: number) => `Escolha até ${maximo} coisas que você gosta de fazer sem usar. Elas aparecem para você na hora da vontade. Se não vier nada, pense no que você curtia antes.`,
   sugestoes: "Toque numa ideia ou escreva a sua.",
   campoRotulo: "Primeira coisa",
   campoRotulo2: "Segunda coisa (opcional)",
+  campoRotuloOutra: "Outra coisa (opcional)",
+  maisCampo: "Adicionar linha",
   campoDica: "Algo fácil de fazer no dia a dia.",
   maisUma: "Que tal mais uma?",
   salvar: "Salvar minha lista",
-  contador: (n: number) => `${n} de 2`,
+  contador: (n: number, maximo: number) => `${n} de ${maximo}`,
   verMais: "Ver mais ideias",
-  jaEscolheu2: "Você já escolheu 2. Para trocar, toque numa das escolhidas para tirar.",
+  jaEscolheuTudo: (maximo: number) => `Você já escolheu ${maximo}. Para trocar, toque numa das escolhidas para tirar.`,
 };
+
+// Até a semana 7 a lista guarda 2 coisas; dela em diante, 6.
+export const MAXIMO_GOSTA_PRUMO = 6;
+export const SEMANA_DA_LISTA_MAIOR = 7;
 
 export const GRUPOS_DE_IDEIAS_PRUMO: Array<{ id: BuscaId; rotulo: string; ideias: string[] }> = [
   { id: "relaxar", rotulo: "Relaxar", ideias: ["Ouvir uma música calma", "Um banho demorado", "Sentar na varanda ou na calçada para ver o movimento", "Um chá ou café no fim da tarde", "Alongar o corpo"] },

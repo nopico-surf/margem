@@ -20,7 +20,7 @@ que fica sempre disponível no painel.
 
 Contrato: fila P3, P3-T05 (familia com vírgula = "ou"; meta). Ferramentas:
 - plano_vontade (P3-T10): conferir as duas pessoas do plano, que são as mesmas que o "Usei fora do que combinei" mostra.
-- ficha_continuidade: o plano para depois (sinais, situações, quem chamar), na ficha do Prumo (lib/prumo/fichas.ts).
+- ficha_continuidade: o plano para depois (sinais e situações; quem chamar vem do plano para a vontade), na ficha do Prumo (lib/prumo/fichas.ts).
 - profissional: carrossel de profissionais (ação já tratada pelo ExercicioSemana, P3-T05).
 - @resumo: o resumo das 8 semanas do Prumo (P3-T05, item 8).
 
@@ -103,13 +103,15 @@ Pense no que vem pela frente:
 
 Procure um serviço ou um profissional se:
 
-- o corpo reagir quando você fica sem usar;
-- as escorregadas se repetirem por duas semanas;
-- você passar mal por causa do uso;
-- o humor cair, o sono piorar muito ou vier vontade de sumir;
-- a meta parecer cada vez mais longe.
+- Seu corpo reagir quando você fica sem usar, por exemplo, com tremor, suor ou coração disparado.
+- As escorregadas se repetirem por duas semanas.
+- Você passar mal por causa do uso.
+- O humor cair, o sono piorar muito ou vier vontade de sumir.
+- A meta parecer cada vez mais longe.
 
-Pedir mais ajuda não é fracasso do plano. É o plano funcionando.
+Se vier vontade de sumir, ligue 188 agora.
+
+Procurar mais ajuda faz parte do plano.
 
 :::se familia=alcool
 ## No caso do álcool
@@ -251,7 +253,7 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 :::
 
 :::exercicio id=continuidade acao=ficha_continuidade
-**Meu plano para os próximos meses:** Escreva três sinais de que a vontade pode voltar, uma situação que vem aí e quem chamar. Exemplo: "Dormir mal. Festa de fim de ano. Minha irmã."
+**Meu plano para os próximos meses:** Escreva três sinais de que a vontade pode voltar e uma situação que vem aí. Quem chamar já vem do seu plano para a vontade. Exemplo: "Dormir mal. Festa de fim de ano."
 :::
 
 :::exercicio id=ajuda acao=profissional

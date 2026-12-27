@@ -1,5 +1,6 @@
 "use client";
 
+import { nomeDoAtendimento } from "@/lib/consulta/agendamento";
 import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
@@ -78,14 +79,23 @@ function esquecerLembrado() {
 }
 
 type Etapa = "valor" | "dados" | "pix" | "expirado" | "confirmado" | "link_invalido";
-type Profissional = { nome: string; minimo: number; maximo: number; opcoes: number[] };
+type Profissional = { nome: string; especialidade: string; minimo: number; maximo: number; opcoes: number[] };
 
 async function consultarPagamento(id: string): Promise<StatusDoPix | null> {
   const resposta = await fetch(`/api/consulta/${id}/status`, { cache: "no-store" });
   return resposta.ok ? ((await resposta.json()) as StatusDoPix) : null;
 }
 
-export function PagarCliente({ slug, profissional }: { slug: string; profissional: Profissional | null }) {
+// O agendamento pelo site (/agendar/<slug>) usa estas mesmas etapas como último passo, e mostra a própria
+// tela quando o Pix é confirmado.
+export type GanchosDoAgendamento = {
+  onVoltarDoValor: () => void;
+  // Pix gerado. O nome só vem com "Lembrar neste aparelho" marcado.
+  onPixGerado: (pagamentoId: string, nome: string) => void;
+  onPago: () => void;
+};
+
+export function PagarCliente({ slug, profissional, agendamento }: { slug: string; profissional: Profissional | null; agendamento?: GanchosDoAgendamento }) {
   const [etapa, setEtapa] = useState<Etapa>(profissional ? "valor" : "link_invalido");
   const [menuAberto, setMenuAberto] = useState(false);
   // O segundo valor da faixa é o sugerido: a tela já abre com ele escolhido.
@@ -111,7 +121,10 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
     consultar: consultarPagamento,
     onExpirou: () => setEtapa("expirado"),
     onStatus: ({ status, pago }) => {
-      if (pago || status === "pago") setEtapa("confirmado");
+      if (pago || status === "pago") {
+        if (agendamento) agendamento.onPago();
+        else setEtapa("confirmado");
+      }
       else if (status === "expirado") setEtapa("expirado");
     },
   });
@@ -229,6 +242,7 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
       const corpo = (await resposta.json().catch(() => null)) as { pagamentoId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
       if (resposta.ok && corpo?.pagamentoId && corpo.qrCode) {
         mostrarPix(corpo.pagamentoId, corpo.qrCode);
+        agendamento?.onPixGerado(corpo.pagamentoId, lembrar ? nome.trim() : "");
         setEtapa("pix");
         return;
       }
@@ -264,7 +278,7 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
   }
 
   const textoDoValor = `Valor total: R$ ${valor ?? ""}`;
-  const voltar = etapa === "dados" ? () => setEtapa("valor") : undefined;
+  const voltar = etapa === "dados" ? () => setEtapa("valor") : etapa === "valor" ? agendamento?.onVoltarDoValor : undefined;
   const semMenu = etapa === "pix" || etapa === "expirado" || etapa === "confirmado";
 
   return (
@@ -276,10 +290,10 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
         <ContainerConteudo id="pagar-valor">
           <CardHeader
             as="h1"
-            title={`Quanto você quer pagar na consulta com ${profissional.nome}`}
+            title={`Quanto você quer pagar na ${nomeDoAtendimento(profissional.especialidade)} com ${profissional.nome}`}
             description="Você escolhe quanto pagar dentro da faixa e não precisa explicar o motivo pra ninguém. Quem paga o mínimo e quem paga o máximo recebe o mesmo tempo, a mesma atenção e o mesmo sigilo."
           />
-          <div className="familia-chips familia-valores" role="group" aria-label="Valor da consulta">
+          <div className="familia-chips familia-valores" role="group" aria-label={`Valor da ${nomeDoAtendimento(profissional.especialidade)}`}>
             {profissional.opcoes.map((opcao) => (
               <Button
                 key={opcao}
@@ -358,7 +372,7 @@ export function PagarCliente({ slug, profissional }: { slug: string; profissiona
             <IconeConfirmado />
             <h1>Pagamento confirmado</h1>
           </div>
-          <p className="plano-nota">{profissional.nome} recebe o aviso de que a consulta foi paga.</p>
+          <p className="plano-nota">{profissional.nome} recebe o aviso de que a {nomeDoAtendimento(profissional.especialidade)} foi paga.</p>
         </ContainerConteudo>
       )}
 

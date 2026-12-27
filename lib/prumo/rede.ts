@@ -1,20 +1,19 @@
-import { REDE_VAZIA, sanitizarNomes, TEXTOS_REDE } from "../familia/rede";
+import { REDE_VAZIA, TEXTOS_REDE } from "../familia/rede";
 import { CONTATOS_PRUMO } from "./ajuda";
 import type { Familia } from "./diagnostico";
 
-// "Quem me apoia" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4). Nomes, mensagens prontas e a
-// limpeza dos nomes são os do Fôlego (lib/familia/rede.ts); os grupos são de quem usa. Os nomes escritos pela
-// pessoa nunca vão para a IA nem para o Mixpanel.
+// "Quem me apoia" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4). Mensagens prontas do Fôlego
+// (lib/familia/rede.ts) e grupos de quem usa. As pessoas não são guardadas aqui: são as do plano para a vontade
+// (prumo_plano_vontade.contatos), uma lista só. Nomes nunca vão para a IA nem para o Mixpanel.
 
 export type GrupoPrumoId = "aa" | "na" | "ja" | "meu_sus" | "tabagismo" | "caps_ad" | "ubs";
 
 export type RedePrumo = {
-  nomes: string[];
   mensagens: Array<{ mensagem: number | null; quando: string }>;
   grupos: Array<{ grupo: GrupoPrumoId; quando: string }>;
 };
 
-export const REDE_VAZIA_PRUMO: RedePrumo = { ...REDE_VAZIA, grupos: [] };
+export const REDE_VAZIA_PRUMO: RedePrumo = { mensagens: [...REDE_VAZIA.mensagens], grupos: [] };
 
 export type GrupoPrumo = { id: GrupoPrumoId; nome: string; texto: string; href: string; mapa: boolean };
 
@@ -44,9 +43,7 @@ export const TEXTOS_REDE_PRUMO = {
   ...TEXTOS_REDE,
   titulo: "Quem me apoia",
   quemTitulo: "Em quem você confia?",
-  intro: "Escreva 1 ou 2 nomes. Depois, mande uma mensagem para começar. Não precisa contar tudo.",
-  nomeRotulo: (n: number) => (n === 1 ? "Primeira pessoa" : "Segunda pessoa (opcional)"),
-  nomeDica: `${TEXTOS_REDE.nomeDica} Só você vê.`,
+  intro: "São as mesmas pessoas do seu plano para a vontade, até 2. Depois, mande uma mensagem para começar. Não precisa contar tudo.",
   mensagensTitulo: "Uma mensagem pronta para mandar",
   contarMandei: "Marcar que mandei",
   verMensagens: "Ver meu apoio",
@@ -56,7 +53,6 @@ export const TEXTOS_REDE_PRUMO = {
   voltar: "Voltar à semana",
   copiar: "Copiar",
   copiado: "Copiado",
-  mandarWhatsapp: "Mandar pelo WhatsApp",
   outraMensagem: "Ver outra mensagem",
   verServicos: "Ver no mapa",
   // O único com endereço próprio, fora do mapa, é o Meu SUS Digital.
@@ -69,15 +65,13 @@ export const TEXTOS_REDE_PRUMO = {
 export function aplicarRedePrumo(atual: RedePrumo, entrada: unknown, agora: string): RedePrumo | null {
   if (!entrada || typeof entrada !== "object") return null;
   const bruto = entrada as Record<string, unknown>;
-  const nomes = sanitizarNomes(bruto.nomes);
-  if (bruto.tipo === "nomes") return { ...atual, nomes };
   if (bruto.tipo === "mensagem") {
     const mensagem = typeof bruto.mensagem === "number" && Number.isInteger(bruto.mensagem) && bruto.mensagem >= 0 && bruto.mensagem < 4 ? bruto.mensagem : null;
-    return { ...atual, nomes, mensagens: [...atual.mensagens, { mensagem, quando: agora }] };
+    return { ...atual, mensagens: [...atual.mensagens, { mensagem, quando: agora }] };
   }
   if (bruto.tipo === "grupo") {
     const grupo = GRUPOS.find((item) => item.id === bruto.grupo)?.id;
-    return grupo ? { ...atual, nomes, grupos: [...atual.grupos, { grupo, quando: agora }] } : null;
+    return grupo ? { ...atual, grupos: [...atual.grupos, { grupo, quando: agora }] } : null;
   }
   return null;
 }

@@ -1,4 +1,5 @@
 import { nomeDoCliente, transferirParaPix, type TipoChavePix } from "@/lib/asaas";
+import { codigoDoPagamento, nomeDoAtendimento } from "./agendamento";
 import { descriptografar } from "./cripto";
 import { atualizarPagamento, buscarDadosDoRepasse, buscarProfissionalQueRecebe, travarRepasse, type PagamentoEncontrado } from "./registro";
 
@@ -76,16 +77,18 @@ export async function avisarProfissional(pagamento: PagamentoEncontrado, repasse
   }
   const cliente = pagamento.asaas_cliente_id ? await nomeDoCliente(pagamento.asaas_cliente_id) : null;
   const quem = cliente?.ok ? cliente.dados.nome : "Um paciente";
+  const atendimento = nomeDoAtendimento(profissional.especialidade);
   const texto =
-    `${quem} pagou uma consulta pela Margem.\n\n` +
+    `${quem} pagou uma ${atendimento} pela Margem.\n\n` +
     `Valor pago: ${reais(pagamento.valor_centavos)}\n` +
-    `Seu repasse: ${reais(pagamento.repasse_centavos)}${DESTINO[repasse] ?? ""}.\n\n` +
+    `Seu repasse: ${reais(pagamento.repasse_centavos)}${DESTINO[repasse] ?? ""}.\n` +
+    `Código do pagamento: ${codigoDoPagamento(pagamento.id)}\n\n` +
     `Equipe Margem`;
   try {
     const resposta = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` },
-      body: JSON.stringify({ from: remetente, to: [profissional.email], subject: `Consulta paga: ${quem}`, text: texto }),
+      body: JSON.stringify({ from: remetente, to: [profissional.email], subject: `${atendimento === "consulta" ? "Consulta" : "Sessão"} paga: ${quem}`, text: texto }),
       signal: AbortSignal.timeout(15000),
     });
     if (!resposta.ok) console.error("[consulta] resend respondeu", resposta.status);

@@ -1,9 +1,11 @@
 import { ehFicha, sanitizarFicha } from "@/lib/prumo/fichas";
 import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
+import { sanitizarPlano } from "@/lib/prumo/plano-vontade";
+import type { ContatoDoPlano } from "@/lib/familia/plano-seguranca";
 
 // Fichas do programa (lib/prumo/fichas.ts). GET ?id= devolve o que a pessoa salvou (ou null). POST { id, dados }
 // grava (uma por ficha; editar substitui) e marca os itens de ação ficha_<id>. O texto nunca vai para a IA nem
-// para o Mixpanel.
+// para o Mixpanel. Em "continuidade" e "dividas", o GET devolve também as pessoas do plano (quem grava é a rota da vontade).
 
 export async function GET(request: Request) {
   const conferido = await conferirFerramenta(request);
@@ -16,7 +18,16 @@ export async function GET(request: Request) {
     console.error("[prumo] ler ficha falhou:", error.message);
     return Response.json({ error: "falha_ao_ler" }, { status: 500 });
   }
-  return Response.json({ dados: data?.dados ?? null }, { headers: { "Cache-Control": "no-store" } });
+  let contatos: ContatoDoPlano[] | undefined;
+  if (id === "continuidade" || id === "dividas") {
+    const plano = await conferido.supabase.from("prumo_plano_vontade").select("contatos").eq("user_id", conferido.user.id).maybeSingle();
+    if (plano.error) {
+      console.error("[prumo] ficha: ler contatos do plano falhou:", plano.error.message);
+      return Response.json({ error: "falha_ao_ler" }, { status: 500 });
+    }
+    contatos = sanitizarPlano({ contatos: plano.data?.contatos }).contatos;
+  }
+  return Response.json({ dados: data?.dados ?? null, contatos }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {

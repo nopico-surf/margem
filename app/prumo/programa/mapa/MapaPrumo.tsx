@@ -7,9 +7,9 @@ import { EscalaNota } from "@/components/familia/EscalaNota";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
-import { focarCampo } from "@/lib/familia/campo";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
@@ -398,6 +398,21 @@ export function MapaPrumo() {
 
       {passoDoPlano === 2 && (
         <>
+          {sugestoes.length > 0 && (
+            <>
+              <p className="text-medium-regular familia-texto-suave">{T.sugestoesTitulo}</p>
+              <ExemplosTocaveis
+                exemplos={sugestoes}
+                valor={texto}
+                idCampo={ID_CAMPO_PLANO}
+                rotulo={T.sugestoesTitulo}
+                onEscolher={(sugestao) => {
+                  setTexto(sugestao);
+                  setSalvo(false);
+                }}
+              />
+            </>
+          )}
           <InputText
             id={ID_CAMPO_PLANO}
             rotulo={T.campoPlano}
@@ -409,28 +424,6 @@ export function MapaPrumo() {
               setSalvo(false);
             }}
           />
-          {sugestoes.length > 0 && (
-            <>
-              <p className="text-medium-regular familia-texto-suave">{T.sugestoesTitulo}</p>
-              <div className="familia-chips escala-chips">
-                {sugestoes.map((sugestao) => (
-                  <Button
-                    key={sugestao}
-                    variante="secondary"
-                    tamanho="small"
-                    redondo
-                    onClick={() => {
-                      setTexto(sugestao);
-                      setSalvo(false);
-                      focarCampo(ID_CAMPO_PLANO);
-                    }}
-                  >
-                    {sugestao}
-                  </Button>
-                ))}
-              </div>
-            </>
-          )}
         </>
       )}
 

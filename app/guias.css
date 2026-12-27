@@ -512,3 +512,10 @@
     height: 4.9375rem;
   }
 }
+
+/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+@media (max-width: 47.99em) {
+  .blog {
+    padding-top: var(--spacing-8);
+  }
+}

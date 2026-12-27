@@ -120,7 +120,7 @@ export const TEXTOS_COMBINADO_PRUMO = {
     medico: "Diminuir aos poucos, com um [médico](#profissionais:psiquiatra), é o jeito seguro. Na UBS é de graça, e os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online.",
   } as Record<TipoCombinado, string>,
   limiteRotulo: "Qual é o seu máximo por dia?",
-  verPsiquiatra: "Ver psiquiatra parceiro",
+  verPsiquiatra: "Ver psiquiatras parceiros",
   verUbs: "Ver UBS próxima",
   salvar: "Salvar combinado",
   salvo: "Combinado salvo. Nos dias que você escolheu, marque se conseguiu.",

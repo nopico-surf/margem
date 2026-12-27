@@ -126,7 +126,7 @@ Componentes: `card-home`, `card-home-group`, `header-home`, `_card-profissionais
 | `components/intro` | IntroBubble, IntroCopy, IntroHeader, IntroShell |
 | `components/layout` | Footer, Header, MenuContatos, SideMenu |
 | `components/protecao-de-dados` | DadosPrivacidadeModal, ModalFooter, ModalHeader, ModalSection, mais ConsentCard e LinkPoliticaDados (sem uso desde 25/09/2026) |
-| `components/ui` | **Button** (o botão), e os que hoje são só um atalho para ele: ActionButton, BotaoAgendar, BotaoContinuar, BotaoFecharMenu, BotaoMenu, BotaoServicosPublicos, BotaoTopicos, Checkbox, ContatoLink, PainelInferior, SectionJump, ProgressoPasso (formato único do progresso por passos, Prumo) |
+| `components/ui` | **Button** (o botão), e os que hoje são só um atalho para ele: ActionButton, BotaoAgendar, BotaoContinuar, BotaoFecharMenu, BotaoMenu, BotaoServicosPublicos, BotaoTopicos, Checkbox, ContatoLink, PainelInferior, SectionJump, ProgressoPasso (formato único do progresso por passos, Prumo), ExemplosTocaveis (exemplos de preenchimento que se tocam) |
 | `components/prumo` | CarrosselAvisos (avisos lado a lado que arrastam), LinkProfissional (menção a médico ou psicólogo que abre o carrossel de parceiros), ItemPrumo, MapaEmDegraus, BarraAbasPrumo, VoltarPrumo |
 | raiz | GoogleTagManager, MixpanelPageView |
 
@@ -224,6 +224,18 @@ Chips de seleção no programa para familiares usam `tamanho="small"`. O checkou
 **Cabeçalho de card no painel da `/familia`.** Todo card abre com um título fixo que diz o que ele é ("Sua meta", "Valorizar o que é bom"). O que a pessoa escreveu nunca é o título: vai como texto do card. O rótulo pequeno em cima do título só aparece nos cards de módulo ("Módulo 2"), iguais à lista dos 8 módulos.
 
 **Fora do Button:** `BotaoMenu` e `BotaoFecharMenu`, que são só ícone e no Figma são o componente `icon-button`, outro componente.
+
+### ExemplosTocaveis (27/12/2026)
+
+`components/ui/ExemplosTocaveis.tsx`. Exemplos de como preencher um campo: uma fileira de `Button` `small` e `redondo`, sempre antes do campo. Tocar chama `onEscolher` e leva o foco para o campo. Quem usa decide se substitui o texto ou, em campo de lista, acrescenta. O exemplo igual ao que já está no campo fica `primary`, os outros `secondary`. A regra de uso está no `CLAUDE.md`, seção 7.
+
+| propriedade | o que é |
+|---|---|
+| `exemplos` | os textos dos botões |
+| `onEscolher` | chamada com o exemplo tocado |
+| `idCampo` | `id` do campo que recebe o foco |
+| `valor` | opcional: o texto do campo ou os itens da lista, para marcar o exemplo |
+| `rotulo` | opcional: nome do grupo para leitor de tela, padrão "Exemplos" |
 
 ### Existe no Figma e não no código
 

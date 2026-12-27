@@ -43,6 +43,7 @@ import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { DiasDaMetaGaleria, EscalaNotaGaleria, TopoComProgressoGaleria } from "./EscalaGaleria";
 import { MenuSairGaleria } from "./MenuSairGaleria";
+import { ExemplosTocaveisGaleria } from "./ExemplosTocaveisGaleria";
 import { Accordion } from "@/components/ui/Accordion";
 import { Marquee } from "@/components/ui/Marquee";
 import { SecaoComoFunciona } from "@/components/profissionais/SecaoComoFunciona";
@@ -489,6 +490,15 @@ export default async function GaleriaDeComponentes() {
           texto; com foco ou valor, sobe pequeno. O primeiro aceita digitação.
         </p>
         <InputTextGaleria />
+      </section>
+
+      <section className="galeria-secao">
+        <h2 className="header-medium">Exemplos tocáveis</h2>
+        <p className="text-small-regular galeria-nota">
+          Sempre antes do campo. Sem nada marcado, com o exemplo que está no campo marcado e, em campo de lista, com os
+          que já entraram.
+        </p>
+        <ExemplosTocaveisGaleria />
       </section>
 
       <section className="galeria-secao">

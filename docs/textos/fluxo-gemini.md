@@ -1,0 +1,75 @@
+# Texto que vai ao ar: quem escreve é o Gemini
+
+Vale para tela, mensagem, e-mail, post e roteiro. Decidido em 27/12/2026, porque o texto escrito só pelo Claude vinha ruim.
+
+O Gemini escreve. O Claude dá o contexto, confere e critica. O Vitor decide.
+
+## Onde
+
+- Notebook "Margem textos": https://gemini.google.com/notebook/dc1f4824-157c-466e-bacb-8c4e2caca770
+- Pelo navegador do app (o Vitor deixou logado). Não usar a API.
+- Modelo **Neon** ("Análise mais profunda"). O notebook abre no Helium: trocar antes de enviar.
+- O Enter envia a mensagem. Escrever o pedido sem quebra de linha, ou quebrar com Shift+Enter.
+
+## Antes de pedir
+
+1. Ler `docs/expressoes.md` e `C:\Users\vitor\.claude\exemplos-de-texto.md`, e procurar no código como o site já diz aquilo.
+2. Listar os fatos que o texto precisa ter. Fato de saúde ou de segurança vai inteiro, sem resumo.
+
+Não mandar primeira versão escrita pelo Claude: o Gemini copia. Se o texto já existe no site, mandar o que está no ar.
+
+Nunca mandar ao Gemini relato, resposta ou dado de quem usa a Margem.
+
+## O pedido (preencher tudo)
+
+> Preciso de um texto para [tela, mensagem, post] da Margem. [O que é o produto, em uma frase.]
+>
+> Quem lê: [quem é, onde está, como está se sentindo].
+>
+> Onde aparece: [título da tela, o que vem antes e o que vem depois].
+>
+> Depois de ler, a pessoa precisa [saber ou fazer o quê].
+>
+> Fatos que não podem mudar, faltar nem ganhar acréscimo: [lista].
+>
+> Texto que está no ar hoje: [texto, ou "não existe"]. O que está ruim nele: [crítica].
+>
+> Como escrever: do jeito que uma pessoa fala. Diga o fato ou a ação e pare, sem frase de efeito no final. Sem "não é isso, é aquilo". Sem travessão. Sem nome inventado para as coisas. Toda frase se entende sozinha. Não culpe, não assuste e não prometa resultado. Se falar de quem usa, "pessoa que faz uso", nunca "viciado" ou "dependente".
+>
+> Como a Margem já diz: [expressões que se aplicam] e [um ou dois textos aprovados, da lista abaixo].
+>
+> Escreva duas versões. Entregue só as duas versões.
+
+## O que o Claude confere
+
+1. Todos os fatos estão lá, sem mudança e sem acréscimo.
+2. Regras do `CLAUDE.md`: travessão, CTA, promessa, culpa, expressões já usadas no site.
+3. Frase que só se entende com contexto de fora.
+
+Achou problema: devolver ao Gemini **uma vez**, dizendo a frase e o motivo. O Claude não reescreve o estilo por conta própria.
+
+Depois, passar pelo subagente `leitor-sem-contexto` com a tela inteira, e não a frase solta. O leitor reprova muita coisa: serve para achar frase confusa, não para decidir.
+
+## Mostrar ao Vitor
+
+No máximo duas versões, com a recomendada primeiro, e uma linha dizendo o que o leitor reprovou. Ele critica, a crítica volta ao Gemini. Texto que ele aprovar entra na lista abaixo. Reclamação nova entra em `exemplos-de-texto.md`.
+
+## Textos aprovados
+
+**Tela, agendamento (redação do Vitor):**
+"Depois do pagamento, os dias e horários selecionados vão para {nome} em uma mensagem no WhatsApp. Caso não dê nesses, ela responde com outras opções próximas das que você sugeriu."
+
+**Tela, Prumo, "Quando buscar mais ajuda" (Gemini Neon, aprovado em 27/12/2026):**
+"Procure um serviço ou um profissional se:
+- Seu corpo reagir quando você fica sem usar, por exemplo, com tremor, suor ou coração disparado.
+- As escorregadas se repetirem por duas semanas.
+- Você passar mal por causa do uso.
+- O humor cair, o sono piorar muito ou vier vontade de sumir.
+- A meta parecer cada vez mais longe.
+
+Se vier vontade de sumir, ligue 188 agora.
+
+Procurar mais ajuda faz parte do plano."
+
+**Reel (redação do Vitor):**
+"Na margem, tem psiquiatras e psicologos com atendimento em valor social"

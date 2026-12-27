@@ -21,8 +21,8 @@ export type Duvida = {
 const VONTADE: LinkDuvida = { rotulo: "Abrir plano para vontade", href: "/prumo/programa/vontade" };
 const ESCORREGAR: LinkDuvida = { rotulo: "Contar que usei", href: "/prumo/programa/escorregar" };
 const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver ajuda agora", href: "/prumo/ajuda-agora" };
-const PSICOLOGO: LinkDuvida = { rotulo: "Ver psicólogo parceiro", href: "/profissionais" };
-const PSIQUIATRA: LinkDuvida = { rotulo: "Ver psiquiatra parceiro", href: "/profissionais/psiquiatras" };
+const PSICOLOGO: LinkDuvida = { rotulo: "Ver psicólogos parceiros", href: "/profissionais?de=prumo" };
+const PSIQUIATRA: LinkDuvida = { rotulo: "Ver psiquiatras parceiros", href: "/profissionais/psiquiatras?de=prumo" };
 
 export const DUVIDAS_PRUMO: Duvida[] = [
   {
@@ -88,8 +88,9 @@ export const DUVIDAS_PRUMO: Duvida[] = [
     id: "mais-ajuda",
     pergunta: "Quando procurar mais ajuda?",
     resposta: [
-      "Procure um serviço ou um profissional se o corpo reagir quando você fica sem usar, se as escorregadas se repetirem por duas semanas, se você passar mal por causa do uso, se o humor cair, o sono piorar muito ou vier vontade de sumir, ou se a meta parecer cada vez mais longe.",
-      "Pedir mais ajuda não é fracasso do plano. É o plano funcionando.",
+      "Procure um serviço ou um profissional se o seu corpo reagir quando você fica sem usar, por exemplo, com tremor, suor ou coração disparado, se as escorregadas se repetirem por duas semanas, se você passar mal por causa do uso, se o humor cair, o sono piorar muito ou vier vontade de sumir, ou se a meta parecer cada vez mais longe.",
+      "Se vier vontade de sumir, ligue 188 agora.",
+      "Procurar mais ajuda faz parte do plano.",
     ],
     busca: "medico psicologo psiquiatra tratamento terapia profissional",
     links: [PSICOLOGO, PSIQUIATRA],

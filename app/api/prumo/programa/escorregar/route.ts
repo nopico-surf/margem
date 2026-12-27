@@ -1,4 +1,5 @@
 import { sanitizarGosta } from "@/lib/familia/valorizar";
+import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { segundaDaSemana } from "@/lib/familia/escala";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
@@ -53,7 +54,7 @@ export async function GET(request: Request) {
       ...avisosDaEscorregada(familias),
       contatos: sanitizarPlano({ contatos: plano.data?.contatos }).contatos,
       combinado: Boolean(combinado.data),
-      gosta: sanitizarGosta({ itens: gosta.data?.itens })?.itens ?? [],
+      gosta: sanitizarGosta({ itens: gosta.data?.itens }, MAXIMO_GOSTA_PRUMO)?.itens ?? [],
     },
     semCache,
   );

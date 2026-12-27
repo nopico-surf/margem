@@ -34,7 +34,7 @@ export default function TermosPage() {
           </ModalSection>
 
           <ModalSection titulo="Sessões com psicólogos e psiquiatras">
-            <p>O agendamento é feito pelo WhatsApp. Horário, valor e forma de pagamento são combinados antes da sessão.</p>
+            <p>O agendamento pode ser feito pelo WhatsApp ou pelo site. Pelo site, você indica pelo menos 3 dias e horários e paga por Pix. Eles são uma estimativa: o dia e o horário exatos você combina com o profissional pelo WhatsApp, que aparece depois do pagamento. Se não conseguir agendar, você pode pedir o dinheiro de volta a qualquer momento, sem prazo, e a devolução é feita por Pix.</p>
           </ModalSection>
 
           <ModalSection titulo="Programa para familiares">
@@ -68,7 +68,7 @@ export default function TermosPage() {
           <ModalSection titulo="Falar com a gente">
             <p>E-mail: vitor@somosmargem.com.br</p>
             <p>Responsável: Vitor Gaudio</p>
-            <p>Última atualização: 22 de dezembro de 2026.</p>
+            <p>Última atualização: 23 de dezembro de 2026.</p>
           </ModalSection>
         </div>
         <div className="dados-modal-rodape painel-inferior-cartao">

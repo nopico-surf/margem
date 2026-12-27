@@ -1,4 +1,5 @@
 import { sanitizarGosta } from "@/lib/familia/valorizar";
+import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
@@ -15,7 +16,8 @@ import { opcoesNaHora, planoInicial, sanitizarDesfecho, sanitizarPlano, tituloDo
 // se houver; e as opções do campo "O que fazer nos primeiros 15 minutos".
 // POST { acao: "salvar", plano }: grava por cima (um por pessoa) e marca o item de ação plano_vontade dos
 // módulos já começados. POST { acao: "desfecho", desfechos: [{ desfecho, quando }] }: o "Passou?", um ou
-// vários (os que ficaram no aparelho sem rede), em prumo_vontades.
+// vários (os que ficaram no aparelho sem rede), em prumo_vontades. POST { acao: "contatos", contatos }: troca só
+// as pessoas do plano (usado por "Quem me apoia"), sem marcar o item de ação do plano.
 // Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil" (a tela leva para a primeira entrada).
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
@@ -72,7 +74,7 @@ export async function GET(request: Request) {
       salvo: Boolean(salvo.data),
       gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaSituacao(textoDoGatilho)), plano: planoDoGatilho } : null,
       opcoes: opcoesNaHora(blocos),
-      gosta: sanitizarGosta({ itens: gosta.data?.itens })?.itens ?? [],
+      gosta: sanitizarGosta({ itens: gosta.data?.itens }, MAXIMO_GOSTA_PRUMO)?.itens ?? [],
     },
     semCache,
   );
@@ -81,7 +83,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const conferido = await conferir(request);
   if ("erro" in conferido) return conferido.erro;
-  const { user, supabase } = conferido;
+  const { user, supabase, perfil } = conferido;
   const corpo = (await request.json().catch(() => null)) as { acao?: unknown; plano?: unknown; desfechos?: unknown } | null;
 
   if (corpo?.acao === "salvar") {
@@ -95,6 +97,25 @@ export async function POST(request: Request) {
     }
     // Hoje: módulo 1 "vontade", 3 "plano" e 8 "escorregar".
     await marcarItensPorAcao(supabase, user.id, ["plano_vontade"]);
+    return Response.json({ ok: true, plano });
+  }
+
+  if (corpo?.acao === "contatos") {
+    const salvo = await supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle();
+    // Sem ler o que já existe, gravar apagaria o plano.
+    if (salvo.error) {
+      console.error("[prumo] plano da vontade: ler plano falhou:", salvo.error.message);
+      return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+    }
+    const atual = salvo.data ?? planoInicial(perfil.respostas ? sanitizarRespostas(perfil.respostas) : null, await blocosDoResultado());
+    const plano = sanitizarPlano({ ...atual, contatos: (corpo as { contatos?: unknown }).contatos });
+    const { error } = await supabase
+      .from("prumo_plano_vontade")
+      .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) {
+      console.error("[prumo] plano da vontade: gravar contatos falhou:", error.message);
+      return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+    }
     return Response.json({ ok: true, plano });
   }
 

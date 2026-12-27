@@ -51,7 +51,7 @@ export const COMO_FUNCIONA_PSICOLOGOS: ComoFunciona = {
     {
       titulo: "2. A Margem faz a ponte",
       texto:
-        'Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o profissional até achar um horário bom para os dois.',
+        'Toque em "Agendar por WhatsApp" e diga quando você pode. Conversamos com o profissional até achar um horário bom para os dois. Em quem tem o botão "Agendar pelo site", você também pode indicar dias e horários, pagar por Pix e receber o WhatsApp do profissional.',
     },
     {
       titulo: "3. Sessão online",
@@ -78,7 +78,7 @@ export const COMO_FUNCIONA_MEDICOS: ComoFunciona = {
     {
       titulo: "2. A Margem faz a ponte",
       texto:
-        'Toque em "Agendar pelo WhatsApp" e diga quando você pode. Conversamos com o médico até achar um horário bom para os dois.',
+        'Toque em "Agendar por WhatsApp" e diga quando você pode. Conversamos com o médico até achar um horário bom para os dois. Em quem tem o botão "Agendar pelo site", você também pode indicar dias e horários, pagar por Pix e receber o WhatsApp do profissional.',
     },
     {
       titulo: "3. Consulta online",
@@ -431,7 +431,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
       {
         pergunta: "Como é o agendamento?",
         resposta:
-          'Você toca em "Agendar pelo WhatsApp" e diz os horários que ficam bons pra você. A equipe da Margem conversa com o profissional e volta com você. Se o horário não der, a gente propõe outro, até achar um que funcione pros dois.',
+          'Você toca em "Agendar por WhatsApp" e diz os horários que ficam bons pra você. A equipe da Margem conversa com o profissional e volta com você. Se o horário não der, a gente propõe outro, até achar um que funcione pros dois. Em quem tem o botão "Agendar pelo site", você também pode indicar dias e horários, pagar por Pix e receber o WhatsApp do profissional.',
       },
       {
         pergunta: "Quanto tempo dura a sessão?",
@@ -479,7 +479,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
       {
         pergunta: "Aceita convênio?",
         resposta:
-          "Alguns profissionais aceitam. Pergunte quando for agendar pelo WhatsApp. Se o seu plano reembolsa consulta particular, avise que vai precisar de recibo.",
+          "Alguns profissionais aceitam. Pergunte quando for agendar por WhatsApp. Se o seu plano reembolsa consulta particular, avise que vai precisar de recibo.",
       },
       {
         pergunta: "O retorno da psiquiatria é pago?",
@@ -645,12 +645,12 @@ export function tituloComoFuncionaCom(nome: string): string {
   return `Como funciona com ${nome}`;
 }
 
-export function passosComProfissional(nome: string, especialidade: Especialidade): ItemTexto[] {
+export function passosComProfissional(nome: string, especialidade: Especialidade, peloSite = false): ItemTexto[] {
   const psicologo = especialidade === "psicologo";
   return [
     {
       titulo: "1. Envie os dias e horários que você pode",
-      texto: 'Toque em "Agendar pelo WhatsApp" e conte quais dias e horários funcionam melhor para você.',
+      texto: `Toque em "Agendar por WhatsApp" e conte quais dias e horários funcionam melhor para você.${peloSite ? " Ou toque em \"Agendar pelo site\", indique os dias e horários, pague por Pix e receba o WhatsApp do profissional." : ""}`,
     },
     {
       titulo: "2. A Margem faz a ponte",

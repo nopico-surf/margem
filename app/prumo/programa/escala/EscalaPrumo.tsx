@@ -11,11 +11,11 @@ import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { EscalaNota } from "@/components/familia/EscalaNota";
 import { Button } from "@/components/ui/Button";
+import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
-import { focarCampo } from "@/lib/familia/campo";
 import {
   AREA_OPCIONAL,
   areaMuitoBaixa,
@@ -478,22 +478,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               ))}
             </Accordion>
             <p className="text-medium-regular familia-texto-suave">{TEXTOS_META.campoAcaoDica}</p>
-            <div className="familia-chips escala-chips" role="group" aria-label={`Exemplos para ${nomeDaArea(area)}`}>
-              {exemplos.map((exemplo) => (
-                <Button
-                  key={exemplo}
-                  variante="secondary"
-                  tamanho="small"
-                  redondo
-                  onClick={() => {
-                    setTexto(exemplo);
-                    focarCampo(ID_CAMPO_ACAO);
-                  }}
-                >
-                  {exemplo}
-                </Button>
-              ))}
-            </div>
+            <ExemplosTocaveis exemplos={exemplos} valor={texto} idCampo={ID_CAMPO_ACAO} rotulo={`Exemplos para ${nomeDaArea(area)}`} onEscolher={setTexto} />
             <InputText id={ID_CAMPO_ACAO} rotulo={TEXTOS_META.campoAcaoRotulo} value={texto} maxLength={MAXIMO_ACAO} autoComplete="off" onChange={setTexto} />
           </>
         )}
@@ -561,6 +546,14 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                 </Button>
               </div>
             )}
+            <p className="text-medium-regular familia-texto-suave">{TEXTOS_META.campoAcaoDica}</p>
+            <ExemplosTocaveis
+              exemplos={[TEXTOS_META.obstaculoExemplo]}
+              valor={obstaculo}
+              idCampo="prumo-meta-obstaculo"
+              rotulo={TEXTOS_META.obstaculoRotulo}
+              onEscolher={setObstaculo}
+            />
             <InputText
               id="prumo-meta-obstaculo"
               rotulo={TEXTOS_META.obstaculoRotulo}
@@ -569,6 +562,13 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               maxLength={MAXIMO_PARTE_OBSTACULO}
               autoComplete="off"
               onChange={setObstaculo}
+            />
+            <ExemplosTocaveis
+              exemplos={[TEXTOS_META.seAcontecerExemplo]}
+              valor={seAcontecer}
+              idCampo="prumo-meta-se-acontecer"
+              rotulo={TEXTOS_META.seAcontecerRotulo}
+              onEscolher={setSeAcontecer}
             />
             <InputText
               id="prumo-meta-se-acontecer"

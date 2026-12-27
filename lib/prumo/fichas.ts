@@ -7,10 +7,10 @@
 export type Opcao = { valor: string; rotulo: string };
 
 export type CampoDaFicha =
-  | { id: string; tipo: "texto"; rotulo: string; dica?: string }
+  | { id: string; tipo: "texto"; rotulo: string; exemplos?: string[] }
   | { id: string; tipo: "chips"; rotulo: string; opcoes: Opcao[] }
   // Linhas que a pessoa preenche: começa com `linhas` e cresce até MAXIMO_LINHAS.
-  | { id: string; tipo: "linhas"; rotulo: string; linhas: number; colunas: { id: string; rotulo: string }[] };
+  | { id: string; tipo: "linhas"; rotulo: string; linhas: number; colunas: { id: string; rotulo: string }[]; exemplos?: string[] };
 
 export type Ficha = { titulo: string; apoio: string; campos: CampoDaFicha[] };
 
@@ -26,7 +26,7 @@ export const FICHAS = {
     apoio: "O que o uso tira de você e o que você quer proteger.",
     campos: [
       { id: "melhor", tipo: "texto", rotulo: "O que ficaria melhor se você usasse menos?" },
-      { id: "proteger", tipo: "texto", rotulo: "O que você quer proteger?", dica: "Pode ser uma pessoa, a saúde, o dinheiro ou o trabalho." },
+      { id: "proteger", tipo: "texto", rotulo: "O que você quer proteger?", exemplos: ["Uma pessoa", "A saúde", "O dinheiro", "O trabalho"] },
       { id: "um_ano", tipo: "texto", rotulo: "Se nada mudar, como você vai estar daqui a um ano?" },
     ],
   },
@@ -38,7 +38,7 @@ export const FICHAS = {
       { id: "contato", tipo: "texto", rotulo: "Contato, grupo ou aplicativo para silenciar" },
       { id: "dinheiro", tipo: "texto", rotulo: "Onde deixar o dinheiro ou o cartão" },
       { id: "dias", tipo: "chips", rotulo: "Dias mais difíceis", opcoes: DIAS },
-      { id: "premio", tipo: "texto", rotulo: "Algo bom para os dias que derem certo", dica: "Uma comida, um passeio, um tempo seu." },
+      { id: "premio", tipo: "texto", rotulo: "Algo bom para os dias que derem certo", exemplos: ["Uma comida", "Um passeio", "Um tempo seu"] },
     ],
   },
   saude: {
@@ -52,15 +52,6 @@ export const FICHAS = {
       { id: "mistura", tipo: "texto", rotulo: "Com o que você mistura" },
       { id: "depois", tipo: "texto", rotulo: "O que o corpo sente depois" },
       { id: "perguntar", tipo: "texto", rotulo: "O que você quer perguntar" },
-    ],
-  },
-  listas: {
-    titulo: "O que me faz bem, em três listas",
-    apoio: "De preferência coisas de graça e perto. Depois, escolha duas para esta semana.",
-    campos: [
-      { id: "faco", tipo: "linhas", rotulo: "O que você já faz e te faz bem", linhas: 2, colunas: uma("Coisa que você faz") },
-      { id: "deixei", tipo: "linhas", rotulo: "O que você fazia e deixou de fazer", linhas: 2, colunas: uma("Coisa que você deixou") },
-      { id: "quero", tipo: "linhas", rotulo: "O que você sempre quis experimentar", linhas: 2, colunas: uma("Coisa para experimentar") },
     ],
   },
   dividas: {
@@ -84,10 +75,9 @@ export const FICHAS = {
     titulo: "Meu plano para os próximos meses",
     apoio: "Para reconhecer cedo quando a vontade pode voltar e saber o que fazer.",
     campos: [
-      { id: "sinais", tipo: "linhas", rotulo: "Sinais de que a vontade pode voltar", linhas: 3, colunas: uma("Sinal, como dormir mal") },
-      { id: "situacao", tipo: "texto", rotulo: "Uma situação de risco que vem aí", dica: "Como uma festa de fim de ano." },
+      { id: "sinais", tipo: "linhas", rotulo: "Sinais de que a vontade pode voltar", linhas: 3, colunas: uma("Sinal"), exemplos: ["Dormir mal"] },
+      { id: "situacao", tipo: "texto", rotulo: "Uma situação de risco que vem aí", exemplos: ["Uma festa de fim de ano"] },
       { id: "fazer", tipo: "texto", rotulo: "O que você vai fazer nela" },
-      { id: "quem", tipo: "linhas", rotulo: "Quem chamar", linhas: 2, colunas: uma("Nome") },
       { id: "servico", tipo: "texto", rotulo: "Um serviço ou profissional" },
     ],
   },

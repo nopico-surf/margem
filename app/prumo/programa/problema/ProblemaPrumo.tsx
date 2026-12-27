@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
+import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -27,7 +28,8 @@ import { TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import {
   agruparPensamentos,
   AVALIACOES_PROBLEMA_PRUMO,
-  JEITOS_DE_RESPONDER_PRUMO,
+  COMECOS_DE_RESPOSTA_PRUMO,
+  RESPOSTAS_SUGERIDAS_PRUMO,
   PASSOS_PROBLEMA_PRUMO,
   PENSAMENTOS_COMUNS_PRUMO,
   PROBLEMAS_EXEMPLO_PRUMO,
@@ -53,6 +55,9 @@ type Tela = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | "salvo" | "ver";
 const TOTAL_TELAS = TOTAL_PASSOS_PROBLEMA + 1;
 
 const HORAS = [8, 12, 18, 20, 22];
+
+// Os passos com campo de texto: o exemplo vira botão. Nos outros, continua em "Ver um exemplo".
+const CAMPO_DO_PASSO: Partial<Record<number, string>> = { 1: "problema-parte", 2: "problema-ideia", 5: "problema-risco", 6: "problema-planob" };
 
 // Os próximos 7 dias, de hoje em diante, com o nome do dia.
 function proximosDias() {
@@ -292,13 +297,7 @@ function Passos() {
           <h1 className="header-large">{TEXTOS_PROBLEMA.titulo0}</h1>
           <p className="text-large">{TEXTOS_PROBLEMA.texto0}</p>
         </header>
-        <div className="familia-chips escala-chips" role="group" aria-label={TEXTOS_PROBLEMA.titulo0}>
-          {PROBLEMAS_EXEMPLO_PRUMO.map((exemplo) => (
-            <Button key={exemplo} tamanho="small" redondo variante={problema === exemplo ? "primary" : "secondary"} onClick={() => setProblema(exemplo)}>
-              {exemplo}
-            </Button>
-          ))}
-        </div>
+        <ExemplosTocaveis exemplos={PROBLEMAS_EXEMPLO_PRUMO} valor={problema} idCampo="problema-proprio" rotulo={TEXTOS_PROBLEMA.titulo0} onEscolher={setProblema} />
         <InputText id="problema-proprio" rotulo={TEXTOS_PROBLEMA.campoProprio} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />
         <Button tamanho="medium" larguraTotal disabled={!problema.trim()} onClick={() => irPara(1)}>
           {TEXTOS_PROBLEMA.continuar}
@@ -324,6 +323,16 @@ function Passos() {
               ? Boolean(problema.trim())
               : true;
 
+  // No passo 2 o exemplo entra na lista (sem repetir); nos outros, substitui o texto do campo.
+  function escolherExemplo(exemplo: string) {
+    if (tela === 1) setProblema(exemplo);
+    else if (tela === 5) setRisco(exemplo);
+    else if (tela === 6) setPlanoB(exemplo);
+    else if (!ideias.includes(exemplo) && ideias.length < MAXIMO_IDEIAS) setIdeias([...ideias, exemplo]);
+  }
+
+  const idCampo = CAMPO_DO_PASSO[Number(tela)];
+
   function avancar() {
     if (tela === 3 && escolhida && riscadas.includes(escolhida)) setEscolhida("");
     irPara((Number(tela) + 1) as Tela);
@@ -337,6 +346,19 @@ function Passos() {
         <p className="text-large">{passo.pergunta}</p>
         {passo.dica && <p className="text-medium-regular familia-texto-suave">{passo.dica}</p>}
       </header>
+
+      {idCampo && (
+        <>
+          <p className="text-medium-regular familia-texto-suave">{TEXTOS_PROBLEMA.toqueExemplo}</p>
+          <ExemplosTocaveis
+            exemplos={passo.exemplo}
+            valor={tela === 1 ? problema : tela === 2 ? ideias : tela === 5 ? risco : planoB}
+            idCampo={idCampo}
+            rotulo={passo.titulo}
+            onEscolher={escolherExemplo}
+          />
+        </>
+      )}
 
       {tela === 1 && <InputText id="problema-parte" rotulo={TEXTOS_PROBLEMA.campos[1]} value={problema} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={setProblema} />}
 
@@ -422,7 +444,7 @@ function Passos() {
         </>
       )}
 
-      {passo.exemplo.length > 0 && (
+      {!idCampo && passo.exemplo.length > 0 && (
         <Accordion titulo={TEXTOS_PROBLEMA.verExemplo}>
           <ul className="familia-lista text-large">
             {passo.exemplo.map((linha) => (
@@ -482,7 +504,6 @@ function Pensamento() {
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const [salvos, setSalvos] = useState<PensamentoSalvo[]>([]);
-  const [jeito, setJeito] = useState<string | null>(null);
 
   async function lerSalvos(resposta: Response | null) {
     if (resposta?.ok) setSalvos(((await resposta.json()) as { pensamentos: PensamentoSalvo[] }).pensamentos);
@@ -524,6 +545,17 @@ function Pensamento() {
     };
   }
 
+  // Pensamento da lista tem respostas prontas; o que a pessoa escreveu ganha começos de frase.
+  const prontas = RESPOSTAS_SUGERIDAS_PRUMO[pensamento];
+  const sugestoes = prontas ?? (pensamento.trim() ? COMECOS_DE_RESPOSTA_PRUMO : []);
+  const convite = prontas ? P.respostasProntas : P.comecos;
+
+  // Trocar de pensamento limpa a resposta pronta do anterior. O que a pessoa escreveu fica.
+  function escolher(frase: string) {
+    escrever(setPensamento)(frase);
+    if (Object.values(RESPOSTAS_SUGERIDAS_PRUMO).some((lista) => lista.includes(resposta))) setResposta("");
+  }
+
   return (
     <section className="familia-pergunta">
       <TopoComProgresso onVoltar={() => voltarTela(router, VOLTA)} rotuloVoltar="Voltar" />
@@ -532,23 +564,24 @@ function Pensamento() {
         <p className="text-large">{P.explicacao}</p>
       </header>
       <p className="text-medium-regular familia-texto-suave">{P.comuns}</p>
-      <div className="familia-chips" role="group" aria-label={P.comuns}>
-        {PENSAMENTOS_COMUNS_PRUMO.map((frase) => (
-          <Button key={frase} tamanho="small" redondo variante={pensamento === frase ? "primary" : "secondary"} onClick={() => escrever(setPensamento)(frase)}>
-            {frase}
-          </Button>
-        ))}
-      </div>
-      <InputText id="pensamento" rotulo={P.pensamento} descricao={P.pensamentoExemplo} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setPensamento)} />
-      <p className="text-medium-regular familia-texto-suave">{P.jeitos}</p>
-      <div className="familia-chips" role="radiogroup" aria-label={P.jeitos}>
-        {JEITOS_DE_RESPONDER_PRUMO.map((item) => (
-          <Button key={item.id} tamanho="small" redondo variante={jeito === item.id ? "primary" : "secondary"} onClick={() => setJeito(jeito === item.id ? null : item.id)}>
-            {item.rotulo}
-          </Button>
-        ))}
-      </div>
-      <InputText id="pensamento-resposta" rotulo={P.resposta} descricao={JEITOS_DE_RESPONDER_PRUMO.find((item) => item.id === jeito)?.pergunta ?? P.respostaExemplo} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
+      <ExemplosTocaveis exemplos={PENSAMENTOS_COMUNS_PRUMO} valor={pensamento} idCampo="pensamento" rotulo={P.comuns} onEscolher={escolher} />
+      <InputText id="pensamento" rotulo={P.pensamento} value={pensamento} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escolher} />
+      {sugestoes.length > 0 && (
+        <>
+          <p className="text-medium-regular familia-texto-suave">{convite}</p>
+          <div className="familia-acoes" role="group" aria-label={convite}>
+            {sugestoes.map((frase) => (
+              <Button key={frase} tamanho="medium" larguraTotal variante={resposta.trim() === frase ? "primary" : "secondary"} onClick={() => escrever(setResposta)(prontas ? frase : `${frase} `)}>
+                {frase}
+              </Button>
+            ))}
+          </div>
+        </>
+      )}
+      {/* Sem as respostas sugeridas acima, o exemplo precisa da própria linha de instrução. */}
+      {sugestoes.length === 0 && <p className="text-medium-regular familia-texto-suave">{TEXTOS_PROBLEMA.toqueExemplo}</p>}
+      <ExemplosTocaveis exemplos={[P.respostaExemplo]} valor={resposta} idCampo="pensamento-resposta" rotulo={P.resposta} onEscolher={escrever(setResposta)} />
+      <InputText id="pensamento-resposta" rotulo={P.resposta} value={resposta} maxLength={MAXIMO_TEXTO_PROBLEMA} autoComplete="off" onChange={escrever(setResposta)} />
       {risco && (
         <div className="familia-cartao familia-cartao-alerta">
           <div className="familia-acoes">
@@ -579,7 +612,6 @@ function Pensamento() {
             onClick={() => {
               setPensamento("");
               setResposta("");
-              setJeito(null);
               setSalvo(false);
             }}
           >

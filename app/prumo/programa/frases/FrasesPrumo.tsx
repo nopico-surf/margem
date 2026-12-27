@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { InputText } from "@/components/ui/InputText";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -86,26 +87,28 @@ export function FrasesPrumo() {
       <h1 className="header-large">{T.titulo}</h1>
 
       <p className="text-medium-regular familia-texto-suave">{T.dica}</p>
-      {FRASES_PRONTAS_PRUMO.map((frase) => {
-        const guardada = jaSalvas.has(frase.id);
-        const marcada = escolhidas.includes(frase.id);
-        return (
-          <button
-            key={frase.id}
-            type="button"
-            className="apoio-sel"
-            aria-pressed={marcada}
-            aria-disabled={guardada}
-            onClick={() => !guardada && alternar(frase.id)}
-          >
+      <div className="figma-checklist">
+        {FRASES_PRONTAS_PRUMO.map((frase) => {
+          const texto = (
             <span className="apoio-sel-texto">
               {frase.pedido && <span className="text-medium-regular familia-texto-suave">{T.pedido}</span>}
-              <span className="familia-fala text-large">{frase.texto}</span>
+              <span className="text-large">{frase.texto}</span>
             </span>
-            <span className="apoio-sel-marca label-small-medium">{guardada ? T.guardada : marcada ? "✓" : ""}</span>
-          </button>
-        );
-      })}
+          );
+          // A já salva não se marca de novo: fica sem caixa, com "Salva".
+          return jaSalvas.has(frase.id) ? (
+            <div key={frase.id} className="apoio-sel">
+              {texto}
+              <span className="apoio-sel-marca label-small-medium">{T.guardada}</span>
+            </div>
+          ) : (
+            <label key={frase.id}>
+              <Checkbox selected={escolhidas.includes(frase.id)} onChange={() => alternar(frase.id)} />
+              {texto}
+            </label>
+          );
+        })}
+      </div>
 
       <div className="familia-cartao">
         <InputText id="frase-propria" rotulo={T.campo} value={propria} maxLength={MAXIMO_FRASE_PRUMO} autoComplete="off" onChange={setPropria} />

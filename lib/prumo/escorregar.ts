@@ -79,7 +79,7 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   autolesao:
     "Que bom que você contou. Você não precisa atravessar isso sem ninguém. Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo.",
   ligar188: "Ligar 188",
-  verPsicologo: "Ver psicólogo parceiro",
+  verPsicologo: "Ver psicólogos parceiros",
   // Passo 2.
   acontece:
     "Usar quando não queria acontece com muita gente que está mudando. Isso não apaga o que você já fez.",

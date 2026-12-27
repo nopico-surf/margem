@@ -111,6 +111,9 @@ export function sanitizarPlano(entrada: unknown): PlanoVontade {
   };
 }
 
+// Quem está no plano só com o nome.
+export const semNumero = (contatos: ContatoDoPlano[]) => contatos.filter((contato) => contato.nome && !contato.telefone);
+
 // Os textos que a pessoa escreve, para a conferência de termos de risco (lib/prumo/risco.ts).
 export function textosLivres(plano: PlanoVontade, opcoes: string[]) {
   return [plano.quando, plano.motivo, plano.frase, ...plano.na_hora.filter((item) => !opcoes.includes(item))].filter(Boolean);
@@ -154,7 +157,7 @@ export type GuardadoNoAparelho = {
   plano: PlanoVontade;
   gatilho: GatilhoDoPlano | null;
   opcoes: string[];
-  // "O que me faz bem" (até 2 itens), para mostrar na crise sem depender da rede.
+  // "O que me faz bem" (até 6 itens), para mostrar na crise sem depender da rede.
   gosta?: string[];
   pendentes: Array<{ desfecho: Desfecho; quando: string }>;
 };
@@ -172,7 +175,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
           ? { titulo: textoCurto(gatilho.titulo, 200), plano: textoCurto(gatilho.plano, MAXIMO_TEXTO_PLANO) }
           : null,
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
-      gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 2) : [],
+      gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)
         ? lido.pendentes.flatMap((item) => {
             const desfecho = sanitizarDesfecho(item);
@@ -203,7 +206,8 @@ export const TEXTOS_VONTADE_PRUMO = {
   contatosRotulo: "Quem você pode chamar? (até 2 pessoas)",
   contatosAjuda: "Nome e telefone de quem pode te ouvir nessa hora. Fica guardado na sua conta e neste aparelho.",
   motivoRotulo: "Por que você quer segurar a vontade?",
-  motivoAjuda: "Por exemplo: minha filha, meu emprego, dormir bem.",
+  motivoAjuda: "Toque num exemplo ou escreva o seu.",
+  motivoExemplos: ["Minha filha", "Meu emprego", "Dormir bem"],
   fraseRotulo: "Uma frase para dizer a você",
   fraseAjuda: "Já veio uma pronta. Troque pela sua, se quiser.",
   // Redesenho do painel, etapa 3 (textos do protótipo docs/prumo/prototipo-painel.html, ainda provisórios).
@@ -215,7 +219,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   irParaOFim: "Terminar os passos",
   verMaisPassos: (quantos: number) => `Ver mais passos (${quantos})`,
   // [O que me faz bem] Os itens que a pessoa escreveu na lista, lembrados na crise e depois de escorregar.
-  gostaLembrete: (itens: string[]) => `Você contou que isto te faz bem: ${itens.join(" e ")}.`,
+  gostaLembrete: (itens: string[]) => `Você contou que isto te faz bem: ${itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}` : itens[0]}.`,
   // Espera de 15 minutos (módulo 3): só uma contagem na tela, sem aviso nem notificação.
   esperar: "Esperar 15 minutos",
   esperando: (restante: string) => `Faltam ${restante}. Você não precisa decidir nada agora.`,
@@ -243,7 +247,8 @@ export const TEXTOS_VONTADE_PRUMO = {
   planoSalvoCurto: "Salvo",
   passoTirado: "Passo tirado do plano",
   passoPergunta: "O que você vai fazer neste passo?",
-  passoDica: "Escreva curto. Por exemplo: tomar um banho.",
+  passoDica: "Escreva curto.",
+  passoExemplos: ["Tomar um banho"],
   salvarPasso: "Salvar passo",
   // O botão de salvar das outras partes do plano.
   salvarCampo: { quando: "Salvar resposta", motivo: "Salvar motivo", contatos: "Salvar pessoas", frase: "Salvar frase" },
@@ -263,4 +268,9 @@ export const TEXTOS_VONTADE_PRUMO = {
   cadastrarFrase: "Escrever frase",
   cadastrarGatilho: "Montar plano",
   quemChamar: "Quem você pode chamar agora",
+  quemDoPlano: "Quem chamar",
+  mudarNoPlano: "Para mudar, abra Meu plano para a vontade, em Ferramentas.",
+  escolherNoPlano: "Você ainda não escolheu ninguém. Escolha em Meu plano para a vontade, em Ferramentas.",
+  // Uma lista só de pessoas: a do plano. Sem número, o nome não vira botão, e a tela avisa.
+  semNumero: (nome: string) => `Falta o número de ${nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui.`,
 };

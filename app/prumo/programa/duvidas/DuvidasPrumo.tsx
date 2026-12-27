@@ -49,8 +49,8 @@ export function DuvidasPrumo() {
       </div>
 
       <p className="text-small-regular familia-texto-suave">{T.naoAchou}</p>
-      <Button variante="secondary" tamanho="medium" larguraTotal href="/profissionais">
-        Ver psicólogo parceiro
+      <Button variante="secondary" tamanho="medium" larguraTotal href="/profissionais?de=prumo">
+        Ver psicólogos parceiros
       </Button>
     </section>
   );

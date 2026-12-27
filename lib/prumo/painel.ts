@@ -321,9 +321,9 @@ export const TEXTOS_PAINEL_PRUMO = {
   autolesaoTexto:
     "Você contou que pensou em se machucar ou em não querer mais viver. Você não precisa atravessar isso sem ninguém: ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo agora.",
   ligar188: "Ligar 188",
-  verPsicologo: "Ver psicólogo parceiro",
+  verPsicologo: "Ver psicólogos parceiros",
   // Cartão 2 (o texto vem do AVISO_ABSTINENCIA_ALCOOL_REMEDIOS do resultado).
-  verPsiquiatra: "Ver psiquiatra parceiro",
+  verPsiquiatra: "Ver psiquiatras parceiros",
   // Cartões 3 e 4.
   vontade: "Abrir plano para vontade",
   escorregar: "Contar que usei",
