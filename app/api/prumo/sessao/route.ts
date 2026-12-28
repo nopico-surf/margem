@@ -5,7 +5,7 @@ import { emailParaMargem, emailParaProfissional } from "@/lib/prumo/sessao";
 
 // Primeira sessão paga do Prumo com acompanhamento (fila docs/prumo/P2-P4-fila.md, P4-T03). Cópia de
 // app/api/familia/sessao/route.ts: a pessoa escolhe o psicólogo parceiro, a Margem e o profissional são avisados
-// por e-mail e a central de agendamento combina o horário. Nenhum e-mail cita o programa, uso ou diagnóstico, e o
+// por e-mail e a pessoa combina direto com o profissional o horário. Nenhum e-mail cita o programa, uso ou diagnóstico, e o
 // do profissional nunca leva nome nem contato da pessoa. Só tabela prumo_* e apoios (compra do tipo acompanhamento
 // paga, apoios.prumo_user_id).
 
@@ -22,13 +22,13 @@ export async function GET(request: Request) {
   const alerta = perfil?.autolesao_alerta === true || perfil?.abstinencia_alerta === true;
   const { data } = await supabase
     .from("prumo_primeira_sessao")
-    .select("profissional_id, realizada_em, profissionais_cadastrados ( nome )")
+    .select("profissional_id, realizada_em, profissionais_cadastrados ( nome, telefone )")
     .eq("apoio_id", apoio.id)
     .maybeSingle();
   if (!data) return Response.json({ temDireito: true, alerta, escolha: null });
-  const profissional = data.profissionais_cadastrados as unknown as { nome: string } | { nome: string }[] | null;
-  const nome = Array.isArray(profissional) ? profissional[0]?.nome : profissional?.nome;
-  return Response.json({ temDireito: true, alerta, escolha: { profissional_id: data.profissional_id, nome: nome ?? "", realizada: Boolean(data.realizada_em) } });
+  const profissional = data.profissionais_cadastrados as unknown as { nome: string; telefone: string | null } | { nome: string; telefone: string | null }[] | null;
+  const contatoDele = Array.isArray(profissional) ? profissional[0] : profissional;
+  return Response.json({ temDireito: true, alerta, escolha: { profissional_id: data.profissional_id, nome: contatoDele?.nome ?? "", telefone: contatoDele?.telefone ?? null, realizada: Boolean(data.realizada_em) } });
 }
 
 export async function POST(request: Request) {
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
   const { data: profissional } = await supabase
     .from("profissionais_cadastrados")
-    .select("id, nome, email, especialidade, ativo")
+    .select("id, nome, email, telefone, especialidade, ativo")
     .eq("id", profissionalId)
     .eq("especialidade", "psicologo")
     .eq("ativo", true)
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   const { data: existente } = await supabase.from("prumo_primeira_sessao").select("id, profissional_id, realizada_em").eq("apoio_id", apoio.id).maybeSingle();
   if (existente?.realizada_em) return Response.json({ error: "sessao_ja_realizada" }, { status: 409 });
   // Mesma escolha de novo não avisa de novo.
-  if (existente?.profissional_id === profissional.id) return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome } });
+  if (existente?.profissional_id === profissional.id) return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome, telefone: profissional.telefone } });
 
   const { error } = await supabase.from("prumo_primeira_sessao").upsert(
     {
@@ -91,5 +91,5 @@ export async function POST(request: Request) {
   if (enviouMargem || enviouProfissional) {
     await supabase.from("prumo_primeira_sessao").update({ avisado_em: new Date().toISOString() }).eq("apoio_id", apoio.id);
   }
-  return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome } });
+  return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome, telefone: profissional.telefone } });
 }

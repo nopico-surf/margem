@@ -12,7 +12,8 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado } from "@/lib/prumo/plano-vontade";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
-import { hrefCentralPrumo, montarResumo, TEXTOS_SESSAO_PRUMO as T } from "@/lib/prumo/sessao";
+import { mensagemDaPrimeiraSessao } from "@/lib/consulta/agendamento";
+import { montarResumo, TEXTOS_SESSAO_PRUMO as T } from "@/lib/prumo/sessao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
 // Tela da primeira sessão paga do Prumo (fila docs/prumo/P2-P4-fila.md, P4-T03). Copia a do Fôlego: o carrossel
@@ -32,6 +33,7 @@ export function SessaoPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [pronto, setPronto] = useState(false);
   const [alerta, setAlerta] = useState(false);
   const [temResumo, setTemResumo] = useState(false);
+  const [escolhido, setEscolhido] = useState(false);
 
   useEffect(() => {
     let ativo = true;
@@ -67,7 +69,7 @@ export function SessaoPrumo({ profissionais }: { profissionais: ProfissionalCada
   return (
     <>
       <section className="familia-secao">
-        <h1 className="header-large">{TEXTOS_SESSAO.tituloDaRota}</h1>
+        <h1 className="header-large">{escolhido ? TEXTOS_SESSAO.tituloEscolhido : TEXTOS_SESSAO.tituloDaRota}</h1>
       </section>
       {alerta && (
         <section className="familia-secao">
@@ -86,7 +88,8 @@ export function SessaoPrumo({ profissionais }: { profissionais: ProfissionalCada
         rotaSessao="/api/prumo/sessao"
         textoDepois={T.depois}
         chamarApi={chamarApi}
-        hrefDaCentral={hrefCentralPrumo}
+        mensagemDoContato={mensagemDaPrimeiraSessao}
+        aoMudarEscolha={setEscolhido}
         aoEscolher={() => void trackPrumo("prumo_sessao_escolhida")}
       />
       {temResumo && (

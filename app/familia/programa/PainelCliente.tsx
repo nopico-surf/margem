@@ -18,7 +18,7 @@ import { TEXTOS_VALORIZAR, type PlanoValorizar } from "@/lib/familia/valorizar";
 import { nomeDoSalvo, PLANOS_B, TEXTOS_CONVITE, type Convite, type ProfissionalDoConvite } from "@/lib/familia/convite";
 import { MODO_DEV_DISPONIVEL, vendaSimulada } from "@/lib/familia/dev";
 import { primeiroPasso, TEXTOS_REDE, type Rede } from "@/lib/familia/rede";
-import { hrefCentral } from "@/components/familia/EscolherPsicologo";
+import { TEXTOS_SESSAO } from "@/components/familia/EscolherPsicologo";
 import { rotuloDoItemDevolvido, TEXTOS_DEVOLVER, type Devolver } from "@/lib/familia/devolver";
 import { TEXTOS_DINHEIRO, type MedidaDoDinheiro } from "@/lib/familia/dinheiro";
 import { TEXTOS_PROBLEMA } from "@/lib/familia/problema";
@@ -80,7 +80,7 @@ type Dados = {
   // Rede de apoio do módulo 7 (briefing M7).
   rede: Rede | null;
   // Primeira sessão paga do plano com acompanhamento (fila N13, T07).
-  sessao: { temDireito: boolean; escolha: { profissional_id: string; nome: string; realizada: boolean } | null };
+  sessao: { temDireito: boolean; escolha: { profissional_id: string; nome: string; telefone: string | null; realizada: boolean } | null };
   // Já existe plano de segurança guardado (fila N13, T09).
   temPlanoSeguranca: boolean;
   // Módulo 6 (fila N13, T08): o item escolhido para devolver e a medida do dinheiro da semana.
@@ -316,9 +316,9 @@ export function PainelCliente({
               {sessao.escolha ? (
                 <>
                   <h3 className="header-small">Sua primeira sessão: {sessao.escolha.nome}</h3>
-                  <p className="text-large">A central de agendamento da Margem chama você no WhatsApp para combinar o horário.</p>
-                  <Button variante="secondary" tamanho="small" href={hrefCentral(sessao.escolha.nome)} alvoExterno>
-                    Chamar a central no WhatsApp
+                  <p className="text-large">Falta combinar o dia e o horário.</p>
+                  <Button variante="secondary" tamanho="small" href="/familia/programa/sessao">
+                    {TEXTOS_SESSAO.continuar}
                   </Button>
                   <Button variante="transparent" tamanho="small" href="/familia/programa/sessao">
                     Trocar de psicólogo

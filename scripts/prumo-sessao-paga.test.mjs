@@ -17,7 +17,8 @@ registerHooks({
   },
 });
 
-const { emailParaMargem, emailParaProfissional, hrefCentralPrumo, montarResumo, reais, TEXTOS_SESSAO_PRUMO } = await import("../lib/prumo/sessao.ts");
+const { emailParaMargem, emailParaProfissional, montarResumo, reais, TEXTOS_SESSAO_PRUMO } = await import("../lib/prumo/sessao.ts");
+const { mensagemDaPrimeiraSessao } = await import("../lib/consulta/agendamento.ts");
 
 const PROIBIDAS = [/prumo/i, /álcool/i, /alcool/i, /droga/i, /aposta/i, /\buso\b/i, /—/];
 
@@ -36,7 +37,7 @@ test("o e-mail da Margem leva profissional, valor, primeiro nome e WhatsApp, com
   assert.equal(assunto, "Primeira sessão paga: Ana Souza");
   assert.equal(
     paragrafos.join(" "),
-    "Uma pessoa de um programa da Margem escolheu Ana Souza para a primeira sessão, que já está paga. Valor da sessão: R$ 150. Primeiro nome: Bia. WhatsApp: 11999990000. Combine o horário pela central de agendamento.",
+    "Uma pessoa de um programa da Margem escolheu Ana Souza para a primeira sessão, que já está paga. Valor da sessão: R$ 150. Primeiro nome: Bia. WhatsApp: 11999990000. A pessoa combina o horário direto com o profissional.",
   );
 });
 
@@ -45,7 +46,7 @@ test("o e-mail do profissional tem o assunto da fila e nenhum dado da pessoa", (
   assert.equal(assunto, "Você recebeu uma sessão paga pela Margem");
   assert.equal(
     paragrafos.join(" "),
-    "Uma pessoa de um programa da Margem escolheu você para a primeira sessão. A sessão já está paga, no valor de R$ 150,50, e o repasse é feito pela Margem. A central de agendamento vai combinar o horário com você e com a pessoa.",
+    "Uma pessoa de um programa da Margem escolheu você para a primeira sessão. A sessão já está paga, no valor de R$ 150,50, e o repasse é feito pela Margem. A pessoa vai falar com você no WhatsApp para combinar o horário.",
   );
   assert.ok(!/Bia|11999990000/.test(paragrafos.join(" ")));
 });
@@ -55,13 +56,13 @@ test("o valor sai em reais, com vírgula quando tem centavos", () => {
   assert.equal(reais(97.9), "97,90");
 });
 
-test("os textos da tela e a mensagem à central não têm palavra proibida nem travessão", () => {
+test("os textos da tela e a mensagem ao psicólogo não têm palavra proibida nem travessão", () => {
   conferir(TEXTOS_SESSAO_PRUMO.nivel1);
   conferir(TEXTOS_SESSAO_PRUMO.menores);
   conferir(TEXTOS_SESSAO_PRUMO.baixarResumo);
   conferir(TEXTOS_SESSAO_PRUMO.depois("Ana"));
-  conferir(decodeURIComponent(hrefCentralPrumo("Ana Souza")));
-  assert.equal(TEXTOS_SESSAO_PRUMO.depois("Ana"), "A gente avisou Ana. A central de agendamento da Margem vai chamar você no WhatsApp para combinar o horário.");
+  conferir(mensagemDaPrimeiraSessao("Ana Souza", { seg: [18] }));
+  assert.equal(TEXTOS_SESSAO_PRUMO.depois("Ana"), "Falta combinar o dia e o horário. Chame Ana no WhatsApp: a mensagem já vai com seus dias e horários.");
 });
 
 test("o resumo traz meta, mapa do uso e plano da vontade, sem as respostas de segurança", () => {

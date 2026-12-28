@@ -2,7 +2,7 @@ import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor"
 import { enviarEmailSimples } from "@/lib/familia/avisos";
 
 // Primeira sessão paga do Fôlego com acompanhamento (fila N13, T07): a pessoa escolhe o psicólogo
-// parceiro, a Margem e o profissional são avisados por e-mail e a central de agendamento combina o
+// parceiro, a Margem e o profissional são avisados por e-mail e a pessoa combina direto com o profissional o
 // horário. O e-mail do profissional nunca leva nome nem contato da pessoa.
 
 type Apoio = { id: string; valor_sessao: number };
@@ -35,13 +35,13 @@ export async function GET(request: Request) {
   if (!apoio) return Response.json({ temDireito: false, escolha: null });
   const { data } = await supabase
     .from("familia_primeira_sessao")
-    .select("profissional_id, realizada_em, profissionais_cadastrados ( nome )")
+    .select("profissional_id, realizada_em, profissionais_cadastrados ( nome, telefone )")
     .eq("apoio_id", apoio.id)
     .maybeSingle();
   if (!data) return Response.json({ temDireito: true, escolha: null });
-  const profissional = data.profissionais_cadastrados as unknown as { nome: string } | { nome: string }[] | null;
-  const nome = Array.isArray(profissional) ? profissional[0]?.nome : profissional?.nome;
-  return Response.json({ temDireito: true, escolha: { profissional_id: data.profissional_id, nome: nome ?? "", realizada: Boolean(data.realizada_em) } });
+  const profissional = data.profissionais_cadastrados as unknown as { nome: string; telefone: string | null } | { nome: string; telefone: string | null }[] | null;
+  const contatoDele = Array.isArray(profissional) ? profissional[0] : profissional;
+  return Response.json({ temDireito: true, escolha: { profissional_id: data.profissional_id, nome: contatoDele?.nome ?? "", telefone: contatoDele?.telefone ?? null, realizada: Boolean(data.realizada_em) } });
 }
 
 export async function POST(request: Request) {
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
 
   const { data: profissional } = await supabase
     .from("profissionais_cadastrados")
-    .select("id, nome, email, especialidade, ativo")
+    .select("id, nome, email, telefone, especialidade, ativo")
     .eq("id", profissionalId)
     .eq("especialidade", "psicologo")
     .eq("ativo", true)
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
   const { data: existente } = await supabase.from("familia_primeira_sessao").select("id, profissional_id, realizada_em").eq("apoio_id", apoio.id).maybeSingle();
   if (existente?.realizada_em) return Response.json({ error: "sessao_ja_realizada" }, { status: 409 });
   // Mesma escolha de novo não avisa de novo.
-  if (existente?.profissional_id === profissional.id) return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome } });
+  if (existente?.profissional_id === profissional.id) return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome, telefone: profissional.telefone } });
 
   const { error } = await supabase.from("familia_primeira_sessao").upsert(
     {
@@ -92,14 +92,14 @@ export async function POST(request: Request) {
 
   const [paraMargem, paraProfissional] = await Promise.all([
     enviarEmailSimples(process.env.AVISOS_EMAIL_MARGEM, `Primeira sessão paga: ${profissional.nome}`, [
-      `Uma pessoa do Fôlego escolheu ${profissional.nome} para a primeira sessão, que já está paga. Valor da sessão: R$ ${valor}. Primeiro nome: ${primeiroNome}. WhatsApp: ${(contato?.whatsapp as string | null | undefined) ?? "não informado"}. Combine o horário pela central de agendamento.`,
+      `Uma pessoa do Fôlego escolheu ${profissional.nome} para a primeira sessão, que já está paga. Valor da sessão: R$ ${valor}. Primeiro nome: ${primeiroNome}. WhatsApp: ${(contato?.whatsapp as string | null | undefined) ?? "não informado"}. A pessoa combina o horário direto com o profissional.`,
     ]),
     enviarEmailSimples(profissional.email as string | null, "Você recebeu uma sessão paga pelo Fôlego", [
-      `Uma pessoa do Fôlego, o programa da Margem para familiares, escolheu você para a primeira sessão. A sessão já está paga, no valor de R$ ${valor}, e o repasse é feito pela Margem. A central de agendamento da Margem vai combinar o horário com você e com a pessoa.`,
+      `Uma pessoa do Fôlego, o programa da Margem para familiares, escolheu você para a primeira sessão. A sessão já está paga, no valor de R$ ${valor}, e o repasse é feito pela Margem. A pessoa vai falar com você no WhatsApp para combinar o horário.`,
     ]),
   ]);
   if (paraMargem || paraProfissional) {
     await supabase.from("familia_primeira_sessao").update({ avisado_em: new Date().toISOString() }).eq("apoio_id", apoio.id);
   }
-  return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome } });
+  return Response.json({ ok: true, profissional: { id: profissional.id, nome: profissional.nome, telefone: profissional.telefone } });
 }
