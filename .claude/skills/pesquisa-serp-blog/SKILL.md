@@ -91,3 +91,19 @@ Exceção: a tarefa agendada diária do blog (decidida em 08/11/2026) não esper
 - Links internos pros guias relacionados e pra `/redes-de-apoio`.
 - `imagem: false` até a imagem existir. A imagem sai da skill `imagem-blog-margem`.
 - Comentário acima do guia apontando pro arquivo da pesquisa e dizendo o formato dos títulos.
+
+## 7. Passada pelo Gemini antes de publicar
+
+Pedido do Vitor em 28/12/2026. **Todo guia novo passa pelo Gemini depois de escrito e antes de ir pro ar**, inclusive na tarefa diária. O guia é escrito aqui, com a pesquisa e os fatos conferidos; o Gemini só melhora a fluidez, o vocabulário e a linguagem.
+
+- Onde e como: `docs/textos/fluxo-gemini.md` (navegador do app, modelo Neon com raciocínio Alto). Um guia por pedido.
+- Pedido curto e em tom de conversa: é um texto de educação em saúde para o blog; pedir que fique natural de ler, que mantenha informações, números, nomes, fontes, links, títulos de seção e a ordem, sem travessão, e que devolva o texto inteiro e a lista do que mudou.
+- Mandar tudo que a pessoa lê no guia: título, descrição, abertura, seções, listas e perguntas frequentes.
+- Conferir o que voltou antes de colar em `lib/guias.ts`: nenhum fato, número, nome, fonte ou link mudou, nada foi cortado nem acrescentado, a palavra-chave continua no título e na descrição, e as regras do `CLAUDE.md` valem. O que mudou de fato é desfeito.
+- **A leitura nunca melhora à custa de SEO e GEO** (pedido do Vitor em 28/12/2026). Dizer isso no pedido, listando a palavra-chave e as buscas relacionadas que o texto tem que manter com as mesmas palavras. Na volta, comparar antes e depois e desfazer o que piorou:
+  - **SEO:** palavra-chave e variações continuam no título, na descrição, na abertura e nos títulos de seção onde estavam, sem virar sinônimo nem pronome; o formato dos títulos (pergunta ou afirmativo) não muda; título e descrição não ficam mais longos; nenhum link interno ou texto de link some.
+  - **GEO e respostas diretas:** cada resposta começa respondendo a pergunta, numa frase que se entende sozinha e repete o assunto pelo nome (nada de "isso", "ela", "nesse caso" no lugar); listas continuam listas; perguntas frequentes continuam perguntas; números, fontes e definições continuam explícitos.
+  - Na dúvida entre a frase mais bonita e a que a pessoa busca ou a IA cita, fica a segunda.
+- Mudança no texto depois da passada: o trecho volta ao Gemini. Desfazer o que ele mudou, voltando ao original, não precisa voltar.
+- Se ele recusar ou não responder depois de duas tentativas, publicar o guia mesmo assim e dizer no aviso final que não passou pelo Gemini.
+- No aviso final, dizer qual modelo respondeu (o Neon pode cair para o Helium por demanda).

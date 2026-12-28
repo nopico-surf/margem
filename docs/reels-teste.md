@@ -5,6 +5,8 @@ Registro do que a automação posta como Trial Reel no Instagram `@somos_margem_
 ## Regras
 
 - 3 reels diferentes por dia, às 12h, 13h e 14h (America/Sao_Paulo), tipo `TRIAL_REEL`.
+- Rotina semanal (desde 28/12/2026): roda toda segunda às 15h e deixa agendados todos os dias até a terça da semana seguinte (segunda 28/12 cobre até terça 5/1; segunda 4/1 cobre 6/1 a 12/1). Antes era diária.
+- Escolha só entre o top 15 por alcance (IGRE11) dos últimos 45 dias (antes era top 10).
 - Fora: tema ligado a data (eleição, dia comemorativo, retrospectiva semanal) e convite pro grupo do Fôlego.
 - Não repetir tema que já teve 2 posts ou mais nos últimos 30 dias, nem tema postado nos últimos 7 dias.
 - Variante: ou borda ou figurinha, nunca as duas no mesmo vídeo. Vale o vídeo todo. Gerada por `margem-reels/scripts/variante-teste.cjs`.
@@ -195,7 +197,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Variantes em `margem-reels/out/teste/2026-12-28/`. A figurinha do K9 saiu com 67 MB (acima do limite de 50 MB do bucket) e foi reencodada a crf 27 / maxrate 2,5M (38 MB).
 - Posts Flux, AGENDADOS (23/12 às ~14h), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor: 12h post 1975882 (grupo 940363, mídia 4328431); 13h post 1975885 (grupo 940365, mídia 4328434); 14h post 1975892 (grupo 940369, mídia 4328435). Nenhum rascunho pendente.
 - Resultado (7 dias): a preencher em 4/1
-- Dicas de execução (23/12): o editor do Flux está em `flux.reportei.com/post/<asset_group_id>/edit`, e as opções ficam em "Outras preferências" (`#share_to_feed` e `#trial_reel`); Continuar salva e volta ao calendário sem mexer em legenda nem agendamento. Sempre pelo Chrome. O upload do `supabase-temp.cjs` cai com ECONNRESET nesta máquina: subir com `curl --data-binary` (limite do bucket: 50 MB).
+- Dicas de execução (23/12): o editor do Flux está em `flux.reportei.com/post/<asset_group_id>/edit`, e as opções ficam em "Outras preferências" (`#share_to_feed` e `#trial_reel`); Continuar salva e volta ao calendário sem mexer em legenda nem agendamento. Desde 28/12 sempre pelo navegador do app (Flux logado nele), nunca pelo Chrome. O upload do `supabase-temp.cjs` cai com ECONNRESET nesta máquina: subir com `curl --data-binary` (limite do bucket: 50 MB).
 
 ### 2026-12-24 (execução das 15h, D = 25/12)
 - Nada a agendar: o Flux já tinha os 3 posts de 25/12 às 12h, 13h e 14h (1975848, 1975849, 1975854, status scheduled), do plano gravado em 23/12. Pulei os três horários.
@@ -209,6 +211,34 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Nada a agendar: o Flux já tinha os 3 posts de 27/12 às 12h, 13h e 14h (1975868, 1975869, 1975870, status scheduled), do plano gravado em 23/12. Pulei os três horários. Hoje é sábado, então a regra da sexta não se aplica. Também já estão agendados 28/12 (1975882, 1975885, 1975892).
 - Resultado de 7 dias segue pendente: a consulta do Metricool não traz linhas nos horários dos Trial Reels, conferir no Instagram ou no Flux.
 
+### 2026-12-27 (execução das 15h, rodou às 17h05, D = 28/12)
+- Nada a agendar: o Flux já tinha os 3 posts de 28/12 às 12h, 13h e 14h (1975882, 1975885, 1975892, status scheduled), do plano gravado em 23/12. Pulei os três horários. Hoje é domingo, então a regra da sexta não se aplica.
+- Resultado de 7 dias segue pendente: nas consultas anteriores o Metricool não trouxe linhas nos horários dos Trial Reels, conferir no Instagram ou no Flux.
+
+### Plano de 29/12 a 5/1 (gravado em 28/12, primeira execução da rotina semanal; top 15 por alcance, consulta de 28/12, 45 dias)
+- Top 15 (IGRE11): 10.636 (cocaína + álcool, 15/12), 9.432 (Prensado, 17/12), 7.555 (NBOMe vs LSD, 25/12), 6.860 (CK, 10/12), 4.382 (cocaína + álcool, 14/12), 3.269 (MDMA, 3/12), 3.085 (NBOMe vs LSD, 25/12), 2.598 (ayahuasca, 23/11), 2.279 (cocaína no cérebro, 24/11), 2.276 (K9, 18/11), 2.270 (maconha faz rir, 2/12), 2.167 (Rabisco Prumo cocaína, 18/12), 2.135 (poppers, 17/12), 2.030 (ceia vs rave, 21/12: fora, ligado a data), 2.011 (crack redução de danos, 22/12). Ansiedade (1.995) ficou fora do top 15.
+- 12 temas elegíveis, 2 vezes cada em 8 dias, nunca o mesmo tema duas vezes no mesmo dia, variante alternando borda e figurinha e trocada na segunda vez. Os 4 temas nunca testados (NBOMe vs LSD, poppers, crack, Rabisco Prumo cocaína) abrem a semana.
+- 29/12: 12h NBOMe vs LSD (borda), 13h poppers (figurinha), 14h crack (borda)
+- 30/12: 12h Rabisco Prumo cocaína (figurinha), 13h Prensado (borda), 14h maconha faz rir (figurinha)
+- 31/12: 12h CK (borda), 13h cocaína + álcool (figurinha), 14h MDMA (borda)
+- 1/1: 12h ayahuasca (figurinha), 13h cocaína no cérebro (borda), 14h K9 (figurinha)
+- 2/1: 12h NBOMe vs LSD (figurinha), 13h poppers (borda), 14h crack (figurinha)
+- 3/1: 12h Rabisco Prumo cocaína (borda), 13h Prensado (figurinha), 14h maconha (borda)
+- 4/1: 12h CK (figurinha), 13h cocaína + álcool (borda), 14h MDMA (figurinha)
+- 5/1: 12h ayahuasca (borda), 13h cocaína no cérebro (figurinha), 14h K9 (borda)
+- Arquivos agora em `margem-reels/reels/2026/<mês>/<dia_tema>/video/` (a pasta `out/` foi esvaziada). Cores de borda e perguntas das figurinhas ficam no registro de cada dia, escolhidas na execução e diferentes da última vez daquele tema.
+- Posts Flux, AGENDADOS em 28/12 (conferidos por flux_list_posts: 24 scheduled, nenhum rascunho; feed desligado e Reel de Teste ligado, conferidos reabrindo o editor depois de agendar). Variantes em `margem-reels/out/teste/<data>/`. Formato: horário, tema, arquivo, variante, post.
+  - 29/12: 12h NBOMe vs LSD, `substancia-3d-nbome-vs-lsd-selo-lsd-ou-nbome.mp4`, borda `#067550`/`#cdff66`, 1992441 | 13h poppers, `poppers-ondas-diferentes.mp4`, figurinha "Poppers e loló dão a mesma onda?", 1992431 | 14h crack, `crack-rd-mito-nao-parar-nao-se-cuida.mp4`, borda `#242925`/`#7ce5b0`, 1992432
+  - 30/12: 12h Rabisco Prumo cocaína, `prumo-rabisco-cocaina-festa-acabou-vontade-pode-ficar.mp4`, figurinha "A vontade é defeito seu?", 1992433 | 13h Prensado, `substancia-3d-prensado-vs-flor-nao-e-flor-prensada.mp4`, borda `#055c40`/`#e2ff97`, 1992439 | 14h maconha faz rir, `maconha-faz-rir-de-qualquer-coisa.mp4` (o maconha-a2 não existe mais; escolha pelo título), figurinha "Por que o riso pega em grupo?", 1992440
+  - 31/12: 12h CK, `rabisco-cocaina-cetamina-calvin-klein-sem-checklist-sem-caps.mp4`, borda `#067550`/`#cdff66`, 1992406 | 13h cocaína + álcool, `rabisco-cocaina-alcool-ela-corta-a-bebida.mp4` (o rabisco-02-a não existe mais; escolha menos certa), figurinha "O que é cocaetileno?", 1992407 | 14h MDMA, `mdma-droga-do-amor.mp4`, borda `#1fb87c`/`#ffffff`, 1992497
+  - 1/1: 12h ayahuasca, `ayahuasca-90-a.mp4`, figurinha "Ayahuasca é droga?", 1992498 | 13h cocaína no cérebro, `cocaina-cerebro.mp4`, borda `#055c40`/`#e2ff97`, 1992499 | 14h K9, `k9-final.mp4`, figurinha "K9 é maconha sintética?", 1992500
+  - 2/1: 12h NBOMe vs LSD, `substancia-3d-nbome-vs-lsd-por-que-vendido-como-lsd.mp4`, figurinha "Por que NBOMe vira selo de LSD?", 1992486 | 13h poppers, `poppers-qual-faz-mais-mal.mp4`, borda `#055c40`/`#e2ff97`, 1992473 | 14h crack, `crack-rd-da-pra-se-cuidar-sem-parar.mp4`, figurinha "Dá pra se cuidar sem parar?", 1992474
+  - 3/1: 12h Rabisco Prumo cocaína, `prumo-rabisco-cocaina-vontade-volta-na-mesma-hora.mp4`, borda `#242925`/`#7ce5b0`, 1992487 | 13h Prensado, mesmo arquivo de 30/12, figurinha "Quanto THC tem num prensado?", 1992475 | 14h maconha, mesmo arquivo de 30/12, borda `#055c40`/`#e2ff97`, 1992479
+  - 4/1: 12h CK, mesmo arquivo de 31/12, figurinha "Por que misturam CK na festa?", 1992489 | 13h cocaína + álcool, mesmo arquivo de 31/12, borda `#242925`/`#7ce5b0`, 1992492 | 14h MDMA, mesmo arquivo, figurinha "MDMA foi criado pra festa?", 1992493
+  - 5/1: 12h ayahuasca, borda `#067550`/`#cdff66`, 1992494 | 13h cocaína no cérebro, figurinha "O que ajuda o cérebro a voltar?", 1992495 | 14h K9, borda `#055c40`/`#e2ff97`, 1992496
+  - Legendas no formato atual (Prumo em segundo, psicólogos antes das fontes). As de NBOMe e Rabisco Prumo cocaína passaram de 2.200 caracteres e foram encurtadas (frases do corpo e 1 ou 2 fontes). Rabisco Prumo cocaína usou a versão C em 30/12 e a B em 3/1 (ganchos diferentes).
+  - Resultado (7 dias): a preencher a partir de 5/1
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool
@@ -216,3 +246,19 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 14h: ...
 - Resultado (7 dias): alcance, salvamentos, compartilhamentos por variante
 -->
+
+### 2026-12-29, pedido do Vitor em 28/12 (fora da rotina semanal)
+- Três versões do reel Substância 3D cerveja vs maconha, sem variante de borda ou figurinha (as três já são versões diferentes), legenda de cada versão em `margem-reels/reels/2026/dezembro/substancia_3d/24_12_substancia_3d_cerveja_vs_maconha/postar/`.
+- Posts Flux, AGENDADOS em 28/12, feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções, converti de novo depois):
+  - 18h30: "Por que cerveja pode e maconha não?", post 1992880 (grupo 948560, mídia 4355671)
+  - 19h00: "O que decide o que é legal, cerveja ou maconha?", post 1992881 (grupo 948561, mídia 4355672)
+  - 19h30: "Cerveja é droga?", post 1992882 (grupo 948562, mídia 4355673)
+- Resultado (7 dias): a preencher em 5/1
+
+### 2026-12-28 (extra, a pedido do dono: ep. 3 Prumo com o Rabisco, álcool, as 3 versões)
+- 18h30: versão A (desligar), `prumo-rabisco-alcool-efeito-passa-e-o-depois.mp4`, post Flux 1992887 (grupo 948567, mídia 4355696).
+- 19h: versão B (hora), `prumo-rabisco-alcool-vontade-de-beber-volta-na-mesma-hora.mp4`, post 1992888 (grupo 948568, mídia 4355697).
+- 19h30: versão C (contraste), `prumo-rabisco-alcool-efeito-passa-ansiedade-fica.mp4`, post 1992889 (grupo 948569, mídia 4355699).
+- Arquivos em `margem-reels/reels/2026/dezembro/prumo_rabisco/21_12_prumo_rabisco_alcool/video/`. Sem borda nem figurinha: as três versões já diferem em cor e peça do canto. Legenda no formato da skill `legenda-margem` de 22/12 (1 por versão, 2.061 a 2.123 caracteres), com parágrafo do Prumo e dos psicólogos, SAMU 192 e CAPS AD no corpo. Texto novo, sem passar pelo leitor-sem-contexto.
+- AGENDADOS em 28/12 às ~10h50, feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas e salvas). Nenhum rascunho pendente. Às 18h30 há também um Short do YouTube (post 1985337), outra rede.
+- Resultado (7 dias): a preencher em 04/01

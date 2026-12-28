@@ -30,6 +30,8 @@ Fluxo:
 
 **Teste de 27/12/2026 (roteiro do ep. 6, LSD, três versões num pedido só):** o Neon Alto raciocinou por cerca de 14 minutos e terminou com "Sou apenas um modelo de linguagem. Não posso ajudar com isso.", sem devolver texto. Não reescrever o pedido para driblar a recusa. Mandado só um roteiro (a V1) no mesmo pedido, o Neon Alto aceitou e respondeu em cerca de 5 minutos. **Regra: um roteiro por pedido.** Como V2 e V3 só mudam o gancho, a resposta e a frase final, polir só a V1 e levar o texto polido para as outras. Conferir o que o Gemini mexeu: ele trocou "é esta" por "é essa" na frase que fecha o loop e deixou um "ele" ambíguo ("a ponta dura que ele tem na pata"); os dois foram desfeitos.
 
+**Recusa do Neon Alto, e como pedir (28/12/2026, pedido do Vitor: "pede de um jeito que ele vai conseguir fazer").** O pedido longo, com a lista de regras e "você não cria nada", foi recusado de novo ("Não consigo te ajudar com isso...") depois de uns 10 minutos, mesmo com um roteiro só. O que funcionou: pedido curto e em tom de conversa, dizendo que é um vídeo de educação em saúde, que a fala é de uma personagem, e só três pedidos (ficar natural em voz alta, manter informações, números, nomes e ordem, sem travessão), mais a lista do que mudou. Sem lista de frases fixas no pedido: o Claude confere depois e desfaz. Neste teste o Neon avisou "com muita demanda" e respondeu com outro modelo (Helium): conferir o rodapé da resposta e dizer ao Vitor qual modelo respondeu. O notebook "Margem textos" não aparecia na conta; usado o notebook "Margem".
+
 ## Antes de pedir
 
 1. Ler `docs/expressoes.md` e `C:\Users\vitor\.claude\exemplos-de-texto.md`, e procurar no código como o site já diz aquilo.

@@ -17,7 +17,7 @@ Em cena com grupo de pessoas, o prompt sempre diz que são pessoas brasileiras d
 
 ## 2. Gerar no Flow
 
-Usar o Claude in Chrome (`mcp__claude-in-chrome__*`), onde a conta Google do Vitor está sempre logada. Abrir uma aba nova no projeto.
+Usar sempre o navegador do app (`mcp__Claude_Browser__*`), onde a conta Google do Vitor fica logada. Nunca o Claude in Chrome (decidido em 28/12/2026). Abrir o projeto numa aba do painel. O modo Agente só aparece em tela larga: `resize_window` 1440x900 antes, e voltar pra `preset: "desktop"` no fim.
 
 1. Clicar no campo "O que você quer criar?" (barra de baixo, com o modo **Agente** selecionado).
 2. Digitar, nesta forma:
@@ -30,13 +30,13 @@ Cada geração gasta crédito do plano do Vitor: não gerar variações à toa.
 ## 3. Baixar
 
 1. Clicar na imagem escolhida pra abrir o editor.
-2. Clicar no ícone de download (seta pra baixo, no topo à direita) e escolher **2K** (aprimorada). O Flow aumenta a resolução e o download começa sozinho em alguns segundos.
-3. O arquivo cai em `~/Downloads` com o nome da cena em inglês e `_2K.jpg` no fim (ex.: `People_conversing_in_health_center_bef4fb39_2K.jpg`, 2752x1536). Achar com `ls -t ~/Downloads | head`.
+2. Clicar no ícone de download (seta pra baixo, no topo à direita) e escolher **2K** (aprimorada). O Flow aumenta a resolução e, em alguns segundos, o navegador do app abre uma janela de salvar que só o Vitor confirma: pedir pra salvar em Downloads. Na tarefa diária, sem o Vitor por perto, o guia sai com `imagem: false`.
+3. O arquivo fica em `~/Downloads` com o nome da cena em inglês e `_2K.jpg` no fim. Achar com `ls -t ~/Downloads | head`. O nome pode ser o de outra imagem: abrir com Read e olhar antes de converter.
 4. Fechar a aba criada.
 
 ## 4. Converter pra imagem do topo
 
-O banner é 2:1, 2000x1000, webp. Do 16:9 de 2752x1536, recortar a altura pra 1376 tirando mais do teto que do chão (ponto de partida: `top: 100`), e conferir se nada importante foi cortado:
+O banner é 2:1, 2000x1000, webp. Do 16:9 baixado, recortar a altura pra metade da largura, tirando mais do teto que do chão. O 2K já veio em 2752x1536 e em 2720x1530: calcular o recorte pela largura real (o comando abaixo é o do caso 2752x1536, com `top: 100`), e conferir se nada importante foi cortado:
 
 ```bash
 node -e "require('sharp')(process.argv[1]).extract({left:0,top:100,width:2752,height:1376}).resize(2000,1000).webp({quality:80}).toFile('public/blog/<slug>.webp').then(console.log)" "$USERPROFILE/Downloads/<arquivo>_2K.jpg"
