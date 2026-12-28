@@ -58,7 +58,7 @@ export const TEXTOS_AVISOS_COMBINADO = {
   aosPoucos:
     "Com calmantes e remédios para dor ou outros opioides, diminua aos poucos e, se der, com um [médico](#profissionais:psiquiatra) acompanhando. Parar de uma vez pode ser perigoso.",
   tolerancia:
-    "Depois de dias sem usar, o corpo perde a tolerância. Se voltar a usar, a quantidade de antes pode ser demais: use bem menos, nunca sem ninguém por perto, sem misturar, e ligue 192 se houver sonolência forte ou respiração lenta.",
+    "Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, use uma quantidade bem menor, fique com alguém por perto e não misture. Ligue 192 se vier sonolência forte ou respiração lenta.",
   estimulante: "Nas primeiras semanas sem usar, o humor pode cair muito. Se vier pensamento de se machucar, ligue 188 ou procure um CAPS AD.",
   remedioPsiquiatrico: "Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) antes de parar ou diminuir muito: a dose pode precisar de ajuste.",
   apostas: "Se quiser ajuda para cumprir, dá para bloquear o seu CPF em todos os sites de aposta de uma vez, em gov.br/autoexclusaoapostas.",
@@ -117,7 +117,7 @@ export const TEXTOS_COMBINADO_PRUMO = {
   apoios: {
     sem_usar: "Toque nos dias. Um só já vale.",
     limite: "É o quanto você aceita usar, no máximo, em cada dia que marcar.",
-    medico: "Diminuir aos poucos, com um [médico](#profissionais:psiquiatra), é o jeito seguro. Na UBS é de graça, e os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online.",
+    medico: "Diminuir aos poucos, com um [médico](#profissionais:psiquiatra), é o jeito seguro. Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online, e na UBS é de graça.",
   } as Record<TipoCombinado, string>,
   limiteRotulo: "Qual é o seu máximo por dia?",
   verPsiquiatra: "Ver psiquiatras parceiros",

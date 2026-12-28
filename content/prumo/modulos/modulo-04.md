@@ -64,43 +64,47 @@ AÇÕES:
 
 A meta é o que você quer no programa todo. O combinado é o passo desta semana. Durante os dias, repare no que muda no sono, no humor, no dinheiro e na vontade.
 
-## Três jeitos de combinar
+:::se familia=!calmante,remedio_indefinido,opioide
+## Dois tipos de combinado
 
-- **Ficar dias sem usar:** em quais dias desta semana. Dá para renovar semana a semana, por um mês ou mais, se fizer sentido.
-- **Usar menos por dia:** quanto, quando e onde. Alguns programas sugerem começar cortando de um quinto a um terço do que você usa hoje.
-- **Bloquear o acesso:** para apostas, além do combinado, existe o bloqueio do governo, logo abaixo.
+- **Ficar dias sem usar:** você escolhe os dias. Exemplo: segunda, terça e quarta.
+- **Usar menos por dia:** nos dias em que usar, você para quando chegar no seu máximo. Exemplo: até 2 latas por dia, ou até R$ 50 por dia em apostas.
 
-Dá para refazer o combinado toda semana, para mais ou para menos. Pedir menos não é voltar atrás.
+Escolha um dos dois. Na semana que vem, você escolhe de novo.
+:::
 
-## Para o combinado ter chão
+## O que ajuda a cumprir
 
-- Conte para uma pessoa de confiança o que você combinou.
-- Arrume o ambiente antes: o que tirar de casa, que contato silenciar, onde deixar o cartão.
-- Olhe a semana e marque os dias mais difíceis. Para eles, deixe o plano para a vontade a um toque.
-- Combine algo bom para os dias que derem certo: uma comida, um passeio, um tempo seu.
+Escolha uma destas coisas para começar:
+
+- Conte o combinado para uma pessoa de confiança.
+- Silencie o grupo que chama para usar.
+- Saia de casa com pouco dinheiro.
+- Veja antes quais dias vão ser mais difíceis e já decida o que fazer neles.
+- Marque uma coisa boa para um dia que der certo, como um passeio ou uma comida de que você gosta.
 
 :::se meta=entender
 Mesmo sem decidir nada, uma semana de combinado mostra em que horas a vontade vem e o que muda no seu dia.
 :::
 
-:::se meta=menos_risco
-O seu combinado pode ser de cuidado: não misturar, não usar sem alguém por perto, ter um limite em dias de risco.
+:::se meta=menos_risco familia=!calmante,remedio_indefinido,opioide
+Você pode combinar um máximo menor nos dias em que costuma usar. Não misture substâncias e tenha alguém por perto quando usar.
 :::
 
 :::se meta=diminuir
 Usar menos por dia costuma combinar com a sua meta. Comece por um dia da semana em que o uso cresce.
 :::
 
-:::se meta=parar
-Os dias sem usar costumam combinar com a sua meta. Comece com um tempo que você consegue cumprir, e aumente depois.
+:::se meta=parar alerta=!abstinencia familia=!calmante,remedio_indefinido,opioide
+Ficar dias sem usar combina com a sua meta. Comece com poucos dias que você acha que consegue cumprir e aumente depois.
 :::
 
 :::se alerta=abstinencia
-## Antes de escolher dias sem usar
+## Fale com um médico antes de ficar dias sem usar
 
-Você contou que usa todos os dias ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, ficar dias sem de uma vez pode trazer convulsão e confusão, às vezes só no segundo ou terceiro dia.
+Você contou que usa todos os dias, ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, parar de uma vez pode causar convulsão e confusão, às vezes só no segundo ou terceiro dia.
 
-Para você, o caminho mais seguro é diminuir aos poucos, com um [médico](#profissionais:psiquiatra) junto. Um [psiquiatra parceiro](#profissionais:psiquiatra), a UBS ou o CAPS AD podem ajudar a montar.
+O mais seguro para você é diminuir aos poucos, com um [médico](#profissionais:psiquiatra). Um [psiquiatra parceiro](#profissionais:psiquiatra), a UBS ou o CAPS AD podem ajudar a montar esse plano.
 
 @profissionais psiquiatra
 :::
@@ -108,27 +112,27 @@ Para você, o caminho mais seguro é diminuir aos poucos, com um [médico](#prof
 :::se familia=alcool alerta=!abstinencia
 ## Se você bebe
 
-Se você não bebe todo dia e o corpo não reage quando fica sem, testar um tempo sem beber é seguro. Se no meio do caminho aparecer tremor, suor forte ou confusão, procure atendimento: o mais grave pode vir no segundo ou terceiro dia.
+Se você não bebe todo dia e o seu corpo não reage quando fica sem, dá para tentar uns dias sem beber. Se aparecer tremor, suor forte ou confusão, procure atendimento. O mais grave pode vir no segundo ou terceiro dia.
 :::
 
 :::se familia=calmante
 ## Se você usa calmante ou remédio para dormir
 
-Aqui o combinado não é de dias sem usar. É seguir uma redução aos poucos, montada com o médico que receita ou numa UBS.
+O seu combinado é diminuir aos poucos, com um [psiquiatra parceiro](#profissionais:psiquiatra), com o médico que receita ou na UBS. Não pare o remédio por conta própria.
 
-Se ainda não tem esse plano, o seu combinado desta semana pode ser marcar a consulta. E não misture com álcool ou outros remédios que dão sono. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
+Se você ainda não tem médico, o combinado desta semana é marcar a consulta. Até lá, não misture com álcool nem com outros remédios que dão sono. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
 :::
 
 :::se familia=remedio_indefinido
 ## Se você não sabe qual é o remédio
 
-O combinado desta semana é levar a caixa ou a receita a uma UBS. Até lá, não pare de uma vez e não misture com álcool ou outros remédios que dão sono.
+O combinado desta semana é mostrar a caixa ou a receita a um [psiquiatra parceiro](#profissionais:psiquiatra), na consulta online, ou a um médico da UBS. Até lá, não pare de uma vez e não misture com álcool ou outros remédios que dão sono.
 :::
 
 :::se familia=opioide
 ## Se você usa opioides
 
-Ficar dias sem por conta própria não é o caminho recomendado: o risco maior vem na volta, quando a quantidade de antes pode parar a respiração. O seu combinado desta semana pode ser conversar com um médico do CAPS AD ou da UBS sobre tratamento com remédio.
+Não fique dias sem usar por conta própria. Quando a pessoa volta a usar, a quantidade de antes pode parar a respiração. O combinado desta semana é conversar com um [psiquiatra parceiro](#profissionais:psiquiatra), ou com um médico do CAPS AD ou da UBS, sobre o tratamento com remédio para quem usa opioides.
 
 Até lá, não misture com álcool, calmantes ou outros remédios que dão sono.
 :::
@@ -138,7 +142,9 @@ Até lá, não misture com álcool, calmantes ou outros remédios que dão sono.
 
 Dá para tentar ficar uns dias sem usar. Nas primeiras semanas, o sono e a fome mudam, e o humor pode cair muito.
 
-Se vier uma tristeza pesada ou pensamento de se machucar, ligue 188 ou procure o CAPS AD. Dor no peito é caso de 192.
+Se vier uma tristeza muito forte ou o pensamento de se machucar, ligue 188. Depois, converse com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou vá ao CAPS AD.
+
+Dor no peito: ligue 192.
 :::
 
 :::se familia=empatogeno
@@ -150,7 +156,7 @@ Se você costuma usar em festa, o combinado pode ser ir à próxima sem usar. Se
 :::se familia=psicodelico
 ## Se você usa psicodélicos
 
-Não há abstinência física, então o combinado pode ser de intervalo e de contexto: quando, com quem, em que momento da vida. A tolerância vem rápido, e repetir em pouco tempo não traz o mesmo efeito.
+O corpo não costuma passar mal quando fica sem psicodélico, então dá para combinar dias sem usar. Se você usa para fugir de alguma coisa, escolha os dias em que essa vontade de fugir aparece mais.
 :::
 
 :::se familia=dissociativo
@@ -170,7 +176,7 @@ Dá para tentar ficar uns dias sem usar. A vontade pode voltar forte, e isso é 
 :::se familia=nps alerta=!abstinencia
 ## Se você usa K2, K9, spice ou drogas novas
 
-Se o corpo não reage quando você fica sem, dá para testar um tempo sem usar. Se aparecer coração disparado, ideias estranhas ou tremor, procure o CAPS AD ou ligue 192.
+Se o seu corpo não reage quando você fica sem, dá para tentar uns dias sem usar. Se o coração disparar, ou se vierem ideias estranhas ou tremor, ligue 192. Depois, procure um [psiquiatra parceiro](#profissionais:psiquiatra) ou o CAPS AD.
 :::
 
 :::se familia=maconha
@@ -184,7 +190,9 @@ Se você fuma e toma remédio psiquiátrico, avise o médico antes: a dose pode 
 :::se familia=nicotina
 ## Se você fuma ou usa cigarro eletrônico
 
-Na UBS, o grupo do SUS ajuda você a parar, com remédio de graça quando for o caso. A primeira semana costuma ser a mais difícil, e a irritação vai diminuindo ao longo do mês.
+Um [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar você a parar. Na UBS também há grupo para parar de fumar, e o remédio, se o médico receitar, sai de graça.
+
+A primeira semana costuma ser a mais difícil, e a irritação vai diminuindo ao longo do mês.
 
 Se você toma remédio psiquiátrico, avise o médico antes: a dose pode precisar de ajuste.
 :::
@@ -206,7 +214,9 @@ O bloqueio não vale para loteria e jogo do bicho. Se for o seu caso, dá para d
 :::se familia=outra
 ## Se a substância não está na lista
 
-Como a gente não sabe o que é, o combinado mais seguro começa por uma conversa no CAPS AD ou na UBS, antes de ficar dias sem. Até lá, não misture com álcool ou remédios que dão sono.
+Como não dá para saber o que tem nela, parar de uma vez pode ser perigoso. Antes de ficar dias sem usar, converse com um [psiquiatra parceiro](#profissionais:psiquiatra), ou vá ao CAPS AD ou à UBS.
+
+Até lá, não misture com álcool nem com remédios que dão sono.
 :::
 
 ## Se você não cumprir o combinado
@@ -215,18 +225,24 @@ Acontece, e não apaga os dias que deram certo. O perigo é pensar "já estrague
 
 Pare, vá para outro lugar e fale com alguém. No dia seguinte, veja o que aconteceu antes. Depois, mantenha o combinado ou deixe mais leve.
 
+Se você não está conseguindo cumprir o combinado, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar.
+
 @botao [Contar que usei](/prumo/programa/escorregar)
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
-## Quando o combinado terminar
+## Risco de overdose ao voltar a usar
 
-Depois de dias sem usar, o corpo perde a tolerância rápido, e a quantidade de antes pode ser demais. Se voltar a usar, use bem menos, nunca sem alguém por perto e sem misturar com álcool ou remédios que dão sono.
+Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, use uma quantidade bem menor, fique com alguém por perto e não misture com álcool ou remédios que dão sono.
 
-Sonolência forte, respiração lenta ou lábios roxos: ligue 192.
+Ligue 192 se vier sonolência forte, respiração lenta ou lábios roxos.
 :::
 
 :::se familia=apostas
-Se uma perda grande trouxer o pensamento de que não tem saída, ligue 188, de graça e a qualquer hora.
+## Se você perder muito dinheiro
+
+Não tente recuperar o dinheiro apostando. Se pensar que não tem saída, ligue 188 (CVV) para conversar: é de graça e atende a qualquer hora.
+
+Depois, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar você com as apostas.
 :::
 
 ## Um dia de cada vez
@@ -236,9 +252,17 @@ Muitas tradições falam em viver um dia de cada vez. Aqui é igual: cuide do di
 ## Exercício da semana
 
 :::exercicio id=combinado acao=combinado
-**O seu combinado**
+**O seu combinado desta semana**
 
-Escolha o tipo e os dias desta semana. Nos dias combinados, marque em Meu combinado quando cumprir: dia sem marca fica em branco, nunca como erro.
+:::se familia=!calmante,remedio_indefinido,opioide
+Escolha entre ficar dias sem usar e usar menos por dia, marque os dias da semana e salve. Exemplo: até 2 latas, na sexta e no sábado.
+:::
+
+:::se familia=calmante,remedio_indefinido,opioide
+O seu combinado é diminuir com um médico. Veja onde marcar a consulta e salve.
+:::
+
+Ele fica em Ferramentas, em Meu combinado. Dá para mudar quando precisar.
 :::
 
 :::exercicio id=ambiente acao=ficha_ambiente
@@ -255,6 +279,6 @@ Faça o bloqueio no site do governo, em gov.br/autoexclusaoapostas. Quando termi
 
 ## Onde pedir ajuda
 
-De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online, com valor social.
+Os [psicólogos](#profissionais:psicologo) e [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online, com valor social. De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também há grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
 
 Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).
