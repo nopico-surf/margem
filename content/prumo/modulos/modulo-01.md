@@ -105,7 +105,11 @@ Usar com menos risco é, por exemplo, não misturar, ter alguém por perto e sai
 :::
 
 :::se meta=diminuir
-Diminuir também conta. Em estudos com pessoas em tratamento para álcool, a maioria de quem reduziu manteve a redução por 3 anos, com melhora na saúde mental.
+Diminuir também conta.
+:::
+
+:::se meta=diminuir familia=alcool
+Estudos com pessoas em tratamento para álcool mostram que a maioria das que reduziram manteve a redução por 3 anos, com melhora na saúde mental.
 :::
 
 :::se meta=parar
@@ -113,9 +117,11 @@ Dar um tempo costuma dar mais certo com duas coisas prontas: um plano para a hor
 :::
 
 :::se meta=parar,diminuir alerta=abstinencia
-**Antes de parar ou diminuir muito.** Você contou que usa todos os dias ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, cortar de uma vez pode trazer convulsão e confusão, às vezes só no segundo ou terceiro dia, ou depois de uma semana com alguns calmantes.
+## Fale com um médico antes de parar ou diminuir muito
 
-O caminho mais seguro é diminuir com um [médico](#profissionais:psiquiatra), numa UBS, num CAPS AD ou com um [psiquiatra parceiro](#profissionais:psiquiatra).
+Você contou que usa todo dia ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, cortar de uma vez pode dar convulsão e confusão. A convulsão e a confusão podem aparecer só no 2º ou 3º dia, ou depois de uma semana com alguns calmantes.
+
+O mais seguro é diminuir com um [médico](#profissionais:psiquiatra). Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem pela internet. Se precisar de atendimento de graça, procure a UBS (posto de saúde) ou o CAPS AD (para álcool e outras drogas).
 
 @profissionais psiquiatra
 :::
@@ -134,11 +140,11 @@ Se acontecer, faça assim:
 4. No dia seguinte, veja o que aconteceu antes: onde você estava, com quem e como se sentia.
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
-Se você ficou dias sem usar, o corpo perde a tolerância rápido, e a quantidade de antes pode ser demais. Use bem menos, nunca sem alguém por perto e sem misturar com álcool ou remédios que dão sono. Sonolência forte ou respiração lenta: ligue 192.
+Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, vá com bem menos, fique com alguém por perto e não misture com álcool ou remédios que dão sono. Ligue 192 se vier sonolência forte ou respiração lenta.
 :::
 
 :::se familia=apostas
-Se a escorregada for uma perda grande, não tente recuperar apostando. Se vier o pensamento de que não tem saída, ligue 188, de graça e a qualquer hora.
+Se você perdeu muito dinheiro, não tente recuperar apostando. Ligue 188, de graça e a qualquer hora, se vier o pensamento de que não tem saída.
 :::
 
 @botao [Contar que usei](/prumo/programa/escorregar?versao=curta)
@@ -146,7 +152,7 @@ Se a escorregada for uma perda grande, não tente recuperar apostando. Se vier o
 :::se familia=alcool
 ## Se você bebe
 
-Em quem bebe todo dia, parar de uma vez pode trazer convulsão ou confusão até 2 ou 3 dias depois. Passar bem no primeiro dia não quer dizer que o perigo passou.
+Se você bebe todo dia, parar de uma vez pode causar convulsão ou confusão até 2 ou 3 dias depois. Mesmo passando bem no primeiro dia, o perigo continua.
 
 Existem remédios que ajudam a beber menos ou a parar. Quem receita é um médico: pergunte na UBS ou no CAPS AD.
 :::
@@ -154,15 +160,15 @@ Existem remédios que ajudam a beber menos ou a parar. Quem receita é um médic
 :::se familia=calmante
 ## Se você usa calmante ou remédio para dormir
 
-Muita gente começou com receita, para dormir ou para a ansiedade, e isso não é culpa de ninguém. Com o tempo o corpo se acostuma, e parar de uma vez pode trazer convulsão e confusão, às vezes só depois de vários dias.
+Muita gente começou a tomar o remédio com receita, para dormir ou para a ansiedade. Com o tempo, o corpo se acostuma. Parar de uma vez pode causar convulsão e confusão, às vezes só depois de vários dias.
 
-Por isso, qualquer que seja a sua meta, ela passa por diminuir aos poucos com um médico. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
+Seja qual for a sua meta, parar ou diminuir precisa ser aos poucos e com um médico. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
 :::
 
 :::se familia=remedio_indefinido
 ## Se você não sabe qual é o remédio
 
-Sem saber o que é, o mais seguro é agir como se ele pudesse dar uma abstinência perigosa e pesar na respiração. Não pare de uma vez e não misture com álcool.
+Não sabe qual é o remédio? Parar de uma vez pode causar uma abstinência perigosa, e misturar com álcool pode afetar a respiração. Não pare de uma vez e não misture.
 
 Leve a caixa ou a receita a uma UBS e pergunte o que é e como diminuir com segurança.
 :::
@@ -170,7 +176,7 @@ Leve a caixa ou a receita a uma UBS e pergunte o que é e como diminuir com segu
 :::se familia=opioide
 ## Se você usa opioides
 
-Com codeína, tramadol, morfina ou outros opioides, a falta costuma ser muito sofrida, mas raramente ameaça a vida. O risco maior vem depois de dias sem usar: a tolerância cai, e a quantidade de antes pode parar a respiração.
+Com codeína, tramadol, morfina ou outros opioides, ficar sem usar costuma ser muito sofrido, mas raramente ameaça a vida. O maior risco é voltar a usar após dias sem: o corpo desacostuma e a quantidade de antes pode parar a respiração.
 
 Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um médico do CAPS AD ou da UBS.
 :::
@@ -178,7 +184,7 @@ Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um méd
 :::se familia=estimulante
 ## Se você usa cocaína, crack ou outros estimulantes
 
-Misturar com álcool pesa mais no coração, e dor no peito é motivo para ligar 192.
+Ligue 192 se sentir dor no peito. Misturar com álcool pesa mais no coração.
 
 Nos estudos, programas só pelo celular ajudaram pouco quem usa estimulantes, e funcionaram melhor junto com atendimento. Por isso, vale procurar um CAPS AD ou um grupo já nesta semana.
 :::
@@ -186,9 +192,11 @@ Nos estudos, programas só pelo celular ajudaram pouco quem usa estimulantes, e 
 :::se familia=empatogeno
 ## Se você usa MDMA, ecstasy ou bala
 
-O maior risco na hora é o calor do corpo subir demais. Os comprimidos podem vir misturados com outras substâncias.
+O maior risco na hora é o corpo esquentar demais.
 
-Beber muita água de uma vez também faz mal: o cuidado é água aos poucos, com pausas para descansar.
+Os comprimidos podem vir misturados com outras substâncias.
+
+Beba água aos poucos e faça pausas para descansar. Muita água de uma vez também faz mal.
 :::
 
 :::se familia=psicodelico
@@ -212,13 +220,15 @@ Se você usa óxido nitroso, o gás do balão, formigamento ou fraqueza nas pern
 
 O risco mais grave é na hora: o coração pode sair do ritmo. Com o tempo, o uso pode machucar os nervos, o cérebro, o fígado e os rins.
 
-Nunca use com saco ou pano cobrindo o rosto, nem sem alguém por perto.
+Se usar, não cubra o rosto com saco ou pano e tenha alguém por perto.
 :::
 
 :::se familia=nitrito
 ## Se você usa poppers
 
-O efeito dura poucos minutos, mas derruba a pressão de uma vez. Com remédio para ereção, como Viagra ou Cialis, essa queda pode ser grave. Nunca engula o líquido, e lábios azulados ou falta de ar são motivo para ligar 192.
+O efeito dura poucos minutos, mas derruba a pressão de uma vez. Com remédio para ereção, como Viagra ou Cialis, essa queda pode ser grave.
+
+Nunca engula o líquido. Ligue 192 se tiver lábios azulados ou falta de ar.
 :::
 
 :::se familia=nps
@@ -226,7 +236,7 @@ O efeito dura poucos minutos, mas derruba a pressão de uma vez. Com remédio pa
 
 Muitas vezes não dá para saber o que tem ali. Em São Paulo, já acharam opioides muito fortes em ervas vendidas como K.
 
-Por isso: comece com bem pouco, nunca sem alguém por perto, e sonolência forte ou respiração lenta é caso de 192.
+Se usar, vá com bem pouco e fique com alguém por perto. Ligue 192 se vier sonolência forte ou respiração lenta.
 :::
 
 :::se familia=maconha
@@ -242,7 +252,7 @@ Nos primeiros dias sem, é comum dormir mal e sentir irritação. Costuma melhor
 
 O SUS tem tratamento de graça na UBS: grupo e, quando for o caso, adesivo, goma, pastilha ou remédio. Cigarro eletrônico não é um jeito de parar, e a venda é proibida no Brasil.
 
-Se você toma remédio psiquiátrico, fale com o médico antes de parar: a dose pode precisar de ajuste.
+Toma remédio psiquiátrico? Procure o médico antes de parar de fumar: a dose pode precisar de ajuste.
 :::
 
 :::se familia=apostas
@@ -256,7 +266,7 @@ O SUS atende pela internet, de graça e em sigilo, quem tem problema com apostas
 :::se familia=outra
 ## Se a substância não está na lista
 
-Sem saber bem o que é, a gente prefere errar pelo cuidado. Não pare de uma vez sem falar com um médico, não misture com álcool ou remédios que dão sono e não use sem alguém por perto.
+Se você não sabe o que é a substância que usa, não pare de uma vez sem falar com um médico. Não misture com álcool ou remédios que dão sono. Se usar, tenha sempre alguém por perto.
 
 No CAPS AD, você pode contar o que usa e receber orientação.
 :::

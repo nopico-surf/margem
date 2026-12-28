@@ -110,7 +110,7 @@ export function moduloDaSemana(concluidos: Concluidos, inicio: string | null, te
 // módulo (prumo_progresso); os passos ficam em prumo_passos, na conta da pessoa.
 export const PASSOS_DA_SEMANA = [
   { numero: 1, nome: "Ler o texto", minutos: 8 },
-  { numero: 2, nome: "Fazer o exercício", minutos: 5 },
+  { numero: 2, nome: "Fazer exercícios", minutos: 5 },
   { numero: 3, nome: "Anotar meu dia", minutos: 2 },
   { numero: 4, nome: "Contar minha semana", minutos: 2 },
 ] as const;
@@ -319,7 +319,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão 1, nível 1.
   autolesaoTitulo: "Se estiver difícil agora",
   autolesaoTexto:
-    "Você contou que pensou em se machucar ou em não querer mais viver. Você não precisa atravessar isso sem ninguém: ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo agora.",
+    "Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. Ligue 188 para conversar de graça, a qualquer hora. Se estiver em perigo agora, ligue 192.",
   ligar188: "Ligar 188",
   verPsicologo: "Ver psicólogos parceiros",
   // Cartão 2 (o texto vem do AVISO_ABSTINENCIA_ALCOOL_REMEDIOS do resultado).
@@ -363,27 +363,27 @@ export const TEXTOS_PAINEL_PRUMO = {
   tudoFeito: (data: string | null) => (data ? `Você fez os 4 passos desta semana. A próxima abre em ${data}.` : "Você fez os 4 passos desta semana."),
   reverSemana: (numero: number) => `Rever semana ${numero}`,
   esteSemana: "Esta semana",
-  passosTitulo: "Os 4 passos desta semana",
-  programaTitulo: "Programa",
+  passosTitulo: "O que fazer esta semana",
+  programaTitulo: "Suas 8 semanas",
   programaIntro: "A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. As que já abriram, dá para rever.",
   hojeTitulo: "Hoje",
   apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",
-  naoIniciado: "Não iniciado",
+  naoIniciado: "Ainda não começou",
   disponivel: "Aberta",
   emBreve: "Ainda não abriu",
   liberaEm: (data: string) => `Abre em ${data}`,
   liberaDepois: (numero: number) => `Abre quando você terminar a semana ${numero}`,
   passoBloqueado: "Abre depois do passo anterior",
-  passosDaSemana: "Passos da semana",
+  passosDaSemana: "O que fazer na semana",
   passoFeito: "Feito. Dá para rever.",
-  proximaSemana: "Próxima semana",
+  proximaSemana: "Ver próxima semana",
   proximaLibera: (numero: number, data: string) => `A semana ${numero} abre em ${data}.`,
   proximaLiberaDepois: (numero: number, depoisDe: number) => `A semana ${numero} abre quando você terminar a semana ${depoisDe}.`,
   passoAnterior: "Passo anterior",
   concluirEIr: "Concluir e seguir",
   concluirSemana: "Concluir a semana",
-  voltarAoPrograma: "Voltar ao programa",
+  voltarAoPrograma: "Voltar às 8 semanas",
   voltarASemana: (_numero: number) => "Voltar à semana",
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Rodapé.

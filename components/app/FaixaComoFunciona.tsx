@@ -18,8 +18,8 @@ import { track } from "@/lib/mixpanel";
 const PASSOS = [
   { numero: 0, icone: "/icons/help_outline.svg", titulo: "Como funciona", texto: "Um guia simples para se conectar" },
   { numero: 1, titulo: "Conte ou escolha um tópico", texto: "Digite no campo acima ou escolha uma das opções abaixo" },
-  { numero: 2, titulo: "Você recebe", texto: "Informações claras pensadas para o seu momento" },
-  { numero: 3, titulo: "A gente conecta", texto: "Rede pública, profissionais e outras redes de apoio" },
+  { numero: 2, titulo: "Você recebe", texto: "Acolhimento e orientação para agora e depois" },
+  { numero: 3, titulo: "Contatos úteis", texto: "Serviços públicos, grupos, psicólogos e psiquiatras" },
 ];
 
 // Pixels por segundo.
@@ -96,7 +96,7 @@ function Fileira({ copia }: { copia: boolean }) {
         href="/profissionais"
         icone={<GlifoWork size={16} color={COR_DO_ICONE} />}
         titulo="Psicólogos e psiquiatras"
-        texto="Acesse para encontrar o seu apoio"
+        texto="Veja quem atende online por aqui"
         atalho="psicologos_parceiros"
         copia={copia}
       />

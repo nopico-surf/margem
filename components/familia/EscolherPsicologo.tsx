@@ -19,10 +19,15 @@ export const TEXTOS_SESSAO = {
   depois: (primeiroNome: string) =>
     `Falta combinar o dia e o horário. Chame ${primeiroNome} no WhatsApp: a mensagem já vai com seus dias e horários.`,
   continuar: "Continuar para o WhatsApp",
+  apoio: "Se tiver qualquer dúvida ou precisar de apoio, estamos no WhatsApp.",
+  apoioLink: "Falar com a Margem",
   trocar: "Trocar de psicólogo",
   tituloDaRota: "Escolha quem vai atender você",
   tituloEscolhido: "Quem vai atender você",
 };
+
+// O WhatsApp da Margem, para dúvida ou apoio. A sessão se combina direto com o psicólogo.
+const HREF_APOIO_DA_MARGEM = "https://wa.me/5511966289223";
 
 type Escolhido = { id: string; nome: string; telefone?: string | null };
 
@@ -133,6 +138,12 @@ export function EscolherPsicologo({
                 contatoPago={{ telefone: `55${telefone}`, mensagem: mensagemDoContato(escolhido.nome, disponibilidade) }}
               />
             )}
+            <p className="text-small-regular">
+              {TEXTOS_SESSAO.apoio}{" "}
+              <a href={HREF_APOIO_DA_MARGEM} target="_blank" rel="noopener noreferrer">
+                {TEXTOS_SESSAO.apoioLink}
+              </a>
+            </p>
           </>
         ) : (
           <DiasEHorarios

@@ -120,10 +120,9 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
             <div className="app-footer-card-texto">
               <div className="app-footer-card-cabecalho">
                 <h2 id="app-footer-instagram-titulo">
-                  <span className="app-footer-so-estreito">Conteúdo e presença no seu dia a dia</span>
-                  <span className="app-footer-so-largo">Conteúdo para o seu dia a dia</span>
+                  A Margem no seu dia a dia
                 </h2>
-                <p>Informação, escuta e caminhos de cuidado sem julgamento para a sua rotina</p>
+                <p>Posts sobre álcool, outras drogas e saúde mental, sem julgamento</p>
               </div>
               <Button tamanho="small" href={LINK_INSTAGRAM} alvoExterno onClick={aoClicarNoInstagram}>
                 <IconeInstagramBotao />
@@ -138,8 +137,8 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
           <section className="app-footer-card" aria-labelledby="app-footer-card-titulo">
             <div className="app-footer-card-texto">
               <div className="app-footer-card-cabecalho">
-                <h2 id="app-footer-card-titulo">Um espaço pra bater papo de perto</h2>
-                <p>Troca de ideias, conversas de perto e acolhimento na comunidade</p>
+                <h2 id="app-footer-card-titulo">Um espaço pra bater papo</h2>
+                <p>No grupo, a gente conversa, tira dúvidas e troca experiências</p>
               </div>
               <Button tamanho="small" href={LINK_GRUPO_FACEBOOK} alvoExterno onClick={aoClicarNoGrupo}>
                 <IconeFacebookBotao />

@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (indice === -1) return {};
   const card = CARDS_HOME[indice];
   const titulo = card.tituloSeo ?? card.titulo;
+  const descricao = card.descricaoSeo ?? card.descricao;
   return {
     title: titulo,
-    description: card.descricao,
+    description: descricao,
     alternates: { canonical: `/conversa/${card.slug}` },
-    openGraph: { type: "website", title: titulo, description: card.descricao, images: [OG_IMAGE_PADRAO], siteName: OG_SITE_NAME },
+    openGraph: { type: "website", title: titulo, description: descricao, images: [OG_IMAGE_PADRAO], siteName: OG_SITE_NAME },
   };
 }
 
