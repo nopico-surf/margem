@@ -60,8 +60,8 @@ export function mensagemDoAgendamento(dados: {
 }) {
   const atendimento = nomeDoAtendimento(dados.especialidade);
   const abertura = dados.familiar
-    ? `Olá! Achei ${dados.profissional} na Margem. Estou fazendo o programa para familiares e queria agendar uma ${atendimento} para mim.`
-    : `Oi! Encontrei ${dados.profissional} na Margem e gostaria de agendar uma ${atendimento}.`;
+    ? `Oi, ${dados.profissional.split(" ")[0]}! Escolhi você na Margem. Estou no programa para familiares e queria agendar uma ${atendimento} para mim.`
+    : `Oi, ${dados.profissional.split(" ")[0]}! Escolhi você na Margem e queria agendar minha ${atendimento}.`;
   const valor = (dados.contato.valorCentavos / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
   const data = dados.contato.pagoEm
     ? `, em ${new Date(dados.contato.pagoEm).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" })}`

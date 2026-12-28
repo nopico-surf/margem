@@ -46,6 +46,16 @@ Os títulos de aba de `/pagar` ("Pagar consulta") e `/agendar` ("Agendar sessão
 
 As duas aparecem. Mensagem escrita na voz da pessoa usa "pra" ("funcionam melhor pra mim"). Texto da tela segue o que a própria tela já usa.
 
+## Mensagem pronta fala com quem recebe
+
+Mensagem que a pessoa envia trata quem recebe por "você" e pelo primeiro nome. Nunca pelo nome completo em terceira pessoa, como quem conta a um terceiro.
+
+| Use | Não use |
+|---|---|
+| Oi, Cecília! Escolhi você na Margem | Encontrei Cecília Magalhães na Margem |
+
+Pedido em 28/12/2026. A mensagem do `/agendar` vai direto para o profissional.
+
 ## Semanas do programa (Prumo)
 
 | Use | Não use |
