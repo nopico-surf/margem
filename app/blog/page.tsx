@@ -3,7 +3,7 @@ import { GuiaCabecalho } from "./[slug]/GuiaCabecalho";
 import { CardPublico } from "@/components/bem-vindo/CardPublico";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { Footer } from "@/components/layout/Footer";
-import { GUIAS, caminhoDaImagemDoCard, formatarDataDoGuia } from "@/lib/guias";
+import { GUIAS, guiasNaOrdemDaLista, caminhoDaImagemDoCard, formatarDataDoGuia } from "@/lib/guias";
 import { montarIndiceBlog } from "@/lib/busca-blog";
 import { BuscaBlog } from "./BuscaBlog";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 // Lista dos textos do blog, sem Figma: composta com CardHeader e CardPublico. Tudo no servidor, com os
 // links no HTML, pra o Google chegar em cada texto por aqui. O título e o resumo do card são o H1 e a
-// meta description de cada texto (lib/guias.ts). A busca (BuscaBlog) recebe os cards prontos e um índice
+// meta description de cada texto (lib/guias.ts). A ordem é a de guiasNaOrdemDaLista. A busca (BuscaBlog) recebe os cards prontos e um índice
 // enxuto de cada texto: o texto inteiro dos guias não vai pro navegador.
 export default function BlogPage() {
   return (
@@ -35,7 +35,7 @@ export default function BlogPage() {
         />
         <BuscaBlog
           indice={montarIndiceBlog(GUIAS)}
-          cards={GUIAS.map((guia, index) => ({
+          cards={guiasNaOrdemDaLista().map((guia, index) => ({
             slug: guia.slug,
             card: (
               <CardPublico

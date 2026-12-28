@@ -26,6 +26,15 @@
   gap: var(--spacing-16);
 }
 
+/* A caixa do item some: o card continua sendo o filho do grid. */
+.blog-lista-item {
+  display: contents;
+}
+
+.blog-lista-item[hidden] {
+  display: none;
+}
+
 /* Nos cards do blog, título, resumo e data ficam mais afastados que no card-publico da home. A data
    vai pro pé do card, pra ficar alinhada entre os cards da mesma linha do grid. */
 .blog-lista .card-publico-texto {
@@ -118,7 +127,7 @@
 }
 
 /* O Enter da busca rola até aqui: um respiro em cima, pra o card não colar na borda da tela. */
-.blog-lista > *,
+.blog-lista-item > *,
 .blog-busca-vazia {
   scroll-margin-top: var(--spacing-16);
 }

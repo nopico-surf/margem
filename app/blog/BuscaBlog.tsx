@@ -1,18 +1,19 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { InputText } from "@/components/ui/InputText";
 import { Button } from "@/components/ui/Button";
 import { IconeBusca, IconeLimparBusca } from "@/components/icons";
 import { buscarNoBlog, termosDaBusca, type EntradaIndiceBlog } from "@/lib/busca-blog";
+import { TEXTOS_POR_VEZ } from "@/lib/textos-por-vez";
 import { HOST_LOCAL } from "@/lib/host-local";
 import { semMedicao, track } from "@/lib/mixpanel";
 import { useLinhaDoTeclado } from "@/lib/use-linha-do-teclado";
 
-// Busca da lista do blog, com o campo depois de todos os cards (pedido de 07/11/2026). Os cards
-// chegam prontos do servidor (app/blog/page.tsx), na ordem de
-// lib/guias.ts, e aqui só se escolhe quais aparecem e em que ordem. Sem busca, aparecem todos: é o
-// que vai no HTML, pro Google chegar em cada texto.
+// Busca da lista do blog, com o campo depois dos cards (pedido de 07/11/2026). Os cards chegam
+// prontos do servidor (app/blog/page.tsx), já na ordem da tela, e aqui só se escolhe quais aparecem.
+// Sem busca, aparecem 12 e o "Ver mais textos" abre mais 12 (pedido de 28/12/2026). Os outros vão no
+// HTML escondidos, pro Google chegar em cada texto. A busca mostra tudo o que encontrar.
 //
 // O termo não vai pra URL (o pixel da Meta leria) nem pro Mixpanel, que recebe só o tamanho e quantos
 // textos apareceram. Ele vai, sem nada que identifique a pessoa, pra tabela buscas_blog (rota
@@ -31,6 +32,8 @@ import { useLinhaDoTeclado } from "@/lib/use-linha-do-teclado";
 // volta acima do campo e jogava a pessoa no meio da lista, com o campo fora da tela.
 
 const CHAVE_SESSAO = "margem-busca-blog";
+// Quantos textos estavam abertos, pra quem volta de um texto achar a lista como deixou.
+const CHAVE_ABERTOS = "margem-blog-abertos";
 const ESPERA_PRA_GRAVAR_MS = 1500;
 const ESPERA_PRA_ANUNCIAR_MS = 600;
 const ID_CAMPO = "busca-blog";
@@ -67,6 +70,7 @@ function gravar(termo: string, resultados: number) {
 export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; cards: CardDaLista[] }) {
   const [busca, setBusca] = useState("");
   const [anunciado, setAnunciado] = useState("");
+  const [abertos, setAbertos] = useState(TEXTOS_POR_VEZ);
 
   const encontrados = useMemo(() => buscarNoBlog(indice, busca), [indice, busca]);
   const lista = useMemo(() => {
@@ -142,7 +146,8 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
   }, [lista]);
 
   function rolarAteOResultado() {
-    const alvo = listaRef.current?.firstElementChild ?? vaziaRef.current;
+    // O item da lista é display: contents, sem caixa pra rolar: o alvo é o card dentro dele.
+    const alvo = listaRef.current?.firstElementChild?.firstElementChild ?? vaziaRef.current;
     if (!alvo) return;
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     alvo.scrollIntoView({ block: "start", behavior: semMovimento ? "auto" : "smooth" });
@@ -157,6 +162,22 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
     if (!chave || chave === ultimaGravada.current) return;
     ultimaGravada.current = chave;
     gravar(atual.termo, atual.resultados);
+  }
+
+  // Antes da pintura, pra a página já ter a altura de antes quando a rolagem é restaurada.
+  useLayoutEffect(() => {
+    try {
+      const guardados = Number(window.sessionStorage.getItem(CHAVE_ABERTOS));
+      if (guardados > TEXTOS_POR_VEZ) setAbertos(guardados);
+    } catch {}
+  }, []);
+
+  function verMais() {
+    const total = abertos + TEXTOS_POR_VEZ;
+    setAbertos(total);
+    try {
+      window.sessionStorage.setItem(CHAVE_ABERTOS, String(total));
+    } catch {}
   }
 
   // Volta a busca guardada na aba. Depois da hidratação, pra o HTML do servidor ter a lista inteira.
@@ -224,8 +245,10 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
     <>
       {lista.length > 0 ? (
         <div className="blog-lista" ref={listaRef}>
-          {lista.map((item) => (
-            <Fragment key={item.slug}>{item.card}</Fragment>
+          {lista.map((item, indice) => (
+            <div key={item.slug} className="blog-lista-item" hidden={!encontrados && indice >= abertos}>
+              {item.card}
+            </div>
           ))}
         </div>
       ) : (
@@ -233,6 +256,13 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
           <p className="text-medium-regular">Ainda não tem texto sobre isso. Faça outra busca ou vá para o início.</p>
           <Button variante="secondary" href="/inicio">
             Ir para o início
+          </Button>
+        </div>
+      )}
+      {!encontrados && abertos < cards.length && (
+        <div>
+          <Button variante="secondary" onClick={verMais}>
+            Ver mais textos
           </Button>
         </div>
       )}

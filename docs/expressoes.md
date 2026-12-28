@@ -90,3 +90,7 @@ Decidido em 26/12/2026. Todo exercício tem ferramenta dentro do Prumo. As ficha
 - "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
 - "Mandar WhatsApp para {nome}"
 - "Para mudar, abra Meu plano para a vontade, em Ferramentas."
+
+## Lista do blog
+
+O botão que abre mais textos na lista do /blog é "Ver mais textos".

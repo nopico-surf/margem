@@ -9349,3 +9349,12 @@ export function formatarDataDoGuia(data: string) {
 export function buscarGuia(slug: string) {
   return GUIAS.find((guia) => guia.slug === slug) ?? null;
 }
+
+// A ordem da lista do /blog: os quatro primeiros guias ficam no topo, porque levam ao atendimento, e
+// os demais vão do mais novo pro mais antigo. No mesmo dia, o acrescentado por último vem antes.
+export function guiasNaOrdemDaLista(): Guia[] {
+  const demais = GUIAS.slice(4)
+    .reverse()
+    .sort((a, b) => b.publicadoEm.localeCompare(a.publicadoEm));
+  return [...GUIAS.slice(0, 4), ...demais];
+}

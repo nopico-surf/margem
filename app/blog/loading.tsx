@@ -1,6 +1,7 @@
 import { GuiaCabecalho } from "./[slug]/GuiaCabecalho";
 import { Footer } from "@/components/layout/Footer";
 import { GUIAS } from "@/lib/guias";
+import { TEXTOS_POR_VEZ } from "@/lib/textos-por-vez";
 
 // Esqueleto da própria /blog: mesmo cabeçalho, mesmo container, mesma grade e mesmo rodapé, com os
 // ossos de `.figma-skeleton` no lugar do título e dos cards. Sem componente novo: a marcação é a do
@@ -34,7 +35,7 @@ export default function CarregandoBlog() {
           <span className="figma-skeleton blog-osso-linha blog-osso-linha-curta" />
         </div>
         <div className="blog-lista">
-          {GUIAS.map((guia) => (
+          {GUIAS.slice(0, TEXTOS_POR_VEZ).map((guia) => (
             <CardOsso key={guia.slug} />
           ))}
         </div>
