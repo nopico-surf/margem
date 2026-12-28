@@ -48,6 +48,10 @@
     background: rgb(0 0 0 / 64%);
   }
 
+  .side-menu-close svg {
+    --colors-neutral-0: var(--escuro-neutro-0);
+  }
+
   /* Campo livre. */
   .message-component-focused,
   .message-component-filed {

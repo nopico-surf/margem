@@ -48,10 +48,6 @@
     background: rgb(0 0 0 / 64%);
   }
 
-  .prumo .side-menu-close svg {
-    --colors-neutral-0: var(--escuro-neutro-0);
-  }
-
   .familia.prumo:has(.familia-lp:not([style*="display: none"])) .app-header .btn {
     color: var(--escuro-neutro-0);
   }

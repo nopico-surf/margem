@@ -207,6 +207,7 @@ Não são preferência de estilo. São critério de aceite.
   5. O que passar da segunda linha fica escondido. A ordem na tela é feita com CSS `order`, o DOM não muda (`lib/use-tags-preenchendo.ts`).
 
 - **Foto de fundo claro tem versão escura.** Decidido em 25/12/2026. O site segue o tema do aparelho (`app/tema-escuro*.css`, sem botão). Foto nova ou trocada que acenda demais no escuro (fundo claro) ganha a versão `<nome>-escuro.webp`: anotar o contorno das pessoas em `scripts/fotos-escuras.mjs`, rodar o script e usar com `<picture>` e `getImageProps`, como em `components/app/BlocoCannabis.tsx`. A sombra é suave e acompanha o formato das pessoas: nunca recorte com borda marcada, nunca escurecer a foto toda por CSS. Conferir a foto no escuro antes de publicar.
+- **Branco no tema escuro.** Decidido em 28/12/2026. No escuro, `--colors-neutral-0` vira cor escura. Ícone ou texto que precisa continuar branco sobre fundo escuro (ex.: o X do menu lateral) usa `--escuro-neutro-0`.
 - **Foto de profissional tem duas versões.** A original (1200x1200) serve a página interna; os cards usam a versão `-192.webp` ao lado dela (`lib/foto-pequena.ts`). Ao cadastrar ou trocar foto em `/public/assets`, rodar `node scripts/fotos-pequenas.mjs`, senão o card mostra o avatar fallback.
 
 - **Imagem do blog tem duas versões.** A do topo (`/public/blog/<slug>.webp`, 2:1, ex.: 2400x1200) serve o banner; o card da lista usa o recorte `<slug>-card.webp`, gerado por `node scripts/cards-blog.mjs`. O recorte do card centraliza os elementos centrais (as pessoas) com a mesma distância nas duas laterais: cada guia declara no script o intervalo `sujeito` e o script calcula o corte, nunca se escolhe o x no olho. Guia novo: adicionar a linha em `RECORTES`, rodar, olhar o card e marcar `imagemCard: true` em `lib/guias.ts`. A imagem é gerada no Google Flow pela skill `imagem-blog-margem`.
@@ -247,7 +248,7 @@ Só as `NEXT_PUBLIC_` podem aparecer no cliente. `.env.local` fora do git desde 
 
 ## 10. Como trabalhar comigo
 
-- Sempre mostrar o plano (até 10 linhas) e esperar meu ok antes de fazer qualquer alteração: código, docs, config, migração, commit. Vale para feature, ajuste pequeno e correção de bug. Só leitura e investigação dispensam plano.
+- Sempre mostrar o plano (até 10 linhas) e esperar meu ok antes de fazer qualquer alteração: código, docs, config, migração, commit. Vale para feature, ajuste pequeno e correção de bug. Só leitura e investigação dispensam plano. **Exceção, decidida em 28/12/2026:** coisa simples e óbvia (ex.: a cor de um ícone), sem texto novo nem escolha de produto, é fazer, conferir, commitar e subir sem perguntar.
 - **Migração no Supabase quem aplica é o Claude Code.** Sempre que houver migração, salvar o `.sql` em `supabase/migrations/`, aplicar no banco pelo conector do Supabase e conferir se entrou. Nunca pedir pra eu rodar. A migração entra no plano do item acima e, com o meu ok, não precisa de um segundo pedido.
 - **Zero invenção quando eu mando referência.** Quando eu mando uma referência (link do Figma, print, texto exato que eu escrevi), o que está nela é o teto e o chão: implementar exatamente aquilo, nem mais nem menos.
   - Não criar botão, campo, CTA, texto, ícone, estado ou seção que não esteja na referência, mesmo que pareça óbvio, mesmo que "toda tela parecida tem isso".
