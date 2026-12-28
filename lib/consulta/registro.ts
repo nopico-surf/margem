@@ -196,28 +196,19 @@ export async function registrarEventoConsulta(id: string, tipo: string, pagament
   return "erro";
 }
 
-// Aceite do profissional pra enviar os dados dele ao Asaas (contrato de indicação, cláusulas 4.2.2 e 4.8).
-// Gravado antes do envio e guardado por pelo menos 5 anos (7.1 f).
-export async function registrarAceiteAsaas(profissionalId: string, versao: string) {
+// Carteira (walletId) da conta que o próprio profissional abriu no Asaas: é pra lá que o split manda a parte
+// dele. Só grava em quem ainda não tem, pra um segundo envio não desviar o recebimento.
+export async function salvarCarteira(profissionalId: string, walletId: string) {
   const supabase = getServerClient();
   if (!supabase) return false;
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("profissionais_cadastrados")
-    .update({ asaas_aceite_em: new Date().toISOString(), asaas_aceite_versao: versao })
-    .eq("id", profissionalId);
-  if (error) console.error("[consulta] registrarAceiteAsaas falhou:", error.message);
-  return !error;
-}
-
-export async function salvarSubconta(profissionalId: string, campos: { subcontaId: string; walletId: string }) {
-  const supabase = getServerClient();
-  if (!supabase) return false;
-  const { error } = await supabase
-    .from("profissionais_cadastrados")
-    .update({ asaas_subconta_id: campos.subcontaId, asaas_wallet_id: campos.walletId, recebe_pela_margem: true })
-    .eq("id", profissionalId);
-  if (error) console.error("[consulta] salvarSubconta falhou:", error.message);
-  return !error;
+    .update({ asaas_wallet_id: walletId, recebe_pela_margem: true })
+    .eq("id", profissionalId)
+    .is("asaas_wallet_id", null)
+    .select("id");
+  if (error) console.error("[consulta] salvarCarteira falhou:", error.message);
+  return !error && data.length > 0;
 }
 
 export async function situacaoDaSubconta(profissionalId: string): Promise<{ temSubconta: boolean } | null> {

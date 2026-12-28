@@ -527,14 +527,3 @@
   }
 }
 
-/* /receber: rótulo e botões de escolha (tipo da empresa, tipo da chave Pix) juntos, como um campo. */
-.receber-grupo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-8);
-}
-
-.receber-grupo > p {
-  margin: 0;
-  color: var(--colors-alpha-88);
-}

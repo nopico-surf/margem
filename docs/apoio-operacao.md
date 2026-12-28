@@ -144,7 +144,9 @@ O link do `/receber` é outro, na coluna `link_receber`: o nome seguido de 8 car
 
 O link vale uma vez. Depois do cadastro ele mostra que não é mais válido, e qualquer alteração o profissional pede pelo WhatsApp.
 
-A Margem não transfere dinheiro pro profissional nem guarda a chave da conta dele (contrato de indicação com o Asaas, 22/12/2026, cláusula 4.5). O split deixa a parte dele na conta Asaas, e é ele quem transfere pro banco. O aceite pra enviar os dados ao Asaas fica em `asaas_aceite_em` e `asaas_aceite_versao`, e não se apaga antes de 5 anos.
+No `/receber`, o profissional abre a própria conta no Asaas e cola o Wallet ID dela. A Margem não cria conta, não envia dado dele ao Asaas, não transfere dinheiro pra ele nem guarda chave da conta dele (contrato de indicação com o Asaas, 22/12/2026). O split deixa a parte dele na conta Asaas, e é ele quem transfere pro banco. As 7 contas criadas antes, por API, continuam valendo, com o aceite em `asaas_aceite_em` e `asaas_aceite_versao`, que não se apaga antes de 5 anos.
+
+Se o Pix de um paciente falhar logo depois de um cadastro novo, conferir o Wallet ID: código de conta que não existe faz o Asaas recusar a cobrança. Pra trocar, apagar `asaas_wallet_id` do profissional e mandar o link de novo.
 
 ### Régua: quem pagou e não autorizou o Pix Automático
 
