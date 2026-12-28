@@ -81,6 +81,7 @@ A sua meta é dar um tempo ou parar. Diga um "não" claro e peça que não ofere
 - **Fale olhando para a pessoa, com calma.** Dá para ter firmeza sem grosseria.
 - **Mude de assunto ou ofereça outra coisa.** "Bora comer alguma coisa?"
 - **Peça que não ofereçam mais.** "Se puder, não me oferece mais. Isso me ajuda."
+- **Se insistirem muito, vá embora mais cedo.** Sair também é um jeito de dizer não.
 
 :::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
 Frases que você pode usar: "Não, valeu. Hoje tô de boa." "Tô dando um tempo nisso. Me acompanha num refri?"
@@ -101,7 +102,7 @@ No exercício desta semana, você troca mensagens com uma inteligência artifici
 :::
 
 :::se familia=calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,outra
-Com quem vende, a conversa é outra, e não precisa de ensaio. Não responda, apague o contato e, se encontrar a pessoa, saia sem discutir, principalmente se houver dívida.
+Com quem vende, não precisa ensaiar conversa. Não responda, apague o contato e, se encontrar a pessoa, saia sem discutir, principalmente se tiver dívida.
 :::
 
 ## Deixar o uso menos à mão
@@ -111,7 +112,7 @@ Fica mais fácil recusar quando menos gente oferece. Pense: quem costuma oferece
 :::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,nicotina,outra
 - Silenciar ou apagar o contato de quem sempre oferece.
 - Sair dos grupos de mensagem em que o assunto é usar.
-- Tirar de casa o que puxa para o uso.
+- Tirar de casa o que lembra o uso.
 - Sair com pouco dinheiro nos dias em que a vontade costuma vir.
 :::
 
@@ -125,8 +126,8 @@ Um jeito de pedir, em 4 passos:
 
 1. **Comece por algo bom:** "Gosto muito de sair com você."
 2. **Fale de você:** "Tô tentando mudar uma coisa na minha vida."
-3. **Peça algo concreto:** "Me chama pra caminhar no sábado, em vez daquele rolê?"
-4. **Reconheça o lado da outra pessoa:** "Sei que pode ser estranho pra você também."
+3. **Peça uma coisa clara, com dia ou lugar:** "Me chama pra caminhar no sábado, em vez daquele rolê?"
+4. **Mostre que pensou na outra pessoa:** "Sei que pode ser estranho pra você também."
 
 Você conta o que quiser contar. Não precisa falar de tudo.
 
@@ -137,23 +138,25 @@ Tem bebida em quase todo encontro, e recusar costuma chamar atenção. Ficar com
 
 Para deixar menos à mão, o mais comum é não guardar bebida em casa. Se precisar sair para comprar, você ganha um tempo entre a vontade e o primeiro gole.
 
-Se você bebe todos os dias ou o corpo reage quando fica sem, recusar tudo de uma vez pode não ser seguro. Converse com um [médico](#profissionais:psiquiatra) antes de cortar muito.
+Se você bebe todo dia, ou se o corpo reage quando fica sem, parar de uma vez pode não ser seguro. Antes de parar ou diminuir, fale com um [psiquiatra parceiro](#profissionais:psiquiatra) ou outro médico.
 :::
 
 :::se familia=calmante
 ## Quando oferecem calmante ou remédio para dormir
 
-Muitas vezes o uso começou com receita, e isso não é culpa de ninguém. Aqui, dizer não costuma ser recusar o comprimido que alguém oferece "pra relaxar" e a bebida por cima do remédio: juntos, podem parar a respiração.
+Muitas vezes o uso começou com receita, e isso não é culpa de ninguém. O seu "não" pode ser para o comprimido que alguém oferece "pra relaxar" e para a bebida junto com o remédio. Juntos, os dois podem parar a respiração.
 
-Pedir o que você precisa também vale com o [médico](#profissionais:psiquiatra): "Quero diminuir com segurança. Podemos montar um plano?" Parar de uma vez pode causar convulsão, então qualquer redução é aos poucos, com acompanhamento.
+Peça ajuda a um [psiquiatra parceiro](#profissionais:psiquiatra) ou ao médico que receita: "Quero diminuir com segurança. Podemos montar um plano?"
+
+Parar o remédio de uma vez pode causar convulsão. Por isso, a redução é aos poucos, com acompanhamento.
 :::
 
 :::se familia=remedio_indefinido
 ## Quando você não sabe qual é o remédio
 
-Quando não dá para saber bem que remédio é, o mais seguro é tratar como se pudesse dar abstinência e deixar a respiração lenta. Recuse remédio oferecido por outra pessoa e nunca misture com álcool.
+Não aceite comprimido de outra pessoa e nunca misture com álcool. Alguns remédios deixam a respiração lenta, e com alguns o corpo passa mal quando a pessoa para de uma vez.
 
-Leve a caixa ou a receita a uma UBS (posto de saúde) e pergunte: "O que é este remédio? Como posso diminuir com segurança?"
+Mostre a caixa ou a receita a um [psiquiatra parceiro](#profissionais:psiquiatra), na consulta online, ou a um médico da UBS (posto de saúde). Pergunte: "O que é este remédio? Como posso diminuir com segurança?"
 :::
 
 :::se familia=opioide
@@ -161,13 +164,13 @@ Leve a caixa ou a receita a uma UBS (posto de saúde) e pergunte: "O que é este
 
 Se o remédio veio por causa de dor, o pedido mais importante pode ser para o [médico](#profissionais:psiquiatra): "A dor continua, e o remédio me preocupa. O que mais dá para fazer?"
 
-Recuse sempre a mistura com álcool, calmantes ou remédios para dormir: juntos, podem parar a respiração. No acesso, apague o contato de quem vende e não guarde sobras em casa.
+Nunca misture o remédio para dor com álcool, calmante ou remédio para dormir: juntos, podem parar a respiração. Apague o contato de quem vende e não guarde sobras de remédio em casa.
 :::
 
 :::se familia=estimulante
 ## Quando oferecem cocaína, crack ou outro estimulante
 
-A oferta costuma vir junto com dinheiro na mão, e às vezes com bebida. Se para você a bebida costuma vir antes, o não mais importante pode ser para o primeiro copo. Juntas, cocaína e bebida também pesam mais no coração.
+Muitas vezes a oferta vem quando você está com dinheiro ou já bebeu. Se você costuma beber antes de usar, o mais importante pode ser dizer não para a primeira bebida. Misturar cocaína com bebida pesa mais no coração.
 
 Para deixar menos à mão: apague o contato de quem vende, saque menos dinheiro nos dias em que a vontade costuma vir e, se fizer sentido, deixe o cartão com alguém de confiança.
 :::
@@ -207,7 +210,7 @@ Se der, não deixe por perto o que você usa para inalar, e repare em que lugare
 :::se familia=nps
 ## Quando oferecem K2, K9 ou spice
 
-Elas muitas vezes chegam sem que se saiba direito o que são. Em São Paulo, já foram achados opioides muito fortes misturados em ervas vendidas desse jeito. Recusar aqui também é proteção.
+Muitas vezes ninguém sabe direito o que tem nelas. Em São Paulo, já acharam opioides muito fortes misturados em ervas vendidas assim. Recusar aqui também é proteção.
 
 Para deixar menos à mão, apague o contato de quem vende e evite os lugares em que costumam oferecer.
 :::
@@ -234,9 +237,9 @@ Peça coisas bem claras: que não fumem perto de você nos primeiros dias e que 
 O convite vem de muitos lados: o bolão do trabalho, o grupo de palpites, a propaganda, o aviso do aplicativo. Além de recusar, dá para cortar o que chega pelo celular:
 
 - Sair dos grupos de palpites e desligar as notificações.
-- Apagar os aplicativos e bloquear os sites. A plataforma do governo bloqueia o seu CPF em todas as bets autorizadas de uma vez e corta a propaganda dirigida a você.
+- Apagar os aplicativos e bloquear os sites. No site do governo, você bloqueia o seu CPF em todas as bets autorizadas de uma vez e para de receber a propaganda delas.
 - Pedir a alguém de confiança para cuidar do cartão ou do acesso ao banco por um tempo.
-- O bloqueio vale para as bets autorizadas. Se loteria ou jogo do bicho fazem parte do seu caso, inclua os dois no seu mapa.
+- O bloqueio vale só para as bets autorizadas. Se você também joga na loteria ou no bicho, pense também em como ficar longe dos dois.
 
 @botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
@@ -244,9 +247,9 @@ O convite vem de muitos lados: o bolão do trabalho, o grupo de palpites, a prop
 :::se familia=outra
 ## Se o que você usa não estava na lista do diagnóstico
 
-Vale o cuidado maior: trate como se pudesse dar abstinência e deixar a respiração lenta, até um profissional dizer o que é. Recuse misturas, principalmente com álcool, e evite usar sem ninguém por perto.
+Até um profissional dizer o que é, não misture, principalmente com álcool, e tenha alguém por perto se usar. A substância pode deixar a respiração lenta ou fazer o corpo passar mal quando a pessoa para de uma vez.
 
-Conte a um profissional exatamente o que você usa. Quem atende precisa saber para poder ajudar.
+Conte exatamente o que você usa a um [psiquiatra parceiro](#profissionais:psiquiatra) ou a um médico da UBS. Quem atende precisa saber para poder ajudar.
 :::
 
 ## Exercício da semana
@@ -279,16 +282,10 @@ Conte a um profissional exatamente o que você usa. Quem atende precisa saber pa
 **Pedir ajuda a alguém:** Escolha uma pessoa de confiança e peça uma coisa clara, como "Me chama pra caminhar no sábado?". Se quiser, ensaie antes no treino. Depois de pedir, marque aqui.
 :::
 
-## Na prática, nesta semana
-
-- Escolher uma frase de recusa e deixar salva em Frases para dizer não.
-- Ensaiar no treino de conversa.
-- Fazer uma coisa para deixar o uso menos à mão. Uma só já conta.
-- Pedir ajuda a uma pessoa de confiança.
-- Se alguém insistir muito, ir embora mais cedo. Sair também é um jeito de dizer não.
-
 ## Onde buscar ajuda
 
+- **Psicólogo:** um [psicólogo parceiro](#profissionais:psicologo) pode treinar essas conversas com você.
+- **Psiquiatra:** um [psiquiatra parceiro](#profissionais:psiquiatra) pode acompanhar você, principalmente se você toma remédio ou passa mal quando para de usar.
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades. Em muitos lugares, dá para ir direto, sem encaminhamento.
 - **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa.
 
@@ -308,8 +305,6 @@ Conte a um profissional exatamente o que você usa. Quem atende precisa saber pa
 :::se familia=calmante,remedio_indefinido,opioide,estimulante,empatogeno,psicodelico,dissociativo,inalante,nps,maconha,outra
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
-
-- **Psicólogo:** um [psicólogo parceiro](#profissionais:psicologo) pode treinar essas conversas com você.
 
 @profissionais psicologo
 
