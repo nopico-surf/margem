@@ -8394,8 +8394,9 @@ export const GUIAS: Guia[] = [
           "Não. Ele pode ajudar a organizar o que você sente e a dar o primeiro passo, mas não dá diagnóstico. Leve o resultado pra conversa com um profissional, se ajudar.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Uma mulher de camiseta verde, sentada na beira da cama, abre a cortina de um quarto com plantas e olha pela janela.",
+    imagemCard: true,
   },
   // Guia "alcoolismo e tabagismo" (19/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/alcoolismo-e-tabagismo.md). Formato dos títulos: afirmativo (o anterior,
@@ -8732,8 +8733,9 @@ export const GUIAS: Guia[] = [
           "Você pode começar pela Unidade Básica de Saúde, por um psicólogo ou por um psiquiatra. O psicólogo faz a terapia, e o psiquiatra avalia se um remédio pode ajudar. Muitas vezes os dois trabalham juntos.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Sentada no sofá, uma mulher respira de olhos fechados com a mão no peito, e um homem fica ao lado dela.",
+    imagemCard: true,
   },
   // Guia "alcoolismo tratamento" (21/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
   // (docs/pesquisas-blog/tratamento-para-alcoolismo.md). Formato dos títulos: afirmativo (o anterior,
@@ -9325,8 +9327,9 @@ export const GUIAS: Guia[] = [
           "No CAPS AD, que atende pelo SUS sem encaminhamento, ou na Unidade Básica de Saúde do seu bairro. Os Alcoólicos Anônimos e o Al-Anon, pra familiares, também têm reuniões sem custo, presenciais e online.",
       },
     ],
-    imagem: false,
-    imagemAlt: "",
+    imagem: true,
+    imagemAlt: "Pessoas de idades diferentes conversam em volta de um banco de madeira numa praça arborizada de bairro.",
+    imagemCard: true,
   },
 ];
 
