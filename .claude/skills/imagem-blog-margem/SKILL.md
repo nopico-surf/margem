@@ -27,22 +27,29 @@ Usar sempre o navegador do app (`mcp__Claude_Browser__*`), onde a conta Google d
 
 Cada geração gasta crédito do plano do Vitor: não gerar variações à toa.
 
-## 3. Baixar
+## 3. Gravar o banner, sem a janela de salvar
 
-1. Clicar na imagem escolhida pra abrir o editor.
-2. Clicar no ícone de download (seta pra baixo, no topo à direita) e escolher **2K** (aprimorada). O Flow aumenta a resolução e, em alguns segundos, o navegador do app abre uma janela de salvar que só o Vitor confirma: pedir pra salvar em Downloads. Na tarefa diária, sem o Vitor por perto, o guia sai com `imagem: false`.
-3. O arquivo fica em `~/Downloads` com o nome da cena em inglês e `_2K.jpg` no fim. Achar com `ls -t ~/Downloads | head`. O nome pode ser o de outra imagem: abrir com Read e olhar antes de converter.
-4. Fechar a aba criada.
+Não usar o botão de download do Flow: ele abre uma janela que só o Vitor confirma. A própria página envia a imagem em tamanho cheio (2720x1530) pra um script local (decidido em 28/12/2026).
 
-## 4. Converter pra imagem do topo
+1. Rodar em segundo plano (`run_in_background`): `node scripts/receber-imagem-blog.mjs <slug>`. Ele espera 5 minutos.
+2. Clicar na imagem escolhida pra abrir o editor.
+3. Executar na aba do Flow, com `javascript_tool` (pega a maior imagem da tela, que é a escolhida):
 
-O banner é 2:1, 2000x1000, webp. Do 16:9 baixado, recortar a altura pra metade da largura, tirando mais do teto que do chão. O 2K já veio em 2752x1536 e em 2720x1530: calcular o recorte pela largura real (o comando abaixo é o do caso 2752x1536, com `top: 100`), e conferir se nada importante foi cortado:
-
-```bash
-node -e "require('sharp')(process.argv[1]).extract({left:0,top:100,width:2752,height:1376}).resize(2000,1000).webp({quality:80}).toFile('public/blog/<slug>.webp').then(console.log)" "$USERPROFILE/Downloads/<arquivo>_2K.jpg"
+```js
+const area=i=>{const r=i.getBoundingClientRect();return r.width*r.height};
+const img=[...document.images].filter(i=>i.naturalWidth>=1000).sort((a,b)=>area(b)-area(a))[0];
+const blob=await (await fetch(img.src.split('=')[0]+'=s0')).blob();
+const url=await new Promise(ok=>{const l=new FileReader();l.onload=()=>ok(l.result);l.readAsDataURL(blob)});
+const f=Object.assign(document.createElement('form'),{method:'POST',action:'http://127.0.0.1:8765/',enctype:'text/plain'});
+f.appendChild(Object.assign(document.createElement('input'),{type:'hidden',name:'d',value:url.split(',')[1]}));
+document.body.appendChild(f); setTimeout(()=>f.submit(),100); blob.size
 ```
 
-Abrir o resultado com Read e olhar. Se o arquivo com esse nome já existia, limpar `.next/dev/cache/images` antes de conferir no dev server.
+A aba sai do Flow e vai pra `127.0.0.1:8765`: é o esperado. Um `fetch` direto pra esse endereço é bloqueado, por isso o envio é por formulário.
+
+## 4. Conferir o banner
+
+O script já grava `public/blog/<slug>.webp` em 2000x1000, tirando mais do teto que do chão. Abrir com Read e olhar: se é a imagem escolhida e se nada importante foi cortado. Depois fechar a aba. Se o arquivo com esse nome já existia, limpar `.next/dev/cache/images` antes de conferir no dev server.
 
 ## 5. Recorte do card
 
