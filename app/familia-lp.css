@@ -606,7 +606,7 @@
   color: inherit;
 }
 
-/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+/* Celular: spacing-8 entre o cabeçalho e o começo do conteúdo. */
 @media (max-width: 47.99em) {
   /* Sem foto não há o que mostrar em cima: o bloco não faz de capa (48 é o header, que fica por cima). */
   .bloco-imagem[data-variante="topo"]:not(:has(> .bloco-imagem-foto)) {

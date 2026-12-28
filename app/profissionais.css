@@ -194,7 +194,7 @@
   }
 }
 
-/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+/* Celular: spacing-8 entre o cabeçalho e o começo do conteúdo. */
 @media (max-width: 47.99em) {
   .profissionais-cabecalho {
     padding-top: var(--spacing-8);

@@ -1306,7 +1306,7 @@ html.keyboard-cramped .home-hero[data-expandido="true"] .home-hero-texto {
   }
 }
 
-/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+/* Celular: spacing-8 entre o cabeçalho e o começo do conteúdo. */
 @media (max-width: 47.99em) {
   .home-hero .app-header + .home-hero-corpo {
     padding-top: var(--spacing-8);

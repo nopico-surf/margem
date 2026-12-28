@@ -955,7 +955,7 @@
   text-box:trim-both cap alphabetic;
 }
 
-/* Celular: 8px entre o cabeçalho e o começo do conteúdo. */
+/* Celular: spacing-8 entre o cabeçalho e o começo do conteúdo. */
 @media (max-width: 47.99em) {
   .figma-result-main {
     padding-top: var(--spacing-8);
