@@ -56,7 +56,9 @@ Mensagem que a pessoa envia trata quem recebe por "você" e pelo primeiro nome. 
 |---|---|
 | Oi, Cecília! Escolhi você na Margem | Encontrei Cecília Magalhães na Margem |
 
-Pedido em 28/12/2026. A mensagem do `/agendar` vai direto para o profissional.
+Pedido em 28/12/2026. A mensagem do `/agendar` (já paga) e a da primeira sessão paga vão direto para o profissional.
+
+A do botão "Agendar por WhatsApp" (card e perfil) vai para o número da Margem, que combina o horário. Nela o profissional aparece pelo nome completo, em terceira pessoa: "Oi! Encontrei Cecília Magalhães na Margem e gostaria de agendar uma sessão." A tabela acima não vale para ela.
 
 ## Semanas do programa (Prumo)
 
