@@ -121,7 +121,7 @@ Dar um tempo costuma dar mais certo com duas coisas prontas: um plano para a hor
 
 Você contou que usa todo dia ou que o corpo reage quando fica sem. Com álcool, calmantes, remédios e algumas outras substâncias, cortar de uma vez pode dar convulsão e confusão. A convulsão e a confusão podem aparecer só no 2º ou 3º dia, ou depois de uma semana com alguns calmantes.
 
-O mais seguro é diminuir com um [médico](#profissionais:psiquiatra). Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem pela internet. Se precisar de atendimento de graça, procure a UBS (posto de saúde) ou o CAPS AD (para álcool e outras drogas).
+O mais seguro é diminuir com um [médico](#profissionais:psiquiatra). Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online. Se precisar de atendimento de graça, procure a UBS (posto de saúde) ou o CAPS AD (para álcool e outras drogas).
 
 @profissionais psiquiatra
 :::
@@ -260,7 +260,7 @@ Toma remédio psiquiátrico? Procure o médico antes de parar de fumar: a dose p
 
 O que mais pesa costuma ser o dinheiro que se perde e as dívidas. Bet, loteria e jogo do bicho contam do mesmo jeito.
 
-O SUS atende pela internet, de graça e em sigilo, quem tem problema com apostas. No aplicativo Meu SUS Digital, você faz um teste curto e, se precisar, é chamado para uma conversa por vídeo.
+O SUS atende online, de graça e em sigilo, quem tem problema com apostas. No aplicativo Meu SUS Digital, você faz um teste curto e, se precisar, é chamado para uma conversa por vídeo.
 :::
 
 :::se familia=outra
@@ -312,6 +312,6 @@ Responda às três perguntas sobre o que o uso tira de você. As respostas ficam
 - **UBS:** o posto de saúde do bairro, de graça. Dá para marcar consulta e pedir encaminhamento.
 - **CAPS AD:** o serviço do SUS para álcool e outras drogas, de graça. Em muitas cidades, dá para chegar sem marcar.
 - **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
-- **Psicólogos e psiquiatras:** os parceiros da Margem atendem pela internet, com valor social.
+- **Psicólogos e psiquiatras:** os parceiros da Margem atendem online, com valor social.
 - **188 (CVV):** para conversar, a qualquer hora.
 - **192 (SAMU):** para emergência.

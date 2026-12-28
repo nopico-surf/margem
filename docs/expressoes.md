@@ -11,6 +11,7 @@ O tom e as palavras a evitar estão em [`tom-de-voz.md`](tom-de-voz.md). Aqui fi
 | dias e horários que funcionam melhor (para você / pra mim) | horários que ficam bons, quando costuma ser bom |
 | Agendar por WhatsApp (botão, e ao citar o botão) | Agendar pelo WhatsApp |
 | Agendar pelo site (botão, e ao citar o botão) | Agendar online, Marcar pelo site |
+| atendem online, atendimento online | atendem pela internet, pela web, remotamente |
 | combinar o horário (com o profissional) | acertar o horário, definir o horário |
 
 "Pelo WhatsApp" continua certo fora do nome do botão: "fale com a gente pelo WhatsApp", "o agendamento pode ser feito pelo WhatsApp".

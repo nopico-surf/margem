@@ -255,6 +255,6 @@ Faça o bloqueio no site do governo, em gov.br/autoexclusaoapostas. Quando termi
 
 ## Onde pedir ajuda
 
-De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem pela internet, com valor social.
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psiquiatras parceiros](#profissionais:psiquiatra) da Margem atendem online, com valor social.
 
 Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).

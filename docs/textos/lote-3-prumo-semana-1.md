@@ -18,7 +18,7 @@ Arquivo: content/prumo/modulos/modulo-01.md. Aplicado no código, ainda não pub
 
 **No ar:** O caminho mais seguro é diminuir com um médico, numa UBS, num CAPS AD ou com um psiquiatra parceiro.
 
-**Novo:** O mais seguro é diminuir com um médico. Os psiquiatras parceiros da Margem atendem pela internet. Se precisar de atendimento de graça, procure a UBS (posto de saúde) ou o CAPS AD (para álcool e outras drogas).
+**Novo:** O mais seguro é diminuir com um médico. Os psiquiatras parceiros da Margem atendem online. Se precisar de atendimento de graça, procure a UBS (posto de saúde) ou o CAPS AD (para álcool e outras drogas).
 
 ## 4
 
