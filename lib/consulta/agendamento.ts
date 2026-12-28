@@ -77,3 +77,13 @@ export function mensagemDoAgendamento(dados: {
     ...(dados.nome ? [`Meu nome é ${dados.nome}.`] : []),
   ].join("\n");
 }
+
+// Primeira sessão já paga pelo programa (Prumo e Fôlego): a pessoa manda direto ao psicólogo.
+export function mensagemDaPrimeiraSessao(profissional: string, disponibilidade: Disponibilidade, programa?: string) {
+  return [
+    `Olá, ${profissional.split(" ")[0]}! Escolhi você${programa ? ` no ${programa}` : ""} para a minha primeira sessão, que já está paga.`,
+    "",
+    "Os dias e horários que funcionam melhor pra mim são:",
+    ...linhasDaDisponibilidade(disponibilidade),
+  ].join("\n");
+}
