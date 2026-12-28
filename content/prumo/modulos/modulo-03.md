@@ -105,7 +105,7 @@ A vontade costuma vir em horários certos, como o fim do expediente. Deixe pront
 :::se familia=calmante,remedio_indefinido
 ## Se você usa calmante ou outro remédio
 
-Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontece, conte ao [médico](#profissionais:psiquiatra): pode ser hora de ajustar o plano de redução.
+Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontecer, fale com um [médico](#profissionais:psiquiatra). Pode ser hora de fazer ou ajustar com ele um plano para diminuir o remédio.
 :::
 
 :::se familia=opioide
@@ -141,13 +141,13 @@ A vontade pode vir quando você quer desligar do cansaço, da tristeza ou da cab
 :::se familia=inalante
 ## Se você usa loló, lança-perfume, cola ou solventes
 
-Se a vontade vier perto de onde o uso acontece, sair do lugar é o primeiro passo. Se usar, nunca com saco ou pano no rosto, nem sem alguém por perto.
+Se a vontade vier num lugar onde você costuma usar, sair de lá é o primeiro passo. Se usar, não cubra o rosto com saco ou pano e tenha alguém por perto.
 :::
 
 :::se familia=nps
 ## Se você usa K2, K9, spice ou drogas novas
 
-Se o uso é frequente, a falta pode vir com tremor, coração disparado ou ideias estranhas. Nesse caso, procure o CAPS AD ou a UBS, e ligue 192 se for forte.
+Quem usa com frequência e para pode ter tremor, coração disparado ou ideias estranhas. Nesse caso, procure o CAPS AD ou a UBS. Ligue 192 em caso de dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.
 :::
 
 :::se familia=maconha
@@ -173,18 +173,24 @@ Quando ela vier, deixe o celular em outro cômodo por 15 minutos. Converse com a
 :::se familia=outra
 ## Se a substância não está na lista
 
-A vontade segue a mesma regra: sobe, chega no pico e passa. Se o corpo reagir de um jeito estranho quando você fica sem, procure o CAPS AD ou a UBS, e ligue 192 se for forte.
+A vontade segue a mesma regra: sobe, chega no pico e passa. Se o seu corpo reagir de um jeito estranho quando você fica sem usar, procure o CAPS AD ou a UBS.
+
+Ligue 192 em caso de dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.
 :::
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
-## Se a onda vencer depois de dias sem usar
+## Risco de overdose ao voltar a usar
 
-Depois de dias sem usar, o corpo perde a tolerância rápido, e a quantidade de antes pode ser demais. Use bem menos, nunca sem alguém por perto e sem misturar com álcool ou remédios que dão sono. Sonolência forte ou respiração lenta: ligue 192.
+Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, use uma quantidade bem menor, fique com alguém por perto e não misture com álcool ou remédios que dão sono.
+
+Ligue 192 se vier sonolência forte ou respiração lenta.
 :::
 
-## Se a vontade vier com vontade de se machucar
+## Se você pensar em se machucar
 
-Ligue 188 para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar, ligue 192 e chame alguém de confiança para ficar com você.
+Ligue 188 para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar agora, ligue 192 e chame alguém de confiança para ficar com você.
+
+@botao [Ver contatos de ajuda](/prumo/ajuda-agora)
 
 ## Exercícios da semana
 
