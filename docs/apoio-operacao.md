@@ -142,29 +142,9 @@ select nome, telefone, link_receber from profissionais_cadastrados where id = '{
 
 O link do `/receber` é outro, na coluna `link_receber`: o nome seguido de 8 caracteres aleatórios (`codigo_receber`, como `lauany-silva-k7m2x9qp`, migração 0065). Os códigos do `/plano` não abrem essa página. São 8 e não 4 porque é por ela que se cadastra a conta que recebe o dinheiro das consultas: o nome é público e os 8 caracteres são a senha do link. Mandar só para o profissional, em conversa particular.
 
-O link vale uma vez. Depois do cadastro ele mostra que não é mais válido, e qualquer alteração, inclusive da chave Pix, o profissional pede pelo WhatsApp. A troca da chave é feita à mão, depois de confirmar com ele:
+O link vale uma vez. Depois do cadastro ele mostra que não é mais válido, e qualquer alteração o profissional pede pelo WhatsApp.
 
-```sql
-update profissionais_cadastrados set chave_pix = '{chave}', chave_pix_tipo = '{CPF|CNPJ|EMAIL|PHONE|EVP}' where id = '{id}';
-```
-
-### Repasse de consulta parado em `enviando`
-
-Quando o Asaas não responde com certeza ao pedido de transferência (demorou mais de 15 segundos, erro de rede ou erro do lado dele), a transferência pode ter saído mesmo assim. O repasse fica em `enviando` e a rotina diária não tenta de novo, pra não pagar duas vezes. Ela só conta: o resultado do cron traz `travados` e o log da Vercel mostra "repasse(s) em enviando há mais de 1 hora".
-
-```sql
-select p.id, p.pago_em, p.repasse_centavos, pc.nome
-from pagamentos_consulta p join profissionais_cadastrados pc on pc.id = p.profissional_id
-where p.repasse = 'enviando' and p.atualizado_em < now() - interval '1 hour'
-order by p.pago_em;
-```
-
-Para cada um, procurar no painel do Asaas, na subconta do profissional (Transferências), uma transferência com a referência externa igual ao `id` do pagamento.
-
-- Saiu: `update pagamentos_consulta set repasse = 'feito', asaas_transferencia_id = '{id da transferência}' where id = '{id}';`
-- Não saiu: `update pagamentos_consulta set repasse = 'falhou' where id = '{id}';` e a rotina do dia seguinte tenta de novo.
-
-Quando um repasse não dá certo (`falhou` ou `enviando`), o motivo da última tentativa fica na coluna `repasse_motivo`.
+A Margem não transfere dinheiro pro profissional nem guarda a chave da conta dele (contrato de indicação com o Asaas, 22/12/2026, cláusula 4.5). O split deixa a parte dele na conta Asaas, e é ele quem transfere pro banco. O aceite pra enviar os dados ao Asaas fica em `asaas_aceite_em` e `asaas_aceite_versao`, e não se apaga antes de 5 anos.
 
 ### Régua: quem pagou e não autorizou o Pix Automático
 

@@ -16,7 +16,7 @@ import { buscarProfissionalPorSlug, getServerClient } from "@/lib/supabase";
 
 // Gera o Pix de uma consulta pelo link do profissional (/pagar/<slug>). O paciente escolhe o valor
 // dentro da faixa (lib/consulta/valores.ts), conferida aqui. Na mesma cobrança, o split manda a parte do
-// profissional pra subconta dele.
+// profissional pra conta Asaas dele.
 //
 // CPF só atravessa esta rota a caminho do Asaas: não é gravado, não vai pra log e não volta na resposta.
 // Nome e WhatsApp vão pro Asaas (só o nome) e pra tabela pacientes (fila docs/pacientes/P1-fila.md, T03),

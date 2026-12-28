@@ -58,9 +58,8 @@ function semDadoPessoal(frase: string) {
     .slice(0, 200);
 }
 
-// chaveDaSubconta: operações feitas em nome da subconta de um profissional (a transferência do repasse).
-async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown, chaveDaSubconta?: string, tempoMs = TIMEOUT_MS): Promise<ResultadoAsaas<T>> {
-  const chave = chaveDaSubconta ?? process.env.ASAAS_API_KEY;
+async function chamar<T>(metodo: "GET" | "POST" | "PUT" | "DELETE", caminho: string, corpo?: unknown, tempoMs = TIMEOUT_MS): Promise<ResultadoAsaas<T>> {
+  const chave = process.env.ASAAS_API_KEY;
   const base = chave ? urlBase(chave) : null;
   if (!chave || !base) return { ok: false, motivo: "sem_chave" };
 
@@ -237,8 +236,8 @@ export async function criarAutorizacaoPixAutomatico(params: {
 }
 
 // Subconta do profissional que recebe pagamento de consulta pela Margem (split). Os dados pessoais dele só
-// atravessam esta função a caminho do Asaas. A chave de API da subconta vem só nesta resposta (o Asaas não
-// mostra de novo): quem chama grava criptografada, senão o repasse para o Pix dele não tem como ser feito.
+// atravessam esta função a caminho do Asaas. A resposta traz a chave de API da subconta, que é descartada
+// aqui: o contrato de indicação com o Asaas (22/12/2026, cláusula 4.5) proíbe guardar ou usar.
 // Depois da criação, o Asaas manda um e-mail ao profissional pra criar a senha e enviar os documentos.
 export type DadosSubconta = {
   nome: string;
@@ -257,8 +256,8 @@ export type DadosSubconta = {
   cep: string;
 };
 
-export async function criarSubconta(dados: DadosSubconta): Promise<ResultadoAsaas<{ subcontaId: string; walletId: string; chave: string }>> {
-  const resultado = await chamar<{ id?: unknown; walletId?: unknown; accessToken?: { apiKey?: unknown } | null; apiKey?: unknown }>("POST", "/accounts", {
+export async function criarSubconta(dados: DadosSubconta): Promise<ResultadoAsaas<{ subcontaId: string; walletId: string }>> {
+  const resultado = await chamar<{ id?: unknown; walletId?: unknown }>("POST", "/accounts", {
     name: dados.nome,
     email: dados.email,
     cpfCnpj: dados.cpfCnpj,
@@ -271,52 +270,13 @@ export async function criarSubconta(dados: DadosSubconta): Promise<ResultadoAsaa
     ...(dados.complemento ? { complement: dados.complemento } : {}),
     province: dados.bairro,
     postalCode: dados.cep,
-  }, undefined, TIMEOUT_SUBCONTA_MS);
+  }, TIMEOUT_SUBCONTA_MS);
   if (!resultado.ok) return resultado;
   const { id, walletId } = resultado.dados;
-  const chave = resultado.dados.accessToken?.apiKey ?? resultado.dados.apiKey;
-  if (typeof id !== "string" || typeof walletId !== "string" || typeof chave !== "string" || !urlBase(chave)) {
+  if (typeof id !== "string" || typeof walletId !== "string") {
     return { ok: false, motivo: "resposta_invalida" };
   }
-  return { ok: true, dados: { subcontaId: id, walletId, chave } };
-}
-
-export type TipoChavePix = "CPF" | "CNPJ" | "EMAIL" | "PHONE" | "EVP";
-
-// Repasse: transfere da subconta do profissional pra chave Pix dele, com a chave de API da própria
-// subconta. referencia é o id do pagamento de consulta (o mesmo pagamento nunca vira duas transferências
-// do nosso lado: quem chama marca o repasse antes de reenviar).
-export async function transferirParaPix(params: {
-  chaveDaSubconta: string;
-  valor: number;
-  chavePix: string;
-  tipoChavePix: TipoChavePix;
-  referencia: string;
-}): Promise<ResultadoAsaas<{ transferenciaId: string; status: string | null }>> {
-  const resultado = await chamar<{ id?: unknown; status?: unknown }>(
-    "POST",
-    "/transfers",
-    {
-      value: params.valor,
-      operationType: "PIX",
-      pixAddressKey: params.chavePix,
-      pixAddressKeyType: params.tipoChavePix,
-      description: "Repasse de consulta",
-      externalReference: params.referencia,
-    },
-    params.chaveDaSubconta,
-  );
-  if (!resultado.ok) return resultado;
-  if (typeof resultado.dados.id !== "string") return { ok: false, motivo: "resposta_invalida" };
-  return { ok: true, dados: { transferenciaId: resultado.dados.id, status: typeof resultado.dados.status === "string" ? resultado.dados.status : null } };
-}
-
-// Saldo disponível na subconta (o repasse só sai quando o split já caiu).
-export async function saldoDaSubconta(chaveDaSubconta: string): Promise<ResultadoAsaas<{ saldo: number }>> {
-  const resultado = await chamar<{ balance?: unknown }>("GET", "/finance/balance", undefined, chaveDaSubconta);
-  if (!resultado.ok) return resultado;
-  if (typeof resultado.dados.balance !== "number") return { ok: false, motivo: "resposta_invalida" };
-  return { ok: true, dados: { saldo: resultado.dados.balance } };
+  return { ok: true, dados: { subcontaId: id, walletId } };
 }
 
 // Nome do cliente no Asaas, pra avisar o profissional de quem pagou. Lido na hora e não gravado.

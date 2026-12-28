@@ -3,7 +3,7 @@ import { removerEvento } from "@/lib/apoio/registro";
 import { atualizarPacienteDoPagamento, depsDoSupabase, eventoDoPaciente, type EventoDoPaciente } from "@/lib/pacientes/pagamento";
 import { prazoDias } from "@/lib/pacientes/regras";
 import { getServerClient } from "@/lib/supabase";
-import { avisarProfissional, fazerRepasse } from "./repasse";
+import { avisarProfissional } from "./repasse";
 import { atualizarPagamentoSeStatus, buscarPagamentoPor, registrarEventoConsulta, type AtualizacaoPagamento, type PagamentoEncontrado, type StatusPagamento } from "./registro";
 
 // Avisos do Asaas sobre pagamento de consulta. O webhook dos apoios (app/api/apoio/webhook) chama isto
@@ -35,13 +35,13 @@ function mudancaPara(tipo: string): { de: StatusPagamento[]; campos: Atualizacao
     case "PAYMENT_CONFIRMED":
       // Expirado ainda pode ser pago (o Pix vence no fim do dia); cancelado também, se o QR antigo foi
       // pago antes do cancelamento chegar ao banco do paciente.
-      return { de: ["aguardando", "expirado", "cancelado"], campos: { status: "pago", pago_em: agora, repasse: "pendente" } };
+      return { de: ["aguardando", "expirado", "cancelado"], campos: { status: "pago", pago_em: agora, repasse: "feito" } };
     case "PAYMENT_OVERDUE":
       return { de: ["aguardando"], campos: { status: "expirado" } };
     case "PAYMENT_DELETED":
       return { de: ["aguardando", "expirado"], campos: { status: "cancelado" } };
-    // Estorno feito no painel do Asaas. Se o repasse já saiu, o Asaas tira a parte do profissional da
-    // subconta dele; conferir no painel quando o saldo dela não cobrir.
+    // Estorno feito no painel do Asaas. O Asaas tira a parte do profissional da conta dele; conferir no
+    // painel quando o saldo dela não cobrir.
     case "PAYMENT_REFUNDED":
     case "PAYMENT_PARTIALLY_REFUNDED":
       return { de: ["pago", "aguardando", "expirado", "cancelado"], campos: { status: "estornado" } };
@@ -75,7 +75,7 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
     return NextResponse.json({ ok: true });
   }
 
-  // Mudou ou outro aviso já mudou: os dois casos terminam bem. A trava do repasse impede transferir duas vezes.
+  // Mudou ou outro aviso já mudou: os dois casos terminam bem.
   const resultado = await atualizarPagamentoSeStatus(pagamento.id, pagamento.status, mudanca.campos);
   if (resultado === "erro") {
     // Sem isso o reenvio do Asaas cairia como repetido e a consulta paga ficaria em aguardando pra sempre.
@@ -83,11 +83,9 @@ export async function tratarEventoConsulta(eventoId: string, tipo: string, event
     return NextResponse.json({ error: "indisponivel" }, { status: 503 });
   }
   if (resultado === "mudou" && mudanca.campos.status === "pago") {
-    // Falha no repasse fica marcada e a rotina diária tenta de novo; o aviso do Asaas não volta pra fila.
-    const repasse = await fazerRepasse(pagamento.id);
-    await avisarProfissional(pagamento, repasse);
+    await avisarProfissional(pagamento);
   }
-  // Depois do pagamento, nunca antes: o paciente não segura o repasse nem muda a resposta ao Asaas.
+  // Depois do pagamento, nunca antes: o paciente não segura o aviso nem muda a resposta ao Asaas.
   const doPaciente = eventoDoPaciente(mudanca.campos.status, pagamento.status, resultado);
   if (doPaciente) await atualizarPaciente(pagamento.id, doPaciente);
   return NextResponse.json({ ok: true });

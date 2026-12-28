@@ -12,10 +12,8 @@ export type Repasse = "pendente" | "enviando" | "feito" | "falhou";
 export type AtualizacaoPagamento = {
   status?: StatusPagamento;
   repasse?: Repasse | null;
-  repasse_motivo?: string | null;
   asaas_cliente_id?: string;
   asaas_cobranca_id?: string;
-  asaas_transferencia_id?: string;
   pago_em?: string;
 };
 
@@ -198,97 +196,25 @@ export async function registrarEventoConsulta(id: string, tipo: string, pagament
   return "erro";
 }
 
-// Trava do repasse (migração 0064): passa pra enviando só se ainda estiver pendente ou falhou.
-export async function travarRepasse(id: string): Promise<boolean> {
-  const supabase = getServerClient();
-  if (!supabase) return false;
-  const { data, error } = await supabase
-    .from("pagamentos_consulta")
-    .update({ repasse: "enviando", atualizado_em: new Date().toISOString() })
-    .eq("id", id)
-    .eq("status", "pago")
-    .in("repasse", ["pendente", "falhou"])
-    .select("id");
-  if (error) console.error("[consulta] travarRepasse falhou:", error.message);
-  return !error && (data?.length ?? 0) > 0;
-}
-
-export type DadosDoRepasse = {
-  repasseCentavos: number;
-  chaveCriptografada: string | null;
-  chavePix: string | null;
-  tipoChavePix: string | null;
-  // Profissional que já tinha conta no Asaas: só a carteira, sem subconta. O split já entrega a parte dele.
-  contaPropria: boolean;
-};
-
-export async function buscarDadosDoRepasse(pagamentoId: string): Promise<DadosDoRepasse | null> {
-  const supabase = getServerClient();
-  if (!supabase) return null;
-  const { data, error } = await supabase
-    .from("pagamentos_consulta")
-    .select("repasse_centavos, profissionais_cadastrados (asaas_wallet_id, asaas_subconta_id, asaas_subconta_chave, chave_pix, chave_pix_tipo)")
-    .eq("id", pagamentoId)
-    .maybeSingle();
-  if (error) console.error("[consulta] buscarDadosDoRepasse falhou:", error.message);
-  if (!data) return null;
-  const profissional = (Array.isArray(data.profissionais_cadastrados) ? data.profissionais_cadastrados[0] : data.profissionais_cadastrados) as
-    | { asaas_wallet_id: string | null; asaas_subconta_id: string | null; asaas_subconta_chave: string | null; chave_pix: string | null; chave_pix_tipo: string | null }
-    | null;
-  return {
-    repasseCentavos: data.repasse_centavos,
-    chaveCriptografada: profissional?.asaas_subconta_chave ?? null,
-    chavePix: profissional?.chave_pix ?? null,
-    tipoChavePix: profissional?.chave_pix_tipo ?? null,
-    contaPropria: Boolean(profissional?.asaas_wallet_id) && !profissional?.asaas_subconta_id,
-  };
-}
-
-// Repasses pra tentar de novo (rotina diária): pendentes ou que falharam.
-export async function buscarRepassesParaTentar(): Promise<string[]> {
-  const supabase = getServerClient();
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("pagamentos_consulta")
-    .select("id")
-    .eq("status", "pago")
-    .in("repasse", ["pendente", "falhou"])
-    .order("pago_em")
-    .limit(50);
-  if (error) console.error("[consulta] buscarRepassesParaTentar falhou:", error.message);
-  return (data ?? []).map((linha) => linha.id as string);
-}
-
-// Repasses parados em enviando há mais de 1 hora: resposta incerta do Asaas ou servidor que caiu no meio.
-export async function contarRepassesTravados(): Promise<number> {
-  const supabase = getServerClient();
-  if (!supabase) return 0;
-  const { count, error } = await supabase
-    .from("pagamentos_consulta")
-    .select("id", { count: "exact", head: true })
-    .eq("repasse", "enviando")
-    .lt("atualizado_em", new Date(Date.now() - 60 * 60 * 1000).toISOString());
-  if (error) console.error("[consulta] contarRepassesTravados falhou:", error.message);
-  return count ?? 0;
-}
-
-// Subconta do profissional. A chave de API já chega criptografada.
-export async function salvarSubconta(
-  profissionalId: string,
-  campos: { subcontaId: string; walletId: string; chaveCriptografada: string; chavePix: string; tipoChavePix: string },
-) {
+// Aceite do profissional pra enviar os dados dele ao Asaas (contrato de indicação, cláusulas 4.2.2 e 4.8).
+// Gravado antes do envio e guardado por pelo menos 5 anos (7.1 f).
+export async function registrarAceiteAsaas(profissionalId: string, versao: string) {
   const supabase = getServerClient();
   if (!supabase) return false;
   const { error } = await supabase
     .from("profissionais_cadastrados")
-    .update({
-      asaas_subconta_id: campos.subcontaId,
-      asaas_wallet_id: campos.walletId,
-      asaas_subconta_chave: campos.chaveCriptografada,
-      chave_pix: campos.chavePix,
-      chave_pix_tipo: campos.tipoChavePix,
-      recebe_pela_margem: true,
-    })
+    .update({ asaas_aceite_em: new Date().toISOString(), asaas_aceite_versao: versao })
+    .eq("id", profissionalId);
+  if (error) console.error("[consulta] registrarAceiteAsaas falhou:", error.message);
+  return !error;
+}
+
+export async function salvarSubconta(profissionalId: string, campos: { subcontaId: string; walletId: string }) {
+  const supabase = getServerClient();
+  if (!supabase) return false;
+  const { error } = await supabase
+    .from("profissionais_cadastrados")
+    .update({ asaas_subconta_id: campos.subcontaId, asaas_wallet_id: campos.walletId, recebe_pela_margem: true })
     .eq("id", profissionalId);
   if (error) console.error("[consulta] salvarSubconta falhou:", error.message);
   return !error;

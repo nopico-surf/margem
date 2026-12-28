@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
-import { criarSubconta, type DadosSubconta, type ResultadoAsaas, type TipoChavePix } from "@/lib/asaas";
+import { criarSubconta, type DadosSubconta, type ResultadoAsaas } from "@/lib/asaas";
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
 import { buscarProfissionalPorToken } from "@/lib/apoio/registro";
-import { criptografar } from "@/lib/consulta/cripto";
-import { salvarSubconta, situacaoDaSubconta } from "@/lib/consulta/registro";
+import { VERSAO_ACEITE_ASAAS } from "@/lib/consulta/aceite";
+import { registrarAceiteAsaas, salvarSubconta, situacaoDaSubconta } from "@/lib/consulta/registro";
 
-// Cadastro do profissional pra receber pagamento de consulta pela Margem: cria a subconta dele no Asaas
-// (pra onde o split manda a parte dele) e guarda a chave Pix pra onde o repasse sai. Só pelo link pessoal
-// do profissional (codigo_receber, com 8 aleatórios; não é o código do /plano). Depois do cadastro o link deixa de valer: qualquer alteração,
-// inclusive da chave Pix, é pedida à Margem pelo WhatsApp e feita à mão, nunca por esta rota.
+// Cadastro do profissional pra receber pagamento de consulta pela Margem: com o aceite dele, cria a conta
+// no Asaas (pra onde o split manda a parte dele). Só pelo link pessoal do profissional (codigo_receber, com
+// 8 aleatórios; não é o código do /plano). Depois do cadastro o link deixa de valer: qualquer alteração é
+// pedida à Margem pelo WhatsApp e feita à mão, nunca por esta rota.
 //
 // CPF, nascimento, endereço e renda só atravessam esta rota a caminho do Asaas: não são gravados nem vão
-// pra log. A chave de API da subconta é gravada criptografada (lib/consulta/cripto.ts).
+// pra log. A chave de API da conta criada não é guardada (lib/asaas.ts).
 
 // A criação da subconta no Asaas pode levar até 180 s (lib/asaas.ts).
 export const maxDuration = 200;
@@ -21,9 +21,7 @@ const SEM_CACHE ={ "Cache-Control": "no-store" };
 const TOKEN = /^[a-z]+(?:-[a-z]+)?-[a-km-np-z2-9]{8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
-const EVP = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TIPOS_EMPRESA = ["MEI", "LIMITED", "INDIVIDUAL", "ASSOCIATION"] as const;
-const TIPOS_CHAVE: TipoChavePix[] = ["CPF", "CNPJ", "EMAIL", "PHONE", "EVP"];
 
 function erro(codigo: string, status: number, extra?: Record<string, unknown>) {
   return NextResponse.json({ error: codigo, ...extra }, { status, headers: SEM_CACHE });
@@ -36,24 +34,6 @@ function textoDe(corpo: Record<string, unknown>, campo: string, maximo = 100) {
 
 function digitos(valor: unknown) {
   return typeof valor === "string" ? valor.replace(/\D/g, "") : "";
-}
-
-// Chave Pix conferida pelo tipo. Devolve a chave no formato que o Asaas espera, ou null.
-function normalizarChavePix(tipo: unknown, chave: unknown): { tipo: TipoChavePix; chave: string } | null {
-  const t = TIPOS_CHAVE.find((opcao) => opcao === tipo);
-  if (!t || typeof chave !== "string") return null;
-  const bruta = chave.trim();
-  if (t === "CPF" || t === "CNPJ") {
-    const documento = normalizarCpfCnpj(bruta);
-    if (!documento || (t === "CPF") !== (documento.length === 11)) return null;
-    return { tipo: t, chave: documento };
-  }
-  if (t === "EMAIL") return bruta.length <= 77 && EMAIL.test(bruta) ? { tipo: t, chave: bruta.toLowerCase() } : null;
-  if (t === "PHONE") {
-    const numero = digitos(bruta).replace(/^55(?=\d{10,11}$)/, "");
-    return /^\d{10,11}$/.test(numero) ? { tipo: t, chave: numero } : null;
-  }
-  return EVP.test(bruta) ? { tipo: t, chave: bruta.toLowerCase() } : null;
 }
 
 function dataValida(data: string) {
@@ -109,14 +89,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ nome: profissional.nome, email: profissional.email }, { headers: SEM_CACHE });
   }
 
-  const pix = normalizarChavePix(corpo.tipoChavePix, corpo.chavePix);
-  if (!pix) return erro("chave_pix_invalida", 400, { campo: "chavePix" });
-
-  // Sem a chave de criptografia, a subconta seria criada no Asaas e a chave dela se perderia: nem tenta.
-  if (!criptografar("conferencia")) {
-    console.error("[consulta] ASAAS_CHAVE_SUBCONTAS ausente ou inválida: cadastro de subconta bloqueado");
-    return erro("cadastro_indisponivel", 503, { motivo: "configuracao" });
-  }
+  if (corpo.aceite !== true) return erro("campo_invalido", 400, { campo: "aceite" });
 
   // Campo a campo, pra tela apontar qual corrigir.
   const cpfCnpj = normalizarCpfCnpj(corpo.cpfCnpj);
@@ -158,23 +131,12 @@ export async function POST(request: Request) {
     bairro,
     cep,
   };
+  // Sem o aceite gravado, nada vai pro Asaas.
+  if (!(await registrarAceiteAsaas(profissional.id, VERSAO_ACEITE_ASAAS))) return erro("cadastro_indisponivel", 503, { motivo: "banco" });
   const subconta = await criarSubconta(dados);
   if (!subconta.ok) return erroDoAsaas(subconta);
 
-  const chaveCriptografada = criptografar(subconta.dados.chave);
-  if (!chaveCriptografada) {
-    // A subconta existe no Asaas, mas sem a chave guardada o repasse não sai. O id vai pro log (não é
-    // dado pessoal) pra o Vitor resolver com o Asaas.
-    console.error(`[consulta] subconta ${subconta.dados.subcontaId} criada sem ASAAS_CHAVE_SUBCONTAS: chave não guardada`);
-    return erro("sem_confirmacao", 503);
-  }
-  const salvo = await salvarSubconta(profissional.id, {
-    subcontaId: subconta.dados.subcontaId,
-    walletId: subconta.dados.walletId,
-    chaveCriptografada,
-    chavePix: pix.chave,
-    tipoChavePix: pix.tipo,
-  });
+  const salvo = await salvarSubconta(profissional.id, subconta.dados);
   if (!salvo) {
     console.error(`[consulta] subconta ${subconta.dados.subcontaId} criada mas não gravada no profissional`);
     return erro("sem_confirmacao", 503);

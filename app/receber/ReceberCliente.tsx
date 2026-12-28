@@ -5,18 +5,20 @@ import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
 import { CardHeader } from "@/components/conversa/CardHeader";
+import { CheckBoxGroup } from "@/components/conversa/CheckBoxGroup";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { IconeAgendarWhatsapp, IconeConfirmado } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { LoaderTela } from "@/components/ui/LoaderTela";
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
+import { TEXTO_ACEITE_ASAAS } from "@/lib/consulta/aceite";
 import { CONTATOS } from "@/lib/contatos";
 
 // Cadastro do profissional pra receber o pagamento das consultas pela Margem (app/api/consulta/subconta).
 // O token vem depois do "#", como no /plano. Os campos são os que o Asaas exige pra criar a conta do
-// profissional (POST /accounts), mais a chave Pix do repasse. Quem já tem conta vê o link inválido e pede
-// qualquer alteração pelo WhatsApp.
+// profissional (POST /accounts), e o aceite dele pra esse envio. Quem já tem conta vê o link inválido e
+// pede qualquer alteração pelo WhatsApp.
 // Nada daqui fica no navegador depois de enviado. Página sem medição.
 
 const ROTA = "/receber";
@@ -35,21 +37,13 @@ type Campo =
   | "numero"
   | "complemento"
   | "bairro"
-  | "chavePix";
+  | "aceite";
 
 const TIPOS_EMPRESA = [
   { valor: "MEI", rotulo: "MEI" },
   { valor: "LIMITED", rotulo: "LTDA" },
   { valor: "INDIVIDUAL", rotulo: "Empresa individual" },
   { valor: "ASSOCIATION", rotulo: "Associação" },
-] as const;
-
-const TIPOS_CHAVE = [
-  { valor: "CPF", rotulo: "CPF" },
-  { valor: "CNPJ", rotulo: "CNPJ" },
-  { valor: "EMAIL", rotulo: "E-mail" },
-  { valor: "PHONE", rotulo: "Celular" },
-  { valor: "EVP", rotulo: "Chave aleatória" },
 ] as const;
 
 const ERROS: Record<Campo, string> = {
@@ -64,7 +58,7 @@ const ERROS: Record<Campo, string> = {
   numero: "Escreva o número.",
   complemento: "",
   bairro: "Escreva o bairro.",
-  chavePix: "Não conseguimos conferir essa chave Pix. Confira o tipo e a chave.",
+  aceite: "Marque a caixa acima para confirmar e enviar seus dados.",
 };
 
 const ERRO_INDISPONIVEL = "Não foi possível enviar agora. Tente de novo daqui a alguns minutos.";
@@ -119,9 +113,8 @@ export function ReceberCliente() {
     numero: "",
     complemento: "",
     bairro: "",
-    chavePix: "",
+    aceite: "",
   });
-  const [tipoChave, setTipoChave] = useState<string>("");
   const [erros, setErros] = useState<Partial<Record<Campo, string>>>({});
   const [erroGeral, setErroGeral] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -196,8 +189,6 @@ export function ReceberCliente() {
         return /^\d{8}$/.test(t);
       case "complemento":
         return true;
-      case "chavePix":
-        return t !== "" && tipoChave !== "";
       default:
         return t !== "";
     }
@@ -223,7 +214,7 @@ export function ReceberCliente() {
 
   async function enviar() {
     if (enviandoRef.current || semConfirmacao) return;
-    const campos: Campo[] = ["cpfCnpj", "email", "nascimento", "tipoEmpresa", "celular", "rendaMensal", "cep", "endereco", "numero", "bairro", "chavePix"];
+    const campos: Campo[] = ["cpfCnpj", "email", "nascimento", "tipoEmpresa", "celular", "rendaMensal", "cep", "endereco", "numero", "bairro", "aceite"];
     const invalidos = campos.filter((campo) => !conferir(campo));
     if (invalidos.length > 0) {
       setErros(Object.fromEntries(invalidos.map((campo) => [campo, ERROS[campo]])));
@@ -262,8 +253,7 @@ export function ReceberCliente() {
           numero: valores.numero,
           complemento: valores.complemento,
           bairro: valores.bairro,
-          chavePix: valores.chavePix,
-          tipoChavePix: tipoChave,
+          aceite: valores.aceite !== "",
         }),
       });
       const corpo = (await resposta.json().catch(() => null)) as { ok?: boolean; error?: string; campo?: Campo; recusa?: string } | null;
@@ -323,7 +313,7 @@ export function ReceberCliente() {
           <CardHeader
             as="h1"
             title="Seus dados para receber pela Margem"
-            description={`${nome}, o pagamento das consultas cai direto no seu Pix. Para isso, criamos uma conta no seu nome no Asaas, o sistema de pagamento da Margem. Depois, o Asaas manda um e-mail para você criar uma senha e enviar um documento com foto.`}
+            description={`${nome}, o pagamento das consultas cai na sua conta no Asaas, e é você quem transfere o dinheiro para o seu banco. Depois de enviar os dados aqui, o Asaas manda um e-mail para você criar sua senha e enviar um documento com foto.`}
           />
 
               {campo("cpfCnpj", "CPF ou CNPJ", { descricao: "Digite apenas números", inputMode: "numeric", autoComplete: "off", maxLength: 14 })}
@@ -351,26 +341,14 @@ export function ReceberCliente() {
               {campo("complemento", "Complemento (opcional)", { autoComplete: "address-line2", maxLength: 100 })}
               {campo("bairro", "Bairro", { autoComplete: "off", maxLength: 100 })}
 
-          <div className="receber-grupo">
-            <p className="text-medium-regular">Tipo da chave Pix</p>
-            <div className="familia-chips" role="group" aria-label="Tipo da chave Pix">
-              {TIPOS_CHAVE.map((tipo) => (
-                <Button
-                  key={tipo.valor}
-                  tamanho="medium"
-                  redondo
-                  variante={tipoChave === tipo.valor ? "primary" : "secondary"}
-                  onClick={() => {
-                    setTipoChave(tipo.valor);
-                    if (erros.chavePix) setErros((atuais) => ({ ...atuais, chavePix: undefined }));
-                  }}
-                >
-                  {tipo.rotulo}
-                </Button>
-              ))}
-            </div>
+          <div className="figma-checklist">
+            <CheckBoxGroup item={TEXTO_ACEITE_ASAAS} selected={valores.aceite !== ""} onChange={(marcado) => mudar("aceite", marcado ? "sim" : "")} />
           </div>
-          {campo("chavePix", "Chave Pix para receber o repasse", { autoComplete: "off", maxLength: 77 })}
+          {erros.aceite && (
+            <p className="plano-erro" role="alert">
+              {erros.aceite}
+            </p>
+          )}
 
           {erroGeral && (
             <p className="plano-erro" role="alert">
@@ -390,7 +368,7 @@ export function ReceberCliente() {
             <h1>Dados recebidos</h1>
           </div>
           <p className="plano-nota">
-            Abra o e-mail do Asaas para criar sua senha e enviar o documento. Depois da aprovação, o repasse de cada consulta cai direto na sua chave Pix.
+            Abra o e-mail do Asaas, crie sua senha e envie o documento. Depois da aprovação, o valor de cada consulta fica na sua conta Asaas e você transfere para o seu banco quando quiser.
           </p>
         </ContainerConteudo>
       )}
