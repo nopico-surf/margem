@@ -112,7 +112,7 @@ Um plano possível é não ter bebida em casa nos dias em que a vontade costuma 
 
 Muita gente toma para dormir ou para baixar a ansiedade. Por isso, a vontade costuma vir à noite, na hora de deitar, ou com um pensamento que não para.
 
-Não mude a dose por conta própria. O plano mira o que vem antes, e o [médico](#profissionais:psiquiatra) ajuda com o resto.
+Não mude a dose do remédio por conta própria. O plano trata das situações que dão vontade de usar. A dose é com o [médico](#profissionais:psiquiatra).
 :::
 
 :::se familia=remedio_indefinido
@@ -160,13 +160,13 @@ Pense em onde você costuma usar: numa festa, ou em casa à noite, para desligar
 
 Muita gente usa em grupo e começou cedo. Pense com quem e onde você usa: o seu plano pode ser ficar longe desses lugares por um tempo.
 
-Se for usar, nunca com saco ou pano no rosto, nem sem alguém por perto.
+Se usar, não cubra o rosto com saco ou pano e tenha alguém por perto.
 :::
 
 :::se familia=nps
 ## Se você usa K2, K9, spice ou drogas novas
 
-Repare de onde vem e o que vem junto. "Comprei de alguém diferente" também é sinal de risco, porque pode haver opioide forte misturado: use bem menos e nunca sem alguém por perto.
+Repare de onde vem e o que vem junto. Comprar de outra pessoa também é sinal de risco, porque pode ter opioide forte misturado. Se usar, use uma quantidade bem menor e tenha sempre alguém por perto.
 :::
 
 :::se familia=maconha

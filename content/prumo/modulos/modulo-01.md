@@ -140,7 +140,7 @@ Se acontecer, faça assim:
 4. No dia seguinte, veja o que aconteceu antes: onde você estava, com quem e como se sentia.
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
-Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, vá com bem menos, fique com alguém por perto e não misture com álcool ou remédios que dão sono. Ligue 192 se vier sonolência forte ou respiração lenta.
+Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, use uma quantidade bem menor, fique com alguém por perto e não misture com álcool ou remédios que dão sono. Ligue 192 se vier sonolência forte ou respiração lenta.
 :::
 
 :::se familia=apostas
@@ -236,7 +236,7 @@ Nunca engula o líquido. Ligue 192 se tiver lábios azulados ou falta de ar.
 
 Muitas vezes não dá para saber o que tem ali. Em São Paulo, já acharam opioides muito fortes em ervas vendidas como K.
 
-Se usar, vá com bem pouco e fique com alguém por perto. Ligue 192 se vier sonolência forte ou respiração lenta.
+Se usar, use uma quantidade bem pequena e fique com alguém por perto. Ligue 192 se vier sonolência forte ou respiração lenta.
 :::
 
 :::se familia=maconha

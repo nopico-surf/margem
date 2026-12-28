@@ -24,7 +24,7 @@ Arquivo: content/prumo/modulos/modulo-01.md. Aplicado no código, ainda não pub
 
 **No ar:** Se você ficou dias sem usar, o corpo perde a tolerância rápido, e a quantidade de antes pode ser demais. Use bem menos, nunca sem alguém por perto e sem misturar com álcool ou remédios que dão sono. Sonolência forte ou respiração lenta: ligue 192.
 
-**Novo:** Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, vá com bem menos, fique com alguém por perto e não misture com álcool ou remédios que dão sono. Ligue 192 se vier sonolência forte ou respiração lenta.
+**Novo:** Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode ser demais. Se usar, use uma quantidade bem menor, fique com alguém por perto e não misture com álcool ou remédios que dão sono. Ligue 192 se vier sonolência forte ou respiração lenta.
 
 ## 5
 
@@ -96,7 +96,7 @@ Arquivo: content/prumo/modulos/modulo-01.md. Aplicado no código, ainda não pub
 
 **No ar:** Por isso: comece com bem pouco, nunca sem alguém por perto, e sonolência forte ou respiração lenta é caso de 192.
 
-**Novo:** Se usar, vá com bem pouco e fique com alguém por perto. Ligue 192 se vier sonolência forte ou respiração lenta.
+**Novo:** Se usar, use uma quantidade bem pequena e fique com alguém por perto. Ligue 192 se vier sonolência forte ou respiração lenta.
 
 ## 17
 
