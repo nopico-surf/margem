@@ -5,7 +5,7 @@ import { ComoFuncionaComProfissional } from "@/components/profissionais/ComoFunc
 import { buscarProfissionalPorSlug, buscarTodosProfissionaisAtivos, type ProfissionalCadastrado } from "@/lib/supabase";
 import { anoAtualCacheado } from "@/lib/ano-atual";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
-import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
+import { imagemDoProfissional, OG_SITE_NAME } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,15 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titulo = `${profissional.nome}, ${especialidade} | Margem`;
   const descricao = resumo(profissional.bio) ?? `${especialidade} parceira da Margem.`;
 
-  // SVG não serve de preview em WhatsApp e afins: sem foto de verdade, fica a imagem padrão.
-  const temFoto = profissional.foto_url && !profissional.foto_url.toLowerCase().endsWith(".svg");
-  const imagem = temFoto ? { url: profissional.foto_url!, alt: profissional.nome } : OG_IMAGE_PADRAO;
+  const imagem = imagemDoProfissional(profissional);
 
   return {
     title: titulo,
     description: descricao,
     alternates: { canonical: `/profissionais/${slug}` },
     openGraph: { type: "profile", title: titulo, description: descricao, images: [imagem], siteName: OG_SITE_NAME },
+    twitter: { card: "summary_large_image", images: [imagem] },
   };
 }
 
