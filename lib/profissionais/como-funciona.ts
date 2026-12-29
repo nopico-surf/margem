@@ -645,23 +645,51 @@ export function tituloComoFuncionaCom(nome: string): string {
   return `Como funciona com ${nome}`;
 }
 
-export function passosComProfissional(nome: string, especialidade: Especialidade, peloSite = false): ItemTexto[] {
+// Quem recebe pelo site tem um passo a passo por caminho, escolhido no seletor da página. Sem `caminho`
+// é o profissional que só agenda por WhatsApp pela Margem, sem seletor.
+export type CaminhoDoAgendamento = "site" | "whatsapp";
+
+export function passosComProfissional(
+  nome: string,
+  especialidade: Especialidade,
+  caminho?: CaminhoDoAgendamento,
+): ItemTexto[] {
   const psicologo = especialidade === "psicologo";
+  const online = psicologo
+    ? "Por videochamada, de onde você estiver. Cada sessão dura 50 minutos."
+    : "Por videochamada, de onde você estiver. A consulta dura de 30 a 50 minutos, em média, conforme o que ela pede.";
+  const tituloOnline = psicologo ? "Sessão online" : "Consulta online";
+
+  if (caminho === "site") {
+    const faixa = psicologo ? "de R$ 75 a R$ 250" : "de R$ 130 a R$ 320, com retornos incluídos";
+    return [
+      {
+        titulo: "1. Escolha horários e valor",
+        texto: `Toque em "Agendar pelo site", marque pelo menos 3 dias com os horários que funcionam melhor para você e escolha o valor, ${faixa}. O tempo e o cuidado não mudam com o valor.`,
+      },
+      { titulo: "2. Pague por Pix", texto: "Você informa seus dados e paga por Pix." },
+      {
+        titulo: "3. Envie a mensagem",
+        texto:
+          'Depois de pagar, você toca em "Chamar no WhatsApp" e envia a mensagem pronta com seus dias e horários para combinar direto. Se precisar, pode pedir o dinheiro de volta.',
+      },
+      { titulo: `4. ${tituloOnline}`, texto: online },
+    ];
+  }
+
   return [
     {
       titulo: "1. Envie os dias e horários que você pode",
-      texto: `Toque em "Agendar por WhatsApp" e conte quais dias e horários funcionam melhor para você.${peloSite ? " Ou toque em \"Agendar pelo site\", indique os dias e horários, pague por Pix e receba o WhatsApp do profissional." : ""}`,
+      texto:
+        caminho === "whatsapp"
+          ? 'Toque em "Agendar por WhatsApp" para abrir uma conversa com a Margem. Complete a mensagem com os dias e horários que funcionam melhor para você.'
+          : 'Toque em "Agendar por WhatsApp" e conte quais dias e horários funcionam melhor para você.',
     },
     {
       titulo: "2. A Margem faz a ponte",
-      texto: `Conversamos com ${nome} e retornamos para você até encontrarmos um horário bom para os dois.`,
+      texto: `Conversamos com ${nome} e retornamos para você até encontrarmos um horário bom para os dois.${caminho === "whatsapp" ? " Você combina o pagamento, por Pix ou cartão, na hora de agendar." : ""}`,
     },
-    {
-      titulo: "3. Sessão online",
-      texto: psicologo
-        ? "Por videochamada, de onde você estiver. Cada sessão dura 50 minutos."
-        : "Por videochamada, de onde você estiver. A consulta dura de 30 a 50 minutos, em média, conforme o que ela pede.",
-    },
+    { titulo: `3. ${tituloOnline}`, texto: online },
     {
       titulo: "4. Você escolhe o valor",
       texto: psicologo

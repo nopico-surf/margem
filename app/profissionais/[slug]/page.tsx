@@ -107,7 +107,11 @@ export default async function ProfissionalPage({ params }: Props) {
         rota={`/profissionais/${slug}`}
         anoAtual={await anoAtualCacheado()}
       >
-        <ComoFuncionaComProfissional profissional={profissional} />
+        <ComoFuncionaComProfissional
+          nome={profissional.nome}
+          especialidade={profissional.especialidade}
+          peloSite={profissional.recebe_pela_margem}
+        />
       </ProfissionalDetalhe>
     </>
   );

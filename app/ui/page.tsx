@@ -748,8 +748,8 @@ export default async function GaleriaDeComponentes() {
         <SecaoComoFunciona especialidade="psicologo" />
         <SecaoComoFunciona especialidade="psiquiatra" />
         <FaqProfissionais grupos={faqPara(null)} />
-        <ComoFuncionaComProfissional profissional={profissionalMock(0)} />
-        <ComoFuncionaComProfissional profissional={{ ...profissionalMock(1), especialidade: "psiquiatra" }} />
+        <ComoFuncionaComProfissional nome={profissionalMock(0).nome} especialidade="psicologo" />
+        <ComoFuncionaComProfissional nome={profissionalMock(1).nome} especialidade="psiquiatra" peloSite />
       </section>
 
       <section className="galeria-secao">
