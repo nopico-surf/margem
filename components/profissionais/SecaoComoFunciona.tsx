@@ -1,10 +1,5 @@
-import type { ReactNode } from "react";
-import { CardHomeHeader } from "@/components/app/CardHomeHeader";
 import { CardsLp } from "@/components/bem-vindo/CardsLp";
-import { ActionRow } from "@/components/conversa/ActionRow";
 import { CardHeader } from "@/components/conversa/CardHeader";
-import { IconeAgendarWhatsapp } from "@/components/icons";
-import { GlifoFactCheck, GlifoForum, GlifoPsychology } from "@/components/icons/glifos";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import {
@@ -26,24 +21,13 @@ import {
   type Link,
 } from "@/lib/profissionais/como-funciona";
 import { FaqProfissionais } from "./FaqProfissionais";
+import { PassosDoAgendamento } from "./PassosDoAgendamento";
 
 // "Como funciona" abaixo da lista em /profissionais e /profissionais/psiquiatras. Componente de
 // servidor, pra o texto sair inteiro no HTML. Blocos de docs/profissionais/como-funciona-conteudo.md,
 // recortados por especialidade. Escondidos por enquanto (04/12/2026): "Sem julgamento", "Sua privacidade",
 // "Se agora nem R$ 75 cabe" e "O valor muda. O cuidado, não." (seguem no arquivo de dados). A faixa
 // que corre de "Terapia também é pra se conhecer" saiu dos profissionais. Os textos moram em lib/profissionais/como-funciona.ts.
-
-// Mesma cor dos ícones dos cards de caminho da home. O do WhatsApp não recebe cor por propriedade: a
-// dele vem do CSS (.profissionais-como-funciona .pathway-icon).
-const COR_DO_ICONE = "var(--colors-brand-primary-700)";
-
-// Um ícone por passo, na ordem dos passos de comoFuncionaPara. Os passos do perfil usam os mesmos.
-export const ICONES_DOS_PASSOS: ReactNode[] = [
-  <GlifoPsychology key="escolher" className="pathway-icon familia-icone-compensado" size={28} color={COR_DO_ICONE} />,
-  <IconeAgendarWhatsapp key="whatsapp" className="pathway-icon" size={28} />,
-  <GlifoForum key="sessao" className="pathway-icon" size={28} color={COR_DO_ICONE} />,
-  <GlifoFactCheck key="valor" className="pathway-icon" size={28} color={COR_DO_ICONE} />,
-];
 
 function Botoes({ botoes }: { botoes: Link[] }) {
   return (
@@ -109,17 +93,7 @@ export function SecaoComoFunciona({ especialidade }: { especialidade: Especialid
       <section className="familia-lp-secao">
         <h2 className="home-secao-titulo">{como.titulo}</h2>
         <p className="text-medium-regular">{como.texto}</p>
-        <ActionRow className="pathway-list">
-          {como.passos.map((passo, indice) => (
-            <CardHomeHeader
-              key={passo.titulo}
-              titulo={passo.titulo}
-              descricao={passo.texto}
-              icone={ICONES_DOS_PASSOS[indice]}
-              acao={null}
-            />
-          ))}
-        </ActionRow>
+        <PassosDoAgendamento passos={como.passos} passosDoSite={como.passosDoSite} />
         <Botoes botoes={botoes} />
       </section>
 

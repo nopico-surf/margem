@@ -35,7 +35,14 @@ export const LINK_REDES_PUBLICAS: Link = { rotulo: "Ver redes de apoio públicas
 // A1
 
 // Uma versão por aba (textos de 08/12/2026): psicólogos e médicos.
-type ComoFunciona = { titulo: string; texto: string; passos: ItemTexto[]; botoes: Link[] };
+// `passos` é o caminho por WhatsApp e `passosDoSite` é o "Agendar pelo site", escolhidos no seletor.
+type ComoFunciona = {
+  titulo: string;
+  texto: string;
+  passos: ItemTexto[];
+  passosDoSite: ItemTexto[];
+  botoes: Link[];
+};
 
 const TITULO_COMO_FUNCIONA = "Como funciona o atendimento online na Margem";
 
@@ -51,7 +58,7 @@ export const COMO_FUNCIONA_PSICOLOGOS: ComoFunciona = {
     {
       titulo: "2. A Margem faz a ponte",
       texto:
-        'Toque em "Agendar por WhatsApp" e diga quando você pode. Conversamos com o profissional até achar um horário bom para os dois. Em quem tem o botão "Agendar pelo site", você também pode indicar dias e horários, pagar por Pix e receber o WhatsApp do profissional.',
+        'Toque em "Agendar por WhatsApp" para abrir uma conversa com a Margem. Complete a mensagem com os dias e horários que funcionam melhor para você. Conversamos com o profissional até encontrarmos um horário bom para os dois. Você combina o pagamento, por Pix ou cartão, na hora de agendar.',
     },
     {
       titulo: "3. Sessão online",
@@ -61,6 +68,26 @@ export const COMO_FUNCIONA_PSICOLOGOS: ComoFunciona = {
     {
       titulo: "4. Você escolhe o valor",
       texto: "De R$ 75 a R$ 250, sem precisar justificar. O tempo e o cuidado não mudam com o valor.",
+    },
+  ],
+  passosDoSite: [
+    {
+      titulo: "1. Escolha quem vai te atender",
+      texto: 'Veja a formação, a abordagem e os temas de cada profissional. Escolha quem tem o botão "Agendar pelo site".',
+    },
+    {
+      titulo: "2. Escolha horários e valor",
+      texto:
+        'Toque em "Agendar pelo site", marque pelo menos 3 dias com os horários que funcionam melhor para você e escolha o valor, de R$ 75 a R$ 250. O tempo e o cuidado não mudam com o valor. Depois, você informa seus dados e paga por Pix.',
+    },
+    {
+      titulo: "3. Combine com o profissional",
+      texto:
+        'Depois de pagar, você toca em "Chamar no WhatsApp" e envia a mensagem pronta, com seus dias e horários, para combinar direto com o profissional. Se precisar, pode pedir o dinheiro de volta.',
+    },
+    {
+      titulo: "4. Sessão online",
+      texto: "Por videochamada, no celular ou computador, de onde você se sentir à vontade. Cada sessão dura 50 minutos.",
     },
   ],
   botoes: [LINK_VER_PSICOLOGOS],
@@ -78,7 +105,7 @@ export const COMO_FUNCIONA_MEDICOS: ComoFunciona = {
     {
       titulo: "2. A Margem faz a ponte",
       texto:
-        'Toque em "Agendar por WhatsApp" e diga quando você pode. Conversamos com o médico até achar um horário bom para os dois. Em quem tem o botão "Agendar pelo site", você também pode indicar dias e horários, pagar por Pix e receber o WhatsApp do profissional.',
+        'Toque em "Agendar por WhatsApp" para abrir uma conversa com a Margem. Complete a mensagem com os dias e horários que funcionam melhor para você. Conversamos com o médico até encontrarmos um horário bom para os dois. Você combina o pagamento, por Pix ou cartão, na hora de agendar.',
     },
     {
       titulo: "3. Consulta online",
@@ -89,6 +116,26 @@ export const COMO_FUNCIONA_MEDICOS: ComoFunciona = {
       titulo: "4. Você escolhe o valor",
       texto:
         "De R$ 130 a R$ 320, sem precisar justificar, retornos incluídos. O tempo e o cuidado não mudam com o valor.",
+    },
+  ],
+  passosDoSite: [
+    {
+      titulo: "1. Escolha quem vai te atender",
+      texto: 'Veja a formação, a área e os temas de cada médico. Escolha quem tem o botão "Agendar pelo site".',
+    },
+    {
+      titulo: "2. Escolha horários e valor",
+      texto:
+        'Toque em "Agendar pelo site", marque pelo menos 3 dias com os horários que funcionam melhor para você e escolha o valor, de R$ 130 a R$ 320, com retornos incluídos. O tempo e o cuidado não mudam com o valor. Depois, você informa seus dados e paga por Pix.',
+    },
+    {
+      titulo: "3. Combine com o médico",
+      texto:
+        'Depois de pagar, você toca em "Chamar no WhatsApp" e envia a mensagem pronta, com seus dias e horários, para combinar direto com o médico. Se precisar, pode pedir o dinheiro de volta.',
+    },
+    {
+      titulo: "4. Consulta online",
+      texto: "Por videochamada, no celular ou computador, de onde você se sentir à vontade. A consulta dura de 30 a 50 minutos, em média.",
     },
   ],
   botoes: [LINK_VER_PSIQUIATRAS],
