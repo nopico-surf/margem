@@ -45,7 +45,7 @@ Fontes:
 
 Quando você usa menos, sobra tempo. Também podem fazer falta o alívio rápido e, às vezes, a turma. Se nada entrar nesse lugar, fica mais fácil voltar a usar como antes.
 
-Por isso, nesta semana você escolhe coisas que dão um pouco do que o uso dava e não te cobram tanto depois.
+Por isso, nesta semana você escolhe coisas que te dão um pouco do que o uso dava, sem cobrar o mesmo preço depois.
 
 :::se meta=entender
 Você escolheu entender antes de decidir. Esta semana serve mesmo se você não mudar o uso: saber o que te faz bem ajuda a decidir.
@@ -85,7 +85,7 @@ No exercício, você coloca na sua lista até 6 coisas. Pode ser algo bem simple
 
 Às vezes, quase todo mundo por perto também usa. Procure pelo menos uma pessoa que não use: um parente, um amigo antigo, alguém do trabalho, do bairro, da sua religião ou de um grupo.
 
-Se não vier ninguém à cabeça, tudo bem. Você pode começar por um grupo de apoio ou por um serviço.
+Se não vier ninguém à cabeça, tudo bem. Você pode começar por um [psicólogo parceiro](#profissionais:psicologo), um grupo de apoio ou um serviço.
 
 ## O que te deixa em paz
 
@@ -98,7 +98,7 @@ Separe um momento para isso nesta semana, mesmo que sejam 10 minutos.
 
 Escolha algo para fazer no fim do dia, na hora em que você costuma beber, como um banho ou uma caminhada. E marque um encontro fora do bar.
 
-O AA (Alcoólicos Anônimos) é o grupo com mais estudos: para quem quer parar de beber, frequentar está ligado a ficar mais tempo sem beber. Se a sua meta é usar menos, o CAPS AD (serviço do SUS para álcool e outras drogas) e a UBS também atendem.
+O AA (Alcoólicos Anônimos) é o grupo com mais estudos: para quem quer parar de beber, frequentar está ligado a ficar mais tempo sem beber. Se a sua meta é usar menos, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD (serviço do SUS para álcool e outras drogas) e a UBS também atendem.
 :::
 
 :::se familia=calmante
@@ -106,7 +106,7 @@ O AA (Alcoólicos Anônimos) é o grupo com mais estudos: para quem quer parar d
 
 Coloque na lista o que te acalma no fim do dia: um banho, uma música, uma conversa, deitar sempre no mesmo horário.
 
-Isso não substitui o acompanhamento: diminuir o remédio continua sendo um plano com o [médico](#profissionais:psiquiatra).
+Isso não substitui o acompanhamento. Para diminuir o remédio, combine como fazer isso com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com o seu médico.
 :::
 
 :::se familia=remedio_indefinido
@@ -114,7 +114,7 @@ Isso não substitui o acompanhamento: diminuir o remédio continua sendo um plan
 
 Coloque na lista o que já te ajudou um pouco a dormir, se acalmar ou aliviar dor, mesmo que não resolva tudo.
 
-Peça a uma pessoa de confiança para ir com você à UBS. Lá, pergunte que remédio é esse e como diminuir com segurança.
+Para descobrir que remédio é, marque uma consulta com um [psiquiatra parceiro](#profissionais:psiquiatra) ou vá à UBS, se puder com uma pessoa de confiança. Pergunte também como diminuir com segurança.
 :::
 
 :::se familia=opioide
@@ -122,7 +122,9 @@ Peça a uma pessoa de confiança para ir com você à UBS. Lá, pergunte que rem
 
 Se o uso começou por dor, fale com o [médico](#profissionais:psiquiatra) sobre o que mais pode ajudar com ela.
 
-O NA tem grupos em muitas cidades e material em português. E existe tratamento com remédio para quem usa opioide: vale conversar sobre isso com um [médico](#profissionais:psiquiatra) ou no CAPS AD.
+Se você usa opioide, existe tratamento com remédio. Converse sobre isso com um [psiquiatra parceiro](#profissionais:psiquiatra), com outro médico ou no CAPS AD.
+
+O NA (Narcóticos Anônimos) tem grupos em muitas cidades e material em português.
 :::
 
 :::se familia=estimulante
@@ -130,7 +132,7 @@ O NA tem grupos em muitas cidades e material em português. E existe tratamento 
 
 Veja onde dá para descansar mais, mesmo que seja uma hora num dia da semana.
 
-Dinheiro na mão costuma dar vontade. Separe antes o dinheiro das contas e escolha programas baratos. O NA (Narcóticos Anônimos) e o CAPS AD recebem quem usa cocaína, crack e outros estimulantes.
+Dinheiro na mão costuma dar vontade. Separe antes o dinheiro das contas e escolha programas baratos. Um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD e o NA (Narcóticos Anônimos) recebem quem usa cocaína, crack e outros estimulantes.
 :::
 
 :::se familia=empatogeno
@@ -146,7 +148,7 @@ Chame pelo menos um amigo que também vá sem usar.
 
 Isso também pode vir de outros jeitos: meditar, caminhar sem pressa, fazer ou ver arte, conversar com calma com alguém.
 
-Se vem muita angústia junto, um [psicólogo](#profissionais:psicologo) pode ajudar.
+Se vem muita angústia junto, um [psicólogo parceiro](#profissionais:psicologo) pode ajudar.
 :::
 
 :::se familia=dissociativo
@@ -154,7 +156,7 @@ Se vem muita angústia junto, um [psicólogo](#profissionais:psicologo) pode aju
 
 Coloque na lista outros jeitos de dar uma pausa na cabeça: dormir mais cedo, um banho demorado, música no fone, um esporte.
 
-Se o seu caso é o óxido nitroso, o gás dos balões, formigamento ou fraqueza nas pernas são motivo para procurar a UBS logo.
+Se você usa óxido nitroso, o gás dos balões, e sente formigamento ou fraqueza nas pernas, procure a UBS logo.
 :::
 
 :::se familia=inalante
@@ -170,7 +172,7 @@ O CAPS AD atende pessoas de todas as idades, de graça.
 
 Faça uma lista de coisas baratas e perto de você para os horários em que a vontade costuma aparecer.
 
-O CAPS AD e o NA (Narcóticos Anônimos) recebem quem usa essas substâncias.
+Um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD e o NA (Narcóticos Anônimos) recebem quem usa essas substâncias.
 :::
 
 :::se familia=maconha
@@ -178,7 +180,7 @@ O CAPS AD e o NA (Narcóticos Anônimos) recebem quem usa essas substâncias.
 
 Escolha outra opção para cada momento: uma para o fim do dia, uma para a hora de deitar e uma para quando sobra tempo.
 
-O NA (Narcóticos Anônimos) recebe quem quer parar de usar maconha, e o CAPS AD também.
+Um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) e o CAPS AD atendem quem quer parar ou usar menos. O NA (Narcóticos Anônimos) recebe quem quer parar de usar maconha.
 :::
 
 :::se familia=nicotina
@@ -186,7 +188,9 @@ O NA (Narcóticos Anônimos) recebe quem quer parar de usar maconha, e o CAPS AD
 
 Mude o que acontece nesses minutos: outra bebida, outro lugar para a pausa, uma caminhada curta.
 
-Na UBS, o SUS oferece grupo para parar de fumar, com 4 encontros semanais e acompanhamento por até um ano. Quando indicado, há adesivo, goma e pastilha de nicotina e outro remédio, de graça.
+Um [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar você a parar. Na UBS, o SUS tem grupo para parar de fumar, com 4 encontros semanais e até 1 ano de acompanhamento.
+
+Se a equipe indicar, há remédio de graça, como adesivo, goma e pastilha de nicotina.
 :::
 
 :::se familia=apostas
@@ -194,13 +198,15 @@ Na UBS, o SUS oferece grupo para parar de fumar, com 4 encontros semanais e acom
 
 A aposta costuma ocupar o tempo livre. Na sua lista, prefira o que é de graça e perto.
 
-Para o dinheiro, um começo possível:
+Para cuidar do dinheiro, você pode começar assim:
 
-- listar todas as dívidas, com valor e com quem;
+- listar todas as dívidas: o valor e para quem você deve;
 - pedir a alguém de confiança para cuidar do cartão ou da conta por um tempo;
 - não pegar empréstimo para apostar ou para cobrir aposta.
 
-Os Jogadores Anônimos têm reuniões on-line para todo o país. Se a dívida trouxer vontade de sumir, ligue 188.
+Os Jogadores Anônimos têm reuniões online para todo o país. Se a dívida trouxer vontade de sumir, ligue 188.
+
+Para cuidar das apostas, você também pode falar com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra).
 :::
 
 :::se familia=outra
@@ -208,7 +214,7 @@ Os Jogadores Anônimos têm reuniões on-line para todo o país. Se a dívida tr
 
 Pense no que o uso te dava e procure outra coisa que dê um pouco disso, mesmo pequena.
 
-O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que você usa: isso ajuda quem atende.
+Um [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que você usa: isso ajuda quem atende.
 :::
 
 ## Exercício da semana
@@ -229,16 +235,10 @@ O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que 
 **Um plano para o dinheiro:** Liste as dívidas e escolha quem pode cuidar do cartão ou da conta por um tempo.
 :::
 
-## Na prática, nesta semana
-
-- Dar notas de novo para a sua vida e comparar com as da semana 1.
-- Colocar na sua lista as coisas que te fazem bem.
-- Colocar duas atividades na agenda, de preferência de graça e perto.
-- Mandar uma mensagem para uma pessoa que não use, ou conhecer um grupo.
-- Reservar alguns minutos para o que te deixa em paz.
-
 ## Onde buscar ajuda
 
+- **Psicólogo:** um [psicólogo parceiro](#profissionais:psicologo) pode ajudar você a escolher o que colocar no lugar do uso.
+- **Psiquiatra:** um [psiquiatra parceiro](#profissionais:psiquiatra) pode acompanhar você, principalmente se você toma remédio ou passa mal quando para de usar.
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades.
 - **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa.
 
@@ -259,7 +259,7 @@ O CAPS AD e a UBS atendem quem usa qualquer substância. Conte exatamente o que 
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-Esses grupos costumam ser para quem quer parar. Se a sua meta é outra, o CAPS AD, a UBS e um [psicólogo](#profissionais:psicologo) também atendem.
+Os grupos de apoio costumam ser para quem quer parar. Se a sua meta é outra, um [psicólogo parceiro](#profissionais:psicologo), o CAPS AD e a UBS também atendem.
 
 @profissionais psicologo
 
