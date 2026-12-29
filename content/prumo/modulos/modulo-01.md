@@ -154,7 +154,7 @@ Se você perdeu muito dinheiro, não tente recuperar apostando. Ligue 188, de gr
 
 Se você bebe todo dia, parar de uma vez pode causar convulsão ou confusão até 2 ou 3 dias depois. Mesmo passando bem no primeiro dia, o perigo continua.
 
-Existem remédios que ajudam a beber menos ou a parar. Quem receita é um médico: pergunte na UBS ou no CAPS AD.
+Existem remédios que ajudam a beber menos ou a parar. Quem receita é um médico: pergunte a um [psiquiatra parceiro](#profissionais:psiquiatra) ou procure a UBS ou o CAPS AD.
 :::
 
 :::se familia=calmante
@@ -162,7 +162,7 @@ Existem remédios que ajudam a beber menos ou a parar. Quem receita é um médic
 
 Muita gente começou a tomar o remédio com receita, para dormir ou para a ansiedade. Com o tempo, o corpo se acostuma. Parar de uma vez pode causar convulsão e confusão, às vezes só depois de vários dias.
 
-Seja qual for a sua meta, parar ou diminuir precisa ser aos poucos e com um médico. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
+Seja qual for a sua meta, parar ou diminuir precisa ser aos poucos, com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com um médico na UBS ou no CAPS AD. Isso vale também para GHB, barbitúricos, pregabalina e gabapentina.
 :::
 
 :::se familia=remedio_indefinido
@@ -170,7 +170,7 @@ Seja qual for a sua meta, parar ou diminuir precisa ser aos poucos e com um méd
 
 Não sabe qual é o remédio? Parar de uma vez pode causar uma abstinência perigosa, e misturar com álcool pode afetar a respiração. Não pare de uma vez e não misture.
 
-Leve a caixa ou a receita a uma UBS e pergunte o que é e como diminuir com segurança.
+Mostre a caixa ou a receita a um [psiquiatra parceiro](#profissionais:psiquiatra), ou leve a uma UBS, para saber o que é e como diminuir com segurança.
 :::
 
 :::se familia=opioide
@@ -178,7 +178,7 @@ Leve a caixa ou a receita a uma UBS e pergunte o que é e como diminuir com segu
 
 Com codeína, tramadol, morfina ou outros opioides, ficar sem usar costuma ser muito sofrido, mas raramente ameaça a vida. O maior risco é voltar a usar após dias sem: o corpo desacostuma e a quantidade de antes pode parar a respiração.
 
-Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um médico do CAPS AD ou da UBS.
+Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um [psiquiatra parceiro](#profissionais:psiquiatra) ou a um médico do CAPS AD ou da UBS.
 :::
 
 :::se familia=estimulante
@@ -186,7 +186,7 @@ Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um méd
 
 Ligue 192 se sentir dor no peito. Misturar com álcool pesa mais no coração.
 
-Nos estudos, programas só pelo celular ajudaram pouco quem usa estimulantes, e funcionaram melhor junto com atendimento. Por isso, vale procurar um CAPS AD ou um grupo já nesta semana.
+Nos estudos, programas só pelo celular ajudaram pouco quem usa estimulantes, e funcionaram melhor junto com atendimento. Por isso, vale procurar um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), um CAPS AD ou um grupo já nesta semana.
 :::
 
 :::se familia=empatogeno
@@ -250,9 +250,9 @@ Nos primeiros dias sem, é comum dormir mal e sentir irritação. Costuma melhor
 :::se familia=nicotina
 ## Se você fuma ou usa cigarro eletrônico
 
-O SUS tem tratamento de graça na UBS: grupo e, quando for o caso, adesivo, goma, pastilha ou remédio. Cigarro eletrônico não é um jeito de parar, e a venda é proibida no Brasil.
+Você pode contar com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra). Na UBS, o SUS também tem tratamento de graça: grupo e, quando for o caso, adesivo, goma, pastilha ou remédio. Cigarro eletrônico não é um jeito de parar, e a venda é proibida no Brasil.
 
-Toma remédio psiquiátrico? Procure o médico antes de parar de fumar: a dose pode precisar de ajuste.
+Toma remédio psiquiátrico? Antes de parar de fumar, fale com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com o médico que receitou: a dose pode precisar de ajuste.
 :::
 
 :::se familia=apostas
@@ -266,9 +266,9 @@ O SUS atende online, de graça e em sigilo, quem tem problema com apostas. No ap
 :::se familia=outra
 ## Se a substância não está na lista
 
-Se você não sabe o que é a substância que usa, não pare de uma vez sem falar com um médico. Não misture com álcool ou remédios que dão sono. Se usar, tenha sempre alguém por perto.
+Se você não sabe o que é a substância que usa, não pare de uma vez sem falar com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com um médico na UBS ou no CAPS AD. Não misture com álcool ou remédios que dão sono. Se usar, tenha sempre alguém por perto.
 
-No CAPS AD, você pode contar o que usa e receber orientação.
+Você pode contar o que usa a um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou no CAPS AD, e receber orientação.
 :::
 
 ## O que te dá força?
@@ -309,9 +309,9 @@ Responda às três perguntas sobre o que o uso tira de você. As respostas ficam
 
 ## Onde pedir ajuda
 
+- **Psicólogos e psiquiatras:** os parceiros da Margem atendem online, com valor social.
 - **UBS:** o posto de saúde do bairro, de graça. Dá para marcar consulta e pedir encaminhamento.
 - **CAPS AD:** o serviço do SUS para álcool e outras drogas, de graça. Em muitas cidades, dá para chegar sem marcar.
 - **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
-- **Psicólogos e psiquiatras:** os parceiros da Margem atendem online, com valor social.
 - **188 (CVV):** para conversar, a qualquer hora.
 - **192 (SAMU):** para emergência.

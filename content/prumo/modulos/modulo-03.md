@@ -105,7 +105,7 @@ A vontade costuma vir em horários certos, como o fim do expediente. Deixe pront
 :::se familia=calmante,remedio_indefinido
 ## Se você usa calmante ou outro remédio
 
-Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontecer, fale com um [médico](#profissionais:psiquiatra). Pode ser hora de fazer ou ajustar com ele um plano para diminuir o remédio.
+Às vezes o que parece vontade é o corpo sentindo falta do remédio, com ansiedade e insônia. Se isso acontecer, fale com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com o médico que receitou. Pode ser hora de fazer ou ajustar um plano para diminuir o remédio.
 :::
 
 :::se familia=opioide
@@ -147,7 +147,7 @@ Se a vontade vier num lugar onde você costuma usar, sair de lá é o primeiro p
 :::se familia=nps
 ## Se você usa K2, K9, spice ou drogas novas
 
-Quem usa com frequência e para pode ter tremor, coração disparado ou ideias estranhas. Nesse caso, procure o CAPS AD ou a UBS. Ligue 192 em caso de dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.
+Quem usa com frequência e depois para pode ter tremor, coração disparado ou ideias estranhas. Nesse caso, procure um [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD ou a UBS. Ligue 192 em caso de dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.
 :::
 
 :::se familia=maconha
@@ -173,7 +173,7 @@ Quando ela vier, deixe o celular em outro cômodo por 15 minutos. Converse com a
 :::se familia=outra
 ## Se a substância não está na lista
 
-A vontade segue a mesma regra: sobe, chega no pico e passa. Se o seu corpo reagir de um jeito estranho quando você fica sem usar, procure o CAPS AD ou a UBS.
+A vontade segue a mesma regra: sobe, chega no pico e passa. Se o seu corpo reagir de um jeito estranho quando você fica sem usar, procure um [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD ou a UBS.
 
 Ligue 192 em caso de dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.
 :::
@@ -212,6 +212,8 @@ Quando tiver testado uma vez, volte aqui e toque em "Marcar como feito".
 
 ## Onde pedir ajuda
 
-De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem online, com valor social.
+Os [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem atendem online, com valor social.
+
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
 
 Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).

@@ -112,13 +112,13 @@ Um plano possível é não ter bebida em casa nos dias em que a vontade costuma 
 
 Muita gente toma para dormir ou para baixar a ansiedade. Por isso, a vontade costuma vir à noite, na hora de deitar, ou com um pensamento que não para.
 
-Não mude a dose do remédio por conta própria. O plano trata das situações que dão vontade de usar. A dose é com o [médico](#profissionais:psiquiatra).
+Não mude a dose do remédio por conta própria. O plano trata das situações que dão vontade de usar. A dose é com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com o médico que receitou.
 :::
 
 :::se familia=remedio_indefinido
 ## Se você não sabe qual é o remédio
 
-No exercício "Levar ao serviço de saúde", escreva o nome que está na caixa, a hora em que você toma e o que sente antes. Mostre na UBS, junto com a receita, se tiver.
+No exercício "Levar ao serviço de saúde", escreva o nome que está na caixa, a hora em que você toma e o que sente antes. Mostre a anotação a um [psiquiatra parceiro](#profissionais:psiquiatra) ou leve à UBS, junto com a receita, se tiver.
 :::
 
 :::se familia=opioide
@@ -194,7 +194,7 @@ Se der, olhe o extrato do banco e do cartão dos últimos meses: ele mostra os d
 :::se familia=outra
 ## Se a substância não está na lista
 
-No exercício "Levar ao serviço de saúde", escreva de onde vem a substância, com o que você mistura e o que o corpo sente depois. Isso ajuda alguém do CAPS AD a te orientar.
+No exercício "Levar ao serviço de saúde", escreva de onde vem a substância, com o que você mistura e o que o corpo sente depois. Isso ajuda um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou alguém do CAPS AD, a te orientar.
 :::
 
 ## Se a vontade vier agora
@@ -208,7 +208,7 @@ Olhar para si com gentileza também é cuidado. Muitas tradições chamam isso d
 :::exercicio id=saude acao=ficha_saude familia=remedio_indefinido,outra
 **Levar ao serviço de saúde**
 
-Preencha o que você souber sobre o que usa. A ficha fica salva nas Ferramentas, para mostrar na UBS ou no CAPS AD.
+Preencha o que você souber sobre o que usa. A ficha fica salva nas Ferramentas, para mostrar a um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou levar à UBS ou ao CAPS AD.
 :::
 
 :::exercicio id=mapa acao=ultima_vez
@@ -237,6 +237,8 @@ Ele aparece junto com o seu plano para a vontade.
 
 ## Onde pedir ajuda
 
-De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos. Os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem online, com valor social.
+Os [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem atendem online, com valor social.
+
+De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
 
 Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).
