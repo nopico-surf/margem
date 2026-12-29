@@ -101,7 +101,7 @@ Pense no que vem pela frente:
 
 ## Quando buscar mais ajuda
 
-Procure um serviço ou um profissional se:
+Procure um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou um serviço como o CAPS AD, se:
 
 - Seu corpo reagir quando você fica sem usar, por exemplo, com tremor, suor ou coração disparado.
 - As escorregadas se repetirem por duas semanas.
@@ -114,136 +114,162 @@ Se vier vontade de sumir, ligue 188 agora.
 Procurar mais ajuda faz parte do plano.
 
 :::se familia=alcool
-## No caso do álcool
+## Se escorregar com bebida
 
-Se escorregar, não misture com calmante, remédio para dormir ou opioide: juntos, podem parar a respiração.
+Não misture bebida com calmante, remédio para dormir ou opioide: juntos, podem parar a respiração.
 
-Se a escorregada virar dias bebendo muito, parar de novo pode trazer tremores e até convulsão, e quem já passou por várias paradas tem mais risco. Fale com um [médico](#profissionais:psiquiatra) antes de parar de novo.
+Se você voltou a beber muito por vários dias, parar de novo pode trazer tremores e até convulsão. O risco é maior para quem já parou várias vezes.
 
-Existem remédios que ajudam a beber menos ou a manter sem beber, como a naltrexona, que não é indicada para quem usa opioide. Na cidade de São Paulo, ela é entregue nas farmácias públicas municipais, com receita médica, pelo programa Modera SP.
+Nesse caso, não pare por conta própria. Fale antes com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com um médico no CAPS AD ou na UBS.
+
+Existem remédios que ajudam a beber menos ou a ficar sem beber. Um deles é a naltrexona, que não é indicada para quem usa opioide. Um [psiquiatra parceiro](#profissionais:psiquiatra) pode avaliar qual serve para você.
+
+Na cidade de São Paulo, a naltrexona é de graça nas farmácias da prefeitura, com receita médica, pelo programa Modera SP.
 :::
 
 :::se familia=calmante
-## No caso dos calmantes e remédios para dormir
+## Se escorregar com calmante ou remédio para dormir
 
-Depois de dias sem o remédio, o corpo perde a tolerância: a quantidade de antes pode ser demais. Se escorregar, use menos do que antes, nunca com álcool ou opioide, e evite estar sem ninguém por perto. Vale também para GHB, barbitúricos, pregabalina e gabapentina, que com álcool ou opioide podem parar a respiração.
+Depois de dias sem o remédio, a quantidade de antes pode ser demais para o corpo. Se for tomar, use uma quantidade bem menor do que antes, nunca com álcool ou opioide, e evite ficar sem ninguém por perto.
 
-Se o uso voltou a ser diário, não pare de uma vez de novo: isso pode dar convulsão. Diminuir aos poucos, com o [médico](#profissionais:psiquiatra), continua sendo o caminho.
+O mesmo cuidado vale para GHB, barbitúricos, pregabalina e gabapentina. Com álcool ou opioide, eles podem parar a respiração.
 
-Sonolência que não acorda ou respiração lenta é emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
+Se você voltou a tomar todo dia, não pare de uma vez: pode dar convulsão.
+
+O caminho continua sendo diminuir aos poucos, com um [psiquiatra parceiro](#profissionais:psiquiatra) ou com um médico no CAPS AD ou na UBS.
+
+Se a pessoa não acorda ou respira devagar, é emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
 :::
 
 :::se familia=remedio_indefinido
-## No caso dos remédios
+## Se escorregar com um remédio desconhecido
 
-Quando não se sabe bem que remédio é, vale o cuidado de dois riscos juntos. Depois de dias sem usar, a quantidade de antes pode ser demais, e parar de uma vez depois de voltar ao uso diário pode dar abstinência forte.
+Depois de dias sem usar, a quantidade de antes pode ser demais. E, se você voltou a tomar todo dia, não pare de uma vez: o corpo pode passar mal.
 
-Se escorregar: use menos do que antes, sem álcool, e evite estar sem ninguém por perto. Sonolência que não acorda ou respiração lenta é emergência: 192.
+Se for tomar, use uma quantidade bem menor do que antes, sem álcool, e evite ficar sem ninguém por perto. Se a pessoa não acorda ou respira devagar, é emergência: 192.
 
-Levar a caixa ou a receita à UBS continua sendo o passo que mais protege.
+Mostre a caixa ou a receita a um [psiquiatra parceiro](#profissionais:psiquiatra) ou a alguém da UBS, para descobrir qual é o remédio. Saber o que é deixa tudo mais seguro.
 :::
 
 :::se familia=opioide
-## No caso dos opioides
+## Se escorregar com opioide
 
-Este é o aviso mais importante do programa para você. Depois de dias sem usar, a tolerância cai rápido, e a quantidade de antes pode parar a respiração.
+Este é o aviso mais importante do programa para você. Depois de dias sem usar, o corpo passa a aguentar menos, e a quantidade de antes pode parar a respiração.
 
-Se escorregar: use bem menos do que antes, nunca sem alguém por perto, e nunca com álcool, calmantes ou remédios para dormir. Sonolência que não acorda, respiração lenta ou lábios roxos são emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
+Se for usar, use uma quantidade bem menor do que antes, nunca sem alguém por perto, e nunca com álcool, calmante ou remédio para dormir.
 
-Parar sem tratamento e depois voltar é o momento de maior risco. Existe tratamento com remédio, recomendado pela OMS: vale conversar sobre ele com um [médico](#profissionais:psiquiatra) ou no CAPS AD.
+Se a pessoa não acorda, respira devagar ou fica com os lábios roxos, é emergência: quem estiver por perto liga 192 e deixa a pessoa deitada de lado.
+
+O momento de maior risco de overdose é voltar a usar depois de parar sem tratamento. Existe tratamento com remédio para o uso de opioide, recomendado pela OMS (Organização Mundial da Saúde).
+
+Converse com um [psiquiatra parceiro](#profissionais:psiquiatra) ou procure o CAPS AD.
 :::
 
 :::se familia=estimulante
-## No caso da cocaína, do crack e de outros estimulantes
+## Se escorregar com cocaína, crack ou outro estimulante
 
-Se escorregar, evite a bebida junto: as duas pesam mais no coração. Dor no peito é emergência: ligue 192.
+Evite a bebida junto: com ela, o coração sofre mais. Dor no peito é emergência: ligue 192.
 
-Nas semanas depois de parar, o humor pode cair muito. Se vier vontade de se machucar, ligue 188 ou procure um CAPS AD. Desconfiança forte e medo sem motivo costumam ceder com dias ou semanas sem usar, mas pedem acompanhamento.
+Nas semanas depois de parar, você pode ficar bem para baixo. Se vier vontade de se machucar, ligue 188 agora.
 
-Não existe remédio aprovado para estimulantes. O acompanhamento num serviço, como o CAPS AD, é o apoio que mais faz diferença.
+Você também pode procurar um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), ou ir a um CAPS AD.
+
+Também podem aparecer desconfiança forte e medo sem motivo. Costumam passar em dias ou semanas sem usar, mas é bom ter acompanhamento.
+
+Ainda não existe remédio aprovado para tratar o uso de estimulantes. O que mais faz diferença é o acompanhamento, com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) ou no CAPS AD.
 :::
 
 :::se familia=empatogeno
-## No caso de bala e ecstasy
+## Se escorregar com bala
 
-Se escorregar, o maior risco é o corpo esquentar demais. Faça pausas longe do calor e beba água aos poucos: água demais também faz mal.
+Com bala, o maior risco é o corpo esquentar demais. Se for usar, faça pausas na dança, longe do calor, e beba água aos poucos: água demais também faz mal.
 
-Comprimidos podem vir com outras substâncias. Fique perto de alguém que saiba o que você tomou e, se vier calor muito forte, confusão ou desmaio, ligue 192.
+O comprimido pode ter outras substâncias. Fique perto de alguém que saiba o que você tomou. Se vier calor muito forte, confusão ou desmaio, ligue 192.
 :::
 
 :::se familia=psicodelico
-## No caso dos psicodélicos
+## Se escorregar com psicodélico
 
-Às vezes, percepções da experiência voltam sem usar. Estresse, maconha e álcool podem disparar essas voltas, que costumam sumir em alguns meses.
+Às vezes, dias depois e sem ter usado, você volta a ver ou sentir coisas da experiência. Estresse, maconha e álcool podem provocar isso, que costuma sumir em alguns meses.
 
-Se elas assustam, não passam ou vêm junto com pensamentos estranhos, procure um CAPS. Produtos vendidos como psicodélicos podem conter outras substâncias, então uma escorregada também pede cuidado com a origem.
+Se isso assustar, não passar ou vier com ideias estranhas, procure um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra). Você também pode ir a um CAPS, serviço de saúde mental do SUS.
+
+O que é vendido como psicodélico pode ter outra substância dentro, então tenha cuidado com a origem.
 :::
 
 :::se familia=dissociativo
-## No caso da cetamina e de outros dissociativos
+## Se escorregar com cetamina
 
-Depois de parar, podem aparecer ansiedade, suor e coração acelerado. Dor ou sangue ao urinar são motivo para procurar a UBS, mesmo depois de parar.
+Depois de parar, podem vir ansiedade, suor e coração acelerado. Se tiver dor ou sangue ao fazer xixi, procure a UBS.
 
-Se o seu caso é o óxido nitroso, formigamento ou fraqueza nas pernas pedem atendimento logo: o tratamento a tempo evita dano que fica.
+Se você usa óxido nitroso, o gás dos balões, e sente formigamento ou fraqueza nas pernas, procure a UBS logo. Quanto antes tratar, menor o risco de o dano ser permanente.
 :::
 
 :::se familia=inalante
-## No caso dos inalantes
+## Se escorregar com inalante
 
-Se escorregar, o risco está no momento do uso: o coração pode sair do ritmo na hora.
+O maior risco é enquanto você usa: o coração pode sair do ritmo de repente.
 
-Nunca use com saco ou pano cobrindo o rosto, e nunca sem ninguém por perto. Desmaio, falta de ar ou coração disparado são emergência: 192.
+Nunca use com saco ou pano cobrindo o rosto, e nunca sem ninguém por perto. Desmaio, falta de ar ou coração disparado é emergência: ligue 192.
 :::
 
 :::se familia=nps
-## No caso de K2, K9, spice e outras substâncias novas
+## Se escorregar com K2, K9 ou spice
 
-Em São Paulo, já foram achados opioides muito fortes misturados nessas ervas. Depois de dias sem usar, a tolerância cai, e o risco de a respiração parar aumenta.
+Em São Paulo, já foram achados opioides muito fortes misturados em K2 e K9. Depois de dias sem usar, o corpo passa a aguentar menos, e o risco de a respiração parar aumenta.
 
-Se escorregar: comece com bem pouco, nunca sem alguém por perto e sem misturar. Sonolência que não acorda ou respiração lenta são emergência: 192.
+Se for usar, comece com uma quantidade bem pequena, nunca sem alguém por perto e sem misturar com álcool ou outras drogas. Se a pessoa não acorda ou respira devagar, é emergência: 192.
 
-Se você usava com frequência, parar pode trazer uma reação forte do corpo: procure um CAPS AD.
+Se você usava com frequência e o corpo passar mal quando parar, fale com um [psiquiatra parceiro](#profissionais:psiquiatra) ou procure um CAPS AD.
 :::
 
 :::se familia=maconha
-## No caso da maconha
+## Se escorregar com maconha
 
-Se escorregar com comestível, espere: o efeito pode levar até 4 horas para chegar inteiro. Comer mais nesse meio-tempo pode fazer passar mal, a ponto de precisar de atendimento.
+Se você comer algo com maconha, espere antes de comer mais: o efeito pode levar até 4 horas para aparecer por completo. Comer mais antes disso pode fazer você passar mal, a ponto de precisar de atendimento.
 
-Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) quando parar ou diminuir muito de fumar: a dose pode precisar de ajuste. E se vierem desconfiança forte ou ideias estranhas que não passam, procure um CAPS.
+Se você toma remédio psiquiátrico, avise o [psiquiatra parceiro](#profissionais:psiquiatra) ou o médico que receitou quando parar ou fumar bem menos: a dose do remédio pode precisar de ajuste.
+
+Se vierem desconfiança forte ou ideias estranhas que não passam, procure um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra). Você também pode ir a um CAPS, serviço de saúde mental do SUS.
 :::
 
 :::se familia=nicotina
-## No caso do cigarro
+## Se escorregar com cigarro
 
-Um cigarro depois de semanas sem fumar é comum, e não apaga as semanas. A vontade pode voltar de leve meses depois: o plano serve para essas horas.
+Fumar um cigarro depois de semanas sem fumar é comum e não apaga essas semanas. A vontade ainda pode aparecer, mais fraca, meses depois. Nessa hora, abra o seu plano para a vontade.
 
-Se você toma remédio psiquiátrico, avise o [médico](#profissionais:psiquiatra) quando parar ou voltar a fumar: a dose pode precisar de ajuste. Na UBS, o SUS oferece grupo e remédios para parar de fumar, de graça.
+Se você toma remédio psiquiátrico, avise o [psiquiatra parceiro](#profissionais:psiquiatra) ou o médico que receitou quando parar ou voltar a fumar: a dose do remédio pode precisar de ajuste.
+
+Para parar de fumar, você pode contar com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra). Na UBS, o SUS também tem grupo e remédios de graça.
 :::
 
 :::se familia=apostas
-## No caso das apostas
+## Se escorregar com aposta
 
-Aqui, a escorregada mais perigosa é apostar para recuperar o que perdeu. É assim que uma aposta vira um mês de prejuízo.
+O mais perigoso é apostar de novo para recuperar o que perdeu: isso costuma aumentar a perda.
 
-Depois de uma escorregada:
+O que fazer:
 
 - Não aposte de novo para cobrir a perda.
 - Conte para alguém de confiança e entregue o cartão por um tempo.
-- Bloqueie o seu CPF na plataforma do governo. Prazos menores que 3 meses ajudaram pouco nos estudos, e um prazo de 1 a 12 meses não pode ser desfeito antes do fim.
-- O bloqueio vale para as bets autorizadas. Se loteria ou jogo do bicho fazem parte do seu caso, inclua os dois no seu plano.
+- No site do governo, bloqueie o seu CPF para não conseguir apostar nas bets. Nos estudos, bloqueios de menos de 3 meses ajudaram pouco. Se você escolher um prazo de 1 a 12 meses, não dá para desfazer antes do fim.
+- O bloqueio vale só para as bets autorizadas. Se você também joga na loteria ou no bicho, pense em como evitar esses jogos.
 
-Perda grande é um momento de risco. Se vier vontade de sumir ou de se machucar, ligue 188 agora.
+Perder muito dinheiro é um momento de risco. Se vier vontade de sumir ou de se machucar, ligue 188 agora.
+
+Para ter acompanhamento, fale com um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra).
 
 @botao [Bloquear apostas](https://www.gov.br/autoexclusaoapostas)
 :::
 
 :::se familia=outra
-## Quando a substância não está na lista
+## Se escorregar com outra substância
 
-Sem saber bem o que é, vale o cuidado maior. Depois de dias sem usar, a quantidade de antes pode ser demais: comece com bem pouco, sem misturar e nunca sem alguém por perto.
+Depois de dias sem usar, a quantidade de antes pode ser demais. Se for usar, comece com uma quantidade bem pequena, sem misturar com álcool ou outras drogas e nunca sem alguém por perto.
 
-Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são emergência: 192. Contar a um profissional o que você usa ajuda a montar um plano seguro.
+Se a pessoa não acorda, respira devagar, tem convulsão ou dor no peito, é emergência: 192.
+
+Fora da emergência, conte o que você usa a um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), para montar um plano seguro.
 :::
 
 ## Exercício da semana
@@ -260,16 +286,10 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 **Deixar um contato salvo:** Veja os profissionais parceiros e salve o contato de um deles antes de precisar.
 :::
 
-## Na prática, nesta semana
-
-- Conferir as duas pessoas do plano para a vontade.
-- Anotar três sinais de que a vontade pode voltar.
-- Olhar o calendário e marcar uma situação de risco que vem aí, com o que fazer.
-- Combinar com duas pessoas que você pode chamar.
-- Deixar salvo um serviço ou profissional, antes de precisar.
-
 ## Onde buscar ajuda
 
+- **Psicólogo:** um [psicólogo parceiro](#profissionais:psicologo) pode continuar com você depois das 8 semanas e ajudar quando houver uma escorregada.
+- **Psiquiatra:** um [psiquiatra parceiro](#profissionais:psiquiatra) pode avaliar se algum remédio ajuda e acompanhar você.
 - **CAPS AD:** serviço do SUS para álcool e outras drogas, de graça e para todas as idades. Em muitos lugares, dá para ir direto.
 - **UBS (posto de saúde):** o lugar do SUS para uma primeira conversa, inclusive sobre remédios que ajudam.
 
@@ -290,11 +310,9 @@ Sonolência que não acorda, respiração lenta, convulsão ou dor no peito são
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-- **Profissional:** [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem.
-
 @profissionais ambos
 
-Em emergência, ligue 192. Para conversar, a qualquer hora e de graça, 188.
+Em emergência, ligue 192. Para conversar, ligue 188 (CVV), de graça e a qualquer hora.
 
 [Ver ajuda agora](/prumo/ajuda-agora)
 
