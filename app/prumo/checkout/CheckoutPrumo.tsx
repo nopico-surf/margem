@@ -125,13 +125,14 @@ export function CheckoutPrumo() {
 
   const { pix, segundosRestantes, codigoCopiado, mostrarPix, copiarCodigo } = usePix({
     naTela: etapa === "pix",
-    consultando: etapa === "pix",
+    // Segue conferindo depois do código vencido: o pagamento feito no fim do prazo entra atrasado.
+    consultando: etapa === "pix" || etapa === "expirado",
     onExpirou: () => trocar("expirado"),
     onStatus: ({ status, pago }) => {
       if (pago || status === "pago") {
         trocar("confirmado");
         trackPrumo("prumo_compra_concluida", { plano });
-      } else if (status === "expirado") trocar("expirado");
+      } else if (status === "expirado" && etapa === "pix") trocar("expirado");
     },
   });
 

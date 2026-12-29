@@ -202,7 +202,8 @@ export function PlanoCliente() {
   // pagamento sem autorização: se a pessoa autorizar o Pix Automático no banco, a tela vira "tudo feito".
   const { pix, segundosRestantes, codigoCopiado, mostrarPix, mostrarPrevia, copiarCodigo } = usePix({
     naTela: etapa === "pix",
-    consultando: etapa === "pix" || etapa === "pago_sem_autorizacao",
+    // Segue conferindo depois do código vencido: o pagamento feito no fim do prazo entra atrasado.
+    consultando: etapa === "pix" || etapa === "expirado" || etapa === "pago_sem_autorizacao",
     onExpirou: () => setEtapa("expirado"),
     onStatus: ({ status, pago }) => {
       if (status === "ativo") setEtapa(trocando ? "troca_confirmada" : "tudo_feito");

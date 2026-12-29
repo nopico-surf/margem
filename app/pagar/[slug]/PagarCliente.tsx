@@ -117,7 +117,8 @@ export function PagarCliente({ slug, profissional, agendamento }: { slug: string
 
   const { pix, segundosRestantes, codigoCopiado, mostrarPix, copiarCodigo } = usePix({
     naTela: etapa === "pix",
-    consultando: etapa === "pix",
+    // Segue conferindo depois do código vencido: o pagamento feito no fim do prazo entra atrasado.
+    consultando: etapa === "pix" || etapa === "expirado",
     consultar: consultarPagamento,
     onExpirou: () => setEtapa("expirado"),
     onStatus: ({ status, pago }) => {
