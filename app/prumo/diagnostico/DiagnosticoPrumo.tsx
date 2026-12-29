@@ -15,7 +15,9 @@ import { guardarPerguntaPrumo, enviarEstatisticaPrumo, lerRespostasPrumo, salvar
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
-import { guardarCliqueDoAnuncio } from "@/lib/meta-conversao";
+
+const ANTES_DE_COMECAR =
+  "O Prumo é um programa online de 8 semanas para quem bebe, usa drogas ou aposta. É para diminuir, dar um tempo, parar ou só entender melhor, sem julgamento. O diagnóstico tem algumas perguntas e leva uns 3 minutos. No fim, você vê o resumo do seu uso hoje e um plano para quando bater vontade de usar ou apostar. Antes do resultado, pedimos nome, e-mail e WhatsApp para avisar das vagas do Prumo.";
 
 // Diagnóstico grátis do Prumo (fila P1, T02), no mesmo jeito do Fôlego: uma pergunta por tela, barra de
 // progresso e botão voltar. As respostas ficam no aparelho. Ao fechar a última pergunta, vão como estatística,
@@ -23,7 +25,6 @@ import { guardarCliqueDoAnuncio } from "@/lib/meta-conversao";
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 // Quem responde que pensou em se machucar vê na hora o alerta do resultado (188 e 192) e segue no "Continuar": a
 // tela não avança sozinha nesse caso, para o alerta não passar sem ser visto. Isso não gera evento nem envio.
-// Quem vem de anúncio entra direto aqui: o código do clique fica guardado pra conversão no resultado.
 export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
   const [respostas, setRespostas] = useState<Respostas>({});
@@ -52,7 +53,6 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
-    guardarCliqueDoAnuncio();
     const salvas = lerRespostasPrumo();
     setRespostas(salvas);
     const parou = Math.min(lerPerguntaPrumo(), perguntasVisiveis(salvas).length - 1);
@@ -138,6 +138,9 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
         atual={indice + 1}
         total={total}
       />
+
+      {/* Quem vem de anúncio entra direto na pergunta 1: aqui diz o que vem pela frente. */}
+      {indice === 0 && <p className="text-medium-regular">{ANTES_DE_COMECAR}</p>}
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Pode marcar mais de uma." : undefined)} />
 

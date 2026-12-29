@@ -4,6 +4,8 @@ import { atualizarApoio, criarApoio } from "@/lib/apoio/registro";
 import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { validarCompra } from "@/lib/familia/oferta";
 import { cancelarPixPendentesDoPrumo, temAcessoAoPrumo } from "@/lib/prumo/compra-servidor";
+import { avisarPixGerado, guardarAnuncioNoPedido, lerAnuncio } from "@/lib/prumo/meta-eventos";
+import { after } from "next/server";
 
 // Gera o Pix da compra do Prumo (fila docs/prumo/P2-P4-fila.md, P4-T02). Cópia de app/api/familia/pix com a sessão
 // do Prumo: só pra conta com login, o valor é conferido contra lib/familia/oferta.ts (a mesma régua, sem cópia), e a
@@ -54,6 +56,7 @@ export async function POST(request: Request) {
     valorSessao: compra.valorSessao,
   });
   if (!apoioId) return erro("pagamento_indisponivel", 503, { motivo: "banco" });
+  await guardarAnuncioNoPedido(apoioId, lerAnuncio(corpo, request.headers.get("user-agent")));
 
   const cliente = await buscarOuCriarCliente(nome, cpfCnpj, user.email ?? undefined);
   if (!cliente.ok) {
@@ -67,5 +70,6 @@ export async function POST(request: Request) {
     return erroDoAsaas(cobranca);
   }
   await atualizarApoio(apoioId, { asaas_cliente_id: cliente.dados.id, asaas_cobranca_id: cobranca.dados.cobrancaId });
+  after(() => avisarPixGerado(apoioId, compra.total));
   return Response.json({ apoioId, qrCode: cobranca.dados.qrCode }, { headers: SEM_CACHE });
 }

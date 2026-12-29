@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 const RAIZ = new URL("../", import.meta.url);
 
 const FALSOS = {
+  "next/server": `export function after() {}`,
   "@/lib/supabase": `export function getServerClient() { return globalThis.__banco; }`,
   "@/lib/asaas": `
     export const DESCRICAO_FAMILIA = "Margem";

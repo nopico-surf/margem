@@ -15,6 +15,7 @@ import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } fro
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { dadosDoAnuncio } from "@/lib/origem-anuncio";
 
 // Contato de quem fez o diagnóstico do Prumo, no mesmo jeito da tela do Fôlego (/familia/entrar), mas com o
 // formulário em cima e o login com Google ou Facebook embaixo, só pra preencher mais rápido. Sem aceite. Os
@@ -88,7 +89,7 @@ export function EntrarPrumo() {
     const resposta = sessao
       ? await chamarApi("/api/prumo/contato", {
           method: "POST",
-          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp }),
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, ...dadosDoAnuncio() }),
         })
       : null;
     if (!resposta?.ok) {

@@ -41,6 +41,7 @@ const cliente = {
 };`;
 
 const FALSOS = {
+  "next/server": `export function after() {}`,
   "@/lib/supabase": `${CLIENTE_FALSO}
 export function getServerClient() { return cliente; }`,
   "@/lib/familia/auth-servidor": `${CLIENTE_FALSO}

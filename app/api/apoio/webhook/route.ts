@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { tokenConfere } from "@/lib/token-confere";
 import { encerrarAutorizacoesEmVigor } from "@/lib/apoio/autorizacoes";
 import { buscarAssinaturaDaAutorizacao, cancelarAutorizacao, hojeEmBrasilia, mesSeguinte } from "@/lib/asaas";
@@ -18,6 +18,7 @@ import {
 } from "@/lib/apoio/registro";
 import { liberarAcessoDaFamilia, retirarAcessoDaFamilia } from "@/lib/familia/compra-servidor";
 import { sincronizarPrumo } from "@/lib/prumo/compra-servidor";
+import { avisarCompraPaga } from "@/lib/prumo/meta-eventos";
 import { tratarEventoConsulta } from "@/lib/consulta/webhook";
 
 // Recebe os avisos do Asaas e atualiza o status dos apoios e, quando o apoio é de um profissional, o
@@ -270,6 +271,12 @@ export async function POST(request: Request) {
     await removerEvento(eventoId);
     console.error(`[asaas-webhook] ${tipo} não aplicado, o Asaas vai reentregar`);
     return NextResponse.json({ error: "indisponivel" }, { status: 503 });
+  }
+
+  // Purchase da Meta: só o Pix do Prumo que acabou de virar pago, com o valor que o Asaas diz que foi pago.
+  const valorPago = evento.payment?.value;
+  if (apoio.prumo_user_id && mudanca.campos.status === "pago" && typeof valorPago === "number" && valorPago > 0) {
+    after(() => avisarCompraPaga(apoio.id, valorPago));
   }
   return NextResponse.json({ ok: true });
 }

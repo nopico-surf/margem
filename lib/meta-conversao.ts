@@ -15,11 +15,24 @@ export function guardarCliqueDoAnuncio() {
   const fbclid = new URLSearchParams(window.location.search).get("fbclid");
   if (!fbclid) return;
   try {
+    // Atualizar a página com o mesmo endereço não muda a data do clique.
+    if (window.localStorage.getItem(CHAVE)?.endsWith(`.${fbclid}`)) return;
     window.localStorage.setItem(CHAVE, `fb.1.${Date.now()}.${fbclid}`);
   } catch {}
 }
 
-function cliqueDoAnuncio(): string | null {
+// Quem desligou a medição (?sem_medicao=1) ou pede no navegador para não ser rastreado não é avisado à Meta.
+export function permiteAvisarMeta() {
+  const navegador = window.navigator as Navigator & { globalPrivacyControl?: boolean };
+  if (navegador.globalPrivacyControl === true || navegador.doNotTrack === "1") return false;
+  try {
+    return window.localStorage.getItem("margem-sem-medicao") !== "1";
+  } catch {
+    return true;
+  }
+}
+
+export function cliqueDoAnuncio(): string | null {
   let salvo: string | null = null;
   try {
     salvo = window.localStorage.getItem(CHAVE);
@@ -32,7 +45,7 @@ function cliqueDoAnuncio(): string | null {
 
 export function avisarMeta(evento: EventoMeta) {
   if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) return;
-  const fbc = cliqueDoAnuncio();
+  const fbc = permiteAvisarMeta() ? cliqueDoAnuncio() : null;
   if (!fbc) return;
   // keepalive: o clique abre o WhatsApp e a aba pode ir pro fundo antes da resposta.
   fetch("/api/meta/conversao", {
