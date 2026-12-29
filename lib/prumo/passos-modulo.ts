@@ -8,6 +8,14 @@ import { TEXTOS_MODULO_PRUMO as T } from "@/lib/prumo/modulo";
 
 export const PALAVRAS_POR_PASSO = 150;
 
+// O passo 2 ("Fazer exercícios") só vale com o exercício feito (29/12/2026). Ficam fora da conta o que só tem treino
+// (usa IA, pede aceite e tem limite por dia: exigir travaria a semana seguinte) e o que só tem diário (é o passo 3).
+const NAO_SEGURAM_O_PASSO = new Set(["simulador", "diario"]);
+
+export function exercicioFeito(itens: { id: string; acoes: string[] }[], feitos: Record<string, unknown>) {
+  return itens.filter((item) => !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao))).every((item) => Boolean(feitos[item.id]));
+}
+
 export type Passo = { id: string; titulo: string; blocos: BlocoMarkdown[]; condicoes?: Record<string, string>; exercicio: boolean };
 export type Extraido = { bloco: Extract<BlocoMarkdown, { tipo: "profissionais" | "link" }>; cadeia: Array<Record<string, string>> };
 

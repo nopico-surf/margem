@@ -23,11 +23,13 @@ type ItemPrumoProps = {
   bloqueado?: boolean;
   naoIniciado?: boolean;
   selo?: string | null;
+  // Frase curta no mesmo estilo do "Não iniciado" (ex.: "Abre na semana 4").
+  aviso?: string | null;
   href?: string;
   onClick?: () => void;
 };
 
-export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, selo, href, onClick }: ItemPrumoProps) {
+export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, selo, aviso, href, onClick }: ItemPrumoProps) {
   const conteudo = (
     <>
       {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? <IconeFeito /> : numero}</span>}
@@ -36,6 +38,7 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, a
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
         {naoIniciado && !feito && <span className="text-small-regular prumo-nao-iniciado">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
+        {aviso && <span className="text-small-regular prumo-nao-iniciado">{aviso}</span>}
         {selo && <Badge>{selo}</Badge>}
         {acao && (
           <span className="prumo-item-acao">

@@ -128,3 +128,16 @@ test("a seta do header volta sempre uma etapa, pela rota", () => {
   assert.equal(destinoDoVoltar("/prumo/programa/semanas", busca("")), "/prumo/programa");
   assert.equal(destinoDoVoltar("/prumo/programa", busca("")), null);
 });
+
+test("exercicioFeito: o passo 2 só vale com os itens feitos; treino e diário sozinhos não seguram", async () => {
+  const { exercicioFeito } = await import("../lib/prumo/passos-modulo.ts");
+  const itens = [
+    { id: "frases", acoes: ["frases"] },
+    { id: "treino", acoes: ["simulador"] },
+    { id: "diario", acoes: ["diario"] },
+    { id: "pedido", acoes: ["marcar", "simulador"] },
+  ];
+  assert.equal(exercicioFeito(itens, {}), false);
+  assert.equal(exercicioFeito(itens, { frases: "2026-12-29" }), false);
+  assert.equal(exercicioFeito(itens, { frases: "2026-12-29", pedido: "2026-12-29" }), true);
+});

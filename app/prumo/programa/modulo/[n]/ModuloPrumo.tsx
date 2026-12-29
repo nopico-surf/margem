@@ -25,7 +25,7 @@ import type { ModuloPrumoDados } from "@/lib/prumo/conteudo";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { HREF_ACAO_PRUMO, hrefTreinoPrumo, ROTULO_ACAO_PRUMO, TEXTOS_MODULO_PRUMO as T } from "@/lib/prumo/modulo";
-import { montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
+import { exercicioFeito, montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
 import { diaDeMes, HREFS_PAINEL_PRUMO, passosFeitosDaSemana, semanaCompleta, TEXTOS_PAINEL_PRUMO, TOTAL_MODULOS_PRUMO, type Concluidos } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -251,6 +251,9 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   // O passo mais adiante que a pessoa já abriu nesta visita (posição). Junto com o guardado, é o alcance da lista.
   const [maisLonge, setMaisLonge] = useState(0);
   const titulo = useRef<HTMLHeadingElement>(null);
+  // Passo 2 já mandado nesta visita, e se a aba da leitura acabou de abrir (para não trocar o texto dela).
+  const passoDoisMandado = useRef(false);
+  const acabouDeConcluir = useRef(false);
   const jaMostrou = useRef(false);
   const rota = `/api/prumo/programa/modulo/${numero}`;
   const rascunho = useRascunho<{ id: string | null }>(`modulo-${numero}`, 365 * UM_DIA);
@@ -330,6 +333,19 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     jaMostrou.current = true;
   }, [dados !== null, indice, daLista]);
 
+  // Passo 2 da semana: só com o exercício feito, aqui ou nas ferramentas, e a leitura concluída.
+  const temExercicio = !!montados?.passos.some((item) => item.exercicio);
+  const exercicioPronto = !!dados && !!contexto && temExercicio && exercicioFeito(itensDoExercicio(dados.modulo.blocos, contexto), feitos);
+  useEffect(() => {
+    if (!exercicioPronto || !concluidoEm || passoDoisMandado.current || dados?.passos.includes(2)) return;
+    passoDoisMandado.current = true;
+    void gravarPasso(numero, 2, true).then((gravado) => {
+      if (!gravado?.nova) return;
+      if (gravado.completa) abrirAba("semana");
+      else if (!acabouDeConcluir.current) abrirAba("exercicio");
+    });
+  }, [exercicioPronto, concluidoEm]);
+
   const topo = (
     <header className="familia-titulo">
       <span className="label-small-medium familia-texto-suave">
@@ -371,14 +387,6 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     rascunho.guardar({ id: alvo.id });
     setPassoGuardado(alvo.id);
     setMaisLonge((atual) => Math.max(atual, posicaoAlvo));
-    // Saiu do passo do exercício para a frente: conta o passo 2 da semana.
-    if (passo?.exercicio && posicao > indice) {
-      void gravarPasso(numero, 2, true).then((gravado) => {
-        // Exercício feito depois da leitura, pela tela da semana: tem a própria aba. Antes disso, entra junto com ela.
-        if (!concluidoEm || !gravado?.nova) return;
-        abrirAba(gravado.completa ? "semana" : "exercicio");
-      });
-    }
     escreverPassoNaUrl(Math.min(total, Math.max(1, posicao + 1)), false);
   }
 
@@ -433,11 +441,11 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     setConcluindo(false);
     if (!resposta?.ok) return setNaoSalvou(true);
     const agora = new Date().toISOString();
+    acabouDeConcluir.current = true;
     setConcluidoEm(agora);
     trackPrumo("prumo_modulo_concluido", { modulo: numero });
-    if (passos.some((item) => item.exercicio)) void gravarPasso(numero, 2, true);
     // Com os outros passos já feitos, a aba é a da semana; senão, a do módulo.
-    const feitosAgora = [...(dados?.passos ?? []), ...(passos.some((item) => item.exercicio) ? [2] : [])];
+    const feitosAgora = dados?.passos ?? [];
     abrirAba(semanaCompleta(passosFeitosDaSemana(numero, { [numero]: agora }, { [numero]: feitosAgora })) ? "semana" : "modulo");
   }
 

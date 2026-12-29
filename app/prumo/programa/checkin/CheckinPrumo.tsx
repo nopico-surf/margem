@@ -264,6 +264,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
                 </Button>
               </div>
             )}
+            {frase.sinal === "passou_mal" && (
+              <div className="familia-acoes">
+                <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />
+              </div>
+            )}
             {frase.sinal === "acima" && (
               <div className="familia-acoes">
                 <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>

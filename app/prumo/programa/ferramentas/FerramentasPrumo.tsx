@@ -3,17 +3,18 @@
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { HREF_DUVIDAS_PRUMO, PRUMO_DUVIDAS_LIGADO } from "@/lib/prumo/config";
-import { HREFS_PAINEL_PRUMO, seloDoRegistro, type FerramentaComSelo } from "@/lib/prumo/painel";
+import { HREFS_PAINEL_PRUMO, liberacaoDaSemana, seloDoRegistro, type FerramentaComSelo } from "@/lib/prumo/painel";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import { Button } from "@/components/ui/Button";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
 
 // Hub de ferramentas (redesenho do painel, etapa 2). Os grupos e os nomes são os do protótipo
 // (docs/prumo/prototipo-painel.html), ainda provisórios. Todas as ferramentas ficam acessíveis desde o primeiro
-// dia. O "Mapa dos pensamentos" do protótipo ainda não tem tela no código e fica de fora.
+// dia; o item que só abre numa semana diz qual (29/12/2026). O "Mapa dos pensamentos" do protótipo ainda não tem tela no código e fica de fora.
 const PRO = "/prumo/programa";
 
-const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: string; chave?: FerramentaComSelo }[] }[] = [
+// `semana`: a mesma da trava no servidor (conferirFerramentaDoModulo nas rotas de cada ferramenta).
+const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: string; chave?: FerramentaComSelo; semana?: number }[] }[] = [
   {
     titulo: "Quando a vontade aperta",
     itens: [
@@ -24,10 +25,10 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
   {
     titulo: "O que eu escolhi",
     itens: [
-      { rotulo: "Meu combinado", apoio: "O que você vai tentar nesta semana", href: HREFS_PAINEL_PRUMO.combinado, chave: "combinado" },
+      { rotulo: "Meu combinado", apoio: "O que você vai tentar nesta semana", href: HREFS_PAINEL_PRUMO.combinado, chave: "combinado", semana: 4 },
       { rotulo: "Minha meta", apoio: "Onde você quer chegar", href: HREFS_PAINEL_PRUMO.meta, chave: "meta" },
       { rotulo: "Cuidado da semana", apoio: "Uma coisa pequena para fazer nesta semana", href: HREFS_PAINEL_PRUMO.cuidado },
-      { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases" },
+      { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases", semana: 5 },
       { rotulo: "Arrumar o ambiente", apoio: "Deixe o uso menos à mão", href: `${PRO}/ficha?id=ambiente` },
       { rotulo: "Meu plano para os próximos meses", apoio: "Sinais, situações de risco e quem chamar", href: `${PRO}/ficha?id=continuidade` },
     ],
@@ -43,10 +44,10 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
     titulo: "Entender e resolver",
     itens: [
       { rotulo: "Mapa do meu uso", apoio: "O que vem antes, o que o uso resolve e o que ele custa", href: `${PRO}/mapa`, chave: "mapa" },
-      { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema" },
-      { rotulo: "Meus pensamentos", apoio: "Responda ao que passa na cabeça antes de usar", href: `${PRO}/problema?etapa=pensamento` },
+      { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema", semana: 6 },
+      { rotulo: "Meus pensamentos", apoio: "Responda ao que passa na cabeça antes de usar", href: `${PRO}/problema?etapa=pensamento`, semana: 6 },
       { rotulo: "Cuidados com o uso", apoio: "Como diminuir os riscos", href: "/prumo/cuidados" },
-      { rotulo: "O que me faz bem", apoio: "Coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta" },
+      { rotulo: "O que me faz bem", apoio: "Coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta", semana: 2 },
       { rotulo: "Meus motivos", apoio: "O que você quer proteger", href: `${PRO}/ficha?id=motivos` },
       { rotulo: "Plano para o dinheiro", apoio: "Dívidas e quem pode cuidar do cartão", href: `${PRO}/ficha?id=dividas` },
       { rotulo: "Levar ao serviço de saúde", apoio: "O que você usa, para mostrar na UBS ou no CAPS AD", href: `${PRO}/ficha?id=saude` },
@@ -56,7 +57,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
   {
     titulo: "Apoio",
     itens: [
-      { rotulo: "Quem me apoia", apoio: "Nomes, mensagens prontas e grupos", href: `${PRO}/rede`, chave: "rede" },
+      { rotulo: "Quem me apoia", apoio: "Nomes, mensagens prontas e grupos", href: `${PRO}/rede`, chave: "rede", semana: 7 },
       { rotulo: "Ver psicólogos parceiros", apoio: "Atendimento online, com valor social", href: "/profissionais?de=prumo" },
       { rotulo: "Ver psiquiatras parceiros", apoio: "Para falar de remédio ou de como o corpo reage", href: "/profissionais/psiquiatras?de=prumo" },
       { rotulo: "Configurações", apoio: "Seu contato, seus dados e sua conta", href: HREFS_PAINEL_PRUMO.configuracoes },
@@ -87,17 +88,24 @@ export function FerramentasPrumo() {
         <div key={grupo.titulo} className="familia-pergunta">
           <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{grupo.titulo}</h3>
           <div className="prumo-itens">
-            {grupo.itens.map((item) => (
-              <ItemPrumo
-                key={item.rotulo}
-                href={item.href}
-                titulo={item.rotulo}
-                apoio={item.apoio}
-                aside="›"
-                naoIniciado={item.chave ? dados.iniciadas[item.chave] === false : false}
-                selo={item.chave === "diario" ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
-              />
-            ))}
+            {grupo.itens.map((item) => {
+              // Fechado como para o cliente (cinza e sem clique); a conta de teste vê igual e ainda abre.
+              const abre = (testador: boolean) => !item.semana || liberacaoDaSemana(item.semana, undefined, dados.concluidos, dados.passos, dados.inicioSemana1, testador).abre;
+              const fechado = !abre(false);
+              return (
+                <ItemPrumo
+                  key={item.rotulo}
+                  href={abre(dados.testador) ? item.href : undefined}
+                  bloqueado={fechado}
+                  aviso={fechado ? `Abre na semana ${item.semana}` : null}
+                  titulo={item.rotulo}
+                  apoio={item.apoio}
+                  aside="›"
+                  naoIniciado={!fechado && item.chave ? dados.iniciadas[item.chave] === false : false}
+                  selo={item.chave === "diario" ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
+                />
+              );
+            })}
           </div>
         </div>
       ))}

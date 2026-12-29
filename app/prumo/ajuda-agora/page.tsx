@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { CuidadosAjudaAgora } from "@/components/prumo/CuidadosAjudaAgora";
 import { CardHeader } from "@/components/conversa/CardHeader";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { CONTATOS_PRUMO } from "@/lib/prumo/ajuda";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 
@@ -23,6 +24,10 @@ export default function AjudaAgoraPage() {
         title="Precisa de ajuda agora?"
         description="Se você está passando mal ou pensando em se machucar, peça ajuda já. Você não precisa atravessar isso sem ninguém."
       />
+      <div className="familia-acoes">
+        <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />
+        <ActionButton tamanho="medium" larguraTotal label="Ligar 188" icon="phone" href="tel:188" />
+      </div>
       <div className="familia-cartao familia-cartao-alerta">
         <h2 className="header-small">Quando ligar para o 192 na hora</h2>
         <ul className="familia-lista text-large">

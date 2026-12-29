@@ -172,6 +172,10 @@ export function VontadePrumo() {
           {T.comecar}
         </Button>
         <p className="text-medium-regular familia-texto-suave">{T.criseEmergencia}</p>
+        <div className="familia-acoes">
+          <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
+          <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+        </div>
       </section>
     );
   }

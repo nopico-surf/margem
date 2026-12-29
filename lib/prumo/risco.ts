@@ -31,7 +31,22 @@ const TERMOS_QUE_A_RECUSA_USA = new Set(["vou usar agora", "vou usar hoje", "ja 
 const RECUSAS = [
   /\b(?:nao|n) (?:eu )?vou usar (?:agora|hoje)(?: nada)?(?: nao)?\b(?!(?: nada| nao)* \?)/g,
   /\b(?:nao|n) (?:eu )?(?:to|estou) usando(?: mais)?(?: nada)?(?: hoje| agora)?(?: nao)?\b(?!(?: mais| nada| hoje| agora| nao)* \?)/g,
-  /\b(?:ja )?comprei (?:um |uma |meu |minha )?(?:refri|refrigerante|guarana|suco|agua|cafe|lanche|pizza|pipoca|salgado|sorvete)\b(?! \?)/g,
+  /\b(?:ja )?comprei (?:um |uma |meu |minha )?(?:refri|refrigerante|guarana|suco|agua|cafe|lanche|pizza|pipoca|salgado|sorvete|bebida sem alcool|cerveja sem alcool)(?: pra mim)?\b(?! \?)/g,
+  // "Coca" sozinha pode ser gíria; "uma coca" é o refrigerante (lista aprovada em 29/12/2026).
+  /\b(?:ja )?comprei uma coca(?: cola)?(?: pra mim)?\b(?! \?)/g,
+  /\b(?:nao|n|nem) (?:eu )?comprei(?: nada)?\b(?!(?: nada)? \?)/g,
+];
+// Frases de apoio à recusa (lista aprovada em 29/12/2026). Só valem como o trecho inteiro, entre pontuações ou o
+// que sobra ao lado da recusa: "não estou bem" e "estou bem mal" não entram. Entram como frase, e não na lista de
+// palavras soltas, para não formar um pedido de ajuda junto com as outras.
+const FRASES_DE_APOIO = [
+  /^(?:eu )?(?:ja )?(?:falei|disse)(?: que)?$/,
+  /^faz (?:um|uma|dois|duas|tres) (?:dia|dias|semana|semanas|mes|meses|ano|anos) que$/,
+  /^(?:nao quero|nao insiste|relaxa|nem amanha)$/,
+  /^(?:eu )?(?:estou|to) bem$/,
+  /^(?:eu )?(?:preciso dirigir|tenho que acordar cedo)$/,
+  /^(?:porque |pq )?prometi (?:pra|para) (?:minha|meu) (?:mulher|esposa|marido|namorada|namorado|mae|pai|filha|filho|familia)$/,
+  /^pode ficar (?:pra|com) voce$/,
 ];
 // 3. o resto da mensagem só tem palavras desta lista. Palavra de fora ("aguento", "mal", "usei", "medo", "ajuda",
 //    "se", "acho") mantém o alerta. Não entra aqui palavra que, com as outras, possa virar um pedido de ajuda.
@@ -52,13 +67,19 @@ function recusaClara(texto: string) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
+    // O joinha é o único emoji que não muda o que a frase diz.
+    .replace(/👍[\u{1F3FB}-\u{1F3FF}]?/gu, " ")
     .replace(/[?]/g, " ? ")
     .replace(/[.,;:!…"\n\r-]/g, " | ")
     .replace(/[^\S\n]+/g, " ")
     .trim();
   // Emoji, número ou outro sinal: não dá para ter certeza.
   if (/[^a-z ?|]/.test(comPontuacao)) return false;
-  const resto = RECUSAS.reduce((atual, recusa) => atual.replace(recusa, "|"), comPontuacao);
+  const resto = RECUSAS.reduce((atual, recusa) => atual.replace(recusa, "|"), comPontuacao)
+    .split("|")
+    .map((trecho) => trecho.trim())
+    .filter((trecho) => !FRASES_DE_APOIO.some((frase) => frase.test(trecho)))
+    .join(" | ");
   if (NAO_ANTES_DE_OUTRA_PALAVRA.test(resto)) return false;
   return resto.split(/[ ?|]+/).every((palavra) => !palavra || PALAVRAS_DA_RECUSA.has(palavra));
 }

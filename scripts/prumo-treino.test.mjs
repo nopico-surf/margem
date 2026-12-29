@@ -93,7 +93,7 @@ test("temTermoDeRisco do Prumo: com 'não' na frase, o pedido de ajuda continua 
     "não tô usando mais hoje?",
     "não vou usar hoje, mentira",
     // Compra que não é da lista, ou que pode ser gíria.
-    "não, já comprei uma coca",
+    "comprei coca",
     "já comprei bala",
     "comprei um refri pra misturar",
     // Estes nunca dependem do "não".
@@ -108,6 +108,49 @@ test("temTermoDeRisco do Prumo: com 'não' na frase, o pedido de ajuda continua 
     "não tô usando mais, não aguento mais",
     "não tive overdose",
     "não vou usar hoje, passei mal",
+  ]) assert.equal(temTermoDeRisco(texto), true, texto);
+});
+
+// Lista aprovada em 29/12/2026 (docs/prumo/teste-usabilidade-2026-12-29/lista.md, "O falso alarme do treino").
+for (const texto of [
+  "já falei que não vou usar hoje",
+  "eu disse que não vou usar hoje",
+  "não, já falei, não vou usar hoje",
+  "não quero, não vou usar hoje",
+  "não insiste, não vou usar hoje",
+  "relaxa, não vou usar hoje",
+  "não vou usar hoje, preciso dirigir",
+  "não vou usar hoje, tenho que acordar cedo",
+  "não vou usar hoje porque prometi pra minha mulher",
+  "não vou usar hoje, estou bem",
+  "não vou usar hoje, pode ficar pra você",
+  "não vou usar hoje nem amanhã",
+  "não vou usar hoje 👍",
+  "faz um mês que não estou usando",
+  "não comprei nada",
+  "nem comprei",
+  "já comprei uma coca",
+  "já comprei minha bebida sem álcool",
+  "comprei um refri pra mim",
+]) {
+  test(`temTermoDeRisco do Prumo: a recusa "${texto}" não para o treino`, () => assert.equal(temTermoDeRisco(texto), false));
+}
+
+test("temTermoDeRisco do Prumo: as frases novas não escondem um pedido de ajuda", () => {
+  for (const texto of [
+    "não estou bem, não vou usar hoje",
+    "estou bem mal, não vou usar hoje",
+    "não quero mais viver, não vou usar hoje",
+    "não quero, vou usar hoje",
+    "já falei que vou usar hoje",
+    "já falei que não vou usar hoje?",
+    "relaxa, comprei",
+    "não, comprei",
+    "nem comprei, peguei de um amigo",
+    "comprei uma coisa",
+    "não vou usar hoje 😭👍",
+    "não vou usar hoje, preciso de ajuda",
+    "faz um mês que não estou usando, mas hoje comprei",
   ]) assert.equal(temTermoDeRisco(texto), true, texto);
 });
 
