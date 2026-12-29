@@ -162,6 +162,16 @@
   }
 }
 
+/* No escuro o verde-claro não inverte: o mouse over ficava claro com letra clara. Aqui ele só clareia um
+   pouco o fundo escuro. */
+@media screen and (prefers-color-scheme: dark) {
+  .prumo .bloco-imagem[data-variante="topo"] .familia-lp-cta-dupla .btn[data-variante="secondary"],
+  .prumo .familia-lp-faixa-verde .familia-lp-cta-dupla .btn[data-variante="secondary"],
+  .prumo .familia-cartao-marca .btn[data-variante="secondary"] {
+    --btn-agua: var(--colors-neutral-200);
+  }
+}
+
 /* No celular o texto do topo fica numa faixa escura: o secundário ganha um tom acima pra não sumir nela. */
 @media screen and (prefers-color-scheme: dark) and (max-width: 47.99em) {
   .prumo .bloco-imagem[data-variante="topo"] .familia-lp-cta-dupla .btn[data-variante="secondary"] {
