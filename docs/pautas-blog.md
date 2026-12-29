@@ -22,7 +22,6 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 - insônia como dormir
 - luto como lidar
 - ansiedade crônica
-- sertralina para que serve
 - escitalopram para que serve
 - calmante natural para ansiedade
 
@@ -62,3 +61,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-21: alcoolismo tratamento (/blog/tratamento-para-alcoolismo)
 - 2026-12-22: crise de ansiedade o que fazer (/blog/crise-de-ansiedade)
 - 2026-12-25: alcoolismo no brasil (/blog/alcoolismo-no-brasil)
+- 2026-12-29: sertralina para que serve (/blog/sertralina)

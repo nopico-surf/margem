@@ -9331,6 +9331,172 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Pessoas de idades diferentes conversam em volta de um banco de madeira numa praça arborizada de bairro.",
     imagemCard: true,
   },
+  // Guia "sertralina para que serve" (29/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/sertralina.md). Formato dos títulos: perguntas (o anterior, alcoolismo-no-brasil, usou
+  // afirmativos). Fatos conferidos na bula brasileira (indicações, dose única de até 200 mg, começa a agir em 7 dias,
+  // efeitos por frequência, IMAO e pimozida, síndrome serotoninérgica, falso positivo pra benzodiazepínico na urina,
+  // dose esquecida), no Einstein, na Afya e na Morsch (receita C1 com retenção, 30 dias), e nos guias
+  // pode-beber-tomando-remedio, clonazepam e mdma. Sem dose por diagnóstico. Polido pelo Gemini (Neon Alto) sem mudar
+  // fato. Mesma exceção de copy dos outros guias.
+  {
+    slug: "sertralina",
+    publicadoEm: "2026-12-29",
+    atualizadoEm: "2026-12-29",
+    title: "Sertralina: para que serve, quanto tempo demora e efeitos colaterais | Margem",
+    descricao:
+      "Sertralina: para que serve, quanto tempo demora para fazer efeito, efeitos colaterais, se pode beber, como parar com segurança e onde ter acompanhamento.",
+    h1: "Sertralina: para que serve, efeitos e o que esperar do tratamento",
+    abertura:
+      "Talvez você tenha saído da consulta com sertralina na receita e um monte de dúvidas na cabeça. Talvez já tome há algum tempo e queira entender por que o começo foi difícil, se pode beber ou se já dá para parar. Ou, quem sabe, alguém próximo começou o tratamento e você quer saber o que esperar. A sertralina é um dos antidepressivos mais receitados no Brasil, e é completamente normal ter perguntas sobre ela.\n\nNeste guia, a gente explica para que serve a sertralina, como ela age no corpo, quanto tempo demora para fazer efeito e quais são os efeitos colaterais mais comuns. Também falamos sobre o que muda com álcool e outras substâncias, como parar de tomar com segurança e onde encontrar acompanhamento, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Para que serve a sertralina?",
+        blocos: [
+          p("A sertralina é um antidepressivo usado no tratamento da depressão e de vários transtornos de ansiedade. Segundo a bula brasileira, ela é indicada para adultos nos seguintes casos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Depressão, inclusive quando aparece junto com ansiedade",
+              "Transtorno do pânico",
+              "Transtorno obsessivo-compulsivo, o TOC (que também pode ser tratado com sertralina em crianças a partir de 6 anos)",
+              "Transtorno do estresse pós-traumático",
+              "Fobia social, também chamada de transtorno de ansiedade social",
+              "Tensão pré-menstrual intensa e transtorno disfórico pré-menstrual",
+            ],
+          },
+          p("Dependendo da avaliação, o médico também pode receitar a sertralina para outras formas de ansiedade. Nas farmácias, o nome comercial mais conhecido é Zoloft, enquanto o genérico se chama cloridrato de sertralina. Apesar da diferença no nome, os dois têm exatamente a mesma substância."),
+        ],
+      },
+      {
+        titulo: "Como a sertralina age no corpo?",
+        blocos: [
+          p("A sertralina age aumentando a quantidade de serotonina disponível no cérebro. Ela faz parte de uma família de antidepressivos chamada ISRS, a mesma da fluoxetina e do escitalopram, e a serotonina é uma das substâncias envolvidas na regulação do humor, da ansiedade, do sono e do apetite."),
+          p("Isso não significa, porém, que a depressão ou a ansiedade sejam apenas falta de serotonina. O remédio é uma parte do cuidado, e a escolha dele leva em conta os sintomas, a história e a saúde de cada pessoa."),
+          p("Vale reforçar também que a sertralina não é um calmante. Diferente do clonazepam, ela não acalma na hora nem dá a sensação de \"apagar\". Quando faz efeito, a ansiedade e a tristeza costumam diminuir aos poucos, ao longo de semanas. [Ler sobre o clonazepam](/blog/clonazepam)"),
+        ],
+      },
+      {
+        titulo: "Quanto tempo a sertralina demora para fazer efeito?",
+        blocos: [
+          p("A sertralina demora algumas semanas para fazer efeito. Segundo a bula, ela começa a agir em cerca de 7 dias, mas a melhora costuma ser percebida aos poucos: os primeiros sinais podem surgir entre a primeira e a segunda semana, enquanto o efeito completo pode levar de 4 a 8 semanas. Em quadros de ansiedade, esse tempo às vezes é um pouco maior."),
+          p("No início, é comum que os efeitos colaterais cheguem antes do benefício, e algumas pessoas sentem até a ansiedade aumentar nas primeiras semanas. Essa fase realmente desanima e acaba sendo um dos motivos mais frequentes para abandonar o remédio cedo. Se isso acontecer com você, converse com o médico antes de parar por conta própria, porque muitas vezes dá para ajustar a dose ou o horário."),
+          p("Se a melhora não vier depois de algumas semanas na dose combinada, isso também é uma informação importante para levar à consulta. Às vezes é preciso ajustar a dose ou trocar de remédio, e isso não significa que o tratamento não tem jeito."),
+        ],
+      },
+      {
+        titulo: "Como tomar a sertralina?",
+        blocos: [
+          p("A sertralina deve ser tomada uma vez por dia, de manhã ou à noite, com ou sem comida, de preferência sempre no mesmo horário. Os comprimidos costumam ser de 50 mg e 100 mg, com dose máxima de 200 mg por dia. Quem define a quantidade certa para você é o médico, e é bem comum começar com uma dose mais baixa para ir subindo aos poucos."),
+          {
+            tipo: "lista",
+            itens: [
+              "Se a sertralina tira o seu sono, tomar de manhã costuma funcionar melhor; se ela dá sono, o período da noite pode ajudar. Combine qualquer mudança de horário com o médico.",
+              "Se esquecer uma dose, tome assim que lembrar. Caso já esteja perto da próxima, pule a esquecida e siga normalmente, sem tomar duas de uma vez para compensar.",
+              "Aumentar a dose por conta própria não acelera a melhora e ainda aumenta os efeitos colaterais.",
+              "Conte ao médico sobre todos os remédios que você toma, inclusive chás, fitoterápicos e suplementos.",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Quais são os efeitos colaterais da sertralina?",
+        blocos: [
+          p("Os efeitos colaterais mais comuns da sertralina, segundo a bula, são enjoo, diarreia, dor de cabeça, tontura e insônia. Em geral, eles surgem nas primeiras semanas e tendem a melhorar com o tempo. Também podem aparecer:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Sonolência ou cansaço",
+              "Boca seca, suor e tremor",
+              "Mudanças no apetite e no peso",
+              "Diminuição do desejo sexual, dificuldade para ejacular ou para chegar ao orgasmo",
+              "Ansiedade, agitação ou ranger os dentes",
+            ],
+          },
+          p("As alterações na vida sexual são comuns, mas muita gente acaba guardando isso por vergonha. Vale levar esse ponto para a consulta, porque existem ajustes possíveis, e parar o remédio por conta própria não é um deles."),
+          p("Procure atendimento rapidamente se surgirem pensamentos de se machucar ou de não querer mais viver, agitação muito forte, febre acompanhada de tremor e rigidez, confusão, inchaço no rosto ou na garganta, falta de ar ou manchas fortes na pele. Se precisar conversar, o CVV atende 24 horas pelo 188, sem custo. Em emergências, o SAMU atende pelo 192."),
+        ],
+      },
+      {
+        titulo: "Sertralina é remédio controlado?",
+        blocos: [
+          p("Sim, a sertralina é um remédio controlado no Brasil, de tarja vermelha. Para comprar na farmácia, é preciso apresentar a receita de controle especial em duas vias, sendo que uma delas fica retida no local. A receita tem validade de 30 dias."),
+          p("Para conseguir essa receita, você precisa passar por consulta médica, que pode ser com um psiquiatra, um clínico ou um médico da Unidade Básica de Saúde, tanto presencial quanto online."),
+        ],
+      },
+      {
+        titulo: "Quem toma sertralina pode beber?",
+        blocos: [
+          p("A recomendação geral é evitar álcool durante o tratamento com sertralina, ou pelo menos conversar antes com o médico que receitou. Além de a mistura costumar aumentar o sono e a tontura, o álcool pode piorar justamente a ansiedade e a tristeza que o remédio está tratando, principalmente no dia seguinte. [Ler sobre o que acontece quando se bebe tomando remédio](/blog/pode-beber-tomando-remedio)"),
+          p("Se você decidir beber mesmo assim, procure beber pouco, comer antes, tomar água e não dirigir. Já se você bebe muito todos os dias, não pare de uma vez por conta própria: a retirada do álcool pode ser perigosa e fica bem mais segura com orientação médica. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Outras substâncias também mexem com a serotonina e exigem atenção. Misturar MDMA com sertralina pode causar síndrome serotoninérgica, uma reação grave com febre, tremor, rigidez e confusão. Além disso, o antidepressivo costuma cortar o efeito do MDMA, o que leva muita gente a tomar mais. Anfetaminas, alguns remédios para dor, como o tramadol, e a erva-de-são-joão também pedem cuidado. [Ler sobre o MDMA e as misturas perigosas](/blog/mdma)"),
+          p("Se você usa alguma substância, vale contar ao médico, sem vergonha. Essa conversa aberta ajuda a escolher o remédio e a dose com mais segurança."),
+        ],
+      },
+      {
+        titulo: "Como parar de tomar sertralina?",
+        blocos: [
+          p("A sertralina precisa ser interrompida aos poucos, sempre com orientação médica. Quando alguém para de uma vez, pode sentir tontura, enjoo, irritação, ansiedade, sonhos intensos e uma sensação de choque rápido na cabeça, quadro conhecido como síndrome de descontinuação."),
+          p("Isso não é o mesmo que vício. A sertralina não gera vontade incontrolável de tomar nem exige doses cada vez maiores para fazer o mesmo efeito. O que acontece é que o corpo se acostuma com o remédio, e por isso a retirada é feita reduzindo a dose aos poucos."),
+          p("O tempo de tratamento varia conforme cada caso. Muita gente continua usando por meses mesmo depois de melhorar, justamente para diminuir o risco de os sintomas voltarem. A decisão sobre quando parar, como fazer isso e em quanto tempo é construída junto com o médico."),
+        ],
+      },
+      {
+        titulo: "Sertralina pode ser usada na gravidez e na amamentação?",
+        blocos: [
+          p("A sertralina muitas vezes está entre as opções consideradas para gravidez e amamentação, porque é um dos antidepressivos mais estudados nessas fases. Ainda assim, a decisão é sempre feita com o médico, pesando tanto os riscos do remédio quanto os riscos de deixar a depressão ou a ansiedade sem tratamento."),
+          p("Se você descobrir que está grávida enquanto toma sertralina, não interrompa o uso de repente. Fale com o médico o quanto antes."),
+        ],
+      },
+      {
+        titulo: "Onde ter acompanhamento para usar sertralina?",
+        blocos: [
+          p("Você pode ter acompanhamento para usar a sertralina tanto na Margem, com atendimento a valor social, quanto pelo SUS, já que o remédio funciona melhor com suporte profissional. O psiquiatra é quem ajusta a dose, avalia os efeitos e decide com você quando e como parar. Nos quadros de depressão e ansiedade, combinar a terapia com o remédio costuma trazer mais resultado do que usar apenas a medicação. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+          p("Na Margem, a consulta com psiquiatra vai de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 75 a R$ 250. Todo o atendimento é online, em sigilo, e você escolhe o valor dentro da faixa. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato) [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro atendimento, receitar e acompanhar o tratamento. Já os Centros de Atenção Psicossocial, os CAPS, acolhem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se você quiser entender melhor o seu momento antes de falar com alguém, também dá para receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "A sertralina serve para dormir?",
+        resposta:
+          "Não, a sertralina não é um remédio para dormir. Enquanto em algumas pessoas ela tira o sono, em outras pode dar sono, especialmente no começo do tratamento. Quando a insônia vem da depressão ou da ansiedade, ela pode melhorar ao longo das semanas, junto com esses sintomas.",
+      },
+      {
+        pergunta: "Por que a sertralina acalma?",
+        resposta:
+          "A sertralina não acalma na hora como um calmante, mas ajuda a diminuir a ansiedade aos poucos ao regular a serotonina no cérebro ao longo das semanas. No começo, algumas pessoas sentem até mais ansiedade.",
+      },
+      {
+        pergunta: "O que a pessoa sente quando começa a tomar sertralina?",
+        resposta:
+          "Quando começa a tomar sertralina, é comum sentir enjoo, diarreia, dor de cabeça, tontura, mudanças no sono e, às vezes, mais ansiedade nas primeiras semanas. Esses efeitos costumam melhorar com o tempo, enquanto a melhora do humor e da ansiedade vem depois, aos poucos.",
+      },
+      {
+        pergunta: "Sertralina engorda?",
+        resposta:
+          "A sertralina pode alterar o apetite e o peso, tanto para mais quanto para menos, mas isso não acontece com todo mundo. Se o peso estiver incomodando você, converse com o médico antes de parar o remédio.",
+      },
+      {
+        pergunta: "Qual a diferença entre sertralina e clonazepam?",
+        resposta:
+          "A sertralina é um antidepressivo que age ao longo de semanas e não provoca vontade incontrolável de tomar, enquanto o clonazepam é um calmante de ação rápida que pode levar à dependência com o uso frequente. Às vezes o médico receita os dois juntos por um período, até a sertralina começar a fazer efeito.",
+      },
+      {
+        pergunta: "Sertralina dá positivo no exame toxicológico?",
+        resposta:
+          "Sim, segundo a bula, a sertralina pode dar falso positivo para benzodiazepínico no exame de urina, inclusive até alguns dias depois de parar. Outros exames conseguem diferenciar uma coisa da outra, então avise que toma sertralina antes de fazer o exame.",
+      },
+    ],
+    imagem: true,
+    imagemAlt: "Uma mulher de cabelo cacheado e casaco verde está sentada à mesa da cozinha, de manhã, segurando um copo de água e olhando pela janela, com uma caneca e uma cartela de comprimidos sobre a mesa.",
+    imagemCard: true,
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

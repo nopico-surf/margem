@@ -68,6 +68,7 @@ const RECORTES = {
   "sintomas-de-depressao": { sujeito: [700, 1370], topo: 60, largura: 1800 },
   "crise-de-panico": { sujeito: [395, 1665], topo: 40, largura: 1800 },
   "alcoolismo-no-brasil": { sujeito: [490, 1525], topo: 160, largura: 1800 },
+  "sertralina": { sujeito: [460, 1620], topo: 20, largura: 1800 },
 };
 
 for (const [slug, { sujeito, topo, largura }] of Object.entries(RECORTES)) {
