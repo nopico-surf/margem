@@ -45,13 +45,13 @@ const OFERTAS = [
     titulo: "Você escolhe o valor.",
     texto: "Na psicologia e na psiquiatria, você decide quanto pagar dentro da faixa, sem precisar justificar.",
   },
-  { titulo: "Atendimento online pro Brasil todo.", texto: "Sem precisar se deslocar." },
+  { titulo: "Atendimento online para todo mundo.", texto: "Sem precisar se deslocar." },
   ...(PRUMO_NO_AR
     ? [
         {
           titulo: "Prumo, programa de 8 semanas pra quem quer mudar a relação com o uso.",
           texto:
-            "Um módulo por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Você decide o caminho: diminuir, dar um tempo ou parar.",
+            "Um módulo por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Você decide o caminho: diminuir, dar um tempo, parar ou só entender o uso.",
         },
       ]
     : []),
@@ -150,8 +150,7 @@ export default function QuemSomosPage() {
               dinheiro e acesso a direitos, e não só pra substância ou pra aposta.
             </p>
             <p>
-              E não substituímos o SUS nem a rede que já existe. Somos ponte: aproximamos as pessoas desses serviços e de
-              profissionais que cabem no bolso.
+              Somos ponte: aproximamos as pessoas de serviços públicos e de profissionais que cabem no bolso.
             </p>
           </section>
           <section>

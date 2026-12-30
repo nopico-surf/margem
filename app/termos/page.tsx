@@ -26,11 +26,11 @@ export default function TermosPage() {
           </ModalSection>
 
           <ModalSection titulo="O que oferecemos">
-            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, pro Brasil todo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E dois programas de 8 semanas: o Prumo, para quem quer mudar a relação com o uso, e o programa para familiares, explicados mais abaixo.</p>
+            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, para todo mundo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E dois programas de 8 semanas: o Prumo, para quem quer mudar a relação com o uso, e o programa para familiares, explicados mais abaixo.</p>
           </ModalSection>
 
           <ModalSection titulo="O que a Margem não faz">
-            <p>A orientação gratuita não é consulta nem diagnóstico. Ela é montada com ajuda de inteligência artificial pra você saber por onde começar. A Margem não atende emergência e não substitui o SUS nem a rede que já existe. A gente é ponte: aproxima você desses serviços e de profissionais que cabem no bolso. Se você ou alguém perto de você estiver em perigo agora, ligue 188 (CVV), 192 (SAMU) ou 190 (Polícia).</p>
+            <p>A orientação gratuita não é consulta nem diagnóstico. Ela é montada com ajuda de inteligência artificial pra você saber por onde começar. A Margem não atende emergência. A gente é ponte: aproxima você de serviços públicos e de profissionais que cabem no bolso. Se você ou alguém perto de você estiver em perigo agora, ligue 188 (CVV), 192 (SAMU) ou 190 (Polícia).</p>
           </ModalSection>
 
           <ModalSection titulo="Sessões com psicólogos e psiquiatras">

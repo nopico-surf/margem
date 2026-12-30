@@ -102,3 +102,8 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. Quem j
 
 - "Se machucou, passou mal ou tem problema de saúde? Ligue 192 (SAMU)."
 - "Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora."
+
+## Quem a Margem atende (30/12/2026)
+
+- O atendimento é para todo mundo e para qualquer situação. Não dizer "Brasil todo".
+- Não escrever que a Margem não substitui o SUS nem a rede que já existe (tirado de todo o site).

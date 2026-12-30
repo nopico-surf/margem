@@ -100,3 +100,5 @@ Procurar mais ajuda faz parte do plano."
 
 **Reel (redação do Vitor):**
 "Na margem, tem psiquiatras e psicologos com atendimento em valor social"
+
+**Texto que já está no ar não precisa passar pelo Gemini (Vitor, 30/12/2026).** Se o texto novo só copia frases do site, ajustando o mínimo (ex.: terceira pessoa), vai direto.
