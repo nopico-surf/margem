@@ -1,5 +1,6 @@
 "use client";
 
+import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -59,6 +60,7 @@ type Dados = {
   testador: boolean;
   autolesaoAlerta: boolean;
   abstinenciaAlerta: boolean;
+  familias: string[];
   sessaoPendente?: boolean;
   meta: MetaPrumo | null;
   checkinPendente: boolean;
@@ -247,7 +249,7 @@ export function PainelPrumo({
       return (
         <div key={id} className="familia-cartao familia-cartao-alerta">
           <p className="text-large">
-            <TextoComLinks texto={avisoAbstinencia} aoAbrir={abrirProfissionais} />
+            <TextoComLinks texto={textoDeAbstinencia(avisoAbstinencia, dados?.familias ?? [])} aoAbrir={abrirProfissionais} />
           </p>
           <div className="familia-acoes">
             <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirProfissionais("psiquiatra")}>

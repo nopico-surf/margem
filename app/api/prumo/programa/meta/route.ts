@@ -1,6 +1,7 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 import { metaDoPrograma } from "@/lib/prumo/painel";
 
@@ -15,6 +16,7 @@ export async function GET(request: Request) {
     {
       meta: metaDoPrograma(perfil.meta, perfil.respostas ? sanitizarRespostas(perfil.respostas) : null),
       abstinenciaAlerta: perfil.abstinencia_alerta === true,
+      familias: familiasDasRespostas(perfil.respostas ? sanitizarRespostas(perfil.respostas) : null),
     },
     { headers: { "Cache-Control": "no-store" } },
   );

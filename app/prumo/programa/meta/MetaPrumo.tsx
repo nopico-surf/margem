@@ -1,5 +1,6 @@
 "use client";
 
+import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -25,7 +26,7 @@ const ROTA = "/api/prumo/programa/meta";
 
 export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
   const router = useRouter();
-  const [dados, setDados] = useState<{ abstinenciaAlerta: boolean } | null>(null);
+  const [dados, setDados] = useState<{ abstinenciaAlerta: boolean; familias: string[] } | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
@@ -37,7 +38,7 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
     (async () => {
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/meta`, ROTA);
       if (!resposta || !ativo) return;
-      const lidos = (await resposta.json()) as { meta: Meta | null; abstinenciaAlerta: boolean };
+      const lidos = (await resposta.json()) as { meta: Meta | null; abstinenciaAlerta: boolean; familias: string[] };
       if (!ativo) return;
       setMeta(lidos.meta);
       setDados(lidos);
@@ -94,7 +95,7 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
       {avisar && (
         <div className="familia-cartao familia-cartao-alerta">
           <p className="text-large">
-            <TextoComLinks texto={avisoAbstinencia} />
+            <TextoComLinks texto={textoDeAbstinencia(avisoAbstinencia, dados.familias)} />
           </p>
         </div>
       )}

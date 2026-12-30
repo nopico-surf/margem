@@ -4,6 +4,7 @@ import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { lerModulo } from "@/lib/prumo/conteudo";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
+import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { ACAO_MARCA_PRUMO } from "@/lib/prumo/modulo";
 import { liberacaoDaSemana, metaDoPrograma, type PassosFeitos } from "@/lib/prumo/painel";
 
@@ -89,7 +90,8 @@ export async function GET(request: Request, contexto: Contexto) {
 
   return Response.json(
     {
-      modulo,
+      // A troca é no texto de todos os blocos de uma vez: a frase aparece em mais de um módulo.
+      modulo: JSON.parse(textoDeAbstinencia(JSON.stringify(modulo), familiasDasRespostas(respostas))) as typeof modulo,
       familias: familiasDasRespostas(respostas),
       meta: metaDoPrograma(perfil.meta, respostas),
       alertas,

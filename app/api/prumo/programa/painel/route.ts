@@ -120,6 +120,7 @@ export async function GET(request: Request) {
       inicioSemana1,
       autolesaoAlerta: perfil.autolesao_alerta === true,
       abstinenciaAlerta: perfil.abstinencia_alerta === true,
+      familias: familiasDasRespostas(respostas),
       // P4-T03: comprou o acompanhamento e ainda não escolheu o psicólogo da primeira sessão.
       sessaoPendente,
       meta: metaDoPrograma(perfil.meta, respostas),

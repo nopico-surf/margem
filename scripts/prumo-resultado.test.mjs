@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { lerBlocos, PALAVRAS_PROIBIDAS } from "../lib/familia/resultado.ts";
-import { montarAlertaAutolesao, montarResultadoPrumo } from "../lib/prumo/resultado.ts";
+import { montarAlertaAutolesao, montarResultadoPrumo, textoDeAbstinencia } from "../lib/prumo/resultado.ts";
 import {
   avisoAbstinencia,
   avisoPassouMal,
@@ -290,7 +290,7 @@ test("T05: nenhum aviso que já existia some, em nenhuma combinação, e o texto
     if (abstinencia) {
       const aviso = avisos[indice("abstinencia")];
       const bloco = abstinencia === "alcool_remedios" ? "AVISO_ABSTINENCIA_ALCOOL_REMEDIOS" : "AVISO_ABSTINENCIA_OUTRAS";
-      assert.deepEqual(aviso.partes, [{ bloco, titulo: null, paragrafos: [texto(bloco)] }], caso);
+      assert.deepEqual(aviso.partes, [{ bloco, titulo: null, paragrafos: [textoDeAbstinencia(texto(bloco), familiasDe(respostas))] }], caso);
       assert.equal(aviso.ligar192, false, caso);
       // Os psiquiatras continuam aparecendo com o aviso de álcool ou calmante: no card dele ou num de cima.
       if (abstinencia === "alcool_remedios") assert.ok(avisos.slice(0, indice("abstinencia") + 1).some((a) => a.psiquiatra), caso);
@@ -315,12 +315,12 @@ test("resposta antiga com remedios abre o resultado e mostra o aviso de calmante
   const resultado = montarResultadoPrumo(respostas, blocos);
   assert.equal(resultado.avisos[0].id, "abstinencia");
   assert.equal(resultado.avisos[0].psiquiatra, true);
-  assert.equal(textoDoAviso(resultado.avisos[0]), texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
+  assert.equal(textoDoAviso(resultado.avisos[0]), textoDeAbstinencia(texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"), ["calmante"]));
   // O bloco de redução de danos de remédios continua o mesmo, agora para `remedio`.
   assert.deepEqual(resultado.reducaoDeDanos.itens, blocos.get("RD_REMEDIOS").map((linha) => linha.replace(/^-\s+/, "")));
   // Todo dia, sem sintoma nenhum, também dava o aviso.
   const diario = sanitizarRespostas(migrarRespostasAntigas({ ...BASE, substancias: ["remedios"], frequencia: "diario", abstinencia: "nao" }));
-  assert.equal(textoDoAviso(montarResultadoPrumo(diario, blocos).avisos[0]), texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
+  assert.equal(textoDoAviso(montarResultadoPrumo(diario, blocos).avisos[0]), textoDeAbstinencia(texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"), ["calmante"]));
   // T05: nada além do que já aparecia. Calmante sozinho não ganha aviso novo.
   assert.deepEqual(resultado.avisos.map((aviso) => aviso.id), ["abstinencia"]);
 });
@@ -450,13 +450,19 @@ test("T05, regressão: só álcool com uso diário mostra exatamente o que o pro
   assert.deepEqual(montarResultadoPrumo(com(ALCOOL, { frequencia: "semanal", abstinencia: "nao" }), blocos).avisos, []);
 });
 
+// Quem não marcou álcool lê o mesmo aviso sem essa palavra (30/12/2026).
+const ABSTINENCIA_SEM_ALCOOL = {
+  ...ABSTINENCIA_DE_HOJE,
+  partes: ABSTINENCIA_DE_HOJE.partes.map((parte) => ({ ...parte, paragrafos: parte.paragrafos.map((p) => textoDeAbstinencia(p, ["calmante"])) })),
+};
+
 test("T05, regressão: só calmante com sintoma de abstinência mostra exatamente o que o produto mostra hoje", () => {
   for (const abstinencia of SINTOMAS) {
     for (const frequencia of opcoesDe("frequencia")) {
       for (const objetivo of OBJETIVOS) {
         for (const passou of PASSOU_MAL) {
           const respostas = com(CALMANTE, { frequencia, abstinencia, objetivo, ...passouMal(passou) });
-          const esperado = passou[0] === "nao" ? [ABSTINENCIA_DE_HOJE] : [ABSTINENCIA_DE_HOJE, PASSOU_MAL_DE_HOJE];
+          const esperado = passou[0] === "nao" ? [ABSTINENCIA_SEM_ALCOOL] : [ABSTINENCIA_SEM_ALCOOL, PASSOU_MAL_DE_HOJE];
           // P1c-T07: o card de tolerância é novo e vem depois dos de hoje; o resto não muda.
           const avisos = montarResultadoPrumo(respostas, blocos).avisos;
           assert.deepEqual(avisos.filter((aviso) => aviso.id !== "tolerancia"), esperado, JSON.stringify(respostas));
@@ -464,7 +470,7 @@ test("T05, regressão: só calmante com sintoma de abstinência mostra exatament
       }
     }
   }
-  assert.deepEqual(montarResultadoPrumo(com(CALMANTE, { frequencia: "diario", abstinencia: "nao" }), blocos).avisos, [ABSTINENCIA_DE_HOJE]);
+  assert.deepEqual(montarResultadoPrumo(com(CALMANTE, { frequencia: "diario", abstinencia: "nao" }), blocos).avisos, [ABSTINENCIA_SEM_ALCOOL]);
   assert.deepEqual(montarResultadoPrumo(com(CALMANTE, { frequencia: "semanal", abstinencia: "nao" }), blocos).avisos, []);
 });
 
@@ -807,4 +813,14 @@ test("P1c-T07, item 3: remédio, maconha e cigarro ganham a frase do remédio ps
   assert.ok(itens(com(MACONHA)).includes("Se você fuma e toma remédio psiquiátrico, avise o médico antes de parar ou diminuir muito."));
   const nicotina = montarResultadoPrumo(com({ substancias: ["nicotina"] }), blocos).avisos.find((aviso) => aviso.id === "nicotina");
   assert.ok(textoDoAviso(nicotina).includes("clozapina e olanzapina, a dose pode precisar de ajuste em poucos dias. O adesivo de nicotina não muda isso."));
+});
+
+test("aviso de parar de uma vez: a palavra álcool só para quem marcou álcool", () => {
+  const frase = "Com álcool, calmantes ou remédios para dor, parar de uma vez pode ser perigoso.";
+  assert.equal(textoDeAbstinencia(frase, ["calmante"]), "Com calmantes ou remédios para dor, parar de uma vez pode ser perigoso.");
+  assert.equal(textoDeAbstinencia(frase, ["calmante", "alcool"]), frase);
+  assert.equal(textoDeAbstinencia(frase, []), frase);
+  const semAlcool = montarResultadoPrumo({ substancias: ["remedio"], tipo_remedio: ["calmante"], frequencia: "diario" }, blocos);
+  assert.match(textoDoAviso(semAlcool.avisos[0]), /Com calmantes ou remédios para dor/);
+  assert.doesNotMatch(textoDoAviso(semAlcool.avisos[0]), /álcool/);
 });

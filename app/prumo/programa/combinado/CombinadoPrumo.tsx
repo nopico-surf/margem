@@ -1,5 +1,6 @@
 "use client";
 
+import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -285,7 +286,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
 
             {avisoAntes && (
               <div className="familia-cartao familia-cartao-alerta">
-                <p className="text-large">{TN.avisoCurto}</p>
+                <p className="text-large">{textoDeAbstinencia(TN.avisoCurto, lido.familias)}</p>
                 <p className="label-medium-medium">{TN.perguntaAviso}</p>
                 <div className="familia-acoes" role="group" aria-label={TN.perguntaAviso}>
                   {ESCOLHAS_DO_AVISO.map((opcao) => (
@@ -303,7 +304,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
                 </div>
                 <Accordion titulo={TN.entender}>
                   <p className="text-large">
-                    <TextoComLinks texto={avisoAbstinencia} aoAbrir={abrirProfissionais} />
+                    <TextoComLinks texto={textoDeAbstinencia(avisoAbstinencia, lido.familias)} aoAbrir={abrirProfissionais} />
                   </p>
                 </Accordion>
               </div>

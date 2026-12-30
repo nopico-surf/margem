@@ -204,6 +204,12 @@ function substanciaPrincipal(r: Respostas): Substancia {
   return r.substancias?.[0] ?? "alcool";
 }
 
+// Quem não marcou álcool não lê "álcool" no aviso de parar de uma vez (decidido em 30/12/2026). Sem as famílias
+// (perfil sem respostas), o texto fica inteiro. Vale no resultado, no painel, na meta, no combinado e nos módulos.
+export function textoDeAbstinencia(texto: string, familias: readonly string[]) {
+  return familias.length === 0 || familias.includes("alcool") ? texto : texto.replaceAll("Com álcool, calmantes", "Com calmantes");
+}
+
 // Os avisos da P1, sem título e num parágrafo só, como sempre foram.
 const AVISOS_DA_P1 = new Set(["AVISO_ABSTINENCIA_ALCOOL_REMEDIOS", "AVISO_ABSTINENCIA_OUTRAS", "AVISO_PASSOU_MAL"]);
 // Os botões de cada bloco. O texto do AVISO_JA_TEVE manda para o psiquiatra parceiro, como o da abstinência.
@@ -221,7 +227,7 @@ function avisos(r: Respostas, blocos: Blocos): AvisoPrumo[] {
       id,
       partes: ids.map((bloco) =>
         AVISOS_DA_P1.has(bloco)
-          ? { bloco, titulo: null, paragrafos: [texto(blocos, bloco)] }
+          ? { bloco, titulo: null, paragrafos: [textoDeAbstinencia(texto(blocos, bloco), familiasDe(r))] }
           : { bloco, titulo: texto(blocos, `${bloco}_TITULO`), paragrafos: linhas(blocos, bloco) },
       ),
       psiquiatra,
