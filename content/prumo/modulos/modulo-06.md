@@ -338,6 +338,6 @@ Enquanto você não sabe o que é, não misture com nada e não use sem ninguém
 - **Narcóticos Anônimos (NA):** grupos gratuitos para quem quer parar de usar drogas.
 :::
 
-Se você pensar em se machucar, ligue 188 (CVV, de graça, a qualquer hora). Em emergência, ligue 192.
+{{aviso_telefones}}
 
 [Ver ajuda agora](/prumo/ajuda-agora)

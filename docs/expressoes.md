@@ -100,7 +100,7 @@ O botão que abre mais textos na lista do /blog é "Ver mais textos".
 
 Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. Quem já se machucou liga 192; quem não se machucou liga 188.
 
-- "Se machucou, passou mal ou tem problema de saúde? Ligue 192 (SAMU)."
+- "Se machucou, está passando mal ou em perigo agora? Ligue 192 (SAMU)."
 - "Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora."
 
 ## Quem a Margem atende (30/12/2026)

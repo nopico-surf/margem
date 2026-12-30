@@ -312,7 +312,7 @@ Fora da emergência, conte o que você usa a um [psicólogo](#profissionais:psic
 
 @profissionais ambos
 
-Em emergência, ligue 192. Para conversar, ligue 188 (CVV), de graça e a qualquer hora.
+{{aviso_telefones}}
 
 [Ver ajuda agora](/prumo/ajuda-agora)
 

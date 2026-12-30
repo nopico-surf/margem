@@ -1,3 +1,4 @@
+import { AVISO_TELEFONES } from "@/lib/prumo/telefones";
 import type { ReactNode } from "react";
 import { CardsLp } from "@/components/bem-vindo/CardsLp";
 import { CardHomeHeader } from "@/components/app/CardHomeHeader";
@@ -322,7 +323,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "E se eu estiver mal agora?",
         resposta:
-          "Se você estiver passando mal ou pensando em se machucar, peça ajuda agora: ligue 192 para emergência médica ou 188 para conversar, a qualquer hora.",
+          AVISO_TELEFONES,
         link: { rotulo: "Ver ajuda", href: "/prumo/ajuda-agora" },
       },
     ],

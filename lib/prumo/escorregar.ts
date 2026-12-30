@@ -1,3 +1,4 @@
+import { AVISO_TELEFONES } from "./telefones";
 import type { Familia, Gatilho } from "./diagnostico";
 import { ANTES } from "./diario";
 import { TOLERANCIA } from "./familias";
@@ -77,7 +78,7 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   continuarMelhor: "Continuar, já melhorei",
   // "Estou pensando em me machucar", nível 1. O fluxo para aqui.
   autolesao:
-    "Que bom que você contou. Você não precisa atravessar isso sem ninguém. Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo.",
+    `Que bom que você contou. Você não precisa atravessar isso sem ninguém. ${AVISO_TELEFONES}`,
   ligar188: "Ligar 188",
   verPsicologo: "Ver psicólogos parceiros",
   // Passo 2.

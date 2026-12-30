@@ -1,3 +1,4 @@
+import { comTelefones } from "@/lib/prumo/telefones";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { lerBlocos } from "@/lib/familia/resultado";
@@ -19,7 +20,7 @@ const semCache = { headers: { "Cache-Control": "no-store" } };
 type Conferido = Extract<Awaited<ReturnType<typeof conferirFerramenta>>, { user: unknown }>;
 
 async function exemplosPorGatilho() {
-  const blocos = lerBlocos(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8"));
+  const blocos = lerBlocos(comTelefones(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8")));
   return Object.fromEntries(ANTES.map((gatilho) => [gatilho, (blocos.get(`NA_HORA_${gatilho.toUpperCase()}`) ?? []).join(" ")]));
 }
 

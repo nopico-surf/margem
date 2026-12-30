@@ -24,7 +24,8 @@ import {
 } from "../lib/prumo/diagnostico.ts";
 
 const markdown = readFileSync(fileURLToPath(new URL("../content/prumo/resultado-blocos.md", import.meta.url)), "utf8");
-const blocos = lerBlocos(markdown);
+const { comTelefones } = await import("../lib/prumo/telefones.ts");
+const blocos = lerBlocos(comTelefones(markdown));
 
 const texto = (id) => blocos.get(id).join(" ");
 // O texto de um card de aviso, como a tela mostra: os parágrafos de todas as partes, sem os títulos.
@@ -111,10 +112,10 @@ test("álcool diário: o primeiro aviso é o de abstinência, com os psiquiatras
   assert.equal(textoDoAviso(resultado.avisos[0]), texto("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS"));
 });
 
-test("autolesão quase todos os dias: alerta frequente com 3 parágrafos", () => {
+test("autolesão quase todos os dias: alerta frequente com 4 parágrafos", () => {
   const resultado = montarResultadoPrumo({ ...BASE, autolesao: "frequente" }, blocos);
   assert.equal(resultado.alertaAutolesao.nivel, "frequente");
-  assert.equal(resultado.alertaAutolesao.paragrafos.length, 3);
+  assert.equal(resultado.alertaAutolesao.paragrafos.length, 4);
   assert.equal(montarResultadoPrumo(BASE, blocos).alertaAutolesao, null);
 });
 
@@ -123,7 +124,7 @@ test("o alerta do diagnóstico é o mesmo do resultado, e só existe para quem p
     const alerta = montarAlertaAutolesao({ autolesao }, blocos);
     assert.deepEqual(alerta, { nivel: autolesao, paragrafos: blocos.get(bloco) });
     assert.deepEqual(alerta, montarResultadoPrumo({ ...BASE, autolesao }, blocos).alertaAutolesao);
-    assert.match(alerta.paragrafos.join(" "), /188.*192/s);
+    assert.match(alerta.paragrafos.join(" "), /192.*188/s);
   }
   assert.equal(montarAlertaAutolesao({ autolesao: "nao" }, blocos), null);
   assert.equal(montarAlertaAutolesao({}, blocos), null);

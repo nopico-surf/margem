@@ -1,3 +1,4 @@
+import { AVISO_TELEFONES } from "./telefones";
 import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
 import type { Respostas } from "./diagnostico";
 
@@ -319,7 +320,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   // Cartão 1, nível 1.
   autolesaoTitulo: "Se estiver difícil agora",
   autolesaoTexto:
-    "Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. Ligue 188 para conversar de graça, a qualquer hora. Se estiver em perigo agora, ligue 192.",
+    `Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. ${AVISO_TELEFONES}`,
   ligar188: "Ligar 188",
   verPsicologo: "Ver psicólogos parceiros",
   // Cartão 2 (o texto vem do AVISO_ABSTINENCIA_ALCOOL_REMEDIOS do resultado).

@@ -1,3 +1,4 @@
+import { AVISO_TELEFONES } from "./telefones";
 import { checkinPendente, faixaDoPhq, ITENS_PHQ, OPCOES_PHQ, OPCOES_SEGURANCA, sanitizarPhq, segurancaValida, TEXTO_POR_FAIXA, TEXTOS_CHECKIN, type FaixaPhq, type Seguranca } from "../familia/checkin";
 import { IDS_DIAS, segundaDaSemana, type Dia } from "../familia/escala";
 import { usaSubstancia, type Familia, type Respostas } from "./diagnostico";
@@ -77,7 +78,7 @@ export const TEXTOS_CHECKIN_PRUMO = {
 // As frases da devolutiva, na ordem da tabela do item 3.
 export const FRASES_CHECKIN_PRUMO = {
   autolesao:
-    "Você contou que pensou em se machucar. Ligue 188 para conversar, a qualquer hora e de graça, ou 192 se estiver em perigo. Um [psicólogo parceiro](#profissionais:psicologo) também pode te acompanhar.",
+    `Você contou que pensou em se machucar. ${AVISO_TELEFONES} Um [psicólogo parceiro](#profissionais:psicologo) também pode te acompanhar.`,
   corpo: "Quando o corpo reage sem o uso, parar ou diminuir pede um [médico](#profissionais:psiquiatra) junto. Os [psiquiatras parceiros](#profissionais:psiquiatra) e a UBS podem ajudar.",
   passouMal: "Se acontecer de novo, ligue 192 se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte.",
   passouMalDuasSemanas: "Vale contar isso a um [médico](#profissionais:psiquiatra).",

@@ -1,3 +1,4 @@
+import { comTelefones } from "@/lib/prumo/telefones";
 import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { readFile } from "node:fs/promises";
@@ -25,7 +26,7 @@ const semCache = { headers: { "Cache-Control": "no-store" } };
 // O mesmo arquivo do resultado, lido uma vez por instância.
 let blocosGuardados: ReturnType<typeof lerBlocos> | null = null;
 async function blocosDoResultado() {
-  blocosGuardados ??= lerBlocos(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8"));
+  blocosGuardados ??= lerBlocos(comTelefones(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8")));
   return blocosGuardados;
 }
 

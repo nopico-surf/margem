@@ -216,4 +216,4 @@ Os [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiqui
 
 De graça, pelo SUS, tem a UBS, que é o posto de saúde do bairro, e o CAPS AD, que cuida de quem usa álcool e outras drogas. Também tem grupos gratuitos: Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
 
-Para conversar a qualquer hora, ligue 188 (CVV). Em emergência, ligue 192 (SAMU).
+{{aviso_telefones}}

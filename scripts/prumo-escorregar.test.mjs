@@ -76,7 +76,7 @@ test("textos nível 1 e contatos de emergência como na fila, sem travessão, se
   assert.equal(T.ligar188, "Ligar 188");
   assert.equal(T.ligar192, "Ligar 192");
   assert.match(T.passouMal, /^Ligue 192 agora se houver dificuldade para respirar, desmaio, convulsão, dor no peito ou confusão forte\./);
-  assert.match(T.autolesao, /Ligue 188 para conversar agora, a qualquer hora e de graça, ou 192 se estiver em perigo\.$/);
+  assert.match(T.autolesao, /em perigo agora\? Ligue 192 \(SAMU\)\. .*Ligue 188 .*a qualquer hora\.$/);
   assert.match(T.tolerancia, /ligue 192 se houver sonolência forte ou respiração lenta\.$/);
   const textos = Object.values(T).flatMap((valor) => (typeof valor === "object" ? Object.values(valor) : [valor]));
   for (const texto of textos) {

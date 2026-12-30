@@ -313,5 +313,5 @@ Responda às três perguntas sobre o que o uso tira de você. As respostas ficam
 - **UBS:** o posto de saúde do bairro, de graça. Dá para marcar consulta e pedir encaminhamento.
 - **CAPS AD:** o serviço do SUS para álcool e outras drogas, de graça. Em muitas cidades, dá para chegar sem marcar.
 - **Grupos gratuitos:** Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos.
-- **188 (CVV):** para conversar, a qualquer hora.
-- **192 (SAMU):** para emergência.
+- {{aviso_samu}}
+- {{aviso_cvv}}

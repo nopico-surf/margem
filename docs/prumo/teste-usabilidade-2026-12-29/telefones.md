@@ -1,6 +1,6 @@
 # Telefones de emergência: onde aparecem e o que mudaria (30/12/2026)
 
-Publicado em 30/12/2026 só em "Estou com vontade agora" (texto único em `lib/prumo/telefones.ts`); os outros lugares da tabela ainda não mudaram. Antes e depois na tela: [telefones-antes-depois.png](prints/telefones-antes-depois.png).
+Publicado em 30/12/2026 em todo o Prumo (texto único em `lib/prumo/telefones.ts`). Antes e depois na tela: [telefones-antes-depois.png](prints/telefones-antes-depois.png).
 
 ## Regra do Vitor (30/12/2026)
 
@@ -8,7 +8,7 @@ Quem já se machucou liga 192; quem não se machucou liga 188. Passar mal ou ter
 
 ## Frase proposta, num lugar só
 
-"Se machucou, passou mal ou tem problema de saúde? Ligue 192 (SAMU). Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora."
+"Se machucou, está passando mal ou em perigo agora? Ligue 192 (SAMU). Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora."
 
 Quem mostra um só número usa só a parte dele.
 
@@ -54,3 +54,7 @@ Hoje mandam ligar 192 "se estiver em perigo". Pela regra, passam a mandar 192 s�
 ## Ordem
 
 Com o seu ok, aplico numa cópia, mostro o print de cada tela que mudar e só então publico.
+
+## Prints dos outros lugares (30/12/2026, publicados)
+
+[Telas](prints/telefones/1-telas.png), [autolesão](prints/telefones/2-autolesao.png) e [módulos](prints/telefones/3-modulos.png).

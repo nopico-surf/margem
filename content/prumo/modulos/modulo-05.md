@@ -308,6 +308,6 @@ Conte exatamente o que você usa a um [psiquiatra parceiro](#profissionais:psiqu
 
 @profissionais psicologo
 
-Se em algum momento vier vontade de se machucar, o CVV atende de graça pelo 188, a qualquer hora. Em emergência, ligue 192.
+{{aviso_telefones}}
 
 [Ver ajuda agora](/prumo/ajuda-agora)

@@ -32,11 +32,13 @@ Você tinha parado e voltou. Isso acontece com muita gente e não apaga o tempo 
 [ALERTA_AUTOLESAO_AS_VEZES]
 Você contou que, nas últimas semanas, pensou em se machucar ou em não querer mais viver. Que bom que você contou. Isso é sério, e você não precisa atravessar isso sem companhia.
 Falar sobre isso ajuda. O CVV atende de graça, a qualquer hora, pelo 188, por telefone ou por chat. E vale procurar um profissional o quanto antes.
-Se a vontade de se machucar ficar forte, ligue 192 ou vá a um pronto-socorro. Se puder, chame alguém de confiança para ficar com você.
+{{aviso_telefones}}
+Se puder, chame alguém de confiança para ficar com você.
 
 [ALERTA_AUTOLESAO_FREQUENTE]
 Você contou que tem pensado quase todos os dias em se machucar ou em não querer mais viver. Isso é sério, e você merece ajuda agora, não depois.
-Ligue 188 agora para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar, ligue 192 ou vá a um pronto-socorro, e chame alguém de confiança para ficar com você.
+{{aviso_telefones}}
+Chame alguém de confiança para ficar com você.
 Se tiver usado ou for usar, evite ficar sem ninguém por perto: o uso pode deixar esses pensamentos mais fortes.
 
 ---

@@ -5,6 +5,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { registerHooks } from "node:module";
+
+// Import relativo sem extensão, como no app.
+registerHooks({
+  resolve(especificador, contexto, proximo) {
+    const alvo = /^\.{1,2}\//.test(especificador) && !/\.[a-z]+$/.test(especificador) ? `${especificador}.ts` : especificador;
+    return proximo(alvo, contexto);
+  },
+});
 
 const { DUVIDAS_PRUMO, TEXTOS_DUVIDAS_PRUMO, buscarDuvidas, normalizarBusca } = await import("../lib/prumo/duvidas.ts");
 

@@ -1,4 +1,5 @@
 // Só servidor: lê arquivo do disco.
+import { comTelefones } from "./telefones";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { lerBlocosMarkdown, separarFrontmatter, type BlocoMarkdown } from "../familia/markdown";
@@ -34,7 +35,7 @@ export async function lerModulo(numero: number): Promise<ModuloPrumoDados | null
   if (!Number.isInteger(numero) || numero < 1 || numero > TOTAL_MODULOS_PRUMO) return null;
   let markdown: string;
   try {
-    markdown = await readFile(path.join(PASTA, "modulos", `modulo-${String(numero).padStart(2, "0")}.md`), "utf8");
+    markdown = comTelefones(await readFile(path.join(PASTA, "modulos", `modulo-${String(numero).padStart(2, "0")}.md`), "utf8"));
   } catch {
     return null;
   }
@@ -130,6 +131,6 @@ export async function lerPrompt(nome: "personagem" | "feedback") {
 // O aviso de abstinência do painel é o mesmo do resultado.
 export async function avisoDeAbstinencia() {
   "use cache";
-  const blocos = lerBlocos(await readFile(path.join(PASTA, "resultado-blocos.md"), "utf8"));
+  const blocos = lerBlocos(comTelefones(await readFile(path.join(PASTA, "resultado-blocos.md"), "utf8")));
   return (blocos.get("AVISO_ABSTINENCIA_ALCOOL_REMEDIOS") ?? []).join(" ");
 }

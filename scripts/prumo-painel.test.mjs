@@ -179,7 +179,7 @@ test("volta depois de 14 dias ou mais sem abrir", () => {
 test("textos do painel exatamente como na fila, sem travessão", () => {
   assert.equal(
     TEXTOS_PAINEL_PRUMO.autolesaoTexto,
-    "Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. Ligue 188 para conversar de graça, a qualquer hora. Se estiver em perigo agora, ligue 192.",
+    "Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. Se machucou, está passando mal ou em perigo agora? Ligue 192 (SAMU). Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora.",
   );
   assert.equal(TEXTOS_PAINEL_PRUMO.deVolta, "Que bom ter você aqui de novo. Dá para seguir de onde parou.");
   assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Dá para rever tudo quando quiser.");

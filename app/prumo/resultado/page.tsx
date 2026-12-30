@@ -1,3 +1,4 @@
+import { comTelefones } from "@/lib/prumo/telefones";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Suspense } from "react";
@@ -12,7 +13,7 @@ import { ResultadoPrumo } from "./ResultadoPrumo";
 // O "use cache" deixa a leitura no shell estático do build. Objeto simples, e não Map, para o cliente.
 async function blocosDoResultado() {
   "use cache";
-  const markdown = await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8");
+  const markdown = comTelefones(await readFile(path.join(process.cwd(), "content", "prumo", "resultado-blocos.md"), "utf8"));
   return Object.fromEntries(lerBlocos(markdown));
 }
 

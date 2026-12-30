@@ -1,3 +1,5 @@
+import { AVISO_CVV, AVISO_TELEFONES } from "./telefones";
+
 // Dúvidas do programa do Prumo (tela /prumo/programa/duvidas). Respostas curtas escritas a partir dos módulos
 // (content/prumo/modulos, 2, 3 e 8) e do texto de emergência do diário, sem fato novo além do marcado abaixo.
 // Sem import de runtime: o teste (scripts/prumo-duvidas.test.mjs) roda direto no .ts.
@@ -89,7 +91,7 @@ export const DUVIDAS_PRUMO: Duvida[] = [
     pergunta: "Quando procurar mais ajuda?",
     resposta: [
       "Procure um serviço ou um profissional se o seu corpo reagir quando você fica sem usar, por exemplo, com tremor, suor ou coração disparado, se as escorregadas se repetirem por duas semanas, se você passar mal por causa do uso, se o humor cair, o sono piorar muito ou vier vontade de sumir, ou se a meta parecer cada vez mais longe.",
-      "Se vier vontade de sumir, ligue 188 agora.",
+      AVISO_CVV,
       "Procurar mais ajuda faz parte do plano.",
     ],
     busca: "medico psicologo psiquiatra tratamento terapia profissional",
@@ -108,7 +110,7 @@ export const DUVIDAS_PRUMO: Duvida[] = [
     id: "vontade-de-se-machucar",
     pergunta: "A vontade veio junto com vontade de me machucar. O que fazer?",
     resposta: [
-      "Ligue 188 para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar, ligue 192 e chame alguém de confiança para ficar com você.",
+      `${AVISO_TELEFONES} Chame alguém de confiança para ficar com você.`,
     ],
     busca: "suicidio sumir autolesao me machucar cvv crise",
     links: [AJUDA_AGORA],
@@ -118,7 +120,7 @@ export const DUVIDAS_PRUMO: Duvida[] = [
     pergunta: "Onde buscar ajuda sem pagar?",
     resposta: [
       "O CAPS AD e a UBS fazem atendimento do SUS, sem custo, também para quando a vontade aperta muito. Grupos como Alcoólicos Anônimos, Narcóticos Anônimos e Jogadores Anônimos são gratuitos e dão com quem falar nos dias difíceis.",
-      "O CVV, no 188, atende a qualquer hora, e o SAMU, no 192, atende emergências.",
+      AVISO_TELEFONES,
     ],
     busca: "caps ubs sus gratis gratuito grupo aa na ja",
     links: [AJUDA_AGORA],

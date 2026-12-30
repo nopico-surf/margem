@@ -1,6 +1,6 @@
 import { telefoneLimpo, type ContatoDoPlano } from "../familia/plano-seguranca";
 import type { Gatilho, Respostas } from "./diagnostico";
-import { AVISO_TELEFONES } from "./telefones";
+import { AVISO_CVV, AVISO_TELEFONES } from "./telefones";
 import { montarResultadoPrumo, type Blocos } from "./resultado";
 
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10). Regras puras, sem banco e sem tela, para o
@@ -196,7 +196,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   whatsappPara: (nome: string) => `Mandar WhatsApp para ${nome}`,
   depoisPassou: "Que bom que passou. Essa vez entra no seu mapa.",
   depoisAindaNao:
-    "Tudo bem. Faça mais um item da lista ou fale com alguém agora. Se estiver difícil demais, ligue 188 para conversar, a qualquer hora e de graça.",
+    `Tudo bem. Faça mais um item da lista ou fale com alguém agora. ${AVISO_CVV}`,
   ligar188: "Ligar 188",
   ligar192: "Ligar 192",
   verDeNovo: "Repetir os passos",
