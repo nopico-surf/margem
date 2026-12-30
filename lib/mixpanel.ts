@@ -87,7 +87,10 @@ export function track(evento: string, propriedades?: Propriedades) {
     if (evento !== "pagina_visualizada" || !ROTA_DO_FUNIL.test(window.location.pathname)) return;
   }
   if (!iniciar()) return;
-  mixpanel.track(evento, propriedades);
+  // No funil do Prumo, o endereço que a biblioteca anexa vai sem a query string: só a rota. A origem já vai nas utm_*.
+  const { origin, pathname } = window.location;
+  const semQuery = evento === "pagina_visualizada" && ROTA_DO_FUNIL.test(pathname);
+  mixpanel.track(evento, semQuery ? { ...propriedades, $current_url: origin + pathname } : propriedades);
 }
 
 export function registrar(propriedades: Propriedades) {
