@@ -41,6 +41,8 @@ Fluxo:
 
 Não mandar primeira versão escrita pelo Claude: o Gemini copia. Se o texto já existe no site, mandar o que está no ar.
 
+**Nada é briefing do zero (Vitor, 30/12/2026).** Vale para todo texto, não só o do Prumo. Mesmo quando o bloco é novo, primeiro juntar como o site já fala do assunto (LP, telas em volta, textos aprovados) e pedir ao Gemini que **adapte** essas frases em versões novas. Mandar também o que a pessoa acabou de ver na tela, e o texto se liga a isso. Motivo: um bloco criado do zero ("O que é o programa Prumo") saiu frio e sem conversar com o resto do site.
+
 Nunca mandar ao Gemini relato, resposta ou dado de quem usa a Margem.
 
 ## O pedido (preencher tudo)

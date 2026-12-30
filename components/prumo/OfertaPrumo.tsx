@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId } from "react";
+import { useEffect, useId, useState } from "react";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { ComoFuncionaOValor } from "@/components/familia/ComoFuncionaOValor";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
@@ -37,6 +37,15 @@ type OfertaPrumoProps = {
 
 type Plano = "programa" | "acompanhamento";
 
+// Marca só no aparelho: quem abriu a LP já sabe o que é o Prumo. Quem chega ao resultado sem ela vê a
+// apresentação num card separado, antes do valor. Texto aprovado em 30/12/2026.
+const CHAVE_VIU_LP = "margem-prumo-viu-lp";
+const APRESENTACAO = {
+  titulo: "Seu mapa de hoje continua no Prumo",
+  texto:
+    "Um programa online de 8 semanas, por conta própria: passar pela hora da vontade, dizer não sem se explicar e ter coisas boas no dia. Vale para álcool, outras drogas ou apostas.",
+};
+
 const MINIMO = VALORES_PROGRAMA[0];
 const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
 const MINIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[0];
@@ -65,8 +74,15 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
   const idTitulo = useId();
   const comSeguranca = variante === "resultado" && seguranca;
 
+  // Começa como "já viu", para a apresentação não piscar em quem passou pela LP.
+  const [viuLp, setViuLp] = useState(true);
+
   useEffect(() => {
     track("prumo_oferta_vista", { variacao: variante });
+    try {
+      if (variante === "lp") window.localStorage.setItem(CHAVE_VIU_LP, "1");
+      else setViuLp(window.localStorage.getItem(CHAVE_VIU_LP) === "1");
+    } catch {}
   }, [variante]);
 
   const clicar = (acao: string) => () => track("prumo_oferta_clicada", { variacao: variante, plano: acao });
@@ -75,6 +91,14 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
 
   return (
     <>
+      {variante === "resultado" && !viuLp && (
+        <div className="oferta-programa">
+          <div className="oferta-programa-faixa">
+            <h2 className="oferta-programa-rotulo">{APRESENTACAO.titulo}</h2>
+            <p className="oferta-programa-apoio">{APRESENTACAO.texto}</p>
+          </div>
+        </div>
+      )}
       <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
         <div className="oferta-programa-faixa">
           <h2 id={idTitulo} className="oferta-programa-rotulo">
