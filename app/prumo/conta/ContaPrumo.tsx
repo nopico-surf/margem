@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { normalizarEmail } from "@/lib/pacientes/acesso";
 import { provedoresPrumo } from "@/lib/prumo/config";
-import { depoisDeEntrar, entrarComProvedor, guardarVolta, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
+import { depoisDeEntrar, entrarComProvedor, guardarVolta, linkEnviado, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
 import { lerContatoPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
@@ -19,8 +19,6 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 const TITULO = "Entrar no Prumo";
 const DESCRICAO = "Digite o seu e-mail e a gente manda um link para você entrar, sem senha. Se for a primeira vez, a conta é criada nessa hora.";
 const BOTAO_EMAIL = "Receber link";
-const enviado = (email: string) =>
-  `Mandamos um link para ${email}. Toque nele para entrar, neste aparelho ou em outro. Se não chegar em alguns minutos, olhe o spam.`;
 const BOTAO_OUTRO_LINK = "Pedir outro link";
 const ESPERA_OUTRO_LINK = "Dá para pedir outro em 1 minuto.";
 const LIMITE = "Você já pediu vários links. Espere 1 hora para pedir outro, ou use uma das opções abaixo.";
@@ -101,7 +99,7 @@ export function ContaPrumo() {
 
         {enviadoPara ? (
           <div className="familia-login-formulario">
-            <p className="text-medium-regular">{enviado(enviadoPara)}</p>
+            <p className="text-medium-regular">{linkEnviado(enviadoPara)}</p>
             <Button tamanho="medium" larguraTotal disabled={esperando} carregando={pedindo} onClick={() => pedirLink(enviadoPara)}>
               {BOTAO_OUTRO_LINK}
             </Button>

@@ -52,6 +52,8 @@ export const LOGIN_POR_EMAIL_PRUMO = true;
 // Limite de pedidos de link por e-mail (contra abuso). O limite que vale de verdade é o do Supabase (Auth >
 // Rate Limits); este é o da rota, que responde igual com ou sem envio.
 export const LIMITE_LINKS_POR_HORA_PRUMO = 3;
+// Pix gerados sem login, por e-mail e por aparelho (IP), em uma hora.
+export const LIMITE_PIX_POR_HORA_PRUMO = 10;
 
 // Contato humano breve nas semanas 1 e 3 (fila P3, T15) [PENDÊNCIA DO FUNDADOR]. Desligado, o interruptor não
 // aparece nas configurações e a rota não aceita ligar.

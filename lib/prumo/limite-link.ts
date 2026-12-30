@@ -8,7 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 const UMA_HORA_MS = 60 * 60 * 1000;
 
-export function chaveDoLimite(tipo: "email" | "ip", valor: string) {
+export function chaveDoLimite(tipo: "email" | "ip" | "pix-email" | "pix-ip", valor: string) {
   return createHash("sha256").update(`${tipo}:${valor}`).digest("hex");
 }
 

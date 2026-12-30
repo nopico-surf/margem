@@ -49,6 +49,30 @@ export async function temAcessoAoPrumo(userId: string): Promise<boolean | null> 
 // O aviso de acesso liberado (P3-T15) mora em lib/prumo/avisos.ts: só e-mail, para o e-mail da conta. É chamado só
 // quando a linha de prumo_acessos acabou de nascer, então um webhook repetido não avisa de novo.
 
+// Quem paga não precisa ter entrado (30/12/2026): a compra vai para a conta do e-mail informado. O generateLink
+// devolve a conta e cria uma, ainda sem confirmação, quando não existe. Ele não manda e-mail nenhum.
+export async function contaDoEmail(email: string): Promise<string | null> {
+  const supabase = getServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.auth.admin.generateLink({ type: "magiclink", email });
+  if (error) console.error("[prumo] conta do e-mail falhou:", error.code ?? error.status);
+  return data?.user?.id ?? null;
+}
+
+const RETORNO_DO_LINK = "https://www.somosmargem.com.br/prumo/conta/retorno";
+
+// O link para entrar sai depois do Pix confirmado, daqui do servidor: vale mesmo se a pessoa fechou a tela do QR
+// para pagar no app do banco. Se falhar, ela ainda entra por /prumo/conta com o mesmo e-mail.
+export async function enviarLinkDeEntrada(userId: string) {
+  const supabase = getServerClient();
+  if (!supabase) return;
+  const conta = await supabase.auth.admin.getUserById(userId);
+  const email = conta.data?.user?.email;
+  if (!email) return;
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: RETORNO_DO_LINK, shouldCreateUser: false } });
+  if (error) console.error("[prumo] link de entrada depois do Pix falhou:", error.code ?? error.status);
+}
+
 // Pix pago: libera as 8 semanas. A primeira liberação vale (um segundo pagamento não muda a data, que conta o
 // prazo pra pedir o dinheiro de volta), e quem já tinha acesso pela gratuidade continua como estava.
 export async function liberarAcessoDoPrumo(userId: string, apoioId: string) {
@@ -61,6 +85,7 @@ export async function liberarAcessoDoPrumo(userId: string, apoioId: string) {
   if (error) console.error("[prumo] liberar acesso falhou:", error.message);
   // Só avisa quando a linha nasceu agora: com a linha já existente, o upsert não devolve nada.
   if (!error && (data ?? []).length > 0) await avisarAcessoLiberado(userId);
+  if (!error && (data ?? []).length > 0) await enviarLinkDeEntrada(userId);
   return !error;
 }
 

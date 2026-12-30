@@ -44,7 +44,8 @@ import {
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { trackPrumo } from "@/lib/prumo/eventos";
-import { apagarContatoPrumo, lerContatoPrumo } from "@/lib/prumo/respostas-cliente";
+import { linkEnviado } from "@/lib/prumo/conta-cliente";
+import { apagarContatoPrumo, guardarContatoPrumo, lerContatoPrumo } from "@/lib/prumo/respostas-cliente";
 import { vagasAbertas } from "@/lib/prumo/vagas";
 import { voltarTela } from "@/lib/voltar";
 import { dadosDoAnuncio } from "@/lib/origem-anuncio";
@@ -98,16 +99,6 @@ function planoDaUrl(): PlanoFamilia | null {
   return plano === "programa" || plano === "acompanhamento" ? plano : null;
 }
 
-// Valores escolhidos antes do login: voltam no endereço, porque o link do e-mail abre em outra aba.
-function escolhaDaUrl(plano: PlanoFamilia) {
-  const busca = new URLSearchParams(window.location.search);
-  const valor = Number(busca.get("valor"));
-  if (!valoresDoPrograma(plano).includes(valor)) return null;
-  const sessao = Number(busca.get("sessao"));
-  if (plano === "programa") return { valor, sessao: null };
-  return valorDaSessaoValido(sessao) ? { valor, sessao } : null;
-}
-
 async function temLogin() {
   const auth = clienteAuth();
   const { data } = (await auth?.auth.getSession()) ?? { data: { session: null } };
@@ -128,6 +119,9 @@ export function CheckoutPrumo() {
   const [outroValor, setOutroValor] = useState("");
   const [erroOutroValor, setErroOutroValor] = useState("");
   const [nome, setNome] = useState("");
+  // Sem login, o Pix pede o e-mail, e o link para entrar vai para ele depois do pagamento.
+  const [logado, setLogado] = useState(false);
+  const [email, setEmail] = useState("");
   const [cpfCnpj, setCpfCnpj] = useState("");
   const [errosDeCampo, setErrosDeCampo] = useState<Partial<Record<Campo, string>>>({});
   const [erroGeral, setErroGeral] = useState("");
@@ -151,26 +145,21 @@ export function CheckoutPrumo() {
     },
   });
 
-  // Login com volta para o checkout já na tela dos dados, com o plano e os valores escolhidos.
+  // Só para quem estava com o login aberto e ele venceu: entra de novo e volta, com o rascunho da aba.
   function irParaConta() {
-    const volta = `/prumo/checkout?plano=${plano}&valor=${valor}${compra.valorSessao === null ? "" : `&sessao=${compra.valorSessao}`}`;
-    router.push(`/prumo/conta?volta=${encodeURIComponent(volta)}`);
+    router.push(`/prumo/conta?volta=${encodeURIComponent("/prumo/checkout")}`);
   }
 
-  // O login só é pedido aqui, depois de escolhidos os valores.
-  async function irParaDados() {
-    if (await temLogin()) irPara("dados");
-    else irParaConta();
-  }
-
-  // Abre no valor do plano da URL (ou na escolha do plano). Na volta do login, abre direto nos dados. Com acesso
-  // já liberado, vai para o painel (a conta de teste fica, pra testar a compra).
+  // Abre no valor do plano da URL (ou na escolha do plano). Não precisa de login. Com acesso já liberado, vai para
+  // o painel (a conta de teste fica, pra testar a compra).
   useEffect(() => {
     (async () => {
       if (!vagasAbertas()) return router.replace(HREF_LP_PRUMO);
       const daUrl = planoDaUrl();
       let nomeDaConta = "";
-      if (await temLogin()) {
+      const comLogin = await temLogin();
+      setLogado(comLogin);
+      if (comLogin) {
         const resposta = await chamarApi("/api/prumo/perfil");
         if (resposta?.ok) {
           const dados = (await resposta.json().catch(() => null)) as { acesso?: boolean; testador?: boolean; perfil?: { nome?: string | null } | null } | null;
@@ -178,15 +167,9 @@ export function CheckoutPrumo() {
           nomeDaConta = dados?.perfil?.nome ?? "";
         }
       }
-      setNome(nomeDaConta || lerContatoPrumo()?.nome || "");
-      const escolha = daUrl ? escolhaDaUrl(daUrl) : null;
-      if (daUrl && escolha && (await temLogin())) {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("valor");
-        url.searchParams.delete("sessao");
-        window.history.replaceState(window.history.state, "", url.pathname + url.search);
-        return continuarDe({ plano: daUrl, ...escolha, etapa: "dados", pix: null });
-      }
+      const contato = lerContatoPrumo();
+      setNome(nomeDaConta || contato?.nome || "");
+      setEmail(contato?.email ?? "");
       const guardado = lerRascunho();
       if (guardado && (!daUrl || daUrl === guardado.plano)) return continuarDe(guardado);
       if (!daUrl) return trocar("plano");
@@ -220,7 +203,8 @@ export function CheckoutPrumo() {
 
   useEffect(() => {
     if (etapa === "carregando" || etapa === "plano") return;
-    if (etapa === "confirmado") apagarContatoPrumo();
+    // Sem login, o contato fica: a tela de confirmação e a de entrar usam o e-mail.
+    if (etapa === "confirmado" && logado) apagarContatoPrumo();
     if (etapa === "confirmado" || etapa === "expirado") return guardarRascunho(null);
     guardarRascunho({ plano, valor, sessao, etapa, pix });
   }, [etapa, plano, valor, sessao, pix]);
@@ -257,7 +241,7 @@ export function CheckoutPrumo() {
   }
 
   function continuarDoValor() {
-    if (plano === "programa") return void irParaDados();
+    if (plano === "programa") return irPara("dados");
     if (sessao === null && !outroValorAberto) setSessao(SESSAO_SUGERIDA);
     irPara("sessao");
   }
@@ -287,21 +271,25 @@ export function CheckoutPrumo() {
 
   function mudarCampo(campo: Campo, texto: string) {
     if (campo === "nome") setNome(texto);
+    if (campo === "email") setEmail(texto);
     if (campo === "cpfCnpj") setCpfCnpj(texto.replace(/\D/g, "").slice(0, 14));
     if (errosDeCampo[campo]) setErrosDeCampo((erros) => ({ ...erros, [campo]: undefined }));
     if (erroGeral) setErroGeral("");
   }
 
   function conferirCampo(campo: Campo) {
-    const texto = campo === "nome" ? nome : cpfCnpj;
+    const texto = valores[campo as keyof typeof valores];
     if (texto.trim() === "" || campoValido(campo, texto)) return;
     setErrosDeCampo((erros) => ({ ...erros, [campo]: ERRO_DO_CAMPO[campo] }));
   }
 
+  const campos: ("nome" | "cpfCnpj" | "email")[] = logado ? ["nome", "cpfCnpj"] : ["nome", "cpfCnpj", "email"];
+  const valores = { nome, cpfCnpj, email };
+
   async function gerarPix() {
     if (gerandoRef.current) return;
     // O botão nunca fica desabilitado: com campo vazio ou inválido, o toque mostra os erros na hora.
-    const invalidos = (["nome", "cpfCnpj"] as const).filter((campo) => !campoValido(campo, campo === "nome" ? nome : cpfCnpj));
+    const invalidos = campos.filter((campo) => !campoValido(campo, valores[campo]));
     if (invalidos.length > 0) {
       setErrosDeCampo(Object.fromEntries(invalidos.map((campo) => [campo, ERRO_DO_CAMPO[campo]])));
       trocar("dados");
@@ -313,16 +301,20 @@ export function CheckoutPrumo() {
     setErrosDeCampo({});
     setErroGeral("");
     try {
-      const resposta = await chamarApi("/api/prumo/pix", {
+      const pedido = {
         method: "POST",
-        body: JSON.stringify({ plano, valor: compra.valorPrograma, valorSessao: compra.valorSessao, nome, cpfCnpj, ...dadosDoAnuncio() }),
-      });
+        body: JSON.stringify({ plano, valor: compra.valorPrograma, valorSessao: compra.valorSessao, nome, cpfCnpj, ...(logado ? {} : { email }), ...dadosDoAnuncio() }),
+      };
+      const resposta = logado
+        ? await chamarApi("/api/prumo/pix", pedido)
+        : await fetch("/api/prumo/pix", { ...pedido, headers: { "Content-Type": "application/json" } });
       if (!resposta || resposta.status === 401) {
         irParaConta();
         return;
       }
       const corpo = (await resposta.json().catch(() => null)) as { apoioId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
       if (resposta.ok && corpo?.apoioId && corpo.qrCode) {
+        if (!logado) guardarContatoPrumo({ nome: nome.trim(), email: email.trim() });
         mostrarPix(corpo.apoioId, corpo.qrCode);
         concluir("pix");
         return;
@@ -483,7 +475,7 @@ export function CheckoutPrumo() {
           {sessao !== null && <p className="text-medium-semibold">{textoDoValor}</p>}
           <p className="plano-nota">{NOTA_PRAZO}</p>
           <SeloDevolucao />
-          <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => void irParaDados()}>
+          <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => irPara("dados")}>
             Continuar
           </Button>
         </ContainerConteudo>
@@ -493,8 +485,8 @@ export function CheckoutPrumo() {
         <FormularioDadosPix
           id="prumo-dados"
           titulo="Dados para o Pix"
-          campos={["nome", "cpfCnpj"]}
-          valores={{ nome, cpfCnpj, email: "" }}
+          campos={campos}
+          valores={valores}
           erros={errosDeCampo}
           erroGeral={erroGeral}
           textoDoValor={textoDoValor}
@@ -535,11 +527,18 @@ export function CheckoutPrumo() {
               O seu acesso está aberto. A semana 1 começa com um texto de uns 8 minutos.
             </p>
             {plano === "acompanhamento" && <p className="text-medium-regular">Depois, escolha o psicólogo da sua sessão.</p>}
+            {!logado && <p className="text-medium-regular">{linkEnviado(email.trim())}</p>}
           </div>
           <div className="familia-acoes">
-            <Button tamanho="medium" larguraTotal href={COMECAR}>
-              Começar o programa
-            </Button>
+            {logado ? (
+              <Button tamanho="medium" larguraTotal href={COMECAR}>
+                Começar o programa
+              </Button>
+            ) : (
+              <Button variante="secondary" tamanho="medium" larguraTotal href={`/prumo/conta?email=${encodeURIComponent(email.trim())}`}>
+                Pedir outro link
+              </Button>
+            )}
           </div>
         </ContainerConteudo>
       )}

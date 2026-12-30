@@ -8,6 +8,8 @@ import { voltaValida } from "./perfil";
 // sessão do Prumo (lib/prumo/auth-cliente.ts). Usado por /prumo/conta e /prumo/conta/retorno.
 
 export const RETORNO_CONTA_PRUMO = "/prumo/conta/retorno";
+export const linkEnviado = (email: string) =>
+  `Mandamos um link para ${email}. Toque nele para entrar, neste aparelho ou em outro. Se não chegar em alguns minutos, olhe o spam.`;
 const COMECAR = "/prumo/programa/comecar";
 
 // Para onde ir depois de entrar. Fica no aparelho, e não no endereço de retorno: a lista de URLs de retorno do

@@ -79,7 +79,12 @@ function operacoes(tabela) {
   return globalThis.__banco.consultas.filter((c) => c.tabela === tabela).map((c) => c.ops.map(([nome]) => nome));
 }
 
-test("Pix pago libera o acesso com origem compra e o apoio", async () => {
+test("Pix pago libera o acesso com origem compra e o apoio, e manda o link para entrar", async () => {
+  const links = [];
+  globalThis.__banco.auth = {
+    admin: { getUserById: async () => ({ data: { user: { email: "a@b.co" } } }) },
+    signInWithOtp: async (pedido) => (links.push(pedido), { error: null }),
+  };
   globalThis.__responder = () => ({ data: [{ user_id: "u1" }], error: null });
   assert.equal(await compra.sincronizarPrumo("u1", "apoio-9", "pago"), true);
   const [consulta] = globalThis.__banco.consultas;
@@ -90,6 +95,8 @@ test("Pix pago libera o acesso com origem compra e o apoio", async () => {
   assert.equal(linha.apoio_id, "apoio-9");
   // Linha que já existe fica como está (a data da primeira liberação conta o prazo da devolução).
   assert.deepEqual(opcoes, { onConflict: "user_id", ignoreDuplicates: true });
+  assert.equal(links[0].email, "a@b.co");
+  assert.match(links[0].options.emailRedirectTo, /\/prumo\/conta\/retorno$/);
 });
 
 // O aviso da P3-T15 (avisarAcessoLiberado, lib/prumo/avisos.ts) é falso aqui: confere no código que ele só é chamado quando o upsert
@@ -97,6 +104,7 @@ test("Pix pago libera o acesso com origem compra e o apoio", async () => {
 test("o aviso de acesso só sai quando a linha nasce (webhook repetido não avisa de novo)", async () => {
   const fonte = readFileSync(new URL("lib/prumo/compra-servidor.ts", RAIZ), "utf8");
   assert.match(fonte, /if \(!error && \(data \?\? \[\]\)\.length > 0\) await avisarAcessoLiberado\(userId\)/);
+  assert.match(fonte, /if \(!error && \(data \?\? \[\]\)\.length > 0\) await enviarLinkDeEntrada\(userId\)/);
   globalThis.__responder = () => ({ data: [], error: null });
   assert.equal(await compra.liberarAcessoDoPrumo("u1", "apoio-9"), true);
 });
@@ -134,11 +142,24 @@ function pedir(corpo = PEDIDO) {
   return rota.POST(new Request("http://localhost/api/prumo/pix", { method: "POST", body: JSON.stringify(corpo) }));
 }
 
-test("sem conta com login: 401", async () => {
+test("sem login, a compra vai para a conta do e-mail, sem dizer se ela já tem acesso nem cancelar nada", async () => {
+  globalThis.__banco.auth = { admin: { generateLink: async () => ({ data: { user: { id: "u-email" } }, error: null }) } };
+  globalThis.__responder = (c) => (c.tabela === "prumo_acessos" ? { data: { user_id: "u-email" }, error: null } : { data: [], error: null, count: 0 });
   globalThis.__sessao = { user: { id: "u1", is_anonymous: true } };
-  assert.equal((await pedir()).status, 401);
+  assert.equal((await (await pedir()).json()).error, "email_invalido");
   globalThis.__sessao = null;
-  assert.equal((await pedir()).status, 401);
+  const resposta = await pedir({ ...PEDIDO, email: "a@b.co" });
+  assert.equal(resposta.status, 200);
+  assert.equal(globalThis.__apoios[0].prumoUserId, "u-email");
+  assert.deepEqual(operacoes("prumo_acessos"), []);
+  assert.deepEqual(operacoes("apoios"), []);
+});
+
+test("sem login, o limite por hora segura quem gera Pix em série", async () => {
+  globalThis.__sessao = null;
+  globalThis.__responder = () => ({ data: null, error: null, count: 10 });
+  assert.equal((await pedir({ ...PEDIDO, email: "a@b.co" })).status, 429);
+  assert.equal(globalThis.__apoios.length, 0);
 });
 
 test("quem já tem prumo_acessos é recusado com acesso_ja_liberado, sem criar apoio", async () => {
