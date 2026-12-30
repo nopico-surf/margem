@@ -70,9 +70,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <GoogleTagManager />
-        <PixelPrumo />
         <Suspense fallback={null}>
           <MixpanelPageView />
+          <PixelPrumo />
         </Suspense>
         {children}
       </body>
