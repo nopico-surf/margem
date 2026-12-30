@@ -78,7 +78,7 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
       <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
         <div className="oferta-programa-faixa">
           <h2 id={idTitulo} className="oferta-programa-rotulo">
-            Quanto custa o programa
+            Valor do programa
           </h2>
           <p className="oferta-programa-preco">
             R$ {MINIMO} a R$ {MAXIMO}

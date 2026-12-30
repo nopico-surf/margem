@@ -28,6 +28,7 @@ O tom e as palavras a evitar estão em [`tom-de-voz.md`](tom-de-voz.md). Aqui fi
 | Use | Não use |
 |---|---|
 | valor, valor social | preço |
+| Valor do programa (título do bloco de preço) | Quanto custa o programa |
 | Você escolhe o valor dentro da faixa | pague quanto puder |
 | Pagamento confirmado | Pagamento aprovado, Pagamento realizado |
 | Continuar para o pagamento | Ir para o pagamento |

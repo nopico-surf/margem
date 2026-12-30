@@ -14,7 +14,7 @@ import { ITENS_INCLUIDOS_PRUMO } from "@/lib/prumo/oferta";
 
 // Prumo com vagas encerradas (fila P1, T06): o que entra no lugar da compra, com o desenho da
 // VagasEncerradas do Fôlego. Duas variações:
-// - lp: no lugar do bloco "Quanto custa o programa" da LP.
+// - lp: no lugar do bloco "Valor do programa" da LP.
 // - resultado: no fim do resultado do diagnóstico.
 // Nunca em modal, sem barra fixa e sem nada que pressione a compra. Os eventos levam só a variação e a
 // ação, nunca nada do diagnóstico.
@@ -79,7 +79,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
     <section className="oferta-programa" data-variante={variante} aria-labelledby={idTitulo}>
       <div className="oferta-programa-faixa">
         <h2 id={idTitulo} className="oferta-programa-rotulo">
-          Quanto custa o programa
+          Valor do programa
         </h2>
         <p className="oferta-programa-preco">
           R$ {MINIMO} a R$ {MAXIMO}
