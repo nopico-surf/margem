@@ -53,7 +53,32 @@ function resumo(texto: string) {
   return (hash >>> 0).toString(36);
 }
 
+// Nome e e-mail que a pessoa deixou antes do resultado, só no aparelho, para o login e o checkout não pedirem
+// de novo. Sai junto com as respostas e depois do pagamento.
+const CHAVE_CONTATO = "margem-prumo-contato";
+
+export function guardarContatoPrumo(contato: { nome: string; email: string }) {
+  try {
+    window.localStorage.setItem(CHAVE_CONTATO, JSON.stringify(contato));
+  } catch {}
+}
+
+export function lerContatoPrumo(): { nome?: string; email?: string } | null {
+  try {
+    return JSON.parse(window.localStorage.getItem(CHAVE_CONTATO) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+export function apagarContatoPrumo() {
+  try {
+    window.localStorage.removeItem(CHAVE_CONTATO);
+  } catch {}
+}
+
 export function apagarRespostasPrumo() {
+  apagarContatoPrumo();
   estatisticaNaMemoria = null;
   try {
     window.localStorage.removeItem(CHAVE_RESPOSTAS_PRUMO);

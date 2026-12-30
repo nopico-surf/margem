@@ -12,7 +12,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { SeloDevolucao } from "@/components/familia/SeloDevolucao";
 import { Footer } from "@/components/layout/Footer";
 import { GlifoArrowBack } from "@/components/icons/glifos";
-import { IconeConfirmado, IconeEditar } from "@/components/icons";
+import { IconeConfirmado } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { Loader } from "@/components/ui/Loader";
@@ -41,9 +41,10 @@ import {
   valoresDoPrograma,
   type PlanoFamilia,
 } from "@/lib/familia/oferta";
-import { chamarApi, sessaoSemLogin } from "@/lib/prumo/auth-cliente";
+import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { trackPrumo } from "@/lib/prumo/eventos";
+import { apagarContatoPrumo, lerContatoPrumo } from "@/lib/prumo/respostas-cliente";
 import { vagasAbertas } from "@/lib/prumo/vagas";
 import { voltarTela } from "@/lib/voltar";
 import { dadosDoAnuncio } from "@/lib/origem-anuncio";
@@ -64,7 +65,7 @@ const COMECAR = "/prumo/programa/comecar";
 const NOTA_FIXA = "O Prumo não é terapia. A sessão, se você escolher, é com um psicólogo parceiro.";
 const NOTA_PRAZO = "Um Pix só, sem mensalidade. O programa tem 8 semanas, pode ser feito em até 10, e as ferramentas ficam liberadas para sempre.";
 
-type Etapa = "carregando" | "plano" | "valor" | "sessao" | "resumo" | "dados" | "pix" | "expirado" | "confirmado";
+type Etapa = "carregando" | "plano" | "valor" | "sessao" | "dados" | "pix" | "expirado" | "confirmado";
 
 // Onde a pessoa está no checkout, só nesta aba: atualizar não volta à primeira tela nem perde o Pix gerado.
 // Nome e CPF não são guardados.
@@ -97,6 +98,22 @@ function planoDaUrl(): PlanoFamilia | null {
   return plano === "programa" || plano === "acompanhamento" ? plano : null;
 }
 
+// Valores escolhidos antes do login: voltam no endereço, porque o link do e-mail abre em outra aba.
+function escolhaDaUrl(plano: PlanoFamilia) {
+  const busca = new URLSearchParams(window.location.search);
+  const valor = Number(busca.get("valor"));
+  if (!valoresDoPrograma(plano).includes(valor)) return null;
+  const sessao = Number(busca.get("sessao"));
+  if (plano === "programa") return { valor, sessao: null };
+  return valorDaSessaoValido(sessao) ? { valor, sessao } : null;
+}
+
+async function temLogin() {
+  const auth = clienteAuth();
+  const { data } = (await auth?.auth.getSession()) ?? { data: { session: null } };
+  return Boolean(data.session && data.session.user.is_anonymous !== true);
+}
+
 export function CheckoutPrumo() {
   const router = useRouter();
   const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar: temEtapaAnterior, retomar } = useEtapaNaUrl<Etapa>(
@@ -117,8 +134,6 @@ export function CheckoutPrumo() {
   const [gerando, setGerando] = useState(false);
   const [dadosAbertos, setDadosAbertos] = useState(false);
   const [painelVisivel, setPainelVisivel] = useState(false);
-  // Voltou pelo lápis do resumo: a escolha leva de volta ao resumo, sem passar pela outra tela.
-  const [editando, setEditando] = useState(false);
   const gerandoRef = useRef(false);
 
   const compra = montarCompra(plano, valor, sessao);
@@ -136,25 +151,41 @@ export function CheckoutPrumo() {
     },
   });
 
-  // Endereço de volta do login: o checkout com o plano escolhido.
-  function irParaConta(escolhido: PlanoFamilia | null) {
-    const volta = escolhido ? `/prumo/checkout?plano=${escolhido}` : "/prumo/checkout";
-    router.replace(`/prumo/conta?volta=${encodeURIComponent(volta)}`);
+  // Login com volta para o checkout já na tela dos dados, com o plano e os valores escolhidos.
+  function irParaConta() {
+    const volta = `/prumo/checkout?plano=${plano}&valor=${valor}${compra.valorSessao === null ? "" : `&sessao=${compra.valorSessao}`}`;
+    router.push(`/prumo/conta?volta=${encodeURIComponent(volta)}`);
   }
 
-  // Abre no valor do plano da URL (ou na escolha do plano). Sem conta com login vai para /prumo/conta e volta pra
-  // cá; com acesso já liberado, para o painel (a conta de teste fica, pra testar a compra).
+  // O login só é pedido aqui, depois de escolhidos os valores.
+  async function irParaDados() {
+    if (await temLogin()) irPara("dados");
+    else irParaConta();
+  }
+
+  // Abre no valor do plano da URL (ou na escolha do plano). Na volta do login, abre direto nos dados. Com acesso
+  // já liberado, vai para o painel (a conta de teste fica, pra testar a compra).
   useEffect(() => {
     (async () => {
       if (!vagasAbertas()) return router.replace(HREF_LP_PRUMO);
       const daUrl = planoDaUrl();
-      if (await sessaoSemLogin()) return irParaConta(daUrl);
-      const resposta = await chamarApi("/api/prumo/perfil");
-      if (!resposta || resposta.status === 401) return irParaConta(daUrl);
-      if (resposta.ok) {
-        const dados = (await resposta.json().catch(() => null)) as { acesso?: boolean; testador?: boolean; perfil?: { nome?: string | null } | null } | null;
-        if (dados?.acesso && !dados.testador) return router.replace(HREF_PAINEL_PRUMO);
-        if (dados?.perfil?.nome) setNome(dados.perfil.nome);
+      let nomeDaConta = "";
+      if (await temLogin()) {
+        const resposta = await chamarApi("/api/prumo/perfil");
+        if (resposta?.ok) {
+          const dados = (await resposta.json().catch(() => null)) as { acesso?: boolean; testador?: boolean; perfil?: { nome?: string | null } | null } | null;
+          if (dados?.acesso && !dados.testador) return router.replace(HREF_PAINEL_PRUMO);
+          nomeDaConta = dados?.perfil?.nome ?? "";
+        }
+      }
+      setNome(nomeDaConta || lerContatoPrumo()?.nome || "");
+      const escolha = daUrl ? escolhaDaUrl(daUrl) : null;
+      if (daUrl && escolha && (await temLogin())) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("valor");
+        url.searchParams.delete("sessao");
+        window.history.replaceState(window.history.state, "", url.pathname + url.search);
+        return continuarDe({ plano: daUrl, ...escolha, etapa: "dados", pix: null });
       }
       const guardado = lerRascunho();
       if (guardado && (!daUrl || daUrl === guardado.plano)) return continuarDe(guardado);
@@ -181,8 +212,7 @@ export function CheckoutPrumo() {
     const caminho: Etapa[] = ["valor"];
     if (r.etapa !== "valor") {
       if (r.plano === "acompanhamento") caminho.push("sessao");
-      if (r.etapa !== "sessao") caminho.push("resumo");
-      // Um Pix vencido volta ao resumo, para gerar outro.
+      // Um Pix vencido volta aos valores, para gerar outro.
       if (r.etapa === "dados") caminho.push("dados");
     }
     retomar(caminho);
@@ -190,6 +220,7 @@ export function CheckoutPrumo() {
 
   useEffect(() => {
     if (etapa === "carregando" || etapa === "plano") return;
+    if (etapa === "confirmado") apagarContatoPrumo();
     if (etapa === "confirmado" || etapa === "expirado") return guardarRascunho(null);
     guardarRascunho({ plano, valor, sessao, etapa, pix });
   }, [etapa, plano, valor, sessao, pix]);
@@ -201,9 +232,9 @@ export function CheckoutPrumo() {
     // O plano entra como propriedade, mas o evento é da troca de etapa.
   }, [etapa]);
 
-  // A barra do Continuar e a do Gerar Pix entram subindo quando o resumo e a tela de dados abrem, como no /plano.
+  // A barra do Gerar Pix entra subindo quando a tela de dados abre, como no /plano.
   useEffect(() => {
-    if (etapa !== "dados" && etapa !== "resumo") {
+    if (etapa !== "dados") {
       setPainelVisivel(false);
       return;
     }
@@ -225,18 +256,10 @@ export function CheckoutPrumo() {
     setErroOutroValor("");
   }
 
-  function editar(tela: "valor" | "sessao") {
-    setEditando(true);
-    irPara(tela);
-  }
-
   function continuarDoValor() {
-    if (editando || plano === "programa") irPara("resumo");
-    else {
-      if (sessao === null && !outroValorAberto) setSessao(SESSAO_SUGERIDA);
-      irPara("sessao");
-    }
-    setEditando(false);
+    if (plano === "programa") return void irParaDados();
+    if (sessao === null && !outroValorAberto) setSessao(SESSAO_SUGERIDA);
+    irPara("sessao");
   }
 
   function abrirOutroValor() {
@@ -295,7 +318,7 @@ export function CheckoutPrumo() {
         body: JSON.stringify({ plano, valor: compra.valorPrograma, valorSessao: compra.valorSessao, nome, cpfCnpj, ...dadosDoAnuncio() }),
       });
       if (!resposta || resposta.status === 401) {
-        irParaConta(plano);
+        irParaConta();
         return;
       }
       const corpo = (await resposta.json().catch(() => null)) as { apoioId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
@@ -348,8 +371,7 @@ export function CheckoutPrumo() {
   }
 
   const textoDoValor = `Valor total: R$ ${compra.total}`;
-  const podeVoltar = etapa === "plano" || etapa === "valor" || etapa === "sessao" || etapa === "resumo" || etapa === "dados";
-  const continuarDoResumo = () => irPara("dados");
+  const podeVoltar = etapa === "plano" || etapa === "valor" || etapa === "sessao" || etapa === "dados";
   const notaFixa = <p className="plano-nota plano-nota--normal">{NOTA_FIXA}</p>;
 
   return (
@@ -414,7 +436,7 @@ export function CheckoutPrumo() {
           {plano === "programa" && <p className="plano-nota">{NOTA_PRAZO}</p>}
           <SeloDevolucao />
           <Button tamanho="medium" larguraTotal onClick={continuarDoValor}>
-            {editando || plano === "programa" ? "Ver resumo" : "Escolher valor da sessão"}
+            {plano === "programa" ? "Continuar" : "Escolher valor da sessão"}
           </Button>
         </ContainerConteudo>
       )}
@@ -458,51 +480,12 @@ export function CheckoutPrumo() {
               maxLength={3}
             />
           )}
+          {sessao !== null && <p className="text-medium-semibold">{textoDoValor}</p>}
+          <p className="plano-nota">{NOTA_PRAZO}</p>
           <SeloDevolucao />
-          <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => { setEditando(false); irPara("resumo"); }}>
-            Ver resumo
+          <Button tamanho="medium" larguraTotal disabled={sessao === null} onClick={() => void irParaDados()}>
+            Continuar
           </Button>
-        </ContainerConteudo>
-      )}
-
-      {etapa === "resumo" && (
-        <ContainerConteudo id="prumo-resumo">
-          <CardHeader as="h1" title="Resumo do pagamento" description="Para trocar um valor, toque no lápis." />
-          <section className="plano-resumo">
-            <div className="plano-resumo-itens">
-              <div className="plano-resumo-linha">
-                <span>Programa de 8 semanas</span>
-                <span className="plano-resumo-valor">
-                  R$ {compra.valorPrograma}
-                  <button type="button" aria-label="Trocar o valor do programa" onClick={() => editar("valor")}>
-                    <IconeEditar />
-                  </button>
-                </span>
-              </div>
-              {compra.valorSessao !== null && (
-                <div className="plano-resumo-linha">
-                  <span>Primeira sessão com psicólogo</span>
-                  <span className="plano-resumo-valor">
-                    R$ {compra.valorSessao}
-                    <button type="button" aria-label="Trocar o valor da sessão" onClick={() => editar("sessao")}>
-                      <IconeEditar />
-                    </button>
-                  </span>
-                </div>
-              )}
-            </div>
-            <div className="plano-resumo-total">
-              <span>Valor total</span>
-              <strong>R$ {compra.total}</strong>
-            </div>
-          </section>
-          <div className="plano-resumo-acoes">
-            <p className="plano-nota">{NOTA_PRAZO}</p>
-            <SeloDevolucao />
-            <Button tamanho="medium" larguraTotal onClick={continuarDoResumo}>
-              Preencher dados do Pix
-            </Button>
-          </div>
         </ContainerConteudo>
       )}
 
@@ -561,7 +544,6 @@ export function CheckoutPrumo() {
         </ContainerConteudo>
       )}
 
-      {etapa === "resumo" && <PainelInferior variante="continuar" visivel={painelVisivel} texto="Preencher dados do Pix" onContinuar={continuarDoResumo} />}
       {etapa === "dados" && <PainelInferior variante="pix" visivel={painelVisivel && !dadosAbertos} texto={textoDoValor} onGerar={() => void gerarPix()} />}
       <Footer compacto />
     </div>

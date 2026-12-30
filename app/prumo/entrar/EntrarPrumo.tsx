@@ -13,7 +13,7 @@ import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
-import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { guardarContatoPrumo, lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { dadosDoAnuncio } from "@/lib/origem-anuncio";
 
@@ -97,6 +97,7 @@ export function EntrarPrumo() {
       setErro(ERRO_SALVAR);
       return;
     }
+    guardarContatoPrumo({ nome: nome.trim(), email: email.trim() });
     trackPrumo("prumo_contato_enviado");
     // As respostas continuam no aparelho: o resultado é montado a partir delas.
     router.replace("/prumo/resultado");

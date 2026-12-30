@@ -9,6 +9,7 @@ import { InputText } from "@/components/ui/InputText";
 import { normalizarEmail } from "@/lib/pacientes/acesso";
 import { provedoresPrumo } from "@/lib/prumo/config";
 import { depoisDeEntrar, entrarComProvedor, guardarVolta, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
+import { lerContatoPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Entrada no programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03), no padrão de /familia/entrar e do
@@ -36,7 +37,7 @@ export function ContaPrumo() {
   const router = useRouter();
   const busca = useSearchParams();
   const [pronto, setPronto] = useState(false);
-  const [email, setEmail] = useState(() => busca.get("email") ?? "");
+  const [email, setEmail] = useState(() => busca.get("email") ?? lerContatoPrumo()?.email ?? "");
   const [enviadoPara, setEnviadoPara] = useState<string | null>(null);
   const [esperando, setEsperando] = useState(false);
   const [pedindo, setPedindo] = useState(false);
