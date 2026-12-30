@@ -10,10 +10,15 @@ export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|agendar|receber|admin|profissio
 
 // Telas do Prumo que mostram as respostas ou o contato da pessoa (nome, e-mail e WhatsApp em /prumo/entrar): sem o GTM (e o Clarity e o pixel que vêm por ele).
 // A de cuidados entra porque mostra só as substâncias marcadas, o que já diz o que a pessoa respondeu.
-// O Mixpanel continua, só com os eventos "prumo_", que não levam resposta (lib/mixpanel.ts).
+// O Mixpanel continua, só com os eventos "prumo_", que não levam resposta (lib/mixpanel.ts), e com o
+// pagina_visualizada no funil do anúncio (ROTA_DO_FUNIL).
 // No programa e no checkout do Prumo também: nada de GTM, e o Mixpanel só com eventos prumo_. A /prumo/conta-apagada
 // entra porque o endereço diz que a pessoa tinha conta no programa.
 export const ROTA_COM_RESPOSTAS = /^\/prumo\/(diagnostico|entrar|resultado|cuidados|programa|conta|conta-apagada|checkout)(\/|$)/;
+
+// Diagnóstico, contato e resultado: o pagina_visualizada também conta, só com a rota e o tema. O programa fica
+// de fora, porque o endereço (ex.: /prumo/programa/escorregar) já diria algo da pessoa.
+export const ROTA_DO_FUNIL = /^\/prumo\/(diagnostico|entrar|resultado)\/?$/;
 
 // Quem chega nessas telas navegando de uma página com o GTM continua no mesmo documento, e as tags
 // seguiriam vendo a tela: recarrega pra abrir sem ele.
