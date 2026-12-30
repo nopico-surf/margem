@@ -155,6 +155,13 @@ test("sem login, a compra vai para a conta do e-mail, sem dizer se ela já tem a
   assert.deepEqual(operacoes("apoios"), []);
 });
 
+test("token que não vale mais: 401, sem criar compra", async () => {
+  globalThis.__sessao = null;
+  const pedido = new Request("http://localhost/api/prumo/pix", { method: "POST", headers: { authorization: "Bearer velho" }, body: JSON.stringify(PEDIDO) });
+  assert.equal((await rota.POST(pedido)).status, 401);
+  assert.equal(globalThis.__apoios.length, 0);
+});
+
 test("sem login, o limite por hora segura quem gera Pix em série", async () => {
   globalThis.__sessao = null;
   globalThis.__responder = () => ({ data: null, error: null, count: 10 });

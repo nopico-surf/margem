@@ -41,7 +41,7 @@ import {
   valoresDoPrograma,
   type PlanoFamilia,
 } from "@/lib/familia/oferta";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi, clienteAuth, sairLocal } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { linkEnviado } from "@/lib/prumo/conta-cliente";
@@ -145,11 +145,6 @@ export function CheckoutPrumo() {
     },
   });
 
-  // Só para quem estava com o login aberto e ele venceu: entra de novo e volta, com o rascunho da aba.
-  function irParaConta() {
-    router.push(`/prumo/conta?volta=${encodeURIComponent("/prumo/checkout")}`);
-  }
-
   // Abre no valor do plano da URL (ou na escolha do plano). Não precisa de login. Com acesso já liberado, vai para
   // o painel (a conta de teste fica, pra testar a compra).
   useEffect(() => {
@@ -157,16 +152,21 @@ export function CheckoutPrumo() {
       if (!vagasAbertas()) return router.replace(HREF_LP_PRUMO);
       const daUrl = planoDaUrl();
       let nomeDaConta = "";
-      const comLogin = await temLogin();
-      setLogado(comLogin);
+      let comLogin = await temLogin();
       if (comLogin) {
         const resposta = await chamarApi("/api/prumo/perfil");
+        // Login que não vale mais (conta apagada em outro aparelho): sai dele e segue como quem não entrou.
+        if (resposta?.status === 401) {
+          await sairLocal();
+          comLogin = false;
+        }
         if (resposta?.ok) {
           const dados = (await resposta.json().catch(() => null)) as { acesso?: boolean; testador?: boolean; perfil?: { nome?: string | null } | null } | null;
           if (dados?.acesso && !dados.testador) return router.replace(HREF_PAINEL_PRUMO);
           nomeDaConta = dados?.perfil?.nome ?? "";
         }
       }
+      setLogado(comLogin);
       const contato = lerContatoPrumo();
       setNome(nomeDaConta || contato?.nome || "");
       setEmail(contato?.email ?? "");
@@ -308,12 +308,15 @@ export function CheckoutPrumo() {
       const resposta = logado
         ? await chamarApi("/api/prumo/pix", pedido)
         : await fetch("/api/prumo/pix", { ...pedido, headers: { "Content-Type": "application/json" } });
-      if (!resposta || resposta.status === 401) {
-        irParaConta();
+      if (logado && (!resposta || resposta.status === 401)) {
+        await sairLocal();
+        setLogado(false);
+        setEmail(lerContatoPrumo()?.email ?? "");
+        trocar("dados");
         return;
       }
-      const corpo = (await resposta.json().catch(() => null)) as { apoioId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
-      if (resposta.ok && corpo?.apoioId && corpo.qrCode) {
+      const corpo = (await resposta?.json().catch(() => null)) as { apoioId?: string; qrCode?: QrCodeDaRota; error?: string } | null;
+      if (resposta?.ok && corpo?.apoioId && corpo.qrCode) {
         if (!logado) guardarContatoPrumo({ nome: nome.trim(), email: email.trim() });
         mostrarPix(corpo.apoioId, corpo.qrCode);
         concluir("pix");

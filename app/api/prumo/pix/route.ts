@@ -1,7 +1,7 @@
 import { DESCRICAO_FAMILIA, buscarOuCriarCliente, criarCobrancaPix, type ResultadoAsaas } from "@/lib/asaas";
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
 import { atualizarApoio, criarApoio } from "@/lib/apoio/registro";
-import { semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { validarCompra } from "@/lib/familia/oferta";
 import { normalizarEmail } from "@/lib/pacientes/acesso";
 import { cancelarPixPendentesDoPrumo, contaDoEmail, temAcessoAoPrumo } from "@/lib/prumo/compra-servidor";
@@ -36,6 +36,8 @@ function erroDoAsaas(resultado: Extract<ResultadoAsaas<unknown>, { ok: false }>)
 
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
+  // Veio com token e ele não vale (conta apagada ou login vencido): a tela sai do login e passa a pedir o e-mail.
+  if (!sessao && request.headers.has("authorization")) return naoAutorizado();
   const user = sessao && !semLogin(sessao.user) ? sessao.user : null;
 
   const corpo = (await request.json().catch(() => null)) as Record<string, unknown> | null;
