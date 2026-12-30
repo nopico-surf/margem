@@ -1,5 +1,6 @@
 import { telefoneLimpo, type ContatoDoPlano } from "../familia/plano-seguranca";
 import type { Gatilho, Respostas } from "./diagnostico";
+import { AVISO_TELEFONES } from "./telefones";
 import { montarResultadoPrumo, type Blocos } from "./resultado";
 
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10). Regras puras, sem banco e sem tela, para o
@@ -214,7 +215,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   criseTitulo: "Estou com vontade agora",
   criseApoio: "A vontade forte costuma passar em menos de uma hora. Faça um passo de cada vez.",
   comecar: "Ver primeiro passo",
-  criseEmergencia: "Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.",
+  criseEmergencia: AVISO_TELEFONES,
   proximoPasso: "Próximo passo",
   irParaOFim: "Terminar os passos",
   verMaisPassos: (quantos: number) => `Ver mais passos (${quantos})`,
