@@ -8,6 +8,7 @@ import "./tema-escuro-familia.css";
 import "./tema-escuro-prumo.css";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { MixpanelPageView } from "@/components/MixpanelPageView";
+import { PixelPrumo } from "@/components/PixelPrumo";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
 
 const inter = Inter({
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <GoogleTagManager />
+        <PixelPrumo />
         <Suspense fallback={null}>
           <MixpanelPageView />
         </Suspense>

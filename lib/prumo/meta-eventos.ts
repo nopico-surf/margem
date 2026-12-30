@@ -1,5 +1,5 @@
 // Só servidor. Os três eventos da campanha do Prumo: Lead (contato do diagnóstico aceito), InitiateCheckout (Pix
-// gerado) e Purchase (pagamento confirmado pelo Asaas). Saem só do servidor, porque essas telas não carregam o pixel,
+// gerado) e Purchase (pagamento confirmado pelo Asaas). Saem só do servidor, porque essas telas não carregam o GTM (o pixel delas só conta PageView),
 // e só para quem veio de anúncio. Nenhum leva resposta, meta, opção escolhida ou dado pessoal.
 // Cada um sai uma vez: a coluna meta_*_em é marcada antes do envio, só se ainda estiver vazia.
 
