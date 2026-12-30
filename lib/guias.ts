@@ -9497,6 +9497,181 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Uma mulher de cabelo cacheado e casaco verde está sentada à mesa da cozinha, de manhã, segurando um copo de água e olhando pela janela, com uma caneca e uma cartela de comprimidos sobre a mesa.",
     imagemCard: true,
   },
+  // Guia "escitalopram para que serve" (30/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do
+  // Google (docs/pesquisas-blog/escitalopram.md). Formato dos títulos: afirmativo (o anterior, sertralina, usou
+  // perguntas). Fatos conferidos na bula brasileira (Consulta Remédios: indicações, dose única de 10 a 20 mg, 5 mg no
+  // começo em idosos, efeito em 2 a 4 semanas e até cerca de 3 meses no pânico e na ansiedade generalizada, efeitos por
+  // frequência, IMAO, pimozida e remédios que mexem no ritmo do coração, álcool não recomendado, retirada em 1 a 2
+  // semanas, não recomendado abaixo de 18 anos), no Einstein (tarja vermelha com retenção, sódio baixo, gravidez perto
+  // do parto, amamentação), na Morsch (receita C1 em duas vias, 30 dias) e nos guias sertralina,
+  // pode-beber-tomando-remedio e mdma. Sem dose por diagnóstico. Mesma exceção de copy dos outros guias.
+  {
+    slug: "escitalopram",
+    publicadoEm: "2026-12-30",
+    atualizadoEm: "2026-12-30",
+    title: "Escitalopram: para que serve, quanto tempo demora e efeitos colaterais | Margem",
+    descricao:
+      "Escitalopram: para que serve, quanto tempo demora para fazer efeito, efeitos colaterais, se dá sono ou engorda, se pode beber e como parar com segurança.",
+    h1: "Escitalopram: para que serve, efeitos e o que esperar do tratamento",
+    abertura:
+      "Pode ser que o escitalopram tenha aparecido na sua receita há pouco tempo, ou que você já tome e queira entender melhor o que está sentindo. Pode ser também que alguém próximo tenha começado o tratamento. O escitalopram é um antidepressivo muito receitado no Brasil para depressão e ansiedade, e ter dúvidas sobre ele é normal.\n\nNeste guia, a gente explica para que serve o escitalopram, como ele age, quanto tempo demora para fazer efeito e quais são os efeitos colaterais mais comuns. Também falamos do que muda com álcool e outras substâncias, da diferença para a sertralina, de como parar com segurança e de onde ter acompanhamento, inclusive pelo SUS.",
+    carrossel: ["psiquiatra", "psicologo"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Para que serve o escitalopram",
+        blocos: [
+          p("O escitalopram é um antidepressivo usado no tratamento da depressão e de vários transtornos de ansiedade. Segundo a bula brasileira, ele é indicado para adultos nestes casos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Depressão, para tratar e para evitar que ela volte",
+              "Transtorno do pânico, com ou sem agorafobia",
+              "Transtorno de ansiedade generalizada, a TAG",
+              "Fobia social, também chamada de transtorno de ansiedade social",
+              "Transtorno obsessivo-compulsivo, o TOC",
+            ],
+          },
+          p("Na farmácia, o escitalopram aparece como oxalato de escitalopram, que é o nome do genérico, e com nomes comerciais como Lexapro, Reconter e Exodus. Todos têm a mesma substância. Ele vem em comprimidos e em gotas."),
+        ],
+      },
+      {
+        titulo: "Como o escitalopram age no corpo",
+        blocos: [
+          p("O escitalopram age aumentando a quantidade de serotonina disponível no cérebro. Ele faz parte de uma família de antidepressivos chamada ISRS, a mesma da sertralina e da fluoxetina. A serotonina participa da regulação do humor, da ansiedade, do sono e do apetite."),
+          p("Isso não quer dizer que a depressão ou a ansiedade sejam só falta de serotonina. O remédio é uma parte do cuidado, e a escolha dele leva em conta os sintomas, a história e a saúde de cada pessoa."),
+          p("O escitalopram não é um calmante. Diferente do clonazepam, ele não acalma na hora e não serve para tomar só na crise. Quando faz efeito, a ansiedade e a tristeza diminuem aos poucos, ao longo de semanas. [Ler sobre o clonazepam](/blog/clonazepam)"),
+        ],
+      },
+      {
+        titulo: "Quanto tempo o escitalopram demora para fazer efeito",
+        blocos: [
+          p("O escitalopram demora algumas semanas para fazer efeito. Segundo a bula, na depressão a melhora costuma aparecer entre 2 e 4 semanas. No transtorno do pânico e na ansiedade generalizada, o efeito completo pode levar cerca de 3 meses."),
+          p("No começo, os efeitos colaterais costumam chegar antes do benefício, e algumas pessoas sentem até mais ansiedade nas primeiras semanas. Essa fase desanima e é um dos motivos mais comuns para largar o remédio cedo. Se isso acontecer com você, fale com o médico antes de parar, porque muitas vezes dá para ajustar a dose."),
+          p("Se a melhora não vier depois de algumas semanas na dose combinada, leve isso para a consulta. Às vezes é preciso mudar a dose ou trocar de remédio, e isso não quer dizer que o tratamento não tem jeito."),
+        ],
+      },
+      {
+        titulo: "Como tomar o escitalopram",
+        blocos: [
+          p("O escitalopram é tomado uma vez por dia, com ou sem comida, de preferência sempre no mesmo horário. A dose mais comum é de 10 mg por dia, e a máxima é de 20 mg. Quem define a quantidade certa para você é o médico, e muitas vezes o tratamento começa com uma dose menor, como 5 mg, principalmente em pessoas acima de 65 anos."),
+          {
+            tipo: "lista",
+            itens: [
+              "Se o escitalopram tira o seu sono, tomar de manhã costuma ajudar. Se ele dá sono, a noite pode ser melhor. Combine a mudança de horário com o médico.",
+              "Se esquecer uma dose, tome assim que lembrar. Se já estiver perto da próxima, pule a esquecida e siga normalmente, sem tomar duas de uma vez.",
+              "Aumentar a dose por conta própria não acelera a melhora e aumenta os efeitos colaterais.",
+              "Conte ao médico todos os remédios que você toma, inclusive chás, fitoterápicos e suplementos.",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Os efeitos colaterais do escitalopram",
+        blocos: [
+          p("Os efeitos colaterais mais comuns do escitalopram, segundo a bula, são enjoo e dor de cabeça. Em geral, eles aparecem nas primeiras semanas e melhoram com o tempo. Também podem aparecer:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Insônia ou sonolência",
+              "Tontura e cansaço",
+              "Suor, boca seca, diarreia ou prisão de ventre",
+              "Ganho de peso",
+              "Menos desejo sexual, dificuldade para ejacular ou para chegar ao orgasmo",
+            ],
+          },
+          p("As mudanças na vida sexual são comuns, e muita gente não fala delas por vergonha. Vale levar isso para a consulta, porque existem ajustes possíveis."),
+          p("Em pessoas mais velhas, o escitalopram pode baixar o sódio do sangue, o que causa confusão, fraqueza e tontura. Ele também pode mexer no ritmo do coração, por isso o médico precisa saber se você tem alguma doença do coração ou toma remédio para ele."),
+          p("Procure atendimento rápido se vierem pensamentos de se machucar ou de não querer mais viver, agitação muito forte, febre com tremor e rigidez nos músculos, confusão, desmaio, coração disparado ou batendo fora do ritmo, inchaço no rosto ou na garganta, ou convulsão. Se precisar conversar, o CVV (Centro de Valorização da Vida) atende 24 horas pelo 188, de graça e em sigilo. Para risco físico, como desmaio, convulsão ou coração disparado, ligue para o SAMU no 192."),
+        ],
+      },
+      {
+        titulo: "O escitalopram é remédio controlado",
+        blocos: [
+          p("O escitalopram é um remédio controlado no Brasil, de tarja vermelha. Para comprar na farmácia, é preciso levar a receita de controle especial em duas vias, e uma delas fica retida. A receita vale por 30 dias."),
+          p("Essa receita sai de uma consulta médica, que pode ser com psiquiatra, com clínico ou com o médico da Unidade Básica de Saúde, presencial ou online."),
+        ],
+      },
+      {
+        titulo: "Escitalopram e álcool: o que muda",
+        blocos: [
+          p("A bula do escitalopram não recomenda tomar o remédio junto com álcool. O álcool pode piorar a ansiedade e a tristeza que o remédio está tratando, principalmente no dia seguinte, e a mistura pode aumentar o sono e a tontura. [Ler sobre o que acontece quando se bebe tomando remédio](/blog/pode-beber-tomando-remedio)"),
+          p("Se você decidir beber mesmo assim, beba pouco, coma antes, tome água e não dirija. Se você bebe muito todos os dias, não pare de uma vez por conta própria: a retirada do álcool pode ser perigosa e é mais segura com orientação médica. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Outras substâncias também mexem com a serotonina e pedem cuidado. Misturar MDMA com escitalopram pode causar síndrome serotoninérgica, uma reação grave com febre, tremor, rigidez e confusão. O antidepressivo também costuma cortar o efeito do MDMA, o que leva muita gente a tomar mais. Anfetaminas, alguns remédios para dor, como o tramadol, e a erva-de-são-joão também pedem atenção. [Ler sobre o MDMA e as misturas perigosas](/blog/mdma)"),
+          p("Se você usa alguma substância, conte ao médico, sem vergonha. Essa conversa ajuda a escolher o remédio e a dose com mais segurança."),
+        ],
+      },
+      {
+        titulo: "A diferença entre escitalopram e sertralina",
+        blocos: [
+          p("O escitalopram e a sertralina são antidepressivos da mesma família, os ISRS, e tratam quadros parecidos, como depressão, pânico, fobia social e TOC. A ansiedade generalizada está na bula do escitalopram, e a tensão pré-menstrual intensa e o estresse pós-traumático estão na bula da sertralina."),
+          p("A dose também é diferente: o escitalopram vai de 5 a 20 mg por dia, e a sertralina, de 25 a 200 mg. Um não é melhor que o outro para todo mundo. O médico escolhe pelos sintomas, pelos outros remédios que a pessoa toma, pela saúde do coração e pela resposta a tratamentos anteriores. Trocar de um para o outro é feito com orientação médica. [Ler sobre a sertralina](/blog/sertralina)"),
+        ],
+      },
+      {
+        titulo: "Como parar de tomar escitalopram com segurança",
+        blocos: [
+          p("O escitalopram precisa ser interrompido aos poucos, com orientação médica. Segundo a bula, a dose é reduzida ao longo de pelo menos 1 a 2 semanas. Quem para de uma vez pode sentir tontura, enjoo, dor de cabeça, ansiedade, irritação, suor, alterações no sono e uma sensação de choque rápido ou formigamento, o que é chamado de síndrome de descontinuação."),
+          p("Isso não é o mesmo que vício. O escitalopram não dá vontade incontrolável de tomar nem pede doses cada vez maiores para o mesmo efeito. O corpo se acostuma com o remédio, e por isso a retirada é feita devagar."),
+          p("O tempo de tratamento muda de pessoa para pessoa. Muita gente segue tomando por meses depois de melhorar, para diminuir o risco de os sintomas voltarem. Quando e como parar é uma decisão feita junto com o médico."),
+        ],
+      },
+      {
+        titulo: "Escitalopram na gravidez, na amamentação e antes dos 18 anos",
+        blocos: [
+          p("O uso de escitalopram na gravidez é decidido com o médico, pesando os riscos do remédio e os riscos de deixar a depressão ou a ansiedade sem tratamento. Quando ele é tomado nas semanas antes do parto, o bebê pode ter sintomas passageiros depois de nascer. O escitalopram também passa para o leite materno, então a amamentação pede avaliação médica."),
+          p("Se você descobrir que está grávida enquanto toma escitalopram, não pare de repente. Fale com o médico o quanto antes."),
+          p("A bula brasileira não recomenda o escitalopram para menores de 18 anos. Para adolescentes, o médico avalia outras opções."),
+        ],
+      },
+      {
+        titulo: "Onde ter acompanhamento para usar escitalopram",
+        blocos: [
+          p("Você pode ter acompanhamento para usar o escitalopram na Margem, com atendimento a valor social, ou pelo SUS. O psiquiatra é quem ajusta a dose, avalia os efeitos e decide com você quando e como parar. Na depressão e na ansiedade, a terapia junto com o remédio costuma trazer mais resultado do que o remédio sozinho. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+          p("Na Margem, a consulta com psiquiatra vai de R$ 130 a R$ 320, e a sessão com psicólogo, de R$ 75 a R$ 250. Todo o atendimento é online, em sigilo, e você escolhe o valor dentro da faixa. [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato) [Ver como funciona a terapia a valor social](/blog/terapia-barata)"),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro atendimento, receitar e acompanhar o tratamento. Os Centros de Atenção Psicossocial, os CAPS, acolhem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se você quiser entender melhor o seu momento antes de falar com alguém, também dá para receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "O escitalopram ajuda a dormir?",
+        resposta:
+          "Não, o escitalopram não é um remédio para dormir. Em algumas pessoas ele tira o sono, e em outras dá sono, principalmente no começo. Quando a insônia vem da depressão ou da ansiedade, ela pode melhorar ao longo das semanas, junto com esses sintomas.",
+      },
+      {
+        pergunta: "Quais são os benefícios de tomar escitalopram?",
+        resposta:
+          "O escitalopram ajuda a diminuir a tristeza, a preocupação constante, as crises de pânico e os pensamentos repetitivos do TOC, aos poucos, ao longo de semanas. Na depressão, ele também ajuda a evitar que ela volte. O benefício é maior com acompanhamento médico e, muitas vezes, com terapia junto.",
+      },
+      {
+        pergunta: "Como a pessoa fica tomando escitalopram?",
+        resposta:
+          "No começo do tratamento com escitalopram, é comum sentir enjoo, dor de cabeça, mudanças no sono e, às vezes, mais ansiedade. Esses efeitos costumam passar em algumas semanas. Depois, a pessoa não fica sedada nem diferente: a ideia é que a ansiedade e a tristeza pesem menos no dia a dia.",
+      },
+      {
+        pergunta: "Escitalopram engorda?",
+        resposta:
+          "O escitalopram pode causar ganho de peso, que está entre os efeitos comuns da bula, mas isso não acontece com todo mundo. Algumas pessoas têm menos apetite no começo. Se o peso estiver incomodando, converse com o médico antes de parar o remédio.",
+      },
+      {
+        pergunta: "Escitalopram 10 mg é dose baixa?",
+        resposta:
+          "Escitalopram 10 mg é a dose mais comum. A bula vai de 5 mg, usada no começo em alguns casos, até 20 mg por dia, que é a dose máxima. Se o médico receitou 10 mg ou 20 mg, isso não diz se o seu caso é leve ou grave: cada pessoa responde de um jeito.",
+      },
+      {
+        pergunta: "Escitalopram vicia?",
+        resposta:
+          "Não, o escitalopram não vicia: ele não dá vontade incontrolável de tomar nem pede doses maiores para o mesmo efeito. Mas o corpo se acostuma com ele, e parar de uma vez pode causar tontura, enjoo e irritação. Por isso a retirada é feita aos poucos, com o médico.",
+      },
+    ],
+    imagem: true,
+    imagemAlt: "Um homem de camiseta verde, sentado no sofá da sala cheia de plantas, conversa com uma médica por videochamada no notebook apoiado na mesinha, ao lado de um copo de água e de uma caixinha branca.",
+    imagemCard: true,
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
