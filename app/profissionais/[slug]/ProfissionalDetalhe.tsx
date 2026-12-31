@@ -14,7 +14,7 @@ import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
 import { GlifoLanguage } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
-import { avisarMeta } from "@/lib/meta-conversao";
+import { avisarAgendamento } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
 import { tagsComTemaPrimeiro } from "@/lib/tags-profissional";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -141,9 +141,7 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
       ...(origem ? { origem } : {}),
     });
     // Conversão da Meta, configurada no GTM. Vai sem nenhum dado do profissional.
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "agendar_whatsapp" });
-    avisarMeta("agendar_whatsapp");
+    avisarAgendamento("whatsapp");
   }
 
   function botaoAgendar(className: string) {
@@ -155,7 +153,7 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
               tamanho="medium"
               larguraTotal
               href={hrefSite}
-              onClick={() =>
+              onClick={() => {
                 track("agendar_site_clicado", {
                   rota,
                   profissional_id: profissional.id,
@@ -163,8 +161,9 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
                   especialidade: profissional.especialidade,
                   posicao: null,
                   ...(origem ? { origem } : {}),
-                })
-              }
+                });
+                avisarAgendamento("site");
+              }}
             >
               <GlifoLanguage size={20} />
               Agendar pelo site

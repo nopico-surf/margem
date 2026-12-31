@@ -10,7 +10,7 @@ import { rotuloAnosDeExperiencia } from "@/lib/anos-experiencia";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
 import { Button } from "@/components/ui/Button";
 import { GlifoLanguage } from "@/components/icons/glifos";
-import { avisarMeta } from "@/lib/meta-conversao";
+import { avisarAgendamento } from "@/lib/meta-conversao";
 import { track } from "@/lib/mixpanel";
 import { nomeDoAtendimento } from "@/lib/consulta/agendamento";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
@@ -183,7 +183,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
         <Button
           larguraTotal
           href={hrefSite}
-          onClick={() =>
+          onClick={() => {
             track("agendar_site_clicado", {
               rota: pathname,
               profissional_id: profissional.id,
@@ -191,8 +191,9 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
               especialidade: profissional.especialidade,
               posicao: posicao ?? null,
               ...(origem ? { origem } : {}),
-            })
-          }
+            });
+            avisarAgendamento("site");
+          }}
         >
           <GlifoLanguage size={16} />
           Agendar pelo site
@@ -214,9 +215,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
             ...(origem ? { origem } : {}),
           });
           // Conversão da Meta, configurada no GTM. Vai sem nenhum dado do profissional.
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: "agendar_whatsapp" });
-          avisarMeta("agendar_whatsapp");
+          avisarAgendamento("whatsapp");
         }}
       />
       </div>

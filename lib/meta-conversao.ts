@@ -2,7 +2,13 @@
 // Prumo, e o que se abre navegando a partir delas). Só vai quem veio de anúncio, e só o nome do evento e o
 // código do clique. Onde o GTM está carregado, quem mede é o pixel: aqui não sai nada, pra não contar duas vezes.
 
-export const EVENTOS_META = ["prumo_canal_whatsapp", "agendar_whatsapp"] as const;
+export const EVENTOS_META = [
+  "prumo_canal_whatsapp",
+  "agendar",
+  "agendar_botao_whatsapp",
+  "agendar_botao_site",
+  "agendar_whatsapp",
+] as const;
 export type EventoMeta = (typeof EVENTOS_META)[number];
 
 // "fb.1.<quando>.<fbclid>", o formato do cookie _fbc da Meta.
@@ -54,4 +60,16 @@ export function avisarMeta(evento: EventoMeta) {
     body: JSON.stringify({ evento, fbc }),
     keepalive: true,
   }).catch(() => {});
+}
+
+// Toque em agendar, nos dois botões. `agendar` é o que a campanha otimiza; `agendar_botao_*` mostra qual botão
+// foi. `agendar_whatsapp` continua saindo no WhatsApp pra não parar o que já usa ele. Sem dado nenhum junto.
+export function avisarAgendamento(botao: "whatsapp" | "site") {
+  const eventos: EventoMeta[] = ["agendar", `agendar_botao_${botao}`];
+  if (botao === "whatsapp") eventos.push("agendar_whatsapp");
+  window.dataLayer = window.dataLayer || [];
+  for (const evento of eventos) {
+    window.dataLayer.push({ event: evento });
+    avisarMeta(evento);
+  }
 }
