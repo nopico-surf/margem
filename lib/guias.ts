@@ -9672,6 +9672,198 @@ export const GUIAS: Guia[] = [
     imagemAlt: "Um homem de camiseta verde, sentado no sofá da sala cheia de plantas, conversa com uma médica por videochamada no notebook apoiado na mesinha, ao lado de um copo de água e de uma caixinha branca.",
     imagemCard: true,
   },
+  // Guia "como controlar a ansiedade" (31/12/2026, tarefa diária), escrito depois da pesquisa dos 10 primeiros do
+  // Google (docs/pesquisas-blog/como-controlar-a-ansiedade.md). Formato dos títulos: perguntas (o anterior,
+  // escitalopram, usou afirmativos). É o guia do dia a dia: a crise tem guia próprio (crise-de-ansiedade) e aqui
+  // aparece só em resumo, com link. Fatos conferidos contra o Einstein (9,3% e 18 milhões, estimativa da OMS), a CUF,
+  // o Tua Saúde e os guias crise-de-ansiedade, ansiedade-e-alcool, clonazepam, sertralina e escitalopram. Sem doses e
+  // sem nome de fitoterápico. Mesma exceção de copy dos outros guias.
+  {
+    slug: "como-controlar-a-ansiedade",
+    publicadoEm: "2026-12-31",
+    atualizadoEm: "2026-12-31",
+    title: "Como controlar a ansiedade: o que fazer no dia a dia e quando buscar ajuda | Margem",
+    descricao:
+      "Como controlar a ansiedade no dia a dia: sintomas, o que fazer na hora, hábitos que ajudam, pensamentos ansiosos, álcool, remédio, calmante natural, tratamento e onde buscar apoio.",
+    h1: "Como controlar a ansiedade no dia a dia",
+    abertura:
+      "A cabeça não desliga, o corpo fica tenso, o sono piora e qualquer coisa parece motivo de preocupação. A ansiedade faz parte da vida de todo mundo, mas, quando ela fica alta por muito tempo, cansa e atrapalha o trabalho, os estudos e as relações. Segundo uma estimativa da Organização Mundial da Saúde, cerca de 9,3% das pessoas no Brasil, mais de 18 milhões, vivem com algum transtorno de ansiedade.\n\nNeste guia, a gente explica como controlar a ansiedade no dia a dia: quais são os sintomas, o que fazer quando ela sobe, os hábitos que ajudam, como lidar com os pensamentos ansiosos, o que álcool, remédios e calmantes naturais têm a ver com isso, como é o tratamento e onde buscar apoio.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Como controlar a ansiedade no dia a dia?",
+        blocos: [
+          p("Controlar a ansiedade quer dizer baixar o volume dela, pra que ela não mande na sua rotina. O que mais ajuda costuma ser a soma de coisas pequenas, repetidas:"),
+          {
+            tipo: "lista-numerada",
+            itens: [
+              "Respirar devagar algumas vezes por dia, e não só na hora ruim. Puxar o ar pelo nariz contando até quatro e soltar pela boca contando até seis, por alguns minutos.",
+              "Mexer o corpo do jeito que couber na rotina. Caminhar já conta.",
+              "Proteger o sono, com horários parecidos pra deitar e levantar.",
+              "Diminuir café, energético, cigarro e álcool, principalmente nas fases mais difíceis.",
+              "Anotar o que deixa você ansioso e separar o que está no seu controle do que não está.",
+              "Dar pausas ao longo do dia e diminuir o tempo de tela e de notícia.",
+              "Conversar com alguém de confiança sobre o que preocupa, antes de tudo transbordar.",
+              "Procurar um psicólogo quando a ansiedade estiver atrapalhando, sem esperar piorar.",
+            ],
+          },
+          p("Não precisa fazer tudo de uma vez. Escolha uma ou duas coisas e vá somando. E nem tudo depende de você: dívida, trabalho exaustivo, violência e falta de tempo também produzem ansiedade."),
+        ],
+      },
+      {
+        titulo: "O que é ansiedade e quando ela deixa de ser normal?",
+        blocos: [
+          p("A ansiedade é uma reação natural do corpo diante de algo que parece ameaçador ou incerto. Ela deixa a gente em alerta e ajuda a se preparar, como antes de uma prova ou de uma entrevista."),
+          p("A ansiedade deixa de ser só uma reação do dia a dia quando fica forte demais pra situação, dura semanas ou meses, aparece sem motivo claro ou começa a atrapalhar o sono, o trabalho, os estudos e as relações. Nesses casos, pode ser um transtorno de ansiedade, e vale conversar com um profissional. Você não precisa ter certeza do nome antes de procurar ajuda."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas de ansiedade?",
+        blocos: [
+          p("Os sintomas de ansiedade aparecem na cabeça e no corpo. Nem todo mundo sente todos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Preocupação que não para, com a sensação de que algo ruim vai acontecer",
+              "Dificuldade de se concentrar ou de relaxar",
+              "Irritação e impaciência",
+              "Sono ruim: demorar pra dormir ou acordar de madrugada com a cabeça a mil",
+              "Músculos tensos, principalmente nos ombros, no pescoço e na mandíbula",
+              "Coração acelerado, respiração curta, suor ou tremor",
+              "Dor de barriga, enjoo ou mudança no apetite",
+              "Cansaço, mesmo sem ter feito esforço",
+            ],
+          },
+          p("Muitos desses sintomas também aparecem em outros problemas de saúde. Se forem novos ou fortes, vale passar por uma consulta pra entender o que está acontecendo."),
+        ],
+      },
+      {
+        titulo: "Como aliviar a ansiedade rapidamente?",
+        blocos: [
+          p("Quando a ansiedade sobe de repente, o objetivo é tirar o corpo do modo de alerta aos poucos:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Soltar o ar mais devagar do que puxa, por alguns minutos",
+              "Apoiar os pés no chão e soltar os ombros, a mandíbula e as mãos",
+              "Trazer a atenção pro presente, dizendo o que você vê, ouve e toca à sua volta",
+              "Lavar o rosto com água fria ou segurar algo gelado",
+              "Dar um nome ao que está acontecendo: \"é ansiedade, ela vai baixar\"",
+              "Deixar decisões grandes e mensagens difíceis pra depois que a onda passar",
+            ],
+          },
+          p("Se a ansiedade vira uma crise, com coração disparado, falta de ar e medo forte, tem um guia só sobre isso. [Ler sobre crise de ansiedade](/blog/crise-de-ansiedade) [Ler sobre crise de pânico](/blog/crise-de-panico)"),
+        ],
+      },
+      {
+        titulo: "Quais hábitos ajudam a diminuir a ansiedade?",
+        blocos: [
+          p("Alguns hábitos deixam o corpo menos em alerta ao longo dos dias. Não substituem o tratamento quando ele é necessário, mas ajudam muita gente:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Atividade física regular, do jeito que der: caminhada, dança, bicicleta, alongamento",
+              "Sono com horários parecidos, e o celular longe da cama",
+              "Refeições em horários regulares",
+              "Menos cafeína e energético, principalmente à tarde e à noite",
+              "Técnicas de relaxamento, como meditação, respiração lenta ou relaxamento dos músculos, treinadas em dias calmos",
+              "Tempo pra algo de que você gosta, mesmo que seja pouco",
+              "Pausas durante o trabalho e limites pra responder mensagem fora de hora",
+            ],
+          },
+          p("Se algum hábito parece impossível agora, tudo bem. Começar pequeno costuma funcionar melhor do que tentar mudar tudo de uma vez."),
+        ],
+      },
+      {
+        titulo: "Como lidar com os pensamentos ansiosos?",
+        blocos: [
+          p("A ansiedade costuma vir com pensamentos que imaginam o pior cenário e não param de rodar. Pra lidar com os pensamentos ansiosos, ajuda olhar pra eles de outro jeito:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Escrever o que está preocupando. No papel, a preocupação costuma parecer menor e mais clara",
+              "Perguntar: isso está acontecendo agora ou é algo que eu estou imaginando?",
+              "Separar o que dá pra resolver do que não dá, e fazer um primeiro passo pequeno no que dá",
+              "Reservar um horário do dia pra pensar nas preocupações, em vez de pensar nelas o dia inteiro",
+              "Aceitar que não dá pra controlar tudo, e que a ansiedade também passa",
+            ],
+          },
+          p("Na terapia, esse trabalho fica mais fácil, porque o psicólogo ajuda a perceber os padrões de pensamento e a encontrar formas de lidar com eles. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+        ],
+      },
+      {
+        titulo: "Álcool e outras substâncias ajudam a controlar a ansiedade?",
+        blocos: [
+          p("Álcool e outras substâncias não ajudam a controlar a ansiedade, mesmo que pareçam ajudar na hora. O álcool relaxa no começo, e por isso muita gente bebe pra aliviar. Quando o efeito passa, o corpo fica mais agitado, o sono piora e a ansiedade do dia seguinte costuma vir maior. Com o tempo, é fácil entrar num ciclo de beber pra aliviar a ansiedade que a própria bebida aumentou. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Café em excesso, energéticos, cigarro, maconha com muito THC e cocaína também podem deixar a ansiedade mais alta. Se você usa alguma substância pra lidar com a ansiedade, vale contar na consulta, sem vergonha. Isso ajuda o profissional a entender o que está acontecendo, e você não precisa parar tudo antes de procurar ajuda."),
+          p("Se você bebe muito todos os dias, não pare de uma vez por conta própria: a abstinência pode ser perigosa e fica mais segura com orientação médica. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Existe remédio ou calmante natural para controlar a ansiedade?",
+        blocos: [
+          p("Existe remédio para controlar a ansiedade, mas ele precisa ser indicado e acompanhado por um médico, de preferência um psiquiatra. Os mais usados no tratamento contínuo são alguns antidepressivos, como a sertralina e o escitalopram, que levam algumas semanas pra fazer efeito. [Ler sobre sertralina](/blog/sertralina) [Ler sobre escitalopram](/blog/escitalopram)"),
+          p("Calmantes como o clonazepam às vezes entram por pouco tempo, com acompanhamento. Tomar calmante por conta própria, ou o de outra pessoa, não é uma boa ideia: ele pode dar sonolência, e o uso frequente pode levar à dependência. [Ler sobre clonazepam](/blog/clonazepam)"),
+          p("\"Calmante natural\" não quer dizer sem risco. Chás e fitoterápicos também têm efeitos e podem interagir com outros remédios. Um chá morno pode fazer parte de um momento de calma, mas não trata a ansiedade. Antes de tomar qualquer fitoterápico, vale conversar com um médico ou farmacêutico."),
+        ],
+      },
+      {
+        titulo: "Ansiedade tem tratamento?",
+        blocos: [
+          p("Ansiedade tem tratamento, e muita gente melhora bastante. A psicoterapia é uma das bases, principalmente a terapia cognitivo-comportamental, a TCC. Nela, a pessoa entende como a ansiedade funciona, aprende a lidar com os pensamentos que alimentam a preocupação e treina formas de atravessar as situações que dão medo."),
+          p("Quando a ansiedade é muito forte ou atrapalha muito a vida, o psiquiatra pode indicar um remédio junto com a terapia. Muitas vezes, psicólogo e psiquiatra trabalham juntos."),
+          p("Se, junto com a ansiedade, vierem desânimo, perda de interesse ou tristeza que não passa, conte isso também. Ansiedade e depressão costumam andar juntas, e o tratamento cuida das duas. [Ler sobre sintomas de depressão](/blog/sintomas-de-depressao) [Ler sobre burnout](/blog/burnout)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar apoio para controlar a ansiedade?",
+        blocos: [
+          p("Não precisa esperar a ansiedade ficar insuportável pra procurar ajuda. Se ela está mudando a sua rotina, o seu sono ou as suas relações, já vale conversar com alguém."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. Tudo online, e você escolhe o valor dentro da faixa. O que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e indicar o caminho. Os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se a angústia ficar pesada demais, o CVV (Centro de Valorização da Vida) oferece apoio emocional de graça, 24 horas, pelo 188. Se você se machucou, está passando mal ou em perigo agora, ligue para o SAMU no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, dá pra receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Como controlar a ansiedade sozinho?",
+        resposta:
+          "Dá pra controlar a ansiedade sozinho em parte, com respiração lenta, atividade física, sono regular, menos café e álcool e o hábito de anotar o que preocupa. Se a ansiedade continua alta por semanas ou atrapalha a rotina, não precisa dar conta sozinho: um psicólogo ajuda a montar um jeito seu de lidar com ela.",
+      },
+      {
+        pergunta: "Como controlar a ansiedade em casa?",
+        resposta:
+          "Em casa, ajudam a respiração lenta por alguns minutos, alongamento, um banho, uma pausa longe do celular e das notícias e escrever o que está preocupando. Ter horários parecidos pra dormir, comer e trabalhar também deixa o corpo menos em alerta.",
+      },
+      {
+        pergunta: "Como controlar a ansiedade e o nervosismo?",
+        resposta:
+          "Pra controlar a ansiedade e o nervosismo antes de uma situação difícil, como uma prova ou uma entrevista, ajuda se preparar com antecedência, respirar devagar nos minutos antes, soltar os ombros e lembrar que um pouco de nervosismo é normal e até ajuda a ficar atento.",
+      },
+      {
+        pergunta: "Quais são os tipos de ansiedade?",
+        resposta:
+          "Os manuais de diagnóstico descrevem alguns tipos de transtorno de ansiedade, entre eles o transtorno de ansiedade generalizada, o transtorno de pânico, a ansiedade social, as fobias específicas e a agorafobia. Quem diz se é um transtorno, e qual, é um profissional de saúde mental, numa consulta.",
+      },
+      {
+        pergunta: "Ansiedade tem cura?",
+        resposta:
+          "Com tratamento, muita gente passa a ter a ansiedade bem mais baixa e sob controle, e algumas pessoas deixam de ter sintomas. A ansiedade pode voltar em fases difíceis, e procurar ajuda cedo, se isso acontecer, faz diferença.",
+      },
+      {
+        pergunta: "Como acalmar a mente ansiosa?",
+        resposta:
+          "Pra acalmar a mente ansiosa, ajuda trazer a atenção pro presente, prestando atenção no que você vê, ouve e toca, soltar o ar devagar e escrever os pensamentos que estão rodando. Práticas como meditação e relaxamento ficam mais fáceis com treino, em dias calmos.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {

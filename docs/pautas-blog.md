@@ -18,7 +18,7 @@ A tarefa diária alterna os dois grupos: um dia substâncias, no outro saúde me
 
 ### Saúde mental
 
-- como controlar a ansiedade
+- sintomas de ansiedade
 - insônia como dormir
 - luto como lidar
 - ansiedade crônica
@@ -62,3 +62,4 @@ Pauta escolhida sai das candidatas e entra aqui, com a data e o slug do guia.
 - 2026-12-25: alcoolismo no brasil (/blog/alcoolismo-no-brasil)
 - 2026-12-29: sertralina para que serve (/blog/sertralina)
 - 2026-12-30: escitalopram para que serve (/blog/escitalopram)
+- 2026-12-31: como controlar a ansiedade (/blog/como-controlar-a-ansiedade)
