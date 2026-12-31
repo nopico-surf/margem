@@ -68,10 +68,10 @@ const p = (texto: string): BlocoGuia => ({ tipo: "paragrafo", texto });
 // Link do Prumo no fim dos guias de parar ou reduzir o uso (22/12/2026). Some com PRUMO_NO_AR desligado. Nos de
 // álcool, o aviso de que parar de uma vez pode ser perigoso vem junto, antes do convite.
 const PRUMO_GERAL: BlocoGuia[] = PRUMO_NO_AR
-  ? [p("Se você quer mudar a sua relação com o uso ao longo de semanas, o Prumo é um programa da Margem de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
+  ? [p("Se você quer mudar a sua relação com o uso ao longo de semanas, o Prumo é um programa gratuito da Margem, de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
   : [];
 const PRUMO_ALCOOL: BlocoGuia[] = PRUMO_NO_AR
-  ? [p("Se você bebe muito e todo dia, converse com um médico antes de parar de uma vez. Pra acompanhar a mudança ao longo de semanas, o Prumo é um programa da Margem de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
+  ? [p("Se você bebe muito e todo dia, converse com um médico antes de parar de uma vez. Pra acompanhar a mudança ao longo de semanas, o Prumo é um programa gratuito da Margem, de 8 semanas, com um tema por semana, um plano pra quando a vontade apertar e um diagnóstico pra começar. Ele complementa o cuidado com profissionais de saúde e não o substitui. [Conhecer o Prumo](/prumo)")]
   : [];
 
 // Âncora da seção: o título sem acento, em minúsculas e com hífen. Os links internos usam `#<isso>`.

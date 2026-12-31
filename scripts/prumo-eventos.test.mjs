@@ -74,18 +74,20 @@ test("o modo discreto vale no programa do Prumo", () => {
   assert.ok(!rotaComModoDiscreto("/prumo/resultado"));
 });
 
-function banco(linha) {
-  const consulta = { select: () => consulta, eq: () => consulta, maybeSingle: async () => ({ data: linha, error: null }) };
+function banco(linha, gravadas = []) {
+  const consulta = { select: () => consulta, eq: () => consulta, maybeSingle: async () => ({ data: linha, error: null }), upsert: async (dados) => (gravadas.push(dados), { error: null }) };
   return { from: (tabela) => (assert.equal(tabela, "prumo_acessos"), consulta) };
 }
 
-test("acesso ao programa: conta com login que comprou ou é de teste", async () => {
+test("acesso ao programa: toda conta com login entra, e a linha nasce como gratuidade", async () => {
   const antes = process.env.PRUMO_TESTADORES;
   process.env.PRUMO_TESTADORES = " Teste@Exemplo.com ,outra@exemplo.com";
   try {
     const conta = { id: "u1", email: "pessoa@exemplo.com" };
     assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }), conta), { ok: true, testador: false });
-    assert.deepEqual(await acessoAoPrograma(banco(null), conta), { ok: false, erro: "sem_acesso" });
+    const gravadas = [];
+    assert.deepEqual(await acessoAoPrograma(banco(null, gravadas), conta), { ok: true, testador: false });
+    assert.deepEqual(gravadas, [{ user_id: "u1", origem: "gratuidade" }]);
     assert.deepEqual(await acessoAoPrograma(banco(null), { id: "u2", email: "teste@exemplo.com" }), { ok: true, testador: true });
     assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u3" }), { id: "u3", email: "teste@exemplo.com", is_anonymous: true }), { ok: false, erro: "sem_login" });
   } finally {

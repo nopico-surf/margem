@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { HREF_COMECAR_PRUMO, PRUMO_GRATUITO } from "@/lib/prumo/config";
 import { CheckoutPrumo } from "./CheckoutPrumo";
 
 // Checkout do Prumo (fila docs/prumo/P2-P4-fila.md, P4-T02): valor, valor da sessão (com acompanhamento), dados
@@ -7,5 +9,6 @@ import { CheckoutPrumo } from "./CheckoutPrumo";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function CheckoutPrumoPage() {
+  if (PRUMO_GRATUITO) redirect(HREF_COMECAR_PRUMO);
   return <CheckoutPrumo />;
 }

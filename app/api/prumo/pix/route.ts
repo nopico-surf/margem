@@ -5,7 +5,7 @@ import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth
 import { validarCompra } from "@/lib/familia/oferta";
 import { normalizarEmail } from "@/lib/pacientes/acesso";
 import { cancelarPixPendentesDoPrumo, contaDoEmail, temAcessoAoPrumo } from "@/lib/prumo/compra-servidor";
-import { LIMITE_PIX_POR_HORA_PRUMO } from "@/lib/prumo/config";
+import { LIMITE_PIX_POR_HORA_PRUMO, PRUMO_GRATUITO } from "@/lib/prumo/config";
 import { chaveDoLimite, dentroDoLimite, ipDaRequisicao } from "@/lib/prumo/limite-link";
 import { avisarPixGerado, guardarAnuncioNoPedido, lerAnuncio } from "@/lib/prumo/meta-eventos";
 import { getServerClient } from "@/lib/supabase";
@@ -35,6 +35,7 @@ function erroDoAsaas(resultado: Extract<ResultadoAsaas<unknown>, { ok: false }>)
 }
 
 export async function POST(request: Request) {
+  if (PRUMO_GRATUITO) return erro("programa_gratuito", 410);
   const sessao = await usuarioDaRequisicao(request);
   // Veio com token e ele não vale (conta apagada ou login vencido): a tela sai do login e passa a pedir o e-mail.
   if (!sessao && request.headers.has("authorization")) return naoAutorizado();

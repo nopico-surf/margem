@@ -504,7 +504,7 @@ export const GRUPOS_FAQ: GrupoFaq[] = [
             {
               pergunta: "Existe algo pra fazer entre uma sessão e outra?",
               resposta:
-                "Existe o Prumo, um programa da Margem de 8 semanas pra quem quer mudar a relação com o álcool, outras drogas ou apostas, com um tema por semana e um plano pra quando a vontade apertar. Ele complementa a terapia e não a substitui.",
+                "Existe o Prumo, um programa gratuito da Margem, de 8 semanas pra quem quer mudar a relação com o álcool, outras drogas ou apostas, com um tema por semana e um plano pra quando a vontade apertar. Ele complementa a terapia e não a substitui.",
               link: LINK_CONHECER_PRUMO,
             },
           ]

@@ -51,7 +51,7 @@ const OFERTAS = [
         {
           titulo: "Prumo, programa de 8 semanas pra quem quer mudar a relação com o uso.",
           texto:
-            "Um módulo por semana, um plano pra quando a vontade apertar e um diagnóstico grátis pra começar. Você decide o caminho: diminuir, dar um tempo, parar ou só entender o uso.",
+            "É gratuito, com um módulo por semana e um plano pra quando a vontade apertar. Você decide o caminho: diminuir, dar um tempo, parar ou só entender o uso.",
         },
       ]
     : []),

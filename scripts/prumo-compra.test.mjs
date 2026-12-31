@@ -28,6 +28,12 @@ const FALSOS = {
     export function naoAutorizado() { return Response.json({ error: "nao_autorizado" }, { status: 401 }); }`,
 };
 
+// A config de verdade, com PRUMO_GRATUITO desligado para testar a compra (o último teste liga).
+FALSOS["@/lib/prumo/config"] = `
+  export * from "${new URL("lib/prumo/config.ts", RAIZ).href}";
+  export let PRUMO_GRATUITO = false;
+  globalThis.__gratuito = (ligado) => { PRUMO_GRATUITO = ligado; };`;
+
 registerHooks({
   resolve(especificador, contexto, proximo) {
     if (FALSOS[especificador]) return { url: `data:text/javascript,${encodeURIComponent(FALSOS[especificador])}`, shortCircuit: true };
@@ -176,6 +182,19 @@ test("quem já tem prumo_acessos é recusado com acesso_ja_liberado, sem criar a
   assert.equal(resposta.status, 409);
   assert.equal((await resposta.json()).error, "acesso_ja_liberado");
   assert.equal(globalThis.__apoios.length, 0);
+});
+
+test("com o Prumo gratuito, a rota não gera Pix", async () => {
+  globalThis.__gratuito(true);
+  try {
+    globalThis.__sessao = null;
+    const resposta = await pedir({ ...PEDIDO, email: "a@b.co" });
+    assert.equal(resposta.status, 410);
+    assert.equal(globalThis.__apoios.length, 0);
+    assert.deepEqual(globalThis.__asaas, []);
+  } finally {
+    globalThis.__gratuito(false);
+  }
 });
 
 test("valor fora da régua do Fôlego: valor_invalido", async () => {

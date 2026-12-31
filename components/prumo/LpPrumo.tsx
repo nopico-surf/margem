@@ -22,14 +22,7 @@ import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
-import {
-  DIAS_PARA_DESISTIR,
-  MENOR_VALOR_OFERECIDO,
-  VALOR_SUGERIDO,
-  VALORES_PROGRAMA,
-  VALORES_PROGRAMA_COM_ACOMPANHAMENTO,
-} from "@/lib/familia/oferta";
-import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
+import { HREF_COMECAR_PRUMO, URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
 import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
 
 // Landing page do Prumo (fila P1, T07): mesma estrutura e classes da LpFolego, só no modo de vagas
@@ -61,13 +54,9 @@ const ORDENS_MARQUEE = [
 
 const CTA = "Fazer diagnóstico grátis";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
-const HREF_CHECKOUT = "/prumo/checkout";
-const CTA_VALOR = "Escolher valor";
+const CTA_COMECAR = "Começar o programa";
 // Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
-
-const MAXIMO = VALORES_PROGRAMA[VALORES_PROGRAMA.length - 1];
-const MAXIMO_COM_ACOMPANHAMENTO = VALORES_PROGRAMA_COM_ACOMPANHAMENTO[VALORES_PROGRAMA_COM_ACOMPANHAMENTO.length - 1];
 
 const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: ReactNode }> = [
   {
@@ -150,7 +139,7 @@ type Pergunta = { pergunta: string; resposta: string; link?: { rotulo: string; h
 // Com as vagas abertas (fila P4, T01), "Quando abrem novas vagas?" sai e entra esta.
 const PERGUNTA_VAGAS_ABERTAS: Pergunta = {
   pergunta: "Como eu começo?",
-  resposta: "Faça o diagnóstico grátis e veja o resultado. Depois, escolha quanto pagar, entre com o seu e-mail ou com o Google e pague no Pix. O acesso abre assim que o pagamento cai.",
+  resposta: "Faça o diagnóstico e veja o resultado. Depois, entre com o seu e-mail ou com o Google e comece o programa.",
 };
 const PERGUNTA_VAGAS_ENCERRADAS = "Quando abrem novas vagas?";
 
@@ -201,11 +190,6 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
         pergunta: "Preciso parar de vez?",
         resposta:
           "Não. Diminuir, dar um tempo ou parar são caminhos válidos, e você pode mudar de meta no meio do caminho. Em algumas situações, como beber todos os dias ou usar calmantes há muito tempo, a meta precisa de um médico junto, e o diagnóstico avisa quando for o caso.",
-      },
-      {
-        pergunta: "O que eu consigo ver antes de pagar?",
-        resposta:
-          "O diagnóstico e o resultado inteiro, com o mapa do seu uso e o seu plano para a hora da vontade. Para ver o resultado, a gente pede nome, e-mail e WhatsApp. A página de ajuda, com os telefones de emergência, é aberta para qualquer pessoa.",
       },
       {
         pergunta: "Eu não tenho tempo. Dá para fazer?",
@@ -275,12 +259,12 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Como falo com um profissional?",
         resposta:
-          "Dentro do programa, você vê os psicólogos e psiquiatras parceiros, escolhe um e chama no WhatsApp para marcar. A sessão é paga direto ao profissional, num valor social dentro da faixa dele.\nSe você comprar o Prumo com acompanhamento, a primeira sessão já vai no mesmo Pix.",
+          "Dentro do programa, você vê os psicólogos e psiquiatras parceiros, escolhe um e chama no WhatsApp para marcar. A sessão é paga direto ao profissional, num valor social dentro da faixa dele.",
       },
     ],
   },
   {
-    titulo: "Valor e pagamento",
+    titulo: "Valor do programa",
     perguntas: [
       {
         pergunta: "Quando abrem novas vagas?",
@@ -290,15 +274,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       },
       {
         pergunta: "Quanto custa?",
-        resposta: `Você escolhe. Só o programa: de R$ ${VALORES_PROGRAMA[0]} a R$ ${MAXIMO}, com valor sugerido de R$ ${VALOR_SUGERIDO}. Com a primeira sessão com um psicólogo: a partir de R$ ${MENOR_VALOR_OFERECIDO} + sessão. É um Pix só, sem mensalidade, e o programa é o mesmo em qualquer valor.`,
-      },
-      {
-        pergunta: "O que é o Prumo com acompanhamento?",
-        resposta: `É o programa com a primeira sessão com um psicólogo parceiro já incluída. Levando a sessão, o programa fica 20% mais barato em qualquer valor, de R$ ${MENOR_VALOR_OFERECIDO} a R$ ${MAXIMO_COM_ACOMPANHAMENTO}, e você escolhe quanto paga pela sessão, dentro da faixa social dos psicólogos.\nO total aparece somado antes de pagar, num Pix só.`,
-      },
-      {
-        pergunta: "E se eu me arrepender?",
-        resposta: `Você tem ${DIAS_PARA_DESISTIR} dias para pedir o seu dinheiro de volta, sem precisar explicar por quê.`,
+        resposta: "O Prumo é gratuito. Antes, custava R$ 97.",
       },
     ],
   },
@@ -331,26 +307,26 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
 ];
 
 export function LpPrumo() {
-  // Com as vagas abertas, o primário é o diagnóstico e o "Escolher meu valor" vira secundário, só no desktop
+  // Com as vagas abertas, o primário é o diagnóstico e o "Começar o programa" vira secundário, só no desktop
   // (no celular o botão fixo no rodapé já é o diagnóstico).
   const botoesAbertas = (
     <>
       <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT} className="familia-lp-so-desktop">
-        {CTA_VALOR}
+      <Button variante="secondary" tamanho="medium" href={HREF_COMECAR_PRUMO} className="familia-lp-so-desktop">
+        {CTA_COMECAR}
       </Button>
     </>
   );
-  // Fora da barra fixa, no celular, só o "Escolher meu valor" (o diagnóstico já está na barra).
+  // Fora da barra fixa, no celular, só o "Começar o programa" (o diagnóstico já está na barra).
   const botoesAbertasBloco = (
     <>
       <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={HREF_CHECKOUT}>
-        {CTA_VALOR}
+      <Button variante="secondary" tamanho="medium" href={HREF_COMECAR_PRUMO}>
+        {CTA_COMECAR}
       </Button>
     </>
   );

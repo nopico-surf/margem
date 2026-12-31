@@ -26,7 +26,7 @@ export default function TermosPage() {
           </ModalSection>
 
           <ModalSection titulo="O que oferecemos">
-            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, para todo mundo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E dois programas de 8 semanas: o Prumo, para quem quer mudar a relação com o uso, e o programa para familiares, explicados mais abaixo.</p>
+            <p>Orientação gratuita, na hora e sem cadastro: você escolhe um card ou escreve com as suas palavras e recebe acolhimento, um checklist prático, telefones úteis e o caminho pra serviços públicos gratuitos. Terapia online com psicólogos e consulta online com psiquiatras, com valor social, para todo mundo. Na psicologia e na psiquiatria, você escolhe quanto pagar dentro da faixa, sem precisar justificar. E dois programas de 8 semanas: o Prumo, gratuito, para quem quer mudar a relação com o uso, e o programa para familiares, explicados mais abaixo.</p>
           </ModalSection>
 
           <ModalSection titulo="O que a Margem não faz">
@@ -42,15 +42,15 @@ export default function TermosPage() {
           </ModalSection>
 
           <ModalSection titulo="Prumo">
-            <p>O Prumo é para quem quer mudar a relação com o álcool, outras drogas ou apostas, seja diminuindo, dando um tempo ou parando. São 8 semanas, com um módulo novo a cada semana, exercícios e um treino de conversa com inteligência artificial. O diagnóstico do começo é grátis, assim como o plano para a vontade e os cuidados de redução de danos. Pra entrar no programa, você faz login com o link enviado ao seu e-mail ou com sua conta do Google ou do Facebook. A conta é sua e é pessoal. O Prumo não é consulta nem tratamento e não substitui profissionais de saúde. Ele não garante que você vá diminuir ou parar de usar.</p>
+            <p>O Prumo é para quem quer mudar a relação com o álcool, outras drogas ou apostas, seja diminuindo, dando um tempo ou parando. São 8 semanas, com um módulo novo a cada semana, exercícios e um treino de conversa com inteligência artificial. O Prumo é gratuito. Pra entrar no programa, você faz login com o link enviado ao seu e-mail ou com sua conta do Google ou do Facebook. A conta é sua e é pessoal. O Prumo não é consulta nem tratamento e não substitui profissionais de saúde. Ele não garante que você vá diminuir ou parar de usar.</p>
           </ModalSection>
 
           <ModalSection titulo="Pagamento">
-            <p>O valor aparece na tela antes do pagamento, que é único e por Pix. O acesso é liberado quando o Pix é confirmado. No plano com acompanhamento, a primeira sessão com um profissional da Margem já está incluída, e essa pessoa entra em contato com você pelo WhatsApp pra combinar o horário. Depois das 8 semanas, o acesso continua por mais 8 semanas.</p>
+            <p>No programa para familiares, o valor aparece na tela antes do pagamento, que é único e por Pix. O acesso é liberado quando o Pix é confirmado. No plano com acompanhamento, a primeira sessão com um profissional da Margem já está incluída, e essa pessoa entra em contato com você pelo WhatsApp pra combinar o horário. Depois das 8 semanas, o acesso continua por mais 8 semanas.</p>
           </ModalSection>
 
           <ModalSection titulo="Se você se arrepender">
-            <p>Você pode pedir o dinheiro de volta em até 14 dias depois que o acesso foi liberado, sem precisar explicar o motivo. O pedido é feito no próprio programa, e a devolução é feita por Pix em até 7 dias.</p>
+            <p>No programa para familiares, você pode pedir o dinheiro de volta em até 14 dias depois que o acesso foi liberado, sem precisar explicar o motivo. O pedido é feito no próprio programa, e a devolução é feita por Pix em até 7 dias.</p>
           </ModalSection>
 
           <ModalSection titulo="Uso da Margem">
@@ -68,7 +68,7 @@ export default function TermosPage() {
           <ModalSection titulo="Falar com a gente">
             <p>E-mail: vitor@somosmargem.com.br</p>
             <p>Responsável: Vitor Gaudio</p>
-            <p>Última atualização: 23 de dezembro de 2026.</p>
+            <p>Última atualização: 31 de dezembro de 2026.</p>
           </ModalSection>
         </div>
         <div className="dados-modal-rodape painel-inferior-cartao">

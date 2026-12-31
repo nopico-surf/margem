@@ -1,8 +1,10 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { PRUMO_GRATUITO } from "./config";
 import { ehTestador } from "./testadores";
 
-// Só servidor. Quem pode usar o programa: conta com login que tem acesso liberado (linha em prumo_acessos) ou
-// é conta de teste (PRUMO_TESTADORES). Toda rota de app/api/prumo/programa/* chama isto antes de ler ou gravar.
+// Só servidor. Quem pode usar o programa: toda conta com login enquanto o Prumo é gratuito (PRUMO_GRATUITO); a
+// linha em prumo_acessos nasce na primeira visita, com origem "gratuidade". Conta de teste (PRUMO_TESTADORES) e
+// profissional da Margem entram sem linha. Toda rota de app/api/prumo/programa/* chama isto antes de ler ou gravar.
 export type AcessoAoPrograma = { ok: true; testador: boolean } | { ok: false; erro: "sem_acesso" | "sem_login" | "sem_perfil" };
 
 // Psicólogos e psiquiatras ativos da Margem fazem o programa sem compra. Só vale com o e-mail do login confirmado,
@@ -28,5 +30,14 @@ export async function acessoAoPrograma(supabase: SupabaseClient, user: User): Pr
   if (await ehProfissionalDaMargem(supabase, user)) return { ok: true, testador: false };
   const { data, error } = await supabase.from("prumo_acessos").select("user_id").eq("user_id", user.id).maybeSingle();
   if (error) console.error("[prumo] acessoAoPrograma falhou:", error.message);
-  return data ? { ok: true, testador: false } : { ok: false, erro: "sem_acesso" };
+  if (data) return { ok: true, testador: false };
+  if (error || !PRUMO_GRATUITO) return { ok: false, erro: "sem_acesso" };
+  const { error: erroGravar } = await supabase
+    .from("prumo_acessos")
+    .upsert({ user_id: user.id, origem: "gratuidade" }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (erroGravar) {
+    console.error("[prumo] liberar acesso gratuito falhou:", erroGravar.message);
+    return { ok: false, erro: "sem_acesso" };
+  }
+  return { ok: true, testador: false };
 }

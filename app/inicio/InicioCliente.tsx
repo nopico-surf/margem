@@ -177,7 +177,7 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
               <p className="text-small-regular home-banner-texto">Prumo · um programa da Margem</p>
               <h2 id="home-prumo-titulo">Diminuir, dar um tempo, parar ou só entender o uso</h2>
               <p className="text-medium-regular home-banner-texto">
-                Programa online de 8 semanas para quem quer mudar a relação com o álcool, outras drogas ou apostas
+                Programa online e gratuito de 8 semanas para quem quer mudar a relação com o álcool, outras drogas ou apostas
               </p>
             </div>
             <div className="home-banner-botoes">

@@ -18,6 +18,11 @@ if (PRUMO_NO_AR && !URL_CANAL_WHATSAPP_PRUMO) {
 
 export const HREF_LP_PRUMO = "/prumo";
 
+// Prumo gratuito desde 31/12/2026: quem entra com login ganha o acesso, o Pix do programa não é mais gerado e o
+// checkout leva para a entrada do programa. O webhook continua, para Pix antigos e estornos.
+export const PRUMO_GRATUITO: boolean = true;
+export const HREF_COMECAR_PRUMO = "/prumo/programa/comecar";
+
 // Vagas do Prumo (fila P4). Desligada: LP e resultado mostram "Vagas encerradas" (VagasPrumo). Ligada: a
 // oferta (OfertaPrumo) e o checkout. ?vagas=1 abre a oferta neste navegador para testar; ?vagas=0 volta.
 export const PRUMO_VAGAS_ABERTAS: boolean = true;
