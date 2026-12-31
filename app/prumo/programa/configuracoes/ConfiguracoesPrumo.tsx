@@ -57,6 +57,7 @@ export function ConfiguracoesPrumo() {
   const [numeroTocado, setNumeroTocado] = useState(false);
   const [baixando, setBaixando] = useState(false);
   const [saindo, setSaindo] = useState(false);
+  const [apagadoAqui, setApagadoAqui] = useState(false);
   const [erroSalvar, setErroSalvar] = useState<Preferencia | null>(null);
   const [erroBaixar, setErroBaixar] = useState(false);
 
@@ -118,12 +119,11 @@ export function ConfiguracoesPrumo() {
     if (normalizado && normalizado !== normalizarWhatsapp(numero)) void mudar("avisos_whatsapp", true, novo);
   }
 
-  // Sair deste aparelho: encerra a sessão aqui e apaga o que o Prumo guardou (plano, respostas). A conta fica.
+  // Sair da conta: só encerra a sessão aqui. Apagar deste aparelho é outro botão.
   async function sair() {
     if (saindo) return;
     setSaindo(true);
     await sairLocal().catch(() => {});
-    limparAparelhoPrumo();
     router.replace(HREF_LP_PRUMO);
   }
 
@@ -250,6 +250,26 @@ export function ConfiguracoesPrumo() {
             {T.sair}
           </Button>
           <p className="text-small-regular familia-texto-suave">{T.sairExplicacao}</p>
+        </div>
+
+        <div className="familia-cartao">
+          <Button
+            variante="secondary"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              limparAparelhoPrumo();
+              setApagadoAqui(true);
+            }}
+          >
+            {T.apagarAqui}
+          </Button>
+          <p className="text-small-regular familia-texto-suave">{T.apagarAquiExplicacao}</p>
+          {apagadoAqui && (
+            <p className="text-small-regular" role="status">
+              {T.apagadoAqui}
+            </p>
+          )}
         </div>
       </div>
 

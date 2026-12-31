@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi, clienteAuth, sairLocal } from "@/lib/prumo/auth-cliente";
 import {
   HREF_LP_PRUMO,
   HREF_PAINEL_PRUMO,
@@ -19,7 +19,7 @@ import {
   TEXTO_CONSENTIMENTO_DADOS_PRUMO,
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
-import { TEXTOS_AVISOS_PRUMO } from "@/lib/prumo/configuracoes";
+import { TEXTOS_AVISOS_PRUMO, TEXTOS_CONFIG_PRUMO } from "@/lib/prumo/configuracoes";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
@@ -125,6 +125,11 @@ export function ComecarPrumo() {
     router.replace(comDiagnostico ? HREF_PAINEL_PRUMO : "/prumo/diagnostico?volta=programa");
   }
 
+  async function sair() {
+    await sairLocal().catch(() => {});
+    router.replace(HREF_LP_PRUMO);
+  }
+
   if (!pronto) return <EsqueletoFamilia />;
 
   return (
@@ -179,6 +184,9 @@ export function ComecarPrumo() {
 
       <Button tamanho="medium" larguraTotal disabled={!liberado} carregando={salvando} onClick={comecar}>
         {BOTAO}
+      </Button>
+      <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => void sair()}>
+        {TEXTOS_CONFIG_PRUMO.sair}
       </Button>
       {erro && (
         <p className="text-small-regular familia-erro" role="alert">

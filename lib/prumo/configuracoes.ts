@@ -39,8 +39,12 @@ export const TEXTOS_CONFIG_PRUMO = {
   erroSalvar: "Não deu para salvar agora. Tente de novo.",
   erroBaixar: "Não deu para baixar agora. Tente de novo.",
   apagar: "Apagar minha conta",
-  sair: "Sair deste aparelho",
-  sairExplicacao: "Sai da sua conta e apaga deste aparelho o plano e as respostas. O que está na conta volta quando você entrar de novo.",
+  // Explicações provisórias: falta o texto final (docs/textos/fluxo-gemini.md).
+  sair: "Sair da conta",
+  sairExplicacao: "O seu plano para a hora da vontade e as respostas do diagnóstico continuam neste aparelho. Quem usar o aparelho pode ver.",
+  apagarAqui: "Apagar deste aparelho",
+  apagarAquiExplicacao: "Apaga daqui o seu plano para a hora da vontade e as respostas do diagnóstico. A cópia na sua conta não é apagada.",
+  apagadoAqui: "Apagado deste aparelho.",
 };
 
 export const TEXTOS_APAGAR_PRUMO = {

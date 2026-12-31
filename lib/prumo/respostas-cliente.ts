@@ -34,9 +34,13 @@ export function guardarPerguntaPrumo(indice: number) {
   } catch {}
 }
 
+// Respondido sem login neste aparelho: quem entrar depois fica com estas respostas (lib/prumo/aparelho.ts).
+export const CHAVE_RESPOSTAS_NOVAS_PRUMO = "margem-prumo-respostas-novas";
+
 export function salvarRespostasPrumo(respostas: Respostas) {
   try {
     window.localStorage.setItem(CHAVE_RESPOSTAS_PRUMO, JSON.stringify(respostas));
+    if (!window.localStorage.getItem("margem-prumo-auth")) window.localStorage.setItem(CHAVE_RESPOSTAS_NOVAS_PRUMO, "1");
   } catch {}
 }
 
@@ -76,6 +80,9 @@ export function apagarContatoPrumo() {
     window.localStorage.removeItem(CHAVE_CONTATO);
   } catch {}
 }
+
+// O que continua no aparelho quando as respostas são de quem está entrando.
+export const CHAVES_DAS_RESPOSTAS_PRUMO = [CHAVE_RESPOSTAS_PRUMO, CHAVE_PERGUNTA, CHAVE_ESTATISTICA_PRUMO, CHAVE_CONTATO];
 
 export function apagarRespostasPrumo() {
   apagarContatoPrumo();

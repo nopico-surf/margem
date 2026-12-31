@@ -151,7 +151,7 @@ export function tituloAntigoDoGatilho(rotuloDoDiagnostico: string) {
 }
 
 // O que fica neste aparelho (localStorage): o último plano lido ou salvo e os desfechos que ainda não foram.
-// A chave é apagada ao apagar a conta e ao sair (P3-T16).
+// A chave é apagada ao apagar a conta, em "Apagar deste aparelho" e quando outra conta entra.
 export const CHAVE_PLANO_VONTADE_PRUMO = "margem-prumo-plano";
 
 export type GuardadoNoAparelho = {

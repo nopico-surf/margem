@@ -2,6 +2,7 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Provedor } from "@/lib/familia/config";
+import { conferirDonoDoAparelho } from "./aparelho";
 
 // Sessão própria do Prumo: quem entra no Fôlego neste aparelho não fica com a sessão do Prumo, e o contrário
 // também. Mesmo projeto do Supabase: quem entra com a mesma conta Google nos dois tem o mesmo user_id, por isso
@@ -20,6 +21,9 @@ export function clienteAuth() {
   if (!url || !chave) return null;
   cliente = createClient(url, chave, {
     auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "margem-prumo-auth" },
+  });
+  cliente.auth.onAuthStateChange((_evento, sessao) => {
+    if (sessao && sessao.user.is_anonymous !== true) conferirDonoDoAparelho(sessao.user.id);
   });
   return cliente;
 }
