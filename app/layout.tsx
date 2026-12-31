@@ -7,6 +7,7 @@ import "./tema-escuro-publico.css";
 import "./tema-escuro-familia.css";
 import "./tema-escuro-prumo.css";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { Medicao } from "@/components/Medicao";
 import { MixpanelPageView } from "@/components/MixpanelPageView";
 import { PixelPrumo } from "@/components/PixelPrumo";
 import { OG_IMAGE_PADRAO, OG_SITE_NAME } from "@/lib/metadata";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Suspense fallback={null}>
           <MixpanelPageView />
           <PixelPrumo />
+          <Medicao />
         </Suspense>
         {children}
       </body>

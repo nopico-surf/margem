@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ResultPage } from "@/components/conversa/ResultPage";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
-import { conceder, jaConsentiu, jaRecusou, recusar } from "@/lib/consentimento";
+import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, recusar } from "@/lib/consentimento";
 import { track } from "@/lib/mixpanel";
 import { URLS_DE_ICONE } from "@/components/icons";
 import { URL_AVATAR_PADRAO } from "@/components/ui/Avatar";
@@ -60,7 +60,9 @@ export function CardResultado({ cardIndex, slug, message, orientation, riscoEmer
       buscarRecursos();
       return;
     }
-    if (!jaRecusou()) setCookiesVisivel(true);
+    if (jaRecusou()) return;
+    const espera = setTimeout(() => setCookiesVisivel(true), ESPERA_DO_PAINEL_MS);
+    return () => clearTimeout(espera);
   }, []);
 
   function registrarAcesso() {

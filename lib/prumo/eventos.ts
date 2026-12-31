@@ -31,9 +31,8 @@ type EventosPrumo = {
   prumo_resultado_visto: Record<string, never>;
   prumo_plano_copiado: Record<string, never>;
   prumo_respostas_apagadas: Record<string, never>;
-  // Todo botão ou link tocado: a rota e um nome da lista de lib/prumo/gravacao.ts (ou o destino do link).
+  // Todo botão ou link tocado: a rota e um nome da lista de lib/prumo/toques.ts (ou o destino do link).
   prumo_toque: { tela: string; botao: string };
-  prumo_gravacao_escolhida: { aceitou: boolean };
 };
 
 export const ETAPAS_CHECKOUT_PRUMO = ["plano", "valor", "sessao", "resumo", "dados", "pix", "expirado", "confirmado"] as const;
@@ -73,7 +72,6 @@ const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
   prumo_plano_copiado: {},
   prumo_respostas_apagadas: {},
   prumo_toque: { tela: rotaDoPrumo, botao: (valor) => typeof valor === "string" && valor.length <= 80 },
-  prumo_gravacao_escolhida: { aceitou: simOuNao },
 };
 
 // Fora da lista (nome, propriedade ou valor), nada é enviado e a função devolve false.

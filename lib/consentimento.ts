@@ -6,6 +6,9 @@ import { track } from "@/lib/mixpanel";
 // O que fez o painel subir, pra medir aceite e recusa por gatilho. "abertura" é o painel subindo
 // sozinho; "card" e "texto_livre" são a tentativa de conversar sem ter aceitado. Nunca diz qual
 // card foi tocado nem o que foi escrito, porque isso só pode ir pro Mixpanel depois do aceite.
+// O painel não sobe junto com a tela: espera a pessoa ver onde chegou. A tentativa de conversar o abre na hora.
+export const ESPERA_DO_PAINEL_MS = 3000;
+
 export type ContextoConsentimento = {
   rota: string;
   gatilho: "abertura" | "card" | "texto_livre";

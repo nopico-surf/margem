@@ -13,8 +13,6 @@ import { traco } from "@/lib/icones-traco";
 // No `cookies` não tem X: fechar é escolher. O que cada botão faz (gravar o consentimento ou
 // só fechar sem gravar) é decidido pela tela, não por este componente.
 //
-// `gravacao` é o `cookies` do Prumo: mesmo desenho, com o aviso da gravação de tela.
-//
 // Os handlers são opcionais só para a galeria /ui, que é componente de servidor e não passa função.
 //
 // O `continuar` só existe no mobile: no desktop o botão está dentro da própria página. Quando a ação
@@ -31,17 +29,10 @@ import { traco } from "@/lib/icones-traco";
 // Existe no mobile e no desktop.
 type PainelInferiorProps = { visivel: boolean } & (
   | { variante: "cookies"; onAceitar?: () => void; onRecusar?: () => void; onVerDados?: () => void }
-  | { variante: "gravacao"; onAceitar?: () => void; onRecusar?: () => void }
   | { variante: "continuar"; onContinuar?: () => void; texto?: string; desabilitado?: boolean; carregando?: boolean; erro?: string }
   | { variante: "pix"; texto: string; onGerar?: () => void; carregando?: boolean }
   | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onFechar?: () => void }
 );
-
-// Aviso da gravação no Prumo (31/12/2026, texto do Gemini). A /privacidade diz o mesmo.
-const TEXTO_GRAVACAO =
-  "Só gravamos a tela, os toques e a rolagem se você aceitar, para ver onde fica difícil e melhorar o programa. Os textos ficam escondidos, mas pelo lugar do toque pode dar para imaginar a opção escolhida. Parte do processamento é fora do Brasil. Sempre registramos telas abertas e botões tocados, sem o que você escreve ou responde. Se recusar, você usa o Prumo do mesmo jeito.";
-const ROTULO_RECUSAR_GRAVACAO = "Usar sem gravação";
-const ROTULO_ACEITAR_GRAVACAO = "Aceitar gravação";
 
 // Check do `concluido`: o mesmo desenho do GlifoCheckCircle (grade 24, traço redondo), em 96 px, com
 // o círculo e o check se desenhando um depois do outro (pathLength 1 e dash, ver painel-inferior.css).
@@ -108,10 +99,10 @@ export function PainelInferior(props: PainelInferiorProps) {
   return (
     <div
       className="painel-inferior"
-      data-variante={props.variante === "gravacao" ? "cookies" : props.variante}
+      data-variante={props.variante}
       data-visivel={visivel ? "true" : "false"}
       inert={!visivel}
-      {...(props.variante === "cookies" || props.variante === "gravacao" ? { role: "dialog", "aria-label": "Dados e cookies" } : {})}
+      {...(props.variante === "cookies" ? { role: "dialog", "aria-label": "Dados e cookies" } : {})}
     >
       <div className="painel-inferior-cartao">
         {props.variante === "cookies" ? (
@@ -135,25 +126,6 @@ export function PainelInferior(props: PainelInferiorProps) {
                 </Button>
                 <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
                   Aceitar personalização
-                </Button>
-              </div>
-            </div>
-          </>
-        ) : props.variante === "gravacao" ? (
-          <>
-            <div className="painel-inferior-texto">
-              <p>{TEXTO_GRAVACAO}</p>
-            </div>
-            <div className="painel-inferior-acoes">
-              <Button tamanho="medium" larguraTotal variante="transparent" href="/privacidade">
-                Ver como a gente cuida dos seus dados
-              </Button>
-              <div className="painel-inferior-acoes">
-                <Button tamanho="medium" larguraTotal variante="secondary" onClick={props.onRecusar}>
-                  {ROTULO_RECUSAR_GRAVACAO}
-                </Button>
-                <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
-                  {ROTULO_ACEITAR_GRAVACAO}
                 </Button>
               </div>
             </div>

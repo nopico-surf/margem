@@ -1,21 +1,20 @@
 "use client";
 
 // Sem o pacote completo, que era o maior JS do site. O gravador de tela só é baixado quando o núcleo pede (gravação
-// aceita no Prumo, ou retomada depois de recarregar), e nunca fora do /prumo: sem isso, uma gravação começada lá
-// continuaria nas outras páginas.
+// ou retomada depois de recarregar), e nunca nas telas de ROTA_SEM_GRAVACAO: sem isso, uma gravação começada em
+// outra página continuaria nelas.
 import tipos from "mixpanel-browser/src/loaders/loader-module-core";
 // @ts-expect-error o núcleo não tem tipos; os do loader acima servem.
 import { init_as_module } from "mixpanel-browser/src/mixpanel-core";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import { HOST_LOCAL } from "@/lib/host-local";
-import { ROTA_COM_RESPOSTAS, ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
+import { ROTA_COM_RESPOSTAS, ROTA_SEM_GRAVACAO, ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
 
 const mixpanel = init_as_module((_endereco: string, pronto: () => void) => {
-  if (!ROTA_PRUMO.test(window.location.pathname)) return;
+  if (ROTA_SEM_GRAVACAO.test(window.location.pathname)) return;
   // @ts-expect-error o arquivo pronto do gravador não tem tipos; ele se registra em window.
   void import("mixpanel-browser/dist/mixpanel-recorder.min.js").then(pronto);
 }) as typeof tipos;
-const ROTA_PRUMO = /^\/prumo(\/|$)/;
 
 type Propriedades = Record<string, string | number | boolean | null | string[]>;
 
@@ -85,7 +84,7 @@ function iniciar() {
     autocapture: false,
     track_pageview: false,
     persistence: "localStorage",
-    // Gravação (só no Prumo, com aceite: ver gravarTela). Todo texto e campo já saem escondidos pela biblioteca.
+    // Gravação (ver gravarTela e components/Medicao.tsx). Todo texto e campo já saem escondidos pela biblioteca.
     record_sessions_percent: 0,
     record_console: false,
     record_network: false,

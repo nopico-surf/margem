@@ -17,7 +17,7 @@ import { CardPublico } from "@/components/bem-vindo/CardPublico";
 import { Button } from "@/components/ui/Button";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { CARDS_HOME } from "@/lib/cards-home";
-import { conceder, jaConsentiu, jaRecusou, recusar, type ContextoConsentimento } from "@/lib/consentimento";
+import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, recusar, type ContextoConsentimento } from "@/lib/consentimento";
 import { registrar, track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -43,7 +43,12 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
   useEffect(() => {
     const jaAceitou = jaConsentiu();
     setConsentiu(jaAceitou);
-    if (!jaAceitou && !jaRecusou()) setCookiesVisivel(true);
+    if (jaAceitou || jaRecusou()) return;
+    // Quem respondeu antes do tempo (tocou num card) não vê o painel voltar.
+    const espera = setTimeout(() => {
+      if (!jaConsentiu() && !jaRecusou()) setCookiesVisivel(true);
+    }, ESPERA_DO_PAINEL_MS);
+    return () => clearTimeout(espera);
   }, []);
 
   // Cards e campo livre navegam com router.push, que não tem o prefetch automático do <Link>. Sem

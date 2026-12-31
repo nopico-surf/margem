@@ -8,6 +8,9 @@
 // pacientes (fila docs/pacientes/P1-fila.md, T06). "/profissionais" (lista pública) continua medida.
 export const ROTA_SEM_MEDICAO = /^\/(plano|pagar|agendar|receber|admin|profissional)(\/|$)/;
 
+// Telas sem gravação da tela: as sem medição, o Fôlego e a galeria de componentes.
+export const ROTA_SEM_GRAVACAO = /^\/(plano|pagar|agendar|receber|admin|profissional|familia|ui)(\/|$)/;
+
 // Telas do Prumo que mostram as respostas ou o contato da pessoa (nome, e-mail e WhatsApp em /prumo/entrar): sem o GTM (e o Clarity e o pixel que vêm por ele).
 // A de cuidados entra porque mostra só as substâncias marcadas, o que já diz o que a pessoa respondeu.
 // O Mixpanel continua, só com os eventos "prumo_", que não levam resposta (lib/mixpanel.ts), e com o
