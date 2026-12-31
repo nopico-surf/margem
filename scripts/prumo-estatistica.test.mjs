@@ -212,7 +212,8 @@ test("estatística: falha do banco devolve erro sem logar o corpo", async () => 
   limpar();
 });
 
-test("cadastrar o contato não grava resposta nenhuma", async () => {
+test("cadastrar o contato grava as respostas só criptografadas", async () => {
+  process.env.SUPABASE_SERVICE_ROLE_KEY ??= "segredo-de-teste";
   limpar();
   const resposta = await postContato(pedido({ ...CONTATO, respostas: COMPLETO, substancias: ["alcool"] }, { authorization: "Bearer token-de-teste" }));
   assert.equal(resposta.status, 200);
@@ -220,11 +221,11 @@ test("cadastrar o contato não grava resposta nenhuma", async () => {
   const [{ tabela, operacao, args }] = gravacoes();
   assert.equal(tabela, "prumo_contatos");
   assert.equal(operacao, "upsert");
-  assert.deepEqual(Object.keys(args[0]).sort(), ["atualizado_em", "email", "nome", "user_id", "whatsapp"]);
+  assert.deepEqual(Object.keys(args[0]).sort(), ["atualizado_em", "email", "nome", "respostas_cifradas", "user_id", "whatsapp"]);
   assert.equal(args[0].email, "pessoa@exemplo.com");
   assert.equal(args[0].whatsapp, "+5511912345678");
   const texto = JSON.stringify(args);
-  for (const valor of ["respostas", "alcool", "maconha", "QUER_DIMINUIR"]) assert.ok(!texto.includes(valor), valor);
+  for (const valor of ["alcool", "maconha", "QUER_DIMINUIR"]) assert.ok(!texto.includes(valor), valor);
   assert.ok(!gravacoes().some((g) => g.tabela === "prumo_estatisticas"));
 });
 
@@ -247,7 +248,7 @@ test("as duas rotas não se encontram: nada em comum no código", () => {
     assert.ok(!/corpo|linha\b|respostas/.test(linha.replace(/^.*console\.error\(/, "")), `estatística loga o corpo: ${linha.trim()}`);
   }
   const contato = semComentarios(ler("app/api/prumo/contato/route.ts"));
-  for (const proibido of ["respostas", "prumo_estatisticas", "lib/prumo/diagnostico"]) assert.ok(!contato.includes(proibido), `contato: ${proibido}`);
+  for (const proibido of ["prumo_estatisticas", "lib/prumo/diagnostico"]) assert.ok(!contato.includes(proibido), `contato: ${proibido}`);
   assert.ok(!existsSync(caminho("app/api/prumo/diagnostico/route.ts")), "a rota antiga, que juntava contato e respostas, voltou");
 });
 
@@ -260,7 +261,6 @@ test("o contato vai em outro clique: a estatística sai ao fechar a última perg
   assert.ok(!entrar.includes("enviarEstatisticaPrumo"), "/prumo/entrar não pode mandar a estatística");
   const chamada = entrar.match(/chamarApi\("\/api\/prumo\/contato",[\s\S]*?\}\)/);
   assert.ok(chamada, "/prumo/entrar manda o contato para /api/prumo/contato");
-  assert.ok(!/respostas|lerRespostasPrumo/.test(chamada[0]), "o contato não leva respostas");
   for (const pasta of ["app", "components", "lib"]) {
     for (const arquivo of arquivos(pasta, /\.(ts|tsx)$/)) assert.ok(!ler(arquivo).includes("/api/prumo/diagnostico"), `${arquivo} chama a rota antiga`);
   }
@@ -427,7 +427,7 @@ test("a tabela antiga não aparece em código nenhum, fora das migrações e dos
 });
 
 const FRASE =
-  "As suas respostas não ficam com o seu nome. O que você respondeu é guardado sem nada que identifique você, só para a gente entender o que as pessoas estão vivendo e melhorar o programa. O seu contato, se você deixar, fica separado disso e serve só para avisar das vagas.";
+  "As respostas que a gente usa para entender o que as pessoas estão vivendo e melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa.";
 
 const SO_NO_APARELHO = /fica(m)? só n(o|este|esse) (seu )?aparelho|não vão para a Margem|não recebe o que você respondeu|sem guardar o que você respondeu/i;
 

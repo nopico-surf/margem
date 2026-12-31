@@ -21,9 +21,9 @@ import {
 } from "@/lib/prumo/config";
 import { TEXTOS_AVISOS_PRUMO, TEXTOS_CONFIG_PRUMO } from "@/lib/prumo/configuracoes";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
-import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado, type Respostas } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
-import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { lerRespostasPrumo, salvarRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Primeira entrada no programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03): aparece para quem tem acesso e
@@ -102,7 +102,16 @@ export function ComecarPrumo() {
     if (!liberado) return;
     setSalvando(true);
     setErro(false);
-    const respostas = lerRespostasPrumo();
+    let respostas = lerRespostasPrumo();
+    // Diagnóstico feito em outro aparelho ou navegador: vem a cópia guardada com o contato.
+    if (!diagnosticoAbreResultado(respostas)) {
+      const copia = await chamarApi("/api/prumo/respostas");
+      const lida = copia?.ok ? ((await copia.json().catch(() => null)) as { respostas?: Respostas | null } | null) : null;
+      if (lida?.respostas) {
+        respostas = lida.respostas;
+        salvarRespostasPrumo(respostas);
+      }
+    }
     const comDiagnostico = diagnosticoAbreResultado(respostas);
     const resposta = await chamarApi("/api/prumo/perfil", {
       method: "POST",

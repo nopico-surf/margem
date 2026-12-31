@@ -313,7 +313,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
         resposta:
-          "As suas respostas não ficam com o seu nome: o que você respondeu é guardado sem nada que identifique você. O seu contato fica separado disso e serve só para avisar das vagas. No programa, o acesso é por login, e você pode apagar tudo o que guardar lá quando quiser.",
+          "As respostas que a gente usa para melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa. O seu contato serve só para avisar das vagas do Prumo. No programa, o acesso é por login, e você pode apagar tudo o que guardar lá quando quiser.",
       },
       {
         pergunta: "Se eu contar que uso, alguém vai ser avisado?",
@@ -453,7 +453,7 @@ export function LpPrumo() {
         <BlocoComImagem variante="bloco" imagem={IMAGENS_PRUMO.privacidade}>
           <CardHeader
             title="Sua privacidade"
-            description="Ninguém precisa saber que você está aqui. As respostas do diagnóstico não ficam com o seu nome, e você pode apagar as deste aparelho quando quiser."
+            description="Ninguém precisa saber que você está aqui. Suas respostas são guardadas com criptografia, e as deste aparelho você pode apagar quando quiser."
           />
         </BlocoComImagem>
         {ctaDoBloco}

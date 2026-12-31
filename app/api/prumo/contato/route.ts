@@ -2,11 +2,14 @@ import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor"
 import { emailValido } from "@/lib/familia/dados";
 import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { avisarLead, lerAnuncio } from "@/lib/prumo/meta-eventos";
+import { respostasDoAparelho } from "@/lib/prumo/perfil";
+import { cifrar } from "@/lib/prumo/respostas-cifradas";
 import { after } from "next/server";
 
 // Contato de quem fez o diagnóstico do Prumo, para avisar das vagas (tabela prumo_contatos, migração 0073;
-// fila docs/prumo/P1b-fila.md, T01). Nome, e-mail e WhatsApp, nenhuma resposta do diagnóstico: as respostas
-// vão em outro clique e por outra rota, sem sessão (/api/prumo/estatistica). Mesmo caminho do Fôlego: a sessão
+// fila docs/prumo/P1b-fila.md, T01). Nome, e-mail e WhatsApp. As respostas do diagnóstico só entram criptografadas,
+// para a pessoa não responder de novo em outro aparelho (31/12/2026). A estatística continua em outra rota, sem
+// sessão (/api/prumo/estatistica). Mesmo caminho do Fôlego: a sessão
 // vem do Supabase Auth (conta anônima ou Google/Facebook) e o servidor grava com a service role. Uma linha por
 // conta: mandar de novo atualiza.
 export async function POST(request: Request) {
@@ -14,7 +17,7 @@ export async function POST(request: Request) {
   if (!sessao) return naoAutorizado();
   const { user, supabase } = sessao;
 
-  const corpo = (await request.json().catch(() => null)) as { nome?: unknown; email?: unknown; whatsapp?: unknown; origem?: unknown; meta?: unknown } | null;
+  const corpo = (await request.json().catch(() => null)) as { nome?: unknown; email?: unknown; whatsapp?: unknown; origem?: unknown; meta?: unknown; respostas?: unknown } | null;
   const nome = typeof corpo?.nome === "string" ? corpo.nome.trim().replace(/\s+/g, " ").slice(0, 100) : "";
   const email = emailValido(corpo?.email) ? corpo.email.trim().toLowerCase() : null;
   const whatsapp = normalizarWhatsapp(corpo?.whatsapp);
@@ -25,10 +28,13 @@ export async function POST(request: Request) {
 
   // A origem do anúncio só entra quando existe, para um reenvio sem ela não apagar a primeira.
   const anuncio = lerAnuncio(corpo, request.headers.get("user-agent"));
+  // Diagnóstico incompleto não vira cópia, e um reenvio sem respostas não apaga a anterior.
+  const respostas = respostasDoAparelho(corpo?.respostas);
+  const cifradas = respostas ? cifrar(respostas) : null;
   const { error } = await supabase
     .from("prumo_contatos")
     .upsert(
-      { user_id: user.id, nome, email, whatsapp, atualizado_em: new Date().toISOString(), ...(anuncio.origem ? { origem: anuncio.origem } : {}) },
+      { user_id: user.id, nome, email, whatsapp, atualizado_em: new Date().toISOString(), ...(anuncio.origem ? { origem: anuncio.origem } : {}), ...(cifradas ? { respostas_cifradas: cifradas } : {}) },
       { onConflict: "user_id" },
     );
   if (error) {

@@ -60,6 +60,14 @@ export async function GET(request: Request) {
   );
 }
 
+// Com as respostas já no perfil, a cópia criptografada que veio do contato não serve mais.
+async function apagarCopia(supabase: NonNullable<Awaited<ReturnType<typeof usuarioDaRequisicao>>>["supabase"], user: User) {
+  const email = user.email?.trim().toLowerCase();
+  if (!email || !user.email_confirmed_at) return;
+  const { error } = await supabase.from("prumo_contatos").update({ respostas_cifradas: null }).eq("email", email);
+  if (error) console.error("[prumo] apagar cópia das respostas falhou:", error.message);
+}
+
 export async function POST(request: Request) {
   const sessao = await usuarioDaRequisicao(request);
   if (!sessao) return naoAutorizado();
@@ -102,6 +110,7 @@ export async function POST(request: Request) {
         console.error("[prumo] gravar respostas falhou:", error.message);
         return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
       }
+      await apagarCopia(supabase, user);
     }
     return Response.json({ ok: true });
   }
@@ -145,6 +154,7 @@ export async function POST(request: Request) {
     console.error("[prumo] criar perfil falhou:", error.message);
     return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
   }
+  if (respostas) await apagarCopia(supabase, user);
   return Response.json({ ok: true });
 }
 

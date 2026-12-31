@@ -20,8 +20,8 @@ import { dadosDoAnuncio } from "@/lib/origem-anuncio";
 // Contato de quem fez o diagnóstico do Prumo, no mesmo jeito da tela do Fôlego (/familia/entrar), mas com o
 // formulário em cima e o login com Google ou Facebook embaixo, só pra preencher mais rápido. Sem aceite. Os
 // textos marcados como rascunho são do Fôlego adaptados à ordem nova [PENDÊNCIA DO FUNDADOR: confirmar].
-// Daqui vai só o contato (/api/prumo/contato). As respostas não vão junto: a estatística já saiu, sem nada da
-// pessoa, quando o diagnóstico fechou (fila P1b, T01).
+// Daqui vai o contato (/api/prumo/contato), com as respostas, que o servidor guarda criptografadas para a pessoa
+// não responder de novo em outro aparelho. A estatística já saiu, sem nada dela, quando o diagnóstico fechou.
 const TITULO = "Seu resultado está pronto";
 const DESCRICAO = "Preencha nome, e-mail e WhatsApp para ver.";
 const BOTAO = "Ver meu resultado";
@@ -89,7 +89,7 @@ export function EntrarPrumo() {
     const resposta = sessao
       ? await chamarApi("/api/prumo/contato", {
           method: "POST",
-          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, ...dadosDoAnuncio() }),
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, respostas: lerRespostasPrumo(), ...dadosDoAnuncio() }),
         })
       : null;
     if (!resposta?.ok) {
@@ -99,7 +99,7 @@ export function EntrarPrumo() {
     }
     guardarContatoPrumo({ nome: nome.trim(), email: email.trim() });
     trackPrumo("prumo_contato_enviado");
-    // As respostas continuam no aparelho: o resultado é montado a partir delas.
+    // O resultado continua sendo montado com as respostas do aparelho.
     router.replace("/prumo/resultado");
   }
 
