@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
@@ -36,8 +36,6 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
           guardarVolta(window.location.pathname);
           router.replace("/prumo/conta");
         };
-        const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-        if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
         const resposta = await chamarApi("/api/prumo/programa/painel");
         if (!ativo) return;
         if (!resposta || resposta.status === 401) return paraOLogin();

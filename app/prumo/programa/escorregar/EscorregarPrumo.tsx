@@ -112,12 +112,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         ?.auth.getSession()
         .catch(() => null)) ?? { data: { session: null } };
       if (!ativo) return;
-      if (!data.session || data.session.user.is_anonymous === true) {
-        if (!local.temPlano) return sair("/prumo/conta", voltaDaqui);
+      if ((!data.session || data.session.user.is_anonymous === true) && local.temPlano) {
         setDados(local.dados);
         return;
       }
-      // Logado: o passo 1 abre já, com o que o aparelho sabe, e o servidor completa.
+      // O passo 1 abre já, com o que o aparelho sabe, e o servidor completa.
       setDados(local.dados);
       const resposta = await chamarApi(ROTA).catch(() => null);
       if (!ativo || !resposta) return;

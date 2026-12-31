@@ -6,7 +6,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { PainelInferior } from "@/components/ui/PainelInferior";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
@@ -128,8 +128,6 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
         guardarVolta("/prumo/programa/diario");
         router.replace("/prumo/conta");
       };
-      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-      if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
       const daSemana = semanaDaUrl();
       const resposta = await chamarApi(`/api/prumo/programa/diario${daSemana ? `?semana=${daSemana}` : ""}`);
       if (!ativo) return;

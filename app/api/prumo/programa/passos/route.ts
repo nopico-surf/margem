@@ -1,4 +1,5 @@
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { conferirSemanaDoPasso, situacaoDasSemanas } from "@/lib/prumo/ferramentas-servidor";
 import { PASSOS_DA_SEMANA, passosFeitosDaSemana, semanaCompleta, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "corpo_invalido" }, { status: 400, ...semCache });
   }
 
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return naoAutorizado();
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

@@ -1,4 +1,5 @@
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { checkinPendente } from "@/lib/familia/checkin";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sessaoPendenteDoPrumo } from "@/lib/prumo/compra-servidor";
@@ -20,7 +21,7 @@ function lista(valor: unknown, valida: (item: unknown) => boolean) {
 }
 
 export async function GET(request: Request) {
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return naoAutorizado();
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

@@ -1,4 +1,5 @@
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "./acesso";
 import { lerModulo } from "./conteudo";
@@ -6,12 +7,12 @@ import { liberacaoDaSemana, passoLiberado, passosFeitosDaSemana, TOTAL_MODULOS_P
 
 // Só servidor. O que as rotas das ferramentas do programa têm em comum (app/api/prumo/programa/*).
 
-type Supabase = NonNullable<Awaited<ReturnType<typeof usuarioDaRequisicao>>>["supabase"];
+type Supabase = NonNullable<Awaited<ReturnType<typeof usuarioDoPrograma>>>["supabase"];
 
 // Ferramenta fora da trava semanal: confere o acesso e o aceite, nunca a semana.
 // Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil".
 export async function conferirFerramenta(request: Request) {
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);
@@ -33,7 +34,7 @@ export async function conferirFerramenta(request: Request) {
 // chegado, pela mesma regra da rota do módulo (conta de teste abre todos). Respostas como as de conferirFerramenta,
 // mais 403 "modulo_nao_chegou".
 export async function conferirFerramentaDoModulo(request: Request, numero: number) {
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

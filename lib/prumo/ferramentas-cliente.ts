@@ -1,13 +1,13 @@
 "use client";
 
-import { chamarApi, clienteAuth } from "./auth-cliente";
+import { chamarApi } from "./auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "./config";
 import { guardarVolta } from "./conta-cliente";
 import { diagnosticoAbreResultado } from "./diagnostico";
 import { HREFS_PAINEL_PRUMO } from "./painel";
 import { lerRespostasPrumo } from "./respostas-cliente";
 
-// Primeira leitura de uma ferramenta do programa: sem login vai para a conta (e volta para `volta`), sem aceite
+// Primeira leitura de uma ferramenta do programa: sessão vencida vai para a conta (e volta para `volta`), sem aceite
 // para a primeira entrada, sem acesso para o resultado ou a LP. Devolve a resposta só quando ela vale.
 export async function abrirFerramenta(router: { replace: (href: string) => void }, volta: string, rota: string) {
   const paraOLogin = () => {
@@ -15,8 +15,6 @@ export async function abrirFerramenta(router: { replace: (href: string) => void 
     router.replace("/prumo/conta");
     return null;
   };
-  const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-  if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
   const resposta = await chamarApi(rota);
   if (!resposta || resposta.status === 401) return paraOLogin();
   if (resposta.status === 403) {

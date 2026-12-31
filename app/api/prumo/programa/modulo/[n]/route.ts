@@ -1,4 +1,5 @@
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { lerModulo } from "@/lib/prumo/conteudo";
@@ -25,7 +26,7 @@ async function conferir(request: Request, { params }: Contexto) {
   const modulo = await lerModulo(Number(n));
   if (!modulo) return { erro: Response.json({ error: "modulo_invalido" }, { status: 404 }) };
 
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

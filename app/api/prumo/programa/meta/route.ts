@@ -1,4 +1,5 @@
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return naoAutorizado();
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

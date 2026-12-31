@@ -1,8 +1,7 @@
 "use client";
 
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
-import { PreviaPrumo } from "@/components/prumo/PreviaPrumo";
-import { HREF_CADASTRO_PRUMO } from "@/lib/prumo/entrada";
+import { guardarEntradaPrumo, HREF_CADASTRO_PRUMO } from "@/lib/prumo/entrada";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -16,7 +15,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { ProgressoPasso } from "@/components/ui/ProgressoPasso";
 import { dataLocal, nomeDaArea, segundaDaSemana, TEXTOS_META, type Dia, type Meta } from "@/lib/familia/escala";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
@@ -114,10 +113,11 @@ export function PainelPrumo({
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
-  const [previa, setPrevia] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
+    // De qual botão a pessoa veio (?de=), para o cadastro.
+    guardarEntradaPrumo(new URLSearchParams(window.location.search).get("de"));
     let ativo = true;
     const prazo = setTimeout(() => {
       if (ativo) setFalhou(true);
@@ -128,9 +128,6 @@ export function PainelPrumo({
           guardarVolta(HREF_PAINEL_PRUMO);
           router.replace("/prumo/conta");
         };
-        const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-        // Sem conta: a prévia, com tudo bloqueado.
-        if (!data.session || data.session.user.is_anonymous === true) return ativo ? setPrevia(true) : undefined;
         const resposta = await chamarApi("/api/prumo/programa/painel");
         if (!ativo) return;
         if (!resposta || resposta.status === 401) return paraOLogin();
@@ -171,7 +168,6 @@ export function PainelPrumo({
     rolarAoCarrossel(idProfissionaisPrumo(pedido));
   }, [dados]);
 
-  if (previa) return <PreviaPrumo modulos={modulos} />;
   if (!dados && falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>

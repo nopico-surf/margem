@@ -3,7 +3,8 @@ import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
+import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { lerBlocos } from "@/lib/familia/resultado";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
@@ -31,7 +32,7 @@ async function blocosDoResultado() {
 }
 
 async function conferir(request: Request) {
-  const sessao = await usuarioDaRequisicao(request);
+  const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
   const acesso = await acessoAoPrograma(supabase, user);

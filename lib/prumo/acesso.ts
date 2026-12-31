@@ -1,3 +1,4 @@
+import { ID_VISITANTE } from "./entrada";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { PRUMO_GRATUITO } from "./config";
 import { ehTestador } from "./testadores";
@@ -37,6 +38,8 @@ async function temContato(supabase: SupabaseClient, user: User) {
 }
 
 export async function acessoAoPrograma(supabase: SupabaseClient, user: User): Promise<AcessoAoPrograma> {
+  // Sem conta, só nas leituras: vê tudo aberto, sem dado nenhum.
+  if (user.id === ID_VISITANTE) return { ok: true, testador: true };
   // Conta sem login nunca entra no programa nem é testadora: o e-mail dela foi só digitado.
   if (user.is_anonymous) return { ok: false, erro: "sem_login" };
   if (ehTestador(user.email)) return { ok: true, testador: true };

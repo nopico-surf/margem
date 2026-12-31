@@ -1479,8 +1479,3 @@ button.prumo-item:focus-visible {
     padding-top: var(--spacing-8);
   }
 }
-
-/* Na prévia sem conta não há abas: não há programa aberto para navegar. */
-.prumo:has(.prumo-previa) .prumo-abas {
-  display: none;
-}

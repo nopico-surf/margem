@@ -1,5 +1,6 @@
 "use client";
 
+import { HREF_CADASTRO_PRUMO } from "./entrada";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Provedor } from "@/lib/familia/config";
 import { conferirDonoDoAparelho } from "./aparelho";
@@ -102,10 +103,28 @@ export async function temSessaoPrumo() {
   return Boolean(data.session);
 }
 
+// Gravações que a tela faz sozinha, e as das ferramentas de crise: sem conta, não gravam e não tiram a pessoa dali.
+function ficaNaTela(caminho: string, corpo: unknown) {
+  return /\/(rascunho|vontade|escorregar)(\?|$)/.test(caminho) || String(corpo ?? "").includes('"acao":"iniciar"');
+}
+
+// Sem conta a pessoa vê o programa como ele é. Quando tenta usar (gravar), vai para o cadastro.
+function semConta(caminho: string, init?: RequestInit) {
+  if (!init?.method || init.method === "GET") return fetch(caminho, init);
+  if (ficaNaTela(caminho, init.body)) return Promise.resolve(null);
+  window.location.assign(HREF_CADASTRO_PRUMO);
+  // A tela espera enquanto o navegador troca de página, sem mostrar "não salvou".
+  return new Promise<Response | null>(() => {});
+}
+
 // fetch com o token da pessoa. Sem sessão devolve null, e a tela manda pro login.
 // O modo sem login do Fôlego (lib/familia/dev.ts) não vale aqui: o Prumo não tem rotas simuladas, e com o modo
 // ligado no navegador as telas ficavam no esqueleto para sempre.
 export async function chamarApi(caminho: string, init?: RequestInit) {
+  if (caminho.startsWith("/api/prumo/programa/")) {
+    const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+    if (!data.session || data.session.user.is_anonymous === true) return semConta(caminho, init);
+  }
   const token = await tokenAtual();
   if (!token) return null;
   return fetch(caminho, {

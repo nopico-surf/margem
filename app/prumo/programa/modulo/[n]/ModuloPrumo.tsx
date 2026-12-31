@@ -18,7 +18,7 @@ import { dataLocal, diaMes, segundaDaSemana, type Dia } from "@/lib/familia/esca
 import { itensDoExercicio, type EstadoExercicio } from "@/lib/familia/exercicio-cliente";
 import { condicoesBatem, opcoesDaEscolha, type BlocoMarkdown, type Contexto, type Trecho } from "@/lib/familia/markdown";
 import { dataDoModulo } from "@/lib/familia/oferta";
-import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
+import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import type { ModuloPrumoDados } from "@/lib/prumo/conteudo";
@@ -266,8 +266,6 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         guardarVolta(`${HREF_PAINEL_PRUMO}/modulo/${numero}`);
         router.replace("/prumo/conta");
       };
-      const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-      if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
       const resposta = await chamarApi(rota);
       if (!ativo) return;
       if (!resposta || resposta.status === 401) return paraOLogin();

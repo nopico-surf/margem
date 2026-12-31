@@ -87,10 +87,6 @@ export function VontadePrumo() {
         if (volta) guardarVolta(volta);
         router.replace(destino);
       };
-      const { data } = (await clienteAuth()
-        ?.auth.getSession()
-        .catch(() => null)) ?? { data: { session: null } };
-      if (!data.session || data.session.user.is_anonymous === true) return sair("/prumo/conta", "/prumo/programa/vontade");
       const resposta = await chamar(ROTA);
       if (!ativo || resposta === "sem_rede") return;
       if (!resposta || resposta.status === 401) return sair("/prumo/conta", "/prumo/programa/vontade");
