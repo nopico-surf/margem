@@ -4,8 +4,8 @@ import type { ComponentType } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { ContatoLink } from "@/components/ui/ContatoLink";
-import { IconeWhatsappRodape, IconeInstagramRodape, IconeEmailRodape, IconeInstagramBotao, IconeFacebookBotao, LogoMargem } from "@/components/icons";
-import { CONTATOS, LINK_GRUPO_FACEBOOK, type TipoContato } from "@/lib/contatos";
+import { IconeWhatsappRodape, IconeInstagramRodape, IconeEmailRodape, IconeInstagramBotao, IconeWhatsappBotao, LogoMargem } from "@/components/icons";
+import { CONTATOS, LINK_GRUPO_WHATSAPP, type TipoContato } from "@/lib/contatos";
 import { track } from "@/lib/mixpanel";
 import { HREF_LP_PRUMO, PRUMO_NO_AR } from "@/lib/prumo/config";
 
@@ -21,17 +21,17 @@ const LINK_INSTAGRAM = CONTATOS.find((contato) => contato.tipo === "instagram")!
 const SIZES_FOTO = "(min-width: 86rem) 25vw, (min-width: 48em) 50vw, 100vw";
 
 // Figma: componente `rodape` (Margem System, 670:1425: mobile, desk1 e desk 2). Contatos e redes,
-// card do Instagram e card do grupo do Facebook. O título do Instagram troca no corte do desk 2
+// card do Instagram e card do grupo do WhatsApp. O título do Instagram troca no corte do desk 2
 // (86rem), como no Figma. Decidido com o usuário: o Instagram não aparece na lista de contatos e o
-// card do Facebook usa o texto novo em todas as larguras.
+// card do grupo usa o texto novo em todas as larguras.
 //
 // `compacto`: só logo e contatos, sem os dois cards (Figma: rodapé das telas de pagamento do
 // profissional, 1534:28280, onde os cards estão escondidos).
 export function Footer({ compacto = false }: { compacto?: boolean }) {
   function aoClicarNoGrupo() {
-    track("grupo_facebook_clicado", { origem: "rodape" });
+    track("grupo_whatsapp_clicado", { origem: "rodape" });
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "grupo_facebook_clicado", origem: "rodape" });
+    window.dataLayer.push({ event: "grupo_whatsapp_clicado", origem: "rodape" });
   }
 
   function aoClicarNoInstagram() {
@@ -140,9 +140,9 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
                 <h2 id="app-footer-card-titulo">Um espaço pra bater papo</h2>
                 <p>No grupo, a gente conversa, tira dúvidas e troca experiências</p>
               </div>
-              <Button tamanho="small" href={LINK_GRUPO_FACEBOOK} alvoExterno onClick={aoClicarNoGrupo}>
-                <IconeFacebookBotao />
-                Participar no Facebook
+              <Button tamanho="small" href={LINK_GRUPO_WHATSAPP} alvoExterno onClick={aoClicarNoGrupo}>
+                <IconeWhatsappBotao />
+                Participar no WhatsApp
               </Button>
             </div>
             <div className="app-footer-card-foto">

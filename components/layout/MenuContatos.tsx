@@ -1,9 +1,10 @@
 "use client";
 
 import type { ComponentType } from "react";
+import { usePathname } from "next/navigation";
 import { ContatoLink } from "@/components/ui/ContatoLink";
 import { IconeWhatsappMenu, IconeInstagramMenu, IconeEmailMenu, IconeFacebookMenu } from "@/components/icons";
-import { CONTATOS, LINK_GRUPO_FACEBOOK, type TipoContato } from "@/lib/contatos";
+import { CONTATOS, LINK_GRUPO_FACEBOOK, LINK_GRUPO_WHATSAPP, type TipoContato } from "@/lib/contatos";
 import { track } from "@/lib/mixpanel";
 
 const ICONES: Record<TipoContato, ComponentType<{ className?: string }>> = {
@@ -12,12 +13,15 @@ const ICONES: Record<TipoContato, ComponentType<{ className?: string }>> = {
   email: IconeEmailMenu,
 };
 
-// Figma: menu, "Contatos e redes". O grupo do Facebook fica entre o Instagram e o e-mail.
+// Figma: menu, "Contatos e redes". O grupo fica entre o Instagram e o e-mail.
 export function MenuContatos({ comGrupo = false }: { comGrupo?: boolean }) {
+  const noFolego = usePathname()?.startsWith("/familia") ?? false;
+  const evento = noFolego ? "grupo_facebook_clicado" : "grupo_whatsapp_clicado";
+
   function aoClicarNoGrupo() {
-    track("grupo_facebook_clicado", { origem: "menu" });
+    track(evento, { origem: "menu" });
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "grupo_facebook_clicado", origem: "menu" });
+    window.dataLayer.push({ event: evento, origem: "menu" });
   }
 
   const itens = CONTATOS.map((contato) => {
@@ -40,10 +44,10 @@ export function MenuContatos({ comGrupo = false }: { comGrupo?: boolean }) {
       0,
       <ContatoLink
         key="grupo"
-        href={LINK_GRUPO_FACEBOOK}
+        href={noFolego ? LINK_GRUPO_FACEBOOK : LINK_GRUPO_WHATSAPP}
         texto="Grupo para bater papo"
         externo
-        icone={<IconeFacebookMenu />}
+        icone={noFolego ? <IconeFacebookMenu /> : <IconeWhatsappMenu />}
         onClick={aoClicarNoGrupo}
       />,
     );

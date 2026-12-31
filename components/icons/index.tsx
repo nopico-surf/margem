@@ -122,8 +122,8 @@ export const IconeFacebookMenu = (p: IconProps) => <GlifoFacebook {...p} {...CON
 
 // Ícone do botão do card do rodapé: segue a cor do botão (Figma: 12px, antes do texto).
 export const IconeInstagramBotao = (p: IconProps) => <GlifoInstagram {...p} />;
-// O `.btn svg` fixa 16 nos botões menores, e o padrão do Facebook é 20.
-export const IconeFacebookBotao = (p: IconProps) => <GlifoFacebook size={16} {...p} />;
+// O `.btn svg` fixa 16 nos botões menores, e o padrão do glifo é 20.
+export const IconeWhatsappBotao = (p: IconProps) => <GlifoWhatsapp size={16} {...p} />;
 
 export const IconeWhatsappRodape = (p: IconProps) => <GlifoWhatsapp {...p} {...CONTATO} size={16} />;
 export const IconeInstagramRodape = (p: IconProps) => <GlifoInstagram {...p} {...CONTATO} size={16} />;

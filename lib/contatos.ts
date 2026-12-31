@@ -1,3 +1,5 @@
+import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
+
 export type TipoContato = "whatsapp" | "instagram" | "email";
 
 // Os mesmos três contatos aparecem no menu lateral e no rodapé. O que muda entre os dois é só
@@ -8,8 +10,10 @@ export const CONTATOS: Array<{ tipo: TipoContato; href: string; texto: string; e
   { tipo: "email", href: "mailto:vitor@somosmargem.com.br", texto: "vitor@somosmargem.com.br", externo: false },
 ];
 
-// Botão "Fazer parte" do rodapé. Os parâmetros utm_ identificam a origem do clique nos relatórios
-// do GA; o evento `grupo_facebook_clicado` no dataLayer (Footer.tsx) é o que o GTM registra.
+// Grupo do rodapé e do menu lateral: o mesmo grupo do WhatsApp do Prumo.
+export const LINK_GRUPO_WHATSAPP = URL_CANAL_WHATSAPP_PRUMO;
+
+// Só o menu do Fôlego (/familia) ainda leva ao Facebook: nada muda lá por enquanto (29/12/2026).
 export const LINK_GRUPO_FACEBOOK =
   "https://www.facebook.com/share/g/1C6RLXy11o/?utm_source=margem&utm_medium=rodape&utm_campaign=grupo_facebook";
 
