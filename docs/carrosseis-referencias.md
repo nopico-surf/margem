@@ -1,6 +1,6 @@
 # Carrosséis da Margem: base de referências
 
-Levantamento feito em 24/12/2026 no Instagram @somos_margem_, dos 14 carrosséis mais recentes até o do GTA 6 (20/11/2026). Serve de base para os próximos: copiar o template quando ele já resolve, criar a partir dele quando o tema pedir. Onde esta base contradiz a skill `carrossel-margem`, vale o que o perfil faz (decisão de 24/12/2026), e a divergência está listada no fim.
+Levantamento feito em 24/12/2026 no Instagram @somos_margem_, dos 14 carrosséis mais recentes até o do GTA 6 (20/11/2026). Serve de base para os próximos: copiar o template quando ele já resolve, criar a partir dele quando o tema pedir. Este documento é só o levantamento dos templates. As regras valem as da skill `carrossel-margem` (31/12/2026).
 
 Formato: 1080 x 1350, 10 a 11 slides, o último é sempre o slide fixo da Margem.
 
@@ -72,48 +72,3 @@ Usar o template A (drogas e cultura) e o roteiro do Sabotage como esqueleto.
 - **Dado:** um dado brasileiro recente, com fonte e ano. Ainda a buscar.
 - **Fim:** reflexão ("de quem cresceu ouvindo Rita Lee"), comentário do próximo da série, fixo.
 - **Pendências:** ângulo (a prisão de 1976, o cuidado com a saúde, a honestidade ao falar de si), foto e licença da imagem, fatos da vida dela conferidos.
-
-## 7. Onde o perfil diverge da skill `carrossel-margem`
-
-| Regra da skill | O que o perfil faz |
-| --- | --- |
-| Sem foto de pessoa real | Capa e miolo usam foto com rosto (Sabotage, Neguinho do Morro, Consciência Negra) |
-| Selo de envio e de salvar espalhados no meio | Selo fica no slide de reflexão (penúltimo ou antepenúltimo); selo de envio no meio só em alguns (Balão, Você não bebe mais?) |
-| Slide fixo: balão pede o envio | O balão continua "Segue a Margem por aqui"; o pedido de envio fica no slide de reflexão |
-| Legenda sem CTA de comentar, salvar, mandar ou seguir (`legenda-margem`) | Todas as legendas da série têm os quatro pedidos |
-| Sem imagem de substância | Há exceções (copo de cerveja na capa de Cerveja no almoço, flor de cannabis no mesmo post, copo em Você não bebe mais?, cachimbos no meme). Não replicar |
-
-## 8. Checklist de arte antes de entregar (25/12/2026)
-
-Nasceu do feedback da Rita Lee. Passar em todo slide:
-1. Nenhuma palavra órfã na última linha de um texto (mínimo 2 palavras).
-2. Selo redondo com folga entre texto e borda e contraste forte com o fundo.
-3. Ícone de cartão (salvar, enviar) no topo do cartão, ao lado do título.
-4. Apagar formas, estrelas e imagens que sobraram atrás ou soltas ao reaproveitar um slide.
-5. Tudo centralizado, espaço igual entre blocos, mesmo alinhamento dentro do slide.
-6. Capa com título e caixas pretas fechados, para trocar só a imagem.
-7. Conferir cada slide renderizado em tamanho grande no Mola, nunca só pelo JSON.
-
-## 8. Fluxo de um carrossel novo (decidido em 29/12/2026, sem precisar pedir)
-
-1. Conferir as fontes abrindo cada uma, e corrigir o texto que não bater.
-2. Polir o texto no Gemini (notebook "Margem", Neon Alto), em duas metades e com pedido curto. Passar no `leitor-sem-contexto`.
-3. Montar por script: copiar as camadas de slides aprovados (`Mola Studio/arquivos`), mover o x, trocar o texto, copiar os grupos com os grupos pais (`parent`), apagar `runs`, `fsz` e `_bounds`.
-4. Pôr em alguns slides um elemento do tema (ex.: relógio 00:18, receita azul), nunca a substância. Foto pode ser qualquer uma: o Vitor gera a final.
-5. Conferir no Mola do navegador do app: enviar o .json (com as fotos embutidas) no campo de importar e chamar `renderStills` para ver todos os slides numa grade. Corrigir viúva, sobreposição e centralização, e olhar de novo.
-6. Importar: gravar `arquivos/<id>.json` e acrescentar a entrada em `indice.json` (projeto margem), sem pedir para o Vitor fazer nada.
-
-## 9. Espaçamento e tamanho (pedido do Vitor em 29/12/2026, vale para todo carrossel)
-
-- Os textos de cada slide ficam num **frame com layout automático** (`group.flow`, `pin: center`), com espaço fixo entre eles. Nunca posicionar texto a texto na mão. Capa: título, caixa e apoio no mesmo frame, 32px. Miolo: 40 a 56px.
-- Caixa, cartão e círculo são o próprio frame (preenchimento, padding, raio), não uma forma solta atrás do texto.
-- O frame é centralizado entre o selo de cima e o rodapé. **Medir** no render (pelos `_bounds`) o espaço de cima e o de baixo de cada slide: têm que ser iguais (capa e contracapa seguem a foto).
-- Ordem dos itens no frame: vem da posição `y` de partida, então dar `y` crescente.
-- **Nenhum texto de conteúdo menor que 52px.** Se não couber, dividir o slide em dois; não diminuir a letra nem cortar texto.
-- Exceção: a linha da fonte do dado pode ir até 35px.
-- Selo de cima (40px) e rodapé (37px) são as peças fixas do padrão.
-- Nos cartões de salvar e enviar, o texto de baixo fica **sempre em uma linha só** (ex.: "Para quem renova sem perguntar").
-- **O último slide é sempre o slide final da Margem** ("Nenhum caminho precisa ser percorrido sem apoio"), copiado do carrossel anterior, mesmo quando a pauta diz que não precisa fazer.
-
-**Aba do Mola aberta salva por cima do disco.** Antes de gravar num arquivo que o Vitor pode ter aberto, ler o que está salvo (nunca regravar a partir da versão antiga, para não apagar o que ele mexeu) e pedir para ele recarregar a página antes de tocar em qualquer coisa.
-- **Ponto final (29/12/2026):** em texto corrido, toda frase seguida de outra no mesmo bloco leva ponto; quebra de linha não separa frases. Só fica sem ponto quando há separação visual (espaço entre blocos ou mudança de fonte), inclusive no fim do bloco.
