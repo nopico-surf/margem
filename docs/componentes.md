@@ -274,6 +274,8 @@ Os glifos de `components/icons/glifos.tsx` deixaram de ser desenhos preenchidos 
 
 - Grade 24, `viewBox="0 0 24 24"`, `fill="none"` no `<svg>`, `stroke={color}`, `strokeLinecap="round"` e `strokeLinejoin="round"`.
 - Um único `<path>` por glifo. Pontos viram `<circle>` preenchidos (`fill={color}`, `stroke="none"`), com raio `traco(size) * 0.75`.
+- Exceção, o `whatsapp` (31/12/2026): em 16 px ou menos o telefone de dentro vem pintado (fill e traço de 0,8 na grade 24) e o balão continua em linha. "Preenchido" é o ícone de dentro pintado. As três versões (`traco`, `telefone`, `cheio`, prop `versao`) usam o mesmo balão e o mesmo telefone, no mesmo tamanho; a `cheio` só aparece na `/ui`.
+- `psychiatry` (psiquiatras) e `stethoscope` (profissionais da saúde) existem desde 31/12/2026, ainda sem tela. Psicólogos usam `psychology`.
 - A espessura vem de `traco(size)`, em `lib/icones-traco.ts`, pelo tamanho em px. O traço só acerta se o tamanho chegar pelo prop `size`. Quando o CSS redimensiona o svg, passar o mesmo valor em `size`.
 - O desenho não é exportado do Figma. Para trocar um desenho, substituir só o `d` do `<path>` pelo novo traço, na grade 24 e sem `fill`. Não colar o SVG inteiro.
 - Os nomes continuam sendo os do Material Symbols. Nunca inventar nome.

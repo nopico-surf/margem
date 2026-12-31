@@ -70,6 +70,7 @@
 // PARA ACRESCENTAR UM GLIFO: procurar antes no arquivo Ícones e usar o nome de lá. Nunca inventar
 // nome, e nunca nomear pelo lugar onde o ícone aparece. Regra completa em /docs/componentes.md.
 
+import { useId } from "react";
 import { traco } from "@/lib/icones-traco";
 
 type GlifoProps = { className?: string; color?: string; opacity?: number; size?: number };
@@ -82,10 +83,36 @@ export function GlifoEmail({ className, color = "currentColor", opacity = 1, siz
   );
 }
 
-export function GlifoWhatsapp({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
+// WhatsApp tem três versões com o mesmo balão e o mesmo telefone; só muda o que é pintado. Em 16 px ou
+// menos o telefone vem pintado; acima disso, só traço. A toda pintada ("cheio") só aparece na /ui.
+const BALAO_WHATSAPP = "M3 21l1.400-4.800a9 9 0 1 1 3.400 3.400z";
+const TELEFONE_WHATSAPP = "M8.800 8.500c0 3.700 3 6.700 6.700 6.700l.9-1.600l-2.300-1.1l-.9 1c-1.3-.5-2.300-1.5-2.800-2.800l1-.9l-1.100-2.300z";
+
+export type VersaoWhatsapp = "traco" | "telefone" | "cheio";
+
+export function GlifoWhatsapp({ className, color = "currentColor", opacity = 1, size = 16, versao = size <= 16 ? "telefone" : "traco" }: GlifoProps & { versao?: VersaoWhatsapp }) {
+  const mascara = useId();
+  const telefonePintado = (cor: string) => <path d={TELEFONE_WHATSAPP} fill={cor} stroke={cor} strokeWidth={0.8} />;
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 21l1.400-4.800a9 9 0 1 1 3.400 3.400zM8.800 8.500c0 3.700 3 6.700 6.700 6.700l.9-1.600l-2.300-1.1l-.9 1c-1.3-.5-2.300-1.5-2.800-2.800l1-.9l-1.100-2.300z" />
+      {versao === "traco" && <path d={BALAO_WHATSAPP + TELEFONE_WHATSAPP} />}
+      {versao === "telefone" && (
+        <>
+          <path d={BALAO_WHATSAPP} />
+          <g opacity={opacity} strokeOpacity={1}>{telefonePintado(color)}</g>
+        </>
+      )}
+      {versao === "cheio" && (
+        <>
+          <mask id={mascara} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" strokeOpacity={1}>
+            <rect width="24" height="24" fill="white" stroke="none" />
+            {telefonePintado("black")}
+          </mask>
+          <g mask={`url(#${mascara})`} opacity={opacity} strokeOpacity={1}>
+            <path d={BALAO_WHATSAPP} fill={color} />
+          </g>
+        </>
+      )}
     </svg>
   );
 }
@@ -142,7 +169,7 @@ export function GlifoCheckBox({ className, color = "currentColor", opacity = 1, 
 export function GlifoQuestionAnswer({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 6a2.500 2.500 0 0 1 2.500-2.500h8A2.500 2.500 0 0 1 16 6v4.500a2.500 2.500 0 0 1-2.500 2.500H7l-4 3.5zM19 8.500a2.500 2.500 0 0 1 2 2.500v10l-4-3.500h-6.500A2.500 2.500 0 0 1 8 16" />
+      <path d="M3 6a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 16 6v4.5a2.5 2.5 0 0 1-2.5 2.5H7.6q-.6 0-1.05.4L4.6 15.1Q3 16.5 3 14.4zM19 8.5a2.5 2.5 0 0 1 2 2.5v7.4q0 2.1-1.6.7l-1.95-1.7q-.45-.4-1.05-.4h-5.9A2.5 2.5 0 0 1 8 16" />
     </svg>
   );
 }
@@ -182,7 +209,7 @@ export function GlifoPhone({ className, color = "currentColor", opacity = 1, siz
 export function GlifoMessageFlye({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 3L3 9l8 4l4 8zM11 13L21 3" />
+      <path d="M18.15 3.95Q21.00 3.00 20.05 5.85L15.95 18.15Q15.00 21.00 13.66 18.32L11.89 14.79Q11.00 13.00 9.21 12.11L5.68 10.34Q3.00 9.00 5.85 8.05ZM11 13L20.05 3.95" />
     </svg>
   );
 }
@@ -305,7 +332,7 @@ export function GlifoSupport({ className, color = "currentColor", opacity = 1, s
 export function GlifoMotionPhotosPaused({ className, color = "currentColor", opacity = 1, size = 28 }: GlifoProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20.200 8.200A9 9 0 1 1 15.800 3.800M10 9v6M14 9v6" />
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M10 9v6M14 9v6" />
     </svg>
   );
 }
@@ -455,7 +482,7 @@ export function GlifoSend({ className, color = "currentColor", opacity = 1, size
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 4.500l17 7.5l-17 7.5l2.5-7.500zM6.500 12H12" />
+      <path d="M4.89 7.16Q4.00 4.50 6.56 5.63L18.26 10.79Q21.00 12.00 18.26 13.21L6.56 18.37Q4.00 19.50 4.89 16.84L6.12 13.14Q6.50 12.00 6.12 10.86ZM6.5 12H12" />
     </svg>
   );
 }
@@ -523,7 +550,7 @@ export function GlifoForum({ className, color = "currentColor", opacity = 1, siz
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 4c5 0 9 3.3 9 7.500S17 19 12 19c-1 0-2-.1-2.900-.4L4 20.500l1.500-4C4 15.200 3 13.400 3 11.500C3 7.300 7 4 12 4z" />
+      <path d="M12 4c5 0 9 3.3 9 7.500S17 19 12 19c-1 0-2-.1-2.900-.4L5.41 19.98Q4 20.5 4.53 19.1L5.5 16.5C4 15.200 3 13.400 3 11.500C3 7.300 7 4 12 4z" />
       <circle cx="8" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
       <circle cx="12" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
       <circle cx="16" cy="11.55" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
@@ -535,7 +562,24 @@ export function GlifoPsychology({ className, color = "currentColor", opacity = 1
   // Outline (Ícones, segunda coleção: todos os ícones da Margem são outline).
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 21v-4c-2-1.600-3-3.800-3-6.500a7.500 7.500 0 0 1 15 0l2 3.500h-2v2.500a2 2 0 0 1-2 2h-2v2.500M11.500 7.500a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11.500 6v1.500M11.500 13.500V15M7 10.500h1.500M14.500 10.500H16" />
+      <path d="M7 21v-4c-2-1.6-3-3.8-3-6.5a7.5 7.5 0 0 1 15 0l1.55 2.7q.45.8-.45.8H19v2.5a2 2 0 0 1-2 2h-2v2.5M11.5 7.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6M11.5 6v1.5M11.5 13.5V15M7 10.5h1.5M14.5 10.5H16" />
+    </svg>
+  );
+}
+
+// psychiatry (psiquiatras) e stethoscope (profissionais da saúde): ainda sem tela, só na /ui.
+export function GlifoPsychiatry({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 21v-4c-2-1.6-3-3.8-3-6.5a7.5 7.5 0 0 1 15 0l1.55 2.7q.45.8-.45.8H19v2.5a2 2 0 0 1-2 2h-2v2.5M11.5 7.5v6M8.5 10.5h6" />
+    </svg>
+  );
+}
+
+export function GlifoStethoscope({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 3.5H5a1 1 0 0 0-1 1V9a5 5 0 0 0 10 0V4.5a1 1 0 0 0-1-1h-1M9 14v1.5a5 5 0 0 0 10 0V13M17 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0" />
     </svg>
   );
 }

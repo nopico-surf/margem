@@ -12,7 +12,22 @@ import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { CardFormacoes } from "@/components/conversa/CardFormacoes";
 import { BannerSugestaoRede } from "@/components/conversa/BannerSugestaoRede";
-import { GlifoAutoAwesome, GlifoRoute, GlifoVerifiedUser, GlifoWaves, GlifoWbSunny } from "@/components/icons/glifos";
+import {
+  GlifoAutoAwesome,
+  GlifoForum,
+  GlifoMessageFlye,
+  GlifoMotionPhotosPaused,
+  GlifoPsychiatry,
+  GlifoPsychology,
+  GlifoQuestionAnswer,
+  GlifoRoute,
+  GlifoSend,
+  GlifoStethoscope,
+  GlifoVerifiedUser,
+  GlifoWaves,
+  GlifoWbSunny,
+  GlifoWhatsapp,
+} from "@/components/icons/glifos";
 import { IconeAgendarWhatsapp, IconeSetaResultado } from "@/components/icons";
 import { FaixaComoFunciona } from "@/components/app/FaixaComoFunciona";
 import { BlocoCannabis, SeloGiratorio } from "@/components/app/BlocoCannabis";
@@ -607,6 +622,30 @@ export default async function GaleriaDeComponentes() {
             </ul>
           </article>
         ))}
+      </section>
+
+      <section className="galeria-secao">
+        <h2 className="header-medium">Ícones</h2>
+        <p className="text-small-regular galeria-nota">
+          WhatsApp em três versões, a 16 e 24 px: traço, telefone pintado (a que o site usa em 16 px ou menos) e todo pintado (ainda não usada em tela nenhuma).
+        </p>
+        <div className="galeria-palco">
+          {(["traco", "telefone", "cheio"] as const).map((versao) => (
+            <p key={versao} className="text-small-regular">
+              <GlifoWhatsapp size={16} versao={versao} /> <GlifoWhatsapp size={24} versao={versao} /> {{ traco: "Traço", telefone: "Telefone pintado", cheio: "Todo pintado" }[versao]}
+            </p>
+          ))}
+        </div>
+        <p className="text-small-regular galeria-nota">psychiatry e stethoscope a 24 e 28 px. Depois, os desenhos com pontas arredondadas e o motion_photos_paused.</p>
+        <div className="galeria-palco">
+          <p>
+            <GlifoPsychiatry size={24} /> <GlifoPsychiatry size={28} /> <GlifoStethoscope size={24} /> <GlifoStethoscope size={28} />
+          </p>
+          <p>
+            <GlifoMessageFlye size={24} /> <GlifoSend size={24} /> <GlifoQuestionAnswer size={24} /> <GlifoForum size={24} /> <GlifoPsychology size={24} />{" "}
+            <GlifoMotionPhotosPaused size={24} />
+          </p>
+        </div>
       </section>
 
       <section className="galeria-secao">
