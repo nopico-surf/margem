@@ -2,7 +2,7 @@
 
 Levantamento feito em 24/12/2026 no Instagram @somos_margem_, dos 14 carrosséis mais recentes até o do GTA 6 (20/11/2026). Serve de base para os próximos: copiar o template quando ele já resolve, criar a partir dele quando o tema pedir. Este documento é só o levantamento dos templates. As regras valem as da skill `carrossel-margem` (31/12/2026).
 
-Formato: 1080 x 1350, 10 a 11 slides, o último é sempre o slide fixo da Margem.
+Formato: 1080 x 1440 (3x4), 10 a 12 slides, o último é sempre o slide fixo da Margem.
 
 ## 1. Peças que se repetem em todos
 
