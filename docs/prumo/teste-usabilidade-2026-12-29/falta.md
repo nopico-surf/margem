@@ -41,12 +41,13 @@ Para uma sessão nova. Os números são os de [lista.md](lista.md), que descreve
 ## Checkout: entregas que faltam
 
 1. **Treino grátis junto com o resultado.** Precisa de conta, aceite de uso de IA, custo e limite contra abuso. Proposta em [checkout.html](checkout.html) (limite de 2 por e-mail ou WhatsApp e 100 por dia no site; custo estimado, não medido). Não aprovada.
-2. **Login depois do Pix**, em commit próprio. Só quando o e-mail funcionar; se não der para testar sem dinheiro de verdade, parar.
+2. **Login depois do Pix:** feito em 30/12. Compra real confirmada pelo Vitor no mesmo dia: Pix, link e acesso funcionaram.
 
 Ainda não testado na entrega 1: e-mail de login real, geração do Pix e gravação do nome e e-mail na tela de contato.
 
 ## Pendências
 
+- **Frase dos telefones de emergência** ("Se a vida estiver em risco, o SAMU atende no 192. O CVV atende no 188, a qualquer hora.", `lib/prumo/plano-vontade.ts:217`): não diz que o 192 é para risco físico, de saúde, nem explica o que é o CVV. Pedido do Vitor em 30/12; falta escrever o texto novo.
 - **Texto do item 3** (check-in "passou mal", `lib/prumo/checkin.ts` ~82 e ~211), esperando o ok: "Se alguém estiver com dificuldade para respirar, dor no peito, confusão forte, desmaiar ou tiver convulsão, ligue 192 (ou peça para quem estiver perto ligar). Mesmo que já esteja bem, conte a um médico o que aconteceu."
 - **Texto do item 8** (o "7" da lista dos primeiros): "Usamos o seu contato só para avisar das vagas do Prumo" (`app/prumo/entrar/EntrarPrumo.tsx:32` e outros). Falta decidir a finalidade escrita.
 - **Envio de e-mail:** a Vercel não tem `RESEND_API_KEY`, `AVISOS_EMAIL_ATIVO` nem `AVISOS_EMAIL_REMETENTE`; o SMTP do Supabase não foi conferido. `AVISOS_EMAIL_ATIVO` também liga os avisos do Fôlego: confirmar com o Vitor.

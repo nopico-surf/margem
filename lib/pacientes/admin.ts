@@ -28,7 +28,12 @@ export type PacienteAdmin = {
   observacao: string | null;
   primeiroPagamentoEm: string | null;
   extras: DadosExtras;
+  // Primeira consulta (migração 0087). "AAAA-MM-DD".
+  consultaEm?: string | null;
+  consultaResultado?: ResultadoConsulta | null;
 };
+
+export type ResultadoConsulta = "agendado" | "compareceu" | "faltou" | "cancelou";
 
 export type ProfissionalAdmin = {
   id: string;
@@ -64,7 +69,9 @@ export type PacienteRepetido = { id: string; status: StatusPaciente };
 // repetido: o WhatsApp já tem cadastro, e a tela abre esse em vez de criar ou ligar outro.
 export type Resultado = { ok: true } | { ok: false; repetido?: PacienteRepetido };
 
-export type NovoContato = { nome: string; whatsapp: string; procura: Procura | null; observacao: string; extras?: DadosExtras };
+export type DadosConsulta = { consultaEm?: string | null; consultaResultado?: ResultadoConsulta | null };
+
+export type NovoContato = { nome: string; whatsapp: string; procura: Procura | null; observacao: string; extras?: DadosExtras } & DadosConsulta;
 
 // As Server Actions da tela (app/admin/pacientes/acoes.ts), recebidas por props.
 export type AcoesPacientes = {
@@ -107,6 +114,13 @@ export const ROTULO_PROCURA: Readonly<Record<Procura, string>> = {
   psicologia: "Psicologia",
   psiquiatria: "Psiquiatria",
   nao_sabe: "Ainda não sabe",
+};
+
+export const ROTULO_CONSULTA: Readonly<Record<ResultadoConsulta, string>> = {
+  agendado: "Agendado",
+  compareceu: "Compareceu",
+  faltou: "Faltou",
+  cancelou: "Cancelou",
 };
 
 /* Dados extras do paciente: tabela pacientes_cadastro (migração 0070), do admin e do profissional dele */
@@ -386,7 +400,7 @@ export type DepsAdmin = {
   buscarPorWhatsapp: (whatsapp: string) => Promise<PacienteRepetido | null>;
   buscarDoProfissional: (profissionalId: string, whatsapp: string) => Promise<PacienteRepetido | null>;
   buscarProfissional: (profissionalId: string) => Promise<{ status: string; especialidade: Especialidade } | null>;
-  criarContato: (dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string | null }) => Promise<string>;
+  criarContato: (dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string | null } & DadosConsulta) => Promise<string>;
   registrarCadastro: (pacienteId: string, usuarioId: string) => Promise<void>;
   // "duplicado": o profissional já tem um paciente com esse número (índice único).
   definirProfissional: (pacienteId: string, profissionalId: string) => Promise<"ok" | "duplicado">;
@@ -395,7 +409,7 @@ export type DepsAdmin = {
   // "duplicado": o mesmo índice único de definirProfissional.
   salvarCadastro: (
     pacienteId: string,
-    dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string | null },
+    dados: { nome: string; whatsapp: string; procura: Procura | null; observacao: string | null } & DadosConsulta,
   ) => Promise<"ok" | "duplicado">;
   mudarStatus: (mudanca: MudancaDeStatus) => Promise<void>;
 };
@@ -550,7 +564,7 @@ export function depsDoAdmin(supabase: SupabaseClient): DepsAdmin {
       if (error) falha("buscarProfissional", error);
       return data ?? null;
     },
-    async criarContato({ nome, whatsapp, procura, observacao }) {
+    async criarContato({ nome, whatsapp, procura, observacao, consultaEm, consultaResultado }) {
       const { data, error } = await supabase
         .from("pacientes")
         .insert({
@@ -558,6 +572,8 @@ export function depsDoAdmin(supabase: SupabaseClient): DepsAdmin {
           whatsapp,
           procura,
           observacao,
+          consulta_em: consultaEm,
+          consulta_resultado: consultaResultado,
           origem: "whatsapp_margem",
           status: "contato",
           status_definido_por: "admin",
@@ -587,8 +603,12 @@ export function depsDoAdmin(supabase: SupabaseClient): DepsAdmin {
       const { error } = await supabase.from("pacientes_cadastro").upsert(linhaDosExtras(pacienteId, extras));
       if (error) falha("salvarExtras", error);
     },
-    async salvarCadastro(pacienteId, { nome, whatsapp, procura, observacao }) {
-      const { error } = await supabase.from("pacientes").update({ nome, whatsapp, procura, observacao }).eq("id", pacienteId);
+    async salvarCadastro(pacienteId, { nome, whatsapp, procura, observacao, consultaEm, consultaResultado }) {
+      // Campo ausente (undefined) não vai no pedido, então não apaga o que está gravado.
+      const { error } = await supabase
+        .from("pacientes")
+        .update({ nome, whatsapp, procura, observacao, consulta_em: consultaEm, consulta_resultado: consultaResultado })
+        .eq("id", pacienteId);
       if (error?.code === "23505") return "duplicado";
       if (error) falha("salvarCadastro", error);
       return "ok";

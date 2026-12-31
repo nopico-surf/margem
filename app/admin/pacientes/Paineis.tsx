@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import {
   ABAS,
+  ROTULO_CONSULTA,
   ROTULO_MOTIVO,
   ROTULO_MOTIVO_TERAPIA,
   ROTULO_PROCURA,
@@ -19,6 +20,7 @@ import {
   type PacienteAdmin,
   type ProfissionalAdmin,
   type Resultado,
+  type ResultadoConsulta,
 } from "@/lib/pacientes/admin";
 import {
   MOTIVOS_NAO_FECHOU,
@@ -45,6 +47,7 @@ const ERRO_WHATSAPP = "Confere o número: precisa ter DDD e 8 ou 9 dígitos.";
 const OPCOES_MOTIVO = MOTIVOS_NAO_FECHOU.map((valor) => ({ valor, rotulo: ROTULO_MOTIVO[valor] }));
 const OPCOES_PROCURA = PROCURAS.map((valor) => ({ valor, rotulo: ROTULO_PROCURA[valor] }));
 const OPCOES_STATUS = [...ABAS];
+const OPCOES_CONSULTA = (Object.keys(ROTULO_CONSULTA) as ResultadoConsulta[]).map((valor) => ({ valor, rotulo: ROTULO_CONSULTA[valor] }));
 const OPCOES_MOTIVO_TERAPIA = MOTIVOS_TERAPIA.map((valor) => ({ valor, rotulo: ROTULO_MOTIVO_TERAPIA[valor] }));
 const OPCOES_RECORRENCIA = RECORRENCIAS.map((valor) => ({ valor, rotulo: ROTULO_RECORRENCIA[valor] }));
 
@@ -165,6 +168,8 @@ export function FormularioContato({
   const [procura, setProcura] = useState<Procura | "">(paciente?.procura ?? "");
   const [observacao, setObservacao] = useState(paciente?.observacao ?? "");
   const [rascunho, setRascunho] = useState(() => rascunhoDosExtras(paciente?.extras));
+  const [consultaEm, setConsultaEm] = useState(paciente?.consultaEm ?? "");
+  const [consulta, setConsulta] = useState<ResultadoConsulta | "">(paciente?.consultaResultado ?? "");
   const extras = extrasDoRascunho(rascunho);
   // O cadastro novo e a edição podem estar abertos juntos: ids diferentes.
   const id = paciente ? `admin-editar-${paciente.id}` : "admin-contato";
@@ -193,13 +198,25 @@ export function FormularioContato({
         />
       </div>
       <CamposDoCadastro id={id} rascunho={rascunho} onChange={setRascunho} />
+      <InputText id={`${id}-consulta-em`} rotulo="Data da consulta" tipo="date" value={consultaEm} onChange={setConsultaEm} />
+      <div className="admin-grupo">
+        <p className="label-small-medium">Status da consulta</p>
+        <FiltroEspecialidade
+          opcoes={OPCOES_CONSULTA}
+          selecionada={consulta as ResultadoConsulta}
+          onChange={(valor) => setConsulta(valor === consulta ? "" : valor)}
+        />
+      </div>
       <Observacao id={`${id}-observacao`} value={observacao} onChange={setObservacao} />
       <div className="admin-botoes">
         <Button
           tamanho="small"
           carregando={enviando}
           disabled={nome.trim() === "" || !valido || !extras}
-          onClick={() => extras && onSalvar({ nome, whatsapp, procura: procura || null, observacao, extras })}
+          onClick={() =>
+            extras &&
+            onSalvar({ nome, whatsapp, procura: procura || null, observacao, extras, consultaEm: consultaEm || null, consultaResultado: consulta || null })
+          }
         >
           {paciente ? "Salvar alterações" : "Cadastrar paciente"}
         </Button>

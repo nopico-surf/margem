@@ -14,12 +14,14 @@ import {
   editarPaciente,
   encaminharPaciente,
   limparExtras,
+  ROTULO_CONSULTA,
   mudarStatusDoPaciente,
   naoFechouPaciente,
   type DepsAdmin,
   type DetalhesPaciente,
   type NovoContato,
   type Resultado,
+  type ResultadoConsulta,
 } from "@/lib/pacientes/admin";
 import { OBSERVACAO_MAX, PROCURAS, type MotivoNaoFechou, type StatusPaciente } from "@/lib/pacientes/regras";
 import { exigirAdmin } from "@/lib/pacientes/sessao";
@@ -58,7 +60,10 @@ function contato(dados: NovoContato): NovoContato | null {
   const whatsapp = normalizarWhatsapp(dados?.whatsapp);
   if (!nome || !whatsapp) return null;
   const procura = PROCURAS.find((valor) => valor === dados.procura) ?? null;
-  return { nome, whatsapp, procura, observacao: texto(dados.observacao), extras: dados.extras && limparExtras(dados.extras) };
+  const consultaEm = /^\d{4}-\d{2}-\d{2}$/.test(texto(dados.consultaEm)) ? texto(dados.consultaEm) : null;
+  const marcado = texto(dados.consultaResultado);
+  const consultaResultado = Object.hasOwn(ROTULO_CONSULTA, marcado) ? (marcado as ResultadoConsulta) : null;
+  return { nome, whatsapp, procura, observacao: texto(dados.observacao), extras: dados.extras && limparExtras(dados.extras), consultaEm, consultaResultado };
 }
 
 export async function cadastrarContato(dados: NovoContato): Promise<Resultado> {

@@ -93,3 +93,27 @@ Nasceu do feedback da Rita Lee. Passar em todo slide:
 5. Tudo centralizado, espaço igual entre blocos, mesmo alinhamento dentro do slide.
 6. Capa com título e caixas pretas fechados, para trocar só a imagem.
 7. Conferir cada slide renderizado em tamanho grande no Mola, nunca só pelo JSON.
+
+## 8. Fluxo de um carrossel novo (decidido em 29/12/2026, sem precisar pedir)
+
+1. Conferir as fontes abrindo cada uma, e corrigir o texto que não bater.
+2. Polir o texto no Gemini (notebook "Margem", Neon Alto), em duas metades e com pedido curto. Passar no `leitor-sem-contexto`.
+3. Montar por script: copiar as camadas de slides aprovados (`Mola Studio/arquivos`), mover o x, trocar o texto, copiar os grupos com os grupos pais (`parent`), apagar `runs`, `fsz` e `_bounds`.
+4. Pôr em alguns slides um elemento do tema (ex.: relógio 00:18, receita azul), nunca a substância. Foto pode ser qualquer uma: o Vitor gera a final.
+5. Conferir no Mola do navegador do app: enviar o .json (com as fotos embutidas) no campo de importar e chamar `renderStills` para ver todos os slides numa grade. Corrigir viúva, sobreposição e centralização, e olhar de novo.
+6. Importar: gravar `arquivos/<id>.json` e acrescentar a entrada em `indice.json` (projeto margem), sem pedir para o Vitor fazer nada.
+
+## 9. Espaçamento e tamanho (pedido do Vitor em 29/12/2026, vale para todo carrossel)
+
+- Os textos de cada slide ficam num **frame com layout automático** (`group.flow`, `pin: center`), com espaço fixo entre eles. Nunca posicionar texto a texto na mão. Capa: título, caixa e apoio no mesmo frame, 32px. Miolo: 40 a 56px.
+- Caixa, cartão e círculo são o próprio frame (preenchimento, padding, raio), não uma forma solta atrás do texto.
+- O frame é centralizado entre o selo de cima e o rodapé. **Medir** no render (pelos `_bounds`) o espaço de cima e o de baixo de cada slide: têm que ser iguais (capa e contracapa seguem a foto).
+- Ordem dos itens no frame: vem da posição `y` de partida, então dar `y` crescente.
+- **Nenhum texto de conteúdo menor que 52px.** Se não couber, dividir o slide em dois; não diminuir a letra nem cortar texto.
+- Exceção: a linha da fonte do dado pode ir até 35px.
+- Selo de cima (40px) e rodapé (37px) são as peças fixas do padrão.
+- Nos cartões de salvar e enviar, o texto de baixo fica **sempre em uma linha só** (ex.: "Para quem renova sem perguntar").
+- **O último slide é sempre o slide final da Margem** ("Nenhum caminho precisa ser percorrido sem apoio"), copiado do carrossel anterior, mesmo quando a pauta diz que não precisa fazer.
+
+**Aba do Mola aberta salva por cima do disco.** Antes de gravar num arquivo que o Vitor pode ter aberto, ler o que está salvo (nunca regravar a partir da versão antiga, para não apagar o que ele mexeu) e pedir para ele recarregar a página antes de tocar em qualquer coisa.
+- **Ponto final (29/12/2026):** em texto corrido, toda frase seguida de outra no mesmo bloco leva ponto; quebra de linha não separa frases. Só fica sem ponto quando há separação visual (espaço entre blocos ou mudança de fonte), inclusive no fim do bloco.

@@ -100,7 +100,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Os rascunhos de LSD, Família e Mochila foram substituídos (mídia e legenda trocadas nos mesmos posts). Os 3 arquivos antigos continuam na pasta das variantes.
 - Variantes em `margem-reels/out/teste/2026-12-18/`.
 - Ordem certa para os pendentes: agendar primeiro (flux_update_post com schedule_at) e converter no editor depois, porque agendar zera feed e teste. O campo de texto do editor mostra a legenda ANTIGA do rascunho: redigitar a legenda certa antes de clicar em Continuar. O agendamento dos dois últimos foi barrado uma vez pelo classificador de permissão e feito depois que o dono mandou seguir.
-- Resultado (7 dias): a preencher em 25/12
+- Resultado (7 dias), alcance | salvamentos | compartilhamentos, preenchido em 28/12: 12h CK (figurinha) 1.433 | 8 | 9; 13h cocaína + álcool (borda) 1.150 | 0 | 1; 14h MDMA (figurinha) 1.152 | 7 | 10.
 
 ### 2026-12-19 (plano gravado em 18/12, rotina diária; top 10 por alcance dos últimos 45 dias)
 - Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 4.655 (4/11, legenda só "Segue", sem tema), 3.887 (cocaína + álcool, 14/12), 3.076 (poppers, 17/12), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha faz rir, 2/12), 2.130 (cocaína no cérebro, 24/11).
@@ -110,7 +110,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 14h: K9 (Dora), `k9-final.mp4` (versão de 18/11, 138 s), borda `#1fb87c` / `#ffffff`, motivo: 2.222 alcance, 29 salvamentos, 51 compartilhamentos (18/11); último teste em 16/12 foi figurinha, agora borda. Legenda do post de 18/11 15:00.
 - Variantes em `margem-reels/out/teste/2026-12-19/`.
 - Posts Flux, AGENDADOS (18/12 às ~15h12), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1934186 (grupo 921046, mídia 4264566); 13h post 1934187 (grupo 921047, mídia 4264568); 14h post 1934188 (grupo 921048, mídia 4264584). Nenhum rascunho pendente.
-- Resultado (7 dias): a preencher em 26/12
+- Resultado (7 dias), alcance | salvamentos | compartilhamentos, preenchido em 28/12: 12h ayahuasca (figurinha) 1.202 | 10 | 12; 13h cocaína no cérebro (borda) 1.316 | 15 | 5; 14h K9 (borda) 1.031 | 4 | 3.
 
 ### 2026-12-20 (plano gravado em 18/12, execução com data alvo; top 10 por alcance dos últimos 45 dias)
 - Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 3.887 (cocaína + álcool, 14/12), 3.076 (Prensado não é flor prensada, 17/12 18h), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha faz rir, 2/12), 2.130 (cocaína no cérebro, 24/11), 1.902 (ansiedade, 25/11). Obs: o item "poppers 3.076" do plano de 19/12 era na verdade o Prensado; poppers (1.150) está fora do top 10.
@@ -120,7 +120,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 14h: Prensado não é flor prensada (Substância 3D), `substancia-3d-v1a.mp4` (versão original V1A, 89 s; não confirmei se o post de 17/12 18h usou a cor nova), figurinha "Prensado é só flor amassada?", motivo: 3.076 alcance, 29 salvamentos, 92 compartilhamentos (17/12 18h). Legenda do post de 17/12 18h.
 - Variantes em `margem-reels/out/teste/2026-12-20/`.
 - Posts Flux, AGENDADOS (18/12 às ~15h25), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas): 12h post 1934448 (grupo 921167, mídia 4265054); 13h post 1934449 (grupo 921168, mídia 4265064); 14h post 1934450 (grupo 921169, mídia 4265070). Nenhum rascunho pendente.
-- Resultado (7 dias): a preencher em 27/12
+- Resultado (7 dias), alcance | salvamentos | compartilhamentos, preenchido em 28/12: 12h ansiedade (figurinha) 537 | 7 | 5; 13h maconha (borda) 1.090 | 8 | 6; 14h Prensado (figurinha) 1.503 | 4 | 10.
 
 ### 2026-12-21 (segunda; plano gravado em 18/12, execução com data alvo; top 10 por alcance dos últimos 45 dias)
 - Top 10 (IGRE11): 7.519 (cocaína + álcool, 15/12), 6.151 (CK, 10/12), 3.887 (cocaína + álcool, 14/12), 3.076 (Prensado, 17/12), 2.950 (MDMA, 3/12), 2.549 (ayahuasca, 23/11), 2.222 (K9, 18/11), 2.187 (maconha, 2/12), 2.130 (cocaína no cérebro, 24/11), 1.902 (ansiedade, 25/11).
@@ -130,7 +130,7 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - 14h: MDMA (Dora), `mdma.mp4`, borda `#242925` / `#7ce5b0` (último teste foi figurinha), motivo: 2.950 alcance, 47 salvamentos, 137 compartilhamentos (3/12). Legenda do post 1922622.
 - Variantes em `margem-reels/out/teste/2026-12-21/`.
 - Posts Flux, AGENDADOS (18/12 às ~15h40), todos com feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar: 12h post 1934675 (grupo 921290, mídia 4265367); 13h post 1934676 (grupo 921291, mídia 4265373); 14h post 1934681 (grupo 921293, mídia 4265377). Nenhum rascunho pendente.
-- Resultado (7 dias): a preencher em 28/12
+- Resultado (7 dias), alcance | salvamentos | compartilhamentos, preenchido em 28/12: 12h CK (borda) 1.185 | 5 | 5; 13h cocaína + álcool (figurinha) 1.177 | 2 | 12; 14h MDMA (borda) 1.408 | 7 | 5.
 
 ### 2026-12-22 (terça; plano gravado em 21/12, execução diária; top 10 por alcance dos últimos 45 dias, consulta de 21/12)
 - Top 10 (IGRE11, consulta de 21/12): 8.978 (15/12 16h55), 8.259 (Prensado, 17/12 18h), 6.352 (CK, 10/12), 4.196 (cocaína + álcool, 14/12), 3.028 (MDMA, 3/12), 2.570 (ayahuasca, 23/11), 2.237 (K9, 18/11), 2.210 (maconha, 2/12), 2.187 (cocaína no cérebro, 24/11), 1.933 (ansiedade, 25/11). Os números de alcance desta consulta são mais altos que os gravados nos dias anteriores; usei os desta consulta.
@@ -239,6 +239,12 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
   - Legendas no formato atual (Prumo em segundo, psicólogos antes das fontes). As de NBOMe e Rabisco Prumo cocaína passaram de 2.200 caracteres e foram encurtadas (frases do corpo e 1 ou 2 fontes). Rabisco Prumo cocaína usou a versão C em 30/12 e a B em 3/1 (ganchos diferentes).
   - Resultado (7 dias): a preencher a partir de 5/1
 
+### 2026-12-28 (execução da rotina semanal, segunda conferência do dia)
+- Nada a agendar: o Flux tem os 24 Trial Reels de 29/12 a 5/1 às 12h, 13h e 14h, todos agendados, nenhum rascunho.
+- O Metricool devolve o horário (IGRE02) em UTC: 12h, 13h e 14h aparecem como 15h, 16h e 17h. Por isso as execuções anteriores não achavam os Trial Reels. Para o resultado, somar 3 horas.
+- Extras de 17/12 (números acumulados até 28/12): 12h ansiedade 58 | 0 | 0; 14h psicoterapia 110 | 0 | 0; 15h Prensado (cor) 9.432 | 60 | 205. O post que o top 15 chama de "Prensado 17/12 18h" é esse Trial das 15h. O 13h maconha de 17/12 e os três de 16/12 não aparecem no Metricool.
+- Os resultados preenchidos hoje são os acumulados na data da consulta, não exatamente no 7º dia.
+
 <!-- modelo
 ### AAAA-MM-DD
 - 12h: tema, arquivo, variante (borda, figurinha), URL no Metricool
@@ -262,3 +268,26 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Arquivos em `margem-reels/reels/2026/dezembro/prumo_rabisco/21_12_prumo_rabisco_alcool/video/`. Sem borda nem figurinha: as três versões já diferem em cor e peça do canto. Legenda no formato da skill `legenda-margem` de 22/12 (1 por versão, 2.061 a 2.123 caracteres), com parágrafo do Prumo e dos psicólogos, SAMU 192 e CAPS AD no corpo. Texto novo, sem passar pelo leitor-sem-contexto.
 - AGENDADOS em 28/12 às ~10h50, feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de agendar (agendar zerou as opções e foram religadas e salvas). Nenhum rascunho pendente. Às 18h30 há também um Short do YouTube (post 1985337), outra rede.
 - Resultado (7 dias): a preencher em 04/01
+
+### 2026-12-30 (extra, a pedido do dono: Hormônio e Cabeça, depressão, 3 versões)
+- 18h15 "existe um hormônio", post 1999899 (grupo 951846, mídia 4367182). 18h45 "depois do parto", post 1999900 (grupo 951847, mídia 4367184). 19h15 "culpa dos hormônios", post 1999901 (grupo 951848, mídia 4367185). Sem borda nem figurinha. Feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de salvar.
+- Arquivos em `margem-reels/reels/2026/dezembro/hormonio_e_cabeca/28_12_hormonio_e_cabeca_depressao/`.
+- Três cópias com defeito (posts 1999870, 1999871, 1999872) apagadas em 29/12, com o ok do dono.
+- Aprendizado: no `flux_create_post`, mandar `media_ids` e `caption` no nível de cima, não só dentro de `posts[]`. Do outro jeito o editor do Flux mostra "É necessário adicionar pelo menos uma mídia ou texto" e não deixa salvar o Reel de Teste.
+- Resultado (7 dias): a preencher em 06/01
+
+### 2027-01-04 e 2027-01-06 (extra, a pedido do dono em 30/12; álcool + maconha na segunda, dry x ice x haxixe na quarta)
+- 4/1: 18h15 "o álcool sobe o THC", post 2004126 (grupo 953825, mídia 4373438). 18h45 "juntas pioram mais", post 2004127 (grupo 953826, mídia 4373440). 19h15 "dois volumes", post 2004128 (grupo 953827, mídia 4373443). Arquivos em `margem-reels/reels/2026/dezembro/rabisco/27_12_rabisco_alcool_maconha/`.
+- 6/1: 18h15 "mesma coisa", post 2004129 (grupo 953828, mídia 4373447). 18h45 "o que muda", post 2004130 (grupo 953829, mídia 4373449). 19h15 "dry e ice são haxixe", post 2004131 (grupo 953830, mídia 4373445). Arquivos em `margem-reels/reels/2026/dezembro/substancia_3d/24_12_substancia_3d_dry_vs_ice_vs_haxixe/`.
+- Sem borda nem figurinha. Feed desligado e Reel de Teste ligado, conferido reabrindo o editor depois de salvar.
+- As legendas de dry x ice x haxixe passavam de 2.200 caracteres: saiu a frase do site de análise de cannabis, saiu "Terpenes and Testing" das fontes, e as fontes ficaram só com autor e ano.
+- Aprendizado: `flux_create_post` aceita `options.trial_graduation_strategy: "MANUAL"` e já cria o post como Reel de Teste. No editor falta só desligar "Compartilhar no feed".
+- Resultado (7 dias): a preencher em 11/01 e 13/01
+- Mudança de 30/12, a pedido do dono: álcool + maconha saiu de 4/1 e foi para quarta, 6/1, às 19h45 (2004126), 20h15 (2004127) e 20h45 (2004128), depois de dry x ice x haxixe. A segunda, 4/1, fica para o Prumo da maconha.
+- Prumo com o Rabisco, maconha, AGENDADO em 30/12 para 4/1 como Reel de Teste, fora do feed: 18h15 "ritual do fim do dia" (2004226, grupo 953867), 18h45 "vontade volta na mesma hora" (2004227, grupo 953868), 19h15 "efeito passa, ritual fica" (2004228, grupo 953869). Arquivos em `margem-reels/reels/2026/dezembro/prumo_rabisco/22_12_prumo_rabisco_maconha/video/`. Legendas passadas para o formato atual da `legenda-margem` e encurtadas para caber em 2.200 caracteres. Resultado (7 dias): a preencher em 11/01.
+
+### 2027-01-01 (extra, a pedido do dono em 30/12; Habla mesmo, cogumelo, 3 versões)
+- 18h15 "Conselhos tóxicos pra usar cogumelo do jeito certo", post 2006984 (grupo 955067, mídia 4378305). 18h45 "Cogumelo. No sábado é droga, na segunda é biohacking", post 2006989 (grupo 955070, mídia 4378319). 19h15 "O lado obscuro da microdose de cogumelo", post 2007001 (grupo 955073, mídia 4378323).
+- Com capa própria (imagens enviadas pelo dono). Feed desligado e Reel de Teste ligado, conferido reabrindo o editor. Mesma legenda nas três.
+- Vídeos originais na pasta Downloads do dono.
+- Resultado (7 dias): a preencher em 08/01

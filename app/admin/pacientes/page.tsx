@@ -38,6 +38,8 @@ type LinhaPaciente = {
   pausa_ate: string | null;
   observacao: string | null;
   primeiro_pagamento_em: string | null;
+  consulta_em: string | null;
+  consulta_resultado: PacienteAdmin["consultaResultado"];
   // Um por paciente (a chave é o paciente_id), então vem objeto e não lista.
   pacientes_cadastro: LinhaExtras | null;
 };
@@ -56,7 +58,7 @@ async function Conteudo({ searchParams }: Props) {
       const { data, error } = await supabase
         .from("pacientes")
         .select(
-          `id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao, primeiro_pagamento_em, pacientes_cadastro (${COLUNAS_EXTRAS})`,
+          `id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao, primeiro_pagamento_em, consulta_em, consulta_resultado, pacientes_cadastro (${COLUNAS_EXTRAS})`,
         )
         .order("status_desde", { ascending: false })
         .order("id")
@@ -96,6 +98,8 @@ async function Conteudo({ searchParams }: Props) {
         observacao: linha.observacao,
         primeiroPagamentoEm: linha.primeiro_pagamento_em,
         extras: extrasDaLinha(linha.pacientes_cadastro),
+        consultaEm: linha.consulta_em,
+        consultaResultado: linha.consulta_resultado,
       }))}
       profissionais={(profissionais.data ?? []).map((linha) => {
         const especialidade = linha.especialidade as ProfissionalAdmin["especialidade"];
