@@ -13,6 +13,7 @@ import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
+import { concluirGoogle } from "@/lib/prumo/google-direto";
 import { guardarContatoPrumo, lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { dadosDoAnuncio } from "@/lib/origem-anuncio";
@@ -67,6 +68,7 @@ export function EntrarPrumo() {
     }
     let ativo = true;
     (async () => {
+      if ((await concluirGoogle(clienteAuth())) === "falhou" && ativo) setErro(ERRO_LOGIN);
       const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
       const usuario = data.session?.user;
       if (ativo && usuario && usuario.is_anonymous !== true) {

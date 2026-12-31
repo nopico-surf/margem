@@ -2,6 +2,7 @@
 
 import { chamarApi, clienteAuth, CHAVE_VINCULANDO, entrarCom, sairLocal, sessaoSemLogin } from "./auth-cliente";
 import { COOKIE_TESTE_PRUMO, HREF_PAINEL_PRUMO } from "./config";
+import { concluirGoogle } from "./google-direto";
 import { voltaValida } from "./perfil";
 
 // Entrada no programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03): link no e-mail, Google e Facebook, com a
@@ -141,6 +142,11 @@ export async function concluirRetorno(): Promise<FimDaEntrada> {
     return depoisDeEntrar();
   }
   await auth.auth.getSession();
+  const google = await concluirGoogle(auth);
+  if (google === "cancelou" || google === "falhou") {
+    guardar(CHAVE_PROVEDOR, null);
+    return { tipo: "falhou", provedor: true };
+  }
   if ((await conferirVinculo()) === "seguiu_para_o_provedor") return { tipo: "aguardar" };
 
   const parametros = new URLSearchParams(`${window.location.search.slice(1)}&${window.location.hash.slice(1)}`);

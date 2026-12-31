@@ -3,6 +3,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Provedor } from "@/lib/familia/config";
 import { conferirDonoDoAparelho } from "./aparelho";
+import { irParaGoogle, usaGoogleDireto } from "./google-direto";
 
 // Sessão própria do Prumo: quem entra no Fôlego neste aparelho não fica com a sessão do Prumo, e o contrário
 // também. Mesmo projeto do Supabase: quem entra com a mesma conta Google nos dois tem o mesmo user_id, por isso
@@ -43,6 +44,11 @@ export const CHAVE_VINCULANDO = "margem-prumo-vinculando";
 export async function entrarCom(provedor: Provedor, retorno = "/prumo/entrar/retorno") {
   const auth = clienteAuth();
   if (!auth) return { ok: false as const };
+  // O Google volta para o nosso site (google-direto.ts), e a tela de retorno entra ou vincula.
+  if (provedor === "google" && usaGoogleDireto()) {
+    const foi = await irParaGoogle(`${window.location.origin}${retorno}`);
+    return foi ? { ok: true as const } : { ok: false as const };
+  }
   const options = { redirectTo: `${window.location.origin}${retorno}`, scopes: ESCOPOS[provedor] };
   if (await sessaoSemLogin()) {
     try {
