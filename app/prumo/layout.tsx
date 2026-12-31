@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CabecalhoPrumo } from "@/components/prumo/CabecalhoPrumo";
+import { MedicaoPrumo } from "@/components/prumo/MedicaoPrumo";
 import { prumoVisivel } from "@/lib/prumo/config";
 
 export const metadata: Metadata = { title: "Prumo · Margem", robots: { index: false, follow: false } };
@@ -12,6 +13,7 @@ export default function PrumoLayout({ children }: { children: React.ReactNode })
     <div className="familia prumo">
       <CabecalhoPrumo />
       <main className="familia-conteudo">{children}</main>
+      <MedicaoPrumo />
     </div>
   );
 }

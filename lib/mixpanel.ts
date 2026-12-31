@@ -1,10 +1,21 @@
 "use client";
 
-// Versão sem a gravação de sessão, que a Margem não usa: o pacote completo era o maior JS do site.
-import mixpanel from "mixpanel-browser/src/loaders/loader-module-core";
+// Sem o pacote completo, que era o maior JS do site. O gravador de tela só é baixado quando o núcleo pede (gravação
+// aceita no Prumo, ou retomada depois de recarregar), e nunca fora do /prumo: sem isso, uma gravação começada lá
+// continuaria nas outras páginas.
+import tipos from "mixpanel-browser/src/loaders/loader-module-core";
+// @ts-expect-error o núcleo não tem tipos; os do loader acima servem.
+import { init_as_module } from "mixpanel-browser/src/mixpanel-core";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import { HOST_LOCAL } from "@/lib/host-local";
-import { ROTA_COM_RESPOSTAS, ROTA_DO_FUNIL, ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
+import { ROTA_COM_RESPOSTAS, ROTA_SEM_MEDICAO } from "@/lib/sem-medicao";
+
+const mixpanel = init_as_module((_endereco: string, pronto: () => void) => {
+  if (!ROTA_PRUMO.test(window.location.pathname)) return;
+  // @ts-expect-error o arquivo pronto do gravador não tem tipos; ele se registra em window.
+  void import("mixpanel-browser/dist/mixpanel-recorder.min.js").then(pronto);
+}) as typeof tipos;
+const ROTA_PRUMO = /^\/prumo(\/|$)/;
 
 type Propriedades = Record<string, string | number | boolean | null | string[]>;
 
@@ -74,6 +85,11 @@ function iniciar() {
     autocapture: false,
     track_pageview: false,
     persistence: "localStorage",
+    // Gravação (só no Prumo, com aceite: ver gravarTela). Todo texto e campo já saem escondidos pela biblioteca.
+    record_sessions_percent: 0,
+    record_console: false,
+    record_network: false,
+    record_block_selector: 'img, video, audio, select, input[type="range"]',
   });
   mixpanel.identify(getOrCreateSessaoId());
   registrarOrigem();
@@ -83,17 +99,30 @@ function iniciar() {
 
 export function track(evento: string, propriedades?: Propriedades) {
   // Nas telas com respostas do Prumo, só os eventos dele: um clique no psiquiatra diria qual aviso apareceu.
+  // O pagina_visualizada passa em todas, com a rota e o tema.
   if (typeof window !== "undefined" && ROTA_COM_RESPOSTAS.test(window.location.pathname) && !evento.startsWith("prumo_")) {
-    if (evento !== "pagina_visualizada" || !ROTA_DO_FUNIL.test(window.location.pathname)) return;
+    if (evento !== "pagina_visualizada") return;
   }
   if (!iniciar()) return;
-  // No funil do Prumo, o endereço que a biblioteca anexa vai sem a query string: só a rota. A origem já vai nas utm_*.
+  // Nas telas com respostas do Prumo, o endereço que a biblioteca anexa vai sem a query string: só a rota. A origem já vai nas utm_*.
   const { origin, pathname } = window.location;
-  const semQuery = evento === "pagina_visualizada" && ROTA_DO_FUNIL.test(pathname);
+  const semQuery = evento === "pagina_visualizada" && ROTA_COM_RESPOSTAS.test(pathname);
   mixpanel.track(evento, semQuery ? { ...propriedades, $current_url: origin + pathname } : propriedades);
 }
 
 export function registrar(propriedades: Propriedades) {
   if (!iniciar()) return;
   mixpanel.register(propriedades);
+}
+
+// Os tipos deste loader não listam a gravação, que o núcleo tem.
+type Gravador = { start_session_recording(): void; stop_session_recording(): void };
+
+export function gravarTela(ligar: boolean) {
+  const gravador = mixpanel as unknown as Gravador;
+  if (!ligar) {
+    if (iniciado) gravador.stop_session_recording();
+    return;
+  }
+  if (iniciar()) gravador.start_session_recording();
 }
