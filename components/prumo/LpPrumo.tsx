@@ -22,7 +22,8 @@ import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
-import { HREF_COMECAR_PRUMO, URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
+import { hrefPrevia } from "@/lib/prumo/entrada";
+import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
 import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
 
 // Landing page do Prumo (fila P1, T07): mesma estrutura e classes da LpFolego, só no modo de vagas
@@ -289,7 +290,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
         resposta:
-          "As respostas que a gente usa para melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa. O seu contato serve só para avisar das vagas do Prumo. No programa, o acesso é por login, e você pode apagar tudo o que guardar lá quando quiser.",
+          "As respostas que a gente usa para melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa. Usamos o seu contato para dar acesso ao Prumo e falar com você sobre ele. No programa, o acesso é por login, e você pode apagar tudo o que guardar lá quando quiser.",
       },
       {
         pergunta: "Se eu contar que uso, alguém vai ser avisado?",
@@ -314,18 +315,18 @@ export function LpPrumo() {
       <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={HREF_COMECAR_PRUMO} className="familia-lp-so-desktop">
+      <Button variante="secondary" tamanho="medium" href={hrefPrevia("pagina_rodape")} className="familia-lp-so-desktop">
         {CTA_COMECAR}
       </Button>
     </>
   );
   // Fora da barra fixa, no celular, só o "Começar o programa" (o diagnóstico já está na barra).
-  const botoesAbertasBloco = (
+  const botoesAbertasBloco = (de: "pagina_topo" | "pagina_meio") => (
     <>
       <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={HREF_COMECAR_PRUMO}>
+      <Button variante="secondary" tamanho="medium" href={hrefPrevia(de)}>
         {CTA_COMECAR}
       </Button>
     </>
@@ -339,7 +340,7 @@ export function LpPrumo() {
           </Button>
         </div>
       }
-      abertas={<div className="familia-lp-cta-bloco familia-lp-cta-dupla">{botoesAbertasBloco}</div>}
+      abertas={<div className="familia-lp-cta-bloco familia-lp-cta-dupla">{botoesAbertasBloco("pagina_meio")}</div>}
     />
   );
   return (
@@ -359,7 +360,7 @@ export function LpPrumo() {
             </div>
           }
           abertas={
-            <div className="familia-lp-cta-topo familia-lp-cta-dupla">{botoesAbertasBloco}</div>
+            <div className="familia-lp-cta-topo familia-lp-cta-dupla">{botoesAbertasBloco("pagina_topo")}</div>
           }
         />
       </BlocoComImagem>

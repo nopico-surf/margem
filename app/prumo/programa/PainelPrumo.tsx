@@ -1,6 +1,8 @@
 "use client";
 
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
+import { PreviaPrumo } from "@/components/prumo/PreviaPrumo";
+import { HREF_CADASTRO_PRUMO } from "@/lib/prumo/entrada";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
@@ -112,6 +114,7 @@ export function PainelPrumo({
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
+  const [previa, setPrevia] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -126,7 +129,8 @@ export function PainelPrumo({
           router.replace("/prumo/conta");
         };
         const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
-        if (!data.session || data.session.user.is_anonymous === true) return paraOLogin();
+        // Sem conta: a prévia, com tudo bloqueado.
+        if (!data.session || data.session.user.is_anonymous === true) return ativo ? setPrevia(true) : undefined;
         const resposta = await chamarApi("/api/prumo/programa/painel");
         if (!ativo) return;
         if (!resposta || resposta.status === 401) return paraOLogin();
@@ -135,6 +139,7 @@ export function PainelPrumo({
           if (!ativo) return;
           // Tem acesso mas ainda não aceitou: a primeira entrada (P3-T03).
           if (error === "sem_perfil") return router.replace("/prumo/programa/comecar");
+          if (error === "sem_contato") return router.replace(HREF_CADASTRO_PRUMO);
           // Sem acesso: o resultado, se houver respostas no aparelho, senão a LP.
           return router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
         }
@@ -166,6 +171,7 @@ export function PainelPrumo({
     rolarAoCarrossel(idProfissionaisPrumo(pedido));
   }, [dados]);
 
+  if (previa) return <PreviaPrumo modulos={modulos} />;
   if (!dados && falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>

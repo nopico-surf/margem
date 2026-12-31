@@ -55,7 +55,7 @@ export async function GET(request: Request) {
   const { data: perfil, error } = await supabase.from("prumo_perfis").select(COLUNAS_DO_PERFIL).eq("user_id", user.id).maybeSingle();
   if (error) console.error("[prumo] buscar perfil falhou:", error.message);
   return Response.json(
-    { perfil: perfil ?? null, acesso: acesso.ok, testador: acesso.ok && acesso.testador },
+    { perfil: perfil ?? null, acesso: acesso.ok, motivo: acesso.ok ? undefined : acesso.erro, testador: acesso.ok && acesso.testador },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

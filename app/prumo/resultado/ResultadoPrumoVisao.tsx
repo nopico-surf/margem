@@ -257,7 +257,7 @@ export function ResultadoPrumoVisao({
 
       <section className="familia-secao">
         <p className="text-medium-regular familia-texto-suave">
-          As respostas que a gente usa para entender o que as pessoas estão vivendo e melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa. O seu contato, se você deixar, serve só para avisar das vagas do Prumo.
+          As respostas que a gente usa para entender o que as pessoas estão vivendo e melhorar o programa não têm seu nome nem seu contato. Outra cópia, criptografada, fica guardada com o seu e-mail, para você não precisar responder de novo quando entrar no programa. Se você deixar o seu contato, usamos para dar acesso ao Prumo e falar com você sobre ele.
         </p>
         {confirmandoApagar ? (
           <>

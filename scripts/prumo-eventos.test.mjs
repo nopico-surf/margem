@@ -74,19 +74,21 @@ test("o modo discreto vale no programa do Prumo", () => {
   assert.ok(!rotaComModoDiscreto("/prumo/resultado"));
 });
 
-function banco(linha, gravadas = []) {
-  const consulta = { select: () => consulta, eq: () => consulta, maybeSingle: async () => ({ data: linha, error: null }), upsert: async (dados) => (gravadas.push(dados), { error: null }) };
-  return { from: (tabela) => (assert.equal(tabela, "prumo_acessos"), consulta) };
+function banco(linha, gravadas = [], contatos = []) {
+  const consulta = { select: () => consulta, eq: () => consulta, limit: async () => ({ data: contatos, error: null }), maybeSingle: async () => ({ data: linha, error: null }), upsert: async (dados) => (gravadas.push(dados), { error: null }) };
+  return { from: (tabela) => (assert.ok(["prumo_acessos", "prumo_contatos"].includes(tabela), tabela), consulta) };
 }
 
-test("acesso ao programa: toda conta com login entra, e a linha nasce como gratuidade", async () => {
+test("acesso ao programa: conta com login entra quando deixou o contato", async () => {
   const antes = process.env.PRUMO_TESTADORES;
   process.env.PRUMO_TESTADORES = " Teste@Exemplo.com ,outra@exemplo.com";
   try {
     const conta = { id: "u1", email: "pessoa@exemplo.com" };
     assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }), conta), { ok: true, testador: false });
     const gravadas = [];
-    assert.deepEqual(await acessoAoPrograma(banco(null, gravadas), conta), { ok: true, testador: false });
+    assert.deepEqual(await acessoAoPrograma(banco(null, gravadas), conta), { ok: false, erro: "sem_contato" });
+    assert.deepEqual(gravadas, []);
+    assert.deepEqual(await acessoAoPrograma(banco(null, gravadas, [{ user_id: "u1" }]), conta), { ok: true, testador: false });
     assert.deepEqual(gravadas, [{ user_id: "u1", origem: "gratuidade" }]);
     assert.deepEqual(await acessoAoPrograma(banco(null), { id: "u2", email: "teste@exemplo.com" }), { ok: true, testador: true });
     assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u3" }), { id: "u3", email: "teste@exemplo.com", is_anonymous: true }), { ok: false, erro: "sem_login" });

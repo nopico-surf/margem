@@ -61,13 +61,13 @@ function resumo(texto: string) {
 // de novo. Sai junto com as respostas e depois do pagamento.
 const CHAVE_CONTATO = "margem-prumo-contato";
 
-export function guardarContatoPrumo(contato: { nome: string; email: string }) {
+export function guardarContatoPrumo(contato: { nome: string; email: string; whatsapp?: string }) {
   try {
     window.localStorage.setItem(CHAVE_CONTATO, JSON.stringify(contato));
   } catch {}
 }
 
-export function lerContatoPrumo(): { nome?: string; email?: string } | null {
+export function lerContatoPrumo(): { nome?: string; email?: string; whatsapp?: string } | null {
   try {
     return JSON.parse(window.localStorage.getItem(CHAVE_CONTATO) ?? "null");
   } catch {

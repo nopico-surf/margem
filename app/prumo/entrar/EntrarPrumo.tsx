@@ -12,9 +12,11 @@ import { ativarDev, MODO_DEV_DISPONIVEL } from "@/lib/familia/dev";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
+import { guardarVolta, linkEnviado, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
+import { lerEntradaPrumo } from "@/lib/prumo/entrada";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { concluirGoogle } from "@/lib/prumo/google-direto";
-import { guardarContatoPrumo, lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { guardarContatoPrumo, lerContatoPrumo, lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { dadosDoAnuncio } from "@/lib/origem-anuncio";
 
@@ -30,11 +32,17 @@ const LOGIN_CHAMADA = "Ou use uma conta para preencher nome e e-mail";
 const WHATSAPP_EXEMPLO = "(11) 91234-5678";
 const WHATSAPP_ERRO = `Confira o número, com DDD e 9 dígitos. Exemplo: ${WHATSAPP_EXEMPLO}`;
 const EMAIL_ERRO = "Confira o e-mail. Exemplo: nome@email.com";
-const FINALIDADE = "Usamos o seu contato só para avisar das vagas do Prumo.";
+const FINALIDADE = "Usamos o seu contato para dar acesso ao Prumo e falar com você sobre ele.";
 const LINK_PRIVACIDADE = "Ver política de privacidade";
 const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
 const ERRO_LOGIN = "O login não abriu. Tente de novo ou preencha os campos acima.";
 const RETORNO_LOGIN = "/prumo/entrar/retorno";
+// Cadastro para começar o programa (?para=programa): mesma tela, sem o diagnóstico. A marca no aparelho
+// sobrevive à ida ao Google ou ao Facebook.
+const TITULO_PROGRAMA = "Antes de começar";
+const DESCRICAO_PROGRAMA = "Preencha nome, e-mail e WhatsApp para começar.";
+const BOTAO_PROGRAMA = "Começar o programa";
+const CHAVE_PARA_PROGRAMA = "margem-prumo-para-programa";
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -55,6 +63,8 @@ export function EntrarPrumo() {
   const [salvando, setSalvando] = useState(false);
   const [entrando, setEntrando] = useState<Provedor | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [paraPrograma, setParaPrograma] = useState(false);
+  const [linkPara, setLinkPara] = useState<string | null>(null);
 
   const whatsappValido = normalizarWhatsapp(whatsapp) !== null;
   const completo = nome.trim() !== "" && EMAIL_VALIDO.test(email.trim()) && whatsappValido;
@@ -62,7 +72,18 @@ export function EntrarPrumo() {
   useEffect(() => {
     if (recarregarSemGtm()) return;
     // Sem o diagnóstico completo no aparelho, não há o que mostrar: volta pro começo.
-    if (!diagnosticoAbreResultado(lerRespostasPrumo())) {
+    const voltando = window.location.pathname === RETORNO_LOGIN;
+    const programa = voltando
+      ? window.sessionStorage.getItem(CHAVE_PARA_PROGRAMA) === "1"
+      : new URLSearchParams(window.location.search).get("para") === "programa";
+    window.sessionStorage.setItem(CHAVE_PARA_PROGRAMA, programa ? "1" : "0");
+    setParaPrograma(programa);
+    // Quem já deixou o contato neste aparelho (no diagnóstico ou antes) encontra os campos preenchidos.
+    const guardado = lerContatoPrumo();
+    setNome(guardado?.nome ?? "");
+    setEmail(guardado?.email ?? "");
+    setWhatsapp(guardado?.whatsapp ?? "");
+    if (!programa && !diagnosticoAbreResultado(lerRespostasPrumo())) {
       router.replace("/prumo/diagnostico");
       return;
     }
@@ -73,8 +94,8 @@ export function EntrarPrumo() {
       const usuario = data.session?.user;
       if (ativo && usuario && usuario.is_anonymous !== true) {
         const completo = (usuario.user_metadata?.full_name ?? usuario.user_metadata?.name) as string | undefined;
-        setNome(completo?.trim().replace(/\s+/g, " ").slice(0, 100) ?? "");
-        setEmail(usuario.email ?? "");
+        if (completo) setNome(completo.trim().replace(/\s+/g, " ").slice(0, 100));
+        if (usuario.email) setEmail(usuario.email);
       }
       if (ativo) setPronto(true);
     })();
@@ -91,7 +112,7 @@ export function EntrarPrumo() {
     const resposta = sessao
       ? await chamarApi("/api/prumo/contato", {
           method: "POST",
-          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, respostas: lerRespostasPrumo(), ...dadosDoAnuncio() }),
+          body: JSON.stringify({ nome: nome.trim(), email: email.trim(), whatsapp, respostas: lerRespostasPrumo(), entrada: paraPrograma ? (lerEntradaPrumo() ?? "entrar") : "diagnostico", ...dadosDoAnuncio() }),
         })
       : null;
     if (!resposta?.ok) {
@@ -99,10 +120,18 @@ export function EntrarPrumo() {
       setErro(ERRO_SALVAR);
       return;
     }
-    guardarContatoPrumo({ nome: nome.trim(), email: email.trim() });
+    guardarContatoPrumo({ nome: nome.trim(), email: email.trim(), whatsapp });
     trackPrumo("prumo_contato_enviado");
     // O resultado continua sendo montado com as respostas do aparelho.
-    router.replace("/prumo/resultado");
+    if (!paraPrograma) return router.replace("/prumo/resultado");
+    // Com login, segue para o aceite; sem, o link no e-mail confirma e abre o programa.
+    const { data } = (await clienteAuth()?.auth.getSession()) ?? { data: { session: null } };
+    if (data.session && data.session.user.is_anonymous !== true) return router.replace("/prumo/programa/comecar");
+    guardarVolta("/prumo/programa/comecar");
+    const pedido = await pedirLinkPorEmail(email.trim());
+    setSalvando(false);
+    if (pedido === "enviado") setLinkPara(email.trim());
+    else setErro(ERRO_SALVAR);
   }
 
   async function entrarComProvedor(provedor: Provedor) {
@@ -117,11 +146,19 @@ export function EntrarPrumo() {
   }
 
   if (!pronto) return <EsqueletoFamilia />;
+  if (linkPara)
+    return (
+      <section className="familia-secao">
+        <p className="text-large" role="status">
+          {linkEnviado(linkPara)}
+        </p>
+      </section>
+    );
 
   return (
     <section className="familia-secao">
       <div className="familia-login">
-        <CardHeader as="h1" title={TITULO} description={DESCRICAO} />
+        <CardHeader as="h1" title={paraPrograma ? TITULO_PROGRAMA : TITULO} description={paraPrograma ? DESCRICAO_PROGRAMA : DESCRICAO} />
 
         <div className="familia-login-formulario">
           <InputText id="prumo-nome" rotulo="Nome completo" autoComplete="name" maxLength={100} value={nome} onChange={setNome} />
@@ -138,7 +175,7 @@ export function EntrarPrumo() {
             erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? WHATSAPP_ERRO : undefined}
           />
           <Button tamanho="medium" larguraTotal disabled={!completo} carregando={salvando} onClick={enviar}>
-            {BOTAO}
+            {paraPrograma ? BOTAO_PROGRAMA : BOTAO}
           </Button>
           <p className="text-small-regular familia-texto-suave">
             {FINALIDADE}{" "}

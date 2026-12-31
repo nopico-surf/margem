@@ -20,6 +20,7 @@ import {
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
 import { TEXTOS_AVISOS_PRUMO, TEXTOS_CONFIG_PRUMO } from "@/lib/prumo/configuracoes";
+import { HREF_CADASTRO_PRUMO } from "@/lib/prumo/entrada";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado, type Respostas } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
@@ -78,9 +79,13 @@ export function ComecarPrumo() {
         router.replace("/prumo/conta");
         return;
       }
-      const perfil = resposta?.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean } | null) : null;
+      const perfil = resposta?.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean; motivo?: string } | null) : null;
       if (!ativo) return;
       // Sem acesso: o mesmo destino do painel (P3-T04).
+      if (perfil?.motivo === "sem_contato") {
+        router.replace(HREF_CADASTRO_PRUMO);
+        return;
+      }
       if (perfil && !perfil.acesso) {
         router.replace(diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
         return;

@@ -2,6 +2,7 @@
 
 import { chamarApi, clienteAuth, CHAVE_VINCULANDO, entrarCom, sairLocal, sessaoSemLogin } from "./auth-cliente";
 import { COOKIE_TESTE_PRUMO, HREF_PAINEL_PRUMO } from "./config";
+import { HREF_CADASTRO_PRUMO } from "./entrada";
 import { concluirGoogle } from "./google-direto";
 import { voltaValida } from "./perfil";
 
@@ -116,11 +117,12 @@ export async function depoisDeEntrar(): Promise<FimDaEntrada> {
     await sairLocal();
     return { tipo: "sem_login" };
   }
-  const dados = resposta.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean; testador?: boolean } | null) : null;
+  const dados = resposta.ok ? ((await resposta.json().catch(() => null)) as { perfil?: unknown; acesso?: boolean; testador?: boolean; motivo?: string } | null) : null;
   if (dados?.testador) gravarCookieTeste();
   const volta = voltaValida(ler(CHAVE_VOLTA));
   guardar(CHAVE_VOLTA, null);
   guardar(CHAVE_PROVEDOR, null);
+  if (dados?.motivo === "sem_contato") return { tipo: "ir", destino: HREF_CADASTRO_PRUMO };
   if (dados?.acesso && !dados.perfil) return { tipo: "ir", destino: COMECAR };
   return { tipo: "ir", destino: volta ?? HREF_PAINEL_PRUMO };
 }
