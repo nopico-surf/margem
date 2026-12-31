@@ -14,12 +14,12 @@ export type EntradaPrumo = (typeof ENTRADAS_PRUMO)[number];
 
 export const ehEntradaPrumo = (valor: unknown): valor is EntradaPrumo => ENTRADAS_PRUMO.includes(valor as EntradaPrumo);
 
-// O programa, que abre sem conta para olhar, levando o nome do botão.
-export const hrefPrevia = (de: EntradaPrumo) => `/prumo/programa?de=${de}`;
 // Quem vê o programa sem conta (lib/prumo/visitante.ts). O Supabase nunca cria este id.
 export const ID_VISITANTE = "00000000-0000-0000-0000-000000000000";
 
 export const HREF_CADASTRO_PRUMO = "/prumo/entrar?para=programa";
+// O "Começar o programa" abre o cadastro, levando o nome do botão.
+export const hrefComecar = (de: EntradaPrumo) => `${HREF_CADASTRO_PRUMO}&de=${de}`;
 
 const CHAVE_ENTRADA = "margem-prumo-entrada";
 

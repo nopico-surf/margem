@@ -22,7 +22,7 @@ import { VagasPrumo } from "@/components/prumo/VagasPrumo";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
-import { hrefPrevia } from "@/lib/prumo/entrada";
+import { hrefComecar } from "@/lib/prumo/entrada";
 import { URL_CANAL_WHATSAPP_PRUMO } from "@/lib/prumo/config";
 import { DESCRICAO_PRUMO, MODULOS_PRUMO } from "@/lib/prumo/lp";
 
@@ -315,7 +315,7 @@ export function LpPrumo() {
       <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={hrefPrevia("pagina_rodape")} className="familia-lp-so-desktop">
+      <Button variante="secondary" tamanho="medium" href={hrefComecar("pagina_rodape")} className="familia-lp-so-desktop">
         {CTA_COMECAR}
       </Button>
     </>
@@ -326,7 +326,7 @@ export function LpPrumo() {
       <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
         {CTA}
       </Button>
-      <Button variante="secondary" tamanho="medium" href={hrefPrevia(de)}>
+      <Button variante="secondary" tamanho="medium" href={hrefComecar(de)}>
         {CTA_COMECAR}
       </Button>
     </>

@@ -6,7 +6,7 @@ import { GlifoCheckCircle } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { VALOR_SUGERIDO } from "@/lib/familia/oferta";
 import { track } from "@/lib/mixpanel";
-import { hrefPrevia } from "@/lib/prumo/entrada";
+import { hrefComecar } from "@/lib/prumo/entrada";
 import { ITENS_INCLUIDOS_PRUMO } from "@/lib/prumo/oferta";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -106,7 +106,7 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
 
           <div className="oferta-programa-fim">
             <div className="oferta-programa-acoes">
-              <Button tamanho="medium" larguraTotal href={hrefPrevia(variante === "lp" ? "pagina_valor" : "resultado")} onClick={clicar("comecar")}>
+              <Button tamanho="medium" larguraTotal href={hrefComecar(variante === "lp" ? "pagina_valor" : "resultado")} onClick={clicar("comecar")}>
                 Começar o programa
               </Button>
               {variante === "lp" && (

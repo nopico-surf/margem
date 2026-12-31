@@ -12,8 +12,9 @@ import { ativarDev, MODO_DEV_DISPONIVEL } from "@/lib/familia/dev";
 import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
-import { guardarVolta, linkEnviado, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
-import { lerEntradaPrumo } from "@/lib/prumo/entrada";
+import { depoisDeEntrar, guardarVolta, linkEnviado, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
+import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { guardarEntradaPrumo, HREF_CADASTRO_PRUMO, lerEntradaPrumo } from "@/lib/prumo/entrada";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { concluirGoogle } from "@/lib/prumo/google-direto";
 import { guardarContatoPrumo, lerContatoPrumo, lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
@@ -42,6 +43,8 @@ const RETORNO_LOGIN = "/prumo/entrar/retorno";
 const TITULO_PROGRAMA = "Antes de começar";
 const DESCRICAO_PROGRAMA = "Preencha nome, e-mail e WhatsApp para começar.";
 const BOTAO_PROGRAMA = "Começar o programa";
+const SEM_CADASTRO = "Você pode conhecer o programa antes de se cadastrar. Para salvar suas respostas, você precisa se cadastrar.";
+const VER_SEM_CADASTRO = "Ver o programa";
 const CHAVE_PARA_PROGRAMA = "margem-prumo-para-programa";
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -78,6 +81,15 @@ export function EntrarPrumo() {
       : new URLSearchParams(window.location.search).get("para") === "programa";
     window.sessionStorage.setItem(CHAVE_PARA_PROGRAMA, programa ? "1" : "0");
     setParaPrograma(programa);
+    if (programa) guardarEntradaPrumo(new URLSearchParams(window.location.search).get("de"));
+    // Quem já tem conta com contato não preenche de novo: segue para o programa.
+    if (programa && !voltando) {
+      depoisDeEntrar()
+        .then((fim) => {
+          if (fim.tipo === "ir" && fim.destino !== HREF_CADASTRO_PRUMO) router.replace(fim.destino);
+        })
+        .catch(() => {});
+    }
     // Quem já deixou o contato neste aparelho (no diagnóstico ou antes) encontra os campos preenchidos.
     const guardado = lerContatoPrumo();
     setNome(guardado?.nome ?? "");
@@ -202,6 +214,14 @@ export function EntrarPrumo() {
         )}
 
         {/* SÓ DESENVOLVIMENTO, igual ao do Fôlego (components/familia/LoginSocial.tsx). Some no build de produção. */}
+        {paraPrograma && (
+          <>
+            <p className="text-small-regular familia-texto-suave">{SEM_CADASTRO}</p>
+            <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+              {VER_SEM_CADASTRO}
+            </Button>
+          </>
+        )}
         {MODO_DEV_DISPONIVEL && (
           <Button
             variante="transparent"
