@@ -45,7 +45,7 @@ export function MenuContatos({ comGrupo = false }: { comGrupo?: boolean }) {
       <ContatoLink
         key="grupo"
         href={noFolego ? LINK_GRUPO_FACEBOOK : LINK_GRUPO_WHATSAPP}
-        texto="Grupo para bater papo"
+        texto={noFolego ? "Grupo para bater papo" : "Grupo de apoio"}
         externo
         icone={noFolego ? <IconeFacebookMenu /> : <IconeWhatsappMenu />}
         onClick={aoClicarNoGrupo}

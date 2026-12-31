@@ -137,8 +137,8 @@ export function Footer({ compacto = false }: { compacto?: boolean }) {
           <section className="app-footer-card" aria-labelledby="app-footer-card-titulo">
             <div className="app-footer-card-texto">
               <div className="app-footer-card-cabecalho">
-                <h2 id="app-footer-card-titulo">Um espaço pra bater papo</h2>
-                <p>No grupo, a gente conversa, tira dúvidas e troca experiências</p>
+                <h2 id="app-footer-card-titulo">Grupo de apoio no WhatsApp</h2>
+                <p>Dicas sobre álcool, outras drogas e apostas duas vezes por semana. Às quartas, às 20h, o grupo abre por 30 minutos para conversa</p>
               </div>
               <Button tamanho="small" href={LINK_GRUPO_WHATSAPP} alvoExterno onClick={aoClicarNoGrupo}>
                 <IconeWhatsappBotao />
