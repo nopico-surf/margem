@@ -107,3 +107,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. Quem j
 
 - O atendimento é para todo mundo e para qualquer situação. Não dizer "Brasil todo".
 - Não escrever que a Margem não substitui o SUS nem a rede que já existe (tirado de todo o site).
+
+## Grupo do WhatsApp (31/12/2026)
+
+- Rodapé: "Grupo de apoio no WhatsApp". Menu: "Grupo de apoio". Vale fora do Fôlego.
