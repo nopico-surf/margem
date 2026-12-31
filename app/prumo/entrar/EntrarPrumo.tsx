@@ -217,9 +217,11 @@ export function EntrarPrumo() {
         {paraPrograma && (
           <>
             <p className="text-small-regular familia-texto-suave">{SEM_CADASTRO}</p>
-            <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-              {VER_SEM_CADASTRO}
-            </Button>
+            <div className="familia-login-botoes">
+              <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+                {VER_SEM_CADASTRO}
+              </Button>
+            </div>
           </>
         )}
         {MODO_DEV_DISPONIVEL && (
