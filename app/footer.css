@@ -139,6 +139,7 @@
   line-height:var(--line-height-xl);
   color:var(--colors-alpha-88);
   text-box:trim-both cap alphabetic; /* Figma: text-box-trim, como o título das seções da home */
+  text-wrap:balance; /* sem palavra sozinha na segunda linha */
 }
 
 .app-footer-card-cabecalho p {
@@ -192,9 +193,10 @@
 /* Mesmas colunas da seção "Para quem é a Margem" da home (home.css): as duas primeiras valem um terço
    do que sobra depois dos gaps e do padding de 24 do Importante, e a terceira fica com o resto. Assim
    contatos, card do Instagram e card do Facebook ficam alinhados com os três cards de cima.
-   As linhas do grid (título e descrição, botão, foto) são compartilhadas entre os dois cards com
-   subgrid: mesmo que um texto quebre em mais linhas que o outro, os botões e as fotos ficam sempre
-   alinhados. Por isso o bloco de texto vira `display:contents` e o espaçamento dele passa pras margens. */
+   As linhas do grid (título, subtítulo, botão, foto) são compartilhadas entre os dois cards com
+   subgrid: mesmo que um texto quebre em mais linhas que o outro, título, subtítulo, botão e foto ficam
+   sempre alinhados. Por isso o bloco de texto e o cabeçalho viram `display:contents` e o espaçamento
+   deles passa pras margens. */
 /* Compacto no desktop (Figma 1545:40627): uma linha só, logo, título e contatos lado a lado. */
 @media (min-width: 48em) {
   .app-footer[data-compacto="true"] .app-footer-contatos {
@@ -223,7 +225,7 @@
   .app-footer:not([data-compacto="true"]) {
     display:grid;
     grid-template-columns:repeat(2, calc((100% - 4 * var(--spacing-24)) / 3)) minmax(0, 1fr);
-    grid-template-rows:auto auto auto 1fr; /* a última linha absorve a altura dos contatos, pra os cards ficarem na altura do conteúdo */
+    grid-template-rows:auto auto auto auto 1fr; /* a última linha absorve a altura dos contatos, pra os cards ficarem na altura do conteúdo */
     column-gap:var(--spacing-24);
     row-gap:0;
     align-items:start;
@@ -235,29 +237,35 @@
   }
 
   .app-footer-contatos {
-    grid-row:1 / span 4;
+    grid-row:1 / span 5;
     gap:var(--spacing-32);
   }
 
   .app-footer-card {
     display:grid;
-    grid-row:1 / span 3;
+    grid-row:1 / span 4;
     grid-template-rows:subgrid;
     row-gap:0;
     align-self:start;
   }
 
-  .app-footer-card-texto {
+  .app-footer-card-texto,
+  .app-footer-card-cabecalho {
     display:contents;
   }
 
-  .app-footer-card-cabecalho {
+  .app-footer-card-cabecalho h2 {
     grid-row:1;
     margin:var(--spacing-8) var(--spacing-8) 0;
   }
 
-  .app-footer-card .btn {
+  .app-footer-card-cabecalho p {
     grid-row:2;
+    margin:var(--spacing-8) var(--spacing-8) 0;
+  }
+
+  .app-footer-card .btn {
+    grid-row:3;
     align-self:start;
     justify-self:start;
     margin:var(--spacing-8) var(--spacing-8) 18px; /* 18 = 8 do padding do texto + 10 do gap até a foto */
@@ -265,7 +273,7 @@
 
   .app-footer-card-foto {
     display:block;
-    grid-row:3;
+    grid-row:4;
   }
 
   .app-footer-card-foto img {
@@ -292,43 +300,34 @@
     display:inline;
   }
 
-  /* O card deita: texto ao lado da foto. As linhas 1 e 4 e o espaço extra das linhas 2 e 3 ficam em volta
-     do texto (título embaixo da linha 2, botão em cima da linha 3), que fica no centro da foto. A linha 5
-     (1fr) só absorve a altura dos contatos. */
-  .app-footer-contatos {
-    grid-row:1 / span 5;
-  }
-
+  /* O card deita: texto ao lado da foto, encostado no topo, pra título e subtítulo ficarem na mesma
+     altura nos dois. A foto não entra na conta da altura (height:0 com min-height:100%): quem manda é o
+     texto com o respiro de 32 em cima e embaixo. */
   .app-footer-card {
-    grid-row:1 / span 4;
     /* A foto vale metade do primeiro card (a coluna de um terço) nos dois, pra os paddings e a foto
-       ficarem iguais mesmo com o card do Facebook mais largo; o texto fica com o que sobra. */
+       ficarem iguais mesmo com o card do grupo mais largo; o texto fica com o que sobra. */
     grid-template-columns:minmax(0, 1fr) calc((100cqw - 4 * var(--spacing-24)) / 6);
   }
 
-  .app-footer-card-cabecalho {
+  .app-footer-card-cabecalho h2 {
     grid-column:1;
-    grid-row:2;
-    align-self:end;
-    margin:0 var(--spacing-24);
+    margin:var(--spacing-32) var(--spacing-24) 0;
+  }
+
+  .app-footer-card-cabecalho p {
+    grid-column:1;
+    margin:var(--spacing-8) var(--spacing-24) 0;
   }
 
   .app-footer-card .btn {
     grid-column:1;
-    grid-row:3;
-    margin:var(--spacing-8) var(--spacing-24) 0;
+    margin:var(--spacing-8) var(--spacing-24) var(--spacing-32);
   }
 
   .app-footer-card-foto {
     grid-column:2;
-    grid-row:1 / span 4;
-  }
-}
-
-/* O próprio rodapé é o container (container:rodape), então a regra de cima não alcança as linhas dele:
-   aqui é media query, e a largura do rodapé é a da tela. */
-@media (min-width: 86rem) {
-  .app-footer:not([data-compacto="true"]) {
-    grid-template-rows:auto auto auto auto 1fr;
+    grid-row:1 / span 3;
+    height:0;
+    min-height:100%;
   }
 }
