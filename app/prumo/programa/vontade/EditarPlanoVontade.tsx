@@ -174,7 +174,7 @@ export function EditarPlanoVontade({
       const limpo = texto.trim();
       if (!limpo) return;
       const lista = indice === null ? [...plano.na_hora, limpo] : plano.na_hora.map((item, i) => (i === indice ? limpo : item));
-      void gravar({ ...plano, na_hora: lista }, T.passoSalvo);
+      void gravar({ ...plano, na_hora: lista }, indice === null ? T.passoAdicionado : T.passoSalvo);
     };
     const tirar = indice !== null && plano.na_hora.length > 1 && (
       <Button
@@ -263,7 +263,8 @@ export function EditarPlanoVontade({
     const { campo } = tela;
     const salvarCampo = () => {
       if (campo === "contatos" && !contatos.every((contato) => telefoneValido(contato.telefone))) return setConferir(true);
-      void gravar(campo === "contatos" ? { ...plano, contatos } : { ...plano, [campo]: texto.trim() }, T.planoSalvoCurto);
+      const entraram = campo === "contatos" ? sanitizarPlano({ contatos }).contatos.length - sanitizarPlano({ contatos: plano.contatos }).contatos.length : 0;
+      void gravar(campo === "contatos" ? { ...plano, contatos } : { ...plano, [campo]: texto.trim() }, entraram > 0 ? T.pessoasAdicionadas(entraram) : T.planoSalvoCurto);
     };
     const sairDoCampo = () => (aoVoltarAosPassos ? aoVoltarAosPassos(false) : setTela({ tipo: "lista" }));
     return (
@@ -372,7 +373,7 @@ export function EditarPlanoVontade({
               numero="+"
               titulo={tituloDoPasso(sugestao, dados.opcoes)}
               acao={T.adicionar}
-              onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoSalvo)}
+              onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoAdicionado)}
             />
           ))}
         </div>

@@ -365,6 +365,8 @@ export const TEXTOS_VONTADE_PRUMO = {
   adicionarPasso: "Adicionar passo",
   motivoNoPasso: (motivo: string) => `Seu motivo: ${motivo || "ainda em branco"}`,
   passoSalvo: "Passo salvo",
+  passoAdicionado: "Passo adicionado",
+  pessoasAdicionadas: (quantas: number) => (quantas > 1 ? "Pessoas adicionadas" : "Pessoa adicionada"),
   planoSalvoCurto: "Salvo",
   passoTirado: "Passo tirado do plano",
   passoPergunta: "O que você vai fazer neste passo?",
