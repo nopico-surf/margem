@@ -138,6 +138,12 @@ export default function ConversaPage() {
         .then(async (resourcesResponse) => {
           const resourcesResult = await resourcesResponse.json();
           if (!resourcesResponse.ok) throw new Error();
+          track("recursos_recebidos", {
+            origem,
+            qtd_profissionais: resourcesResult.profissionais?.length ?? 0,
+            qtd_servicos: resourcesResult.servicos_publicos?.length ?? 0,
+            qtd_instituicoes: resourcesResult.instituicoes?.length ?? 0,
+          });
           return resourcesResult;
         })
         .catch(() => {
@@ -169,9 +175,6 @@ export default function ConversaPage() {
         rede_completa: mostrarRedeCompleta(result),
         tempo_gemini_ms: result.tempo_gemini_ms ?? null,
         tempo_resposta_ms: Math.round(performance.now() - inicio),
-        qtd_profissionais: result.profissionais?.length ?? 0,
-        qtd_servicos: result.servicos_publicos?.length ?? 0,
-        qtd_instituicoes: result.instituicoes?.length ?? 0,
       });
     } catch (err) {
       track("orientacao_falhou", {

@@ -6,6 +6,7 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Button } from "@/components/ui/Button";
 import { concluirRetorno } from "@/lib/prumo/conta-cliente";
+import { trackPrumo } from "@/lib/prumo/eventos";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 
 // Volta do link de entrada por e-mail e do Google ou do Facebook (fila docs/prumo/P2-P4-fila.md, P3-T03). O
@@ -27,7 +28,10 @@ export function RetornoPrumo() {
     (async () => {
       const fim = await concluirRetorno();
       if (!ativo) return;
-      if (fim.tipo === "ir") router.replace(fim.destino);
+      if (fim.tipo === "ir") {
+        trackPrumo("prumo_login_concluido");
+        router.replace(fim.destino);
+      }
       else if (fim.tipo === "sem_login") router.replace("/prumo/conta");
       else if (fim.tipo === "falhou" && fim.provedor) router.replace("/prumo/conta?erro=login");
       else if (fim.tipo === "falhou") setFalhou(true);

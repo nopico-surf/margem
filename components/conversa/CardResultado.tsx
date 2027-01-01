@@ -74,8 +74,19 @@ export function CardResultado({ cardIndex, slug, message, orientation, riscoEmer
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto: "", cardIndex, sessaoId: getOrCreateSessaoId() }),
     })
-      .then((response) => response.json())
-      .then((result) => {
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) {
+          track("orientacao_falhou", {
+            origem: "card",
+            eh_retry: false,
+            numero_tentativa: 1,
+            tempo_resposta_ms: Math.round(performance.now() - inicio),
+            status_http: response.status,
+            detalhe: result.error ?? null,
+          });
+          return;
+        }
         track("orientacao_recebida", {
           origem: "card",
           eh_retry: false,
@@ -84,10 +95,9 @@ export function CardResultado({ cardIndex, slug, message, orientation, riscoEmer
           foi_cache_hit: Boolean(result.foi_cache_hit),
           risco_detectado: Boolean(result.risco?.emergency ?? riscoEmergency),
           tempo_gemini_ms: result.tempo_gemini_ms ?? null,
+          fala_de_substancia: result.fala_de_substancia !== false,
+          rede_completa: true,
           tempo_resposta_ms: Math.round(performance.now() - inicio),
-          qtd_profissionais: resources?.profissionais.length ?? 0,
-          qtd_servicos: resources?.servicos_publicos.length ?? 0,
-          qtd_instituicoes: resources?.instituicoes.length ?? 0,
         });
       })
       .catch(() => {});
@@ -104,6 +114,12 @@ export function CardResultado({ cardIndex, slug, message, orientation, riscoEmer
       .then(async (resourcesResponse) => {
         const resourcesResult = await resourcesResponse.json();
         if (!resourcesResponse.ok) throw new Error();
+        track("recursos_recebidos", {
+          origem: "card",
+          qtd_profissionais: resourcesResult.profissionais?.length ?? 0,
+          qtd_servicos: resourcesResult.servicos_publicos?.length ?? 0,
+          qtd_instituicoes: resourcesResult.instituicoes?.length ?? 0,
+        });
         return resourcesResult as RecursosDaApi;
       })
       .catch(() => {

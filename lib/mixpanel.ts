@@ -102,6 +102,8 @@ export function track(evento: string, propriedades?: Propriedades) {
   if (typeof window !== "undefined" && ROTA_COM_RESPOSTAS.test(window.location.pathname) && !evento.startsWith("prumo_")) {
     if (evento !== "pagina_visualizada") return;
   }
+  // Tela do Prumo aberta ainda com o GTM vai recarregar (recarregarSemGtm): o evento sai na segunda carga, uma vez só.
+  if (typeof window !== "undefined" && ROTA_COM_RESPOSTAS.test(window.location.pathname) && document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) return;
   if (!iniciar()) return;
   // Nas telas com respostas do Prumo, o endereço que a biblioteca anexa vai sem a query string: só a rota. A origem já vai nas utm_*.
   const { origin, pathname } = window.location;

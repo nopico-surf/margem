@@ -224,10 +224,9 @@ export async function buscarRedesIndependentes(categoria: string) {
 export async function registrarConsentimento(sessaoId: string) {
   const supabase = getServerClient();
   if (!supabase) return;
-  const [sessao, auditoria] = await Promise.all([
-    supabase.from("sessoes").upsert({ id: sessaoId, consentimento_lgpd: true }),
-    supabase.from("auditoria_sessoes").insert({ sessao_id: sessaoId, acao: "criada" }),
-  ]);
+  // Uma de cada vez: a linha de auditoria aponta para a sessão, que precisa existir antes.
+  const sessao = await supabase.from("sessoes").upsert({ id: sessaoId, consentimento_lgpd: true });
+  const auditoria = await supabase.from("auditoria_sessoes").insert({ sessao_id: sessaoId, acao: "criada" });
   if (sessao.error) console.error("[supabase] registrarConsentimento (sessoes) falhou:", sessao.error.message);
   if (auditoria.error) console.error("[supabase] registrarConsentimento (auditoria_sessoes) falhou:", auditoria.error.message);
 }

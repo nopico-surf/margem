@@ -108,6 +108,7 @@ export function EntrarPrumo() {
         const completo = (usuario.user_metadata?.full_name ?? usuario.user_metadata?.name) as string | undefined;
         if (completo) setNome(completo.trim().replace(/\s+/g, " ").slice(0, 100));
         if (usuario.email) setEmail(usuario.email);
+        if (voltando) trackPrumo("prumo_login_concluido");
       }
       if (ativo) setPronto(true);
     })();

@@ -28,6 +28,7 @@ type EventosPrumo = {
   prumo_pergunta_vista: { posicao: number };
   prumo_contato_enviado: Record<string, never>;
   prumo_login_solicitado: { provedor: "google" | "facebook" | "apple" };
+  prumo_login_concluido: Record<string, never>;
   prumo_resultado_visto: Record<string, never>;
   prumo_plano_copiado: Record<string, never>;
   prumo_respostas_apagadas: Record<string, never>;
@@ -68,6 +69,7 @@ const PERMITIDOS: Record<NomeEventoPrumo, Regras> = {
   prumo_pergunta_vista: { posicao: (valor) => typeof valor === "number" && Number.isInteger(valor) && valor >= 1 && valor <= 40 },
   prumo_contato_enviado: {},
   prumo_login_solicitado: { provedor: umDe("google", "facebook", "apple") },
+  prumo_login_concluido: {},
   prumo_resultado_visto: {},
   prumo_plano_copiado: {},
   prumo_respostas_apagadas: {},

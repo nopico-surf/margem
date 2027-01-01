@@ -36,7 +36,8 @@ gtag('consent', 'default', {
           pagamento (ROTA_SEM_MEDICAO) e nas telas com respostas do Prumo (ROTA_COM_RESPOSTAS) ele também não
           carrega. */}
       <Script id="google-tag-manager" strategy="afterInteractive">
-        {`if (!new RegExp(${JSON.stringify(HOST_LOCAL.source)}).test(window.location.hostname) && !new RegExp(${JSON.stringify(ROTA_SEM_MEDICAO.source)}).test(window.location.pathname) && !new RegExp(${JSON.stringify(ROTA_COM_RESPOSTAS.source)}).test(window.location.pathname)) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');`}
+        {`var semMedicao=false;try{var q=new URLSearchParams(window.location.search).get('sem_medicao');semMedicao=q==='1'||(q!=='0'&&window.localStorage.getItem('margem-sem-medicao')==='1')}catch(e){}
+if (!semMedicao && !new RegExp(${JSON.stringify(HOST_LOCAL.source)}).test(window.location.hostname) && !new RegExp(${JSON.stringify(ROTA_SEM_MEDICAO.source)}).test(window.location.pathname) && !new RegExp(${JSON.stringify(ROTA_COM_RESPOSTAS.source)}).test(window.location.pathname)) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');`}
       </Script>
       <noscript>
         <iframe

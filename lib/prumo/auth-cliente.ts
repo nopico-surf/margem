@@ -1,6 +1,6 @@
 "use client";
 
-import { HREF_CADASTRO_PRUMO } from "./entrada";
+import { HREF_CADASTRO_PRUMO, hrefComecar, lerEntradaPrumo } from "./entrada";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Provedor } from "@/lib/familia/config";
 import { conferirDonoDoAparelho } from "./aparelho";
@@ -112,7 +112,8 @@ function ficaNaTela(caminho: string, corpo: unknown) {
 function semConta(caminho: string, init?: RequestInit) {
   if (!init?.method || init.method === "GET") return fetch(caminho, init);
   if (ficaNaTela(caminho, init.body)) return Promise.resolve(null);
-  window.location.assign(HREF_CADASTRO_PRUMO);
+  // Quem já veio de um botão continua com o nome dele; sem nenhum, entra como "previa".
+  window.location.assign(lerEntradaPrumo() ? HREF_CADASTRO_PRUMO : hrefComecar("previa"));
   // A tela espera enquanto o navegador troca de página, sem mostrar "não salvou".
   return new Promise<Response | null>(() => {});
 }
