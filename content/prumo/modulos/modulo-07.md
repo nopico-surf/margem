@@ -91,7 +91,7 @@ Se não vier ninguém à cabeça, tudo bem. Você pode começar por um [psicólo
 
 Tem gente que encontra paz na fé. Outras pessoas, na natureza, na música, no silêncio ou cuidando de alguém. E você?
 
-Separe um momento para isso nesta semana, mesmo que sejam 10 minutos.
+Separe um momento para isso nesta semana, mesmo que sejam 10 minutos. Ele está nos exercícios.
 
 :::se familia=alcool
 ## Se você bebe para relaxar ou se enturmar
@@ -224,7 +224,11 @@ Um [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD e a UBS atendem q
 :::
 
 :::exercicio id=bem acao=gosta
-**O que te faz bem:** Coloque na lista até 6 coisas que te fazem bem, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
+**O que te faz bem:** Pense no que você já faz, no que deixou de fazer e no que sempre quis experimentar. Coloque na lista até 6 coisas, de preferência de graça e perto. Elas ficam salvas e aparecem no seu plano para a vontade.
+:::
+
+:::exercicio id=paz acao=marcar
+**Um momento de paz:** Separe 10 minutos nesta semana para algo que te deixa em paz, como rezar, ouvir uma música ou ficar em silêncio. Depois, toque em "Marcar como feito".
 :::
 
 :::exercicio id=rede acao=rede

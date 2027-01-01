@@ -359,6 +359,16 @@ export function VontadePrumo() {
 
       {plano.contatos.length > 0 && !cobertos("contatos") && <ContatosDoPasso />}
 
+      {guardado.preparou && guardado.preparou.length > 0 && (
+        <div className="familia-cartao">
+          {guardado.preparou.map((item) => (
+            <p key={item.rotulo} className="text-large">
+              <strong>{item.rotulo}:</strong> {item.texto}
+            </p>
+          ))}
+        </div>
+      )}
+
       {guardado.gosta && guardado.gosta.length > 0 && (
         <div className="familia-cartao">
           <p className="text-large">{T.gostaLembrete(guardado.gosta)}</p>

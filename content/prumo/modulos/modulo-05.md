@@ -129,7 +129,7 @@ Um jeito de pedir, em 4 passos:
 3. **Peça uma coisa clara, com dia ou lugar:** "Me chama pra caminhar no sábado, em vez daquele rolê?"
 4. **Mostre que pensou na outra pessoa:** "Sei que pode ser estranho pra você também."
 
-Você conta o que quiser contar. Não precisa falar de tudo.
+Você conta o que quiser contar. Não precisa falar de tudo. No exercício "Pedir ajuda a alguém", você escreve a sua mensagem e manda pelo WhatsApp.
 
 :::se familia=alcool
 ## Recusar bebida
@@ -278,8 +278,8 @@ Conte exatamente o que você usa a um [psiquiatra parceiro](#profissionais:psiqu
 **Deixar o uso menos à mão:** Escolha uma coisa para fazer nesta semana, como apagar um contato ou sair de um grupo, e escreva na ficha.
 :::
 
-:::exercicio id=pedido acao=marcar,simulador cenario=pedir-apoio
-**Pedir ajuda a alguém:** Escolha uma pessoa de confiança e peça uma coisa clara, como "Me chama pra caminhar no sábado?". Se quiser, ensaie antes no treino. Depois de pedir, marque aqui.
+:::exercicio id=pedido acao=ficha_pedido,simulador cenario=pedir-apoio
+**Pedir ajuda a alguém:** Escreva a mensagem para uma pessoa de confiança, com um pedido claro, como "Me chama pra caminhar no sábado?". Ao salvar, dá para mandar pelo WhatsApp. Se quiser, ensaie antes no treino.
 :::
 
 ## Onde buscar ajuda

@@ -91,7 +91,7 @@ type Rascunho = {
 };
 
 type Salvo = { semana_inicio: string; tipo: TipoCombinado; dias: Dia[]; limite: string | null; medico: MedicoCombinado | null; dias_feitos: string[] };
-type Lido = { opcoes: OpcoesDoCombinado; familias: Familia[]; atual: Salvo | null; anterior: Salvo | null };
+type Lido = { opcoes: OpcoesDoCombinado; familias: Familia[]; atual: Salvo | null; anterior: Salvo | null; ajuda?: { rotulo: string; texto: string }[] };
 
 export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinencia: string; profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
@@ -244,6 +244,18 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     </ol>
   );
 
+  // O que ela escreveu em "Arrumar o ambiente" para ajudar a cumprir.
+  const ajuda = lido.ajuda?.length ? (
+    <div className="familia-cartao">
+      <h2 className="header-small">O que ajuda a cumprir</h2>
+      {lido.ajuda.map((item) => (
+        <p key={item.rotulo} className="text-large">
+          <strong>{item.rotulo}:</strong> {item.texto}
+        </p>
+      ))}
+    </div>
+  ) : null;
+
   // Os dias do combinado já salvo desta semana, para marcar. O `medico` não tem dias.
   const atual = lido.atual;
   const marcacao =
@@ -275,6 +287,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
           <h1 className="header-large">{tipo === "medico" ? T.salvoMedico : T.salvo}</h1>
         </div>
         {marcacao}
+        {ajuda}
         <p className="text-large">{TN.ondeAchar}</p>
         {volta?.() ?? (
           <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
@@ -291,6 +304,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       {etapa === "tipo" && <VoltarPrumo href="/prumo/programa/ferramentas" rotulo="Voltar às ferramentas" />}
       <section className="familia-secao">
         {etapa === "tipo" && marcacao}
+        {etapa === "tipo" && ajuda}
         {passos}
         {etapa === "tipo" && (
           <>

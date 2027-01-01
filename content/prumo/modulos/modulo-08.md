@@ -98,6 +98,7 @@ Pense no que vem pela frente:
 - **Datas e situações que vêm aí:** festas, fim de ano, viagens, aniversário de uma perda, uma mudança no trabalho.
 - **Quem chamar:** duas pessoas, e o que pedir a cada uma.
 - **O que fazer:** abrir o plano para a vontade, deixar o combinado mais leve ou reler uma semana do programa.
+No exercício "Meu plano para os próximos meses", você escreve cada uma dessas coisas.
 
 ## Quando buscar mais ajuda
 
@@ -279,11 +280,11 @@ Fora da emergência, conte o que você usa a um [psicólogo](#profissionais:psic
 :::
 
 :::exercicio id=continuidade acao=ficha_continuidade
-**Meu plano para os próximos meses:** Escreva três sinais de que a vontade pode voltar e uma situação que vem aí. Quem chamar já vem do seu plano para a vontade. Exemplo: "Dormir mal. Festa de fim de ano."
+**Meu plano para os próximos meses:** Escreva três sinais de que a vontade pode voltar, uma situação que vem aí e o que pedir a quem você vai chamar. Quem chamar já vem do seu plano para a vontade. Exemplo: "Dormir mal. Festa de fim de ano."
 :::
 
 :::exercicio id=ajuda acao=profissional
-**Deixar um contato salvo:** Veja os profissionais parceiros e salve o contato de um deles antes de precisar.
+**Deixar um contato salvo:** Veja os profissionais parceiros, salve o contato de um deles no celular antes de precisar e escreva o nome no seu plano para os próximos meses.
 :::
 
 ## Onde buscar ajuda

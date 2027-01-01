@@ -65,7 +65,7 @@ Saber quais são as suas ajuda a se preparar para a próxima vez.
 
 Às vezes o uso começa horas antes, numa decisão que parecia boba. Por exemplo: deixar bebida em casa, passar "para dar um oi" num lugar onde tem, não contar a ninguém que está tentando mudar ou ficar com a noite livre.
 
-Repare quando pensar "eu dou conta", "não faz diferença" ou "eu tenho que passar lá". Se um desses pensamentos vier, espere um pouco antes de decidir.
+Repare quando pensar "eu dou conta", "não faz diferença" ou "eu tenho que passar lá". Se um desses pensamentos vier, espere um pouco antes de decidir. No exercício "Decisão que leva ao uso", você escreve qual costuma ser a sua.
 
 ## Outros jeitos de conseguir o mesmo
 
@@ -235,6 +235,14 @@ Escolha uma situação em que a vontade costuma vir e diga o que você vai fazer
 Ele aparece junto com o seu plano para a vontade.
 :::
 
+:::exercicio id=decisao acao=ficha_decisao
+**Decisão que leva ao uso**
+Escreva a escolha pequena que costuma levar você ao uso e o que vai fazer quando notar essa escolha. Ela aparece junto com o seu plano para a vontade.
+:::
+:::exercicio id=opcional_extrato acao=marcar familia=apostas
+**Olhar o extrato (opcional)**
+Abra o extrato do banco e do cartão dos últimos meses e veja em que dias você apostou e quanto. Depois, toque em "Marcar como feito".
+:::
 ## Onde pedir ajuda
 
 Os [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem atendem online, com valor social.

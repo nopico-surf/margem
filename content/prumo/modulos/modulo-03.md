@@ -68,7 +68,7 @@ Se você tem o costume de rezar ou de ficar em silêncio, essa também é uma bo
 
 A vontade também vem quando entra um dinheiro, numa comemoração ou depois de uma boa notícia.
 
-Decida antes como vão ser esses dias: com quem comemorar, onde, e o que fazer em vez de usar.
+Decida antes como vão ser esses dias: com quem comemorar, onde, e o que fazer em vez de usar. No exercício "Num dia bom", você escreve isso.
 
 ## O que tem no seu plano
 
@@ -210,6 +210,14 @@ Na próxima vez que a vontade vier, abra o plano e toque em "Esperar 15 minutos"
 Quando tiver testado uma vez, volte aqui e toque em "Marcar como feito".
 :::
 
+:::exercicio id=dia_bom acao=ficha_dia_bom
+**Num dia bom**
+Escreva com quem comemorar, onde e o que fazer em vez de usar. Depois, isso aparece junto com o seu plano para a vontade.
+:::
+:::exercicio id=opcional_avisos acao=marcar familia=apostas
+**Desligar os avisos de aposta (opcional)**
+Desligue as notificações e apague os aplicativos de aposta do celular. Depois, toque em "Marcar como feito".
+:::
 ## Onde pedir ajuda
 
 Os [psicólogos](#profissionais:psicologo) e [psiquiatras](#profissionais:psiquiatra) parceiros da Margem atendem online, com valor social.

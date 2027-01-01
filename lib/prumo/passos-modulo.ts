@@ -14,7 +14,7 @@ const NAO_SEGURAM_O_PASSO = new Set(["simulador", "diario"]);
 
 // Opcional (01/01/2027): falar com um profissional não depende só da pessoa, então não trava a semana e só
 // conta como feito quando ela marca.
-export const exercicioOpcional = (id: string) => id.startsWith("profissional");
+export const exercicioOpcional = (id: string) => id.startsWith("profissional") || id.startsWith("opcional");
 
 const seguraOPasso = (item: { id: string; acoes: string[] }) => !exercicioOpcional(item.id) && !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao));
 

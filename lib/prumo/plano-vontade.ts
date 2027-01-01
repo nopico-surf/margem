@@ -171,6 +171,8 @@ export type GuardadoNoAparelho = {
   opcoes: string[];
   // De "Meus motivos": o que o uso tira e o que fica melhor usando menos.
   motivos?: { tira: string; melhor: string };
+  // Pensamento respondido, decisão que leva ao uso e plano do dia bom.
+  preparou?: { rotulo: string; texto: string }[];
   // "O que me faz bem" (até 6 itens), para mostrar na crise sem depender da rede.
   gosta?: string[];
   pendentes: Array<{ desfecho: Desfecho; quando: string }>;
@@ -190,6 +192,11 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
           : null,
       respondeuQuando: lido.respondeuQuando === true,
       motivos: { tira: textoCurto((lido.motivos as Record<string, unknown> | undefined)?.tira, MAXIMO_TEXTO_PLANO), melhor: textoCurto((lido.motivos as Record<string, unknown> | undefined)?.melhor, MAXIMO_TEXTO_PLANO) },
+      preparou: Array.isArray(lido.preparou)
+        ? lido.preparou.flatMap((item: { rotulo?: unknown; texto?: unknown } | null) =>
+            typeof item?.rotulo === "string" && typeof item.texto === "string" ? [{ rotulo: textoCurto(item.rotulo, 80), texto: textoCurto(item.texto, 600) }] : [],
+          )
+        : [],
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
       gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)

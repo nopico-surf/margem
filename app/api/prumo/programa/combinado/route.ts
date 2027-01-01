@@ -2,6 +2,7 @@ import { alternarDiaFeito, dataValida, IDS_DIAS, segundaDaSemana } from "@/lib/f
 import { opcoesDoCombinado, sanitizarCombinado } from "@/lib/prumo/combinado";
 import { sanitizarRespostas, segurancaRespondida } from "@/lib/prumo/diagnostico";
 import { ID_VISITANTE } from "@/lib/prumo/entrada";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { conferirFerramentaDoModulo, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 
@@ -48,6 +49,21 @@ export async function GET(request: Request) {
   const { data, error } = await supabase.from("prumo_combinado").select(CAMPOS).eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle();
   if (error) return falhaAoLer(error.message);
 
+  // "Arrumar o ambiente": o que ajuda a cumprir aparece junto dos dias.
+  const ficha = await supabase.from("prumo_fichas").select("dados").eq("user_id", user.id).eq("ficha", "ambiente").maybeSingle();
+  if (ficha.error) console.error("[prumo] combinado: ler ambiente falhou:", ficha.error.message);
+  const ambiente = sanitizarFicha("ambiente", ficha.data?.dados);
+  const ajuda = (
+    [
+      ["Contar para", ambiente?.contar],
+      ["Silenciar", ambiente?.contato],
+      ["Tirar de casa", ambiente?.tirar],
+      ["Dinheiro", ambiente?.dinheiro],
+      ["Nos dias difíceis", ambiente?.nesses_dias],
+      ["Prêmio se você cumprir", ambiente?.premio],
+    ] as const
+  ).flatMap(([rotulo, texto]) => (typeof texto === "string" ? [{ rotulo, texto }] : []));
+
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
   const familias = familiasDasRespostas(respostas);
   const ultimo = limpar(data as Linha | null);
@@ -57,6 +73,7 @@ export async function GET(request: Request) {
       familias,
       atual: ultimo && ultimo.semana_inicio === segundaDaSemana(hoje) ? ultimo : null,
       anterior: ultimo,
+      ajuda,
     },
     semCache,
   );

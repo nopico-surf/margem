@@ -41,6 +41,31 @@ export const FICHAS = {
       { id: "mensagem", tipo: "texto", rotulo: "O que você vai escrever para alguém de confiança?", exemplos: ["Hoje foi difícil, me liga?", "Pode ficar comigo um pouco?"] },
     ],
   },
+  decisao: {
+    titulo: "Decisão que leva ao uso",
+    apoio: "É uma escolha que parece pequena e acaba levando ao uso, como passar num lugar onde você costuma usar.",
+    campos: [
+      { id: "decisao", tipo: "texto", rotulo: "Que escolha pequena costuma ser a sua?", exemplos: ["Deixar bebida em casa", "Passar onde costumo usar", "Não contar a ninguém", "Ficar com a noite livre"] },
+      { id: "fazer", tipo: "texto", rotulo: "O que você vai fazer quando notar essa escolha?", exemplos: ["Esperar antes de decidir", "Mudar de caminho", "Falar com alguém"] },
+    ],
+  },
+  dia_bom: {
+    titulo: "Num dia bom",
+    apoio: "A vontade de usar também vem quando entra dinheiro, numa festa ou depois de uma boa notícia. Decida antes como você vai comemorar.",
+    campos: [
+      { id: "quem", tipo: "texto", rotulo: "Com quem você vai comemorar?" },
+      { id: "onde", tipo: "texto", rotulo: "Onde?", exemplos: ["Em casa", "Na casa de alguém", "Num restaurante", "Num parque"] },
+      { id: "fazer", tipo: "texto", rotulo: "O que você vai fazer em vez de usar?", exemplos: ["Comer algo bom", "Ver um filme", "Comprar uma coisa para mim"] },
+    ],
+  },
+  pedido: {
+    titulo: "Pedir ajuda a alguém",
+    apoio: "Escreva uma mensagem curta: diga algo bom sobre a pessoa, conte o que você quer mudar e peça uma coisa, com dia ou lugar.",
+    campos: [
+      { id: "quem", tipo: "texto", rotulo: "Para quem você vai pedir?" },
+      { id: "mensagem", tipo: "texto", rotulo: "A sua mensagem", exemplos: ["Gosto de sair com você. Estou tentando mudar uma coisa. Me chama para caminhar no sábado?"] },
+    ],
+  },
   ambiente: {
     titulo: "Arrumar o ambiente",
     apoio: "Mudanças pequenas para o uso ficar menos à mão. Preencha só o que fizer sentido.",
@@ -49,6 +74,8 @@ export const FICHAS = {
       { id: "contato", tipo: "texto", rotulo: "Contato, grupo ou aplicativo para silenciar" },
       { id: "dinheiro", tipo: "texto", rotulo: "Onde deixar o dinheiro ou o cartão" },
       { id: "dias", tipo: "chips", rotulo: "Dias mais difíceis", opcoes: DIAS },
+      { id: "nesses_dias", tipo: "texto", rotulo: "O que fazer nos dias mais difíceis" },
+      { id: "contar", tipo: "texto", rotulo: "Para quem você vai contar o seu combinado da semana" },
       { id: "premio", tipo: "texto", rotulo: "Algo bom para os dias que derem certo", exemplos: ["Uma comida", "Um passeio", "Um tempo seu"] },
     ],
   },
@@ -95,6 +122,7 @@ export const FICHAS = {
       { id: "sinais", tipo: "linhas", rotulo: "Sinais de que a vontade pode voltar", linhas: 3, colunas: uma("Sinal"), exemplos: ["Dormir mal"] },
       { id: "situacao", tipo: "texto", rotulo: "Uma situação de risco que vem aí", exemplos: ["Uma festa de fim de ano"] },
       { id: "fazer", tipo: "texto", rotulo: "O que você vai fazer nela" },
+      { id: "pedir", tipo: "texto", rotulo: "O que pedir a cada pessoa que você vai chamar" },
       { id: "servico", tipo: "texto", rotulo: "Um serviço ou profissional" },
     ],
   },

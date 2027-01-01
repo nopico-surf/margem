@@ -13,3 +13,7 @@ Tudo interligado (01/01/2027):
 - Exercício opcional (não trava a semana e só conta quando a pessoa marca): id começando com "profissional".
 - Toda resposta salva tem onde voltar. "Meus motivos": o que o uso dá volta na lista do que faz bem; o que tira e o que melhora, na "Vontade"; daqui a um ano, ao refazer as notas; o que ajuda, no "Se eu escorregar".
 - O texto não diz que o programa ou o celular "ajudou pouco". Diz que pode funcionar melhor junto com acompanhamento.
+
+## Semanas 2 a 8 (01/01/2027)
+
+Mesma regra da semana 1. Fichas "decisao" (semana 2), "dia_bom" (3) e "pedido" (5); "dia_bom" e "decisao" e o último pensamento respondido aparecem na tela da vontade; o que está em "Arrumar o ambiente" aparece no combinado. Exercício com id começando por "opcional" ou "profissional" não trava a semana.

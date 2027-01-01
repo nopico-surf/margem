@@ -73,6 +73,21 @@ export async function GET(request: Request) {
   const ficha = sanitizarFicha("motivos", motivos.data?.dados);
   const proteger = ficha?.proteger;
   if (!plano.motivo && typeof proteger === "string") plano.motivo = proteger;
+  // O que ela preparou em outras semanas e serve na hora.
+  const [outras, pensado] = await Promise.all([
+    supabase.from("prumo_fichas").select("ficha, dados").eq("user_id", user.id).in("ficha", ["decisao", "dia_bom"]),
+    supabase.from("prumo_problemas").select("pensamento, resposta").eq("user_id", user.id).not("pensamento", "is", null).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  if (outras.error) console.error("[prumo] plano da vontade: ler fichas falhou:", outras.error.message);
+  if (pensado.error) console.error("[prumo] plano da vontade: ler pensamento falhou:", pensado.error.message);
+  const daFicha = (id: "decisao" | "dia_bom") => sanitizarFicha(id, outras.data?.find((linha) => linha.ficha === id)?.dados);
+  const comRotulo = (rotulo: string, valor: unknown) => (typeof valor === "string" && valor ? `${rotulo}: ${valor}` : "");
+  const juntar = (partes: unknown[]) => partes.filter((parte) => typeof parte === "string" && parte).join(". ");
+  const preparou = [
+    { rotulo: "Se o pensamento vier", texto: pensado.data?.pensamento && pensado.data?.resposta ? `“${pensado.data.pensamento}”. Você responde: “${pensado.data.resposta}”` : "" },
+    { rotulo: "A decisão para ficar de olho", texto: juntar([daFicha("decisao")?.decisao, daFicha("decisao")?.fazer]) },
+    { rotulo: "Se for um dia bom", texto: juntar([comRotulo("comemorar com", daFicha("dia_bom")?.quem), comRotulo("onde", daFicha("dia_bom")?.onde), comRotulo("em vez de usar", daFicha("dia_bom")?.fazer)]) },
+  ].filter((item) => item.texto);
   const textoDoGatilho = typeof gatilho.data?.gatilho === "string" ? gatilho.data.gatilho : "";
   const planoDoGatilho = typeof gatilho.data?.plano === "string" ? gatilho.data.plano.trim() : "";
 
@@ -81,6 +96,7 @@ export async function GET(request: Request) {
       plano,
       salvo: Boolean(salvo.data),
       respondeuQuando: respondeuQuando(respostas),
+      preparou,
       // O resto de "Meus motivos" que ajuda na hora: aparece junto do motivo.
       motivos: {
         tira: typeof ficha?.tira === "string" ? ficha.tira : "",

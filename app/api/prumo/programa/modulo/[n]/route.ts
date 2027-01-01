@@ -1,5 +1,4 @@
 import { naoAutorizado } from "@/lib/familia/auth-servidor";
-import { exercicioOpcional } from "@/lib/prumo/passos-modulo";
 import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
@@ -135,7 +134,7 @@ export async function POST(request: Request, contexto: Contexto) {
       .from("prumo_exercicios")
       .upsert({ ...linha, item: corpo.item as string }, { onConflict: "user_id,modulo,item", ignoreDuplicates: true });
     // Quem já falou com um profissional na semana 1 não precisa marcar o contato de novo na semana 8.
-    if (!error && modulo.numero === 1 && exercicioOpcional(corpo.item as string)) {
+    if (!error && modulo.numero === 1 && (corpo.item as string).startsWith("profissional")) {
       const contato = await supabase
         .from("prumo_exercicios")
         .upsert({ user_id: user.id, modulo: 8, item: "ajuda" }, { onConflict: "user_id,modulo,item", ignoreDuplicates: true });

@@ -75,7 +75,7 @@ Escolha um dos dois. Na semana que vem, você escolhe de novo.
 
 ## O que ajuda a cumprir
 
-Escolha uma destas coisas para começar:
+No exercício "Arrumar o ambiente", você escreve o que vai fazer. O que você escrever aparece junto do seu combinado. Comece por uma destas coisas:
 
 - Conte o combinado para uma pessoa de confiança.
 - Silencie o grupo que chama para usar.
@@ -225,6 +225,8 @@ Acontece, e não apaga os dias que deram certo. O perigo é pensar "já estrague
 
 Pare, vá para outro lugar e fale com alguém. No dia seguinte, veja o que aconteceu antes. Depois, mantenha o combinado ou deixe mais leve.
 
+Em Ferramentas, "Meu plano se eu escorregar" mostra o que você já decidiu.
+
 Se você não está conseguindo cumprir o combinado, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar.
 
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
@@ -266,7 +268,7 @@ Ele fica em Ferramentas, em Meu combinado. Dá para mudar quando precisar.
 :::exercicio id=ambiente acao=ficha_ambiente
 **Arrumar o ambiente**
 
-Escreva o que tirar de casa, que contato silenciar, onde deixar o dinheiro e quais são os dias mais difíceis.
+Escreva o que vai ajudar você a cumprir: para quem contar, que contato silenciar, onde deixar o dinheiro e o que fazer nos dias mais difíceis.
 :::
 
 :::exercicio id=bloqueio acao=marcar familia=apostas
