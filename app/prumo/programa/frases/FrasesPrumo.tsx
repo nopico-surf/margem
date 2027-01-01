@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -32,6 +33,7 @@ export function FrasesPrumo() {
   const [propria, setPropria] = useState("");
   const [salvando, setSalvando] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(aba.aberta);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [escolhidas, setEscolhidas] = useState<string[]>([]);
   const [copiada, setCopiada] = useState<string | null>(null);
@@ -144,7 +146,8 @@ export function FrasesPrumo() {
           ))}
         </>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.frases} rotuloIr="Voltar" hrefIr={voltarPara} onFechar={aba.fechar} />
+      {volta?.(true)}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.frases} rotuloIr="Voltar" hrefIr={voltarPara} onFechar={aba.fechar} />
     </section>
   );
 }

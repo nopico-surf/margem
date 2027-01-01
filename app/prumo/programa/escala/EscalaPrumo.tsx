@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -93,6 +94,7 @@ type Rascunho = {
   conferidos: boolean[];
   conferiu: boolean;
   metaSalva: Meta | null;
+  corrigindo?: boolean;
 };
 
 // As etapas até a guardada, para o voltar continuar levando à anterior.
@@ -142,6 +144,9 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [salvandoMeta, setSalvandoMeta] = useState(false);
   const aba = useAbaConcluida();
   const [naoSalvou, setNaoSalvou] = useState(false);
+  // Veio do "Editar notas": salvar corrige as últimas notas em vez de criar outras.
+  const [corrigindo, setCorrigindo] = useState(false);
+  const volta = useVoltaExercicio(aberta && (etapa.tela === "resultado" || etapa.tela === "salva"));
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   // Veio do "Editar" da conferência: o Continuar volta pra ela.
   const [editando, setEditando] = useState(false);
@@ -168,8 +173,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (!ativo) return;
       const ultima = escalas[0]?.notas ?? null;
       setOrigem(origemDaUrl);
-      // Refazendo, a anterior é a última; abrindo uma escala já feita ("Ver a comparação"), é a de antes dela.
-      if (origemDaUrl === "modulo7") setAnterior(etapaDaUrl ? (escalas[1]?.notas ?? null) : ultima);
+      // Notas já dadas nesta parte do programa: abre salvo, não do zero. Na semana 7, só valem as dadas nela.
+      const jaDadas = Boolean(ultima) && (origemDaUrl !== "modulo7" || escalas[0].origem === "modulo7");
+      // Refazendo, a anterior é a última; abrindo uma escala já feita, é a de antes dela.
+      if (origemDaUrl === "modulo7") setAnterior(etapaDaUrl || jaDadas ? (escalas[1]?.notas ?? null) : ultima);
       setMetaAtiva(meta);
       const sugerida = ultima ? areaSugerida(ultima) : null;
       if (etapaDaUrl === "editar" && meta && (!guardado || guardado.etapa.tela === "salva" || guardado.etapa.tela === "resultado")) {
@@ -195,6 +202,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         setConferidos(guardado.conferidos);
         setConferiu(guardado.conferiu);
         setMetaSalva(guardado.metaSalva);
+        setCorrigindo(guardado.corrigindo ?? false);
         retomar(caminhoAte(guardado.etapa));
         return setAberta(true);
       }
@@ -208,7 +216,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       } else if (etapaDaUrl === "criar" && ultima) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
-      } else if (etapaDaUrl === "meta" && ultima) {
+      } else if (ultima && (etapaDaUrl === "meta" || (!etapaDaUrl && jaDadas))) {
         setNotas(ultima);
         trocar({ tela: "resultado" });
       }
@@ -233,7 +241,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
 
   useEffect(() => {
     if (!aberta) return;
-    const dados: Rascunho = { etapa, notas, anterior, area, texto, dias, momento, confianca, manterConfianca, obstaculo, seAcontecer, editando, conferidos, conferiu, metaSalva };
+    const dados: Rascunho = { etapa, notas, anterior, area, texto, dias, momento, confianca, manterConfianca, obstaculo, seAcontecer, editando, conferidos, conferiu, metaSalva, corrigindo };
     // Resultado e meta salva já estão na conta: só voltam ao atualizar a página, senão não daria para refazer.
     if (etapa.tela === "resultado" || etapa.tela === "salva") rascunho.encerrar(dados);
     else rascunho.guardar(dados);
@@ -246,9 +254,10 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   async function terminarEscala(finais: Notas) {
     setSalvandoEscala(true);
     setNaoSalvou(false);
-    const resposta = await chamarApi(ROTA_ESCALA, { method: "POST", body: JSON.stringify({ origem, notas: finais }) }).catch(() => null);
+    const resposta = await chamarApi(ROTA_ESCALA, { method: "POST", body: JSON.stringify({ origem, notas: finais, corrigir: corrigindo }) }).catch(() => null);
     setSalvandoEscala(false);
     if (!resposta?.ok) return setNaoSalvou(true);
+    setCorrigindo(false);
     concluir({ tela: "resultado" });
   }
 
@@ -431,6 +440,18 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             );
           })}
         </ul>
+        {volta?.(etapa.tela === "resultado")}
+        <Button
+          variante="transparent"
+          tamanho="medium"
+          larguraTotal
+          onClick={() => {
+            setCorrigindo(true);
+            irPara({ tela: "area", indice: 0 });
+          }}
+        >
+          Editar notas
+        </Button>
       </section>
     );
   }
@@ -706,17 +727,20 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       ) : (
         <>
           <p className="text-large">{TEXTOS_META.ondeAchar}</p>
-          <div className="familia-acoes">
-            <Button tamanho="medium" larguraTotal href={`/prumo/programa/semana/${moduloDeVolta}`}>
-              Voltar à semana
-            </Button>
-            <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-              Voltar ao início
-            </Button>
-          </div>
+          {volta?.() ?? (
+            <div className="familia-acoes">
+              <Button tamanho="medium" larguraTotal href={`/prumo/programa/semana/${moduloDeVolta}`}>
+                Voltar à semana
+              </Button>
+              <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+                Voltar ao início
+              </Button>
+            </div>
+          )}
         </>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/semana/${moduloDeVolta}`} onFechar={aba.fechar} />
+      {vendo && volta?.(true)}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/semana/${moduloDeVolta}`} onFechar={aba.fechar} />
     </section>
   );
 }

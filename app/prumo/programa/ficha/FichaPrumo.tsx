@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -52,6 +53,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(salvo);
   const [falhou, setFalhou] = useState(false);
   const [risco, setRisco] = useState(false);
 
@@ -344,16 +346,18 @@ function Formulario({ id }: { id: IdDaFicha }) {
           <p className="prumo-aviso-salvo label-medium-medium" role="status">
             Salvo. Fica em Ferramentas.
           </p>
-          <Button tamanho="medium" larguraTotal onClick={() => voltarTela(router, FERRAMENTAS)}>
-            Voltar
-          </Button>
+          {volta?.() ?? (
+            <Button tamanho="medium" larguraTotal onClick={() => voltarTela(router, FERRAMENTAS)}>
+              Voltar
+            </Button>
+          )}
         </>
       ) : (
         <Button tamanho="medium" larguraTotal disabled={!preenchida} carregando={salvando} onClick={() => void salvar()}>
           Salvar
         </Button>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.ficha} rotuloIr="Voltar" hrefIr={FERRAMENTAS} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.ficha} rotuloIr="Voltar" hrefIr={FERRAMENTAS} onFechar={aba.fechar} />
     </section>
   );
 }

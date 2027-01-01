@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { traco } from "@/lib/icones-traco";
 
@@ -39,7 +39,7 @@ type PainelInferiorProps = { visivel: boolean } & (
     }
   | { variante: "continuar"; onContinuar?: () => void; texto?: string; desabilitado?: boolean; carregando?: boolean; erro?: string }
   | { variante: "pix"; texto: string; onGerar?: () => void; carregando?: boolean }
-  | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onIr?: () => void; onFechar?: () => void }
+  | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onIr?: () => void; onFechar?: () => void; botoes?: ReactNode }
 );
 
 // Check do `concluido`: o mesmo desenho do GlifoCheckCircle (grade 24, traço redondo), em 96 px, com
@@ -107,9 +107,11 @@ export function PainelInferior(props: PainelInferiorProps) {
               <p className="text-large">{props.apoio}</p>
               {props.aviso && <p className="text-medium-regular painel-inferior-aviso">{props.aviso}</p>}
             </div>
-            <Button tamanho="medium" larguraTotal {...(props.onIr ? { onClick: props.onIr } : { href: props.hrefIr })}>
-              {props.rotuloIr}
-            </Button>
+            {props.botoes ?? (
+              <Button tamanho="medium" larguraTotal {...(props.onIr ? { onClick: props.onIr } : { href: props.hrefIr })}>
+                {props.rotuloIr}
+              </Button>
+            )}
           </div>
         </div>
       </>

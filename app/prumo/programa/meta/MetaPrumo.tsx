@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -38,6 +39,7 @@ export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinenci
   const [salva, setSalva] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(aba.aberta);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -130,7 +132,8 @@ export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinenci
           {T.salva}
         </p>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.meta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+      {volta?.(true)}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.meta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

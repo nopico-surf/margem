@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -68,6 +69,7 @@ export function VontadePrumo() {
   const [dados, setDados] = useState<GuardadoNoAparelho | null>(null);
   const [desfecho, setDesfecho] = useState<Desfecho | null>(null);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(desfecho === "passou" || desfecho === "ainda_nao");
   // Início da espera de 15 minutos (horário do aparelho). Não é guardada: fechar a tela zera.
   const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
   const [agora, setAgora] = useState(0);
@@ -416,7 +418,8 @@ export function VontadePrumo() {
           {T.editar}
         </Button>
       </div>
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.vontade} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+      {volta?.()}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.vontade} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

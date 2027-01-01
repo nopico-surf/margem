@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
@@ -70,6 +71,7 @@ export function EditarPlanoVontade({
   const [falhou, setFalhou] = useState(false);
   const [risco, setRisco] = useState(false);
   const [salvando, setSalvando] = useState(false);
+  const volta = useVoltaExercicio(aviso !== null);
 
   const plano = dados.plano;
 
@@ -353,6 +355,7 @@ export function EditarPlanoVontade({
       <Button tamanho="medium" larguraTotal onClick={aoVerComoFica}>
         {T.verComoFica}
       </Button>
+      {volta?.(true)}
     </section>
   );
 }

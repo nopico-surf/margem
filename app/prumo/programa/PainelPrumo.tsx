@@ -1,5 +1,6 @@
 "use client";
 
+import { esquecerExercicio } from "@/lib/prumo/volta-exercicio";
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { guardarEntradaPrumo, HREF_CADASTRO_PRUMO } from "@/lib/prumo/entrada";
 import { useEffect, useState } from "react";
@@ -117,6 +118,8 @@ export function PainelPrumo({
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   const [psicologos, setPsicologos] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
+
+  useEffect(() => esquecerExercicio(), []);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;

@@ -1,5 +1,6 @@
 "use client";
 
+import { esquecerExercicio } from "@/lib/prumo/volta-exercicio";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -19,6 +20,8 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
   const { dados, semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
   const semana = semanas?.find((item) => item.numero === numero);
   const fechada = semanas !== null && !semana?.abre;
+
+  useEffect(() => esquecerExercicio(), []);
 
   useEffect(() => {
     if (fechada) router.replace(HREFS_PAINEL_PRUMO.semanas);

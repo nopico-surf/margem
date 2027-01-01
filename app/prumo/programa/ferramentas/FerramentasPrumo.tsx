@@ -1,5 +1,7 @@
 "use client";
 
+import { esquecerExercicio } from "@/lib/prumo/volta-exercicio";
+import { useEffect } from "react";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { HREF_DUVIDAS_PRUMO, PRUMO_DUVIDAS_LIGADO } from "@/lib/prumo/config";
@@ -69,6 +71,8 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
 
 export function FerramentasPrumo() {
   const { dados, falhou } = useDadosDoPrograma({});
+
+  useEffect(() => esquecerExercicio(), []);
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>

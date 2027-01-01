@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
@@ -116,6 +117,7 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
   }, [historico, esperando, falha]);
 
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(etapa === "feedback");
   const turnos = historico.filter((fala) => fala.autor === "familiar").length;
   const hrefVolta = moduloDeOrigem ? HREFS_PAINEL_PRUMO.semana(moduloDeOrigem) : HREF_PAINEL_PRUMO;
   const rotuloVolta = moduloDeOrigem ? T.voltarModulo(moduloDeOrigem) : T.voltarPainel;
@@ -251,10 +253,12 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
         </ul>
         <h2 className="header-medium">{T.frase}</h2>
         <p className="familia-fala text-large">{feedback.frase_para_levar}</p>
-        <Button tamanho="medium" larguraTotal href={hrefVolta}>
-          {rotuloVolta}
-        </Button>
-        <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.treino} rotuloIr={rotuloVolta} hrefIr={hrefVolta} onFechar={aba.fechar} />
+        {volta?.() ?? (
+          <Button tamanho="medium" larguraTotal href={hrefVolta}>
+            {rotuloVolta}
+          </Button>
+        )}
+        <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.treino} rotuloIr={rotuloVolta} hrefIr={hrefVolta} onFechar={aba.fechar} />
       </section>
     );
   }

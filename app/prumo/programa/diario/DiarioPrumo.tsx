@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { Fragment, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -120,6 +121,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   // Aba de conclusão. Com o passo 3 novo, fala da semana; senão, só do dia. Fica com o último conteúdo enquanto desce.
   const [conclusao, setConclusao] = useState<{ semana: number; completa: boolean } | null>(null);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(salvo !== null && !emLinha);
   // Ao sair, o "Dia registrado" some: voltando, a tela começa como da primeira vez (01/01/2027).
   useEffect(
     () => () => {
@@ -236,9 +238,11 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
           {!emLinha && (
             <>
               <p className="text-large">{TN.ondeAchar}</p>
-              <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-                {TN.voltarInicio}
-              </Button>
+              {volta?.() ?? (
+                <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+                  {TN.voltarInicio}
+                </Button>
+              )}
               <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => escolherDia(emLinha ? 0 : null)}>
                 {TN.outroDia}
               </Button>
@@ -341,6 +345,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
     <section className="familia-secao">
       {conteudo}
       <PainelInferior
+        botoes={volta?.()}
         variante="concluido"
         visivel={aba.aberta}
         titulo={conclusao?.completa ? TN.semanaConcluida(conclusao.semana) : TN.diaRegistrado}

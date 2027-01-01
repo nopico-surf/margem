@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
@@ -38,6 +39,7 @@ export function GostaPrumo() {
   const [verTodos, setVerTodos] = useState(false);
   const [tocouComTudoCheio, setTocouComTudoCheio] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(aba.aberta);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -154,6 +156,8 @@ export function GostaPrumo() {
         {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
       </div>
 
+      {volta?.(true)}
+
       {/* No celular o botão fica no painel fixo; do tablet para cima, aqui dentro da página. */}
       <div className="bv-continuar">
         <div className="painel-inferior-acoes apoio-salvar">
@@ -177,7 +181,7 @@ export function GostaPrumo() {
         erro={falhou ? TEXTOS_PAINEL_PRUMO.falhaAoSalvar : undefined}
         onContinuar={salvar}
       />
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.gosta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.gosta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

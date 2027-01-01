@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -60,6 +61,7 @@ export function RedePrumoTela() {
   const [salvando, setSalvando] = useState<string | null>(null);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(aba.aberta);
   const [textoDaAba, setTextoDaAba] = useState(TEXTOS_CONCLUIDO_PRUMO.redeMensagem);
 
   useEffect(() => {
@@ -85,7 +87,7 @@ export function RedePrumoTela() {
 
   const topo = <VoltarPrumo href={VOLTA} rotulo={T.voltar} />;
 
-  const rodape = (
+  const rodape = volta?.(true) ?? (
     <Button variante="secondary" tamanho="medium" larguraTotal href={VOLTA}>
       {T.voltar}
     </Button>
@@ -325,7 +327,7 @@ export function RedePrumoTela() {
       </div>
 
       <div className="familia-acoes">{rodape}</div>
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...textoDaAba} rotuloIr={T.voltar} hrefIr={VOLTA} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...textoDaAba} rotuloIr={T.voltar} hrefIr={VOLTA} onFechar={aba.fechar} />
     </section>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -156,6 +157,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
   const [dificuldade, setDificuldade] = useState<number | null>(null);
   const [salvo, setSalvo] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(Boolean(dados) && (etapa.tela === "mapa" || salvo));
   const [risco, setRisco] = useState(false);
   // Veio de um passo da vontade: depois de salvar, o botão devolve para lá em vez de levar ao início.
   const [daVontade, setDaVontade] = useState(false);
@@ -358,6 +360,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
           <section className="familia-secao">
             {registros}
             <div className="familia-acoes">{passos}</div>
+            {volta?.(true)}
           </section>
         </>
       );
@@ -378,6 +381,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
           )}
           {passos}
         </div>
+        {volta?.(true)}
       </section>
     );
   }
@@ -518,13 +522,14 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
             {T.continuar}
           </Button>
         )}
-        {ultimoDoPlano && salvo && (
+        {ultimoDoPlano && salvo && !volta && (
           <Button variante="secondary" tamanho="medium" larguraTotal {...(daVontade ? { onClick: continuarNaVontade } : { href: HREF_PAINEL_PRUMO })}>
             {daVontade ? T.continuar : T.voltarInicio}
           </Button>
         )}
       </div>
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr={daVontade ? T.continuar : T.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onIr={daVontade ? continuarNaVontade : undefined} onFechar={aba.fechar} />
+      {ultimoDoPlano && salvo && volta?.(true)}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr={daVontade ? T.continuar : T.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onIr={daVontade ? continuarNaVontade : undefined} onFechar={aba.fechar} />
     </section>
   );
 }

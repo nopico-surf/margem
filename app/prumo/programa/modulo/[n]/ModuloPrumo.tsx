@@ -1,5 +1,6 @@
 "use client";
 
+import { esquecerExercicio, marcarExercicio } from "@/lib/prumo/volta-exercicio";
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { voltarTela } from "@/lib/voltar";
@@ -264,6 +265,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
+    esquecerExercicio();
     let ativo = true;
     (async () => {
       // O rascunho vai junto com o módulo: um esperando o outro somava até 1 s.
@@ -575,6 +577,14 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
           onEscolher={(id, valor) => void escolher(id, valor)}
           exercicio={
             itens.length > 0 && (
+              // Marca de qual semana o exercício foi aberto, para ele terminar voltando para cá.
+              <div
+                className="familia-secao"
+                onClickCapture={(evento) => {
+                  const href = (evento.target as Element).closest("a")?.getAttribute("href");
+                  if (href?.startsWith("/prumo/programa/")) marcarExercicio(numero, href);
+                }}
+              >
               <ExercicioSemana
                 modulo={numero}
                 itens={itens}
@@ -588,6 +598,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
                 origemDosProfissionais="prumo"
                 hrefTreino={hrefTreinoPrumo}
               />
+              </div>
             )
           }
           resumo={<ResumoDoPrumo meta={meta} combinado={dados.combinado} />}

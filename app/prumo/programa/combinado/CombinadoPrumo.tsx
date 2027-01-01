@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -111,6 +112,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   const [falhouAoMarcar, setFalhouAoMarcar] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(salvo);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -274,10 +276,12 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         </div>
         {marcacao}
         <p className="text-large">{TN.ondeAchar}</p>
-        <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {TN.voltarInicio}
-        </Button>
-        <PainelInferior variante="concluido" visivel={aba.aberta} {...(tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+        {volta?.() ?? (
+          <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+            {TN.voltarInicio}
+          </Button>
+        )}
+        <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...(tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
       </section>
     );
   }

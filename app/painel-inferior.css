@@ -236,6 +236,11 @@
   }
 }
 
+/* Dois botões (fim de exercício do Prumo): a mesma largura do botão único. */
+.painel-inferior[data-variante="concluido"] .familia-acoes {
+  width: 100%;
+}
+
 /* Galeria /ui: o painel fica estático dentro do palco, sem fundo escurecido e sem a altura de 70%. */
 .galeria-palco-painel .painel-inferior-fundo {
   display: none;

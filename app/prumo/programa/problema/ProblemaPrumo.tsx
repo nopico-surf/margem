@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
@@ -113,6 +114,7 @@ function Passos() {
   const [hora, setHora] = useState<number | null>(null);
   const [salvo, setSalvo] = useState<Problema | null>(null);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(tela === "salvo" || tela === "ver");
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
 
@@ -266,9 +268,11 @@ function Passos() {
           </div>
         )}
         <div className="familia-acoes">
-          <Button tamanho="medium" larguraTotal href={VOLTA}>
-            {TEXTOS_PROBLEMA.confirmacaoVoltar}
-          </Button>
+          {volta?.() ?? (
+            <Button tamanho="medium" larguraTotal href={VOLTA}>
+              {TEXTOS_PROBLEMA.confirmacaoVoltar}
+            </Button>
+          )}
           <Button
             variante="secondary"
             tamanho="medium"
@@ -289,7 +293,7 @@ function Passos() {
             {TEXTOS_PROBLEMA.resolverOutro}
           </Button>
         </div>
-        <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.problema} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
+        <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.problema} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
       </section>
     );
   }
@@ -513,6 +517,7 @@ function Pensamento() {
   const [salvo, setSalvo] = useState(false);
   const [salvos, setSalvos] = useState<PensamentoSalvo[]>([]);
   const aba = useAbaConcluida();
+  const volta = useVoltaExercicio(salvo);
 
   async function lerSalvos(resposta: Response | null) {
     if (resposta?.ok) setSalvos(((await resposta.json()) as { pensamentos: PensamentoSalvo[] }).pensamentos);
@@ -612,9 +617,11 @@ function Pensamento() {
       )}
       {salvo ? (
         <div className="familia-acoes">
-          <Button tamanho="medium" larguraTotal href={VOLTA}>
-            {TEXTOS_PROBLEMA.confirmacaoVoltar}
-          </Button>
+          {volta?.() ?? (
+            <Button tamanho="medium" larguraTotal href={VOLTA}>
+              {TEXTOS_PROBLEMA.confirmacaoVoltar}
+            </Button>
+          )}
           <Button
             variante="secondary"
             tamanho="medium"
@@ -647,7 +654,7 @@ function Pensamento() {
           ))}
         </>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.pensamento} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.pensamento} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
     </section>
   );
 }
