@@ -193,7 +193,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                           alvoExterno
                           aria-label={`Abrir WhatsApp de ${pessoa.nome}`}
                         >
-                          <IconeWhatsappBotao /> Abrir WhatsApp
+                          <IconeWhatsappBotao /> {formatarWhatsapp(pessoa.whatsapp)}
                         </Button>
                       )}
                     </td>
