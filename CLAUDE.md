@@ -190,6 +190,7 @@ Não são preferência de estilo. São critério de aceite.
 - **Cartões lado a lado: título e subtítulo alinhados.** Decidido em 31/12/2026. Título na mesma altura em um e outro, subtítulo também, e o mesmo para botão e foto, em qualquer largura, mesmo que um texto quebre em mais linhas. Resolver com linhas de grid compartilhadas (`subgrid`, como em `app/footer.css`) e conferir na tela larga.
 - **Largura igual, e transparente só à esquerda.** Decidido em 01/01/2027. Botões da mesma tela têm o mesmo tamanho, inclusive a largura (empilhados: `larguraTotal`). `transparent` só alinhado à esquerda e com `semPadding` (sem mouse over, o padding faz parecer desalinhado); se não for assim, vira `secondary`.
 - **Todo campo de preenchimento tem máscara.** Decidido em 01/01/2027. WhatsApp, CPF, data, valor e os demais, igual em toda tela, reaproveitando a máscara que já existe.
+- **Check marcado é preenchido.** Decidido em 01/01/2027. Quadrado preenchido e o ícone dentro em outra cor, nunca só o contorno (`Checkbox`, `GlifoCheckBox`).
 - **Link só dentro de texto corrido.** Decidido em 01/01/2027. Verde e sublinhado, no claro e no escuro (estilo em `app/globals.css`). Link isolado vira `Button` `transparent`.
 - **O canto do botão diz o que ele faz.** Decidido em 01/01/2027. Totalmente arredondado: abre ou mostra algo sem sair da tela. Menos arredondado: ação principal ou avançar. Aviso amarelo continua todo arredondado (regra acima).
 - **Copy conversacional não tem título de seção.** Prosa corrida, uma pessoa falando com outra.
