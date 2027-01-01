@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { aoTocarLinkDoPrograma, ehLinkDoPrograma } from "@/lib/prumo/link-do-programa";
 import { Loader } from "./Loader";
 
 // Figma: página Button core, componente `button`.
@@ -74,6 +76,21 @@ export function Button({
       )}
     </>
   );
+
+  if (href && !alvoExterno && ehLinkDoPrograma(href)) {
+    return (
+      <Link
+        {...atributos}
+        href={href}
+        onClick={(evento) => {
+          onClick?.();
+          aoTocarLinkDoPrograma(evento, href);
+        }}
+      >
+        {conteudo}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

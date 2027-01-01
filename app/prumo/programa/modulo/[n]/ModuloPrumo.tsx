@@ -266,6 +266,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     if (recarregarSemGtm()) return;
     let ativo = true;
     (async () => {
+      // O rascunho vai junto com o módulo: um esperando o outro somava até 1 s.
+      const lendoRascunho = rascunho.ler().catch(() => null);
       const paraOLogin = () => {
         guardarVolta(`${HREF_PAINEL_PRUMO}/modulo/${numero}`);
         router.replace("/prumo/conta");
@@ -284,7 +286,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       }
       if (!resposta.ok) return;
       const lidos = (await resposta.json()) as Dados;
-      const naConta = (await rascunho.ler())?.dados.id;
+      const naConta = (await lendoRascunho)?.dados.id;
       if (!ativo) return;
       const parou = naConta ?? lerPassoGuardado(numero);
       rascunho.guardar({ id: parou });
@@ -298,6 +300,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     })();
     return () => {
       ativo = false;
+      // A tela sai mas fica guardada: sem isto, voltaria com a aba de conclusão aberta, ou mandaria de novo
+      // para as perguntas de segurança já respondidas.
+      setAbaConcluida(false);
+      setDados((atual) => (atual?.perguntarSeguranca ? null : atual));
     };
     // Só na abertura: o router não muda o que a leitura faz.
   }, [numero]);

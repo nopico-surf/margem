@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { aoTocarLinkDoPrograma, ehLinkDoPrograma } from "@/lib/prumo/link-do-programa";
 import { IconeFecharHeader, IconeVoltar, LogoMargem, LogoMargemIcone } from "@/components/icons";
 import { BotaoMenu } from "@/components/ui/BotaoMenu";
 import { Button } from "@/components/ui/Button";
@@ -61,7 +63,18 @@ export function Header({ onOpenMenu, hrefDoLogo, onLogoClick, onVoltar, onFechar
           <IconeVoltar />
         </button>
       )}
-      {hrefDoLogo ? (
+      {hrefDoLogo && ehLinkDoPrograma(hrefDoLogo) ? (
+        <Link
+          href={hrefDoLogo}
+          aria-label="Ir para o início"
+          onClick={(evento) => {
+            onLogoClick?.();
+            aoTocarLinkDoPrograma(evento, hrefDoLogo);
+          }}
+        >
+          {logo}
+        </Link>
+      ) : hrefDoLogo ? (
         <a href={hrefDoLogo} aria-label="Ir para o início" onClick={onLogoClick}>
           {logo}
         </a>
