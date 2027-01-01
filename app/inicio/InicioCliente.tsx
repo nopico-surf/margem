@@ -17,7 +17,7 @@ import { CardPublico } from "@/components/bem-vindo/CardPublico";
 import { Button } from "@/components/ui/Button";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { CARDS_HOME } from "@/lib/cards-home";
-import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, recusar, type ContextoConsentimento } from "@/lib/consentimento";
+import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, jaViuAviso, marcarAvisoVisto, recusar, type ContextoConsentimento } from "@/lib/consentimento";
 import { registrar, track } from "@/lib/mixpanel";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
@@ -28,6 +28,7 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
   const router = useRouter();
   const [consentiu, setConsentiu] = useState(false);
   const [cookiesVisivel, setCookiesVisivel] = useState(false);
+  const [momento, setMomento] = useState<"abertura" | "uso">("abertura");
   // O que a pessoa tentou fazer sem ter consentido. Roda se ela aceitar, e se perde se ela recusar:
   // nada é gravado nem enviado, o card não abre e o texto continua no campo.
   const acaoPendente = useRef<(() => void) | null>(null);
@@ -37,13 +38,12 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
   const [menuOpen, setMenuOpen] = useState(false);
   const paginaRef = useRef<HTMLElement>(null);
 
-  // Quem ainda não respondeu ao painel o vê logo ao abrir. Quem recusou nesta aba não: o painel volta
-  // a cada tentativa de conversar (card ou campo livre), não a cada abertura. Só depois de montar, pra
-  // o painel entrar subindo em vez de já nascer no lugar.
+  // Ao abrir, quem ainda não viu o aviso curto o vê. O aceite é pedido a cada tentativa de conversar
+  // (card ou campo livre) sem ele. Só depois de montar, pra o painel entrar subindo.
   useEffect(() => {
     const jaAceitou = jaConsentiu();
     setConsentiu(jaAceitou);
-    if (jaAceitou || jaRecusou()) return;
+    if (jaAceitou || jaRecusou() || jaViuAviso()) return;
     // Quem respondeu antes do tempo (tocou num card) não vê o painel voltar.
     const espera = setTimeout(() => {
       if (!jaConsentiu() && !jaRecusou()) setCookiesVisivel(true);
@@ -106,6 +106,7 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
     }
     acaoPendente.current = acao;
     gatilho.current = motivo;
+    setMomento("uso");
     (document.activeElement as HTMLElement | null)?.blur();
     setCookiesVisivel(true);
   }
@@ -123,6 +124,11 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
     recusar({ rota: "/inicio", gatilho: gatilho.current });
     setCookiesVisivel(false);
     acaoPendente.current = null;
+  }
+
+  function entendi() {
+    marcarAvisoVisto("/inicio");
+    setCookiesVisivel(false);
   }
 
   function verDados(origem: "painel" | "importante") {
@@ -279,7 +285,9 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
 
       <PainelInferior
         variante="cookies"
+        momento={momento}
         visivel={cookiesVisivel}
+        onEntendi={entendi}
         onAceitar={aceitarPersonalizacao}
         onRecusar={navegarSemPersonalizacao}
         onVerDados={() => verDados("painel")}

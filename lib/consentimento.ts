@@ -50,6 +50,22 @@ export function conceder(contexto: ContextoConsentimento) {
     .catch(() => track("consentimento_falhou"));
 }
 
+// "Entendi" no aviso da primeira visita: só fecha o aviso, não vale como aceite da personalização.
+export function jaViuAviso(): boolean {
+  try {
+    return window.localStorage.getItem("margem-aviso-visto") === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function marcarAvisoVisto(rota: string) {
+  try {
+    window.localStorage.setItem("margem-aviso-visto", "true");
+  } catch {}
+  track("aviso_medicao_fechado", { rota });
+}
+
 // A recusa não vai pro localStorage nem pro cookie: quem recusou vê o painel de novo na próxima visita.
 // Fica só na aba (sessionStorage), pra o painel não voltar a cada tela. Tocar num card ou enviar o
 // campo livre reabre o painel do mesmo jeito, porque conversar depende do aceite.

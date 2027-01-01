@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { PainelInferior } from "@/components/ui/PainelInferior";
-import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, recusar } from "@/lib/consentimento";
+import { ESPERA_DO_PAINEL_MS, conceder, jaConsentiu, jaRecusou, jaViuAviso, marcarAvisoVisto } from "@/lib/consentimento";
 import { gravarTela, track } from "@/lib/mixpanel";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { destinoDoLink, nomeDoBotao } from "@/lib/prumo/toques";
@@ -11,7 +11,7 @@ import { ROTA_SEM_GRAVACAO } from "@/lib/sem-medicao";
 
 const TOCAVEL = 'a[href], button, summary, [role="radio"], [role="checkbox"], [role="switch"]';
 
-// Na /inicio e na /conversa o painel é da própria tela, que também o reabre quando a pessoa tenta conversar.
+// Na /inicio e na /conversa o painel é da própria tela, que pede o aceite quando a pessoa tenta conversar.
 // Na /privacidade a pessoa está lendo o que o painel resume.
 const SEM_PAINEL = /^\/(inicio|conversa|privacidade)(\/|$)/;
 
@@ -26,7 +26,7 @@ export function Medicao() {
 
   useEffect(() => {
     const espera = setTimeout(() => {
-      if (!jaConsentiu() && !jaRecusou()) setVisivel(true);
+      if (!jaConsentiu() && !jaRecusou() && !jaViuAviso()) setVisivel(true);
     }, ESPERA_DO_PAINEL_MS);
     return () => clearTimeout(espera);
   }, [rota]);
@@ -66,18 +66,13 @@ export function Medicao() {
 
   if (!medida || SEM_PAINEL.test(rota)) return null;
 
-  const contexto = { rota, gatilho: "abertura" as const };
-
   return (
     <PainelInferior
       variante="cookies"
+      momento="abertura"
       visivel={visivel}
-      onAceitar={() => {
-        conceder(contexto);
-        setVisivel(false);
-      }}
-      onRecusar={() => {
-        recusar(contexto);
+      onEntendi={() => {
+        marcarAvisoVisto(rota);
         setVisivel(false);
       }}
       onVerDados={() => {

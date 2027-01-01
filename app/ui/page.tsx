@@ -452,9 +452,15 @@ export default async function GaleriaDeComponentes() {
         <div className="galeria-estados">
           <div className="galeria-estado">
             <div className="galeria-palco galeria-palco-painel">
+              <PainelInferior variante="cookies" momento="abertura" visivel />
+            </div>
+            <span className="label-xx-small galeria-nome">cookies, abertura</span>
+          </div>
+          <div className="galeria-estado">
+            <div className="galeria-palco galeria-palco-painel">
               <PainelInferior variante="cookies" visivel />
             </div>
-            <span className="label-xx-small galeria-nome">cookies</span>
+            <span className="label-xx-small galeria-nome">cookies, uso</span>
           </div>
           <div className="galeria-estado">
             <div className="galeria-palco galeria-palco-painel">

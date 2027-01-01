@@ -10,7 +10,8 @@ import { traco } from "@/lib/icones-traco";
 // Fica fixo embaixo, entra subindo e sai descendo. Quando `visivel` é false ele continua no DOM,
 // mas fora da tela e inerte, senão a saída não teria animação.
 //
-// No `cookies` não tem X: fechar é escolher. O que cada botão faz (gravar o consentimento ou
+// No `cookies` há dois momentos: `abertura` é o aviso curto da primeira visita (só medição, botão
+// "Entendi"); `uso` pede o aceite quando a pessoa tenta conversar. Não tem X: fechar é escolher. O que cada botão faz (gravar o consentimento ou
 // só fechar sem gravar) é decidido pela tela, não por este componente.
 //
 // Os handlers são opcionais só para a galeria /ui, que é componente de servidor e não passa função.
@@ -28,7 +29,14 @@ import { traco } from "@/lib/icones-traco";
 // só botão (`hrefIr`). Atrás dela entra um fundo escurecido; tocar nele ou apertar Esc chama `onFechar`.
 // Existe no mobile e no desktop.
 type PainelInferiorProps = { visivel: boolean } & (
-  | { variante: "cookies"; onAceitar?: () => void; onRecusar?: () => void; onVerDados?: () => void }
+  | {
+      variante: "cookies";
+      momento?: "abertura" | "uso";
+      onEntendi?: () => void;
+      onAceitar?: () => void;
+      onRecusar?: () => void;
+      onVerDados?: () => void;
+    }
   | { variante: "continuar"; onContinuar?: () => void; texto?: string; desabilitado?: boolean; carregando?: boolean; erro?: string }
   | { variante: "pix"; texto: string; onGerar?: () => void; carregando?: boolean }
   | { variante: "concluido"; titulo: string; apoio: string; aviso?: string; rotuloIr: string; hrefIr: string; onFechar?: () => void }
@@ -109,20 +117,26 @@ export function PainelInferior(props: PainelInferiorProps) {
           <>
             <div className="painel-inferior-texto">
               <p>
-                Medimos de forma anônima o uso da Margem, independentemente do seu consentimento. Para criar
-                orientações personalizadas, processamos suas interações usando inteligência artificial. Como isso
-                pode envolver dados sensíveis e processamento parcialmente fora do Brasil, só fazemos isso se você
-                aceitar. Essas informações, sem identificação, também podem apoiar pesquisas públicas. Se não
-                aceitar, você pode continuar navegando pela Margem sem receber orientações personalizadas.
+                {props.momento === "abertura"
+                  ? "Medimos o uso do site sem identificar você."
+                  : "Para responder, uma IA lê o que você contar aqui. Sem seu nome, isso pode ajudar pesquisas."}
               </p>
             </div>
             <div className="painel-inferior-acoes">
-              <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
-                Aceitar personalização
-              </Button>
-              <Button tamanho="medium" larguraTotal variante="secondary" onClick={props.onRecusar}>
-                Navegar sem personalização
-              </Button>
+              {props.momento === "abertura" ? (
+                <Button tamanho="medium" larguraTotal onClick={props.onEntendi}>
+                  Entendi
+                </Button>
+              ) : (
+                <>
+                  <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
+                    Aceitar personalização
+                  </Button>
+                  <Button tamanho="medium" larguraTotal variante="secondary" onClick={props.onRecusar}>
+                    Navegar sem personalização
+                  </Button>
+                </>
+              )}
               <Button tamanho="medium" larguraTotal variante="transparent" onClick={props.onVerDados}>
                 Ver como a gente cuida dos seus dados
               </Button>
