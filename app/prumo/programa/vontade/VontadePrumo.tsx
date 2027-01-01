@@ -156,10 +156,24 @@ export function VontadePrumo() {
     window.scrollTo({ top: 0 });
   }
 
+  // Do passo para o campo e de volta: o voltar do navegador reabre o passo; salvando, segue para o próximo.
+  function voltarAosPassos(salvou: boolean) {
+    // O setTimeout deixa o popstate do useEtapaNaUrl e o do Next rodarem antes de empilhar a etapa.
+    if (salvou) window.addEventListener("popstate", () => window.setTimeout(() => setEtapa(etapa + 1)), { once: true });
+    router.back();
+  }
+
   // ===== Forma "editar" =====
   if (editar) {
+    const campo = parametros.get("campo");
     return (
-      <EditarPlanoVontade dados={guardado} aoSalvar={setDados} aoVerComoFica={() => router.push(HREF_VONTADE)} campoInicial={parametros.get("campo")} />
+      <EditarPlanoVontade
+        dados={guardado}
+        aoSalvar={setDados}
+        aoVerComoFica={() => router.push(HREF_VONTADE)}
+        campoInicial={campo}
+        aoVoltarAosPassos={campo && etapa >= 0 ? voltarAosPassos : undefined}
+      />
     );
   }
 
@@ -191,7 +205,13 @@ export function VontadePrumo() {
       rotulo: null,
       ligacao,
       acao: (
-        <Button variante={ligacao ? "primary" : "secondary"} tamanho="medium" larguraTotal href={href}>
+        // Os campos do plano abrem sem recarregar, para salvar poder seguir do mesmo passo. O resto segue por link.
+        <Button
+          variante={ligacao ? "primary" : "secondary"}
+          tamanho="medium"
+          larguraTotal
+          {...(href.startsWith(HREF_VONTADE) ? { onClick: () => router.push(href) } : { href })}
+        >
           {ligacao && <GlifoPhone size={20} />}
           {rotulo}
         </Button>

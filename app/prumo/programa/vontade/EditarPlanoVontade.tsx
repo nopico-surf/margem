@@ -47,8 +47,11 @@ export function EditarPlanoVontade({
   aoSalvar,
   aoVerComoFica,
   campoInicial,
+  aoVoltarAosPassos,
 }: {
   campoInicial?: string | null;
+  // Veio de um passo da crise: salvar, cancelar e a setinha devolvem para lá (salvou abre o passo seguinte).
+  aoVoltarAosPassos?: (salvou: boolean) => void;
   dados: GuardadoNoAparelho;
   aoSalvar: (novo: GuardadoNoAparelho) => void;
   aoVerComoFica: () => void;
@@ -98,7 +101,13 @@ export function EditarPlanoVontade({
     const guardado = { ...(lerDoAparelho() ?? dados), plano: limpo };
     guardarNoAparelho(guardado);
     aoSalvar(guardado);
-    setRisco(textosLivres(limpo, dados.opcoes).some(temTermoDeRisco));
+    const temRisco = textosLivres(limpo, dados.opcoes).some(temTermoDeRisco);
+    // Com termo de risco fica na lista, que é onde aparecem os telefones.
+    if (aoVoltarAosPassos && tela.tipo === "campo" && !temRisco) {
+      aoVoltarAosPassos(true);
+      return true;
+    }
+    setRisco(temRisco);
     setAviso(mensagem);
     setTela({ tipo: "lista" });
     return true;
@@ -174,9 +183,10 @@ export function EditarPlanoVontade({
   if (tela.tipo === "campo") {
     const { campo } = tela;
     const salvarCampo = () => void gravar(campo === "contatos" ? { ...plano, contatos } : { ...plano, [campo]: texto.trim() }, T.planoSalvoCurto);
+    const sairDoCampo = () => (aoVoltarAosPassos ? aoVoltarAosPassos(false) : setTela({ tipo: "lista" }));
     return (
       <section className="familia-pergunta prumo-fluxo">
-        {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano)}
+        {voltar(sairDoCampo, aoVoltarAosPassos ? T.voltar : T.voltarAoPlano)}
         <header className="familia-titulo">
           <h1 className="header-large">{ROTULO_DO_CAMPO[campo]}</h1>
           {campo === "contatos" && <p className="text-medium-regular familia-texto-suave">{T.contatosAjuda}</p>}
@@ -237,7 +247,7 @@ export function EditarPlanoVontade({
           <Button tamanho="medium" larguraTotal carregando={salvando} onClick={salvarCampo}>
             {T.salvarCampo[campo]}
           </Button>
-          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={sairDoCampo}>
             {T.cancelar}
           </Button>
         </div>
