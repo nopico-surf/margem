@@ -241,10 +241,12 @@ test("liberacaoDaSemana: a mesma regra para a tela e o servidor, com a sequênci
   assert.equal(liberacaoDaSemana(5, false, {}, {}, null, true, agora).abre, true);
 });
 
-test("passoLiberado: o passo P só abre com o P-1 feito", () => {
+test("passoLiberado: o passo P só abre com o P-1 feito, menos o registro do dia", () => {
   assert.equal(passoLiberado([], 1), true);
   assert.equal(passoLiberado([1], 2), true);
-  assert.equal(passoLiberado([1], 3), false);
+  assert.equal(passoLiberado([], 2), false);
+  assert.equal(passoLiberado([], 3), true);
+  assert.equal(passoLiberado([1, 2], 4), false);
   assert.equal(passoLiberado([1, 2, 3], 4), true);
 });
 

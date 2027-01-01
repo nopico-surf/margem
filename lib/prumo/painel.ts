@@ -157,9 +157,10 @@ export function semanaCompleta(feitos: number[]) {
   return PASSOS_DA_SEMANA.every((passo) => feitos.includes(passo.numero));
 }
 
-// O passo P só abre com o P-1 feito. O 1 sempre abre.
+// O passo P só abre com o P-1 feito. O 1 sempre abre, e o 3 ("Anotar meu dia") também: o registro vale no dia em
+// que a coisa acontece e não usa nada dos passos anteriores (01/01/2027).
 export function passoLiberado(feitos: number[], passo: number) {
-  return passo <= 1 || feitos.includes(passo - 1);
+  return passo <= 1 || passo === 3 || feitos.includes(passo - 1);
 }
 
 export type MotivoDaSemanaFechada = "data" | "nao_publicada" | "sequencia";
