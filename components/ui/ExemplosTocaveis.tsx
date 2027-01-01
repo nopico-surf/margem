@@ -1,14 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { focarCampo } from "@/lib/familia/campo";
+import { focarCampoSemTeclado } from "@/lib/familia/campo";
 
 // Exemplos de como preencher um campo, sempre tocáveis e sempre antes do campo. Tocar chama onEscolher
-// (quem usa substitui o texto ou, em campo de lista, acrescenta) e leva o foco para o campo.
+// (quem usa substitui o texto ou, em campo de lista, acrescenta). O foco só vai pro campo onde há mouse.
 type ExemplosTocaveisProps = {
   exemplos: readonly string[];
   onEscolher: (exemplo: string) => void;
-  // id do campo que recebe o foco.
+  // id do campo que recebe o foco no computador.
   idCampo: string;
   // O que já está no campo, ou os itens da lista: o exemplo igual fica marcado.
   valor?: string | readonly string[];
@@ -29,7 +29,7 @@ export function ExemplosTocaveis({ exemplos, onEscolher, idCampo, valor, rotulo 
           variante={marcados.includes(exemplo) ? "primary" : "secondary"}
           onClick={() => {
             onEscolher(exemplo);
-            focarCampo(idCampo);
+            focarCampoSemTeclado(idCampo);
           }}
         >
           {exemplo}

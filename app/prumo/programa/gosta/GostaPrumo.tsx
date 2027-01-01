@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
-import { focarCampo } from "@/lib/familia/campo";
+import { focarCampoSemTeclado } from "@/lib/familia/campo";
 import { MAXIMO_ITEM_GOSTA } from "@/lib/familia/valorizar";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
@@ -71,7 +71,7 @@ export function GostaPrumo() {
     const vazio = itens.findIndex((item) => !item.trim());
     if (vazio !== -1) {
       mudar(vazio, ideia.slice(0, MAXIMO_ITEM_GOSTA));
-      focarCampo(`gosta-${vazio + 1}`);
+      focarCampoSemTeclado(`gosta-${vazio + 1}`);
     } else if (itens.length < maximo) setItens([...itens, ideia.slice(0, MAXIMO_ITEM_GOSTA)]);
     else setTocouComTudoCheio(true);
   }

@@ -228,7 +228,7 @@ Chips de seleção no programa para familiares usam `tamanho="small"`. O checkou
 
 ### ExemplosTocaveis (27/12/2026)
 
-`components/ui/ExemplosTocaveis.tsx`. Exemplos de como preencher um campo: uma fileira de `Button` `small` e `redondo`, sempre antes do campo. Tocar chama `onEscolher` e leva o foco para o campo. Quem usa decide se substitui o texto ou, em campo de lista, acrescenta. O exemplo igual ao que já está no campo fica `primary`, os outros `secondary`. A regra de uso está no `CLAUDE.md`, seção 7.
+`components/ui/ExemplosTocaveis.tsx`. Exemplos de como preencher um campo: uma fileira de `Button` `small` e `redondo`, sempre antes do campo. Tocar chama `onEscolher` e o campo já fica preenchido. O foco só vai para o campo onde há mouse: no celular o teclado não sobe (01/01/2027, `focarCampoSemTeclado`). Quem usa decide se substitui o texto ou, em campo de lista, acrescenta. O exemplo igual ao que já está no campo fica `primary`, os outros `secondary`. A regra de uso está no `CLAUDE.md`, seção 7.
 
 | propriedade | o que é |
 |---|---|
