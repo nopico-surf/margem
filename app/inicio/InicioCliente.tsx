@@ -187,7 +187,7 @@ export function InicioCliente({ profissionais }: { profissionais: ProfissionalCa
             </div>
             <div className="home-banner-botoes">
               <Button tamanho="medium" href="/prumo/diagnostico">
-                Fazer diagnóstico grátis
+                Mapear meu uso
               </Button>
               <Button variante="secondary" tamanho="medium" href="/prumo">
                 Conhecer o Prumo

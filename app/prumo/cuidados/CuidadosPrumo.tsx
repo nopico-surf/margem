@@ -31,7 +31,7 @@ export function CuidadosPrumo({ blocos }: { blocos: Record<string, string[]> }) 
       <CardHeader
         as="h1"
         title="Cuidados para usar com menos risco"
-        description={exibicao.abertos ? "Estes são os cuidados para o que você marcou no diagnóstico." : "Escolha a substância para ver os cuidados."}
+        description={exibicao.abertos ? "Estes são os cuidados para o que você marcou no mapa do seu uso." : "Escolha a substância para ver os cuidados."}
       />
       {exibicao.blocos.map((bloco) => (
         <Accordion key={bloco} titulo={(blocos[`${bloco}_TITULO`] ?? []).join(" ")} abertoAoCarregar={exibicao.abertos}>

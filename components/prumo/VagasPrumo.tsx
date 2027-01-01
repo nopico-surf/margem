@@ -93,7 +93,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
           <>
             {caixa(
               <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico" onClick={clicar("diagnostico")}>
-                Fazer diagnóstico grátis
+                Mapear meu uso
               </Button>,
             )}
             <div className="oferta-programa-inclui">
@@ -108,7 +108,7 @@ export function VagasPrumo({ variante, modulos = [], seguranca = false, profissi
               </ul>
             </div>
             <div className="oferta-programa-rodape">
-              <p>Enquanto isso, o diagnóstico, o seu plano para a vontade e a página de ajuda continuam de graça.</p>
+              <p>Enquanto isso, o mapa do seu uso, o seu plano para a vontade e a página de ajuda continuam de graça.</p>
             </div>
           </>
         ) : (

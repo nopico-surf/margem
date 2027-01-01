@@ -41,21 +41,21 @@ export const TEXTOS_CONFIG_PRUMO = {
   apagar: "Apagar minha conta",
   // Explicações provisórias: falta o texto final (docs/textos/fluxo-gemini.md).
   sair: "Sair da conta",
-  sairExplicacao: "O seu plano para a hora da vontade e as respostas do diagnóstico continuam neste aparelho. Quem usar o aparelho pode ver.",
+  sairExplicacao: "O seu plano para a hora da vontade e as respostas do mapa do seu uso continuam neste aparelho. Quem usar o aparelho pode ver.",
   apagarAqui: "Apagar deste aparelho",
-  apagarAquiExplicacao: "Apaga daqui o seu plano para a hora da vontade e as respostas do diagnóstico. A cópia na sua conta não é apagada.",
+  apagarAquiExplicacao: "Apaga daqui o seu plano para a hora da vontade e as respostas do mapa do seu uso. A cópia na sua conta não é apagada.",
   apagadoAqui: "Apagado deste aparelho.",
 };
 
 export const TEXTOS_APAGAR_PRUMO = {
   titulo: "Apagar a sua conta do Prumo",
   texto:
-    "Tudo o que você guardou no Prumo vai ser apagado: diagnóstico, diário, planos, combinados, check-ins e anotações. Não tem como desfazer.",
+    "Tudo o que você guardou no Prumo vai ser apagado: mapa do seu uso, diário, planos, combinados, check-ins e anotações. Não tem como desfazer.",
   botao: "Apagar para sempre",
   desistir: "Voltar às configurações",
   erro: "Não deu para apagar agora. Tente de novo.",
   depoisTitulo: "Sua conta do Prumo foi apagada.",
-  depoisTexto: "Se quiser voltar um dia, o diagnóstico grátis continua aberto.",
+  depoisTexto: "Se quiser voltar um dia, o mapa do seu uso continua aberto, de graça.",
   inicio: "Voltar ao site",
 };
 

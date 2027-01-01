@@ -82,8 +82,8 @@ const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: Reac
 
 const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   {
-    titulo: "Diagnóstico grátis",
-    texto: "São uns 3 minutos de perguntas. No fim, você vê um mapa do seu uso e um plano para a hora da vontade. Antes do resultado, a gente pede seu nome, e-mail e WhatsApp.",
+    titulo: "Comece grátis",
+    texto: "No primeiro acesso, você responde a perguntas sobre o seu uso de álcool, outras drogas ou apostas. Leva uns 3 minutos.",
     icone: <GlifoFactCheck className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {
@@ -140,7 +140,7 @@ type Pergunta = { pergunta: string; resposta: string; link?: { rotulo: string; h
 // Com as vagas abertas (fila P4, T01), "Quando abrem novas vagas?" sai e entra esta.
 const PERGUNTA_VAGAS_ABERTAS: Pergunta = {
   pergunta: "Como eu começo?",
-  resposta: "Faça o diagnóstico e veja o resultado. Depois, entre com o seu e-mail ou com o Google e comece o programa.",
+  resposta: "Entre no Prumo grátis e comece a primeira semana. Quer entender o seu uso antes de começar? Responda às perguntas: são uns 3 minutos, e no fim você vê em que momentos usa, o que o uso te dá e o que ele te custa.",
 };
 const PERGUNTA_VAGAS_ENCERRADAS = "Quando abrem novas vagas?";
 
@@ -190,7 +190,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Preciso parar de vez?",
         resposta:
-          "Não. Diminuir, dar um tempo ou parar são caminhos válidos, e você pode mudar de meta no meio do caminho. Em algumas situações, como beber todos os dias ou usar calmantes há muito tempo, a meta precisa de um médico junto, e o diagnóstico avisa quando for o caso.",
+          "Não. Diminuir, dar um tempo ou parar são caminhos válidos, e você pode mudar de meta no meio do caminho. Em algumas situações, como beber todos os dias ou usar calmantes há muito tempo, a meta precisa de um médico junto, e o mapa do seu uso avisa quando for o caso.",
       },
       {
         pergunta: "Eu não tenho tempo. Dá para fazer?",
@@ -220,7 +220,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Uso todo dia. Posso começar por conta própria?",
         resposta:
-          "Pode começar o programa, sim. Só não pare de uma vez se você bebe todos os dias ou usa calmantes ou remédios para dor há um tempo: parar de repente pode ser perigoso. Nesse caso, o primeiro passo é falar com um médico, e o diagnóstico já mostra isso.",
+          "Pode começar o programa, sim. Só não pare de uma vez se você bebe todos os dias ou usa calmantes ou remédios para dor há um tempo: parar de repente pode ser perigoso. Nesse caso, o primeiro passo é falar com um médico, e o mapa do seu uso já mostra isso.",
       },
       {
         pergunta: "Já tentei parar e voltei. Serve para mim?",
@@ -240,7 +240,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Tenho menos de 18 anos. Posso fazer?",
         resposta:
-          "Pode fazer o diagnóstico. Se puder, converse com um adulto de confiança. A UBS e o CAPS da sua cidade também atendem adolescentes, sem custo.",
+          "Pode responder às perguntas e ver o mapa do seu uso. Se puder, converse com um adulto de confiança. A UBS e o CAPS da sua cidade também atendem adolescentes, sem custo.",
       },
     ],
   },
@@ -270,7 +270,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Quando abrem novas vagas?",
         resposta:
-          "Ainda não tem data. O aviso sai no grupo do Prumo no WhatsApp.\nEnquanto isso, o diagnóstico, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.",
+          "Ainda não tem data. O aviso sai no grupo do Prumo no WhatsApp.\nEnquanto isso, o mapa do seu uso, o seu plano para quando a vontade apertar e a página de ajuda continuam abertos, de graça.",
         link: { rotulo: "Entrar no grupo do WhatsApp", href: URL_CANAL_WHATSAPP_PRUMO, canal: true },
       },
       {
@@ -285,7 +285,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "Alguém vai ver isso no meu celular?",
         resposta:
-          "O nome Prumo não diz do que se trata, e os avisos nunca falam de álcool, drogas ou apostas. Dentro do programa, dá para trocar o nome da aba por \"Anotações\". O histórico do navegador ainda mostra o endereço do site. As respostas do diagnóstico você apaga no fim do resultado.",
+          "O nome Prumo não diz do que se trata, e os avisos nunca falam de álcool, drogas ou apostas. Dentro do programa, dá para trocar o nome da aba por \"Anotações\". O histórico do navegador ainda mostra o endereço do site. As respostas do mapa do seu uso você apaga no fim dele.",
       },
       {
         pergunta: "O que vocês fazem com as minhas respostas?",
