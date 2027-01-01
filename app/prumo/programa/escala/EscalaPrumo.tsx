@@ -339,20 +339,18 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           Continuar
         </Button>
         {atual.id === AREA_OPCIONAL && (
-          <div>
-            <Button
-              variante="transparent"
-              tamanho="medium"
-              semPadding
-              onClick={() => {
-                const finais = { ...notas, [atual.id]: null };
-                setNotas(finais);
-                avancarArea(indice, finais);
-              }}
-            >
-              {TEXTOS_ESCALA.naoSeAplica}
-            </Button>
-          </div>
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              const finais = { ...notas, [atual.id]: null };
+              setNotas(finais);
+              avancarArea(indice, finais);
+            }}
+          >
+            {TEXTOS_ESCALA.naoSeAplica}
+          </Button>
         )}
       </section>
     );
