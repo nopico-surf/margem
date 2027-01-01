@@ -238,6 +238,10 @@ Chips de seleção no programa para familiares usam `tamanho="small"`. O checkou
 | `valor` | opcional: o texto do campo ou os itens da lista, para marcar o exemplo |
 | `rotulo` | opcional: nome do grupo para leitor de tela, padrão "Exemplos" |
 
+### Gráficos do admin (01/01/2027)
+
+`components/admin/`, usados em `/admin/prumo`: `MarcaTendencia` (compara 7 dias com os 7 anteriores; subiu é verde, caiu é vermelho, igual é cinza) e `GraficoPorDia` (colunas por dia, sem biblioteca).
+
 ### Existe no Figma e não no código
 
 `alert`, `badge`, `divider`, `logo`, `scroll-bar`, `icon-button`, `icon-button-group`, `button-group`, `button-select`, `contato-email`, `message`, `template-resultados`, `card-base`, `card-cvv-danger`, `_card-samu`, `_card-policia-militar`, `_card-policia-civil`, `feedback-utilidade-pergunta`, `feedback-utilidade-agradecimento`, `feedback-utilidade-comentario`, e os 12 botões de `Specific buttons`.

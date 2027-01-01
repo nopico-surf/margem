@@ -1,3 +1,5 @@
+import { GraficoPorDia } from "@/components/admin/GraficoPorDia";
+import { MarcaTendencia } from "@/components/admin/MarcaTendencia";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
@@ -207,6 +209,15 @@ export default async function GaleriaDeComponentes() {
           lidos a cada carregamento.
         </p>
       </header>
+
+      <section className="galeria-secao">
+        <h2 className="header-medium">MarcaTendencia e GraficoPorDia (admin)</h2>
+        <MarcaTendencia atual={9} anterior={4} />
+        <MarcaTendencia atual={2} anterior={6} />
+        <MarcaTendencia atual={3} anterior={3} />
+        <GraficoPorDia rotulo="Exemplo" dias={[1, 0, 3, 2, 5, 0, 4].map((quantidade, i) => ({ dia: `2026-12-2${i}`, quantidade }))} />
+        <GraficoPorDia rotulo="Sem nenhum" dias={[0, 0, 0].map((quantidade, i) => ({ dia: `2026-12-2${i}`, quantidade }))} />
+      </section>
 
       <section className="galeria-secao">
         <h2 className="header-medium">Button</h2>

@@ -1,0 +1,72 @@
+/* Marca de tendência e gráfico por dia do admin. */
+.marca-tendencia {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-6);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: var(--line-height-xl);
+  color: var(--colors-alpha-64);
+}
+
+.marca-tendencia[data-sentido="subiu"] {
+  color: var(--colors-status-success-700);
+}
+
+.marca-tendencia[data-sentido="caiu"] {
+  color: var(--colors-status-error-700);
+}
+
+@media (prefers-color-scheme: dark) {
+  .marca-tendencia[data-sentido="subiu"] {
+    color: var(--colors-status-success-300);
+  }
+
+  .marca-tendencia[data-sentido="caiu"] {
+    color: var(--colors-status-error-300);
+  }
+}
+
+.grafico-dia {
+  margin: 0;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+}
+
+.grafico-dia-colunas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--spacing-2);
+  height: 10rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico-dia-colunas li {
+  display: grid;
+  grid-template-rows: var(--line-height-xl) minmax(0, 1fr);
+  align-items: end;
+  justify-items: stretch;
+}
+
+.grafico-dia-valor {
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.grafico-dia-coluna {
+  min-height: var(--spacing-2);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--colors-status-success-500);
+}
+
+.grafico-dia-eixo {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-8);
+  color: var(--colors-alpha-64);
+  font-size: var(--font-size-xs);
+}

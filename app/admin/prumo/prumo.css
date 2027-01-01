@@ -1,0 +1,30 @@
+/* Tela /admin/prumo. O resto vem de ../pacientes/pacientes.css e ../painel/painel.css. */
+.prumo-valor {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-5xl);
+}
+
+.prumo-funil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin: 0;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-xl);
+  background: var(--colors-neutral-0);
+  list-style: none;
+}
+
+.prumo-funil li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.prumo-funil-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-xl);
+}

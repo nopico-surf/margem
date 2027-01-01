@@ -20,7 +20,7 @@ type SideMenuProps = {
   onSelecionarRede?: (tipo: TipoRede) => void;
   // Só o bloco "Fale com a Margem" (Figma: anotação 1538:39869, nas telas de pagamento do profissional).
   soContatos?: boolean;
-  // Só os links "Pacientes" e "Painel", nas telas do admin. Sem título de grupo e sem contatos.
+  // Só os links "Pacientes", "Painel" e "Prumo", nas telas do admin. Sem título de grupo e sem contatos.
   admin?: boolean;
   // Quando vem, o menu termina com "Sair" (áreas do admin e do profissional).
   onSair?: () => void;
@@ -92,6 +92,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
     if (admin) {
       router.prefetch("/admin/pacientes");
       router.prefetch("/admin/painel");
+      router.prefetch("/admin/prumo");
       return;
     }
     router.prefetch(urlDaEspecialidade("psicologo"));
@@ -164,6 +165,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
           <div className="side-menu-professionals">
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/pacientes")}>Pacientes</button>
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/painel")}>Painel</button>
+            <button type="button" onClick={() => irParaTelaDoAdmin("/admin/prumo")}>Prumo</button>
             {botaoSair}
           </div>
         ) : (

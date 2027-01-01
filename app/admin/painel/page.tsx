@@ -6,6 +6,7 @@ import { diaDeSaoPaulo } from "@/lib/pacientes/admin";
 import type { MudancaPainel, PacientePainel, ProfissionalPainel } from "@/lib/pacientes/painel";
 import { prazoDias } from "@/lib/pacientes/regras";
 import { exigirAdmin } from "@/lib/pacientes/sessao";
+import { todas } from "@/lib/pacientes/todas";
 import { PainelCliente } from "./PainelCliente";
 
 // Admin: painel do mês (fila docs/pacientes/P1-fila.md, T08). Só leitura; as contas são de
@@ -20,23 +21,6 @@ export default function PainelPage() {
       <Conteudo />
     </Suspense>
   );
-}
-
-// O Supabase devolve no máximo 1000 linhas por pedido.
-const LOTE = 1000;
-
-// Número errado em silêncio é pior que a tela de erro: qualquer falha sobe.
-async function todas<Linha>(
-  onde: string,
-  pedir: (de: number, ate: number) => PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>,
-): Promise<Linha[]> {
-  const linhas: Linha[] = [];
-  for (let de = 0; ; de += LOTE) {
-    const { data, error } = await pedir(de, de + LOTE - 1);
-    if (error) throw new Error(`[admin] ${onde}: ${error.message}`);
-    linhas.push(...((data ?? []) as Linha[]));
-    if (!data || data.length < LOTE) return linhas;
-  }
 }
 
 async function Conteudo() {
