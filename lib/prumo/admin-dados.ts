@@ -30,6 +30,7 @@ export async function lerDadosPrumo(supabase: SupabaseClient): Promise<DadosPrum
       supabase
         .from("pacientes")
         .select("nome, email, whatsapp, criado_em, primeiro_pagamento_em, procura, profissional_id")
+        .is("arquivado_em", null)
         .order("id")
         .range(de, ate),
     ),

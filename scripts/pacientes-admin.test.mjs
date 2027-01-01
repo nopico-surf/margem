@@ -301,7 +301,7 @@ test("toda Server Action confere o admin e nenhuma escreve status direto", () =>
   const acoes = ler("app/admin/pacientes/acoes.ts");
   assert.match(acoes, /^"use server";/);
   const exportadas = acoes.split(/^export async function /m).slice(1);
-  assert.equal(exportadas.length, 7);
+  assert.equal(exportadas.length, 8);
   for (const corpo of exportadas) assert.match(corpo, /await exigirAdmin\(\)/, corpo.slice(0, 40));
   assert.match(ler("app/admin/pacientes/page.tsx"), /await exigirAdmin\(\)/);
   const logica = ler("lib/pacientes/admin.ts");

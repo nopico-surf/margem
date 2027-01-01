@@ -31,6 +31,7 @@ async function Conteudo() {
   const [pacientes, profissionais, mudancas, pagamentos] = await Promise.all([
     todas<{
       id: string;
+      arquivado_em: string | null;
       nome: string;
       profissional_id: string | null;
       status: PacientePainel["status"];
@@ -45,7 +46,7 @@ async function Conteudo() {
       supabase
         .from("pacientes")
         .select(
-          "id, nome, profissional_id, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, criado_em, primeiro_pagamento_em, procura",
+          "id, arquivado_em, nome, profissional_id, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, criado_em, primeiro_pagamento_em, procura",
         )
         .order("criado_em")
         .order("id")
@@ -65,10 +66,10 @@ async function Conteudo() {
           .order("id")
           .range(de, ate),
     ),
-    todas<{ profissional_id: string; valor_centavos: number; repasse_centavos: number; pago_em: string }>("pagamentos", (de, ate) =>
+    todas<{ paciente_id: string | null; profissional_id: string; valor_centavos: number; repasse_centavos: number; pago_em: string }>("pagamentos", (de, ate) =>
       supabase
         .from("pagamentos_consulta")
-        .select("profissional_id, valor_centavos, repasse_centavos, pago_em")
+        .select("paciente_id, profissional_id, valor_centavos, repasse_centavos, pago_em")
         .eq("status", "pago")
         .not("pago_em", "is", null)
         .order("pago_em")
@@ -77,10 +78,13 @@ async function Conteudo() {
     ),
   ]);
 
+  // Arquivado (cadastro de teste) não entra em nenhuma conta, nem o que ele pagou.
+  const arquivados = new Set(pacientes.filter((linha) => linha.arquivado_em).map((linha) => linha.id));
+
   return (
     <PainelCliente
       hoje={diaDeSaoPaulo(new Date())}
-      pacientes={pacientes.map((linha) => ({
+      pacientes={pacientes.filter((linha) => !linha.arquivado_em).map((linha) => ({
         id: linha.id,
         nome: linha.nome,
         profissionalId: linha.profissional_id,
@@ -94,13 +98,13 @@ async function Conteudo() {
         procura: linha.procura,
       }))}
       profissionais={profissionais.map((linha) => ({ ...linha, prazoDias: prazoDias(linha.especialidade) }))}
-      mudancas={mudancas.map((linha) => ({
+      mudancas={mudancas.filter((linha) => !arquivados.has(linha.paciente_id)).map((linha) => ({
         pacienteId: linha.paciente_id,
         statusDepois: linha.status_depois,
         motivo: linha.motivo,
         criadoEm: linha.criado_em,
       }))}
-      pagamentos={pagamentos.map((linha) => ({
+      pagamentos={pagamentos.filter((linha) => !linha.paciente_id || !arquivados.has(linha.paciente_id)).map((linha) => ({
         profissionalId: linha.profissional_id,
         valorCentavos: linha.valor_centavos,
         repasseCentavos: linha.repasse_centavos,

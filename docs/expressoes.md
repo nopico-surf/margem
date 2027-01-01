@@ -4,7 +4,7 @@ Como o site já fala das coisas, por assunto. Antes de escrever texto de tela, m
 
 **Só este arquivo basta para frases que se repetem.** O [`tom-de-voz.md`](tom-de-voz.md) é para texto longo novo. Parte destas regras é conferida por `npm run lint`.
 
-Assuntos: [Álcool, drogas e apostas](#álcool-drogas-e-apostas) · [A Margem](#a-margem) · [Pessoas](#pessoas) · [Profissionais e atendimento](#profissionais-e-atendimento) · [Agendamento e mensagens](#agendamento-e-mensagens) · [Valor](#valor-e-pagamento) · [Emergência](#emergência) · [Prumo](#prumo) · [Grupo no WhatsApp](#grupo-no-whatsapp) · [Fôlego](#fôlego)
+Assuntos: [Álcool, drogas e apostas](#álcool-drogas-e-apostas) · [A Margem](#a-margem) · [Pessoas](#pessoas) · [Profissionais e atendimento](#profissionais-e-atendimento) · [Agendamento e mensagens](#agendamento-e-mensagens) · [Valor](#valor-e-pagamento) · [Emergência](#emergência) · [Prumo](#prumo) · [Grupo no WhatsApp](#grupo-no-whatsapp) · [Fôlego](#fôlego) · [Admin](#admin)
 
 ## Álcool, drogas e apostas
 
@@ -127,3 +127,7 @@ Campo: "Buscar no blog", "Buscar substância". Sem resultado: "Nenhuma substânc
 ## Fôlego
 
 Nada muda no `/familia` por enquanto. Quando voltar: trocar "on-line" por "online", conferir 190 x 192 em "perigo agora" e o botão "Ligar para o 188".
+
+## Admin
+
+- Tirar um cadastro de teste das listas e dos totais: "Arquivar cadastro", "Desarquivar cadastro", aba "Arquivados". Não excluir.

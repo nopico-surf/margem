@@ -6,7 +6,7 @@ import { prazoDias } from "@/lib/pacientes/regras";
 import { exigirAdmin } from "@/lib/pacientes/sessao";
 import { slugsDosProfissionais } from "@/lib/slug-profissional";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
-import { aguardarPagamento, cadastrarContato, detalhesDoPaciente, editarCadastro, encaminhar, marcarNaoFechou, mudarStatus } from "./acoes";
+import { aguardarPagamento, arquivarPaciente, cadastrarContato, detalhesDoPaciente, editarCadastro, encaminhar, marcarNaoFechou, mudarStatus } from "./acoes";
 import { PacientesCliente } from "./PacientesCliente";
 
 // Admin: pacientes (fila docs/pacientes/P1-fila.md, T07). ?paciente=<id> abre um paciente direto (as listas
@@ -40,6 +40,7 @@ type LinhaPaciente = {
   primeiro_pagamento_em: string | null;
   consulta_em: string | null;
   consulta_resultado: PacienteAdmin["consultaResultado"];
+  arquivado_em: string | null;
   // Um por paciente (a chave é o paciente_id), então vem objeto e não lista.
   pacientes_cadastro: LinhaExtras | null;
 };
@@ -58,7 +59,7 @@ async function Conteudo({ searchParams }: Props) {
       const { data, error } = await supabase
         .from("pacientes")
         .select(
-          `id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao, primeiro_pagamento_em, consulta_em, consulta_resultado, pacientes_cadastro (${COLUNAS_EXTRAS})`,
+          `id, nome, whatsapp, profissional_id, procura, status, status_desde, status_definido_por, ultimo_pagamento_em, pausa_ate, observacao, primeiro_pagamento_em, consulta_em, consulta_resultado, arquivado_em, pacientes_cadastro (${COLUNAS_EXTRAS})`,
         )
         .order("status_desde", { ascending: false })
         .order("id")
@@ -100,6 +101,7 @@ async function Conteudo({ searchParams }: Props) {
         extras: extrasDaLinha(linha.pacientes_cadastro),
         consultaEm: linha.consulta_em,
         consultaResultado: linha.consulta_resultado,
+        arquivadoEm: linha.arquivado_em,
       }))}
       profissionais={(profissionais.data ?? []).map((linha) => {
         const especialidade = linha.especialidade as ProfissionalAdmin["especialidade"];
@@ -120,6 +122,7 @@ async function Conteudo({ searchParams }: Props) {
         marcarNaoFechou,
         mudarStatus,
         detalhes: detalhesDoPaciente,
+        arquivar: arquivarPaciente,
       }}
     />
   );

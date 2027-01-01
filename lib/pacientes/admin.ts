@@ -31,6 +31,8 @@ export type PacienteAdmin = {
   // Primeira consulta (migração 0087). "AAAA-MM-DD".
   consultaEm?: string | null;
   consultaResultado?: ResultadoConsulta | null;
+  // Preenchido: só aparece na aba "Arquivados" (migração 0093).
+  arquivadoEm?: string | null;
 };
 
 export type ResultadoConsulta = "agendado" | "compareceu" | "faltou" | "cancelou";
@@ -82,6 +84,8 @@ export type AcoesPacientes = {
   marcarNaoFechou: (pacienteId: string, motivo: MotivoNaoFechou, observacao: string) => Promise<Resultado>;
   mudarStatus: (pacienteId: string, status: StatusPaciente, motivo: string, pausaAte: string) => Promise<Resultado>;
   detalhes: (pacienteId: string) => Promise<DetalhesPaciente | null>;
+  // false desarquiva.
+  arquivar: (pacienteId: string, arquivar: boolean) => Promise<Resultado>;
 };
 
 /* Textos */

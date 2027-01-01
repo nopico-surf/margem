@@ -62,7 +62,7 @@ type Props = {
 
 export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = null, acoes }: Props) {
   const inicial = pacientes.find((paciente) => paciente.id === abrirId) ?? null;
-  const [aba, setAba] = useState<StatusPaciente>(inicial?.status ?? "contato");
+  const [aba, setAba] = useState<StatusPaciente | "arquivados">(inicial ? abaDe(inicial) : "contato");
   const [busca, setBusca] = useState("");
   const [profissionalId, setProfissionalId] = useState("");
   const [abertoId, setAbertoId] = useState<string | null>(inicial?.id ?? null);
@@ -73,14 +73,16 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
   const [menuAberto, setMenuAberto] = useState(false);
 
   const filtrados = filtrarPacientes(pacientes, busca, profissionalId);
-  const contagem = contarPorStatus(filtrados);
-  const lista = filtrados.filter((paciente) => paciente.status === aba);
+  // Arquivado não entra nas abas de status nem nas contagens.
+  const arquivados = filtrados.filter((paciente) => paciente.arquivadoEm);
+  const contagem = contarPorStatus(filtrados.filter((paciente) => !paciente.arquivadoEm));
+  const lista = filtrados.filter((paciente) => abaDe(paciente) === aba);
   const porId = new Map(profissionais.map((profissional) => [profissional.id, profissional]));
   // No filtro só quem tem paciente.
   const comPaciente = new Set(pacientes.map((paciente) => paciente.profissionalId));
 
   function abrirExistente(id: string, status: StatusPaciente) {
-    setAba(status);
+    setAba(pacientes.find((paciente) => paciente.id === id)?.arquivadoEm ? "arquivados" : status);
     setBusca("");
     setProfissionalId("");
     setAbertoId(id);
@@ -182,6 +184,20 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
               </span>
             </Button>
           ))}
+          <Button
+            tamanho="x-small"
+            redondo
+            variante={aba === "arquivados" ? "primary" : "secondary"}
+            onClick={() => {
+              setAba("arquivados");
+              setPainel(null);
+            }}
+          >
+            Arquivados
+            <span className="admin-contagem" data-discreta="true">
+              {arquivados.length}
+            </span>
+          </Button>
         </div>
 
         <InputText id="admin-busca" rotulo="Busca por nome ou WhatsApp" tipo="search" value={busca} onChange={setBusca} autoComplete="off" />
@@ -261,6 +277,17 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                           </div>
                         )}
                         <div className="admin-botoes">
+                          {paciente.arquivadoEm ? (
+                            <Button
+                              variante="secondary"
+                              tamanho="x-small"
+                              disabled={enviando}
+                              onClick={() => void executar(() => acoes.arquivar(paciente.id, false), () => setPainel(null))}
+                            >
+                              Desarquivar cadastro
+                            </Button>
+                          ) : (
+                            <>
                           <Button variante="secondary" tamanho="x-small" onClick={() => setPainel({ id: paciente.id, tipo: "editar" })}>
                             Editar cadastro
                           </Button>
@@ -287,6 +314,19 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
                           <Button variante="secondary" tamanho="x-small" onClick={() => setPainel({ id: paciente.id, tipo: "status" })}>
                             Mudar status
                           </Button>
+                          <Button
+                            variante="secondary"
+                            tamanho="x-small"
+                            disabled={enviando}
+                            onClick={() => {
+                              setAviso("");
+                              void executar(() => acoes.arquivar(paciente.id, true), () => setPainel(null));
+                            }}
+                          >
+                            Arquivar cadastro
+                          </Button>
+                            </>
+                          )}
                         </div>
                         {painel?.id === paciente.id && painel.tipo === "editar" && (
                           <FormularioContato
@@ -330,6 +370,10 @@ export function PacientesCliente({ pacientes, profissionais, hoje, abrirId = nul
       </ContainerConteudo>
     </main>
   );
+}
+
+function abaDe(paciente: PacienteAdmin): StatusPaciente | "arquivados" {
+  return paciente.arquivadoEm ? "arquivados" : paciente.status;
 }
 
 // Observação, o que procura, histórico de status e pagamentos de um paciente aberto.

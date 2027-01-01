@@ -108,6 +108,19 @@ export async function mudarStatus(pacienteId: string, status: StatusPaciente, mo
   );
 }
 
+// Arquivado sai das listas e dos totais sem ser apagado. Não muda status nem grava histórico.
+export async function arquivarPaciente(pacienteId: string, arquivar: boolean): Promise<Resultado> {
+  const { supabase } = await exigirAdmin();
+  if (!ehId(pacienteId)) return { ok: false };
+  const { error } = await supabase
+    .from("pacientes")
+    .update({ arquivado_em: arquivar === true ? new Date().toISOString() : null })
+    .eq("id", pacienteId);
+  if (error) console.error("[admin] arquivar falhou:", error.message);
+  refresh();
+  return { ok: !error };
+}
+
 // Histórico e pagamentos de um paciente, pedidos quando o admin abre a linha dele.
 export async function detalhesDoPaciente(pacienteId: string): Promise<DetalhesPaciente | null> {
   const { supabase } = await exigirAdmin();
