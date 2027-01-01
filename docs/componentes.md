@@ -260,6 +260,8 @@ Todo o fluxo de onboarding e de proteção de dados existe só no código.
 
 O nome do ícone é o nome do Material Symbols, como aparece no arquivo Ícones do Figma. **Não criar nome novo.** Quando precisar de um ícone, procurar o glifo no arquivo Ícones e usar o nome dele. O desenho não vem mais desse arquivo: ver "Padrão de traço" abaixo.
 
+O ícone de três riscos (`GlifoMenu`) é só do menu do topo. Outro botão que abre uma lista usa outro desenho: "Ver partes", na leitura do Prumo, usa `GlifoGridView`, quatro quadrados (01/01/2027).
+
 O arquivo salvo em `/public/icons` deve se chamar como **o ícone é**, nunca como **onde ele aparece**.
 
 ```
