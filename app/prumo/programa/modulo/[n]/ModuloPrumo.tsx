@@ -6,7 +6,7 @@ import { voltarTela } from "@/lib/voltar";
 import { CardProfissionais } from "@/components/conversa/CardProfissionais";
 import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
-import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { LoaderTela } from "@/components/ui/LoaderTela";
 import { ExercicioSemana } from "@/components/familia/ExercicioSemana";
 import { GlifoCheckCircle, GlifoClose, GlifoMenu } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
@@ -387,7 +387,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       </article>
     );
   }
-  if (!dados || !contexto || !montados || pedirSeguranca) return <EsqueletoFamilia variante="modulo" cabecalho={topo} />;
+  // Só o spinner até saber se o texto abre: na semana 1 pode vir antes a ida para as perguntas.
+  if (!dados || !contexto || !montados || pedirSeguranca) return <LoaderTela />;
 
   const { modulo } = dados;
   const { links, especialidades } = montados;

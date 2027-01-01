@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
+import { LoaderTela } from "@/components/ui/LoaderTela";
 import { lerModulo } from "@/lib/prumo/conteudo";
 import { TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 // O params fica dentro do Suspense (exigência do cacheComponents).
 export default function ModuloPrumoPage({ params }: Props) {
   return (
-    <Suspense fallback={<EsqueletoFamilia variante="modulo" />}>
+    <Suspense fallback={<LoaderTela />}>
       <Conteudo params={params} />
     </Suspense>
   );
