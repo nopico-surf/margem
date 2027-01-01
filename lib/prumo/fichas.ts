@@ -129,6 +129,10 @@ export const FICHAS = {
 } satisfies Record<string, Ficha>;
 
 export type IdDaFicha = keyof typeof FICHAS;
+
+// Campo em que a pessoa escreve o nome de alguém dela. Ali vão os mesmos campos de "Quem me apoia" (nome e
+// telefone), ligados à mesma lista do plano para a vontade.
+export const CAMPO_DE_PESSOA: Partial<Record<IdDaFicha, string>> = { pedido: "quem", ambiente: "contar", dia_bom: "quem", dividas: "cartao" };
 export const IDS_DAS_FICHAS = Object.keys(FICHAS) as IdDaFicha[];
 export const ehFicha = (valor: unknown): valor is IdDaFicha => typeof valor === "string" && Object.hasOwn(FICHAS, valor);
 

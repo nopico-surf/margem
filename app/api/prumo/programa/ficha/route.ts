@@ -1,11 +1,12 @@
-import { ehFicha, sanitizarFicha } from "@/lib/prumo/fichas";
+import { CAMPO_DE_PESSOA, ehFicha, sanitizarFicha } from "@/lib/prumo/fichas";
 import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 import { sanitizarPlano } from "@/lib/prumo/plano-vontade";
 import type { ContatoDoPlano } from "@/lib/familia/plano-seguranca";
 
 // Fichas do programa (lib/prumo/fichas.ts). GET ?id= devolve o que a pessoa salvou (ou null). POST { id, dados }
 // grava (uma por ficha; editar substitui) e marca os itens de ação ficha_<id>. O texto nunca vai para a IA nem
-// para o Mixpanel. Em "continuidade" e "dividas", o GET devolve também as pessoas do plano (quem grava é a rota da vontade).
+// para o Mixpanel. Nas fichas que citam uma
+// pessoa, o GET devolve também as pessoas do plano (quem grava é a rota da vontade).
 
 export async function GET(request: Request) {
   const conferido = await conferirFerramenta(request);
@@ -19,7 +20,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "falha_ao_ler" }, { status: 500 });
   }
   let contatos: ContatoDoPlano[] | undefined;
-  if (id === "continuidade" || id === "dividas" || id === "escorregar" || id === "pedido") {
+  if (CAMPO_DE_PESSOA[id] || id === "continuidade" || id === "escorregar") {
     const plano = await conferido.supabase.from("prumo_plano_vontade").select("contatos").eq("user_id", conferido.user.id).maybeSingle();
     if (plano.error) {
       console.error("[prumo] ficha: ler contatos do plano falhou:", plano.error.message);

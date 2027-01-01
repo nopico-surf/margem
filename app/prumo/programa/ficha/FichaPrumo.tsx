@@ -17,7 +17,7 @@ import { mascararTelefone } from "@/lib/mascaras";
 import { telefoneValido } from "@/lib/familia/whatsapp";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
-import { ehFicha, FICHAS, MAXIMO_LINHAS, MAXIMO_TEXTO_FICHA, sanitizarFicha, textosDaFicha, type CampoDaFicha, type DadosDaFicha, type IdDaFicha } from "@/lib/prumo/fichas";
+import { CAMPO_DE_PESSOA, ehFicha, FICHAS, MAXIMO_LINHAS, MAXIMO_TEXTO_FICHA, sanitizarFicha, textosDaFicha, type CampoDaFicha, type DadosDaFicha, type IdDaFicha } from "@/lib/prumo/fichas";
 import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { MAXIMO_CONTATOS, semNumero, TEXTOS_VONTADE_PRUMO } from "@/lib/prumo/plano-vontade";
 import { hrefWhatsappContato, TEXTOS_PLANO, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
@@ -47,10 +47,10 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const ficha = FICHAS[id];
   const campos = ficha.campos as CampoDaFicha[];
   const [dados, setDados] = useState<DadosDaFicha | null>(null);
-  // Só em "continuidade", "dividas", "escorregar" e "pedido": as pessoas do plano para a vontade, sem pedir de novo.
+  // Nas fichas que citam uma pessoa: as pessoas do plano para a vontade, sem pedir de novo.
   const [contatos, setContatos] = useState<ContatoDoPlano[] | null>(null);
-  // Só em "dividas": o telefone de quem foi escrito no campo e ainda não tem número na lista.
-  const [telefone, setTelefone] = useState("");
+  // O que a pessoa digitou no telefone; `null` mostra o número que já está na lista.
+  const [digitado, setDigitado] = useState<string | null>(null);
   const [conferirTelefone, setConferirTelefone] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
@@ -94,20 +94,23 @@ function Formulario({ id }: { id: IdDaFicha }) {
 
   const preenchida = sanitizarFicha(id, dados);
 
-  // Quem cuida do cartão: o nome fica na ficha, o telefone fica na lista única de pessoas do plano.
-  const nomeDoCartao = id === "dividas" ? ((dados.cartao as string | undefined) ?? "").trim().slice(0, 60) : "";
-  const doCartao = nomeDoCartao ? contatos?.find((contato) => contato.nome === nomeDoCartao) : undefined;
-  const pedeTelefone = Boolean(nomeDoCartao && contatos && !doCartao?.telefone && (doCartao || contatos.length < MAXIMO_CONTATOS));
+  // O nome fica na ficha; o telefone fica na lista única de pessoas do plano.
+  const campoDePessoa = CAMPO_DE_PESSOA[id];
+  const nomeDaPessoa = campoDePessoa ? ((dados[campoDePessoa] as string | undefined) ?? "").trim() : "";
+  const pessoa = campoDePessoa ? contatos?.find((contato) => contato.nome === nomeDaPessoa) : undefined;
+  const telefone = digitado ?? pessoa?.telefone ?? "";
+  const numeroDaPessoa = telefone.trim() && telefoneValido(telefone) ? telefone : "";
 
   async function guardarPessoa() {
-    if (!pedeTelefone || !telefone.trim() || !contatos) return true;
-    const pessoa = { nome: nomeDoCartao, telefone };
-    const lista = doCartao ? contatos.map((contato) => (contato === doCartao ? pessoa : contato)) : [...contatos, pessoa];
+    if (!campoDePessoa || !contatos || !digitado?.trim() || digitado === pessoa?.telefone) return true;
+    // Lista cheia e nome novo: o número só vale para o botão desta tela.
+    if (!pessoa && contatos.length >= MAXIMO_CONTATOS) return true;
+    const nova = { nome: nomeDaPessoa, telefone: digitado };
+    const lista = pessoa ? contatos.map((contato) => (contato === pessoa ? nova : contato)) : [...contatos, nova];
     const resposta = await chamarApi(ROTA_VONTADE, { method: "POST", body: JSON.stringify({ acao: "contatos", contatos: lista }) }).catch(() => null);
     if (!resposta?.ok) return false;
     const { plano } = (await resposta.json()) as { plano: { contatos: ContatoDoPlano[] } };
     setContatos(plano.contatos);
-    setTelefone("");
     // A crise abre sem rede com a cópia do aparelho: ela precisa das mesmas pessoas.
     const guardado = lerDoAparelho();
     if (guardado) guardarNoAparelho({ ...guardado, plano: { ...guardado.plano, contatos: plano.contatos } });
@@ -116,7 +119,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
 
   async function salvar() {
     if (!preenchida) return;
-    if (pedeTelefone && !telefoneValido(telefone)) return setConferirTelefone(true);
+    if (digitado !== null && !telefoneValido(digitado)) return setConferirTelefone(true);
     setSalvando(true);
     setFalhou(false);
     const comRisco = textosDaFicha(preenchida).some(temTermoDeRisco);
@@ -133,11 +136,22 @@ function Formulario({ id }: { id: IdDaFicha }) {
     if (!comRisco) aba.abrir();
   }
 
-  // Embaixo do campo do cartão: escolher alguém da lista, completar o telefone e chamar no WhatsApp.
-  function desenharPessoaDoCartao() {
+  // O nome ou apelido, com as pessoas já escolhidas para tocar, e o telefone: os mesmos campos de "Quem me apoia".
+  function desenharPessoa(campo: { id: string; rotulo: string }) {
     const nomes = (contatos ?? []).map((contato) => contato.nome).filter(Boolean);
     return (
-      <>
+      <div key={campo.id} className="prumo-form-campo">
+        <InputText
+          id={`ficha-${campo.id}`}
+          rotulo={campo.rotulo}
+          value={(dados?.[campo.id] as string | undefined) ?? ""}
+          maxLength={60}
+          autoComplete="off"
+          onChange={(valor) => {
+            if (pessoa?.nome) setDigitado(null);
+            mudar(campo.id, valor);
+          }}
+        />
         {nomes.length > 0 && (
           <div className="familia-chips" role="group" aria-label={TEXTOS_VONTADE_PRUMO.quemDoPlano}>
             {nomes.map((nome, indice) => (
@@ -145,10 +159,10 @@ function Formulario({ id }: { id: IdDaFicha }) {
                 key={indice}
                 tamanho="small"
                 redondo
-                variante={nome === nomeDoCartao ? "primary" : "secondary"}
+                variante={nome === nomeDaPessoa ? "primary" : "secondary"}
                 onClick={() => {
-                  setTelefone("");
-                  mudar("cartao", nome);
+                  setDigitado(null);
+                  mudar(campo.id, nome);
                 }}
               >
                 {nome}
@@ -156,50 +170,36 @@ function Formulario({ id }: { id: IdDaFicha }) {
             ))}
           </div>
         )}
-        {pedeTelefone && (
+        {contatos && (
           <InputText
-            id="ficha-cartao-telefone"
+            id={`ficha-${campo.id}-telefone`}
             rotulo={TEXTOS_PLANO.p3Telefone}
             value={telefone}
             erro={conferirTelefone && !telefoneValido(telefone) ? TEXTOS_VONTADE_PRUMO.telefoneInvalido : undefined}
             maxLength={20}
             inputMode="tel"
             autoComplete="off"
+            onBlur={() => setConferirTelefone(true)}
             onChange={(valor) => {
-              setTelefone(mascararTelefone(valor));
+              setDigitado(mascararTelefone(valor));
+              setConferirTelefone(false);
               setSalvo(false);
             }}
           />
         )}
-        {doCartao?.telefone && (
-          <Button variante="secondary" tamanho="medium" larguraTotal redondo href={hrefWhatsappContato(doCartao.telefone)} alvoExterno>
+        {/* Em "pedido" o botão vem no fim da ficha, já com a mensagem. */}
+        {id !== "pedido" && numeroDaPessoa && (
+          <Button variante="secondary" tamanho="medium" larguraTotal redondo href={hrefWhatsappContato(numeroDaPessoa)} alvoExterno>
             <GlifoWhatsapp size={20} />
             {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
           </Button>
         )}
-      </>
+      </div>
     );
   }
 
   function desenhar(campo: CampoDaFicha) {
-    if (id === "dividas" && campo.id === "cartao" && campo.tipo === "texto") {
-      return (
-        <div key={campo.id} className="familia-secao">
-          <InputText
-            id={`ficha-${campo.id}`}
-            rotulo={campo.rotulo}
-            value={(dados?.[campo.id] as string | undefined) ?? ""}
-            maxLength={MAXIMO_TEXTO_FICHA}
-            autoComplete="off"
-            onChange={(valor) => {
-              setTelefone("");
-              mudar(campo.id, valor);
-            }}
-          />
-          {desenharPessoaDoCartao()}
-        </div>
-      );
-    }
+    if (campo.id === campoDePessoa && campo.tipo === "texto") return desenharPessoa(campo);
     if (campo.tipo === "texto") {
       const valor = (dados?.[campo.id] as string | undefined) ?? "";
       const entrada = (
@@ -312,6 +312,14 @@ function Formulario({ id }: { id: IdDaFicha }) {
     );
   }
 
+  // Para quem vai a mensagem do pedido: a pessoa escrita na ficha; sem nome nem número, quem está no plano.
+  const destinos =
+    nomeDaPessoa || numeroDaPessoa
+      ? numeroDaPessoa
+        ? [{ nome: nomeDaPessoa, telefone: numeroDaPessoa }]
+        : []
+      : (contatos ?? []).filter((contato) => contato.telefone);
+
   return (
     <section className="familia-pergunta">
       <VoltarPrumo href={FERRAMENTAS} rotulo="Voltar" />
@@ -343,30 +351,28 @@ function Formulario({ id }: { id: IdDaFicha }) {
 
       {id === "pedido" && preenchida?.mensagem && (
         <div className="familia-acoes">
-          {!(contatos ?? []).some((contato) => contato.telefone) && (
+          {destinos.length === 0 && (
             <Button variante="secondary" tamanho="medium" larguraTotal redondo href={`https://wa.me/?text=${encodeURIComponent(String(preenchida.mensagem))}`} alvoExterno>
               <GlifoWhatsapp size={20} />
               Mandar pelo WhatsApp
             </Button>
           )}
-          {(contatos ?? [])
-            .filter((contato) => contato.telefone)
-            .map((contato, indice) => (
-              <Fragment key={indice}>
-                <p className="header-small">{contato.nome || contato.telefone}</p>
-                <Button
-                  variante="secondary"
-                  tamanho="medium"
-                  larguraTotal
-                  redondo
-                  href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(String(preenchida.mensagem))}`}
-                  alvoExterno
-                >
-                  <GlifoWhatsapp size={20} />
-                  {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
-                </Button>
-              </Fragment>
-            ))}
+          {destinos.map((contato, indice) => (
+            <Fragment key={indice}>
+              <p className="header-small">{contato.nome || contato.telefone}</p>
+              <Button
+                variante="secondary"
+                tamanho="medium"
+                larguraTotal
+                redondo
+                href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(String(preenchida.mensagem))}`}
+                alvoExterno
+              >
+                <GlifoWhatsapp size={20} />
+                {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
+              </Button>
+            </Fragment>
+          ))}
         </div>
       )}
 
