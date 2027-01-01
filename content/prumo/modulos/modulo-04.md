@@ -225,7 +225,7 @@ Acontece, e não apaga os dias que deram certo. O perigo é pensar "já estrague
 
 Pare, vá para outro lugar e fale com alguém. No dia seguinte, veja o que aconteceu antes. Depois, mantenha o combinado ou deixe mais leve.
 
-Em Ferramentas, "Meu plano se eu escorregar" mostra o que você já decidiu.
+Em Ferramentas, "Se eu escorregar" mostra o que você já decidiu.
 
 Se você não está conseguindo cumprir o combinado, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar.
 

@@ -178,6 +178,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   if (!dados) return <EsqueletoFamilia />;
 
   const contatos = dados.contatos.filter((contato) => contato.telefone);
+  const temPlanoDaEscorregada = Boolean(dados.lugar || dados.mensagem);
   const destinoDeSaida = curta ? HREF_MODULO_1 : origem === "plano" ? HREF_PLANO_VONTADE : HREF_PAINEL_PRUMO;
 
   async function enviar(corpo: Record<string, unknown>): Promise<Gravacao> {
@@ -272,6 +273,12 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
           marcado={() => false}
           onEscolher={(valor) => void escolherEstado(valor)}
         />
+        {/* Preencher com calma, sem contar como escorregada (01/01/2027). */}
+        <div>
+          <Button variante="transparent" tamanho="medium" semPadding href={`${HREF_FICHA}?id=escorregar`}>
+            {temPlanoDaEscorregada ? T.editarPlano : T.montarPlano}
+          </Button>
+        </div>
       </section>
     );
   }
@@ -356,6 +363,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
               </Button>
             </div>
           </div>
+        )}
+        {!temPlanoDaEscorregada && (
+          <Button variante="secondary" tamanho="medium" larguraTotal href={`${HREF_FICHA}?id=escorregar&volta=escorregar`}>
+            {T.montarPlano}
+          </Button>
         )}
         <div className="familia-acoes">
           {semNumero(dados.contatos).map((contato) => (

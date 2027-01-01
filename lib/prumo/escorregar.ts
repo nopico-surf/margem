@@ -95,6 +95,8 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   mensagem: "Mensagem que vai no WhatsApp:",
   forca: "O que te ajuda:",
   editar: "Editar",
+  montarPlano: "Montar meu plano",
+  editarPlano: "Editar meu plano",
   // Aviso de tolerância do passo 3, nível 1.
   tolerancia:
     "Se você tinha ficado dias sem usar, o corpo perdeu a tolerância. A quantidade de antes pode ser demais: não use mais hoje, não fique sem ninguém por perto e ligue 192 se houver sonolência forte ou respiração lenta.",
