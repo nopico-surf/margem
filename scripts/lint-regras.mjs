@@ -22,15 +22,15 @@ const SCAN_DIRS = ["app", "components", "lib"];
 const SCAN_EXTENSIONS = new Set([".ts", ".tsx", ".css"]);
 const TOKENS_FILE = "app/tokens.css";
 
-function listarArquivos(dir) {
+function listarArquivos(dir, extensoes = SCAN_EXTENSIONS) {
   const resultado = [];
   const entradas = readdirSync(dir);
   for (const entrada of entradas) {
     const caminho = join(dir, entrada);
     const info = statSync(caminho);
     if (info.isDirectory()) {
-      resultado.push(...listarArquivos(caminho));
-    } else if (SCAN_EXTENSIONS.has(extname(caminho))) {
+      resultado.push(...listarArquivos(caminho, extensoes));
+    } else if (extensoes.has(extname(caminho))) {
       resultado.push(caminho);
     }
   }
@@ -129,6 +129,35 @@ const REGRA_BREAKPOINT_FORA_DA_ESCALA = {
   },
 };
 
+// --- Texto que vai ao ar ------------------------------------------------------
+// Formas que docs/expressoes.md manda não usar. Vale em app, components, lib e content, fora dos
+// comentários. Frase nova na lista entra aqui e no expressoes.md.
+const FORMAS_PROIBIDAS = [
+  ["sem-apostas", /[Áá]lcool e (?:de )?outras drogas|[Áá]lcool, outras drogas(?![\p{L}])(?!,? (?:e|ou) (?:com )?apostas)/gu, "álcool, outras drogas e apostas"],
+  ["contar-que-usei", /Contar que usei/g, "Se eu escorregar"],
+  ["on-line", /\bon-line\b/gi, "online"],
+  ["pela-internet", /(?:atendem|atendimento) (?:pela internet|pela web|remot)/gi, "atendimento online"],
+  ["saiba-mais", /Saiba mais|[Cc]lique aqui/g, "botão no infinitivo e específico"],
+  ["agendar-pelo-whatsapp", /Agendar pelo WhatsApp/g, "Agendar por WhatsApp"],
+  ["brasil-todo", /Brasil todo/gi, "para todo mundo"],
+  ["nao-substitui-sus", /não substitui o SUS/gi, "não escrever"],
+  ["rotulo", /usuári[oa]s? de drogas|\bviciad[oa]s?\b|\bdrogad[oa]s?\b/gi, "pessoas que usam"],
+  ["188-ou-192", /188 ou (?:o )?192/g, "192 se já se machucou; 188 se não"],
+  ["machucar-192", /pode se machucar[^.]*192/g, "não ligar o pensamento de se machucar ao 192"],
+  ["ligar-para-o", /Ligar para o 1(?:88|92|90)/g, "Ligar 188, Ligar 192"],
+];
+
+function semComentarios(texto) {
+  return texto.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+}
+
+const REGRAS_DE_TEXTO = FORMAS_PROIBIDAS.map(([id, regex, certo]) => ({
+  id: `texto-${id}`,
+  descricao: `Forma que docs/expressoes.md não usa. Certo: ${certo}.`,
+  aplicaA: (caminho) => !caminho.endsWith(".css"),
+  contar: (texto) => contarOcorrencias(regex, semComentarios(texto)),
+}));
+
 const REGRAS_POR_CONTAGEM = [
   REGRA_TRAVESSAO,
   REGRA_PX_CRU,
@@ -140,6 +169,7 @@ const REGRAS_POR_CONTAGEM = [
   REGRA_EASING_CRU,
   REGRA_SOMBRA_CRUA,
   REGRA_BREAKPOINT_FORA_DA_ESCALA,
+  ...REGRAS_DE_TEXTO,
 ];
 
 // Ícone referenciando arquivo que não existe em /public. Regra à parte: não é contagem por
@@ -167,6 +197,10 @@ function main() {
   const arquivos = SCAN_DIRS.filter((dir) => existsSync(join(ROOT, dir))).flatMap((dir) =>
     listarArquivos(join(ROOT, dir))
   );
+
+  // content/ só tem texto: entra para as regras de texto e o travessão.
+  const pastaContent = join(ROOT, "content");
+  if (existsSync(pastaContent)) arquivos.push(...listarArquivos(pastaContent, new Set([".md"])));
 
   const baseline = carregarBaseline();
   const contagensAtuais = {};

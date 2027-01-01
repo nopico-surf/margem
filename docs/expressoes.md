@@ -1,113 +1,124 @@
 # Expressões da Margem
 
-Como o site já fala das coisas. Antes de escrever texto de tela, mensagem pronta ou e-mail, procure aqui e no código. Se a expressão já existe, copie igual. Se precisar de uma nova, ela entra neste arquivo junto com o texto.
+Como o site já fala das coisas, por assunto. Antes de escrever texto de tela, mensagem pronta, e-mail, post ou roteiro, procure aqui e no código. Se a expressão já existe, copie igual. Se precisar de uma nova, ela entra neste arquivo junto com o texto.
 
-O tom e as palavras a evitar estão em [`tom-de-voz.md`](tom-de-voz.md). Aqui ficam só as frases que se repetem.
+**Só este arquivo basta para frases que se repetem.** O [`tom-de-voz.md`](tom-de-voz.md) é para texto longo novo. Parte destas regras é conferida por `npm run lint`.
 
-## Agendamento
+Assuntos: [Álcool, drogas e apostas](#álcool-drogas-e-apostas) · [A Margem](#a-margem) · [Pessoas](#pessoas) · [Profissionais e atendimento](#profissionais-e-atendimento) · [Agendamento e mensagens](#agendamento-e-mensagens) · [Valor](#valor-e-pagamento) · [Emergência](#emergência) · [Prumo](#prumo) · [Grupo no WhatsApp](#grupo-no-whatsapp) · [Fôlego](#fôlego)
+
+## Álcool, drogas e apostas
+
+**Apostas entram sempre** (decidido em 01/01/2027).
 
 | Use | Não use |
 |---|---|
-| dias e horários que funcionam melhor (para você / pra mim) | horários que ficam bons, quando costuma ser bom |
+| álcool, outras drogas e apostas (ou "ou apostas") | álcool e outras drogas; álcool, drogas |
+| quem bebe, usa outras drogas ou aposta | pessoas em uso de álcool e outras drogas |
+
+Na primeira menção de uma página pública, pode ser "apostas (bets)".
+
+## A Margem
+
+- Descrição: "A Margem é uma plataforma online de saúde mental e redução de danos no uso de álcool, outras drogas e apostas, para quem usa e para quem está por perto."
+- Atendimento: "atendimento psicológico e psiquiátrico online com valor social". Vale para todo mundo e qualquer situação; não dizer "Brasil todo".
+- Não escrever que a Margem não substitui o SUS nem a rede que já existe.
+- A Margem fala como "a gente" ("Na Margem, a gente acredita").
+- Onde couber ajuda, os psicólogos e psiquiatras parceiros vêm antes de UBS e CAPS AD.
+
+## Pessoas
+
+| Use | Não use |
+|---|---|
+| quem usa, quem faz uso, pessoas que usam | usuário de drogas, viciado, dependente como rótulo |
+| quem está por perto, familiares | |
+| alguém de confiança | |
+| escorregar, voltar a usar | recaída, fissura (no Prumo) |
+| vontade | |
+
+## Profissionais e atendimento
+
+| Use | Não use |
+|---|---|
+| psicólogos e psiquiatras parceiros (da Margem) | Ver profissional |
+| Ver psicólogos parceiros, Ver psiquiatras parceiros (botão que abre uma lista) | |
+| atendem online, atendimento online | pela internet, pela web, remotamente, on-line |
+
+- Psicologia: **sessão** ("Cada sessão dura 50 minutos"). Psiquiatria e medicina: **consulta** ("de 30 a 50 minutos, em média"). Assistente social fica em "sessão". Texto que depende do profissional usa `nomeDoAtendimento()` (`lib/consulta/agendamento.ts`).
+- Títulos de aba fixos: "Pagar consulta" (`/pagar`) e "Agendar sessão" (`/agendar`).
+
+## Agendamento e mensagens
+
+| Use | Não use |
+|---|---|
 | Agendar por WhatsApp (botão, e ao citar o botão) | Agendar pelo WhatsApp |
 | Agendar pelo site (botão, e ao citar o botão) | Agendar online, Marcar pelo site |
-| atendem online, atendimento online | atendem pela internet, pela web, remotamente |
-| use uma quantidade bem menor | vá com bem menos |
-| combinar o horário (com o profissional) | acertar o horário, definir o horário |
+| dias e horários que funcionam melhor (para você / pra mim) | horários que ficam bons |
+| combinar o horário | acertar o horário, definir o horário |
 
-"Pelo WhatsApp" continua certo fora do nome do botão: "fale com a gente pelo WhatsApp", "o agendamento pode ser feito pelo WhatsApp".
-
-## Profissionais
-
-| Use | Não use |
-|---|---|
-| Ver psicólogos parceiros, Ver psiquiatras parceiros (botão que abre uma lista) | Ver profissional |
+- "Pelo WhatsApp" é certo fora do nome do botão: "fale com a gente pelo WhatsApp".
+- Mensagem que vai **direto ao profissional** (`/agendar`, primeira sessão) usa "você" e o primeiro nome: "Oi, Cecília! Escolhi você na Margem".
+- A do botão "Agendar por WhatsApp" vai para a Margem e cita o nome completo: "Oi! Encontrei Cecília Magalhães na Margem e gostaria de agendar uma sessão."
+- Mensagem na voz da pessoa usa "pra". Texto de tela segue o que a tela já usa.
 
 ## Valor e pagamento
 
 | Use | Não use |
 |---|---|
-| valor, valor social | preço |
-| Valor do programa (título do bloco de preço) | Quanto custa o programa |
+| valor, valor social | preço (de atendimento ou programa) |
 | Você escolhe o valor dentro da faixa | pague quanto puder |
-| Pagamento confirmado | Pagamento aprovado, Pagamento realizado |
+| de R$ 75 a R$ 250 (sessão), de R$ 130 a R$ 320 (consulta) | de R$ 75 a 250 |
+| Valor do programa (título do bloco) | Quanto custa o programa |
 | Continuar para o pagamento | Ir para o pagamento |
 | Copiar código pix | Copiar Pix |
+| Pagamento confirmado | Pagamento aprovado, Pagamento realizado |
+| uma quantidade bem menor | vá com bem menos |
 
-O valor fecha a frase ou o título (`tom-de-voz.md`, seção 10).
+O valor fecha a frase ou o título.
 
-## Sessão e consulta
+## Emergência
 
-- Psicologia: **sessão**. "Cada sessão dura 50 minutos."
-- Psiquiatria e medicina: **consulta**. "A consulta dura de 30 a 50 minutos, em média."
-
-Decidido em 23/12/2026. Texto que depende do profissional usa `nomeDoAtendimento()` (`lib/consulta/agendamento.ts`), nunca a palavra fixa. Assistente social fica em "sessão".
-
-Os títulos de aba de `/pagar` ("Pagar consulta") e `/agendar` ("Agendar sessão") são fixos.
-
-## "pra" e "para"
-
-As duas aparecem. Mensagem escrita na voz da pessoa usa "pra" ("funcionam melhor pra mim"). Texto da tela segue o que a própria tela já usa.
-
-## Mensagem pronta fala com quem recebe
-
-Mensagem que a pessoa envia trata quem recebe por "você" e pelo primeiro nome. Nunca pelo nome completo em terceira pessoa, como quem conta a um terceiro.
-
-| Use | Não use |
-|---|---|
-| Oi, Cecília! Escolhi você na Margem | Encontrei Cecília Magalhães na Margem |
-
-Pedido em 28/12/2026. A mensagem do `/agendar` (já paga) e a da primeira sessão paga vão direto para o profissional.
-
-A do botão "Agendar por WhatsApp" (card e perfil) vai para o número da Margem, que combina o horário. Nela o profissional aparece pelo nome completo, em terceira pessoa: "Oi! Encontrei Cecília Magalhães na Margem e gostaria de agendar uma sessão." A tabela acima não vale para ela.
-
-## Semanas do programa (Prumo)
-
-| Use | Não use |
-|---|---|
-| A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. | A próxima semana abre 7 dias depois, quando você termina |
-
-Decidido em 24/12/2026. Os 7 dias contam do começo da semana 1, no Prumo e no Fôlego, nunca do dia em que a pessoa termina uma semana.
-
-## Exercícios do Prumo
-
-| Use | Não use |
-|---|---|
-| escreva no exercício "Nome do exercício" | anote no celular, anote num papel, onde preferir |
-| Salvo. Fica em Ferramentas. | |
-| toque em "Se eu escorregar", em Ferramentas | toque em "Contar que usei" na tela de início |
-| Meus pensamentos (lista do que a pessoa escreveu) | histórico de pensamentos |
-| Testou? Como foi? Ajudou, Ajudou em parte, Não ajudou | avalie o seu plano |
-| Editar cuidado | alterar, mudar o cuidado |
-
-Decidido em 26/12/2026. Todo exercício tem ferramenta dentro do Prumo. As fichas de texto ficam em `lib/prumo/fichas.ts`.
-
-## Exemplos de preenchimento
-
-- "Toque num exemplo ou escreva o seu."
-
-## Pessoas do Prumo (uma lista só)
-
-- "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
-- "Mandar WhatsApp para {nome}"
-- "Para mudar, abra Meu plano para a vontade, em Ferramentas."
-
-## Lista do blog
-
-O botão que abre mais textos na lista do /blog é "Ver mais textos".
-
-## Telefones de emergência
-
-Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. Quem já se machucou liga 192; quem não se machucou liga 188.
+Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem já se machucou liga 192; quem não se machucou liga 188.**
 
 - "Se machucou, está passando mal ou em perigo agora? Ligue 192 (SAMU)."
 - "Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora."
 
-## Quem a Margem atende (30/12/2026)
+| Use | Não use |
+|---|---|
+| Ligar 192, Ligar 188 (botão secundário, com ícone) | Ligar para o 188 |
+| | ligue 188 ou 192 |
+| | Se sentir que pode se machucar, ligue 192 |
 
-- O atendimento é para todo mundo e para qualquer situação. Não dizer "Brasil todo".
-- Não escrever que a Margem não substitui o SUS nem a rede que já existe (tirado de todo o site).
+## Prumo
 
-## Grupo do WhatsApp (31/12/2026)
+- Descrição: "O Prumo é um programa online e gratuito de 8 semanas para quem bebe, usa outras drogas ou aposta e quer mudar isso."
+- "gratuito". Sem preço, Pix, devolução nem valor antigo.
 
-- Rodapé: "Grupo de apoio no WhatsApp". Menu: "Grupo de apoio". Vale fora do Fôlego.
+**Um nome por ferramenta** (o da tela Ferramentas): Meu plano para a vontade · Se eu escorregar · Meu combinado · Minha meta · Cuidado da semana · Frases para dizer não · Arrumar o ambiente · Meu plano para os próximos meses · Diário · Check-in da semana · Mapa do meu uso · Resolver um problema · Meus pensamentos · Cuidados com o uso · Misturar substâncias · O que me faz bem · Meus motivos · Plano para o dinheiro · Levar ao serviço de saúde · Quem me apoia.
+
+| Use | Não use |
+|---|---|
+| toque em "Se eu escorregar", em Ferramentas | Contar que usei (presume que a pessoa usou) |
+| escreva no exercício "Nome do exercício" | anote no celular, anote num papel |
+| A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. | A próxima semana abre 7 dias depois, quando você termina |
+| Testou? Como foi? Ajudou, Ajudou em parte, Não ajudou | avalie o seu plano |
+| Editar cuidado | alterar, mudar o cuidado |
+| Meus pensamentos | histórico de pensamentos |
+
+- "Salvo. Fica em Ferramentas."
+- "Toque num exemplo ou escreva o seu."
+- "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
+- "Mandar WhatsApp para {nome}"
+- "Para mudar, abra Meu plano para a vontade, em Ferramentas."
+- Fichas de texto ficam em `lib/prumo/fichas.ts`. Os 7 dias contam do começo da semana 1, no Prumo e no Fôlego.
+
+## Grupo no WhatsApp
+
+Rodapé: "Grupo de apoio no WhatsApp". Menu: "Grupo de apoio". Vale fora do Fôlego.
+
+## Blog
+
+O botão que abre mais textos na lista do /blog é "Ver mais textos".
+
+## Fôlego
+
+Nada muda no `/familia` por enquanto. Quando voltar: trocar "on-line" por "online", conferir 190 x 192 em "perigo agora" e o botão "Ligar para o 188".

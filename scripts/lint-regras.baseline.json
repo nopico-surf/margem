@@ -24,5 +24,72 @@
     "app/dados-privacidade-modal.css": 2,
     "components/app/KeyboardDiagnostics.tsx": 2,
     "components/icons/index.tsx": 2
+  },
+  "texto-sem-apostas": {
+    "app/blog/page.tsx": 2,
+    "app/inicio/InicioCliente.tsx": 1,
+    "app/inicio/page.tsx": 2,
+    "app/layout.tsx": 1,
+    "app/llms.txt/route.ts": 3,
+    "app/prumo/misturas/page.tsx": 1,
+    "app/quem-somos/page.tsx": 2,
+    "components/familia/LpFolego.tsx": 1,
+    "components/layout/Footer.tsx": 1,
+    "components/prumo/LpPrumo.tsx": 1,
+    "lib/cards-home.ts": 1,
+    "lib/default-resources.ts": 2,
+    "lib/familia/convite.ts": 1,
+    "lib/guias.ts": 70,
+    "lib/profissionais/como-funciona.ts": 7,
+    "lib/prumo/ajuda.ts": 1,
+    "content/familia/modulos/modulo-05.md": 1,
+    "content/familia/modulos/modulo-07.md": 1,
+    "content/prumo/modulos/modulo-01.md": 2,
+    "content/prumo/modulos/modulo-02.md": 1,
+    "content/prumo/modulos/modulo-03.md": 1,
+    "content/prumo/modulos/modulo-04.md": 1,
+    "content/prumo/modulos/modulo-05.md": 2,
+    "content/prumo/modulos/modulo-06.md": 1,
+    "content/prumo/modulos/modulo-07.md": 2,
+    "content/prumo/modulos/modulo-08.md": 1
+  },
+  "texto-ligar-para-o": {
+    "app/prumo/resultado/AlertaAutolesao.tsx": 1,
+    "lib/familia/resultado.ts": 2,
+    "lib/prumo/toques.ts": 1
+  },
+  "texto-saiba-mais": {
+    "app/ui/page.tsx": 1,
+    "components/conversa/ResourceActions.tsx": 1
+  },
+  "texto-on-line": {
+    "lib/default-resources.ts": 1,
+    "lib/familia/convite.ts": 2,
+    "lib/familia/rede.ts": 2,
+    "lib/prumo/rede.ts": 1,
+    "content/familia/modulos/modulo-05.md": 2,
+    "content/familia/modulos/modulo-07.md": 2,
+    "content/prumo/modulos/modulo-07.md": 1
+  },
+  "texto-rotulo": {
+    "lib/familia/resultado.ts": 4,
+    "lib/guias.ts": 2,
+    "content/familia/prompts/feedback.md": 2,
+    "content/prumo/prompts/feedback.md": 2,
+    "content/prumo/prompts/personagem.md": 2
+  },
+  "texto-contar-que-usei": {
+    "lib/prumo/checkin.ts": 1,
+    "lib/prumo/duvidas.ts": 1,
+    "lib/prumo/modulo.ts": 1,
+    "lib/prumo/painel.ts": 1,
+    "content/prumo/modulos/modulo-01.md": 1,
+    "content/prumo/modulos/modulo-04.md": 1
+  },
+  "texto-machucar-192": {
+    "content/prumo/modulos/modulo-03.md": 1
+  },
+  "texto-188-ou-192": {
+    "content/prumo/resultado-blocos.md": 2
   }
 }

@@ -3,8 +3,8 @@
 Fonte: Notion, `A empresa / Tom de voz` e suas 17 subpáginas.
 Última sincronização: 18/09/2026.
 
-Este arquivo é cópia de trabalho. O Notion continua sendo a fonte de verdade.
-Se os dois divergirem, o Notion vence e este arquivo precisa ser ressincronizado.
+Este arquivo é para texto longo novo. Para frase que se repete no site, vale o [`expressoes.md`](expressoes.md).
+Se este arquivo divergir dele ou do CLAUDE.md, eles vencem.
 
 ---
 
@@ -210,7 +210,7 @@ Todo texto da Margem deve buscar: falar **com** as pessoas, não apenas **sobre*
 
 **Linguagem de superioridade:** conscientizar os ignorantes; corrigir comportamentos; mostrar o caminho certo; ensinar o que é melhor; orientar pessoas vulneráveis a tomarem boas decisões.
 
-**Promessas exageradas:** solução definitiva; resultado garantido; mudança de vida; resposta para todos os problemas; acesso para todo mundo; ninguém mais ficará sozinho; a melhor solução; o futuro do cuidado.
+**Promessas exageradas:** solução definitiva; resultado garantido; mudança de vida; resposta para todos os problemas; ninguém mais ficará sozinho; a melhor solução; o futuro do cuidado.
 
 **"Preço" e "preços":** falar em *valor das consultas e sessões*, nunca em "preço". Vale para blog, site, redes e metadados. "Valor social" já é o termo da casa. As buscas do blog (terapia barata, psiquiatra barato, quanto custa) seguem intactas, porque nenhuma delas depende da palavra "preço".
 
@@ -226,7 +226,7 @@ Esta é a seção que mais importa para quem desenha e implementa tela.
 
 ### 11.1. Regra geral para botões
 
-Os botões da Margem devem usar **verbos no infinitivo**, no formato **verbo + complemento**. Esse padrão torna as ações claras, neutras e consistentes, sem dar ordens à pessoa. O infinitivo vale para todos os produtos e interfaces, inclusive botões secundários.
+Os botões da Margem têm **no máximo 3 palavras** (até 4 se com 3 não der para entender) e devem usar **verbos no infinitivo**, no formato **verbo + complemento**. Esse padrão torna as ações claras, neutras e consistentes, sem dar ordens à pessoa. O infinitivo vale para todos os produtos e interfaces, inclusive botões secundários.
 
 Exemplos: Encontrar apoio; Ver possibilidades; Buscar informação; Conhecer os caminhos; Encontrar um serviço; Continuar cadastro; Salvar informação; Compartilhar conteúdo; Enviar mensagem; Criar conta; Acessar perfil; Falar com alguém; Participar.
 
@@ -242,7 +242,7 @@ Que transmitem pressão, culpa ou promessa: Mudar sua vida; Resolver agora; Salv
 
 Em temas sensíveis, apresentar possibilidades sem impor decisão nem presumir o que a pessoa precisa.
 
-- Preferir: Encontrar apoio; Ver opções de cuidado; Conhecer os serviços; Encontrar um lugar para conversar; Ver caminhos possíveis; Buscar orientação; Falar com alguém; Ver informações de segurança; Consultar possibilidades de apoio.
+- Preferir: Encontrar apoio; Ver opções de cuidado; Conhecer os serviços; Ver caminhos possíveis; Buscar orientação; Falar com alguém; Ver psicólogos parceiros.
 - Evitar: Resolver meu problema; Admitir que preciso de ajuda; Começar o tratamento; Parar de usar; Corrigir minha vida; Salvar minha família.
 
 ### 11.4. Botões de maior risco ou impacto
@@ -266,7 +266,7 @@ Chamadas em texto corrido, legendas e campanhas podem ser mais conversacionais.
 
 ### 11.7. Estados de sistema
 
-**Carregamento.** Usar: Enviando; Salvando; Buscando serviços; Carregando informações; Criando seu perfil; Atualizando localização. Evitar "Aguarde", "Processando" e "Carregando..." quando for possível explicar a ação. Se o carregamento estiver dentro de um botão, manter o verbo no infinitivo e deixar o estado visual indicar o andamento.
+**Carregamento.** Usar: Enviando; Salvando; Carregando. Nunca contar que o sistema está buscando ou consultando algo. Evitar "Aguarde" e "Processando". Se o carregamento estiver dentro de um botão, manter o verbo no infinitivo e deixar o estado visual indicar o andamento.
 
 **Sucesso.** Mensagem simples e objetiva: Mensagem enviada. Perfil criado. Informação salva. Solicitação recebida. Localização atualizada. Cadastro concluído.
 
@@ -332,9 +332,11 @@ Seção complementar ao guia geral.
 
 ### 12.1. Como se referir às pessoas
 
+Apostas entram sempre que falarmos de álcool e outras drogas: "álcool, outras drogas e apostas".
+
 Priorizar: pessoas que usam álcool e outras drogas; pessoas que fazem uso de álcool e outras drogas; pessoas que estão preocupadas com o próprio uso; pessoas que buscam apoio; pessoas em diferentes contextos de uso; pessoas que podem estar enfrentando dificuldades relacionadas ao uso.
 
-A expressão "pessoas usuárias de drogas" pode ser utilizada quando fizer sentido no contexto, mas não como rótulo fixo de identidade. Sempre que possível, colocar a pessoa antes da situação.
+Não usar "usuários de drogas". Sempre que possível, colocar a pessoa antes da situação.
 
 ### 12.2. Termos a evitar
 
@@ -397,7 +399,7 @@ Em risco imediato, a comunicação deve ser objetiva, priorizar a segurança e o
 
 **Para reflexão:** Talvez seja hora de olhar para esse tema de outro jeito. O que muda quando a gente começa pela escuta? Informação também pode ser um ponto de partida. Como essa realidade aparece perto de você? Nem toda resposta começa pronta.
 
-**Para conexão:** Compartilhe com alguém que pode se identificar. Envie para quem precisa encontrar essa informação. Salve para consultar depois. Às vezes, uma conexão começa por uma conversa. Ter com quem contar faz diferença.
+**Para conexão:** Compartilhe com alguém que pode se identificar. Às vezes, uma conexão começa por uma conversa. Ter com quem contar faz diferença.
 
 **Para participação:** Conte como você enxerga esse tema. Que outras perspectivas precisam fazer parte dessa conversa? O que ajudaria a tornar esse caminho mais acessível? A experiência de quem vive a situação também precisa ser ouvida.
 
