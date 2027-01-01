@@ -54,6 +54,7 @@
 //   GlifoWbSunny              wb_sunny            (barra do Prumo; sem par no Figma ainda)
 //   GlifoRoute                route               (barra do Prumo; sem par no Figma ainda)
 //   GlifoWaves                waves               (barra do Prumo; sem par no Figma ainda)
+//   GlifoGridView             grid_view           ("Ver partes" da leitura do Prumo; sem par no Figma ainda)
 //
 // Não há divergência entre os dois lados: todo componente aqui tem o nome do componente no Figma.
 //
@@ -134,6 +135,14 @@ export function GlifoMenu({ className, color = "currentColor", opacity = 1, size
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+export function GlifoGridView({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5.500 4h3A1.500 1.500 0 0 1 10 5.500v3A1.500 1.500 0 0 1 8.500 10h-3A1.500 1.500 0 0 1 4 8.500v-3A1.500 1.500 0 0 1 5.500 4zM15.500 4h3A1.500 1.500 0 0 1 20 5.500v3A1.500 1.500 0 0 1 18.500 10h-3A1.500 1.500 0 0 1 14 8.500v-3A1.500 1.500 0 0 1 15.500 4zM5.500 14h3A1.500 1.500 0 0 1 10 15.500v3A1.500 1.500 0 0 1 8.500 20h-3A1.500 1.500 0 0 1 4 18.500v-3A1.500 1.500 0 0 1 5.500 14zM15.500 14h3a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 1-1.500 1.500h-3a1.500 1.500 0 0 1-1.500-1.500v-3a1.500 1.500 0 0 1 1.500-1.500z" />
     </svg>
   );
 }

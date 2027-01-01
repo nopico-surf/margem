@@ -8,7 +8,7 @@ import type { Especialidade } from "@/components/conversa/FiltroEspecialidade";
 import { DiasDaMeta } from "@/components/familia/DiasDaMeta";
 import { LoaderTela } from "@/components/ui/LoaderTela";
 import { ExercicioSemana } from "@/components/familia/ExercicioSemana";
-import { GlifoCheckCircle, GlifoClose, GlifoMenu } from "@/components/icons/glifos";
+import { GlifoCheckCircle, GlifoClose, GlifoGridView } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
@@ -504,7 +504,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     );
   }
 
-  // O topo é o mesmo com a lista fechada ou aberta: a seta, a barra e "Ver partes" com o menu (ou "Fechar" com o X quando
+  // O topo é o mesmo com a lista fechada ou aberta: a seta, a barra e "Ver partes" com os quatro quadrados (ou "Fechar" com o X quando
   // aberta). A seta fecha a lista; com ela fechada, volta um passo e, no primeiro, sai para a semana.
   const primeiroPasso = indice === 0 && !daLista;
   const voltarUmPasso = () => {
@@ -521,7 +521,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       contexto={TEXTOS.contexto(numero)}
       acao={
         <Button variante="secondary" tamanho="small" aria-expanded={daLista} onClick={abrirOuFecharLista}>
-          {daLista ? <GlifoClose size={16} /> : <GlifoMenu size={16} />}
+          {daLista ? <GlifoClose size={16} /> : <GlifoGridView size={16} />}
           {daLista ? TEXTOS.fechar : TEXTOS.verPartes}
         </Button>
       }
