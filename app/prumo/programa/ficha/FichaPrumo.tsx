@@ -102,10 +102,15 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const numeroDaPessoa = telefone.trim() && telefoneValido(telefone) ? telefone : "";
 
   async function guardarPessoa() {
-    if (!campoDePessoa || !contatos || !digitado?.trim() || digitado === pessoa?.telefone) return true;
-    // Lista cheia e nome novo: o número só vale para o botão desta tela.
-    if (!pessoa && contatos.length >= MAXIMO_CONTATOS) return true;
-    const nova = { nome: nomeDaPessoa, telefone: digitado };
+    if (!campoDePessoa || !contatos) return true;
+    const numero = digitado?.trim() ? digitado : "";
+    if (pessoa) {
+      if (!numero || numero === pessoa.telefone) return true;
+    } else if ((!nomeDaPessoa && !numero) || contatos.length >= MAXIMO_CONTATOS) {
+      // Lista cheia e nome novo: o número só vale para o botão desta tela.
+      return true;
+    }
+    const nova = { nome: nomeDaPessoa, telefone: numero };
     const lista = pessoa ? contatos.map((contato) => (contato === pessoa ? nova : contato)) : [...contatos, nova];
     const resposta = await chamarApi(ROTA_VONTADE, { method: "POST", body: JSON.stringify({ acao: "contatos", contatos: lista }) }).catch(() => null);
     if (!resposta?.ok) return false;
@@ -124,13 +129,11 @@ function Formulario({ id }: { id: IdDaFicha }) {
     setFalhou(false);
     const comRisco = textosDaFicha(preenchida).some(temTermoDeRisco);
     setRisco(comRisco);
-    if (!(await guardarPessoa())) {
-      setSalvando(false);
-      return setFalhou(true);
-    }
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ id, dados: preenchida }) }).catch(() => null);
+    // A pessoa vai depois da ficha: sem conta, é a gravação da ficha que leva ao cadastro.
+    const gravou = Boolean(resposta?.ok) && (await guardarPessoa());
     setSalvando(false);
-    if (!resposta?.ok) return setFalhou(true);
+    if (!gravou) return setFalhou(true);
     setSalvo(true);
     // Com os telefones de ajuda na tela, não comemora por cima.
     if (!comRisco) aba.abrir();
