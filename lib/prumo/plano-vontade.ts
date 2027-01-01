@@ -64,7 +64,8 @@ export function opcoesNaHora(blocos: Blocos) {
 }
 
 // Os passos da Margem em que a pessoa muda só o miolo: título fixo e curto, opções para tocar e o campo para a dela.
-export type PassoComOpcoes = { titulo: string; pergunta: string; apoio?: string; opcoes: string[]; outra: string };
+// `acao`: o botão do passo enquanto nada foi escolhido. Preenchido, o botão é "Editar".
+export type PassoComOpcoes = { titulo: string; acao: string; pergunta: string; apoio?: string; opcoes: string[]; outra: string };
 
 const FAZER = { pergunta: "O que você vai fazer? Toque ou escreva.", outra: "Outra coisa" };
 
@@ -72,20 +73,23 @@ export const PASSOS_COM_OPCOES: Record<string, PassoComOpcoes> = {
   NA_HORA_ESTRESSE: {
     ...FAZER,
     titulo: "Faça alguma coisa com o corpo por 5 minutos",
+    acao: "Escolher atividade",
     apoio: "Para respirar devagar, conte até 4 para puxar o ar e até 6 para soltar.",
     opcoes: ["Respirar devagar", "Andar um pouco"],
   },
-  NA_HORA_DINHEIRO: { ...FAZER, titulo: "Deixe menos dinheiro à mão nos dias de risco", opcoes: ["Tirar o cartão da carteira", "Deixar o dinheiro numa conta fora do celular"] },
-  NA_HORA_TEDIO: { ...FAZER, titulo: "Se a vontade de usar ou apostar vier no tempo livre", opcoes: ["Dar uma volta", "Ligar para alguém", "Ver um episódio", "Cozinhar"] },
+  NA_HORA_DINHEIRO: { ...FAZER, titulo: "Deixe menos dinheiro à mão nos dias de risco", acao: "Escolher o que fazer", opcoes: ["Tirar o cartão da carteira", "Deixar o dinheiro numa conta fora do celular"] },
+  NA_HORA_TEDIO: { ...FAZER, titulo: "Se a vontade de usar ou apostar vier no tempo livre", acao: "Escolher atividade", opcoes: ["Dar uma volta", "Ligar para alguém", "Ver um episódio", "Cozinhar"] },
   NA_HORA_CANSACO: {
     ...FAZER,
     titulo: "Cuide do que o corpo está pedindo",
+    acao: "Escolher o cuidado",
     apoio: "Se a dor ou a falta de sono são frequentes, vale falar com um médico.",
     opcoes: ["Comer alguma coisa", "Tomar água", "Deitar mais cedo"],
   },
-  NA_HORA_NAO_SEI: { ...FAZER, titulo: "Troque de lugar por alguns minutos", opcoes: ["Sair do cômodo", "Ir até a rua", "Tomar um banho"] },
+  NA_HORA_NAO_SEI: { ...FAZER, titulo: "Troque de lugar por alguns minutos", acao: "Escolher para onde", opcoes: ["Sair do cômodo", "Ir até a rua", "Tomar um banho"] },
   NA_HORA_PESSOAS: {
     titulo: "O que responder quando chamarem para usar ou apostar",
+    acao: "Escolher resposta",
     pergunta: "O que você vai responder? Toque ou escreva a sua.",
     outra: "Outra resposta",
     apoio: "Se continuarem insistindo, vale ir embora.",
@@ -363,7 +367,6 @@ export const TEXTOS_VONTADE_PRUMO = {
   verComoFica: "Ver como fica",
   salvarPlano: "Salvar plano",
   adicionarPasso: "Adicionar passo",
-  motivoNoPasso: (motivo: string) => `Seu motivo: ${motivo || "ainda em branco"}`,
   passoSalvo: "Passo salvo",
   passoAdicionado: "Passo adicionado",
   pessoasAdicionadas: (quantas: number) => (quantas > 1 ? "Pessoas adicionadas" : "Pessoa adicionada"),

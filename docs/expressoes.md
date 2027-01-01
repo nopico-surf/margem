@@ -114,6 +114,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 
 - "Salvo. Fica em Ferramentas."
 - Avisos do plano para a vontade: item novo diz "Passo adicionado", "Pessoa adicionada" ou "Pessoas adicionadas"; edição diz "Passo salvo" ou "Salvo".
+- Passo ou campo vazio do plano para a vontade: "Ainda em branco" e o botão com a ação ("Escrever motivo", "Escolher quem chamar", "Escolher atividade", "Escolher o que fazer", "Escolher o cuidado", "Escolher para onde", "Escolher resposta"). "Editar" só depois de preenchido.
 - Aviso de concluído (textos em `lib/prumo/concluido.ts`). Lista do que faz bem: "Lista salva", "Quando bater a vontade de usar, veja a lista na aba Vontade." Frases: "Frases salvas", "Elas ficam em Ferramentas, em Frases para dizer não." Rede: "Anotado", "A data da sua mensagem (ou da sua ida ao grupo) fica em Quem me apoia, em Ferramentas."
 - "Toque num exemplo ou escreva o seu."
 - "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."

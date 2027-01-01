@@ -49,7 +49,7 @@ import { voltarTela } from "@/lib/voltar";
 // você". Sugestão nunca é obrigação: nada some por causa do que a pessoa escolhe.
 
 type Campo = "quando" | "motivo" | "frase" | "contatos";
-type Tela = { tipo: "lista" } | { tipo: "adicionar" } | { tipo: "passo"; indice: number | null } | { tipo: "campo"; campo: Campo };
+type Tela = { tipo: "lista" } | { tipo: "adicionar" } | { tipo: "passo"; indice: number | null } | { tipo: "campo"; campo: Campo; indice?: number };
 
 type CampoDoPlano = Exclude<Campo, "quando">;
 
@@ -124,7 +124,8 @@ export function EditarPlanoVontade({
     setFalhou(false);
     const resposta = await chamar(ROTA_VONTADE, { method: "POST", body: JSON.stringify({ acao: "salvar", plano: limpo }) });
     setSalvando(false);
-    if (resposta === "sem_rede" || !resposta?.ok) {
+    // null é quem está sem conta: não há o que gravar, então a mudança fica na tela, sem erro e sem "salvo".
+    if (resposta === "sem_rede" || (resposta && !resposta.ok)) {
       setFalhou(true);
       return false;
     }
@@ -138,7 +139,7 @@ export function EditarPlanoVontade({
       return true;
     }
     setRisco(temRisco);
-    setAviso(mensagem);
+    setAviso(resposta ? mensagem : null);
     setTela({ tipo: "lista" });
     // "Salvar plano" (sem mensagem) é o fim: abre o concluído, mesmo sem nada ter mudado.
     if (mensagem === null && !temRisco) concluido.abrir();
@@ -153,17 +154,30 @@ export function EditarPlanoVontade({
     setTela({ tipo: "passo", indice });
   }
 
-  function abrirCampo(campo: Campo) {
+  // `indice`: o passo do plano de onde o campo foi aberto. É o que permite tirar o passo dali.
+  function abrirCampo(campo: Campo, indice?: number) {
     setConferir(false);
     if (campo === "contatos") setContatos(plano.contatos.length ? plano.contatos : [CONTATO_VAZIO]);
     else setTexto(plano[campo]);
     setFalhou(false);
-    setTela({ tipo: "campo", campo });
+    setTela({ tipo: "campo", campo, indice });
   }
 
   const voltar = (aoClicar: () => void, rotulo: string, progresso?: { atual: number; total: number }) => (
     <TopoComProgresso onVoltar={aoClicar} rotuloVoltar={rotulo} {...progresso} />
   );
+
+  const botaoTirar = (indice: number) =>
+    plano.na_hora.length > 1 && (
+      <Button
+        variante="transparent"
+        tamanho="medium"
+        larguraTotal
+        onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
+      >
+        {T.tirarDoPlano}
+      </Button>
+    );
 
   // ===== Um passo, sozinho na tela =====
   if (tela.tipo === "passo") {
@@ -176,16 +190,7 @@ export function EditarPlanoVontade({
       const lista = indice === null ? [...plano.na_hora, limpo] : plano.na_hora.map((item, i) => (i === indice ? limpo : item));
       void gravar({ ...plano, na_hora: lista }, indice === null ? T.passoAdicionado : T.passoSalvo);
     };
-    const tirar = indice !== null && plano.na_hora.length > 1 && (
-      <Button
-        variante="transparent"
-        tamanho="medium"
-        larguraTotal
-        onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
-      >
-        {T.tirarDoPlano}
-      </Button>
-    );
+    const tirar = indice !== null && botaoTirar(indice);
     // Passo da Margem: o título é fixo, e a pessoa muda só o que vai dentro dele (ou tira o passo).
     const bloco = indice === null ? "" : blocoDoPasso(plano.na_hora[indice], dados.opcoes);
     const comOpcoes = PASSOS_COM_OPCOES[bloco];
@@ -347,6 +352,7 @@ export function EditarPlanoVontade({
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={sairDoCampo}>
             {T.cancelar}
           </Button>
+          {tela.indice !== undefined && botaoTirar(tela.indice)}
         </div>
       </section>
     );
@@ -396,19 +402,6 @@ export function EditarPlanoVontade({
     if (valorDoCampo[campo]) return "Editar";
     return campo === "contatos" ? T.cadastrarContatos : campo === "motivo" ? T.cadastrarMotivo : T.cadastrarFrase;
   };
-  // O que a pessoa preenche para um passo, dentro do cartão dele.
-  const doPasso = (campo: CampoDoPlano) => (
-    <>
-      <span className="text-small-regular familia-texto-suave">
-        {campo === "motivo" ? T.motivoNoPasso(plano.motivo) : valorDoCampo[campo] || T.ainda_nao_escrito}
-      </span>
-      <span className="prumo-item-acao">
-        <Button variante="transparent" tamanho="medium" semPadding onClick={() => abrirCampo(campo)}>
-          {rotuloDoBotao(campo)}
-        </Button>
-      </span>
-    </>
-  );
   const TITULO_DO_FIXO: Record<CampoDoPlano, string> = { motivo: T.seuMotivo, frase: T.suaFrase, contatos: T.quemChamar };
 
   return (
@@ -444,7 +437,8 @@ export function EditarPlanoVontade({
                 key={fixo}
                 numero={posicao + 1}
                 titulo={TITULO_DO_FIXO[fixo]}
-                apoio={valorDoCampo[fixo] || T.ainda_nao_escrito}
+                apoio={valorDoCampo[fixo]}
+                aviso={valorDoCampo[fixo] ? null : T.ainda_nao_escrito}
                 acao={rotuloDoBotao(fixo)}
                 onClick={() => abrirCampo(fixo)}
               />
@@ -452,15 +446,20 @@ export function EditarPlanoVontade({
           }
           const indice = passo.indice;
           const item = plano.na_hora[indice];
+          const bloco = blocoDoPasso(item, dados.opcoes);
+          const comOpcoes = PASSOS_COM_OPCOES[bloco];
+          // O que o passo pede: um campo do plano (motivo, quem chamar) ou uma escolha. Vazio, o botão diz o que fazer.
+          const valor = campo ? valorDoCampo[campo] : plano.escolhas[bloco]?.join(", ");
+          const vazio = Boolean(campo || comOpcoes) && !valor;
           return (
             <ItemPrumo
               key={item}
               numero={posicao + 1}
               titulo={tituloDoPasso(item, dados.opcoes)}
-              apoio={plano.escolhas[blocoDoPasso(item, dados.opcoes)]?.join(", ") || (ehSugestao(item, dados.opcoes) ? T.sugestaoDaMargem : T.escritoPorVoce)}
-              acao="Editar"
-              onClick={() => abrirPasso(indice)}
-              abaixo={campo ? doPasso(campo) : undefined}
+              apoio={vazio ? undefined : valor || (ehSugestao(item, dados.opcoes) ? T.sugestaoDaMargem : T.escritoPorVoce)}
+              aviso={vazio ? T.ainda_nao_escrito : null}
+              acao={campo ? rotuloDoBotao(campo) : vazio ? comOpcoes.acao : "Editar"}
+              onClick={() => (campo ? abrirCampo(campo, indice) : abrirPasso(indice))}
             />
           );
         })}
