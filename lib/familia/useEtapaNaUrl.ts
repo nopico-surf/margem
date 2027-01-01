@@ -29,6 +29,12 @@ export function temEtapaAnterior() {
   return (marcaAtual()?.profundidade ?? 0) > 0;
 }
 
+// Sai da tela de várias etapas de uma vez: desfaz as etapas empilhadas e a própria entrada, voltando para a tela
+// de onde a pessoa veio.
+export function sairDasEtapas() {
+  window.history.go(-((marcaAtual()?.profundidade ?? 0) + 1));
+}
+
 // restaurar (opcional): ao recarregar, a tela volta à etapa em que estava (o history.state sobrevive ao
 // recarregamento), com o voltar funcionando como antes. true restaura qualquer etapa; uma função decide
 // por etapa. Só usar quando a etapa não depende de resposta guardada apenas na memória.

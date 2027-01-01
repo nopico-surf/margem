@@ -13,7 +13,6 @@ import { InputText } from "@/components/ui/InputText";
 import {
   ORIGENS,
   PRAZOS_SEM_REPETIR,
-  PRAZO_PADRAO,
   PUBLICOS,
   chamadaHaPouco,
   daOrigem,
@@ -46,12 +45,15 @@ type Props = {
 };
 
 const TODAS = "todas";
+// Completa "Chamei 0 de 49 ...".
 const QUEM: Record<Publico, string> = {
-  nao_entrou: "não entrou no programa",
-  nao_concluiu: "entrou e não concluiu",
-  nao_pagou: "nunca pagou consulta",
-  todos: "todo mundo",
+  nao_entrou: "que não entraram no programa",
+  nao_concluiu: "que entraram e não concluíram",
+  nao_pagou: "que nunca pagaram consulta",
+  todos: "pessoas",
 };
+// Filtro desligado: 0 dias não esconde ninguém.
+const MOSTRAR_TODAS = "0";
 const DE_ONDE: Record<Origem, string> = {
   todas: "",
   prumo: " Só do Prumo.",
@@ -70,8 +72,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const [vista, setVista] = useState(TODAS);
   // Serviços marcados no filtro da lista. Nenhum marcado é "Todos".
   const [origens, setOrigens] = useState<Origem[]>([]);
-  const [soFalta, setSoFalta] = useState(false);
-  const [prazo, setPrazo] = useState(String(PRAZO_PADRAO));
+  const [prazo, setPrazo] = useState(MOSTRAR_TODAS);
   const [criando, setCriando] = useState(false);
   // Por linha da lista: quantas vezes não salvou e se o último toque falhou.
   const [falhas, setFalhas] = useState<Record<string, { vezes: number; falhou: boolean }>>({});
@@ -82,14 +83,13 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const registro = (chave: string) => registros.find((r) => r.campanhaId === campanha?.id && r.pessoa === chave);
   const chamadas = daCampanha.filter((p) => registro(p.chave)?.contatadoEm).length;
   const visiveis = campanha
-    ? daCampanha.filter((p) => !soFalta || podeChamar(p.chave))
+    ? daCampanha.filter((p) => !chamadaNoPrazo(p.chave))
     : pessoas.filter((p) => origens.length === 0 || origens.some((o) => daOrigem(p, o)));
 
-  // Fora quem já foi chamado nesta campanha e quem foi chamado em outra dentro do prazo escolhido.
-  function podeChamar(chave: string) {
-    if (registro(chave)?.contatadoEm) return false;
+  // Chamada dentro do prazo escolhido, em qualquer campanha.
+  function chamadaNoPrazo(chave: string) {
     const ultimo = ultimoContato(chave, campanhas, registros);
-    return !ultimo || !chamadaHaPouco(ultimo.dia, hoje, Number(prazo));
+    return Boolean(ultimo) && chamadaHaPouco(ultimo!.dia, hoje, Number(prazo));
   }
 
   // A ação também pode estourar (sem internet, site publicado com a aba aberta): conta como não salvo.
@@ -140,26 +140,18 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
         {campanha ? (
           <div className="admin-grupo">
             <p>
-              Lista: {QUEM[campanha.publico]}.{DE_ONDE[campanha.origem]} Chamei {chamadas} de {daCampanha.length}.
+              Chamei {chamadas} de {daCampanha.length} {QUEM[campanha.publico]}.{DE_ONDE[campanha.origem]}
             </p>
+            <p>Filtrar quem não chamei nos últimos:</p>
             <FiltroEspecialidade
               opcoes={[
-                { valor: "todas", rotulo: "Todas" },
-                { valor: "falta", rotulo: "Falta chamar" },
+                ...PRAZOS_SEM_REPETIR.map((dias) => ({ valor: String(dias), rotulo: `${dias} dias` })),
+                { valor: MOSTRAR_TODAS, rotulo: "Sem filtro" },
               ]}
-              selecionada={soFalta ? "falta" : "todas"}
-              onChange={(valor) => setSoFalta(valor === "falta")}
+              selecionada={prazo}
+              // Tocar de novo no prazo ligado também desliga o filtro.
+              onChange={(valor) => setPrazo(valor === prazo ? MOSTRAR_TODAS : valor)}
             />
-            {soFalta && (
-              <>
-                <p>Não repetir antes de:</p>
-                <FiltroEspecialidade
-                  opcoes={PRAZOS_SEM_REPETIR.map((dias) => ({ valor: String(dias), rotulo: `${dias} dias` }))}
-                  selecionada={prazo}
-                  onChange={setPrazo}
-                />
-              </>
-            )}
           </div>
         ) : (
           <FiltroEspecialidade

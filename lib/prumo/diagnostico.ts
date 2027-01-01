@@ -47,7 +47,7 @@ export type Respostas = {
   substancias?: Substancia[];
   tipo_remedio?: TipoRemedio[];
   qual_droga?: QualDroga[];
-  frequencia?: "diario" | "semanal" | "fim_de_semana" | "as_vezes";
+  frequencia?: "diario" | "semanal" | "fim_de_semana" | "as_vezes" | "parei";
   tempo?: "curto" | "medio" | "longo";
   estagio?: Estagio;
   gatilhos?: Gatilho[];
@@ -85,6 +85,11 @@ export type Pergunta = {
 // substância continua contando.
 export function usaSubstancia(respostas: Respostas) {
   return Boolean(respostas.substancias?.some((substancia) => substancia !== "apostas" && substancia !== "nicotina"));
+}
+
+// Quem parou há 3 meses ou mais não recebe a pergunta do corpo sem usar (01/01/2027).
+function temUsoAtual(respostas: Respostas) {
+  return usaSubstancia(respostas) && respostas.frequencia !== "parei";
 }
 
 // Passou mal uma vez ou mais de uma, com alguma substância marcada. Abre a pergunta de reanimação.
@@ -227,6 +232,7 @@ export const PERGUNTAS: Pergunta[] = [
       { valor: "semanal", rotulo: "Alguns dias por semana" },
       { valor: "fim_de_semana", rotulo: "Mais nos fins de semana" },
       { valor: "as_vezes", rotulo: "De vez em quando" },
+      { valor: "parei", rotulo: "Parei há 3 meses ou mais" },
     ],
   },
   {
@@ -309,7 +315,7 @@ export const PERGUNTAS: Pergunta[] = [
     titulo: "Quando você fica um dia ou mais sem usar, o corpo reage, com tremor, suor forte, coração disparado ou confusão?",
     tipo: "unica",
     seguranca: true,
-    condicao: usaSubstancia,
+    condicao: temUsoAtual,
     opcoes: [
       { valor: "nao", rotulo: "Não" },
       { valor: "as_vezes", rotulo: "Às vezes" },
@@ -460,11 +466,11 @@ export type IdAviso =
 
 // Tolerância fora do opioide (P1c-T07, item 3): calmante, remédio que não sabe qual, NPS e "outra" perdem
 // tolerância em dias sem usar. Entra quando o resultado sugere dar um tempo ou parar: meta de parar ou dar um
-// tempo, ou estágio de quem quer parar, manteve ou voltou depois de parar.
+// tempo, estágio de quem quer parar, manteve ou voltou depois de parar, ou quem já parou há 3 meses ou mais.
 const FAMILIAS_COM_TOLERANCIA: Familia[] = ["calmante", "remedio_indefinido", "nps", "outra"];
 
 export function sugerePararOuDarUmTempo(r: Respostas) {
-  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU";
+  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU" || r.frequencia === "parei";
 }
 
 export type CartaoDeAviso = { id: IdAviso; blocos: string[] };
@@ -589,9 +595,9 @@ export function sanitizarRespostas(entrada: unknown): Respostas {
 export function limparDependentes(respostas: Respostas): Respostas {
   const resultado = { ...respostas };
   if (!usaSubstancia(resultado)) {
-    delete resultado.abstinencia;
     delete resultado.passou_mal;
   }
+  if (!temUsoAtual(resultado)) delete resultado.abstinencia;
   if (!passouMalComUso(resultado)) delete resultado.precisou_reanimar;
   // Q-B e Q-C só valem com a opção que as abre.
   if (!resultado.substancias?.includes("remedio")) delete resultado.tipo_remedio;

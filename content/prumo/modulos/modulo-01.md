@@ -184,7 +184,7 @@ Existe tratamento com remédio, como metadona e buprenorfina. Pergunte a um [psi
 
 Ligue 192 se sentir dor no peito. Misturar com álcool pesa mais no coração.
 
-Nos estudos, programas só pelo celular ajudaram pouco quem usa estimulantes, e funcionaram melhor junto com atendimento. Por isso, vale procurar um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), um CAPS AD ou um grupo já nesta semana.
+O programa pode funcionar melhor junto com acompanhamento. Vale procurar um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra), um CAPS AD ou um grupo já nesta semana.
 :::
 
 :::se familia=empatogeno

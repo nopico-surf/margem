@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/Button";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
-import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { sairDasEtapas, useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
+import { marcarAvancoNaVontade, PARAM_VOLTA_VONTADE } from "@/lib/prumo/volta-vontade";
 import { useRascunho } from "@/lib/prumo/rascunho";
 import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -156,10 +157,13 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
   const [salvo, setSalvo] = useState(false);
   const aba = useAbaConcluida();
   const [risco, setRisco] = useState(false);
+  // Veio de um passo da vontade: depois de salvar, o botão devolve para lá em vez de levar ao início.
+  const [daVontade, setDaVontade] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
     let ativo = true;
+    setDaVontade(window.location.search.includes(PARAM_VOLTA_VONTADE));
     (async () => {
       const etapaDaUrl = new URLSearchParams(window.location.search).get("etapa");
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/mapa${window.location.search}`, ROTA);
@@ -405,6 +409,10 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
   const ultimoDoPlano = passoDoPlano === TOTAL_PLANO - 1;
   const pronto = [Boolean(gatilho), Boolean(texto.trim()), Boolean(dificuldade)][passoDoPlano];
   const perguntaDoPlano = [T.qualPreparar, T.oQueFazer, T.quaoDificil][passoDoPlano];
+  const continuarNaVontade = () => {
+    marcarAvancoNaVontade();
+    sairDasEtapas();
+  };
 
   return (
     <section className="familia-pergunta">
@@ -511,12 +519,12 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
           </Button>
         )}
         {ultimoDoPlano && salvo && (
-          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-            {T.voltarInicio}
+          <Button variante="secondary" tamanho="medium" larguraTotal {...(daVontade ? { onClick: continuarNaVontade } : { href: HREF_PAINEL_PRUMO })}>
+            {daVontade ? T.continuar : T.voltarInicio}
           </Button>
         )}
       </div>
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr={T.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr={daVontade ? T.continuar : T.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onIr={daVontade ? continuarNaVontade : undefined} onFechar={aba.fechar} />
     </section>
   );
 }

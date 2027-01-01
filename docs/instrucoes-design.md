@@ -153,3 +153,7 @@ Coisas que custaram tempo antes e vão custar de novo.
 Decidido em 01/01/2027. Ficha ou ferramenta que abre também pela tela Ferramentas se entende sem o texto do exercício: o texto de cima diz sobre o que preencher e para quê, e cada rótulo de campo se entende sozinho.
 
 Pergunta que pode soar como investigação (ex.: onde a pessoa consegue o que usa) leva embaixo do campo uma frase curta dizendo para que serve e que não precisa dizer nomes ou endereços (01/01/2027).
+
+## Filtro
+
+Decidido em 01/01/2027. Tocar no filtro já esconde, sem caixa de marcar nem segundo passo. Texto curto. Sempre dá para voltar a não filtrar: um botão "Sem filtro" (ou tocar de novo no que está ligado). Antes de juntar dois filtros na tela, ver se não são um só.

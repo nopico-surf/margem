@@ -157,7 +157,7 @@ function reageOuUsaTodoDia(r: Respostas) {
 const FAMILIAS_COM_TOLERANCIA: Familia[] = ["calmante", "remedio_indefinido", "nps", "outra"];
 
 function sugerePararOuDarUmTempo(r: Respostas) {
-  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU";
+  return querParar(r) || r.estagio === "QUER_PARAR" || r.estagio === "MANTENDO" || r.estagio === "VOLTOU" || r.frequencia === "parei";
 }
 
 function avisosDeSeguranca(r: Respostas): CartaoDeAviso[] {

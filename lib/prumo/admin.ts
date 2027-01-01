@@ -281,9 +281,8 @@ export function pessoasDaCampanha(pessoas: Pessoa[], campanha: Campanha, registr
   );
 }
 
-// Prazos do filtro das campanhas: esconder quem foi chamado em outra campanha há menos de N dias. 0 não esconde.
-export const PRAZOS_SEM_REPETIR = [3, 7, 15, 30, 0];
-export const PRAZO_PADRAO = 7;
+// Prazos do filtro das campanhas: esconder quem foi chamado, em qualquer campanha, há menos de N dias.
+export const PRAZOS_SEM_REPETIR = [3, 7, 15, 30];
 
 export const chamadaHaPouco = (dia: string, hoje: string, dias: number) => dia > somarDiasPrumo(hoje, -dias);
 

@@ -9,3 +9,4 @@ Regras de texto:
 Tudo interligado (01/01/2027):
 - Toda pergunta, "pense" ou "escolha" do texto tem exercício na própria semana que salva a resposta. O texto aponta o exercício pelo nome.
 - A resposta reaparece onde ajuda: plano para a vontade e "Se eu escorregar". O que já foi escrito não se pede de novo.
+- Orientação que pede para a pessoa fazer algo (marcar médico, mostrar a receita, fazer um teste) também vira exercício. Todo exercício vira ferramenta, editável em Ferramentas. Alerta de emergência é só informação. A leitura tem o botão da ferramenta ali mesmo.

@@ -32,6 +32,7 @@ import {
 } from "@/lib/prumo/plano-vontade";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { lerAvancoNaVontade, PARAM_VOLTA_VONTADE } from "@/lib/prumo/volta-vontade";
 import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE as ROTA } from "./armazenamento";
 import { EditarPlanoVontade } from "./EditarPlanoVontade";
 
@@ -49,7 +50,7 @@ import { EditarPlanoVontade } from "./EditarPlanoVontade";
 
 const HREF_ESCORREGAR_DO_PLANO = "/prumo/programa/escorregar?origem=plano";
 const HREF_VONTADE = "/prumo/programa/vontade";
-const HREF_MAPA_PLANO = "/prumo/programa/mapa?etapa=plano";
+const HREF_MAPA_PLANO = `/prumo/programa/mapa?etapa=plano&${PARAM_VOLTA_VONTADE}`;
 const hrefCadastrar = (campo: string) => `${HREF_VONTADE}?forma=editar&campo=${campo}`;
 
 async function mandarPendentes(dados: GuardadoNoAparelho) {
@@ -116,6 +117,11 @@ export function VontadePrumo() {
     const relogio = window.setInterval(() => setAgora(Date.now()), 1000);
     return () => window.clearInterval(relogio);
   }, [esperaDesde]);
+
+  // Voltou do plano da situação, que foi salvo: segue para o passo depois daquele.
+  useEffect(() => {
+    if (dados && etapa >= 0 && lerAvancoNaVontade()) setEtapa(etapa + 1);
+  }, [dados, etapa, setEtapa]);
 
   if (!dados) return <EsqueletoFamilia />;
 
