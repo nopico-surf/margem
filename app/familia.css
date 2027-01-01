@@ -247,6 +247,12 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
     max-width: 20rem;
   }
 
+  /* Cartão "Valor do programa" da LP: os dois botões dividem a largura toda do cartão (01/01/2027). */
+  .familia.prumo .oferta-programa[data-variante="lp"] .oferta-programa-acoes > .btn[data-largura="total"] {
+    max-width: none;
+    align-self: stretch;
+  }
+
   /* Na aba de concluído o conteúdo é centrado, e o botão também. */
   .familia.prumo .painel-inferior .btn[data-largura="total"] {
     margin-inline: auto;
