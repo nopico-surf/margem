@@ -323,8 +323,9 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const alcance = concluidoEm ? Math.max(0, passos.length - 1) : passoDaMeta < 0 ? alcancado : Math.min(alcancado, passoDaMeta);
   const indice = Math.min(alcance, Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada));
 
-  // Semana 1 sem saber o que a pessoa usa: antes do exercício, as perguntas de segurança; depois, volta aqui.
-  const pedirSeguranca = !!dados?.perguntarSeguranca && !!passos[indice]?.exercicio;
+  // Semana 1 sem saber o que a pessoa usa: antes do texto, as perguntas de segurança (as respostas mudam os passos);
+  // depois, volta aqui no passo 1.
+  const pedirSeguranca = !!dados?.perguntarSeguranca;
   useEffect(() => {
     if (pedirSeguranca) router.replace("/prumo/diagnostico?volta=programa");
   }, [pedirSeguranca]);
@@ -337,7 +338,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   // Põe o passo de verdade no endereço (quando veio sem, com "exercicio" ou fora da faixa), para a seta do header
   // saber voltar um passo.
   useEffect(() => {
-    if (dados && passos.length && pedido !== String(indice + 1)) escreverPassoNaUrl(indice + 1, daLista);
+    if (dados && !pedirSeguranca && passos.length && pedido !== String(indice + 1)) escreverPassoNaUrl(indice + 1, daLista);
   }, [dados, pedido, indice, daLista, passos.length]);
 
   // A cada passo novo, volta ao topo e leva o foco ao título (leitor de tela e teclado).

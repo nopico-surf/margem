@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { voltarTela } from "@/lib/voltar";
 import { Button } from "@/components/ui/Button";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
-import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { limparDependentes, nivelAutolesao, perguntasDeSeguranca, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { montarAlertaAutolesao } from "@/lib/prumo/resultado";
 import { AlertaAutolesao } from "../resultado/AlertaAutolesao";
@@ -22,15 +23,21 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 // Quem responde que pensou em se machucar vê na hora o alerta do resultado (188 e 192) e segue no "Continuar": a
 // tela não avança sozinha nesse caso, para o alerta não passar sem ser visto. Isso não gera evento nem envio.
-// Vindo do programa (semana 1, antes do exercício): só as perguntas de segurança, que vão para o perfil. Não conta
-// como diagnóstico nas medições nem na estatística.
-const VOLTA_DA_SEGURANCA = "/prumo/programa/modulo/1?passo=exercicio";
+// Vindo do programa (semana 1, antes do texto): uma tela diz para que servem as perguntas, e vêm só as de segurança,
+// que vão para o perfil. Não conta como diagnóstico nas medições nem na estatística.
+const VOLTA_DA_SEGURANCA = "/prumo/programa/modulo/1?passo=1";
+const ABERTURA = {
+  titulo: "Antes de ler a semana 1",
+  apoio: "Responda umas perguntas rápidas. Com isso, o texto da semana mostra os riscos e os cuidados para o seu caso.",
+  botao: "Responder perguntas",
+};
 const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
 const veioDoPrograma = () => new URLSearchParams(window.location.search).get("volta") === "programa";
 
 export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
   const [doPrograma, setDoPrograma] = useState(false);
+  const [comecou, setComecou] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [respostas, setRespostas] = useState<Respostas>({});
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
@@ -56,11 +63,18 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
     if (!veioDoPrograma()) trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
   }, [indice]);
 
+  // Antes de pintar, para a primeira pergunta não piscar no lugar da abertura. A tela sai mas fica guardada: a
+  // limpeza faz a abertura voltar na próxima vez.
+  useLayoutEffect(() => {
+    if (veioDoPrograma()) setDoPrograma(true);
+    return () => setComecou(false);
+  }, []);
+
   useEffect(() => {
     if (recarregarSemGtm()) return;
     const salvas = lerRespostasPrumo();
     setRespostas(salvas);
-    if (veioDoPrograma()) return setDoPrograma(true);
+    if (veioDoPrograma()) return;
     const parou = Math.min(lerPerguntaPrumo(), perguntasVisiveis(salvas).length - 1);
     if (parou > 0) retomar(Array.from({ length: parou + 1 }, (_, numero) => numero));
   }, []);
@@ -137,11 +151,23 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   const valorAtual = respostas[pergunta.chave];
   const selecionado = (valor: string) => (Array.isArray(valorAtual) ? valorAtual.includes(valor as never) : valorAtual === valor);
 
+  if (doPrograma && !comecou && indice === 0) {
+    return (
+      <section className="familia-pergunta" ref={secao}>
+        <TopoComProgresso onVoltar={() => voltarTela(router, HREFS_PAINEL_PRUMO.semana(1))} rotuloVoltar="Voltar" />
+        <CardHeader as="h1" title={ABERTURA.titulo} description={ABERTURA.apoio} />
+        <Button tamanho="medium" larguraTotal onClick={() => setComecou(true)}>
+          {ABERTURA.botao}
+        </Button>
+      </section>
+    );
+  }
+
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarTela(router, doPrograma ? HREF_PAINEL_PRUMO : HREF_LP_PRUMO))}
-        rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : "Voltar para o início"}
+        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : doPrograma ? setComecou(false) : voltarTela(router, HREF_LP_PRUMO))}
+        rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : doPrograma ? "Voltar" : "Voltar para o início"}
         atual={indice + 1}
         total={total}
       />
