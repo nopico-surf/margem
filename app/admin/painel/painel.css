@@ -32,6 +32,13 @@
   background: var(--colors-brand-primary-100);
 }
 
+/* Os verdes claros da marca não invertem no escuro, e a letra sim. */
+@media (prefers-color-scheme: dark) {
+  .painel-destaques .painel-cartao {
+    background: var(--escuro-fundo-verde-forte);
+  }
+}
+
 .painel-cartao dt {
   font-size: var(--font-size-sm);
   line-height: var(--line-height-xl);
