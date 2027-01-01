@@ -11,6 +11,7 @@ import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { PERGUNTAS } from "@/lib/prumo/diagnostico";
 import { InputText } from "@/components/ui/InputText";
 import { mascararTelefone } from "@/lib/mascaras";
+import { telefoneValido } from "@/lib/familia/whatsapp";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
@@ -78,6 +79,8 @@ export function EditarPlanoVontade({
   const [falhou, setFalhou] = useState(false);
   const [risco, setRisco] = useState(false);
   const [salvando, setSalvando] = useState(false);
+  // Depois de tentar salvar, o telefone incompleto mostra o erro.
+  const [conferir, setConferir] = useState(false);
   const volta = useVoltaExercicio(aviso !== null);
   const concluido = useAbaConcluida();
 
@@ -136,6 +139,7 @@ export function EditarPlanoVontade({
   }
 
   function abrirCampo(campo: Campo) {
+    setConferir(false);
     if (campo === "contatos") setContatos(plano.contatos.length ? plano.contatos : [CONTATO_VAZIO]);
     else setTexto(plano[campo]);
     setFalhou(false);
@@ -196,7 +200,10 @@ export function EditarPlanoVontade({
   // ===== Outra parte do plano (quando, motivo, frase, contatos), também um campo por tela =====
   if (tela.tipo === "campo") {
     const { campo } = tela;
-    const salvarCampo = () => void gravar(campo === "contatos" ? { ...plano, contatos } : { ...plano, [campo]: texto.trim() }, T.planoSalvoCurto);
+    const salvarCampo = () => {
+      if (campo === "contatos" && !contatos.every((contato) => telefoneValido(contato.telefone))) return setConferir(true);
+      void gravar(campo === "contatos" ? { ...plano, contatos } : { ...plano, [campo]: texto.trim() }, T.planoSalvoCurto);
+    };
     const sairDoCampo = () => (aoVoltarAosPassos ? aoVoltarAosPassos(false) : setTela({ tipo: "lista" }));
     return (
       <section className="familia-pergunta prumo-fluxo">
@@ -224,6 +231,7 @@ export function EditarPlanoVontade({
                   id={`vontade-tel-${indice}`}
                   rotulo={TEXTOS_PLANO.p3Telefone}
                   value={contato.telefone}
+                  erro={conferir && !telefoneValido(contato.telefone) ? T.telefoneInvalido : undefined}
                   maxLength={20}
                   inputMode="tel"
                   autoComplete="off"

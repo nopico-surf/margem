@@ -283,8 +283,9 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             const nome = contato.nome || contato.telefone;
             return (
               <Fragment key={indice}>
-                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.whatsappPara(nome)} icon="whatsapp" href={dados.mensagem ? `${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(dados.mensagem)}` : hrefWhatsappContato(contato.telefone)} />
-                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
+                <p className="header-small">{nome}</p>
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.mandarWhatsapp} icon="whatsapp" href={dados.mensagem ? `${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(dados.mensagem)}` : hrefWhatsappContato(contato.telefone)} />
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar} icon="phone" href={hrefTelefone(contato.telefone)} />
               </Fragment>
             );
           })}

@@ -280,8 +280,9 @@ export function VontadePrumo() {
           const nome = contato.nome || contato.telefone;
           return (
             <Fragment key={indice}>
-              <ActionButton tamanho="medium" larguraTotal label={T.whatsappPara(nome)} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
-              <ActionButton tamanho="medium" larguraTotal label={T.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
+              <p className="header-small">{nome}</p>
+              <ActionButton tamanho="medium" larguraTotal label={T.mandarWhatsapp} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
+              <ActionButton tamanho="medium" larguraTotal label={T.ligar} icon="phone" href={hrefTelefone(contato.telefone)} />
             </Fragment>
           );
         })}

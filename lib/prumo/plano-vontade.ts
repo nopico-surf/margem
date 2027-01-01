@@ -231,8 +231,9 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
 export const TEXTOS_VONTADE_PRUMO = {
   // Forma "agora".
   motivo: "O seu motivo:",
-  ligarPara: (nome: string) => `Ligar para ${nome}`,
-  whatsappPara: (nome: string) => `Mandar WhatsApp para ${nome}`,
+  // O nome vai acima dos botões, nunca dentro deles (01/01/2027).
+  ligar: "Ligar",
+  mandarWhatsapp: "Mandar WhatsApp",
   depoisPassou: "Que bom que passou. Essa vez entra no seu mapa.",
   depoisAindaNao:
     `Tudo bem. Faça mais um item da lista ou fale com alguém agora. ${AVISO_CVV}`,
@@ -268,6 +269,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   comoFoiApoio: "Não tem certo ou errado. A resposta entra no seu mapa.",
   comoFoiOpcoes: { passou: "A vontade passou", ainda_nao: "Ainda estou com vontade", usei: "Acabei usando" } as Record<Desfecho, string>,
   voltar: "Voltar",
+  telefoneInvalido: "Confira o número. Falta o DDD ou algum dígito.",
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Edição do plano.
   planoTitulo: "Meu plano para a vontade",

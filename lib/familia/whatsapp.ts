@@ -30,6 +30,18 @@ export function mascararWhatsapp(texto: string) {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
+// Telefone de uma pessoa de apoio, conferência mínima: celular ou fixo com DDD, número de fora começando com +,
+// 188, 190, 192 ou 0800. Vazio vale: dá para guardar só o nome.
+export function telefoneValido(texto: string) {
+  const limpo = texto.trim();
+  if (!limpo || /^(188|190|192)$/.test(limpo) || /^0800\d{7}$/.test(limpo.replace(/\D/g, ""))) return true;
+  const digitos = limpo.replace(/\D/g, "");
+  if (/^\+(?!55)/.test(limpo)) return digitos.length >= 8 && digitos.length <= 15;
+  const d = digitos.length > 11 && digitos.startsWith("55") ? digitos.slice(2) : digitos;
+  if (!DDDS_VALIDOS.has(d.slice(0, 2))) return false;
+  return d.length === 11 ? d[2] === "9" : d.length === 10 && /[2-5]/.test(d[2]);
+}
+
 // Devolve o número pronto pra guardar (+5511912345678) ou null se não for um celular válido.
 export function normalizarWhatsapp(texto: unknown) {
   if (typeof texto !== "string") return null;

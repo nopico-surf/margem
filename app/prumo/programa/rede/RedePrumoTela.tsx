@@ -4,7 +4,7 @@ import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ActionRow } from "@/components/conversa/ActionRow";
 import { CardHeader } from "@/components/conversa/CardHeader";
@@ -13,6 +13,7 @@ import { GlifoCheckCircle, GlifoWhatsapp } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { mascararTelefone } from "@/lib/mascaras";
+import { telefoneValido } from "@/lib/familia/whatsapp";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { diaMes } from "@/lib/familia/escala";
@@ -60,6 +61,8 @@ export function RedePrumoTela() {
   const [ver, setVer] = useState(false);
   const [salvando, setSalvando] = useState<string | null>(null);
   const [naoSalvou, setNaoSalvou] = useState(false);
+  // Telefones que a pessoa já deixou de editar: só esses mostram o erro.
+  const [conferidos, setConferidos] = useState<number[]>([]);
   const aba = useAbaConcluida();
   const volta = useVoltaExercicio(aba.aberta);
   const [textoDaAba, setTextoDaAba] = useState(TEXTOS_CONCLUIDO_PRUMO.redeMensagem);
@@ -111,6 +114,7 @@ export function RedePrumoTela() {
   async function guardarContatos() {
     const digitados = contatos.filter((contato) => contato.nome.trim() || contato.telefone.trim());
     if (JSON.stringify(digitados) === JSON.stringify(salvos)) return;
+    if (!digitados.every((contato) => telefoneValido(contato.telefone))) return;
     setNaoSalvou(false);
     const resposta = await chamarApi(ROTA_VONTADE, { method: "POST", body: JSON.stringify({ acao: "contatos", contatos: digitados }) }).catch(() => null);
     if (!resposta?.ok) return setNaoSalvou(true);
@@ -226,7 +230,11 @@ export function RedePrumoTela() {
             maxLength={20}
             inputMode="tel"
             autoComplete="off"
-            onBlur={() => void guardarContatos()}
+            erro={conferidos.includes(indice) && !telefoneValido(contato.telefone) ? TEXTOS_VONTADE_PRUMO.telefoneInvalido : undefined}
+            onBlur={() => {
+              setConferidos((atuais) => [...atuais, indice]);
+              void guardarContatos();
+            }}
             onChange={(valor) => mudarContato(indice, "telefone", mascararTelefone(valor))}
           />
         </div>
@@ -253,18 +261,20 @@ export function RedePrumoTela() {
           {salvos
             .filter((contato) => contato.telefone)
             .map((contato, indice) => (
-              <Button
-                key={indice}
-                variante="secondary"
-                tamanho="medium"
-                larguraTotal
-                redondo
-                href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(texto)}`}
-                alvoExterno
-              >
-                <GlifoWhatsapp size={20} />
-                {TEXTOS_VONTADE_PRUMO.whatsappPara(contato.nome || contato.telefone)}
-              </Button>
+              <Fragment key={indice}>
+                <p className="header-small">{contato.nome || contato.telefone}</p>
+                <Button
+                  variante="secondary"
+                  tamanho="medium"
+                  larguraTotal
+                  redondo
+                  href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(texto)}`}
+                  alvoExterno
+                >
+                  <GlifoWhatsapp size={20} />
+                  {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
+                </Button>
+              </Fragment>
             ))}
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={outraMensagem}>
             {T.outraMensagem}

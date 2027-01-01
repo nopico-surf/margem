@@ -114,7 +114,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 - Aviso de concluído (textos em `lib/prumo/concluido.ts`). Lista do que faz bem: "Lista salva", "Quando bater a vontade de usar, veja a lista na aba Vontade." Frases: "Frases salvas", "Elas ficam em Ferramentas, em Frases para dizer não." Rede: "Anotado", "A data da sua mensagem (ou da sua ida ao grupo) fica em Quem me apoia, em Ferramentas."
 - "Toque num exemplo ou escreva o seu."
 - "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
-- "Mandar WhatsApp para {nome}"
+- Contato de pessoa: o nome em cima e os botões só "Mandar WhatsApp" e "Ligar".
 - "Para mudar, abra Meu plano para a vontade, em Ferramentas."
 - Fichas de texto ficam em `lib/prumo/fichas.ts`. Os 7 dias contam do começo da semana 1, no Prumo e no Fôlego.
 

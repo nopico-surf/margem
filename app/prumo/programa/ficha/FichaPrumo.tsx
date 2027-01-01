@@ -4,7 +4,7 @@ import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
 import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoWhatsapp } from "@/components/icons/glifos";
@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
 import { mascararTelefone } from "@/lib/mascaras";
+import { telefoneValido } from "@/lib/familia/whatsapp";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { ehFicha, FICHAS, MAXIMO_LINHAS, MAXIMO_TEXTO_FICHA, sanitizarFicha, textosDaFicha, type CampoDaFicha, type DadosDaFicha, type IdDaFicha } from "@/lib/prumo/fichas";
@@ -50,6 +51,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const [contatos, setContatos] = useState<ContatoDoPlano[] | null>(null);
   // Só em "dividas": o telefone de quem foi escrito no campo e ainda não tem número na lista.
   const [telefone, setTelefone] = useState("");
+  const [conferirTelefone, setConferirTelefone] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const aba = useAbaConcluida();
@@ -105,6 +107,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
 
   async function salvar() {
     if (!preenchida) return;
+    if (pedeTelefone && !telefoneValido(telefone)) return setConferirTelefone(true);
     setSalvando(true);
     setFalhou(false);
     const comRisco = textosDaFicha(preenchida).some(temTermoDeRisco);
@@ -149,6 +152,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
             id="ficha-cartao-telefone"
             rotulo={TEXTOS_PLANO.p3Telefone}
             value={telefone}
+            erro={conferirTelefone && !telefoneValido(telefone) ? TEXTOS_VONTADE_PRUMO.telefoneInvalido : undefined}
             maxLength={20}
             inputMode="tel"
             autoComplete="off"
@@ -161,7 +165,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
         {doCartao?.telefone && (
           <Button variante="secondary" tamanho="medium" larguraTotal redondo href={hrefWhatsappContato(doCartao.telefone)} alvoExterno>
             <GlifoWhatsapp size={20} />
-            {TEXTOS_VONTADE_PRUMO.whatsappPara(doCartao.nome)}
+            {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
           </Button>
         )}
       </>
@@ -339,18 +343,20 @@ function Formulario({ id }: { id: IdDaFicha }) {
           {(contatos ?? [])
             .filter((contato) => contato.telefone)
             .map((contato, indice) => (
-              <Button
-                key={indice}
-                variante="secondary"
-                tamanho="medium"
-                larguraTotal
-                redondo
-                href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(String(preenchida.mensagem))}`}
-                alvoExterno
-              >
-                <GlifoWhatsapp size={20} />
-                {TEXTOS_VONTADE_PRUMO.whatsappPara(contato.nome || contato.telefone)}
-              </Button>
+              <Fragment key={indice}>
+                <p className="header-small">{contato.nome || contato.telefone}</p>
+                <Button
+                  variante="secondary"
+                  tamanho="medium"
+                  larguraTotal
+                  redondo
+                  href={`${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(String(preenchida.mensagem))}`}
+                  alvoExterno
+                >
+                  <GlifoWhatsapp size={20} />
+                  {TEXTOS_VONTADE_PRUMO.mandarWhatsapp}
+                </Button>
+              </Fragment>
             ))}
         </div>
       )}
