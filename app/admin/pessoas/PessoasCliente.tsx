@@ -149,8 +149,8 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
             <thead>
               <tr>
                 {(campanha
-                  ? ["Nome", "Cadastro", "Etapa do programa", "WhatsApp", "Contato", "Resposta", "Anotação"]
-                  : ["Nome", "WhatsApp", "Cadastro", "De onde veio", "Etapa do programa", "Pagou consulta", "Quando chamei"]
+                  ? ["Nome", "E-mail", "Cadastro", "Etapa do programa", "WhatsApp", "Contato", "Resposta", "Anotação"]
+                  : ["Nome", "E-mail", "WhatsApp", "Cadastro", "De onde veio", "Etapa do programa", "Pagou consulta", "Quando chamei"]
                 ).map((titulo) => (
                   <th key={titulo} scope="col">
                     {titulo}
@@ -165,6 +165,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                   <tbody key={pessoa.chave}>
                     <tr>
                       <td className="admin-nome">{pessoa.nome}</td>
+                      <Celula rotulo="E-mail" valor={pessoa.email} />
                       <Celula rotulo="WhatsApp" valor={pessoa.whatsapp ? formatarWhatsapp(pessoa.whatsapp) : ""} />
                       <Cadastro pessoa={pessoa} />
                       <Celula rotulo="De onde veio" valor={pessoa.chegouPor} />
@@ -180,6 +181,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                 <tbody key={`${campanha.id}-${pessoa.chave}`}>
                   <tr>
                     <td className="admin-nome">{pessoa.nome}</td>
+                    <Celula rotulo="E-mail" valor={pessoa.email} />
                     <Cadastro pessoa={pessoa} />
                     <Celula rotulo="Etapa do programa" valor={programa(pessoa)} />
                     <td>

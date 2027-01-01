@@ -194,6 +194,7 @@ export type Pessoa = {
   // WhatsApp só com números, ou o e-mail quando não há número.
   chave: string;
   nome: string;
+  email: string;
   whatsapp: string;
   cadastroEm: string;
   prumo: boolean;
@@ -218,6 +219,8 @@ export function montarPessoas(dados: DadosPrumoAdmin, hoje: string): Pessoa[] {
     pessoas.set(chave, {
       chave,
       nome: antes?.nome ?? p.nome,
+      // No Prumo, a chave de montarPrumo é o e-mail.
+      email: antes?.email ?? p.chave,
       whatsapp: p.whatsapp,
       cadastroEm: p.cadastroEm,
       prumo: true,
@@ -243,6 +246,7 @@ export function montarPessoas(dados: DadosPrumoAdmin, hoje: string): Pessoa[] {
     pessoas.set(chave, {
       chave,
       nome: antes?.nome ?? paciente.nome ?? chave,
+      email: antes?.email || (paciente.email ?? ""),
       whatsapp: chave,
       cadastroEm: antes && antes.cadastroEm < cadastroEm ? antes.cadastroEm : cadastroEm,
       prumo: antes?.prumo ?? false,
