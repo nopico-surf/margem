@@ -34,7 +34,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // [PENDÊNCIA DO FUNDADOR] Texto ao copiar e texto de erro ao salvar: a fila não traz.
 
 const ROTA = "/api/prumo/programa/rede";
-const VOLTA = HREFS_PAINEL_PRUMO.modulo(7);
+const VOLTA = HREFS_PAINEL_PRUMO.semana(7);
 
 function Concluido({ quando }: { quando: string }) {
   return (

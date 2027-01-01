@@ -151,8 +151,6 @@ Se você perdeu muito dinheiro, não tente recuperar apostando. Ligue 188, de gr
 
 No exercício "Se eu escorregar", você escolhe para onde ir e o que escrever para uma pessoa de confiança, caso use quando não queria.
 
-@botao [Contar que usei](/prumo/programa/escorregar?versao=curta)
-
 :::se familia=alcool
 ## Se você bebe
 

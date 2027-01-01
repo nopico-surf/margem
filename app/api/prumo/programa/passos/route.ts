@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     if (!antes) return Response.json({ error: "falha_ao_ler" }, { status: 500, ...semCache });
     while (modulo < TOTAL_MODULOS_PRUMO && semanaCompleta(passosFeitosDaSemana(modulo, antes.concluidos, antes.passos))) modulo += 1;
     // Conta de teste passa por qualquer trava, mas aqui a ordem dos passos vale para todos.
-    if (!passoLiberado(passosFeitosDaSemana(modulo, antes.concluidos, antes.passos), passo)) {
+    if (!passoLiberado(passosFeitosDaSemana(modulo, antes.concluidos, antes.passos), passo, antes.iniciados[modulo] ?? null)) {
       return Response.json({ error: "passo_anterior_pendente" }, { status: 403, ...semCache });
     }
   }
@@ -59,6 +59,12 @@ export async function POST(request: Request) {
   // Desmarcar não exige o passo anterior; marcar exige.
   const recusa = await conferirSemanaDoPasso(supabase, user.id, acesso.testador, modulo, corpo.feito ? passo : undefined);
   if (recusa) return recusa;
+
+  // O primeiro passo feito começa a semana (o registro do dia pode vir antes da leitura): é dela que contam os 7 dias.
+  if (corpo.feito) {
+    const { error } = await supabase.from("prumo_progresso").upsert({ user_id: user.id, modulo }, { onConflict: "user_id,modulo", ignoreDuplicates: true });
+    if (error) console.error("[prumo] passos: começar a semana falhou:", error.message);
+  }
 
   // A primeira data de conclusão é a que vale: marcar de novo não troca a data.
   const resultado = corpo.feito

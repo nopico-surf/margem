@@ -50,7 +50,7 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // [PENDÊNCIA DO FUNDADOR] Texto de erro ao salvar: a fila não traz. Por ora o botão só volta a ficar disponível.
 
 const ROTA = "/api/prumo/programa/problema";
-const VOLTA = HREFS_PAINEL_PRUMO.modulo(6);
+const VOLTA = HREFS_PAINEL_PRUMO.semana(6);
 
 type Tela = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | "salvo" | "ver";
 

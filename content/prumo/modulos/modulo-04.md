@@ -227,8 +227,6 @@ Pare, vá para outro lugar e fale com alguém. No dia seguinte, veja o que acont
 
 Se você não está conseguindo cumprir o combinado, um [psicólogo](#profissionais:psicologo) ou [psiquiatra parceiro](#profissionais:psiquiatra) pode ajudar.
 
-@botao [Contar que usei](/prumo/programa/escorregar)
-
 :::se familia=opioide,calmante,remedio_indefinido,nps,outra
 ## Risco de overdose ao voltar a usar
 

@@ -6,14 +6,14 @@ import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
-import { semanasDoPrograma, type Concluidos, type ExerciciosDasSemanas, type FerramentasIniciadas, type PassosFeitos, type SemanaDoPrograma } from "@/lib/prumo/painel";
+import { semanasDoPrograma, type Concluidos, type ExerciciosDasSemanas, type FerramentasIniciadas, type Iniciados, type PassosFeitos, type SemanaDoPrograma } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 
 // Leitura das semanas do programa para as telas Programa, Semana e Passo (redesenho do painel, etapa 1). Mesma
 // porta do painel (/api/prumo/programa/painel): sem login vai para o login, sem perfil para a primeira entrada,
 // sem acesso para o resultado ou a LP. `publicados` vem do servidor (content/prumo), o resto, da conta.
 
-export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; inicioSemana1: string | null; passos: PassosFeitos; exercicios: ExerciciosDasSemanas; iniciadas: FerramentasIniciadas; ultimoRegistro: string | null };
+export type DadosDoPrograma = { testador: boolean; concluidos: Concluidos; inicioSemana1: string | null; passos: PassosFeitos; exercicios: ExerciciosDasSemanas; iniciados?: Iniciados; iniciadas: FerramentasIniciadas; ultimoRegistro: string | null };
 
 // Quando a leitura falha ou não responde, a tela mostra este texto e o botão de tentar de novo no lugar do esqueleto.
 export const ERRO_DO_PROGRAMA = "Não deu para abrir o programa agora. Confira a conexão e tente de novo.";
@@ -48,7 +48,7 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
         if (!resposta.ok) return setFalhou(true);
         const lidos = (await resposta.json()) as Partial<DadosDoPrograma>;
         if (!ativo) return;
-        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, inicioSemana1: lidos.inicioSemana1 ?? null, passos: lidos.passos ?? {}, exercicios: lidos.exercicios ?? {}, iniciadas: lidos.iniciadas ?? {}, ultimoRegistro: lidos.ultimoRegistro ?? null });
+        setDados({ testador: lidos.testador === true, concluidos: lidos.concluidos ?? {}, inicioSemana1: lidos.inicioSemana1 ?? null, passos: lidos.passos ?? {}, exercicios: lidos.exercicios ?? {}, iniciados: lidos.iniciados ?? {}, iniciadas: lidos.iniciadas ?? {}, ultimoRegistro: lidos.ultimoRegistro ?? null });
       } catch {
         if (ativo) setFalhou(true);
       }
@@ -60,7 +60,7 @@ export function useDadosDoPrograma(publicados: Record<number, boolean>) {
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);
 
-  const semanas: SemanaDoPrograma[] | null = dados ? semanasDoPrograma(publicados, dados.concluidos, dados.passos, dados.inicioSemana1, dados.testador) : null;
+  const semanas: SemanaDoPrograma[] | null = dados ? semanasDoPrograma(publicados, dados.concluidos, dados.passos, dados.inicioSemana1, dados.testador, Date.now(), dados.iniciados) : null;
   return { dados, setDados, semanas, falhou: falhou && !dados };
 }
 

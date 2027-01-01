@@ -290,7 +290,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   if (etapa.tela === "intro") {
     return (
       <section className="familia-pergunta">
-        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar à semana" />
+        <VoltarPrumo href={`/prumo/programa/semana/${moduloDeVolta}`} rotulo="Voltar à semana" />
         <header className="familia-titulo">
           <h1 className="header-large">{origem === "modulo7" ? TEXTOS_ESCALA.introTituloModulo7 : TEXTOS_ESCALA.introTitulo}</h1>
           <p className="text-large">{TEXTOS_ESCALA.introTexto}</p>
@@ -366,7 +366,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     const textoResultado = tudoAlto(notas) ? TEXTOS_ESCALA.tudoAlto : comparar ? TEXTOS_ESCALA.resultadoTextoModulo7 : TEXTOS_ESCALA.resultadoTexto;
     return (
       <section className="familia-pergunta">
-        <VoltarPrumo href={`/prumo/programa/modulo/${moduloDeVolta}`} rotulo="Voltar à semana" />
+        <VoltarPrumo href={`/prumo/programa/semana/${moduloDeVolta}`} rotulo="Voltar à semana" />
         <header className="familia-titulo">
           <h1 className="header-large">{TEXTOS_ESCALA.resultadoTitulo}</h1>
           <p className="text-large">{textoResultado}</p>
@@ -457,7 +457,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
               trocar({ tela: "meta", passo: TOTAL_PASSOS_META - 1 });
             } else if (podeVoltar) voltar();
             else if (passo > 0) trocar({ tela: "meta", passo: passo - 1 });
-            else voltarTela(router, `/prumo/programa/modulo/${moduloDeVolta}`);
+            else voltarTela(router, `/prumo/programa/semana/${moduloDeVolta}`);
           }}
           rotuloVoltar={passo === 0 ? "Voltar" : "Voltar para a etapa anterior"}
           atual={passo + 1}
@@ -701,7 +701,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         <>
           <p className="text-large">{TEXTOS_META.ondeAchar}</p>
           <div className="familia-acoes">
-            <Button tamanho="medium" larguraTotal href={`/prumo/programa/modulo/${moduloDeVolta}`}>
+            <Button tamanho="medium" larguraTotal href={`/prumo/programa/semana/${moduloDeVolta}`}>
               Voltar à semana
             </Button>
             <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
@@ -710,7 +710,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           </div>
         </>
       )}
-      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/modulo/${moduloDeVolta}`} onFechar={aba.fechar} />
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/semana/${moduloDeVolta}`} onFechar={aba.fechar} />
     </section>
   );
 }

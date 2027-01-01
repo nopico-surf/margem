@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MessageInput } from "@/components/app/MessageInput";
 import { ResponseError } from "@/components/conversa/ResponseError";
@@ -112,8 +115,9 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
     area.scrollTo({ top: area.scrollHeight, behavior: semMovimento ? "auto" : "smooth" });
   }, [historico, esperando, falha]);
 
+  const aba = useAbaConcluida();
   const turnos = historico.filter((fala) => fala.autor === "familiar").length;
-  const hrefVolta = moduloDeOrigem ? HREFS_PAINEL_PRUMO.modulo(moduloDeOrigem) : HREF_PAINEL_PRUMO;
+  const hrefVolta = moduloDeOrigem ? HREFS_PAINEL_PRUMO.semana(moduloDeOrigem) : HREF_PAINEL_PRUMO;
   const rotuloVolta = moduloDeOrigem ? T.voltarModulo(moduloDeOrigem) : T.voltarPainel;
 
   async function postar(corpo: object) {
@@ -149,6 +153,7 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
     }
     setFeedback(dados.feedback);
     concluir("feedback");
+    aba.abrir();
     trackPrumo("prumo_treino_concluido");
   }
 
@@ -249,6 +254,7 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
         <Button tamanho="medium" larguraTotal href={hrefVolta}>
           {rotuloVolta}
         </Button>
+        <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.treino} rotuloIr={rotuloVolta} hrefIr={hrefVolta} onFechar={aba.fechar} />
       </section>
     );
   }

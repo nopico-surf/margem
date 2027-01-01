@@ -53,7 +53,7 @@ const ROTA = "/api/prumo/programa/escorregar";
 const HREF_AJUDA_AGORA = "/prumo/ajuda-agora";
 const HREF_PLANO_VONTADE = "/prumo/programa/vontade";
 const HREF_COMBINADO = "/prumo/programa/combinado";
-const HREF_MODULO_1 = "/prumo/programa/modulo/1";
+const HREF_MODULO_1 = "/prumo/programa/semana/1";
 
 type Etapa = "1" | "passou_mal" | "autolesao" | "2" | "3" | "4" | "5" | "6";
 

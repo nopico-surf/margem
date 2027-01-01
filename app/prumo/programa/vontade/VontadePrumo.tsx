@@ -71,6 +71,14 @@ export function VontadePrumo() {
   // Início da espera de 15 minutos (horário do aparelho). Não é guardada: fechar a tela zera.
   const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
   const [agora, setAgora] = useState(0);
+  // Ao sair, a resposta some: voltando, os botões estão lá como da primeira vez (01/01/2027).
+  useEffect(
+    () => () => {
+      setDesfecho(null);
+      setEsperaDesde(null);
+    },
+    [],
+  );
   // Crise: -1 é a primeira tela; de 0 em diante, um passo por tela; depois do último, o fim.
   const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl(-1, () => null, true);
   const setEtapa = irPara;

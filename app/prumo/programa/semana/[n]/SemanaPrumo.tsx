@@ -6,7 +6,7 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { GlifoArrowBack } from "@/components/icons/glifos";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { Button } from "@/components/ui/Button";
-import { destinoDoPasso, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, seloDoRegistro, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { destinoDoPasso, diaDeMes, diaEMes, HREFS_PAINEL_PRUMO, PASSOS_DA_SEMANA, proximoPasso, publicadosDosModulos, seloDoRegistro, TEXTOS_PAINEL_PRUMO as T, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import type { ModuloDoPainelPrumo } from "../../PainelPrumo";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../../useDadosDoPrograma";
@@ -69,7 +69,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
               aviso={exercicios ? T.exerciciosFeitos(exercicios.feitos, exercicios.total) : null}
               href={fechadoDeVerdade ? undefined : destinoDoPasso(numero, passo.numero)}
               titulo={`${passo.nome} (${passo.minutos} min)`}
-              apoio={selo ? undefined : feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}
+              apoio={selo ? undefined : feito ? T.passoFeito : bloqueado ? (passo.numero === 4 && semana.contarEm ? T.liberaEm(diaDeMes(semana.contarEm)) : T.passoBloqueado) : undefined}
               selo={selo}
             />
           );

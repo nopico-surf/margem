@@ -1254,7 +1254,7 @@ html:has(.prumo-abas) {
 }
 
 /* Telas de fluxo (passo a passo, edição) não mostram a barra de baixo. */
-.prumo:has(.prumo-fluxo) .prumo-abas {
+.prumo:has(.prumo-fluxo:not([style*="display: none"], [style*="display: none"] *)) .prumo-abas {
   display: none;
 }
 

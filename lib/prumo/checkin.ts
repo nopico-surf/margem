@@ -63,7 +63,7 @@ export const TEXTOS_CHECKIN_PRUMO = {
   corpo: "Nesta semana, quando ficou sem usar, o corpo reagiu, com tremor, suor forte, coração disparado ou confusão?",
   passouMal: "Nos últimos 7 dias, você passou mal por causa do uso?",
   reverCombinado: "Rever meu combinado",
-  escorregar: "Contar que usei",
+  escorregar: "Ver o que fazer",
   vontadeBotao: "Abrir plano para vontade",
   voltarAoPainel: "Voltar ao início",
   // Os três primeiros valem no lugar dos textos do Fôlego (TEXTOS_CHECKIN).

@@ -89,7 +89,7 @@ export const ROTULO_ACAO_PRUMO: Record<string, string> = {
   pensamento: "Responder ao pensamento",
   gosta: "Fazer minha lista",
   rede: "Escolher meu apoio",
-  escorregar: "Contar que usei",
+  escorregar: "Ver o que fazer",
   servicos: "Ver contatos de ajuda",
   vontade_agora: "Abrir a Vontade",
   ficha_motivos: "Escrever meus motivos",

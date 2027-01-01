@@ -288,7 +288,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       const lidos = (await resposta.json()) as Dados;
       const naConta = (await lendoRascunho)?.dados.id;
       if (!ativo) return;
-      const parou = naConta ?? lerPassoGuardado(numero);
+      // Semana já concluída: reler começa do primeiro passo, como da primeira vez (01/01/2027).
+      const parou = lidos.concluidos[numero] ? null : (naConta ?? lerPassoGuardado(numero));
       rascunho.guardar({ id: parou });
       setPassoGuardado(parou);
       setMeta(lidos.meta);
@@ -359,6 +360,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     passoDoisMandado.current = true;
     void gravarPasso(numero, 2, true).then((gravado) => {
       if (!gravado?.nova) return;
+      setDados((atual) => (atual ? { ...atual, passos: [...atual.passos, 2] } : atual));
       if (gravado.completa) abrirAba("semana");
       else if (!acabouDeConcluir.current) abrirAba("exercicio");
     });
@@ -446,8 +448,13 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   // concluído. Na primeira abertura do 1 a data ainda não veio na leitura.
   const inicioDoPrimeiro = dados.inicioSemana1 ?? (numero === 1 ? concluidoEm : null);
   const proxima = concluidoEm && numero < TOTAL_MODULOS_PRUMO ? dataDoModulo(numero + 1, inicioDoPrimeiro) : null;
-  const depois =
-    numero === TOTAL_MODULOS_PRUMO
+  // Faltando passos, a data sozinha daria a entender que basta esperar.
+  const faltamPassos = !!concluidoEm && !semanaCompleta(passosFeitosDaSemana(numero, { [numero]: concluidoEm }, { [numero]: dados.passos }));
+  const depois = faltamPassos
+    ? numero < TOTAL_MODULOS_PRUMO
+      ? TEXTOS_PAINEL_PRUMO.programaIntro
+      : null
+    : numero === TOTAL_MODULOS_PRUMO
       ? TEXTOS_PAINEL_PRUMO.terminou
       : proxima && proxima.getTime() > Date.now()
         ? TEXTOS_PAINEL_PRUMO.moduloChega(numero + 1, diaDeMes(proxima.toISOString()))
@@ -459,17 +466,17 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
     const resposta = await chamarApi(rota, { method: "POST", body: JSON.stringify({ acao: "concluir" }) }).catch(() => null);
     setConcluindo(false);
     if (!resposta?.ok) return setNaoSalvou(true);
-    const agora = new Date().toISOString();
+    const agora = concluidoEm ?? new Date().toISOString();
     acabouDeConcluir.current = true;
     setConcluidoEm(agora);
-    trackPrumo("prumo_modulo_concluido", { modulo: numero });
+    if (!concluidoEm) trackPrumo("prumo_modulo_concluido", { modulo: numero });
     // Com os outros passos já feitos, a aba é a da semana; senão, a do módulo.
     const feitosAgora = dados?.passos ?? [];
     abrirAba(semanaCompleta(passosFeitosDaSemana(numero, { [numero]: agora }, { [numero]: feitosAgora })) ? "semana" : "modulo");
   }
 
   // Aba de conclusão: o aviso do próximo módulo e para onde o botão leva.
-  const proximoJaChegou = !!proxima && proxima.getTime() <= Date.now();
+  const proximoJaChegou = !!proxima && proxima.getTime() <= Date.now() && !faltamPassos;
   const textosDaAba = {
     modulo: { titulo: "Você terminou a leitura", apoio: "Veja o que falta para terminar a semana." },
     exercicio: { titulo: "Você terminou os exercícios", apoio: "O que você respondeu fica salvo em Ferramentas." },
@@ -578,6 +585,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
                 profissionais={profissionais}
                 hrefAcao={HREF_ACAO_PRUMO}
                 rotuloAcao={ROTULO_ACAO_PRUMO}
+                origemDosProfissionais="prumo"
                 hrefTreino={hrefTreinoPrumo}
               />
             )
@@ -625,19 +633,18 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
         </div>
       )}
 
-      {!(ultimo && concluidoEm) && (
-        <div className="prumo-leitura-rodape">
-          {ultimo ? (
-            <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
-              {TEXTOS.concluirModulo}
-            </Button>
-          ) : (
-            <Button tamanho="medium" larguraTotal disabled={!meta && pedeMeta(passo)} onClick={() => ir(indice + 1)}>
-              {TEXTOS.continuar}
-            </Button>
-          )}
-        </div>
-      )}
+      {/* "Concluir leitura" continua depois de concluída: reler termina igual à primeira vez (01/01/2027). */}
+      <div className="prumo-leitura-rodape">
+        {ultimo ? (
+          <Button tamanho="medium" larguraTotal carregando={concluindo} onClick={() => void concluir()}>
+            {TEXTOS.concluirModulo}
+          </Button>
+        ) : (
+          <Button tamanho="medium" larguraTotal disabled={!meta && pedeMeta(passo)} onClick={() => ir(indice + 1)}>
+            {TEXTOS.continuar}
+          </Button>
+        )}
+      </div>
 
       {/* Parceiros: só depois de concluir a semana, fora do meio da leitura. */}
       {ultimo && concluidoEm && carrossel(especialidades.length ? especialidades : ["psicologo", "psiquiatra"], "fim")}

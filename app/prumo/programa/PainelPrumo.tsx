@@ -39,6 +39,7 @@ import {
   voltouDepoisDeTempo,
   type Concluidos,
   type ExerciciosDasSemanas,
+  type Iniciados,
   type MetaPrumo,
   type PassosFeitos,
 } from "@/lib/prumo/painel";
@@ -70,6 +71,7 @@ type Dados = {
   inicioSemana1?: string | null;
   passos?: PassosFeitos;
   exercicios?: ExerciciosDasSemanas;
+  iniciados?: Iniciados;
   combinado: Combinado | null;
   metaSemana: Pick<Meta, "area" | "texto" | "dias" | "semana_inicio" | "dias_feitos"> | null;
   diario: DadosDiarioPrumo;
@@ -184,7 +186,7 @@ export function PainelPrumo({
   // P3-T09, item 5: a partir da segunda semana, o "Rever meu combinado" abre com o anterior preenchido.
   const combinadoAnterior = !combinado && dados.combinado !== null && dados.combinado.semanaInicio < segundaDaSemana(hoje);
   const ferramentas = ferramentasLiberadas(dados.concluidos, dados.inicioSemana1 ?? null, dados.testador, Date.now(), dados.passos ?? {});
-  const semanas = semanasDoPrograma(publicadosDosModulos(modulos), dados.concluidos, dados.passos ?? {}, dados.inicioSemana1 ?? null, dados.testador);
+  const semanas = semanasDoPrograma(publicadosDosModulos(modulos), dados.concluidos, dados.passos ?? {}, dados.inicioSemana1 ?? null, dados.testador, Date.now(), dados.iniciados ?? {});
   // A semana de hoje; sem ela aberta (a seguinte ainda não chegou), a primeira não concluída, que mostra quando libera.
   const semanaAtual = semanas.find((semana) => semana.estado === "atual") ?? semanas.find((semana) => semana.estado !== "concluida") ?? null;
   const moduloAtual = semanaAtual ? modulos.find((item) => item.numero === semanaAtual.numero) : null;
@@ -452,6 +454,13 @@ export function PainelPrumo({
             <h2 className="header-medium">{moduloAtual?.titulo ?? T.semana(semanaAtual.numero)}</h2>
             {!semanaAtual.abre ? (
               <p className="text-large">{semanaAtual.data ? T.liberaEm(diaDeMes(semanaAtual.data)) : T.emBreve}</p>
+            ) : proximoPasso(semanaAtual.passosFeitos) === 4 && semanaAtual.contarEm && semanaAtual.passosBloqueados.includes(4) ? (
+              <>
+                <p className="text-large">{T.contarAbreEm(diaDeMes(semanaAtual.contarEm))}</p>
+                <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.semana(semanaAtual.numero)}>
+                  {T.reverSemana(semanaAtual.numero)}
+                </Button>
+              </>
             ) : proximoPasso(semanaAtual.passosFeitos) !== null ? (
               <>
                 <p className="text-large">{T.proximoPasso(PASSOS_DA_SEMANA[(proximoPasso(semanaAtual.passosFeitos) ?? 1) - 1].minutos)}</p>
@@ -491,7 +500,11 @@ export function PainelPrumo({
                     }
                     titulo={`${passo.nome} (${passo.minutos} min)`}
                     apoio={
-                      semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero) ? T.passoBloqueado : undefined
+                      semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)
+                        ? passo.numero === 4 && semanaAtual.contarEm
+                          ? T.liberaEm(diaDeMes(semanaAtual.contarEm))
+                          : T.passoBloqueado
+                        : undefined
                     }
                     selo={passo.numero === 3 && semanaAtual.passosFeitos.includes(3) ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
                   />

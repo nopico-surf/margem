@@ -130,7 +130,9 @@ export type SemanaDoPrograma = {
   liberaDepoisDe: number | null;
   // Passos feitos (1 a 4). O passo 1 vale também quando o módulo foi concluído.
   passosFeitos: number[];
-  // Passos que ainda não abrem porque o anterior não foi feito (vazio para a conta de teste).
+  // Quando "Contar minha semana" abre, só enquanto a data é o que falta.
+  contarEm: string | null;
+  // Passos que ainda não abrem porque o anterior não foi feito ou a semana não acabou (vazio para a conta de teste).
   passosBloqueados: number[];
   // Como a semana aparece na tela: sempre a regra de cliente, mesmo na conta de teste (que abre tudo, mas precisa
   // ver o que o cliente vê). Para quem não é de teste é igual aos campos acima. Só as telas usam; o servidor, não.
@@ -162,9 +164,22 @@ export function semanaCompleta(feitos: number[]) {
 
 // O passo P só abre com o P-1 feito. O 1 sempre abre, e o 3 ("Anotar meu dia") também: o registro vale no dia em
 // que a coisa acontece e não usa nada dos passos anteriores (01/01/2027).
-export function passoLiberado(feitos: number[], passo: number) {
-  return passo <= 1 || passo === 3 || feitos.includes(passo - 1);
+export function passoLiberado(feitos: number[], passo: number, comecouEm?: string | null, agora = Date.now()) {
+  if (passo <= 1 || passo === 3) return true;
+  if (!feitos.includes(passo - 1)) return false;
+  // Contar a semana só 7 dias depois de ela ser começada (01/01/2027). Sem o parâmetro, não confere a data.
+  if (passo !== 4 || comecouEm === undefined) return true;
+  const data = contarSemanaEm(comecouEm);
+  return data !== null && data.getTime() <= agora;
 }
+
+// Quando dá para contar a semana: 7 dias depois do começo dela (o mesmo intervalo entre as semanas).
+export function contarSemanaEm(comecouEm: string | null): Date | null {
+  return comecouEm ? dataDoModulo(2, comecouEm) : null;
+}
+
+// Começo de cada semana já começada: número do módulo para a data.
+export type Iniciados = Record<number, string | undefined>;
 
 export type MotivoDaSemanaFechada = "data" | "nao_publicada" | "sequencia";
 
@@ -195,6 +210,7 @@ export function semanasDoPrograma(
   inicio: string | null,
   testador: boolean,
   agora = Date.now(),
+  iniciados?: Iniciados,
 ): SemanaDoPrograma[] {
   const semanas: SemanaDoPrograma[] = [];
   // A semana de hoje é a primeira sem os 4 passos feitos.
@@ -212,6 +228,9 @@ export function semanasDoPrograma(
     const chegouComoCliente = chegou(numero, inicio, false, agora);
     const estadoComoCliente: EstadoDaSemana = semanaCompleta(feitos) ? "concluida" : !chegouComoCliente ? "futura" : vez === numero ? "atual" : "disponivel";
     const dataComoCliente = estadoComoCliente === "futura" ? dataDoModulo(numero, inicio) : null;
+    const comecouEm = iniciados ? (iniciados[numero] ?? null) : undefined;
+    const abreContar = comecouEm ? contarSemanaEm(comecouEm) : null;
+    const fechados = PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero, comecouEm, agora)).map((passo) => passo.numero);
     semanas.push({
       numero,
       estado,
@@ -219,13 +238,14 @@ export function semanasDoPrograma(
       data: data ? data.toISOString() : null,
       liberaDepoisDe: motivo === "sequencia" ? numero - 1 : null,
       passosFeitos: feitos,
-      passosBloqueados: testador ? [] : PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero)).map((passo) => passo.numero),
+      contarEm: abreContar && abreContar.getTime() > agora && feitos.includes(3) && !feitos.includes(4) ? abreContar.toISOString() : null,
+      passosBloqueados: testador ? [] : fechados,
       aparencia: {
         estado: estadoComoCliente,
         fechada: !comoCliente.abre,
         data: dataComoCliente ? dataComoCliente.toISOString() : null,
         liberaDepoisDe: comoCliente.motivo === "sequencia" ? numero - 1 : null,
-        passosBloqueados: PASSOS_DA_SEMANA.filter((passo) => !passoLiberado(feitos, passo.numero)).map((passo) => passo.numero),
+        passosBloqueados: fechados,
       },
     });
   }
@@ -331,7 +351,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   verPsiquiatra: "Ver psiquiatras parceiros",
   // Cartões 3 e 4.
   vontade: "Abrir plano para vontade",
-  escorregar: "Contar que usei",
+  escorregar: "Ver o que fazer",
   // Cartão da primeira sessão paga (P4-T03).
   sessaoTitulo: "A sua primeira sessão já está paga",
   sessaoBotao: "Escolher psicólogo",
@@ -380,6 +400,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   disponivel: "Aberta",
   emBreve: "Ainda não abriu",
   liberaEm: (data: string) => `Abre em ${data}`,
+  contarAbreEm: (data: string) => `Você pode contar como foi a semana a partir de ${data}.`,
   liberaDepois: (numero: number) => `Abre quando você terminar a semana ${numero}`,
   passoBloqueado: "Abre depois do passo anterior",
   passosDaSemana: "O que fazer na semana",
@@ -424,7 +445,7 @@ export const HREFS_PAINEL_PRUMO = {
 // Ferramentas com selo "Não iniciado" no hub (21/12/2026). Uma ferramenta conta como iniciada quando a pessoa
 // já gravou algo nela: plano da vontade com algum campo preenchido, plano do gatilho, combinado, meta escolhida
 // (a sugestão do diagnóstico não conta), frases, rede, lista do que faz bem, problema resolvido, um registro no
-// diário e um check-in. "Se eu escorregar" é só consulta e não entra: nunca ganha selo. `null` na entrada é
+// diário e um check-in. "Ver o que fazer" é só consulta e não entra: nunca ganha selo. `null` na entrada é
 // "a leitura falhou": a chave sai do resultado e a tela não mostra selo, para não afirmar o que não sabe.
 export type FerramentaComSelo = "vontade" | "mapa" | "combinado" | "meta" | "frases" | "diario" | "checkin" | "rede" | "gosta" | "problema";
 export type FerramentasIniciadas = Partial<Record<FerramentaComSelo, boolean>>;

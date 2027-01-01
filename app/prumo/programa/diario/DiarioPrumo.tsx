@@ -120,6 +120,20 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   // Aba de conclusão. Com o passo 3 novo, fala da semana; senão, só do dia. Fica com o último conteúdo enquanto desce.
   const [conclusao, setConclusao] = useState<{ semana: number; completa: boolean } | null>(null);
   const aba = useAbaConcluida();
+  // Ao sair, o "Dia registrado" some: voltando, a tela começa como da primeira vez (01/01/2027).
+  useEffect(
+    () => () => {
+      setSalvo(null);
+      setUso(null);
+      setQuantidade(null);
+      setVontade(null);
+      setContarMais(false);
+      setContexto(CONTEXTO_VAZIO);
+      setPosicaoDoDia(emLinha ? 0 : null);
+      setConclusao(null);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (inicial || recarregarSemGtm()) return;

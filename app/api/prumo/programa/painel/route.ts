@@ -129,6 +129,8 @@ export async function GET(request: Request) {
       // Sem a leitura do check-in, ninguém tem check-in pendente.
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
       concluidos,
+      // Começo de cada semana, para saber quando dá para contar a semana.
+      iniciados: Object.fromEntries((progresso.data ?? []).map((linha) => [Number(linha.modulo), linha.iniciado_em as string])),
       passos,
       exercicios: await exerciciosDasSemanas(supabase, user.id, contextoDosExercicios(perfil)),
       iniciadas,

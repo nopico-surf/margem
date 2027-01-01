@@ -247,6 +247,8 @@ type ExercicioSemanaProps = {
   hrefAcao?: Record<string, string>;
   rotuloAcao?: Record<string, string>;
   hrefTreino?: (cenario: string, modulo: number) => string;
+  // Prefixo da origem do carrossel: define a mensagem pronta do WhatsApp. O Prumo passa "prumo".
+  origemDosProfissionais?: "programa" | "prumo";
 };
 
 // Ações que viram carrossel de profissionais logo abaixo do cartão, em vez de botão.
@@ -278,6 +280,7 @@ export function ExercicioSemana({
   hrefAcao,
   rotuloAcao,
   hrefTreino: hrefTreinoDe,
+  origemDosProfissionais = "programa",
 }: ExercicioSemanaProps) {
   const destinos = hrefAcao ?? HREF_ACAO;
   const rotulos = rotuloAcao ?? ROTULO_ACAO;
@@ -467,7 +470,7 @@ export function ExercicioSemana({
                 variante="home"
                 especialidades={especialidadesDoCarrossel}
                 id={`familia-profissionais-${modulo}-${item.id}`}
-                origem={acaoDoCarrossel === "retomar" ? `familia-modulo-${modulo}-retomar` : `programa-modulo-${modulo}`}
+                origem={acaoDoCarrossel === "retomar" ? `familia-modulo-${modulo}-retomar` : `${origemDosProfissionais}-modulo-${modulo}`}
                 titulo={acaoDoCarrossel === "retomar" ? undefined : "Profissionais que podem atender você"}
               />
             </div>

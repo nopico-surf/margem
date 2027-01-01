@@ -8,7 +8,7 @@ import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "./acesso";
 import { lerModulo } from "./conteudo";
-import { liberacaoDaSemana, passoLiberado, passosFeitosDaSemana, TOTAL_MODULOS_PRUMO, type Concluidos, type ExerciciosDasSemanas, type PassosFeitos } from "./painel";
+import { liberacaoDaSemana, passoLiberado, passosFeitosDaSemana, TOTAL_MODULOS_PRUMO, type Concluidos, type ExerciciosDasSemanas, type Iniciados, type PassosFeitos } from "./painel";
 
 // Só servidor. O que as rotas das ferramentas do programa têm em comum (app/api/prumo/programa/*).
 
@@ -76,7 +76,8 @@ export async function situacaoDasSemanas(supabase: Supabase, userId: string) {
   const passos: PassosFeitos = {};
   for (const linha of passosDaConta.data ?? []) (passos[Number(linha.modulo)] ??= []).push(Number(linha.passo));
   const inicio = (progresso.data?.find((linha) => Number(linha.modulo) === 1)?.iniciado_em as string | undefined) ?? null;
-  return { concluidos, passos, inicio };
+  const iniciados: Iniciados = Object.fromEntries((progresso.data ?? []).map((linha) => [Number(linha.modulo), linha.iniciado_em as string]));
+  return { concluidos, passos, inicio, iniciados };
 }
 
 // A semana que a tela manda (?semana=N ou corpo): ausente vale null (aberto fora de um passo), inválida vale "invalida".
@@ -103,7 +104,7 @@ export async function conferirSemanaDoPasso(supabase: Supabase, userId: string, 
   if (testador) return null;
   const situacao = await situacaoDasSemanas(supabase, userId);
   if (!situacao) return Response.json({ error: "falha_ao_ler" }, { status: 500 });
-  const { concluidos, passos, inicio } = situacao;
+  const { concluidos, passos, inicio, iniciados } = situacao;
   const publicado = (await lerModulo(semana))?.publicado === true;
   const liberacao = liberacaoDaSemana(semana, publicado, concluidos, passos, inicio, false);
   if (liberacao.motivo === "nao_publicada") return Response.json({ error: "modulo_invalido" }, { status: 404 });
@@ -112,7 +113,7 @@ export async function conferirSemanaDoPasso(supabase: Supabase, userId: string, 
     return Response.json({ error: "modulo_nao_chegou", chegaEm }, { status: 403 });
   }
   if (liberacao.motivo === "sequencia") return Response.json({ error: "semana_anterior_pendente" }, { status: 403 });
-  if (passo !== undefined && !passoLiberado(passosFeitosDaSemana(semana, concluidos, passos), passo)) {
+  if (passo !== undefined && !passoLiberado(passosFeitosDaSemana(semana, concluidos, passos), passo, iniciados[semana] ?? null)) {
     return Response.json({ error: "passo_anterior_pendente" }, { status: 403 });
   }
   return null;

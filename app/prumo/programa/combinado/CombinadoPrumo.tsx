@@ -121,7 +121,8 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       const dados = (await resposta.json()) as Lido;
       const guardado = await rascunho.ler();
       if (!ativo) return;
-      if (guardado) {
+      // Combinado já salvo não é rascunho: reabrindo, a tela começa preenchida, como da primeira vez (01/01/2027).
+      if (guardado && !guardado.dados.salvo) {
         const r = guardado.dados;
         setEscolha(r.escolha);
         setTipo(r.tipo);
@@ -146,6 +147,8 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     })();
     return () => {
       ativo = false;
+      setSalvo(false);
+      setLido(null);
     };
     // Só na abertura: o router não muda o que a leitura faz.
   }, []);

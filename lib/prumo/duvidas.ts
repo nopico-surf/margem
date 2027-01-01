@@ -21,7 +21,7 @@ export type Duvida = {
 };
 
 const VONTADE: LinkDuvida = { rotulo: "Abrir plano para vontade", href: "/prumo/programa/vontade" };
-const ESCORREGAR: LinkDuvida = { rotulo: "Contar que usei", href: "/prumo/programa/escorregar" };
+const ESCORREGAR: LinkDuvida = { rotulo: "Ver o que fazer", href: "/prumo/programa/escorregar" };
 const AJUDA_AGORA: LinkDuvida = { rotulo: "Ver ajuda agora", href: "/prumo/ajuda-agora" };
 const PSICOLOGO: LinkDuvida = { rotulo: "Ver psicólogos parceiros", href: "/profissionais?de=prumo" };
 const PSIQUIATRA: LinkDuvida = { rotulo: "Ver psiquiatras parceiros", href: "/profissionais/psiquiatras?de=prumo" };
