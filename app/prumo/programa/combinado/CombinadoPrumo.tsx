@@ -113,7 +113,9 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   const [falhouAoMarcar, setFalhouAoMarcar] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
   const aba = useAbaConcluida();
-  const volta = useVoltaExercicio(salvo);
+  // A aba de concluído abre ao salvar o combinado e, de novo, a cada dia marcado como feito.
+  const [marcouDia, setMarcouDia] = useState(false);
+  const volta = useVoltaExercicio(salvo || marcouDia);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -151,6 +153,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
     return () => {
       ativo = false;
       setSalvo(false);
+      setMarcouDia(false);
       setLido(null);
     };
     // Só na abertura: o router não muda o que a leitura faz.
@@ -209,6 +212,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         : anterior,
     );
     setSalvo(true);
+    setMarcouDia(false);
     aba.abrir();
     window.scrollTo({ top: 0 });
   }
@@ -222,6 +226,10 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       return setFalhouAoMarcar(true);
     }
     setLido((anterior) => (anterior?.atual ? { ...anterior, atual: { ...anterior.atual, dias_feitos: novo.combinado.dias_feitos } } : anterior));
+    if (novo.combinado.dias_feitos.includes(data)) {
+      setMarcouDia(true);
+      aba.abrir();
+    }
   }
 
   function escolherDoAviso(opcao: EscolhaDoAviso) {
@@ -298,7 +306,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
             {TN.voltarInicio}
           </Button>
         )}
-        <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...(tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
+        <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...(marcouDia ? TEXTOS_CONCLUIDO_PRUMO.diaFeito : tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
       </section>
     );
   }
@@ -309,6 +317,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       <section className="familia-secao">
         {etapa === "tipo" && marcacao}
         {etapa === "tipo" && ajuda}
+        {etapa === "tipo" && <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...(marcouDia ? TEXTOS_CONCLUIDO_PRUMO.diaFeito : tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />}
         {passos}
         {etapa === "tipo" && (
           <>

@@ -767,7 +767,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           )}
         </>
       )}
-      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO[marcouDia ? "cuidadoFeito" : "cuidado"]} {...saida} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO[marcouDia ? "diaFeito" : "cuidado"]} {...saida} onFechar={aba.fechar} />
     </section>
   );
 }
