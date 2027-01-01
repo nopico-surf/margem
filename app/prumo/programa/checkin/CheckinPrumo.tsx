@@ -413,11 +413,9 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
           {ultimo ? T.enviar : TEXTOS_CHECKIN.continuar}
         </Button>
         {PULAVEIS.includes(passo) && (
-          <div>
-            <Button variante="transparent" tamanho="medium" semPadding onClick={pular}>
-              {passo === "phq" ? T.pularPhq : TEXTOS_CHECKIN.pular}
-            </Button>
-          </div>
+          <Button variante="transparent" tamanho="medium" larguraTotal onClick={pular}>
+            {passo === "phq" ? T.pularPhq : TEXTOS_CHECKIN.pular}
+          </Button>
         )}
       </div>
     </section>

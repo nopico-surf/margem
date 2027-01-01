@@ -256,21 +256,18 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
           <Button tamanho="medium" larguraTotal disabled={marcados.length === 0} onClick={seguir}>
             {T.continuar}
           </Button>
-          {/* O div segura o link do tamanho do texto, à esquerda. */}
-          <div>
-            <Button
-              variante="transparent"
-              tamanho="medium"
-              semPadding
-              onClick={() => {
-                // Pular não guarda nada daquela pergunta.
-                setUltima((atual) => ({ ...atual, [campo]: [] }));
-                seguir();
-              }}
-            >
-              {TEXTOS_CHECKIN.pular}
-            </Button>
-          </div>
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              // Pular não guarda nada daquela pergunta.
+              setUltima((atual) => ({ ...atual, [campo]: [] }));
+              seguir();
+            }}
+          >
+            {TEXTOS_CHECKIN.pular}
+          </Button>
         </div>
       </section>
     );
