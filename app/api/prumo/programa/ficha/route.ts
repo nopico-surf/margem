@@ -19,7 +19,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "falha_ao_ler" }, { status: 500 });
   }
   let contatos: ContatoDoPlano[] | undefined;
-  if (id === "continuidade" || id === "dividas") {
+  if (id === "continuidade" || id === "dividas" || id === "escorregar") {
     const plano = await conferido.supabase.from("prumo_plano_vontade").select("contatos").eq("user_id", conferido.user.id).maybeSingle();
     if (plano.error) {
       console.error("[prumo] ficha: ler contatos do plano falhou:", plano.error.message);

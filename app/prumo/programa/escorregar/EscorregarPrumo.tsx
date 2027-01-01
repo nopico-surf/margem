@@ -57,7 +57,7 @@ const HREF_MODULO_1 = "/prumo/programa/modulo/1";
 
 type Etapa = "1" | "passou_mal" | "autolesao" | "2" | "3" | "4" | "5" | "6";
 
-type Dados = { apostas: boolean; tolerancia: boolean; contatos: ContatoDoPlano[]; combinado: boolean; gosta?: string[] };
+type Dados = { apostas: boolean; tolerancia: boolean; contatos: ContatoDoPlano[]; combinado: boolean; gosta?: string[]; lugar?: string; mensagem?: string; forca?: string };
 
 function codificarEtapa(etapa: Etapa) {
   if (etapa === "1") return null;
@@ -257,6 +257,22 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
       <section className="familia-pergunta">
         {topo}
         <h1 className="text-large">{T.tresCoisas}</h1>
+        {(dados.lugar || dados.mensagem || dados.forca) && (
+          <div className="familia-cartao">
+            {[
+              [T.ondeIr, dados.lugar],
+              [T.mensagem, dados.mensagem],
+              [T.forca, dados.forca],
+            ].map(
+              ([rotulo, texto]) =>
+                texto && (
+                  <p key={rotulo} className="text-large">
+                    <strong>{rotulo}</strong> {texto}
+                  </p>
+                ),
+            )}
+          </div>
+        )}
         <div className="familia-acoes">
           {semNumero(dados.contatos).map((contato) => (
             <p key={contato.nome} className="text-medium-regular familia-texto-suave">
@@ -267,7 +283,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             const nome = contato.nome || contato.telefone;
             return (
               <Fragment key={indice}>
-                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.whatsappPara(nome)} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
+                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.whatsappPara(nome)} icon="whatsapp" href={dados.mensagem ? `${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(dados.mensagem)}` : hrefWhatsappContato(contato.telefone)} />
                 <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligarPara(nome)} icon="phone" href={hrefTelefone(contato.telefone)} />
               </Fragment>
             );

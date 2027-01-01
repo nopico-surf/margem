@@ -23,11 +23,21 @@ const uma = (rotulo: string) => [{ id: "item", rotulo }];
 export const FICHAS = {
   motivos: {
     titulo: "Meus motivos",
-    apoio: "O que o uso tira de você e o que você quer proteger.",
+    apoio: "Escreva o que o uso te dá, o que ele tira de você e o que te ajuda. Preencha só o que fizer sentido.",
     campos: [
+      { id: "da", tipo: "texto", rotulo: "O que o uso dá para você?", exemplos: ["Relaxar", "Dormir", "Esquecer um problema", "Me soltar com as pessoas", "Aguentar o ritmo", "Esperança de ganhar"] },
       { id: "melhor", tipo: "texto", rotulo: "O que ficaria melhor se você usasse menos?" },
       { id: "proteger", tipo: "texto", rotulo: "O que você quer proteger?", exemplos: ["Uma pessoa", "A saúde", "O dinheiro", "O trabalho"] },
       { id: "um_ano", tipo: "texto", rotulo: "Se nada mudar, como você vai estar daqui a um ano?" },
+      { id: "forca", tipo: "texto", rotulo: "O que te ajuda nos dias ruins?", exemplos: ["Uma pessoa", "A fé", "Uma música", "Um lugar"] },
+    ],
+  },
+  escorregar: {
+    titulo: "Se eu escorregar",
+    apoio: "Decida agora o que fazer caso você use quando não queria. Com calma é mais fácil do que na hora.",
+    campos: [
+      { id: "lugar", tipo: "texto", rotulo: "Para onde você vai?", exemplos: ["Minha casa", "Casa de alguém", "Caminhar na rua", "Outro cômodo"] },
+      { id: "mensagem", tipo: "texto", rotulo: "O que você vai escrever para alguém de confiança?", exemplos: ["Hoje foi difícil, me liga?", "Pode ficar comigo um pouco?"] },
     ],
   },
   ambiente: {

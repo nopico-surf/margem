@@ -25,6 +25,7 @@ export const ACOES_PRUMO = [
   "servicos",
   "vontade_agora",
   "ficha_motivos",
+  "ficha_escorregar",
   "ficha_ambiente",
   "ficha_saude",
   "ficha_dividas",
@@ -58,6 +59,7 @@ export const HREF_ACAO_PRUMO: Record<string, string> = {
   vontade_agora: "/prumo/programa/vontade",
   // Fichas de lib/prumo/fichas.ts.
   ficha_motivos: "/prumo/programa/ficha?id=motivos",
+  ficha_escorregar: "/prumo/programa/ficha?id=escorregar",
   ficha_ambiente: "/prumo/programa/ficha?id=ambiente",
   ficha_saude: "/prumo/programa/ficha?id=saude",
   ficha_dividas: "/prumo/programa/ficha?id=dividas",
@@ -91,6 +93,7 @@ export const ROTULO_ACAO_PRUMO: Record<string, string> = {
   servicos: "Ver contatos de ajuda",
   vontade_agora: "Abrir a Vontade",
   ficha_motivos: "Escrever meus motivos",
+  ficha_escorregar: "Montar plano",
   ficha_ambiente: "Arrumar o ambiente",
   ficha_saude: "Preencher a ficha",
   ficha_dividas: "Listar as dívidas",

@@ -1,5 +1,6 @@
 import { comTelefones } from "@/lib/prumo/telefones";
 import { sanitizarGosta } from "@/lib/familia/valorizar";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -51,12 +52,14 @@ export async function GET(request: Request) {
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase, perfil } = conferido;
 
-  const [salvo, gatilho, gosta, blocos] = await Promise.all([
+  const [salvo, gatilho, gosta, blocos, motivos] = await Promise.all([
     supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_plano_gatilho").select("gatilho, plano").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
     blocosDoResultado(),
+    supabase.from("prumo_fichas").select("dados").eq("user_id", user.id).eq("ficha", "motivos").maybeSingle(),
   ]);
+  if (motivos.error) console.error("[prumo] plano da vontade: ler motivos falhou:", motivos.error.message);
   if (gosta.error) console.error("[prumo] plano da vontade: ler lista do que faz bem falhou:", gosta.error.message);
   if (salvo.error) {
     console.error("[prumo] plano da vontade: ler plano falhou:", salvo.error.message);
@@ -67,6 +70,9 @@ export async function GET(request: Request) {
   const plano = salvo.data
     ? sanitizarPlano(salvo.data)
     : planoInicial(perfil.respostas ? sanitizarRespostas(perfil.respostas) : null, blocos);
+  // O que ela quer proteger, escrito em "Meus motivos", já entra como motivo: não se pede duas vezes.
+  const proteger = sanitizarFicha("motivos", motivos.data?.dados)?.proteger;
+  if (!plano.motivo && typeof proteger === "string") plano.motivo = proteger;
   const textoDoGatilho = typeof gatilho.data?.gatilho === "string" ? gatilho.data.gatilho : "";
   const planoDoGatilho = typeof gatilho.data?.plano === "string" ? gatilho.data.plano.trim() : "";
 

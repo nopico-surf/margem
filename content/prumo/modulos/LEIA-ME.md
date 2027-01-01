@@ -5,3 +5,7 @@ Regras de texto:
 - Cada `##` vira uma tela. Bloco `:::se` que começa com `##` vira uma tela própria.
 - Bloco `:::se` sem `##`, depois de um bloco com `##`, vira uma tela com o título do módulo: evite.
 - "Combinado" é o da semana. "Meta" é a do programa.
+
+Tudo interligado (01/01/2027):
+- Toda pergunta, "pense" ou "escolha" do texto tem exercício na própria semana que salva a resposta. O texto aponta o exercício pelo nome.
+- A resposta reaparece onde ajuda: plano para a vontade e "Se eu escorregar". O que já foi escrito não se pede de novo.

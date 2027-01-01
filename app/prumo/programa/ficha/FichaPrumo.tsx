@@ -45,7 +45,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const ficha = FICHAS[id];
   const campos = ficha.campos as CampoDaFicha[];
   const [dados, setDados] = useState<DadosDaFicha | null>(null);
-  // Só em "continuidade" e "dividas": as pessoas do plano para a vontade, sem pedir de novo.
+  // Só em "continuidade", "dividas" e "escorregar": as pessoas do plano para a vontade, sem pedir de novo.
   const [contatos, setContatos] = useState<ContatoDoPlano[] | null>(null);
   // Só em "dividas": o telefone de quem foi escrito no campo e ainda não tem número na lista.
   const [telefone, setTelefone] = useState("");
@@ -307,7 +307,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
 
       {campos.map(desenhar)}
 
-      {id === "continuidade" && contatos && (
+      {(id === "continuidade" || id === "escorregar") && contatos && (
         <div className="familia-secao">
           <p className="label-medium-medium">{TEXTOS_VONTADE_PRUMO.quemDoPlano}</p>
           {contatos.map((contato, indice) => (

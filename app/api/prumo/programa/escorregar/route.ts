@@ -1,4 +1,5 @@
 import { sanitizarGosta } from "@/lib/familia/valorizar";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { MAXIMO_GOSTA_PRUMO } from "@/lib/prumo/gosta";
 import { segundaDaSemana } from "@/lib/familia/escala";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
@@ -39,11 +40,14 @@ export async function GET(request: Request) {
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase, perfil } = conferido;
 
-  const [plano, combinado, gosta] = await Promise.all([
+  const [plano, combinado, gosta, fichas] = await Promise.all([
     supabase.from("prumo_plano_vontade").select("contatos").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_combinado").select("semana_inicio").eq("user_id", user.id).eq("semana_inicio", segundaDaSemana(hojeEmBrasilia())).maybeSingle(),
     supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_fichas").select("ficha, dados").eq("user_id", user.id).in("ficha", ["escorregar", "motivos"]),
   ]);
+  if (fichas.error) console.error("[prumo] se escorregar: ler fichas falhou:", fichas.error.message);
+  const ficha = (id: "escorregar" | "motivos") => sanitizarFicha(id, fichas.data?.find((linha) => linha.ficha === id)?.dados) ?? {};
   if (gosta.error) console.error("[prumo] se escorregar: ler lista do que faz bem falhou:", gosta.error.message);
   if (plano.error) console.error("[prumo] se escorregar: ler plano da vontade falhou:", plano.error.message);
   if (combinado.error) console.error("[prumo] se escorregar: ler combinado falhou:", combinado.error.message);
@@ -54,6 +58,9 @@ export async function GET(request: Request) {
       ...avisosDaEscorregada(familias),
       contatos: sanitizarPlano({ contatos: plano.data?.contatos }).contatos,
       combinado: Boolean(combinado.data),
+      lugar: ficha("escorregar").lugar,
+      mensagem: ficha("escorregar").mensagem,
+      forca: ficha("motivos").forca,
       gosta: sanitizarGosta({ itens: gosta.data?.itens }, MAXIMO_GOSTA_PRUMO)?.itens ?? [],
     },
     semCache,

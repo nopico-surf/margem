@@ -71,17 +71,13 @@ Quem decide o que fazer com o seu uso é você, e aqui ninguém vai te julgar. O
 
 Se a gente repete, é porque alguma coisa aquilo dá. Pode ser relaxar, dormir, esquecer um problema, se soltar com as pessoas ou aguentar o ritmo. Para quem aposta, pode ser a esperança de ganhar.
 
-Pense no que o uso dá para você. Sabendo isso, dá para procurar outro jeito de conseguir a mesma coisa, e você faz isso na semana 2.
+No exercício "Meus motivos", você escreve o que o uso te dá, como relaxar ou dormir. Na semana 2, você procura outras formas de ter isso.
 
 ## O que o uso tira de você?
 
-Pense em cada pergunta com calma. No fim desta semana, você escreve as respostas no exercício "Meus motivos":
+Usar também pode tirar coisas de você: saúde, dinheiro, trabalho ou a convivência com quem você gosta.
 
-- O que ficaria melhor na sua vida se você usasse menos?
-- O que você quer proteger? Pode ser uma pessoa, a saúde, o dinheiro ou o trabalho.
-- Se nada mudar, como você acha que vai estar daqui a um ano?
-
-A resposta da segunda pergunta é o seu motivo. No exercício desta semana, dá para escrever esse motivo no seu plano para a vontade, e ele aparece na tela nessa hora.
+No mesmo exercício, você escreve o que quer proteger. Quando der vontade de usar, toque em "Vontade": a sua resposta aparece na tela, para você lembrar.
 
 ## A sua meta
 
@@ -146,6 +142,8 @@ Ficou dias sem usar? O corpo desacostuma rápido e a quantidade de antes pode se
 :::se familia=apostas
 Se você perdeu muito dinheiro, não tente recuperar apostando. Ligue 188, de graça e a qualquer hora, se vier o pensamento de que não tem saída.
 :::
+
+No exercício "Se eu escorregar", você escolhe para onde ir e o que escrever para uma pessoa de confiança, caso use quando não queria.
 
 @botao [Contar que usei](/prumo/programa/escorregar?versao=curta)
 
@@ -273,7 +271,7 @@ Você pode contar o que usa a um [psicólogo](#profissionais:psicologo) ou [psiq
 
 ## O que te dá força?
 
-Pode ser uma pessoa, a fé, a música, um lugar. Escolha uma coisa que te ajuda nos dias ruins e deixe por perto nesta semana.
+Pode ser uma pessoa, a fé, a música, um lugar. No exercício "Meus motivos", você escreve o que te ajuda nos dias ruins. A sua resposta também aparece em "Se eu escorregar", a tela que mostra o que fazer se você usar quando não queria.
 
 ## Exercícios da semana
 
@@ -285,12 +283,10 @@ Serve para ver por onde começar a se cuidar. Dê uma nota de 1 a 10 para 8 áre
 As notas levam uns 2 minutos. Na semana 7, você dá notas de novo e compara.
 :::
 
-:::exercicio id=diario acao=diario
-**Anotar como foi o dia**
+:::exercicio id=motivos acao=ficha_motivos
+**Meus motivos**
 
-Responda se você usou. Se usou, diga quanto e como estava a vontade antes: são até 3 toques.
-
-Essas respostas entram no seu mapa, na semana 2. Se esquecer um dia, tudo bem.
+Escreva o que o uso te dá, o que ele tira de você e o que te ajuda nos dias ruins. Depois, dá para reler em Ferramentas.
 :::
 
 :::exercicio id=vontade acao=plano_vontade
@@ -301,10 +297,18 @@ Essas respostas entram no seu mapa, na semana 2. Se esquecer um dia, tudo bem.
 Para abrir na hora, vá à tela inicial do programa e toque em "Vontade", na barra de baixo.
 :::
 
-:::exercicio id=motivos acao=ficha_motivos
-**Meus motivos**
+:::exercicio id=escorregar acao=ficha_escorregar
+**Se eu escorregar**
 
-Responda às três perguntas sobre o que o uso tira de você. As respostas ficam salvas nas Ferramentas.
+Para o caso de você usar quando não queria: escolha agora para onde ir e o que escrever para uma pessoa de confiança.
+:::
+
+:::exercicio id=diario acao=diario
+**Anotar como foi o dia**
+
+Responda se você usou. Se usou, diga quanto e como estava a vontade antes: são até 3 toques.
+
+Essas respostas entram no seu mapa, na semana 2. Se esquecer um dia, tudo bem.
 :::
 
 ## Onde pedir ajuda

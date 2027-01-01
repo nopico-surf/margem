@@ -29,6 +29,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
       { rotulo: "Minha meta", apoio: "Onde você quer chegar", href: HREFS_PAINEL_PRUMO.meta, chave: "meta" },
       { rotulo: "Cuidado da semana", apoio: "Uma coisa pequena para fazer nesta semana", href: HREFS_PAINEL_PRUMO.cuidado },
       { rotulo: "Frases para dizer não", apoio: "Respostas prontas para quando oferecerem", href: `${PRO}/frases`, chave: "frases", semana: 5 },
+      { rotulo: "Meu plano se eu escorregar", apoio: "Se usar quando não queria: para onde ir e o que escrever", href: `${PRO}/ficha?id=escorregar` },
       { rotulo: "Arrumar o ambiente", apoio: "Deixe o uso menos à mão", href: `${PRO}/ficha?id=ambiente` },
       { rotulo: "Meu plano para os próximos meses", apoio: "Sinais, situações de risco e quem chamar", href: `${PRO}/ficha?id=continuidade` },
     ],
