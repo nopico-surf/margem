@@ -68,12 +68,22 @@ function TextoComLinks({ texto }: { texto: string }) {
 
 function Bloco({ bloco }: { bloco: BlocoGuia }) {
   switch (bloco.tipo) {
-    case "paragrafo":
+    case "paragrafo": {
+      // Parágrafo que é só um link: link isolado vira botão (CLAUDE.md, seção 7).
+      const soLink = /^\[([^\]]+)\]\(([^)]+)\)\.?$/.exec(bloco.texto);
+      if (soLink) {
+        return (
+          <Button variante="transparent" tamanho="medium" semPadding href={soLink[2]}>
+            {soLink[1]}
+          </Button>
+        );
+      }
       return (
         <p>
           <TextoComLinks texto={bloco.texto} />
         </p>
       );
+    }
     case "lista-numerada":
       return (
         <ol>

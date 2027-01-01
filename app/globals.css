@@ -20,6 +20,7 @@
 @import url('./bem-vindo.css');
 @import url('./painel-inferior.css');
 @import url('./input-text.css');
+@import url('./campo-busca.css');
 @import url('./plano.css');
 @import url('./profissionais.css');
 @import url('./redes-de-apoio.css');
@@ -202,5 +203,37 @@ textarea {
     max-width: 384px;
     margin: 0 auto;
     box-shadow: var(--shadow-elevated);
+  }
+}
+
+/* Link de texto (CLAUDE.md, seção 7): só existe no meio de texto corrido, verde e sublinhado nos dois
+   temas. Link isolado é Button transparent. O `body` na frente ganha dos estilos de cada área.
+   O Fôlego fica fora. */
+body :is(.guia-texto p, .guia-texto li, .home-importante p, .prumo p, .profissionais-como-lista li) a:not(.btn),
+body .prumo-link-profissional {
+  color: var(--colors-brand-primary-700);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-2);
+}
+
+@media (hover: hover) {
+  body :is(.guia-texto p, .guia-texto li, .home-importante p, .prumo p, .profissionais-como-lista li) a:not(.btn):hover,
+  body .prumo-link-profissional:hover {
+    color: var(--colors-brand-primary-950);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  body :is(.guia-texto p, .guia-texto li, .home-importante p, .prumo p, .profissionais-como-lista li) a:not(.btn),
+  body .prumo-link-profissional {
+    color: var(--colors-brand-primary-300);
+  }
+
+  @media (hover: hover) {
+    body :is(.guia-texto p, .guia-texto li, .home-importante p, .prumo p, .profissionais-como-lista li) a:not(.btn):hover,
+    body .prumo-link-profissional:hover {
+      color: var(--colors-brand-primary-100);
+    }
   }
 }

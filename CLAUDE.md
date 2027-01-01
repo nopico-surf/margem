@@ -189,6 +189,8 @@ Não são preferência de estilo. São critério de aceite.
 - **Botão dentro de aviso amarelo é totalmente arredondado.** Decidido em 23/12/2026. Todo botão dentro de `.familia-cartao-alerta`, seja `Button` ou `ActionButton`; a regra está no `app/familia.css`.
 - **Cartões lado a lado: título e subtítulo alinhados.** Decidido em 31/12/2026. Título na mesma altura em um e outro, subtítulo também, e o mesmo para botão e foto, em qualquer largura, mesmo que um texto quebre em mais linhas. Resolver com linhas de grid compartilhadas (`subgrid`, como em `app/footer.css`) e conferir na tela larga.
 - **Todo campo de preenchimento tem máscara.** Decidido em 01/01/2027. WhatsApp, CPF, data, valor e os demais, igual em toda tela, reaproveitando a máscara que já existe.
+- **Link só dentro de texto corrido.** Decidido em 01/01/2027. Verde e sublinhado, no claro e no escuro (estilo em `app/globals.css`). Link isolado vira `Button` `transparent`.
+- **O canto do botão diz o que ele faz.** Decidido em 01/01/2027. Totalmente arredondado: abre ou mostra algo sem sair da tela. Menos arredondado: ação principal ou avançar. Aviso amarelo continua todo arredondado (regra acima).
 - **Copy conversacional não tem título de seção.** Prosa corrida, uma pessoa falando com outra.
 - **Conteúdo é aditivo, nunca filtrante.** Responder uma pergunta acrescenta conteúdo na tela. Nada desaparece com base no que a pessoa respondeu. A regra vale para o que some depois de a pessoa interagir, não para o conjunto que entra na montagem inicial da resposta (ex.: sem serviços públicos quando ela não fala de substância, seção 3).
 - **Nunca exibir que o sistema consulta banco, documento ou IA.** Sem "estou buscando", sem "de acordo com nossa base", sem spinner narrado.
