@@ -117,17 +117,15 @@ export function PainelInferior(props: PainelInferiorProps) {
               </p>
             </div>
             <div className="painel-inferior-acoes">
+              <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
+                Aceitar personalização
+              </Button>
+              <Button tamanho="medium" larguraTotal variante="secondary" onClick={props.onRecusar}>
+                Navegar sem personalização
+              </Button>
               <Button tamanho="medium" larguraTotal variante="transparent" onClick={props.onVerDados}>
                 Ver como a gente cuida dos seus dados
               </Button>
-              <div className="painel-inferior-acoes">
-                <Button tamanho="medium" larguraTotal variante="secondary" onClick={props.onRecusar}>
-                  Navegar sem personalização
-                </Button>
-                <Button tamanho="medium" larguraTotal onClick={props.onAceitar}>
-                  Aceitar personalização
-                </Button>
-              </div>
             </div>
           </>
         ) : props.variante === "pix" ? (

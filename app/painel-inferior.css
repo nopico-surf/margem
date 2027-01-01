@@ -31,6 +31,11 @@
   box-shadow: var(--shadow-glow);
 }
 
+/* Acima das barras fixas no pé da tela (abas do Prumo, Agendar), que usam o mesmo nível. */
+.painel-inferior[data-variante="cookies"] {
+  z-index: calc(var(--z-index-panel) + 1);
+}
+
 .painel-inferior[data-variante="cookies"] .painel-inferior-cartao {
   padding: var(--spacing-16);
 }
