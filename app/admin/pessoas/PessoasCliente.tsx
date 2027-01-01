@@ -68,7 +68,8 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const [origem, setOrigem] = useState<Origem>("todas");
   const [soFalta, setSoFalta] = useState(false);
   const [criando, setCriando] = useState(false);
-  const [aviso, setAviso] = useState("");
+  // Por linha da lista: quantas vezes não salvou e se o último toque falhou.
+  const [falhas, setFalhas] = useState<Record<string, { vezes: number; falhou: boolean }>>({});
 
   const pessoas = montarPessoas(dados, hoje);
   const campanha = campanhas.find((c) => c.id === vista);
@@ -79,10 +80,17 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
     ? daCampanha.filter((p) => !soFalta || !registro(p.chave)?.contatadoEm)
     : pessoas.filter((p) => daOrigem(p, origem));
 
+  // A ação também pode estourar (sem internet, site publicado com a aba aberta): conta como não salvo.
   async function salvar(chave: string, mudanca: MudancaDeContato) {
     if (!campanha) return;
-    const { ok } = await acoes.salvarContato(campanha.id, chave, mudanca);
-    setAviso(ok ? "" : ERRO);
+    const linha = `${campanha.id}-${chave}`;
+    let ok = false;
+    try {
+      ({ ok } = await acoes.salvarContato(campanha.id, chave, mudanca));
+    } catch (erro) {
+      console.error("[admin] salvar contato não chegou:", erro);
+    }
+    setFalhas((atuais) => ({ ...atuais, [linha]: { vezes: (atuais[linha]?.vezes ?? 0) + (ok ? 0 : 1), falhou: !ok } }));
   }
 
   return (
@@ -97,10 +105,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
         <FiltroEspecialidade
           opcoes={[{ valor: TODAS, rotulo: "Todas as pessoas" }, ...campanhas.map((c) => ({ valor: c.id, rotulo: c.nome }))]}
           selecionada={vista}
-          onChange={(valor) => {
-            setVista(valor);
-            setAviso("");
-          }}
+          onChange={setVista}
         />
 
         {criando ? (
@@ -138,10 +143,6 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
           <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
         )}
 
-        <p className="admin-aviso" role="status">
-          {aviso}
-        </p>
-
         {visiveis.length === 0 ? (
           <p>Ninguém nesta lista.</p>
         ) : (
@@ -177,6 +178,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                 );
               }
               const marcado = registro(pessoa.chave);
+              const falha = falhas[`${campanha.id}-${pessoa.chave}`];
               return (
                 <tbody key={`${campanha.id}-${pessoa.chave}`}>
                   <tr>
@@ -200,17 +202,22 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                     <td>
                       <div className="figma-checklist">
                         <label>
-                          <Checkbox selected={Boolean(marcado?.contatadoEm)} onChange={(contatado) => void salvar(pessoa.chave, { contatado })} />
+                          <Checkbox key={falha?.vezes ?? 0} selected={Boolean(marcado?.contatadoEm)} onChange={(contatado) => void salvar(pessoa.chave, { contatado })} />
                           <span className="figma-checklist-copy">
                             {marcado?.contatadoEm ? `Chamei em ${diaCurto(marcado.contatadoEm)}` : "Já chamei"}
                           </span>
                         </label>
                       </div>
+                      {falha?.falhou && (
+                        <p className="admin-aviso" role="alert">
+                          {ERRO}
+                        </p>
+                      )}
                     </td>
                     <td>
                       <div className="figma-checklist">
                         <label>
-                          <Checkbox selected={marcado?.aceitou ?? false} onChange={(aceitou) => void salvar(pessoa.chave, { aceitou })} />
+                          <Checkbox key={falha?.vezes ?? 0} selected={marcado?.aceitou ?? false} onChange={(aceitou) => void salvar(pessoa.chave, { aceitou })} />
                           <span className="figma-checklist-copy">Aceitou o convite</span>
                         </label>
                       </div>
