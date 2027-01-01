@@ -64,7 +64,7 @@ const GATILHO_DO_BLOCO: Record<string, Gatilho> = {
   NA_HORA_DINHEIRO: "dinheiro",
   NA_HORA_TEDIO: "tedio",
   NA_HORA_CANSACO: "cansaco",
-  NA_HORA_NAO_SEI: "nao_sei",
+  // NA_HORA_NAO_SEI fica de fora: a ação já está inteira na frase, e o mapa não faz plano para "Não sei dizer".
 };
 
 export function tipoDoPasso(passo: string, opcoes: string[]): PassoClassificado {

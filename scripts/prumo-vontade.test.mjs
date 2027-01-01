@@ -152,7 +152,7 @@ test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é 
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_TRISTEZA"), opcoes), { tipo: "contatos" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_PESSOAS"), opcoes), { tipo: "frase" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESTRESSE"), opcoes), { tipo: "gatilho", gatilho: "estresse" });
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_NAO_SEI"), opcoes), { tipo: "gatilho", gatilho: "nao_sei" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_NAO_SEI"), opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESPERAR"), opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso("Comer alguma coisa", opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso("Meu texto", opcoes), { tipo: "texto" });
