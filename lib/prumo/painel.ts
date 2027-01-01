@@ -395,7 +395,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   hojeTitulo: "Hoje",
   apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",
-  naoIniciado: "Ainda não começou",
+  naoIniciado: "Toque para começar",
   exerciciosFeitos: (feitos: number, total: number) => comFaltantes(`${feitos} de ${total} ${total === 1 ? "feito" : "feitos"}`, feitos, total),
   passosFeitos: (feitos: number) => comFaltantes(`${feitos} de ${PASSOS_DA_SEMANA.length} passos feitos`, feitos, PASSOS_DA_SEMANA.length),
   semanasFeitas: (feitas: number) => comFaltantes(`${feitas} de ${TOTAL_MODULOS_PRUMO} semanas feitas`, feitas, TOTAL_MODULOS_PRUMO),

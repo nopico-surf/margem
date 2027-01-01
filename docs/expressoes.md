@@ -109,6 +109,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | 1 de 3 feitos (no item dos exercícios), 2 de 4 passos feitos (na lista das semanas) | Ainda não começou (quando já há algo feito) |
 | "2 de 4 passos feitos, faltam 2", "Você respondeu 2 perguntas, faltam 6", "Faltam 8 perguntas" | "3/8", contagem sem dizer quanto falta |
 | Editar cuidado | alterar, mudar o cuidado |
+| Toque para começar (item aberto que a pessoa nunca usou) | Ainda não começou (parece ferramenta indisponível) |
 | Meus pensamentos | histórico de pensamentos |
 
 - "Salvo. Fica em Ferramentas."
