@@ -64,8 +64,8 @@ export function MisturasPrumo() {
       {achadas.length === 0 && (
         <>
           <p className="text-medium-regular" role="status">Nenhuma substância encontrada.</p>
-          <div>
-            <Button variante="secondary" tamanho="medium" onClick={() => setBusca("")}>
+          <div className="familia-acoes">
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setBusca("")}>
               Ver todas as substâncias
             </Button>
           </div>

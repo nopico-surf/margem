@@ -334,17 +334,20 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           Continuar
         </Button>
         {atual.id === AREA_OPCIONAL && (
-          <Button
-            variante="transparent"
-            tamanho="medium" larguraTotal
-            onClick={() => {
-              const finais = { ...notas, [atual.id]: null };
-              setNotas(finais);
-              avancarArea(indice, finais);
-            }}
-          >
-            {TEXTOS_ESCALA.naoSeAplica}
-          </Button>
+          <div>
+            <Button
+              variante="transparent"
+              tamanho="medium"
+              semPadding
+              onClick={() => {
+                const finais = { ...notas, [atual.id]: null };
+                setNotas(finais);
+                avancarArea(indice, finais);
+              }}
+            >
+              {TEXTOS_ESCALA.naoSeAplica}
+            </Button>
+          </div>
         )}
       </section>
     );
@@ -461,7 +464,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             <h1 className="header-large">{TEXTOS_META.titulo}</h1>
             <div className="escala-meta-area">
               <span className="escala-chip label-small-medium">{nomeDaArea(area)}</span>
-              <Button variante="transparent" tamanho="small" onClick={() => {
+              <Button variante="transparent" tamanho="medium" semPadding onClick={() => {
                 if (podeVoltar && !editando) return voltar();
                 setEditando(false);
                 irPara({ tela: "resultado" });
@@ -541,7 +544,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
                 <Button tamanho="medium" larguraTotal onClick={() => irParaPasso(0)}>
                   {TEXTOS_META.maisFacil}
                 </Button>
-                <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setManterConfianca(true)}>
+                <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setManterConfianca(true)}>
                   {TEXTOS_META.manter}
                 </Button>
               </div>
@@ -629,7 +632,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             Salvar meu cuidado
           </Button>
         ) : (
-          <Button tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={continuar}>
+          <Button variante={passo === 2 && confiancaBaixa ? "secondary" : "primary"} tamanho="medium" larguraTotal disabled={!podeContinuar} onClick={continuar}>
             Continuar
           </Button>
         )}

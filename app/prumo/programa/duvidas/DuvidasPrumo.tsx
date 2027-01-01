@@ -38,11 +38,15 @@ export function DuvidasPrumo() {
             {duvida.resposta.map((paragrafo) => (
               <p key={paragrafo} className="text-medium-regular">{paragrafo}</p>
             ))}
-            {duvida.links?.map((link) => (
-              <Button key={link.href} variante="secondary" tamanho="medium" larguraTotal href={link.href}>
-                {link.rotulo}
-              </Button>
-            ))}
+            {duvida.links && (
+              <div className="familia-acoes">
+                {duvida.links.map((link) => (
+                  <Button key={link.href} variante="secondary" tamanho="medium" larguraTotal href={link.href}>
+                    {link.rotulo}
+                  </Button>
+                ))}
+              </div>
+            )}
           </Accordion>
         ))}
         {resultado.length === 0 && <p className="text-medium-regular familia-texto-suave">{T.nenhuma}</p>}

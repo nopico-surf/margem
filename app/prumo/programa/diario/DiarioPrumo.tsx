@@ -224,7 +224,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
                 {TN.voltarInicio}
               </Button>
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => escolherDia(emLinha ? 0 : null)}>
+              <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => escolherDia(emLinha ? 0 : null)}>
                 {TN.outroDia}
               </Button>
             </>
@@ -246,7 +246,7 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <p className="text-large">{T.passouMal}</p>
               <div className="familia-acoes">
                 <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
-                <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
+                <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
                   {T.verOQueFazer}
                 </Button>
               </div>
@@ -261,9 +261,11 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
               <p className="label-medium-medium">{T.vontade}</p>
               <Chips rotulo={T.vontade} direcao={DIRECAO_VONTADE} opcoes={VONTADES} marcado={(valor) => Number(valor) === vontade} onEscolher={(valor) => setVontade(Number(valor))} />
 
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContarMais((aberto) => !aberto)}>
-                {T.contarMais}
-              </Button>
+              <div>
+                <Button variante="transparent" tamanho="medium" semPadding onClick={() => setContarMais((aberto) => !aberto)}>
+                  {T.contarMais}
+                </Button>
+              </div>
               {contarMais &&
                 CAMPOS_CONTEXTO.map((campo) => (
                   <Fragment key={campo}>

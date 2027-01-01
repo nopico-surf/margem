@@ -10,7 +10,7 @@ export function BotaoCanalFaq({ href, children }: { href: string; children: Reac
   if (!href) return null;
   return (
     <div>
-      <Button variante="transparent" tamanho="small" href={href} alvoExterno onClick={() => clicarCanalPrumo("faq")}>
+      <Button variante="transparent" tamanho="medium" semPadding href={href} alvoExterno onClick={() => clicarCanalPrumo("faq")}>
         {children}
       </Button>    </div>
   );

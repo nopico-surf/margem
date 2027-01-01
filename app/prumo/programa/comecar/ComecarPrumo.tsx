@@ -199,9 +199,11 @@ export function ComecarPrumo() {
       <Button tamanho="medium" larguraTotal disabled={!liberado} carregando={salvando} onClick={comecar}>
         {BOTAO}
       </Button>
-      <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => void sair()}>
-        {TEXTOS_CONFIG_PRUMO.sair}
-      </Button>
+      <div>
+        <Button variante="transparent" tamanho="medium" semPadding onClick={() => void sair()}>
+          {TEXTOS_CONFIG_PRUMO.sair}
+        </Button>
+      </div>
       {erro && (
         <p className="text-small-regular familia-erro" role="alert">
           {ERRO_SALVAR}

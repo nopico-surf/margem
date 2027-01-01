@@ -200,7 +200,7 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
         <Button tamanho="medium" larguraTotal href="/prumo/programa/frases">
           {T.verFrases}
         </Button>
-        <Button variante="transparent" tamanho="medium" larguraTotal href={hrefVolta}>
+        <Button variante="secondary" tamanho="medium" larguraTotal href={hrefVolta}>
           {rotuloVolta}
         </Button>
       </section>
@@ -215,7 +215,7 @@ export function TreinoPrumo({ cenario }: { cenario: CenarioDaTela }) {
           <p className="text-large">{mensagemSeguranca ?? T.segurancaTexto}</p>
         </header>
         <div className="familia-cartao familia-cartao-alerta">
-          <div className="familia-exercicio-acoes">
+          <div className="familia-acoes">
             <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar188} icon="phone" href="tel:188" />
             <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar192} icon="phone" href="tel:192" />
           </div>

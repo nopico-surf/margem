@@ -154,13 +154,16 @@ export function EditarPlanoVontade({
             {T.cancelar}
           </Button>
           {indice !== null && plano.na_hora.length > 1 && (
-            <Button
-              variante="transparent"
-              tamanho="medium" larguraTotal
-              onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
-            >
-              {T.tirarDoPlano}
-            </Button>
+            <div>
+              <Button
+                variante="transparent"
+                tamanho="medium"
+                semPadding
+                onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
+              >
+                {T.tirarDoPlano}
+              </Button>
+            </div>
           )}
         </div>
       </section>
@@ -210,9 +213,11 @@ export function EditarPlanoVontade({
               </p>
             ))}
             {contatos.length < MAXIMO_CONTATOS && (
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
-                {T.incluirPessoa}
-              </Button>
+              <div>
+                <Button variante="transparent" tamanho="medium" semPadding onClick={() => setContatos([...contatos, CONTATO_VAZIO])}>
+                  {T.incluirPessoa}
+                </Button>
+              </div>
             )}
           </>
         ) : (

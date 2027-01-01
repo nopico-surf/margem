@@ -275,7 +275,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
                   {T.reverCombinado}
                 </Button>
                 {frase.duasSemanas && (
-                  <Button variante="transparent" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.escorregar}>
+                  <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.escorregar}>
                     {T.escorregar}
                   </Button>
                 )}
@@ -407,9 +407,11 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
           {ultimo ? T.enviar : TEXTOS_CHECKIN.continuar}
         </Button>
         {PULAVEIS.includes(passo) && (
-          <Button variante="transparent" tamanho="medium" larguraTotal onClick={pular}>
-            {passo === "phq" ? T.pularPhq : TEXTOS_CHECKIN.pular}
-          </Button>
+          <div>
+            <Button variante="transparent" tamanho="medium" semPadding onClick={pular}>
+              {passo === "phq" ? T.pularPhq : TEXTOS_CHECKIN.pular}
+            </Button>
+          </div>
         )}
       </div>
     </section>

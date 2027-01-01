@@ -475,19 +475,21 @@ function Passos() {
           </Button>
         )}
         {(tela === 5 || tela === 6) && (
-          <Button
-            variante="transparent"
-            tamanho="medium"
-            larguraTotal
-            onClick={() => {
-              // Pular não guarda nada daquela pergunta.
-              if (tela === 5) setRisco("");
-              else setPlanoB("");
-              avancar();
-            }}
-          >
-            {TEXTOS_CHECKIN.pular}
-          </Button>
+          <div>
+            <Button
+              variante="transparent"
+              tamanho="medium"
+              semPadding
+              onClick={() => {
+                // Pular não guarda nada daquela pergunta.
+                if (tela === 5) setRisco("");
+                else setPlanoB("");
+                avancar();
+              }}
+            >
+              {TEXTOS_CHECKIN.pular}
+            </Button>
+          </div>
         )}
       </div>
     </section>

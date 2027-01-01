@@ -158,7 +158,7 @@ function PerguntaFaq({ item }: { item: Pergunta }) {
           {item.link.canal ? (
             <BotaoCanalFaq href={item.link.href}>{item.link.rotulo}</BotaoCanalFaq>
           ) : (
-            <Button variante="transparent" tamanho="small" href={item.link.href}>
+            <Button variante="transparent" tamanho="medium" semPadding href={item.link.href}>
               {item.link.rotulo}
             </Button>
           )}

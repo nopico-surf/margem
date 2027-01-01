@@ -218,25 +218,27 @@ export function EntrarPrumo() {
         {paraPrograma && (
           <>
             <p className="text-small-regular familia-texto-suave">{SEM_CADASTRO}</p>
-            <div className="familia-login-botoes">
-              <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+            <div>
+              <Button variante="transparent" tamanho="medium" semPadding href={HREF_PAINEL_PRUMO}>
                 {VER_SEM_CADASTRO}
               </Button>
             </div>
           </>
         )}
         {MODO_DEV_DISPONIVEL && (
-          <Button
-            variante="transparent"
-            tamanho="medium"
-            larguraTotal
-            onClick={() => {
-              ativarDev();
-              router.replace("/prumo/resultado");
-            }}
-          >
-            Entrar sem login (só no localhost)
-          </Button>
+          <div>
+            <Button
+              variante="transparent"
+              tamanho="medium"
+              semPadding
+              onClick={() => {
+                ativarDev();
+                router.replace("/prumo/resultado");
+              }}
+            >
+              Entrar sem login (só no localhost)
+            </Button>
+          </div>
         )}
       </div>
     </section>

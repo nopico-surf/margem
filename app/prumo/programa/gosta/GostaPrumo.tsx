@@ -139,9 +139,11 @@ export function GostaPrumo() {
           />
         ))}
         {itens.length < maximo && (
-          <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setItens([...itens, ""])}>
-            {T.maisCampo}
-          </Button>
+          <div>
+            <Button variante="transparent" tamanho="medium" semPadding onClick={() => setItens([...itens, ""])}>
+              {T.maisCampo}
+            </Button>
+          </div>
         )}
         {preenchidos === 1 && <p className="text-medium-regular familia-texto-suave">{T.maisUma}</p>}
       </div>

@@ -206,12 +206,12 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
           <h1 className="text-large">{T.passouMal}</h1>
           <div className="familia-acoes">
             <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
-            <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_AJUDA_AGORA}>
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_AJUDA_AGORA}>
               {T.verOQueFazer}
             </Button>
           </div>
         </div>
-        <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => irPara("2")}>
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => irPara("2")}>
           {T.continuarMelhor}
         </Button>
       </section>
@@ -287,7 +287,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
           </div>
         )}
         {curta ? (
-          <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_MODULO_1}>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_MODULO_1}>
             {T.voltarAoModulo}
           </Button>
         ) : (
@@ -349,9 +349,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         </p>
       )}
       {carrossel}
-      <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-        {T.voltarAoPainel}
-      </Button>
+      <div>
+        <Button variante="transparent" tamanho="medium" semPadding href={HREF_PAINEL_PRUMO}>
+          {T.voltarAoPainel}
+        </Button>
+      </div>
     </section>
   );
 }

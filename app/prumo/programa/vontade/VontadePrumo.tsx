@@ -262,17 +262,19 @@ export function VontadePrumo() {
             {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
           </Button>
           {ultimoNaTela && restantes > 0 && (
-            <Button
-              variante="transparent"
-              tamanho="medium"
-              larguraTotal
-              onClick={() => {
-                setVisiveis(naTela + PASSOS_POR_VEZ);
-                setEtapa(etapa + 1);
-              }}
-            >
-              {T.verMaisPassos(restantes)}
-            </Button>
+            <div>
+              <Button
+                variante="transparent"
+                tamanho="medium"
+                semPadding
+                onClick={() => {
+                  setVisiveis(naTela + PASSOS_POR_VEZ);
+                  setEtapa(etapa + 1);
+                }}
+              >
+                {T.verMaisPassos(restantes)}
+              </Button>
+            </div>
           )}
         </div>
       </section>
@@ -318,7 +320,9 @@ export function VontadePrumo() {
           {restanteDaEspera > 0 ? (
             <>
               <p className="text-large">{T.esperando(`${Math.floor(restanteDaEspera / 60)}:${String(restanteDaEspera % 60).padStart(2, "0")}`)}</p>
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
+              <div>
+                <Button variante="transparent" tamanho="medium" semPadding onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
+              </div>
             </>
           ) : (
             <p className="text-large" role="status">{T.passaram15}</p>
@@ -354,9 +358,11 @@ export function VontadePrumo() {
         </div>
       )}
 
-      <Button variante="transparent" tamanho="medium" larguraTotal href={`${HREF_VONTADE}?forma=editar`}>
-        {T.editar}
-      </Button>
+      <div>
+        <Button variante="transparent" tamanho="medium" semPadding href={`${HREF_VONTADE}?forma=editar`}>
+          {T.editar}
+        </Button>
+      </div>
     </section>
   );
 }

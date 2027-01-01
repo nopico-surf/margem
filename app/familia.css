@@ -240,12 +240,20 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
     align-self: flex-start;
   }
 
+  /* No Prumo, botões empilhados têm a mesma largura também no computador (01/01/2027). Antes das
+     exceções abaixo, que têm o mesmo peso e continuam valendo. */
+  .familia.prumo .btn[data-largura="total"] {
+    width: 100%;
+    max-width: 20rem;
+  }
+
   .familia .familia-opcoes .btn[data-largura="total"],
   .familia .familia-chips .btn[data-largura="total"],
   .familia .familia-login-botoes .btn[data-largura="total"],
   .familia .familia-login-formulario .btn[data-largura="total"],
   .familia .figma-professional-card .btn[data-largura="total"] {
     width: 100%;
+    max-width: none;
     align-self: stretch;
   }
 }

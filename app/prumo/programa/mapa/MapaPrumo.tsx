@@ -234,18 +234,21 @@ export function MapaPrumo() {
           <Button tamanho="medium" larguraTotal disabled={marcados.length === 0} onClick={seguir}>
             {T.continuar}
           </Button>
-          <Button
-            variante="transparent"
-            tamanho="medium"
-            larguraTotal
-            onClick={() => {
-              // Pular não guarda nada daquela pergunta.
-              setUltima((atual) => ({ ...atual, [campo]: [] }));
-              seguir();
-            }}
-          >
-            {TEXTOS_CHECKIN.pular}
-          </Button>
+          {/* O div segura o link do tamanho do texto, à esquerda. */}
+          <div>
+            <Button
+              variante="transparent"
+              tamanho="medium"
+              semPadding
+              onClick={() => {
+                // Pular não guarda nada daquela pergunta.
+                setUltima((atual) => ({ ...atual, [campo]: [] }));
+                seguir();
+              }}
+            >
+              {TEXTOS_CHECKIN.pular}
+            </Button>
+          </div>
         </div>
       </section>
     );
@@ -324,12 +327,14 @@ export function MapaPrumo() {
           </div>
         )}
         <p className="text-medium-regular familia-texto-suave">{NOVOS.oQueVemAgora}</p>
-        <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano", indice: 0 })}>
-          {T.montarPlano}
-        </Button>
-        <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {T.voltarInicio}
-        </Button>
+        <div className="familia-acoes">
+          <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano", indice: 0 })}>
+            {T.montarPlano}
+          </Button>
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+            {T.voltarInicio}
+          </Button>
+        </div>
       </section>
     );
   }
@@ -468,20 +473,22 @@ export function MapaPrumo() {
           {TEXTOS_PAINEL_PRUMO.falhaAoSalvar}
         </p>
       )}
-      {ultimoDoPlano ? (
-        <Button tamanho="medium" larguraTotal disabled={!completo || salvo} carregando={salvando} onClick={() => void salvar()}>
-          {T.salvar}
-        </Button>
-      ) : (
-        <Button tamanho="medium" larguraTotal disabled={!pronto} onClick={() => irPara({ tela: "plano", indice: passoDoPlano + 1 })}>
-          {T.continuar}
-        </Button>
-      )}
-      {ultimoDoPlano && salvo && (
-        <Button variante="transparent" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-          {T.voltarInicio}
-        </Button>
-      )}
+      <div className="familia-acoes">
+        {ultimoDoPlano ? (
+          <Button tamanho="medium" larguraTotal disabled={!completo || salvo} carregando={salvando} onClick={() => void salvar()}>
+            {T.salvar}
+          </Button>
+        ) : (
+          <Button tamanho="medium" larguraTotal disabled={!pronto} onClick={() => irPara({ tela: "plano", indice: passoDoPlano + 1 })}>
+            {T.continuar}
+          </Button>
+        )}
+        {ultimoDoPlano && salvo && (
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+            {T.voltarInicio}
+          </Button>
+        )}
+      </div>
     </section>
   );
 }

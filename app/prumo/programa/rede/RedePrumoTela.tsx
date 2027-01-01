@@ -81,7 +81,7 @@ export function RedePrumoTela() {
   const topo = <VoltarPrumo href={VOLTA} rotulo={T.voltar} />;
 
   const rodape = (
-    <Button variante="transparent" tamanho="medium" larguraTotal href={VOLTA}>
+    <Button variante="secondary" tamanho="medium" larguraTotal href={VOLTA}>
       {T.voltar}
     </Button>
   );
@@ -237,7 +237,7 @@ export function RedePrumoTela() {
       <h3 className="header-small">{T.mensagensTitulo}</h3>
       <div className="familia-cartao">
         <textarea className="apoio-mensagem text-large" aria-label={T.mensagensTitulo} value={texto} maxLength={280} onChange={(evento) => { setTexto(evento.target.value); setCopiada(false); }} />
-        <div className="apoio-linha">
+        <div className="familia-acoes">
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={copiar}>
             {copiada ? T.copiado : T.copiar}
           </Button>
@@ -257,7 +257,7 @@ export function RedePrumoTela() {
                 {TEXTOS_VONTADE_PRUMO.whatsappPara(contato.nome || contato.telefone)}
               </Button>
             ))}
-          <Button variante="transparent" tamanho="medium" larguraTotal onClick={outraMensagem}>
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={outraMensagem}>
             {T.outraMensagem}
           </Button>
         </div>
@@ -265,7 +265,7 @@ export function RedePrumoTela() {
       {ultimaMensagem && !mandarOutra ? (
         <div className="familia-cartao">
           <Concluido quando={ultimaMensagem.quando} />
-          <div className="familia-exercicio-acoes">
+          <div className="familia-acoes">
             <Button
               variante="secondary"
               tamanho="medium" larguraTotal

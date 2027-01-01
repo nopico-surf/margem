@@ -280,9 +280,11 @@ function Formulario({ id }: { id: IdDaFicha }) {
           )),
         )}
         {linhas.length < MAXIMO_LINHAS && (
-          <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => mudar(campo.id, [...linhas, {}])}>
-            Adicionar linha
-          </Button>
+          <div>
+            <Button variante="transparent" tamanho="medium" semPadding onClick={() => mudar(campo.id, [...linhas, {}])}>
+              Adicionar linha
+            </Button>
+          </div>
         )}
       </div>
     );

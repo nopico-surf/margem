@@ -112,7 +112,7 @@ export function ResultadoPrumoVisao({
             <div className="familia-acoes">
               {aviso.ligar192 && <ActionButton tamanho="medium" larguraTotal label="Ligar 192" icon="phone" href="tel:192" />}
               {aviso.ajudaAgora && (
-                <Button variante="transparent" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
+                <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/ajuda-agora">
                   Ver ajuda agora
                 </Button>
               )}
@@ -266,15 +266,17 @@ export function ResultadoPrumoVisao({
               <Button variante="secondary" tamanho="medium" larguraTotal onClick={apagarRespostas}>
                 Apagar respostas
               </Button>
-              <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(false)}>
+              <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(false)}>
                 Manter as respostas
               </Button>
             </div>
           </>
         ) : (
-          <Button variante="transparent" tamanho="medium" larguraTotal onClick={() => setConfirmandoApagar(true)}>
-            Apagar respostas
-          </Button>
+          <div>
+            <Button variante="transparent" tamanho="medium" semPadding onClick={() => setConfirmandoApagar(true)}>
+              Apagar respostas
+            </Button>
+          </div>
         )}
       </section>
     </>
