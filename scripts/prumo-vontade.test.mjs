@@ -25,7 +25,7 @@ const {
   passosDaHora,
   MAXIMO_CONTATOS,
   MAXIMO_NA_HORA,
-  OPCOES_NA_HORA_EXTRA,
+  PASSOS_ANTIGOS,
   opcoesNaHora,
   planoInicial,
   sanitizarDesfecho,
@@ -59,12 +59,11 @@ test("planoInicial: sem diagnóstico, as regras do resultado com respostas vazia
   assert.equal(plano.frase, bloco("FRASE_AINDA_NAO_SEI"));
 });
 
-test("opcoesNaHora: os 9 itens NA_HORA_* do resultado e as 4 opções a mais", () => {
+test("opcoesNaHora: os 9 itens NA_HORA_* do resultado, sem passos soltos", () => {
   const opcoes = opcoesNaHora(blocos);
-  assert.equal(opcoes.length, 13);
+  assert.equal(opcoes.length, 9);
   assert.equal(opcoes[0], bloco("NA_HORA_ESPERAR"));
-  assert.deepEqual(opcoes.slice(-4), OPCOES_NA_HORA_EXTRA);
-  assert.deepEqual(OPCOES_NA_HORA_EXTRA, ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"]);
+  assert.deepEqual(PASSOS_ANTIGOS, ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"]);
 });
 
 test("sanitizarPlano: até 5 itens sem repetir, até 2 contatos, 280 caracteres e nada além das chaves do plano", () => {
@@ -88,8 +87,8 @@ test("sanitizarPlano: até 5 itens sem repetir, até 2 contatos, 280 caracteres 
   assert.equal(plano.contatos.length, MAXIMO_CONTATOS);
   assert.equal(plano.motivo, "meus filhos");
   assert.equal(plano.frase, "");
-  assert.deepEqual(Object.keys(plano).sort(), ["contatos", "frase", "motivo", "na_hora", "quando"]);
-  assert.deepEqual(sanitizarPlano(null), { quando: "", na_hora: [], contatos: [], motivo: "", frase: "" });
+  assert.deepEqual(Object.keys(plano).sort(), ["contatos", "escolhas", "frase", "motivo", "na_hora", "quando"]);
+  assert.deepEqual(sanitizarPlano(null), { escolhas: {}, quando: "", na_hora: [], contatos: [], motivo: "", frase: "" });
 });
 
 test("sanitizarDesfecho: só passou, ainda_nao e usei; hora do aparelho só nos últimos 30 dias e nunca no futuro", () => {
@@ -154,10 +153,10 @@ test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é 
   const opcoes = opcoesNaHora(blocos);
   assert.deepEqual(tipoDoPasso(MOTIVO_NO_PLANO, opcoes), { tipo: "motivo" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_TRISTEZA"), opcoes), { tipo: "contatos" });
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_PESSOAS"), opcoes), { tipo: "frase" });
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESTRESSE"), opcoes), { tipo: "gatilho", gatilho: "estresse" });
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_NAO_SEI"), opcoes), { tipo: "texto" });
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESPERAR"), opcoes), { tipo: "texto" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_PESSOAS"), opcoes), { tipo: "escolha", bloco: "NA_HORA_PESSOAS", gatilho: undefined });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESTRESSE"), opcoes), { tipo: "escolha", bloco: "NA_HORA_ESTRESSE", gatilho: "estresse" });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_NAO_SEI"), opcoes), { tipo: "escolha", bloco: "NA_HORA_NAO_SEI", gatilho: undefined });
+  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESPERAR"), opcoes), { tipo: "espera" });
   assert.deepEqual(tipoDoPasso("Comer alguma coisa", opcoes), { tipo: "texto" });
   assert.deepEqual(tipoDoPasso("Meu texto", opcoes), { tipo: "texto" });
 });
@@ -186,5 +185,11 @@ test("passosDaHora: frase e quem chamar viram passos, o motivo só se escrito, e
   const tipos = (plano) => passosDaHora(sanitizarPlano(plano), opcoes).map((passo) => passo.tipo);
   assert.deepEqual(tipos({ na_hora: ["Tomar um banho"] }), ["texto", "frase", "contatos"]);
   assert.deepEqual(tipos({ na_hora: ["Tomar um banho"], motivo: "Minha filha" }), ["texto", "motivo", "frase", "contatos"]);
-  assert.deepEqual(tipos({ na_hora: [MOTIVO_NO_PLANO, bloco("NA_HORA_PESSOAS"), bloco("NA_HORA_TRISTEZA")], motivo: "Minha filha" }), ["motivo", "frase", "contatos"]);
+  assert.deepEqual(tipos({ na_hora: [MOTIVO_NO_PLANO, bloco("NA_HORA_PESSOAS"), bloco("NA_HORA_TRISTEZA")], motivo: "Minha filha" }), ["motivo", "escolha", "contatos", "frase"]);
+});
+
+test("escolhas: só os passos com opções, sem repetir, e o que foi escrito entra na conferência de risco", () => {
+  const plano = sanitizarPlano({ escolhas: { NA_HORA_NAO_SEI: ["Sair do cômodo", "Sair do cômodo", "  ", "Caminhar"], outro: ["fora"] } });
+  assert.deepEqual(plano.escolhas, { NA_HORA_NAO_SEI: ["Sair do cômodo", "Caminhar"] });
+  assert.deepEqual(textosLivres(plano, []), ["Caminhar"]);
 });

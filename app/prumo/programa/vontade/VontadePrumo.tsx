@@ -22,6 +22,14 @@ import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   DESFECHOS,
   passosDaHora,
+  PASSO_DE_ESPERA,
+  PASSOS_COM_OPCOES,
+  juntarEscolhas,
+  sanitizarPlano,
+  separarEscolhas,
+  textosLivres,
+  tituloDoPasso,
+  type Rascunho,
   semNumero,
   TEXTOS_VONTADE_PRUMO as T,
   tituloAntigoDoGatilho,
@@ -32,8 +40,9 @@ import {
 } from "@/lib/prumo/plano-vontade";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
-import { lerAvancoNaVontade, PARAM_VOLTA_VONTADE } from "@/lib/prumo/volta-vontade";
+import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE as ROTA } from "./armazenamento";
+import { CamposDoPasso } from "./CamposDoPasso";
 import { EditarPlanoVontade } from "./EditarPlanoVontade";
 
 // Plano para a vontade forte (fila docs/prumo/P2-P4-fila.md, P3-T10), redesenhado na etapa 3 do painel. Sempre
@@ -50,7 +59,6 @@ import { EditarPlanoVontade } from "./EditarPlanoVontade";
 
 const HREF_ESCORREGAR_DO_PLANO = "/prumo/programa/escorregar?origem=plano";
 const HREF_VONTADE = "/prumo/programa/vontade";
-const HREF_MAPA_PLANO = `/prumo/programa/mapa?etapa=plano&${PARAM_VOLTA_VONTADE}`;
 const hrefCadastrar = (campo: string) => `${HREF_VONTADE}?forma=editar&campo=${campo}`;
 
 async function mandarPendentes(dados: GuardadoNoAparelho) {
@@ -67,6 +75,10 @@ export function VontadePrumo() {
   const editar = parametros.get("forma") === "editar";
   const [dados, setDados] = useState<GuardadoNoAparelho | null>(null);
   const [desfecho, setDesfecho] = useState<Desfecho | null>(null);
+  // O que está sendo tocado ou escrito em cada passo, antes de sair dele.
+  const [rascunhos, setRascunhos] = useState<Record<string, Rascunho>>({});
+  // Passo em que o texto escrito trouxe um termo de risco: os telefones aparecem antes de seguir.
+  const [riscoNoPasso, setRiscoNoPasso] = useState<number | null>(null);
   const aba = useAbaConcluida();
   const volta = useVoltaExercicio(desfecho === "passou" || desfecho === "ainda_nao");
   // Início da espera de 15 minutos (horário do aparelho). Não é guardada: fechar a tela zera.
@@ -125,11 +137,6 @@ export function VontadePrumo() {
     const relogio = window.setInterval(() => setAgora(Date.now()), 1000);
     return () => window.clearInterval(relogio);
   }, [esperaDesde]);
-
-  // Voltou do plano da situação, que foi salvo: segue para o passo depois daquele.
-  useEffect(() => {
-    if (dados && etapa >= 0 && lerAvancoNaVontade()) setEtapa(etapa + 1);
-  }, [dados, etapa, setEtapa]);
 
   if (!dados) return <EsqueletoFamilia />;
 
@@ -226,6 +233,47 @@ export function VontadePrumo() {
       </p>
     ));
 
+  const opcoesDoPasso = (bloco: string) => [...new Set([...(bloco === "NA_HORA_PESSOAS" ? (guardado.frases ?? []) : []), ...(PASSOS_COM_OPCOES[bloco]?.opcoes ?? [])])];
+  const rascunhoDe = (bloco: string) => rascunhos[bloco] ?? separarEscolhas(plano.escolhas[bloco], opcoesDoPasso(bloco));
+
+  // Ao sair do passo, o que foi tocado fica no aparelho na hora e vai para a conta sem segurar a tela.
+  function guardarEscolhas() {
+    const bloco = classificados[etapa]?.bloco;
+    if (!bloco || !rascunhos[bloco]) return false;
+    const limpo = sanitizarPlano({ ...plano, escolhas: { ...plano.escolhas, [bloco]: juntarEscolhas(rascunhos[bloco]) } });
+    if (JSON.stringify(limpo.escolhas) === JSON.stringify(plano.escolhas)) return false;
+    const novo = { ...guardado, plano: limpo };
+    guardarNoAparelho(novo);
+    setDados(novo);
+    void chamar(ROTA, { method: "POST", body: JSON.stringify({ acao: "escolhas", escolhas: limpo.escolhas }) });
+    return textosLivres(limpo, guardado.opcoes).some(temTermoDeRisco);
+  }
+
+  function seguir() {
+    if (guardarEscolhas()) return setRiscoNoPasso(etapa);
+    setEtapa(etapa + 1);
+  }
+
+  const espera =
+    desfecho !== null ? null : esperaDesde === null ? (
+      <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => { setEsperaDesde(Date.now()); setAgora(Date.now()); }}>
+        {T.esperar}
+      </Button>
+    ) : (
+      <div className="familia-cartao">
+        {restanteDaEspera > 0 ? (
+          <>
+            <p className="text-large">{T.esperando(`${Math.floor(restanteDaEspera / 60)}:${String(restanteDaEspera % 60).padStart(2, "0")}`)}</p>
+            <div>
+              <Button variante="transparent" tamanho="medium" semPadding onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
+            </div>
+          </>
+        ) : (
+          <p className="text-large" role="status">{T.passaram15}</p>
+        )}
+      </div>
+    );
+
   function detalheDoPasso(classe: PassoClassificado): Detalhe {
     const cadastrar = (rotulo: string, href: string, ligacao = false): Detalhe => ({
       rotulo: null,
@@ -253,10 +301,6 @@ export function VontadePrumo() {
       if (contatos.length) return { rotulo: T.quemChamar, conteudo: <ContatosDoPasso /> };
       const escolher = cadastrar(T.cadastrarContatos, hrefCadastrar("contatos"), true);
       return { ...escolher, acao: <>{<AvisoSemNumero />}{escolher.acao}</> };
-    }
-    if (classe.tipo === "gatilho") {
-      const salvo = gatilhoDoPasso(classe);
-      return salvo ? { rotulo: T.seuPlanoDoGatilho, conteudo: salvo.plano } : cadastrar(T.cadastrarGatilho, HREF_MAPA_PLANO);
     }
     return { rotulo: null };
   }
@@ -293,10 +337,56 @@ export function VontadePrumo() {
   // ===== Crise: um passo por tela =====
   if (!noFim) {
     const ultimoNaTela = etapa === naTela - 1;
-    const detalhe = detalheDoPasso(classificados[etapa]);
+    const classe = classificados[etapa];
+    const detalhe = detalheDoPasso(classe);
+    const botaoSeguir = (
+      <div className="familia-acoes">
+        <Button variante={detalhe.ligacao ? "secondary" : "primary"} tamanho="medium" larguraTotal onClick={seguir}>
+          {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
+        </Button>
+      </div>
+    );
+    const topoDoPasso = <TopoComProgresso onVoltar={() => { guardarEscolhas(); etapaAnterior(); }} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />;
+    const comOpcoes = classe.bloco ? PASSOS_COM_OPCOES[classe.bloco] : undefined;
+    if (classe.tipo === "espera" || comOpcoes) {
+      const planejado = gatilhoDoPasso(classe);
+      return (
+        <section className="familia-pergunta prumo-fluxo">
+          {topoDoPasso}
+          <header className="familia-titulo">
+            <h1 className="header-large">{comOpcoes?.titulo ?? PASSO_DE_ESPERA.titulo}</h1>
+            {!comOpcoes && <p className="text-large">{PASSO_DE_ESPERA.apoio}</p>}
+          </header>
+          {planejado && (
+            <div className="familia-cartao">
+              <h2 className="header-small">{T.seuPlanoDoGatilho}</h2>
+              <p className="text-large">{planejado.plano}</p>
+            </div>
+          )}
+          {comOpcoes && classe.bloco ? (
+            <>
+              <CamposDoPasso passo={comOpcoes} opcoes={opcoesDoPasso(classe.bloco)} rascunho={rascunhoDe(classe.bloco)} onChange={(novo) => setRascunhos({ ...rascunhos, [classe.bloco as string]: novo })} />
+              {comOpcoes.apoio && <p className="text-medium-regular familia-texto-suave">{comOpcoes.apoio}</p>}
+            </>
+          ) : (
+            espera
+          )}
+          {riscoNoPasso === etapa && (
+            <div className="familia-cartao familia-cartao-alerta">
+              <p className="text-large">{T.criseEmergencia}</p>
+              <div className="familia-acoes">
+                <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
+                <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
+              </div>
+            </div>
+          )}
+          {botaoSeguir}
+        </section>
+      );
+    }
     return (
       <section className="familia-pergunta prumo-fluxo">
-        <TopoComProgresso onVoltar={etapaAnterior} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />
+        {topoDoPasso}
         {detalhe.rotulo ? (
           <>
             <h1 className="header-large">{detalhe.rotulo}</h1>
@@ -313,11 +403,7 @@ export function VontadePrumo() {
             {detalhe.acao}
           </>
         )}
-        <div className="familia-acoes">
-          <Button variante={detalhe.ligacao ? "secondary" : "primary"} tamanho="medium" larguraTotal onClick={() => setEtapa(etapa + 1)}>
-            {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
-          </Button>
-        </div>
+        {botaoSeguir}
       </section>
     );
   }
@@ -363,25 +449,7 @@ export function VontadePrumo() {
         </div>
       )}
 
-      {desfecho === null && esperaDesde === null && (
-        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => { setEsperaDesde(Date.now()); setAgora(Date.now()); }}>
-          {T.esperar}
-        </Button>
-      )}
-      {desfecho === null && esperaDesde !== null && (
-        <div className="familia-cartao">
-          {restanteDaEspera > 0 ? (
-            <>
-              <p className="text-large">{T.esperando(`${Math.floor(restanteDaEspera / 60)}:${String(restanteDaEspera % 60).padStart(2, "0")}`)}</p>
-              <div>
-                <Button variante="transparent" tamanho="medium" semPadding onClick={() => setEsperaDesde(null)}>{T.pararEspera}</Button>
-              </div>
-            </>
-          ) : (
-            <p className="text-large" role="status">{T.passaram15}</p>
-          )}
-        </div>
-      )}
+      {espera}
 
       <h1 className="header-large">{T.comoFoi}</h1>
       <p className="text-large">{T.comoFoiApoio}</p>

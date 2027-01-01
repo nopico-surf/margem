@@ -20,7 +20,8 @@ import { opcoesNaHora, planoInicial, respondeuQuando, sanitizarDesfecho, sanitiz
 // POST { acao: "salvar", plano }: grava por cima (um por pessoa) e marca o item de ação plano_vontade dos
 // módulos já começados. POST { acao: "desfecho", desfechos: [{ desfecho, quando }] }: o "Passou?", um ou
 // vários (os que ficaram no aparelho sem rede), em prumo_vontades. POST { acao: "contatos", contatos }: troca só
-// as pessoas do plano (usado por "Quem me apoia"), sem marcar o item de ação do plano.
+// as pessoas do plano (usado por "Quem me apoia"), e { acao: "escolhas", escolhas }, o que ela tocou num passo na
+// hora da vontade; os dois sem marcar o item de ação do plano.
 // Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil" (a tela leva para a primeira entrada).
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
@@ -53,7 +54,7 @@ export async function GET(request: Request) {
   const { user, supabase, perfil } = conferido;
 
   const [salvo, gatilho, gosta, blocos, motivos] = await Promise.all([
-    supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase, escolhas").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_plano_gatilho").select("gatilho, plano").eq("user_id", user.id).maybeSingle(),
     supabase.from("prumo_lista_gosta").select("itens").eq("user_id", user.id).maybeSingle(),
     blocosDoResultado(),
@@ -74,10 +75,12 @@ export async function GET(request: Request) {
   const proteger = ficha?.proteger;
   if (!plano.motivo && typeof proteger === "string") plano.motivo = proteger;
   // O que ela preparou em outras semanas e serve na hora.
-  const [outras, pensado] = await Promise.all([
+  const [outras, pensado, ditas] = await Promise.all([
     supabase.from("prumo_fichas").select("ficha, dados").eq("user_id", user.id).in("ficha", ["decisao", "dia_bom"]),
     supabase.from("prumo_problemas").select("pensamento, resposta").eq("user_id", user.id).not("pensamento", "is", null).order("criado_em", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("prumo_frases").select("frase_nova").eq("user_id", user.id).order("criada_em", { ascending: false }).limit(3),
   ]);
+  if (ditas.error) console.error("[prumo] plano da vontade: ler frases falhou:", ditas.error.message);
   if (outras.error) console.error("[prumo] plano da vontade: ler fichas falhou:", outras.error.message);
   if (pensado.error) console.error("[prumo] plano da vontade: ler pensamento falhou:", pensado.error.message);
   const daFicha = (id: "decisao" | "dia_bom") => sanitizarFicha(id, outras.data?.find((linha) => linha.ficha === id)?.dados);
@@ -97,6 +100,7 @@ export async function GET(request: Request) {
       salvo: Boolean(salvo.data),
       respondeuQuando: respondeuQuando(respostas),
       preparou,
+      frases: [...new Set((ditas.data ?? []).map((linha) => linha.frase_nova as string))],
       // O resto de "Meus motivos" que ajuda na hora: aparece junto do motivo.
       motivos: {
         tira: typeof ficha?.tira === "string" ? ficha.tira : "",
@@ -130,20 +134,22 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, plano });
   }
 
-  if (corpo?.acao === "contatos") {
-    const salvo = await supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase").eq("user_id", user.id).maybeSingle();
+  // "contatos" e "escolhas" trocam só uma parte do plano, sem marcar o item de ação dele.
+  if (corpo?.acao === "contatos" || corpo?.acao === "escolhas") {
+    const salvo = await supabase.from("prumo_plano_vontade").select("quando, na_hora, contatos, motivo, frase, escolhas").eq("user_id", user.id).maybeSingle();
     // Sem ler o que já existe, gravar apagaria o plano.
     if (salvo.error) {
       console.error("[prumo] plano da vontade: ler plano falhou:", salvo.error.message);
       return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
     }
     const atual = salvo.data ?? planoInicial(perfil.respostas ? sanitizarRespostas(perfil.respostas) : null, await blocosDoResultado());
-    const plano = sanitizarPlano({ ...atual, contatos: (corpo as { contatos?: unknown }).contatos });
+    const { contatos, escolhas } = corpo as { contatos?: unknown; escolhas?: unknown };
+    const plano = sanitizarPlano({ ...atual, ...(corpo.acao === "contatos" ? { contatos } : { escolhas }) });
     const { error } = await supabase
       .from("prumo_plano_vontade")
       .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
     if (error) {
-      console.error("[prumo] plano da vontade: gravar contatos falhou:", error.message);
+      console.error("[prumo] plano da vontade: gravar parte do plano falhou:", error.message);
       return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
     }
     return Response.json({ ok: true, plano });

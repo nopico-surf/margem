@@ -1,5 +1,6 @@
 import { telefoneLimpo, type ContatoDoPlano } from "../familia/plano-seguranca";
 import type { Gatilho, Respostas } from "./diagnostico";
+import { FRASES_PRONTAS_PRUMO } from "./frases";
 import { AVISO_CVV, AVISO_TELEFONES } from "./telefones";
 import { montarResultadoPrumo, type Blocos } from "./resultado";
 
@@ -17,6 +18,8 @@ export type PlanoVontade = {
   contatos: ContatoDoPlano[];
   motivo: string;
   frase: string;
+  // O que ela escolheu dentro de cada passo da Margem, pelo bloco (NA_HORA_*).
+  escolhas: Record<string, string[]>;
 };
 
 export type Desfecho = "passou" | "ainda_nao" | "usei";
@@ -45,8 +48,9 @@ export const BLOCOS_NA_HORA = [
   "NA_HORA_NAO_SEI",
 ];
 
-// Opções a mais do campo "O que fazer nos primeiros 15 minutos".
-export const OPCOES_NA_HORA_EXTRA = ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"];
+// Passos soltos que eram sugeridos até 01/01/2027 e viraram opções dos passos abaixo. Quem já salvou um continua
+// vendo, como sugestão da Margem.
+export const PASSOS_ANTIGOS = ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"];
 
 // No resultado não há campo para o motivo, e o bloco manda anotar no celular. No plano o campo existe, então o passo
 // perde essa parte (01/01/2027). Planos já salvos com a frase antiga são trocados na leitura.
@@ -56,14 +60,75 @@ const passoDoPlano = (passo: string) => (passo === MOTIVO_NO_RESULTADO ? MOTIVO_
 
 export function opcoesNaHora(blocos: Blocos) {
   const doResultado = BLOCOS_NA_HORA.map((id) => passoDoPlano((blocos.get(id) ?? []).join(" "))).filter(Boolean);
-  return [...doResultado, ...OPCOES_NA_HORA_EXTRA];
+  return doResultado;
 }
+
+// Os passos da Margem em que a pessoa muda só o miolo: título fixo e curto, opções para tocar e o campo para a dela.
+export type PassoComOpcoes = { titulo: string; pergunta: string; apoio?: string; opcoes: string[]; outra: string };
+
+const FAZER = { pergunta: "O que você vai fazer? Toque ou escreva.", outra: "Outra coisa" };
+
+export const PASSOS_COM_OPCOES: Record<string, PassoComOpcoes> = {
+  NA_HORA_ESTRESSE: {
+    ...FAZER,
+    titulo: "Faça alguma coisa com o corpo por 5 minutos",
+    apoio: "Para respirar devagar, conte até 4 para puxar o ar e até 6 para soltar.",
+    opcoes: ["Respirar devagar", "Andar um pouco"],
+  },
+  NA_HORA_DINHEIRO: { ...FAZER, titulo: "Deixe menos dinheiro à mão nos dias de risco", opcoes: ["Tirar o cartão da carteira", "Deixar o dinheiro numa conta fora do celular"] },
+  NA_HORA_TEDIO: { ...FAZER, titulo: "Se a vontade de usar ou apostar vier no tempo livre", opcoes: ["Dar uma volta", "Ligar para alguém", "Ver um episódio", "Cozinhar"] },
+  NA_HORA_CANSACO: {
+    ...FAZER,
+    titulo: "Cuide do que o corpo está pedindo",
+    apoio: "Se a dor ou a falta de sono são frequentes, vale falar com um médico.",
+    opcoes: ["Comer alguma coisa", "Tomar água", "Deitar mais cedo"],
+  },
+  NA_HORA_NAO_SEI: { ...FAZER, titulo: "Troque de lugar por alguns minutos", opcoes: ["Sair do cômodo", "Ir até a rua", "Tomar um banho"] },
+  NA_HORA_PESSOAS: {
+    titulo: "O que responder quando chamarem para usar ou apostar",
+    pergunta: "O que você vai responder? Toque ou escreva a sua.",
+    outra: "Outra resposta",
+    apoio: "Se continuarem insistindo, vale ir embora.",
+    // As respostas prontas da ferramenta "Frases para dizer não", sem a que é um pedido de ajuda.
+    opcoes: FRASES_PRONTAS_PRUMO.filter((frase) => !frase.pedido && ["F1", "F2", "F3", "F5"].includes(frase.id)).map((frase) => frase.texto),
+  },
+};
+
+export const PASSO_DE_ESPERA = {
+  titulo: "Espere 15 minutos antes de decidir",
+  apoio: "A vontade vem em ondas: sobe, chega no pico e costuma passar em menos de uma hora, mesmo quando parece que não vai passar.",
+};
+
+export function blocoDoPasso(passo: string, opcoes: string[]) {
+  const indice = opcoes.indexOf(passo);
+  return indice >= 0 && indice < BLOCOS_NA_HORA.length ? BLOCOS_NA_HORA[indice] : "";
+}
+
+// O título que aparece na tela: curto nos passos da Margem que têm título próprio, o texto salvo nos demais.
+export function tituloDoPasso(passo: string, opcoes: string[]) {
+  const bloco = blocoDoPasso(passo, opcoes);
+  if (bloco === "NA_HORA_ESPERAR") return PASSO_DE_ESPERA.titulo;
+  return PASSOS_COM_OPCOES[bloco]?.titulo ?? passo;
+}
+
+export const ehSugestao = (passo: string, opcoes: string[]) => opcoes.includes(passo) || PASSOS_ANTIGOS.includes(passo);
+
+// O que está sendo escolhido num passo: as opções tocadas e o que a pessoa escreveu.
+export type Rascunho = { marcadas: string[]; outra: string };
+
+export function separarEscolhas(escolhidas: string[] | undefined, opcoes: string[]): Rascunho {
+  const todas = escolhidas ?? [];
+  return { marcadas: todas.filter((item) => opcoes.includes(item)), outra: todas.find((item) => !opcoes.includes(item)) ?? "" };
+}
+
+export const juntarEscolhas = ({ marcadas, outra }: Rascunho) => [...marcadas, ...(outra.trim() ? [outra.trim()] : [])];
 
 // O que cada passo do plano é. Os planos salvos guardam só o texto (na_hora: string[]), então o tipo vem de qual
 // bloco NA_HORA_* o texto é (a posição dele em `opcoes`, que segue BLOCOS_NA_HORA). Texto que a pessoa escreveu
 // ou que não casa com nenhum bloco é "texto". Assim os planos já salvos continuam valendo.
-export type TipoPasso = "motivo" | "contatos" | "frase" | "gatilho" | "texto";
-export type PassoClassificado = { tipo: TipoPasso; gatilho?: Gatilho };
+export type TipoPasso = "motivo" | "contatos" | "frase" | "espera" | "escolha" | "texto";
+// `gatilho`: passo de uma situação, em que o plano que a pessoa montou para ela aparece junto.
+export type PassoClassificado = { tipo: TipoPasso; bloco?: string; gatilho?: Gatilho };
 
 const GATILHO_DO_BLOCO: Record<string, Gatilho> = {
   NA_HORA_ESTRESSE: "estresse",
@@ -74,12 +139,11 @@ const GATILHO_DO_BLOCO: Record<string, Gatilho> = {
 };
 
 export function tipoDoPasso(passo: string, opcoes: string[]): PassoClassificado {
-  const indice = opcoes.indexOf(passo);
-  const bloco = indice >= 0 && indice < BLOCOS_NA_HORA.length ? BLOCOS_NA_HORA[indice] : "";
+  const bloco = blocoDoPasso(passo, opcoes);
+  if (bloco === "NA_HORA_ESPERAR") return { tipo: "espera" };
   if (bloco === "NA_HORA_MOTIVO") return { tipo: "motivo" };
   if (bloco === "NA_HORA_TRISTEZA") return { tipo: "contatos" };
-  if (bloco === "NA_HORA_PESSOAS") return { tipo: "frase" };
-  if (GATILHO_DO_BLOCO[bloco]) return { tipo: "gatilho", gatilho: GATILHO_DO_BLOCO[bloco] };
+  if (PASSOS_COM_OPCOES[bloco]) return { tipo: "escolha", bloco, gatilho: GATILHO_DO_BLOCO[bloco] };
   return { tipo: "texto" };
 }
 
@@ -129,7 +193,16 @@ export function sanitizarPlano(entrada: unknown): PlanoVontade {
         .filter((contato) => contato.nome || contato.telefone)
         .slice(0, MAXIMO_CONTATOS)
     : [];
+  const marcado = (bruto.escolhas && typeof bruto.escolhas === "object" ? bruto.escolhas : {}) as Record<string, unknown>;
+  const escolhas = Object.fromEntries(
+    Object.keys(PASSOS_COM_OPCOES).flatMap((bloco) => {
+      const itens = Array.isArray(marcado[bloco]) ? (marcado[bloco] as unknown[]) : [];
+      const limpos = [...new Set(itens.map((item) => textoCurto(item, MAXIMO_TEXTO_PLANO)).filter(Boolean))].slice(0, 6);
+      return limpos.length ? [[bloco, limpos]] : [];
+    }),
+  );
   return {
+    escolhas,
     quando: textoCurto(bruto.quando, MAXIMO_TEXTO_PLANO),
     na_hora: naHora,
     contatos,
@@ -143,7 +216,8 @@ export const semNumero = (contatos: ContatoDoPlano[]) => contatos.filter((contat
 
 // Os textos que a pessoa escreve, para a conferência de termos de risco (lib/prumo/risco.ts).
 export function textosLivres(plano: PlanoVontade, opcoes: string[]) {
-  return [plano.quando, plano.motivo, plano.frase, ...plano.na_hora.filter((item) => !opcoes.includes(item))].filter(Boolean);
+  const escritas = Object.entries(plano.escolhas ?? {}).flatMap(([bloco, itens]) => itens.filter((item) => !PASSOS_COM_OPCOES[bloco]?.opcoes.includes(item)));
+  return [plano.quando, plano.motivo, plano.frase, ...plano.na_hora.filter((item) => !ehSugestao(item, opcoes)), ...escritas].filter(Boolean);
 }
 
 // Um desfecho do "Passou?". Sem rede, ele fica no aparelho com a hora em que foi tocado e vai na próxima abertura;
@@ -190,6 +264,8 @@ export type GuardadoNoAparelho = {
   motivos?: { tira: string; melhor: string };
   // Pensamento respondido, decisão que leva ao uso e plano do dia bom.
   preparou?: { rotulo: string; texto: string }[];
+  // Frases para dizer não que ela já salvou: viram opções do passo da recusa.
+  frases?: string[];
   // "O que me faz bem" (até 6 itens), para mostrar na crise sem depender da rede.
   gosta?: string[];
   pendentes: Array<{ desfecho: Desfecho; quando: string }>;
@@ -215,6 +291,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
           )
         : [],
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string").map(passoDoPlano) : [],
+      frases: Array.isArray(lido.frases) ? lido.frases.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, MAXIMO_TEXTO_PLANO)] : [])).slice(0, 3) : [],
       gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)
         ? lido.pendentes.flatMap((item) => {
@@ -297,7 +374,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   // O botão de salvar das outras partes do plano.
   salvarCampo: { quando: "Salvar resposta", motivo: "Salvar motivo", contatos: "Salvar pessoas", frase: "Salvar frase" },
   cancelar: "Cancelar",
-  tirarDoPlano: "Tirar passo",
+  tirarDoPlano: "Tirar do plano",
   voltarAoPlano: "Voltar ao plano",
   ainda_nao_escrito: "Ainda em branco",
   cadastrar: "Preencher",

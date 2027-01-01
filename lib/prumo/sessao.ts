@@ -1,5 +1,5 @@
 import { rotuloDaOpcao, ROTULO_SUBSTANCIA, type Respostas, type ValorSubstancia } from "./diagnostico";
-import type { GuardadoNoAparelho } from "./plano-vontade";
+import { PASSOS_COM_OPCOES, type GuardadoNoAparelho } from "./plano-vontade";
 
 // Primeira sessão paga do Prumo com psicólogo parceiro (fila docs/prumo/P2-P4-fila.md, P4-T03). Regras puras, sem
 // banco e sem tela, para o teste rodar direto no Node (scripts/prumo-sessao-paga.test.mjs). Os e-mails nunca citam
@@ -65,6 +65,8 @@ export function montarResumo(respostas: Respostas | null, guardado: GuardadoNoAp
   const vontade: string[] = [];
   if (plano?.quando) vontade.push(`Quando a vontade vem: ${plano.quando}`);
   if (plano?.na_hora.length) vontade.push(`Nos primeiros 15 minutos:\n${plano.na_hora.map((item) => `- ${item}`).join("\n")}`);
+  const escolhidas = Object.entries(plano?.escolhas ?? {}).map(([bloco, itens]) => `- ${PASSOS_COM_OPCOES[bloco]?.titulo}: ${itens.join("; ")}`);
+  if (escolhidas.length) vontade.push(`O que escolhi fazer:\n${escolhidas.join("\n")}`);
   if (guardado?.gatilho) vontade.push(`${guardado.gatilho.titulo}: ${guardado.gatilho.plano}`);
   if (plano?.contatos.length) vontade.push(`Quem chamar: ${plano.contatos.map((contato) => [contato.nome, contato.telefone].filter(Boolean).join(" ")).join("; ")}`);
   if (plano?.motivo) vontade.push(`Motivo: ${plano.motivo}`);

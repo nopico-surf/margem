@@ -23,6 +23,14 @@ import {
   MAXIMO_TEXTO_PLANO,
   PASSOS_POR_VEZ,
   passosDaHora,
+  PASSO_DE_ESPERA,
+  PASSOS_COM_OPCOES,
+  blocoDoPasso,
+  ehSugestao,
+  juntarEscolhas,
+  separarEscolhas,
+  tituloDoPasso,
+  type Rascunho,
   sanitizarPlano,
   semNumero,
   TEXTOS_VONTADE_PRUMO as T,
@@ -31,6 +39,7 @@ import {
   type PlanoVontade,
 } from "@/lib/prumo/plano-vontade";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
+import { CamposDoPasso } from "./CamposDoPasso";
 import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE } from "./armazenamento";
 import { voltarTela } from "@/lib/voltar";
 
@@ -81,6 +90,7 @@ export function EditarPlanoVontade({
   const [salvando, setSalvando] = useState(false);
   // Depois de tentar salvar, o telefone incompleto mostra o erro.
   const [conferir, setConferir] = useState(false);
+  const [rascunho, setRascunho] = useState<Rascunho>({ marcadas: [], outra: "" });
   const volta = useVoltaExercicio(aviso !== null);
   const concluido = useAbaConcluida();
 
@@ -103,6 +113,9 @@ export function EditarPlanoVontade({
   };
   const sugestoes = dados.opcoes.filter((opcao) => !plano.na_hora.includes(opcao));
   const cheio = plano.na_hora.length >= MAXIMO_NA_HORA;
+
+  // As frases que ela salvou vêm antes das prontas.
+  const opcoesDoPasso = (bloco: string) => [...new Set([...(bloco === "NA_HORA_PESSOAS" ? (dados.frases ?? []) : []), ...(PASSOS_COM_OPCOES[bloco]?.opcoes ?? [])])];
 
   // Grava o plano inteiro. Devolve se gravou; sem rede ou com erro a tela fica onde está, com o aviso de falha.
   async function gravar(novo: PlanoVontade, mensagem: string | null) {
@@ -134,6 +147,8 @@ export function EditarPlanoVontade({
 
   function abrirPasso(indice: number | null) {
     setTexto(indice === null ? "" : plano.na_hora[indice]);
+    const bloco = indice === null ? "" : blocoDoPasso(plano.na_hora[indice], dados.opcoes);
+    setRascunho(separarEscolhas(plano.escolhas[bloco], opcoesDoPasso(bloco)));
     setFalhou(false);
     setTela({ tipo: "passo", indice });
   }
@@ -161,6 +176,61 @@ export function EditarPlanoVontade({
       const lista = indice === null ? [...plano.na_hora, limpo] : plano.na_hora.map((item, i) => (i === indice ? limpo : item));
       void gravar({ ...plano, na_hora: lista }, T.passoSalvo);
     };
+    const tirar = indice !== null && plano.na_hora.length > 1 && (
+      <Button
+        variante="transparent"
+        tamanho="medium"
+        larguraTotal
+        onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
+      >
+        {T.tirarDoPlano}
+      </Button>
+    );
+    // Passo da Margem: o título é fixo, e a pessoa muda só o que vai dentro dele (ou tira o passo).
+    const bloco = indice === null ? "" : blocoDoPasso(plano.na_hora[indice], dados.opcoes);
+    const comOpcoes = PASSOS_COM_OPCOES[bloco];
+    if (comOpcoes || bloco === "NA_HORA_ESPERAR") {
+      const escolhidas = juntarEscolhas(rascunho);
+      return (
+        <section className="familia-pergunta prumo-fluxo">
+          {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano, { atual: numero, total })}
+          <header className="familia-titulo">
+            <h1 className="header-large">{comOpcoes?.titulo ?? PASSO_DE_ESPERA.titulo}</h1>
+            <p className="text-medium-regular familia-texto-suave">{comOpcoes?.pergunta ?? PASSO_DE_ESPERA.apoio}</p>
+          </header>
+          {comOpcoes && <CamposDoPasso passo={comOpcoes} opcoes={opcoesDoPasso(bloco)} rascunho={rascunho} onChange={setRascunho} />}
+          {comOpcoes?.apoio && <p className="text-medium-regular familia-texto-suave">{comOpcoes.apoio}</p>}
+          {falhou && (
+            <p className="familia-erro" role="alert">
+              {T.falhaAoSalvar}
+            </p>
+          )}
+          <div className="familia-acoes">
+            {comOpcoes ? (
+              <>
+                <Button
+                  tamanho="medium"
+                  larguraTotal
+                  carregando={salvando}
+                  disabled={!escolhidas.length}
+                  onClick={() => void gravar({ ...plano, escolhas: { ...plano.escolhas, [bloco]: escolhidas } }, T.passoSalvo)}
+                >
+                  {T.salvarPasso}
+                </Button>
+                <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
+                  {T.cancelar}
+                </Button>
+              </>
+            ) : (
+              <Button tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
+                {T.voltarAoPlano}
+              </Button>
+            )}
+            {tirar}
+          </div>
+        </section>
+      );
+    }
     return (
       <section className="familia-pergunta prumo-fluxo">
         {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano, { atual: numero, total })}
@@ -182,16 +252,7 @@ export function EditarPlanoVontade({
           <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "lista" })}>
             {T.cancelar}
           </Button>
-          {indice !== null && plano.na_hora.length > 1 && (
-            <Button
-              variante="transparent"
-              tamanho="medium"
-              larguraTotal
-              onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
-            >
-              {T.tirarDoPlano}
-            </Button>
-          )}
+          {tirar}
         </div>
       </section>
     );
@@ -309,7 +370,7 @@ export function EditarPlanoVontade({
             <ItemPrumo
               key={sugestao}
               numero="+"
-              titulo={sugestao}
+              titulo={tituloDoPasso(sugestao, dados.opcoes)}
               acao={T.adicionar}
               onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoSalvo)}
             />
@@ -394,8 +455,8 @@ export function EditarPlanoVontade({
             <ItemPrumo
               key={item}
               numero={posicao + 1}
-              titulo={item}
-              apoio={dados.opcoes.includes(item) ? T.sugestaoDaMargem : T.escritoPorVoce}
+              titulo={tituloDoPasso(item, dados.opcoes)}
+              apoio={plano.escolhas[blocoDoPasso(item, dados.opcoes)]?.join(", ") || (ehSugestao(item, dados.opcoes) ? T.sugestaoDaMargem : T.escritoPorVoce)}
               acao="Editar"
               onClick={() => abrirPasso(indice)}
               abaixo={campo ? doPasso(campo) : undefined}
