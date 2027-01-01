@@ -222,8 +222,8 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
   }
 
   // Topo de toda tela de passos, como no check-in: voltar, barra e "n de N".
-  const topoDePassos = (atual: number, total: number, unidade: "pulavel" | "passo", aoVoltar: () => void) => (
-    <TopoComProgresso onVoltar={aoVoltar} rotuloVoltar="Voltar" atual={atual} total={total} unidade={unidade} />
+  const topoDePassos = (atual: number, total: number, aoVoltar: () => void) => (
+    <TopoComProgresso onVoltar={aoVoltar} rotuloVoltar="Voltar" atual={atual} total={total} />
   );
 
   // ===== "Pense na última vez": uma pergunta por tela =====
@@ -238,7 +238,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
     };
     return (
       <section className="familia-pergunta">
-        {topoDePassos(indice + 1, total, "pulavel", () =>
+        {topoDePassos(indice + 1, total, () =>
           podeVoltar ? voltar() : editando ? trocar({ tela: "resumo" }) : indice ? trocar({ tela: "ultima", indice: indice - 1 }) : voltarTela(router, HREF_MODULO),
         )}
         <header className="familia-titulo">
@@ -417,7 +417,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
 
   return (
     <section className="familia-pergunta">
-      {topoDePassos(passoDoPlano + 1, TOTAL_PLANO, "passo", () =>
+      {topoDePassos(passoDoPlano + 1, TOTAL_PLANO, () =>
         podeVoltar ? voltar() : passoDoPlano ? trocar({ tela: "plano", indice: passoDoPlano - 1 }) : voltarTela(router, HREF_MODULO),
       )}
       <header className="familia-titulo">

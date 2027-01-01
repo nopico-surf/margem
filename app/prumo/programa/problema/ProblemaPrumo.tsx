@@ -212,7 +212,6 @@ function Passos() {
       rotuloVoltar="Voltar"
       atual={typeof tela === "number" ? tela + 1 : undefined}
       total={typeof tela === "number" ? TOTAL_TELAS : undefined}
-      unidade="passo"
     />
   );
 

@@ -227,7 +227,6 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     if (dados?.combinado) irPara("5");
     else {
       irPara("6");
-      if (resultado === "salvo") aba.abrir();
     }
   }
 
@@ -240,7 +239,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     if (combinado === "menos") router.push(HREF_COMBINADO);
     else {
       irPara("6");
-      if (gravou && resultado === "salvo") aba.abrir();
+      if (resultado !== "salvo") setGravou(false);
     }
   }
 
@@ -253,7 +252,6 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
       rotuloVoltar="Voltar"
       atual={posicao}
       total={posicao ? (curta ? 3 : dados.combinado ? 6 : 5) : undefined}
-      unidade="passo"
     />
   );
 
@@ -465,11 +463,10 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
         </p>
       )}
       {carrossel}
-      <div>
-        <Button variante="transparent" tamanho="medium" semPadding href={HREF_PAINEL_PRUMO}>
-          {T.voltarAoPainel}
-        </Button>
-      </div>
+      {/* A animação não cobre os psicólogos: só abre no "Concluir", e só se gravou (01/01/2027). */}
+      <Button tamanho="medium" larguraTotal onClick={() => (gravou ? aba.abrir() : router.push(HREF_PAINEL_PRUMO))}>
+        {T.concluir}
+      </Button>
       <PainelInferior variante="concluido" visivel={aba.aberta} {...T.salvo} rotuloIr={T.voltarAoPainel} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );

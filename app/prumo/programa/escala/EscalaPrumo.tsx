@@ -331,7 +331,6 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           rotuloVoltar="Voltar para a área anterior"
           atual={indice + 1}
           total={AREAS.length}
-          unidade="pergunta"
         />
 
         <header className="familia-titulo">
@@ -496,7 +495,6 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           rotuloVoltar={passo === 0 ? "Voltar" : "Voltar para a etapa anterior"}
           atual={passo + 1}
           total={TOTAL_PASSOS_META}
-          unidade="passo"
         />
 
         {passo === 0 && (

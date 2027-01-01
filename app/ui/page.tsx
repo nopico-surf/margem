@@ -765,7 +765,6 @@ export default async function GaleriaDeComponentes() {
           <ProgressoPasso atual={2} total={5} contexto="Semana 1" />
           <ProgressoPasso atual={3} total={8} valor={2.5} contexto="Semana 3" />
           <ProgressoPasso atual={0} total={5} />
-          <ProgressoPasso atual={3} total={8} unidade="pergunta" />
           <TopoComProgressoGaleria />
           <ItemPrumo numero={1} titulo="Ler o módulo (8 min)" naoIniciado href="/ui" />
           <ItemPrumo numero={2} titulo="Fazer o exercício da semana" apoio="Feito. Dá para rever." feito href="/ui" />

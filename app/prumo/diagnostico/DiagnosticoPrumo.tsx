@@ -232,7 +232,6 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
         rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : doPrograma || doMapa ? "Voltar" : "Voltar para o início"}
         atual={indice + 1}
         total={total}
-        unidade="pergunta"
       />
 
       <CardHeader as="h1" title={pergunta.titulo} description={pergunta.apoio ?? (pergunta.tipo === "multipla" ? "Pode marcar mais de uma." : undefined)} />
