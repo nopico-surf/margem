@@ -63,9 +63,15 @@ trecho de apostas com o 188. Passam pela leitura do fundador e pela revisão cl�
 
 ## Como o programa funciona
 
-São 8 semanas, e você pode levar até 10. Em cada uma, você lê um texto curto, faz os exercícios, anota como foi o dia e responde umas perguntas sobre a semana.
+São 8 semanas, e o melhor é fazer todas. Em cada uma, você lê um texto curto, faz os exercícios, anota como foi o dia e responde como foi a semana.
 
-Quem decide o que fazer com o seu uso é você, e aqui ninguém vai te julgar. O programa não substitui um atendimento e não promete resultado, mas mostra onde pedir ajuda.
+Se terminar a semana em menos de 7 dias, a próxima abre quando completar os 7. Se demorar mais, ela abre assim que você terminar. Não tem prazo para terminar o programa: você vai no seu tempo.
+
+Mesmo depois de terminar o programa, e mesmo quando estiver tudo bem, vale a pena abrir as ferramentas no mínimo uma vez por semana ou quando precisar. Isso ajuda a manter o cuidado no dia a dia. O acesso fica liberado para sempre.
+
+Quem decide o que fazer com o seu uso é você, e aqui ninguém vai te julgar. Os exercícios usam abordagens estudadas há décadas. O programa não substitui o atendimento de profissionais.
+
+Você também pode fazer o programa acompanhado por [psicólogos](#profissionais:psicologo) ou [psiquiatras](#profissionais:psiquiatra) da Margem. As sessões são online, com valor social. Durante as semanas, o programa também mostra onde pedir ajuda, como grupos de apoio gratuitos, a UBS e o CAPS AD, que é o serviço do SUS para álcool, outras drogas e apostas.
 
 ## O que o uso te dá?
 

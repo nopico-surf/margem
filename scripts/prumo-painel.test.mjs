@@ -182,7 +182,7 @@ test("textos do painel exatamente como na fila, sem travessão", () => {
     "Você contou que pensou em se machucar ou em não querer mais viver. Não precisa passar por isso sem apoio. Se machucou, está passando mal ou em perigo agora? Ligue 192 (SAMU). Está sofrendo, pensa em se machucar ou quer conversar? Ligue 188 (CVV, Centro de Valorização da Vida): apoio emocional de graça a qualquer hora.",
   );
   assert.equal(TEXTOS_PAINEL_PRUMO.deVolta, "Que bom ter você aqui de novo. Dá para seguir de onde parou.");
-  assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Dá para rever tudo quando quiser.");
+  assert.equal(TEXTOS_PAINEL_PRUMO.terminou, "Você terminou as 8 semanas. Dá para rever tudo quando quiser. Mesmo depois de terminar o programa, e mesmo quando estiver tudo bem, vale a pena abrir as ferramentas no mínimo uma vez por semana ou quando precisar. Isso ajuda a manter o cuidado no dia a dia. O acesso fica liberado para sempre.");
   assert.equal(TEXTOS_PAINEL_PRUMO.moduloChega(3, diaDeMes("2026-12-22T15:00:00Z")), "A semana 3 abre em 22 de dezembro.");
   for (const valor of Object.values(TEXTOS_PAINEL_PRUMO)) {
     const texto = typeof valor === "function" ? valor(1, "1 de janeiro") : valor;

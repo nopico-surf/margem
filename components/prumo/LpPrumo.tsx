@@ -205,7 +205,7 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
       {
         pergunta: "O que acontece depois das 8 semanas?",
         resposta:
-          "As ferramentas ficam liberadas para sempre, como o seu plano para a vontade e o seu mapa. E, se precisar de mais tempo, as 8 semanas podem ser feitas em até 10.",
+          "Não tem prazo para terminar as 8 semanas. Mesmo depois de terminar o programa, e mesmo quando estiver tudo bem, vale a pena abrir as ferramentas no mínimo uma vez por semana ou quando precisar. Isso ajuda a manter o cuidado no dia a dia. O acesso fica liberado para sempre.",
       },
     ],
   },

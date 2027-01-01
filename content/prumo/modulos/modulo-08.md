@@ -318,7 +318,9 @@ Fora da emergência, conte o que você usa a um [psicólogo](#profissionais:psic
 
 ## Você chegou ao fim das 8 semanas
 
-Talvez muita coisa tenha mudado, talvez pouca. O que você montou continua no programa, para usar quando quiser.
+Talvez você note muita mudança, talvez pouca. O que você montou continua no programa.
+
+Mesmo depois de terminar o programa, e mesmo quando estiver tudo bem, vale a pena abrir as ferramentas no mínimo uma vez por semana ou quando precisar. Isso ajuda a manter o cuidado no dia a dia. O acesso fica liberado para sempre.
 
 Se a vontade voltar, abra o seu plano. Se escorregar, toque em "Se eu escorregar", em Ferramentas.
 
