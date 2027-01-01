@@ -49,13 +49,17 @@ const QUEM: Record<Publico, string> = {
   nao_pagou: "quem nunca pagou consulta",
   todos: "todo mundo",
 };
-const DE_ONDE: Record<Origem, string> = { todas: "", prumo: " Só quem é do Prumo.", terapia: " Só quem é da terapia." };
+const DE_ONDE: Record<Origem, string> = {
+  todas: "",
+  prumo: " Só quem é do Prumo.",
+  terapia: " Só quem é da terapia.",
+  psiquiatria: " Só quem é da psiquiatria.",
+};
 const ERRO = "Não salvou. Tente de novo.";
 
 // "AAAA-MM-DD" vira "31/12".
 const diaCurto = (dia: string) => dia.split("-").reverse().slice(0, 2).join("/");
 const data = (instante: string | null) => (instante ? diaCurto(diaDeSaoPaulo(instante)) : "");
-const origemDaPessoa = (p: Pessoa) => (p.prumo && p.terapia ? "Prumo e terapia" : p.prumo ? "Prumo" : "Terapia");
 const programa = (p: Pessoa) => (p.entrouEm ? (p.semana ? `Semana ${p.semana}` : "Entrou") : "Não entrou");
 
 export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Props) {
@@ -145,8 +149,8 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
             <thead>
               <tr>
                 {(campanha
-                  ? ["Nome", "Serviço", "Etapa do programa", "WhatsApp", "Contato", "Resposta", "Anotação"]
-                  : ["Nome", "WhatsApp", "Cadastrou em", "Serviço", "De onde veio", "Etapa do programa", "Pagou consulta", "Quando chamei"]
+                  ? ["Nome", "Cadastro", "Etapa do programa", "WhatsApp", "Contato", "Resposta", "Anotação"]
+                  : ["Nome", "WhatsApp", "Cadastro", "De onde veio", "Etapa do programa", "Pagou consulta", "Quando chamei"]
                 ).map((titulo) => (
                   <th key={titulo} scope="col">
                     {titulo}
@@ -162,8 +166,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                     <tr>
                       <td className="admin-nome">{pessoa.nome}</td>
                       <Celula rotulo="WhatsApp" valor={pessoa.whatsapp ? formatarWhatsapp(pessoa.whatsapp) : ""} />
-                      <Celula rotulo="Cadastrou em" valor={data(pessoa.cadastroEm)} />
-                      <Celula rotulo="Serviço" valor={origemDaPessoa(pessoa)} />
+                      <Cadastro pessoa={pessoa} />
                       <Celula rotulo="De onde veio" valor={pessoa.chegouPor} />
                       <Celula rotulo="Etapa do programa" valor={programa(pessoa)} />
                       <Celula rotulo="Pagou consulta" valor={pessoa.pacienteEm ? `Desde ${data(pessoa.pacienteEm)}` : ""} />
@@ -177,7 +180,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                 <tbody key={`${campanha.id}-${pessoa.chave}`}>
                   <tr>
                     <td className="admin-nome">{pessoa.nome}</td>
-                    <Celula rotulo="Serviço" valor={origemDaPessoa(pessoa)} />
+                    <Cadastro pessoa={pessoa} />
                     <Celula rotulo="Etapa do programa" valor={programa(pessoa)} />
                     <td>
                       {pessoa.whatsapp && (
@@ -280,6 +283,19 @@ function NovaCampanha({ acoes, onFechar, onCriada }: { acoes: AcoesPessoas; onFe
         </Button>
       </div>
     </div>
+  );
+}
+
+// Uma linha por serviço: "Prumo 12/12".
+function Cadastro({ pessoa }: { pessoa: Pessoa }) {
+  return (
+    <td className="admin-cadastro">
+      {pessoa.servicos.map((servico) => (
+        <div key={servico.nome}>
+          {servico.nome} {data(servico.desde)}
+        </div>
+      ))}
+    </td>
   );
 }
 

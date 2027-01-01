@@ -18,13 +18,26 @@ export async function lerDadosPrumo(supabase: SupabaseClient): Promise<DadosPrum
     todas<{ user_id: string; modulo: number; concluido_em: string | null }>("progresso do Prumo", (de, ate) =>
       supabase.from("prumo_progresso").select("user_id, modulo, concluido_em").order("user_id").order("modulo").range(de, ate),
     ),
-    todas<{ nome: string; email: string | null; whatsapp: string; criado_em: string; primeiro_pagamento_em: string | null }>("pacientes", (de, ate) =>
-      supabase.from("pacientes").select("nome, email, whatsapp, criado_em, primeiro_pagamento_em").order("id").range(de, ate),
+    todas<{
+      nome: string;
+      email: string | null;
+      whatsapp: string;
+      criado_em: string;
+      primeiro_pagamento_em: string | null;
+      procura: string | null;
+      profissional_id: string | null;
+    }>("pacientes", (de, ate) =>
+      supabase
+        .from("pacientes")
+        .select("nome, email, whatsapp, criado_em, primeiro_pagamento_em, procura, profissional_id")
+        .order("id")
+        .range(de, ate),
     ),
-    todas<{ email: string | null }>("profissionais", (de, ate) =>
-      supabase.from("profissionais_cadastrados").select("email").order("id").range(de, ate),
+    todas<{ id: string; email: string | null; especialidade: string }>("profissionais", (de, ate) =>
+      supabase.from("profissionais_cadastrados").select("id, email, especialidade").order("id").range(de, ate),
     ),
   ]);
+  const especialidades = new Map(profissionais.map((linha) => [linha.id, linha.especialidade]));
 
   return {
     contatos: contatos.map(({ criado_em, ...linha }) => ({ ...linha, criadoEm: criado_em })),
@@ -36,6 +49,8 @@ export async function lerDadosPrumo(supabase: SupabaseClient): Promise<DadosPrum
       whatsapp: linha.whatsapp,
       criadoEm: linha.criado_em,
       primeiroPagamentoEm: linha.primeiro_pagamento_em,
+      procura: linha.procura,
+      especialidade: linha.profissional_id ? (especialidades.get(linha.profissional_id) ?? null) : null,
     })),
     foraDaConta: [
       ...lista(process.env.ADMIN_EMAILS),

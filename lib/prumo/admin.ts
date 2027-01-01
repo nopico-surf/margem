@@ -11,7 +11,7 @@ export type ContatoPrumo = {
 };
 export type PerfilPrumo = { userId: string; nome: string | null; email: string | null; whatsapp: string | null; criadoEm: string };
 export type ModuloPrumo = { userId: string; modulo: number; concluidoEm: string | null };
-export type PacientePrumo = { whatsapp: string; primeiroPagamentoEm: string | null; nome?: string; email?: string | null; criadoEm?: string };
+export type PacientePrumo = { whatsapp: string; primeiroPagamentoEm: string | null; nome?: string; email?: string | null; criadoEm?: string; procura?: string | null; especialidade?: string | null };
 
 export type DadosPrumoAdmin = {
   contatos: ContatoPrumo[];
@@ -159,6 +159,7 @@ export const ORIGENS = [
   { valor: "todas", rotulo: "Todos" },
   { valor: "prumo", rotulo: "Prumo" },
   { valor: "terapia", rotulo: "Terapia" },
+  { valor: "psiquiatria", rotulo: "Psiquiatria" },
 ] as const;
 
 export type Publico = (typeof PUBLICOS)[number]["valor"];
@@ -173,6 +174,22 @@ export type AcoesPessoas = {
   salvarContato: (campanhaId: string, pessoa: string, mudanca: MudancaDeContato) => Promise<{ ok: boolean }>;
 };
 
+export type Servico = "Prumo" | "Terapia" | "Psiquiatria" | "Atendimento";
+
+// Vale o profissional escolhido; sem profissional, o que a pessoa disse procurar.
+function servicoDoPaciente({ especialidade, procura }: PacientePrumo): Servico {
+  if (especialidade) return especialidade === "psiquiatra" ? "Psiquiatria" : "Terapia";
+  if (procura === "psiquiatria") return "Psiquiatria";
+  return procura === "psicologia" ? "Terapia" : "Atendimento";
+}
+
+// Fica o dia mais antigo de cada serviço.
+function comServico(servicos: Pessoa["servicos"], nome: Servico, desde: string): Pessoa["servicos"] {
+  const antes = servicos.find((s) => s.nome === nome);
+  if (!antes) return [...servicos, { nome, desde }];
+  return servicos.map((s) => (s === antes && desde < s.desde ? { nome, desde } : s));
+}
+
 export type Pessoa = {
   // WhatsApp só com números, ou o e-mail quando não há número.
   chave: string;
@@ -181,6 +198,9 @@ export type Pessoa = {
   cadastroEm: string;
   prumo: boolean;
   terapia: boolean;
+  psiquiatria: boolean;
+  // Um item por serviço, com o dia do cadastro naquele serviço.
+  servicos: { nome: Servico; desde: string }[];
   chegouPor: string;
   entrouEm: string | null;
   semana: number | null;
@@ -202,6 +222,8 @@ export function montarPessoas(dados: DadosPrumoAdmin, hoje: string): Pessoa[] {
       cadastroEm: p.cadastroEm,
       prumo: true,
       terapia: false,
+      psiquiatria: false,
+      servicos: comServico(antes?.servicos ?? [], "Prumo", p.cadastroEm),
       chegouPor: antes?.chegouPor || p.origem,
       entrouEm: antes?.entrouEm ?? p.entrouEm,
       semana: antes?.semana ?? p.semana,
@@ -217,13 +239,16 @@ export function montarPessoas(dados: DadosPrumoAdmin, hoje: string): Pessoa[] {
     const antes = pessoas.get(chave);
     const cadastroEm = paciente.criadoEm ?? "";
     const pagou = paciente.primeiroPagamentoEm;
+    const servico = servicoDoPaciente(paciente);
     pessoas.set(chave, {
       chave,
       nome: antes?.nome ?? paciente.nome ?? chave,
       whatsapp: chave,
       cadastroEm: antes && antes.cadastroEm < cadastroEm ? antes.cadastroEm : cadastroEm,
       prumo: antes?.prumo ?? false,
-      terapia: true,
+      terapia: (antes?.terapia ?? false) || servico === "Terapia",
+      psiquiatria: (antes?.psiquiatria ?? false) || servico === "Psiquiatria",
+      servicos: comServico(antes?.servicos ?? [], servico, cadastroEm),
       chegouPor: antes?.chegouPor ?? "",
       entrouEm: antes?.entrouEm ?? null,
       semana: antes?.semana ?? null,

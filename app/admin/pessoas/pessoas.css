@@ -1,6 +1,13 @@
 /* Tela /admin/pessoas. O resto vem de ../pacientes/pacientes.css. */
-#admin-pessoas .admin-tabela .btn {
+#admin-pessoas .admin-tabela .btn,
+#admin-pessoas .admin-cadastro,
+#admin-pessoas .figma-checklist-copy {
   white-space: nowrap;
+}
+
+/* Nome e etapa quebram só entre palavras, nunca no meio. */
+#admin-pessoas .admin-tabela td {
+  overflow-wrap: break-word;
 }
 
 /* A tabela tem muitas colunas: aqui o conteúdo usa a tela toda, sem o teto de largura do resto do site. */

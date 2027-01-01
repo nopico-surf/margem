@@ -5,7 +5,15 @@ import assert from "node:assert/strict";
 const { montarPessoas, pessoasDaCampanha, ultimoContato } = await import("../lib/prumo/admin.ts");
 
 const contato = (email, whatsapp) => ({ nome: email, email, whatsapp, criadoEm: "2026-12-30T15:00:00Z", origem: null, entrada: null });
-const paciente = (nome, whatsapp, pagou = null) => ({ nome, email: null, whatsapp, criadoEm: "2026-12-01T15:00:00Z", primeiroPagamentoEm: pagou });
+const paciente = (nome, whatsapp, pagou = null) => ({
+  nome,
+  email: null,
+  whatsapp,
+  criadoEm: "2026-12-01T15:00:00Z",
+  primeiroPagamentoEm: pagou,
+  // "Ana S." e "Teste" são da terapia; "Caio" não disse o que procura.
+  procura: nome === "Caio" ? null : "psicologia",
+});
 const pessoas = montarPessoas(
   {
     contatos: [contato("ana@x.com", "+5511911111111"), contato("bia@x.com", "+5511922222222"), contato("admin@x.com", "+5511933333333")],
@@ -22,6 +30,27 @@ test("junta Prumo e terapia pelo WhatsApp, sem as contas de fora", () => {
   assert.deepEqual(nomes(pessoas), ["5511911111111", "5511922222222", "5511944444444"]);
   const ana = pessoas.find((p) => p.chave === "5511911111111");
   assert.deepEqual([ana.prumo, ana.terapia, ana.concluiu], [true, true, true]);
+});
+
+test("separa terapia de psiquiatria, com o dia do cadastro em cada serviço", () => {
+  const dados = {
+    contatos: [],
+    perfis: [],
+    progresso: [],
+    pacientes: [
+      { ...paciente("Duda", "5511955555555"), especialidade: "psiquiatra", procura: "psicologia" },
+      { ...paciente("Duda", "5511955555555"), criadoEm: "2026-12-05T15:00:00Z", especialidade: null, procura: "psicologia" },
+      { ...paciente("Edu", "5511966666666"), procura: null },
+    ],
+    foraDaConta: [],
+  };
+  const [duda, edu] = ["5511955555555", "5511966666666"].map((chave) => montarPessoas(dados, "2027-01-01").find((p) => p.chave === chave));
+  assert.deepEqual([duda.terapia, duda.psiquiatria], [true, true]);
+  assert.deepEqual(duda.servicos, [
+    { nome: "Psiquiatria", desde: "2026-12-01T15:00:00Z" },
+    { nome: "Terapia", desde: "2026-12-05T15:00:00Z" },
+  ]);
+  assert.deepEqual([edu.terapia, edu.psiquiatria, edu.servicos[0].nome], [false, false, "Atendimento"]);
 });
 
 test("campanha filtra por público e origem, e mantém quem já foi marcado", () => {
