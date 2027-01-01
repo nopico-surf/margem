@@ -120,6 +120,10 @@ Rodapé: "Grupo de apoio no WhatsApp". Menu: "Grupo de apoio". Vale fora do Fôl
 
 O botão que abre mais textos na lista do /blog é "Ver mais textos".
 
+## Busca
+
+Campo: "Buscar no blog", "Buscar substância". Sem resultado: "Nenhuma substância encontrada." e o botão "Ver todas as substâncias". Botão do X (leitor de tela): "Limpar busca".
+
 ## Fôlego
 
 Nada muda no `/familia` por enquanto. Quando voltar: trocar "on-line" por "online", conferir 190 x 192 em "perigo agora" e o botão "Ligar para o 188".

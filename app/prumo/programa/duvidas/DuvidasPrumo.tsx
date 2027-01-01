@@ -4,7 +4,7 @@ import { useState } from "react";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
-import { InputText } from "@/components/ui/InputText";
+import { CampoBusca } from "@/components/ui/CampoBusca";
 import { buscarDuvidas, TEXTOS_DUVIDAS_PRUMO as T } from "@/lib/prumo/duvidas";
 import { ERRO_DO_PROGRAMA, TENTAR_DE_NOVO, useDadosDoPrograma } from "../useDadosDoPrograma";
 
@@ -30,7 +30,7 @@ export function DuvidasPrumo() {
         <p className="text-medium-regular familia-texto-suave">{T.intro}</p>
       </header>
 
-      <InputText id="duvidas-busca" rotulo={T.campo} tipo="search" autoComplete="off" spellCheck={false} maxLength={80} value={busca} onChange={setBusca} />
+      <CampoBusca id="duvidas-busca" rotulo={T.campo} value={busca} onChange={setBusca} />
 
       <div className="familia-pergunta" aria-live="polite">
         {resultado.map((duvida) => (

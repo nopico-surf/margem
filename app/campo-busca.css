@@ -1,0 +1,68 @@
+/* Campo de busca (components/ui/CampoBusca): pílula de 48, preenchida, lupa de 20 e texto de 16 (menor que
+   isso, o iPhone dá zoom ao tocar). */
+
+.campo-busca {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  height: var(--size-48);
+  padding: 0 var(--spacing-4) 0 var(--spacing-16);
+  border: var(--border-width-thin) solid var(--colors-neutral-300);
+  border-radius: var(--radius-full);
+  background: var(--colors-neutral-100);
+  color: var(--colors-neutral-700);
+  cursor: text;
+}
+
+.campo-busca > svg {
+  flex-shrink: 0;
+}
+
+.campo-busca:focus-within {
+  border-color: var(--colors-neutral-600);
+  outline: var(--border-width-strong) solid var(--colors-brand-secondary-400);
+}
+
+.campo-busca input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--colors-neutral-950);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--font-size-md);
+  text-overflow: ellipsis;
+}
+
+.campo-busca input::placeholder {
+  color: var(--colors-neutral-700);
+  opacity: 1;
+}
+
+.campo-busca input::-webkit-search-cancel-button,
+.campo-busca input::-webkit-search-decoration {
+  appearance: none;
+}
+
+.campo-busca-limpar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-40);
+  height: var(--size-40);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.campo-busca-limpar:focus-visible {
+  outline: var(--border-width-strong) solid var(--colors-brand-secondary-400);
+}

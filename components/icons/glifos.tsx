@@ -57,6 +57,10 @@
 //
 // Não há divergência entre os dois lados: todo componente aqui tem o nome do componente no Figma.
 //
+// CANTOS (01/01/2027): todo canto do desenho é arredondado com arco (a), como no GlifoLock. Ponta e junção
+// redondas do traço não bastam: no tamanho 16 o canto sai quase em ponta. Glifo novo é conferido na tela, ao lado
+// de outro que já existe, antes de ser mostrado.
+//
 // PADRÃO DE TRAÇO (22/12/2026): grade 24, viewBox 0 0 24 24, sem fill, um único <path> por glifo, com
 // pontas e junções redondas. Pontos viram <circle> preenchidos, com raio traco(size) * 0.75. Os desenhos
 // não vêm mais do Figma; os nomes continuam sendo os do Material Symbols. A espessura vem de traco(size),
@@ -235,6 +239,15 @@ export function GlifoInfo({ className, color = "currentColor", opacity = 1, size
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v5.5" />
       <circle cx="12" cy="7.85" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
+    </svg>
+  );
+}
+
+export function GlifoWarning({ className, color = "currentColor", opacity = 1, size = 16 }: GlifoProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.27 4.9a2 2 0 0 1 3.46 0l7.36 12.6a2 2 0 0 1-1.73 3H4.64a2 2 0 0 1-1.73-3zM12 9.5v4.5" />
+      <circle cx="12" cy="17.2" r={traco(size) * 0.75} fill={color} fillOpacity={opacity} stroke="none" />
     </svg>
   );
 }

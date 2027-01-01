@@ -156,6 +156,7 @@ Convenção do código: `PascalCase.tsx`, mistura de português e inglês sem cr
 | `menu-contatos` | `layout/MenuContatos` | Corresponde |
 | `card-home`, `card-home-group`, `header-home` | `app/CardHome`, `CardHomeGroup`, `CardHomeHeader` | Corresponde |
 | `input-text`, `text-area` | `app/MessageInput` | Dois no Figma, um no código |
+| sem par no Figma | `ui/CampoBusca` | Campo de busca em pílula (01/01/2027): lupa, texto dentro no lugar do rótulo, X com texto. Blog, Dúvidas do Prumo e Misturar substâncias. Busca nova usa este, não o `InputText`. Em filtro com pílulas, a marcada continua à vista no estado selecionado padrão, e tocar numa limpa o texto |
 
 ### O header: o que acontece quando um componente vira dois
 

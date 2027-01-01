@@ -47,6 +47,7 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
       { rotulo: "Resolver um problema", apoio: "Escolha um problema e saia com um plano", href: `${PRO}/problema`, chave: "problema", semana: 6 },
       { rotulo: "Meus pensamentos", apoio: "Responda ao que passa na cabeça antes de usar", href: `${PRO}/problema?etapa=pensamento`, semana: 6 },
       { rotulo: "Cuidados com o uso", apoio: "Como diminuir os riscos", href: "/prumo/cuidados" },
+      { rotulo: "Misturar substâncias", apoio: "Veja os riscos antes de juntar", href: "/prumo/misturas" },
       { rotulo: "O que me faz bem", apoio: "Coisas para lembrar na hora da vontade", href: `${PRO}/gosta`, chave: "gosta", semana: 2 },
       { rotulo: "Meus motivos", apoio: "O que você quer proteger", href: `${PRO}/ficha?id=motivos` },
       { rotulo: "Plano para o dinheiro", apoio: "Dívidas e quem pode cuidar do cartão", href: `${PRO}/ficha?id=dividas` },

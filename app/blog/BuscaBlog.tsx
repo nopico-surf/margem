@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { InputText } from "@/components/ui/InputText";
+import { CampoBusca } from "@/components/ui/CampoBusca";
 import { Button } from "@/components/ui/Button";
-import { IconeBusca, IconeLimparBusca } from "@/components/icons";
 import { buscarNoBlog, termosDaBusca, type EntradaIndiceBlog } from "@/lib/busca-blog";
 import { TEXTOS_POR_VEZ } from "@/lib/textos-por-vez";
 import { HOST_LOCAL } from "@/lib/host-local";
@@ -96,7 +95,7 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
   useLinhaDoTeclado();
 
   function medirCaixa() {
-    return buscaRef.current?.querySelector(".input-text-caixa")?.getBoundingClientRect() ?? null;
+    return buscaRef.current?.querySelector(".campo-busca")?.getBoundingClientRect() ?? null;
   }
 
   function mudarBusca(valor: string) {
@@ -236,11 +235,6 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
     }
   }
 
-  function limpar() {
-    mudarBusca("");
-    document.getElementById(ID_CAMPO)?.focus();
-  }
-
   return (
     <>
       {lista.length > 0 ? (
@@ -279,35 +273,7 @@ export function BuscaBlog({ indice, cards }: { indice: EntradaIndiceBlog[]; card
             if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) soltar();
           }}
         >
-          <InputText
-            id={ID_CAMPO}
-            rotulo="Buscar no blog"
-            value={busca}
-            onChange={mudarBusca}
-            onKeyDown={aoTeclar}
-            tipo="search"
-            enterKeyHint="search"
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            maxLength={100}
-            iconeInicio={<IconeBusca />}
-            iconeFim={
-              busca ? (
-                // Sem o preventDefault, tocar no X tira o foco do campo, ele solta do teclado no meio do
-                // toque e o clique cai fora do botão (mesma regra do MessageInput da home).
-                <button
-                  type="button"
-                  className="blog-busca-limpar"
-                  onMouseDown={(evento) => evento.preventDefault()}
-                  onClick={limpar}
-                  aria-label="Limpar busca"
-                >
-                  <IconeLimparBusca />
-                </button>
-              ) : undefined
-            }
-          />
+          <CampoBusca id={ID_CAMPO} rotulo="Buscar no blog" value={busca} onChange={mudarBusca} onKeyDown={aoTeclar} maxLength={100} />
           <p className="blog-busca-anuncio" aria-live="polite">
             {anunciado}
           </p>

@@ -8,9 +8,8 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 // campo tem foco ou valor (`focus`, `texting`, `filled`). O `error` pinta a borda de vermelho e troca a
 // descrição pela mensagem de erro; o `success` pinta de verde, com a descrição na mesma cor.
 //
-// Os ícones das laterais do Figma (16, a 8 da borda e a 8 do texto) são opcionais. Hoje só a busca do
-// blog usa: a lupa no começo e o botão de limpar no fim. O do fim vem pronto de quem usa, porque é
-// botão, com ação e nome próprios.
+// Os ícones das laterais do Figma (16, a 8 da borda e a 8 do texto) são opcionais. O do fim vem pronto de quem
+// usa, porque é botão, com ação e nome próprios. Busca não usa este campo: é o CampoBusca.
 //
 // `estadoForcado` existe só para a galeria /ui mostrar hover e foco parados.
 type InputTextProps = {

@@ -17,7 +17,7 @@ export const ROTA_SEM_GRAVACAO = /^\/(plano|pagar|agendar|receber|admin|profissi
 // pagina_visualizada (rota e tema).
 // No programa e no checkout do Prumo também: nada de GTM, e o Mixpanel só com eventos prumo_. A /prumo/conta-apagada
 // entra porque o endereço diz que a pessoa tinha conta no programa.
-export const ROTA_COM_RESPOSTAS = /^\/prumo\/(diagnostico|entrar|resultado|cuidados|programa|conta|conta-apagada|checkout)(\/|$)/;
+export const ROTA_COM_RESPOSTAS = /^\/prumo\/(diagnostico|entrar|resultado|cuidados|misturas|programa|conta|conta-apagada|checkout)(\/|$)/;
 
 // Quem chega nessas telas navegando de uma página com o GTM continua no mesmo documento, e as tags
 // seguiriam vendo a tela: recarrega pra abrir sem ele.

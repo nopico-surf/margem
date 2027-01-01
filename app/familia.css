@@ -264,6 +264,16 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
   border-radius: var(--radius-full);
 }
 
+/* Selo de nível das misturas: do tamanho do texto. No aviso amarelo o fundo dele é o mesmo do cartão, e a borda
+   é o que mostra a pílula (sem ela a palavra parece fora do alinhamento). */
+.misturas-selo {
+  align-self: flex-start;
+}
+
+.familia-cartao-alerta .misturas-selo {
+  border: var(--border-width-thin) solid currentColor;
+}
+
 .familia-acoes {
   display: flex;
   flex-direction: column;

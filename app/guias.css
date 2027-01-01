@@ -46,8 +46,7 @@
   margin-top: auto;
 }
 
-/* Busca da lista (BuscaBlog). O campo é o input-text do Figma com a lupa e o X das laterais; o resto
-   é composto com tokens, sem Figma, como a lista. No desktop o campo não atravessa o container. */
+/* Busca da lista (BuscaBlog). O campo é o CampoBusca; o resto é composto com tokens, como a lista. No desktop o campo não atravessa o container. */
 .blog-busca-lugar {
   width: 100%;
   max-width: 40rem;
@@ -58,7 +57,7 @@
    aberto da home: o teclado cobre o resto, e uma estimativa menor que o teclado real nunca mostra a
    página por baixo do campo. Sem teclado (baixado sem sair do campo), o campo fica no pé da tela. */
 .blog-busca[data-fixo="true"] {
-  --busca-faixa: calc(var(--size-64) + 2 * var(--spacing-8));
+  --busca-faixa: calc(var(--size-48) + 2 * var(--spacing-8));
   position: fixed;
   top: calc(var(--busca-teclado-linha, calc(var(--busca-teclado-topo, var(--spacing-0)) + 100dvh)) - var(--busca-faixa));
   right: 0;
