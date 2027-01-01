@@ -16,7 +16,11 @@ import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { voltarTela } from "@/lib/voltar";
-import { rotuloDaOpcao, type Gatilho } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado, rotuloDaOpcao, type Gatilho, type Respostas } from "@/lib/prumo/diagnostico";
+import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
+import { montarResultadoPrumo } from "@/lib/prumo/resultado";
+import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { ResultadoPrumoVisao } from "../../resultado/ResultadoPrumoVisao";
 import { ANTES, COM_QUEM, ONDE, RESOLVEU, rotuloDaSituacao, type Opcao } from "@/lib/prumo/diario";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import {
@@ -24,7 +28,6 @@ import {
   DIFICULDADE_ALTA,
   gatilhosDoPlano,
   MAXIMO_PLANO_GATILHO,
-  noMeioDaFrase,
   PERGUNTAS_ULTIMA_VEZ,
   PESOU,
   sugestoesDoPlano,
@@ -70,10 +73,25 @@ const NOVOS = {
   resumoApoio: "Toque em Editar para mudar uma resposta.",
   editar: "Editar",
   pulada: "Sem resposta",
-  oQueVemAgora: "Dá para refazer quando quiser.",
 };
 
-type Dados = { mapa: Mapa; plano: PlanoGatilho | null; exemplos: Record<string, string>; vontades?: ResumoDeVontades | null };
+type Dados = {
+  mapa: Mapa;
+  plano: PlanoGatilho | null;
+  exemplos: Record<string, string>;
+  vontades?: ResumoDeVontades | null;
+  respostas: Respostas | null;
+  semana2: boolean;
+  visitante: boolean;
+};
+
+const HREF_COMPLETAR = "/prumo/diagnostico?volta=mapa";
+const COMPLETAR = {
+  apoio: "Responda o que falta para ver o seu mapa. As perguntas que você já respondeu não aparecem de novo.",
+  depois: "O seu mapa completo abre na semana 2.",
+  botao: "Montar meu mapa",
+  ultimaVez: "Pensar no último uso",
+};
 
 const OPCOES: Record<CampoUltimaVez, Opcao[]> = {
   onde: ONDE,
@@ -120,7 +138,7 @@ function levarAoPlanoDaVontade(plano: PlanoGatilho) {
   } catch {}
 }
 
-export function MapaPrumo() {
+export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, string[]>; profissionais?: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const { etapa, irPara, trocar, concluir, voltar, podeVoltar, retomar } = useEtapaNaUrl<Etapa>({ tela: "mapa" }, codificarEtapa, true);
   const rascunho = useRascunho<Rascunho>("mapa");
@@ -289,45 +307,68 @@ export function MapaPrumo() {
 
   // ===== O mapa =====
   if (etapa.tela === "mapa") {
-    return (
-      <section className="familia-secao">
-        <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={T.voltarInicio} />
-        <h1 className="header-large">{T.mapaTitulo}</h1>
-        {mapa.antecedentes.length > 0 && (
+    // Quem não tem conta pode ter respondido neste aparelho.
+    const doAparelho = dados!.visitante ? lerRespostasPrumo() : null;
+    const respostas = dados!.respostas ?? (doAparelho && diagnosticoAbreResultado(doAparelho) ? doAparelho : null);
+    const { semana2, vontades, visitante } = dados!;
+    const registros = (
+      <>
+        {vontades && (
           <div className="familia-cartao">
-            <p className="text-large">{T.antes(mapa.antecedentes.map((valor) => noMeioDaFrase(rotuloDaSituacao(valor))))}</p>
+            <p className="text-large">{T.vontades(vontades)}</p>
           </div>
         )}
-        {mapa.resolve && (
-          <div className="familia-cartao">
-            <p className="text-large">{T.resolve(noMeioDaFrase(rotuloDaOpcao("ganho", mapa.resolve)))}</p>
-          </div>
-        )}
-        {mapa.custos.length > 0 && (
-          <div className="familia-cartao">
-            <p className="text-large">{T.cobra(mapa.custos.map((valor) => noMeioDaFrase(rotuloDaOpcao("custos", valor))))}</p>
-          </div>
-        )}
-        {dados.vontades && (
-          <div className="familia-cartao">
-            <p className="text-large">{T.vontades(dados.vontades)}</p>
-          </div>
-        )}
-        {mapa.poucoRegistro ? (
-          <p className="text-medium-regular familia-texto-suave">{T.poucoRegistro}</p>
-        ) : (
+        {!mapa.poucoRegistro && (
           <div className="familia-cartao">
             <p className="text-large">{T.dias(mapa.diasComUso, mapa.diasSemUso)}</p>
           </div>
         )}
-        <p className="text-medium-regular familia-texto-suave">{NOVOS.oQueVemAgora}</p>
+      </>
+    );
+    // Os botões da "última vez" e do plano fazem parte da semana 2.
+    const passos = semana2 && (
+      <>
+        <Button variante={respostas ? "primary" : "secondary"} tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano", indice: 0 })}>
+          {T.montarPlano}
+        </Button>
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => irPara({ tela: "ultima", indice: 0 })}>
+          {COMPLETAR.ultimaVez}
+        </Button>
+      </>
+    );
+
+    if (respostas) {
+      return (
+        <>
+          <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={T.voltarInicio} />
+          <ResultadoPrumoVisao
+            resultado={montarResultadoPrumo(respostas, new Map(Object.entries(blocos)))}
+            respostas={respostas}
+            profissionais={profissionais}
+            noPrograma={{ titulo: T.mapaTitulo }}
+          />
+          <section className="familia-secao">
+            {registros}
+            <div className="familia-acoes">{passos}</div>
+          </section>
+        </>
+      );
+    }
+
+    const completar = semana2 || visitante;
+    return (
+      <section className="familia-secao">
+        <VoltarPrumo href={HREF_PAINEL_PRUMO} rotulo={T.voltarInicio} />
+        <h1 className="header-large">{T.mapaTitulo}</h1>
+        <p className="text-large">{completar ? COMPLETAR.apoio : COMPLETAR.depois}</p>
+        {registros}
         <div className="familia-acoes">
-          <Button tamanho="medium" larguraTotal onClick={() => irPara({ tela: "plano", indice: 0 })}>
-            {T.montarPlano}
-          </Button>
-          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-            {T.voltarInicio}
-          </Button>
+          {completar && (
+            <Button tamanho="medium" larguraTotal href={visitante ? "/prumo/diagnostico" : HREF_COMPLETAR}>
+              {COMPLETAR.botao}
+            </Button>
+          )}
+          {passos}
         </div>
       </section>
     );

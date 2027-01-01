@@ -4,12 +4,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { voltarTela } from "@/lib/voltar";
 import { Button } from "@/components/ui/Button";
+import { LoaderTela } from "@/components/ui/LoaderTela";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO } from "@/lib/prumo/config";
 import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
-import { limparDependentes, nivelAutolesao, perguntasDeSeguranca, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { diagnosticoAbreResultado, sanitizarRespostas, limparDependentes, nivelAutolesao, perguntasDeSeguranca, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { montarAlertaAutolesao } from "@/lib/prumo/resultado";
 import { AlertaAutolesao } from "../resultado/AlertaAutolesao";
 import { guardarPerguntaPrumo, enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo, lerPerguntaPrumo } from "@/lib/prumo/respostas-cliente";
@@ -33,12 +35,21 @@ const ABERTURA = {
 };
 const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
 const veioDoPrograma = () => new URLSearchParams(window.location.search).get("volta") === "programa";
+// Vindo do Mapa do meu uso: só as perguntas que faltam no perfil.
+const HREF_MAPA = "/prumo/programa/mapa";
+const MAPA_PRONTO = { titulo: "Mapa pronto", apoio: "Ele fica em Ferramentas para você consultar quando quiser.", botao: "Ver meu mapa" };
+const veioDoMapa = () => new URLSearchParams(window.location.search).get("volta") === "mapa";
+const deFora = () => !veioDoPrograma() && !veioDoMapa();
 
 export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
   const [doPrograma, setDoPrograma] = useState(false);
   const [comecou, setComecou] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
+  const [doMapa, setDoMapa] = useState(false);
+  // O que o perfil já tinha ao abrir, para a lista de perguntas não mudar enquanto a pessoa responde.
+  const [noPerfil, setNoPerfil] = useState<Respostas | null>(null);
+  const [mapaPronto, setMapaPronto] = useState(false);
   const [respostas, setRespostas] = useState<Respostas>({});
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
   const { etapa: indice, irPara, trocar, voltar, podeVoltar, retomar } = useEtapaNaUrl(0, () => null, true);
@@ -60,18 +71,34 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
 
   // Onde a pessoa para: só o número da tela, nunca a pergunta nem a resposta.
   useEffect(() => {
-    if (!veioDoPrograma()) trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
+    if (deFora()) trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
   }, [indice]);
 
   // Antes de pintar, para a primeira pergunta não piscar no lugar da abertura. A tela sai mas fica guardada: a
   // limpeza faz a abertura voltar na próxima vez.
   useLayoutEffect(() => {
     if (veioDoPrograma()) setDoPrograma(true);
-    return () => setComecou(false);
+    if (veioDoMapa()) setDoMapa(true);
+    return () => {
+      setComecou(false);
+      setMapaPronto(false);
+    };
   }, []);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
+    if (veioDoMapa()) {
+      void (async () => {
+        const resposta = await chamarApi("/api/prumo/perfil").catch(() => null);
+        const corpo = resposta?.ok ? ((await resposta.json()) as { perfil: { respostas?: unknown } | null }) : null;
+        if (!corpo?.perfil) return router.replace(HREF_MAPA);
+        const salvas = sanitizarRespostas(corpo.perfil.respostas);
+        if (diagnosticoAbreResultado(salvas)) return router.replace(HREF_MAPA);
+        setRespostas(salvas);
+        setNoPerfil(salvas);
+      })();
+      return;
+    }
     const salvas = lerRespostasPrumo();
     setRespostas(salvas);
     if (veioDoPrograma()) return;
@@ -83,17 +110,18 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   const andou = useRef(false);
   useEffect(() => {
     if (indice > 0) andou.current = true;
-    if (andou.current && !veioDoPrograma()) guardarPerguntaPrumo(indice);
+    if (andou.current && deFora()) guardarPerguntaPrumo(indice);
   }, [indice]);
 
   // Só as perguntas que valem pra estas respostas: as de abstinência e de passar mal só entram com
   // alguma substância marcada (apostas sozinha não conta).
-  const listar = doPrograma ? perguntasDeSeguranca : perguntasVisiveis;
+  const faltantes = (atuais: Respostas) => perguntasVisiveis(atuais).filter((item) => !respondida(item, noPerfil ?? {}));
+  const listar = doPrograma ? perguntasDeSeguranca : doMapa ? faltantes : perguntasVisiveis;
   const visiveis = listar(respostas);
   const total = visiveis.length;
   const pergunta = visiveis[Math.min(indice, total - 1)];
 
-  const alerta = pergunta.chave === "autolesao" ? montarAlertaAutolesao(respostas, new Map(Object.entries(blocosAlerta))) : null;
+  const alerta = pergunta?.chave === "autolesao" ? montarAlertaAutolesao(respostas, new Map(Object.entries(blocosAlerta))) : null;
 
   // Ao escolher a resposta, o alerta entra na área visível: no celular ele nasce abaixo das opções.
   const caixaDoAlerta = useRef<HTMLDivElement>(null);
@@ -107,7 +135,7 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   function atualizar(novas: Respostas) {
     setRespostas(novas);
     salvarRespostasPrumo(novas);
-    if (!iniciou.current && !doPrograma) {
+    if (!iniciou.current && !doPrograma && !doMapa) {
       iniciou.current = true;
       trackPrumo("prumo_diagnostico_iniciado");
     }
@@ -119,6 +147,7 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
       return;
     }
     if (doPrograma) return void salvarSeguranca(atuais);
+    if (doMapa) return void salvarMapa(atuais);
     trackPrumo("prumo_diagnostico_concluido");
     guardarPerguntaPrumo(0);
     enviarEstatisticaPrumo(atuais);
@@ -130,6 +159,13 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
     const resposta = await chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ seguranca: atuais }) }).catch(() => null);
     if (!resposta?.ok) return setNaoSalvou(true);
     router.replace(VOLTA_DA_SEGURANCA);
+  }
+
+  async function salvarMapa(atuais: Respostas) {
+    setNaoSalvou(false);
+    const resposta = await chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ respostas: atuais }) }).catch(() => null);
+    if (!resposta?.ok) return setNaoSalvou(true);
+    setMapaPronto(true);
   }
 
   function escolher(valor: string) {
@@ -147,6 +183,8 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
     // Desmarcar "Remédio de farmácia" ou "Outra droga" apaga a resposta da pergunta que eles abriam.
     atualizar(limparDependentes({ ...respostas, [pergunta.chave]: lista }));
   }
+
+  if (doMapa && (!noPerfil || !pergunta)) return <LoaderTela />;
 
   const valorAtual = respostas[pergunta.chave];
   const selecionado = (valor: string) => (Array.isArray(valorAtual) ? valorAtual.includes(valor as never) : valorAtual === valor);
@@ -166,8 +204,8 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : doPrograma ? setComecou(false) : voltarTela(router, HREF_LP_PRUMO))}
-        rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : doPrograma ? "Voltar" : "Voltar para o início"}
+        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : doMapa ? voltarTela(router, HREF_MAPA) : doPrograma ? setComecou(false) : voltarTela(router, HREF_LP_PRUMO))}
+        rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : doPrograma || doMapa ? "Voltar" : "Voltar para o início"}
         atual={indice + 1}
         total={total}
       />
@@ -207,6 +245,15 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
           {ERRO_SALVAR}
         </p>
       )}
+      <PainelInferior
+        variante="concluido"
+        visivel={mapaPronto}
+        titulo={MAPA_PRONTO.titulo}
+        apoio={MAPA_PRONTO.apoio}
+        rotuloIr={MAPA_PRONTO.botao}
+        hrefIr={HREF_MAPA}
+        onFechar={() => router.replace(HREF_MAPA)}
+      />
     </section>
   );
 }

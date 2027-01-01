@@ -34,7 +34,10 @@ export function ResultadoPrumoVisao({
   resultado,
   respostas,
   profissionais,
+  noPrograma,
 }: {
+  // Dentro do programa (Mapa do meu uso): outro título, sem a oferta do programa nem o rodapé do aparelho.
+  noPrograma?: { titulo: string };
   resultado: ResultadoPrumo;
   respostas: Respostas;
   profissionais?: ProfissionalCadastrado[];
@@ -125,7 +128,7 @@ export function ResultadoPrumoVisao({
   return (
     <>
       <section className="familia-secao familia-resultado-topo">
-        <h1 className="header-large">Seu resultado</h1>
+        <h1 className="header-large">{noPrograma?.titulo ?? "Seu resultado"}</h1>
         <p className="text-large">{resultado.acolhimento.join(" ")}</p>
       </section>
 
@@ -237,6 +240,8 @@ export function ResultadoPrumoVisao({
         </Accordion>
       </section>
 
+      {!noPrograma && (
+        <>
       <section className="familia-secao">
         {vagasAbertas ? (
           <OfertaPrumo
@@ -279,6 +284,8 @@ export function ResultadoPrumoVisao({
           </div>
         )}
       </section>
+        </>
+      )}
     </>
   );
 }

@@ -97,6 +97,8 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 
 **Um nome por ferramenta** (o da tela Ferramentas): Meu plano para a vontade · Se eu escorregar · Meu combinado · Minha meta · Cuidado da semana · Frases para dizer não · Arrumar o ambiente · Meu plano para os próximos meses · Diário · Check-in da semana · Mapa do meu uso · Resolver um problema · Meus pensamentos · Cuidados com o uso · Misturar substâncias · O que me faz bem · Meus motivos · Plano para o dinheiro · Levar ao serviço de saúde · Quem me apoia.
 
+**Mapa do meu uso.** Sem o mapa: "Responda o que falta para ver o seu mapa. As perguntas que você já respondeu não aparecem de novo." + "Montar meu mapa". Antes da semana 2: "O seu mapa completo abre na semana 2." Botão da última vez: "Pensar no último uso". Ao terminar: "Mapa pronto", "Ele fica em Ferramentas para você consultar quando quiser.", "Ver meu mapa".
+
 | Use | Não use |
 |---|---|
 | toque em "Se eu escorregar", em Ferramentas | Contar que usei (presume que a pessoa usou) |
