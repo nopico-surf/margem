@@ -32,6 +32,17 @@ export async function GET(request: Request) {
     tabelas[tabela] = linhas;
   }
 
+  // O contato feito antes do login fica em outra conta (anônima): entra pelo e-mail que o login confirmou.
+  const email = user.email_confirmed_at ? user.email?.trim().toLowerCase() : null;
+  if (email) {
+    const { data, error } = await supabase.from("prumo_contatos").select("*").eq("email", email).neq("user_id", user.id);
+    if (error) {
+      console.error("[prumo] baixar dados: ler contato por e-mail falhou:", error.message);
+      return Response.json({ error: "falha_ao_ler" }, { status: 500 });
+    }
+    tabelas.prumo_contatos = [...(tabelas.prumo_contatos ?? []), ...(data ?? [])];
+  }
+
   return new Response(JSON.stringify({ gerado_em: new Date().toISOString(), tabelas }, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",

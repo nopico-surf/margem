@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { validarCadastro } from "@/lib/apoio/cadastro";
 import { gravarCadastro } from "@/lib/apoio/registro";
 import { CONTATOS } from "@/lib/contatos";
+import { podePedir } from "@/lib/limite-por-ip";
 
 // Cadastro de "Quero fazer parte": grava o profissional como em_analise, com o plano escolhido. Nada é
 // publicado nem cobrado aqui; o Vitor aprova na mão e manda o link de pagamento quando abrir vaga.
@@ -21,6 +22,8 @@ export async function POST(request: Request) {
 
   const validacao = validarCadastro(corpo);
   if (!validacao.ok) return NextResponse.json({ error: validacao.motivo }, { status: 400, headers: SEM_CACHE });
+
+  if (!(await podePedir(request, "cadastro-ip"))) return NextResponse.json({ error: "limite" }, { status: 429, headers: SEM_CACHE });
 
   const gravado = WHATSAPP_DA_MARGEM ? await gravarCadastro(validacao.cadastro, WHATSAPP_DA_MARGEM) : false;
   if (!gravado) return NextResponse.json({ error: "cadastro_indisponivel" }, { status: 503, headers: SEM_CACHE });

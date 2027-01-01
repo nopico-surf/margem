@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   if (typeof corpo.simulacaoId !== "string" || !/^[0-9a-f-]{36}$/.test(corpo.simulacaoId)) return erro("simulacao_invalida", 404);
   const { data: simulacao } = await supabase
     .from("prumo_simulacoes")
-    .select("id, cenario, concluido_em, parou_por_seguranca")
+    .select("id, cenario, concluido_em, parou_por_seguranca, turnos")
     .eq("id", corpo.simulacaoId)
     .eq("user_id", user.id)
     .maybeSingle();
@@ -79,7 +79,9 @@ export async function POST(request: Request) {
   if (corpo.acao === "mensagem") {
     const historico = historicoValido(corpo.historico, true);
     if (!historico) return erro("historico_invalido", 400);
-    const turnos = historico.filter((fala) => fala.autor === "familiar").length;
+    // A contagem é a do banco: o histórico vem do navegador e poderia vir sempre com uma mensagem só.
+    const noBanco = simulacao.turnos ?? 0;
+    const turnos = Math.max(noBanco + 1, historico.filter((fala) => fala.autor === "familiar").length);
     if (turnos > SIMULADOR_MAX_MENSAGENS) return erro("limite_de_mensagens", 400);
 
     // Primeira camada de segurança, antes da IA: os termos do Prumo (P3-T12, item 2).
@@ -88,16 +90,21 @@ export async function POST(request: Request) {
       return Response.json({ tipo: "seguranca", mensagem: null });
     }
 
+    // Reserva o turno antes da IA, para pedidos ao mesmo tempo não passarem juntos.
+    const { data: reservado } = await supabase.from("prumo_simulacoes").update({ turnos }).eq("id", simulacao.id).eq("turnos", noBanco).select("id");
+    if (!reservado?.length) return erro("simulacao_ocupada", 409);
+
     const resposta = await responderComoPersonagem(promptDoPersonagemPrumo(await lerPrompt("personagem"), doPrompt, dados), historico);
     if (!resposta.ok) {
       console.error("[prumo] treino falhou:", resposta.motivo, "detalhe" in resposta ? resposta.detalhe : "");
+      // A fala não saiu: devolve o turno.
+      await supabase.from("prumo_simulacoes").update({ turnos: noBanco }).eq("id", simulacao.id).eq("turnos", turnos);
       return Response.json({ error: "ia_indisponivel", motivo: resposta.motivo }, { status: 503 });
     }
     if (resposta.tipo === "seguranca") {
-      await supabase.from("prumo_simulacoes").update({ parou_por_seguranca: true, turnos }).eq("id", simulacao.id);
+      await supabase.from("prumo_simulacoes").update({ parou_por_seguranca: true }).eq("id", simulacao.id);
       return Response.json({ tipo: "seguranca", mensagem: resposta.mensagem });
     }
-    await supabase.from("prumo_simulacoes").update({ turnos }).eq("id", simulacao.id);
     return Response.json({ tipo: "fala", texto: resposta.texto, turnos, ultima: turnos >= SIMULADOR_MAX_MENSAGENS });
   }
 
@@ -109,7 +116,7 @@ export async function POST(request: Request) {
       console.error("[prumo] retorno do treino falhou:", resultado.motivo, "detalhe" in resultado ? resultado.detalhe : "");
       return Response.json({ error: "ia_indisponivel", motivo: resultado.motivo }, { status: 503 });
     }
-    const turnos = historico.filter((fala) => fala.autor === "familiar").length;
+    const turnos = Math.max(simulacao.turnos ?? 0, historico.filter((fala) => fala.autor === "familiar").length);
     const { error } = await supabase
       .from("prumo_simulacoes")
       .update({ feedback: resultado.feedback, turnos, concluido_em: new Date().toISOString() })

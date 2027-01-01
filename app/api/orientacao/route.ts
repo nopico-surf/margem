@@ -11,11 +11,16 @@ import {
   registrarInteracao,
   salvarRespostaGerada,
 } from "@/lib/supabase";
+import { podePedir } from "@/lib/limite-por-ip";
+
+const TAMANHO_MAXIMO_DO_TEXTO = 2000;
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const texto = typeof body.texto === "string" ? body.texto.trim() : "";
+    const textoCompleto = typeof body.texto === "string" ? body.texto.trim() : "";
+    // O que passa disto não vai pro Gemini nem pro banco. O termo de risco é procurado no texto inteiro.
+    const texto = textoCompleto.slice(0, TAMANHO_MAXIMO_DO_TEXTO);
     const cardIndex = typeof body.cardIndex === "number" ? body.cardIndex : undefined;
     const sessaoId = typeof body.sessaoId === "string" ? body.sessaoId : "";
     const buscarRecursos = body.buscarRecursos === true;
@@ -67,6 +72,7 @@ export async function POST(request: Request) {
 
     // Campo livre sempre chama o Gemini: reaproveitar resposta salva por texto parecido fica pra depois.
     if (!orientation) {
+      if (!(await podePedir(request, "texto-ip"))) return NextResponse.json({ error: "limite" }, { status: 429 });
       const resultado = await gerarOrientacao(texto);
       tempoGeminiMs = resultado.tempoMs;
       if (!resultado.ok) {
@@ -89,7 +95,7 @@ export async function POST(request: Request) {
       respostaId = await salvarRespostaGerada(orientation);
     }
 
-    const risco = detectarRisco(textoOriginal);
+    const risco = detectarRisco(tipoInteracao === "card" ? textoOriginal : textoCompleto);
     if (sessaoId) {
       await registrarInteracao({
         sessaoId,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { catalogoDaProfissao } from "@/lib/apoio/planos";
+import { reservar } from "@/lib/limite-por-ip";
 import { STATUS_QUE_PODEM_BRONZE, buscarPlanoAtual, buscarProfissionalPorToken, temPlanoAtivo } from "@/lib/apoio/registro";
 
 // Dados do link pessoal de pagamento, pra tela do profissional: nome, profissão, plano base e opcional
@@ -24,8 +25,12 @@ export async function POST(request: Request) {
   }
   if (!TOKEN.test(token)) return NextResponse.json({ error: "link_invalido" }, { status: 404, headers: SEM_CACHE });
 
+  // Só o código errado conta: o certo devolve a contagem.
+  const tentativa = await reservar(request, "link-ip");
+  if (!tentativa.permitido) return NextResponse.json({ error: "limite" }, { status: 429, headers: SEM_CACHE });
   const profissional = await buscarProfissionalPorToken(token);
   if (!profissional) return NextResponse.json({ error: "link_invalido" }, { status: 404, headers: SEM_CACHE });
+  await tentativa.devolver();
 
   // Quem já pagou (mês pago longe do fim, ou Pix Automático em vigor) não paga de novo: recebe o plano
   // atual e o próximo vencimento, e pode trocar de plano (situacao "pode_trocar"). Sem plano pago

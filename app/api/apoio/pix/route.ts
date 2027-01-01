@@ -9,6 +9,7 @@ import {
   hojeEmBrasilia,
   type ResultadoAsaas,
 } from "@/lib/asaas";
+import { podePedir, reservar } from "@/lib/limite-por-ip";
 import { encerrarAutorizacoesEmVigor } from "@/lib/apoio/autorizacoes";
 import { normalizarCpfCnpj } from "@/lib/apoio/documento";
 import {
@@ -121,13 +122,18 @@ async function pedidoDeTroca(
 
 // Monta o pedido do profissional a partir do link. Devolve a resposta de erro quando não dá.
 async function pedidoPeloLink(
+  request: Request,
   corpo: Record<string, unknown>,
 ): Promise<{ pedido: PedidoApoio; troca?: Troca } | { downgrade: Downgrade } | { resposta: NextResponse }> {
   const token = typeof corpo.token === "string" ? corpo.token : "";
   if (!TOKEN.test(token)) return { resposta: erro("link_invalido", 404) };
 
+  // Só o código errado conta: o certo devolve a contagem.
+  const tentativa = await reservar(request, "link-ip");
+  if (!tentativa.permitido) return { resposta: erro("limite", 429) };
   const profissional = await buscarProfissionalPorToken(token);
   if (!profissional) return { resposta: erro("link_invalido", 404) };
+  await tentativa.devolver();
   if (corpo.troca === true) return pedidoDeTroca(corpo, profissional);
   if (profissional.situacao === "ja_ativo") return { resposta: erro("plano_ja_ativo", 409) };
 
@@ -201,7 +207,7 @@ export async function POST(request: Request) {
   let pedido: PedidoApoio;
   let troca: Troca | undefined;
   if (corpo.token !== undefined) {
-    const resultado = await pedidoPeloLink(corpo);
+    const resultado = await pedidoPeloLink(request, corpo);
     if ("resposta" in resultado) return resultado.resposta;
     if ("downgrade" in resultado) return aplicarDowngrade(resultado.downgrade);
     if (resultado.pedido.valor === 0 && resultado.pedido.profissionalId) return ativarSemPix(resultado.pedido.profissionalId);
@@ -226,6 +232,8 @@ export async function POST(request: Request) {
     email = typeof corpo.email === "string" ? corpo.email.trim().toLowerCase() : "";
     if (!email || email.length > 254 || !EMAIL.test(email)) return erro("email_invalido", 400);
   }
+
+  if (!(await podePedir(request, "gerar-pix-ip"))) return erro("limite", 429);
 
   if (pedido.profissionalId && !(await cancelarPixPendentes(pedido.profissionalId))) {
     return erro("pagamento_indisponivel", 503, { motivo: "pix_anterior" });

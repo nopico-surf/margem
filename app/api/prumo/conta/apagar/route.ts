@@ -15,6 +15,15 @@ export async function POST(request: Request) {
     console.error("[prumo] apagar conta falhou:", erroPrograma?.message ?? "resposta fora do formato");
     return Response.json({ error: "nao_apagou" }, { status: 500 });
   }
+  // O contato feito antes do login fica em outra conta (anônima): sai pelo e-mail que o login confirmou.
+  const email = sessao.user.email_confirmed_at ? sessao.user.email?.trim().toLowerCase() : null;
+  if (email) {
+    const { error: erroContato } = await sessao.supabase.from("prumo_contatos").delete().eq("email", email);
+    if (erroContato) {
+      console.error("[prumo] apagar contato por e-mail falhou:", erroContato.message);
+      return Response.json({ error: "nao_apagou" }, { status: 500 });
+    }
+  }
   if (outroTemDados) return Response.json({ ok: true });
   const { error } = await sessao.supabase.auth.admin.deleteUser(sessao.user.id);
   if (error) {

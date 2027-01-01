@@ -10,6 +10,7 @@ import {
   ehPrimeiraConsulta,
 } from "@/lib/consulta/registro";
 import { faixaDaConsulta, repasseEmCentavos, valorValido } from "@/lib/consulta/valores";
+import { podePedir } from "@/lib/limite-por-ip";
 import { depsDoSupabase, gravarComPaciente, identificarPaciente } from "@/lib/pacientes/identificar";
 import { normalizarWhatsapp } from "@/lib/pacientes/whatsapp";
 import { buscarProfissionalPorSlug, getServerClient } from "@/lib/supabase";
@@ -64,6 +65,8 @@ export async function POST(request: Request) {
   const seguintes = faixaDaConsulta(profissional.especialidade, false);
   if (!primeiraFaixa || !seguintes) return erro("link_invalido", 404);
   if (!valorValido(corpo.valor, primeiraFaixa) && !valorValido(corpo.valor, seguintes)) return erro("valor_invalido", 400);
+
+  if (!(await podePedir(request, "gerar-pix-ip"))) return erro("limite", 429);
 
   // A página só deixa seguir com WhatsApp válido; sem ele (página antiga aberta, pedido fora da página)
   // o Pix sai do mesmo jeito, sem paciente. identificarPaciente nunca lança.
