@@ -2,3 +2,8 @@
 #admin-pessoas .admin-tabela .btn {
   white-space: nowrap;
 }
+
+/* A tabela tem muitas colunas: aqui o conteúdo usa a tela toda, sem o teto de largura do resto do site. */
+#admin-pessoas .figma-section-inner {
+  max-width: none;
+}
