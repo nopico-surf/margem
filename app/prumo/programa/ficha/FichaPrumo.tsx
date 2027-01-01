@@ -55,7 +55,16 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const aba = useAbaConcluida();
-  const volta = useVoltaExercicio(salvo);
+  const voltaExercicio = useVoltaExercicio(salvo);
+  // Aberta pelo "Editar" do "Se eu escorregar": termina com "Continuar", de volta ao passo de onde saiu.
+  const daCrise = useSearchParams().get("volta") === "escorregar";
+  const volta = daCrise
+    ? () => (
+        <Button tamanho="medium" larguraTotal onClick={() => voltarTela(router, "/prumo/programa/escorregar?tela=3")}>
+          Continuar
+        </Button>
+      )
+    : voltaExercicio;
   const [falhou, setFalhou] = useState(false);
   const [risco, setRisco] = useState(false);
 

@@ -53,6 +53,7 @@ const ROTA = "/api/prumo/programa/escorregar";
 const HREF_AJUDA_AGORA = "/prumo/ajuda-agora";
 const HREF_PLANO_VONTADE = "/prumo/programa/vontade";
 const HREF_COMBINADO = "/prumo/programa/combinado";
+const HREF_FICHA = "/prumo/programa/ficha";
 const HREF_MODULO_1 = "/prumo/programa/semana/1";
 
 type Etapa = "1" | "passou_mal" | "autolesao" | "2" | "3" | "4" | "5" | "6";
@@ -81,6 +82,25 @@ function dadosDoAparelho(): { dados: Dados; temPlano: boolean } {
   return { dados: { ...avisosDaEscorregada(familiasDasRespostas(lerRespostasPrumo())), contatos, combinado: false, gosta }, temPlano };
 }
 
+// A linha desta vez, para quem sai do meio (Editar, plano) e volta ao mesmo passo. As ferramentas carregam a
+// página de novo, por isso fica no aparelho e não na memória.
+const CHAVE_EM_ABERTO = "margem-prumo-escorregada";
+
+function lerEmAberto() {
+  try {
+    return window.sessionStorage.getItem(CHAVE_EM_ABERTO);
+  } catch {
+    return null;
+  }
+}
+
+function guardarEmAberto(id: string | null) {
+  try {
+    if (id) window.sessionStorage.setItem(CHAVE_EM_ABERTO, id);
+    else window.sessionStorage.removeItem(CHAVE_EM_ABERTO);
+  } catch {}
+}
+
 export function EscorregarPrumo({ profissionais }: { profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const parametros = useSearchParams();
@@ -98,7 +118,14 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   useEffect(() => {
     if (recarregarSemGtm()) return;
     let ativo = true;
-    trackPrumo("prumo_escorregada_aberta", { origem: origemDaEscorregada(new URLSearchParams(window.location.search)) });
+    const busca = new URLSearchParams(window.location.search);
+    // Com ?tela na URL é a volta de onde a pessoa saiu; sem, é uma vez nova.
+    const emAberto = lerEmAberto();
+    if (busca.has("tela") && emAberto) id.current = emAberto;
+    else {
+      guardarEmAberto(null);
+      trackPrumo("prumo_escorregada_aberta", { origem: origemDaEscorregada(busca) });
+    }
     const local = dadosDoAparelho();
     (async () => {
       // Com o plano no aparelho, a tela nunca sai daqui por causa da sessão ou do servidor.
@@ -152,7 +179,10 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     const resposta = await enviar({ acao: "estado", estado });
     if (resposta?.ok) {
       const { id: gravado } = ((await resposta.json().catch(() => null)) ?? {}) as { id?: string };
-      if (gravado) id.current = gravado;
+      if (gravado) {
+        id.current = gravado;
+        guardarEmAberto(gravado);
+      }
     }
   }
 
@@ -271,6 +301,11 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
                   </p>
                 ),
             )}
+            <div>
+              <Button variante="transparent" tamanho="medium" semPadding href={`${HREF_FICHA}?id=${dados.lugar || dados.mensagem ? "escorregar" : "motivos"}&volta=escorregar`}>
+                {T.editar}
+              </Button>
+            </div>
           </div>
         )}
         <div className="familia-acoes">
@@ -289,9 +324,6 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
               </Fragment>
             );
           })}
-          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PLANO_VONTADE}>
-            {T.abrirPlano}
-          </Button>
         </div>
         {dados.gosta && dados.gosta.length > 0 && (
           <div className="familia-cartao">
@@ -303,15 +335,21 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             <p className="text-large">{T.tolerancia}</p>
           </div>
         )}
-        {curta ? (
-          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_MODULO_1}>
-            {T.voltarAoModulo}
+        {/* Seguir e abrir o plano ficam fora do bloco das pessoas (01/01/2027). */}
+        <div className="familia-acoes">
+          {curta ? (
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_MODULO_1}>
+              {T.voltarAoModulo}
+            </Button>
+          ) : (
+            <Button tamanho="medium" larguraTotal onClick={() => irPara("4")}>
+              {T.continuar}
+            </Button>
+          )}
+          <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PLANO_VONTADE}>
+            {T.abrirPlano}
           </Button>
-        ) : (
-          <Button tamanho="medium" larguraTotal onClick={() => irPara("4")}>
-            {T.continuar}
-          </Button>
-        )}
+        </div>
       </section>
     );
   }
