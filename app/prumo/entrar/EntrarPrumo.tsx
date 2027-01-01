@@ -118,6 +118,16 @@ export function EntrarPrumo() {
     // O router não muda o que a verificação faz.
   }, []);
 
+  // Quem foi ao Google ou ao Facebook e tocou em "voltar" recebe a tela guardada pelo navegador, com o botão ainda
+  // girando.
+  useEffect(() => {
+    const soltar = (evento: PageTransitionEvent) => {
+      if (evento.persisted) setEntrando(null);
+    };
+    window.addEventListener("pageshow", soltar);
+    return () => window.removeEventListener("pageshow", soltar);
+  }, []);
+
   async function enviar() {
     setSalvando(true);
     setErro(null);
