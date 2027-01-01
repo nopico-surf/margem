@@ -346,7 +346,7 @@ export function VontadePrumo() {
         </Button>
       </div>
     );
-    const topoDoPasso = <TopoComProgresso onVoltar={() => { guardarEscolhas(); etapaAnterior(); }} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} />;
+    const topoDoPasso = <TopoComProgresso onVoltar={() => { guardarEscolhas(); etapaAnterior(); }} rotuloVoltar={T.voltar} atual={etapa + 1} total={naTela} unidade="passo" />;
     const comOpcoes = classe.bloco ? PASSOS_COM_OPCOES[classe.bloco] : undefined;
     if (classe.tipo === "espera" || comOpcoes) {
       const planejado = gatilhoDoPasso(classe);

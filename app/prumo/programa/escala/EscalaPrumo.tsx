@@ -331,6 +331,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           rotuloVoltar="Voltar para a área anterior"
           atual={indice + 1}
           total={AREAS.length}
+          unidade="pergunta"
         />
 
         <header className="familia-titulo">
@@ -495,6 +496,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           rotuloVoltar={passo === 0 ? "Voltar" : "Voltar para a etapa anterior"}
           atual={passo + 1}
           total={TOTAL_PASSOS_META}
+          unidade="passo"
         />
 
         {passo === 0 && (
@@ -700,7 +702,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         <div className="familia-cartao">
           <span className="label-small-medium familia-texto-suave">Seu cuidado · {nomeDaArea(metaSalva.area)}</span>
           <h2 className="header-small">{metaSalva.texto}</h2>
-          <DiasDaMeta
+          <DiasDaMeta contarFaltantes
             key={marcacoesPerdidas}
             dias={metaSalva.dias}
             diasFeitos={destaSemana ? metaSalva.dias_feitos : []}

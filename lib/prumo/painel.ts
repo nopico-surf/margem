@@ -1,4 +1,5 @@
 import { AVISO_TELEFONES } from "./telefones";
+import { comFaltantes } from "./contagem";
 import { dataDoModulo, moduloChegou } from "@/lib/familia/oferta";
 import type { Respostas } from "./diagnostico";
 
@@ -395,8 +396,9 @@ export const TEXTOS_PAINEL_PRUMO = {
   apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",
   naoIniciado: "Ainda não começou",
-  exerciciosFeitos: (feitos: number, total: number) => `${feitos} de ${total} ${total === 1 ? "feito" : "feitos"}`,
-  passosFeitos: (feitos: number) => `${feitos} de ${PASSOS_DA_SEMANA.length} passos feitos`,
+  exerciciosFeitos: (feitos: number, total: number) => comFaltantes(`${feitos} de ${total} ${total === 1 ? "feito" : "feitos"}`, feitos, total),
+  passosFeitos: (feitos: number) => comFaltantes(`${feitos} de ${PASSOS_DA_SEMANA.length} passos feitos`, feitos, PASSOS_DA_SEMANA.length),
+  semanasFeitas: (feitas: number) => comFaltantes(`${feitas} de ${TOTAL_MODULOS_PRUMO} semanas feitas`, feitas, TOTAL_MODULOS_PRUMO),
   disponivel: "Aberta",
   emBreve: "Ainda não abriu",
   liberaEm: (data: string) => `Abre em ${data}`,

@@ -338,7 +338,7 @@ export function PainelPrumo({
               ) : (
                 <>
                   {combinado.tipo === "limite" && combinado.limite && <p className="text-large">{combinado.limite}</p>}
-                  <DiasDaMeta key={marcacoesPerdidas}
+                  <DiasDaMeta contarFaltantes key={marcacoesPerdidas}
                     dias={combinado.dias}
                     diasFeitos={combinado.diasFeitos}
                     semanaInicio={combinado.semanaInicio}
@@ -366,7 +366,7 @@ export function PainelPrumo({
                 <h2 className="header-small">{T.metaTitulo}</h2>
                 <span className="label-small-medium familia-texto-suave">{nomeDaArea(meta.area)}</span>
                 <p className="text-large">{meta.texto}</p>
-                <DiasDaMeta key={marcacoesPerdidas}
+                <DiasDaMeta contarFaltantes key={marcacoesPerdidas}
                   dias={meta.dias}
                   diasFeitos={meta.dias_feitos}
                   semanaInicio={meta.semana_inicio ?? segundaDaSemana(hoje)}
@@ -483,6 +483,7 @@ export function PainelPrumo({
           {semanaAtual.abre && (
             <>
               <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosTitulo}</h3>
+              {semanaAtual.passosFeitos.length > 0 && <p className="text-medium-regular familia-texto-suave">{T.passosFeitos(semanaAtual.passosFeitos.length)}</p>}
               <div className="prumo-itens">
                 {PASSOS_DA_SEMANA.map((passo) => {
                   const exercicios =

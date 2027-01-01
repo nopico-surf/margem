@@ -107,6 +107,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. | A próxima semana abre 7 dias depois, quando você termina |
 | Testou? Como foi? Ajudou, Ajudou em parte, Não ajudou | avalie o seu plano |
 | 1 de 3 feitos (no item dos exercícios), 2 de 4 passos feitos (na lista das semanas) | Ainda não começou (quando já há algo feito) |
+| "2 de 4 passos feitos, faltam 2", "Você respondeu 2 perguntas, faltam 6", "Faltam 8 perguntas" | "3/8", contagem sem dizer quanto falta |
 | Editar cuidado | alterar, mudar o cuidado |
 | Meus pensamentos | histórico de pensamentos |
 

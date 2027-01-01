@@ -29,7 +29,7 @@ import type { ModuloPrumoDados } from "@/lib/prumo/conteudo";
 import { diagnosticoAbreResultado } from "@/lib/prumo/diagnostico";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { HREF_ACAO_PRUMO, hrefTreinoPrumo, ROTULO_ACAO_PRUMO, TEXTOS_MODULO_PRUMO as T } from "@/lib/prumo/modulo";
-import { exercicioFeito, montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
+import { contarExercicios, exercicioFeito, montarPassos, posicaoDoPassoPedido } from "@/lib/prumo/passos-modulo";
 import { diaDeMes, HREFS_PAINEL_PRUMO, passosFeitosDaSemana, semanaCompleta, TEXTOS_PAINEL_PRUMO, TOTAL_MODULOS_PRUMO, type Concluidos } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -223,7 +223,7 @@ function ResumoDoPrumo({ meta, combinado, problema, pedido, continuidade }: { me
       {atual && (
         <>
           <h3 className="header-small">{TEXTOS_PAINEL_PRUMO.combinadoTitulo}</h3>
-          <DiasDaMeta dias={atual.dias} diasFeitos={atual.diasFeitos} semanaInicio={atual.semanaInicio} hoje={hoje} />
+          <DiasDaMeta contarFaltantes dias={atual.dias} diasFeitos={atual.diasFeitos} semanaInicio={atual.semanaInicio} hoje={hoje} />
           <div className="familia-exercicio-acoes">
             <Button variante="secondary" tamanho="medium" larguraTotal href={HREFS_PAINEL_PRUMO.combinado}>
               {TEXTOS_PAINEL_PRUMO.combinadoBotao}
@@ -653,6 +653,11 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
                   if (href?.startsWith("/prumo/programa/")) marcarExercicio(numero, href);
                 }}
               >
+              {contarExercicios(itens, feitos).feitos > 0 && (
+                <p className="text-medium-regular familia-texto-suave" role="status">
+                  {TEXTOS_PAINEL_PRUMO.exerciciosFeitos(contarExercicios(itens, feitos).feitos, contarExercicios(itens, feitos).total)}
+                </p>
+              )}
               <ExercicioSemana
                 modulo={numero}
                 itens={itens}

@@ -53,6 +53,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
       </header>
 
       <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosDaSemana}</h3>
+      {semana.passosFeitos.length > 0 && <p className="text-medium-regular familia-texto-suave">{T.passosFeitos(semana.passosFeitos.length)}</p>}
       <div className="prumo-itens">
         {PASSOS_DA_SEMANA.map((passo) => {
           const feito = semana.passosFeitos.includes(passo.numero);

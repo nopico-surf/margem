@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { GlifoCheckCircle } from "@/components/icons/glifos";
 import { dataDoDia, DIAS, diaMes, resumoDosDias, type Dia } from "@/lib/familia/escala";
+import { comFaltantes } from "@/lib/prumo/contagem";
 
 // Os 7 dias da meta como bolinhas (componentes-parte1, C1). Não existe no Figma: autorizado pelo
 // fundador em 10/11/2026. Dia feito = check verde (planejado ou não); planejado ainda por vir =
@@ -21,6 +22,8 @@ type DiasDaMetaProps = {
   // AAAA-MM-DD do aparelho.
   hoje: string;
   onAlternar?: (data: string) => void;
+  // Só o Prumo: com parte dos dias marcada, o resumo diz quantos faltam.
+  contarFaltantes?: boolean;
 };
 
 type Estado = "feito" | "marcado" | "nao_feito" | "livre";
@@ -29,9 +32,10 @@ const DESCRICAO: Record<Estado, string> = { feito: "concluído", marcado: "plane
 
 export const TEXTO_DIA_FUTURO = "Esse dia ainda não chegou.";
 
-export function DiasDaMeta({ dias, diasFeitos: salvos, semanaInicio, hoje, onAlternar }: DiasDaMetaProps) {
+export function DiasDaMeta({ dias, diasFeitos: salvos, semanaInicio, hoje, onAlternar, contarFaltantes }: DiasDaMetaProps) {
   // Dia futuro nunca conta como feito, mesmo que esteja salvo (marcado quando a regra deixava).
   const diasFeitos = salvos.filter((data) => data <= hoje);
+  const feitosNoPlano = dias.filter((dia) => diasFeitos.includes(dataDoDia(semanaInicio, dia))).length;
   // Retorno do último toque: dia futuro ou a data do dia marcado.
   const [retorno, setRetorno] = useState<string | null>(null);
 
@@ -90,7 +94,9 @@ export function DiasDaMeta({ dias, diasFeitos: salvos, semanaInicio, hoje, onAlt
         })}
       </ul>
       <p className="text-medium-regular familia-texto-suave" aria-live="polite">
-        {resumoDosDias(dias, diasFeitos, semanaInicio)}
+        {contarFaltantes && feitosNoPlano > 0 && feitosNoPlano < dias.length
+          ? comFaltantes(`Você marcou ${feitosNoPlano} dos ${dias.length} dias que escolheu`, feitosNoPlano, dias.length)
+          : resumoDosDias(dias, diasFeitos, semanaInicio)}
       </p>
       {retorno && (
         <p className="text-medium-regular familia-texto-suave" role="status">

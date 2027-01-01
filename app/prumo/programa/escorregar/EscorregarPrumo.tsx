@@ -205,7 +205,18 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
     else irPara("6");
   }
 
-  const topo = <TopoComProgresso onVoltar={() => (podeVoltar ? voltar() : voltarTela(router, destinoDeSaida))} rotuloVoltar="Voltar" />;
+  // Os passos numerados têm contagem. Sem combinado, o 5 é pulado; a versão curta vai até o 3. "Passando mal" e
+  // autolesão são desvios de cuidado, sem contagem.
+  const posicao = etapa === "6" && !dados.combinado ? 5 : Number(etapa) || undefined;
+  const topo = (
+    <TopoComProgresso
+      onVoltar={() => (podeVoltar ? voltar() : voltarTela(router, destinoDeSaida))}
+      rotuloVoltar="Voltar"
+      atual={posicao}
+      total={posicao ? (curta ? 3 : dados.combinado ? 6 : 5) : undefined}
+      unidade="passo"
+    />
+  );
 
   const carrossel = (
     <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psicologo"]} id={idProfissionaisPrumo("psicologo")} origem="prumo-escorregar" />

@@ -37,6 +37,8 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
   );
   if (!semanas) return <EsqueletoFamilia variante="painel" />;
 
+  const feitas = semanas.filter((semana) => semana.estado === "concluida").length;
+
   return (
     <section className="familia-pergunta">
       <div className="familia-pergunta-topo">
@@ -47,6 +49,7 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
       <header className="familia-titulo">
         <h1 className="header-large">{T.programaTitulo}</h1>
         <p className="text-medium-regular familia-texto-suave">{T.programaIntro}</p>
+        {feitas > 0 && <p className="label-medium-medium">{T.semanasFeitas(feitas)}</p>}
       </header>
 
       <div className="prumo-itens">

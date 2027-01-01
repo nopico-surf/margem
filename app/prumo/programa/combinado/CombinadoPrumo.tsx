@@ -1,5 +1,6 @@
 "use client";
 
+import { contagemDaPosicao } from "@/lib/prumo/contagem";
 import { useVoltaExercicio } from "@/lib/prumo/volta-exercicio";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
@@ -234,6 +235,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   }
 
   const passos = (
+    <>
     <ol className="prumo-form-passos" aria-label={T.titulo}>
       {TN.etapas.map((nome, posicao) => (
         <li key={nome} className="prumo-form-passo" data-estado={salvo || posicao < indice ? "feito" : posicao === indice ? "atual" : "adiante"} aria-current={!salvo && posicao === indice ? "step" : undefined}>
@@ -242,6 +244,8 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         </li>
       ))}
     </ol>
+      {!salvo && indice > 0 && <p className="label-small-medium familia-texto-suave">{contagemDaPosicao("passo", indice + 1, TN.etapas.length)}</p>}
+    </>
   );
 
   // O que ela escreveu em "Arrumar o ambiente" para ajudar a cumprir.
@@ -263,7 +267,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
       <div className="familia-cartao">
         <h2 className="header-small">{TEXTOS_PAINEL_PRUMO.combinadoTitulo}</h2>
         {atual.tipo === "limite" && atual.limite && <p className="text-large">{atual.limite}</p>}
-        <DiasDaMeta
+        <DiasDaMeta contarFaltantes
           key={marcacoesPerdidas}
           dias={atual.dias}
           diasFeitos={atual.dias_feitos}

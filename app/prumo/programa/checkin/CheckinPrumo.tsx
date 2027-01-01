@@ -228,6 +228,8 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   }
 
   const topo = <TopoComProgresso onVoltar={voltar} rotuloVoltar="Voltar" atual={indice + 1} total={ordem.length} />;
+  // A devolutiva não é pergunta: nas perguntas a conta é sem ela.
+  const topoDaPergunta = <TopoComProgresso onVoltar={voltar} rotuloVoltar="Voltar" atual={indice + 1} total={ordem.length - 1} unidade="pulavel" />;
   const escolhas = <V extends string | number>(opcoes: ReadonlyArray<{ id: V; rotulo: string }>, valor: V | null, aoEscolher: (id: V) => void, rotulo: string, direcao?: string) => (
     <>
       <div className="familia-chips escala-chips" role="radiogroup" aria-label={rotulo}>
@@ -398,7 +400,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const ultimo = passo === ultimaPergunta;
   return (
     <section className="familia-pergunta">
-      {topo}
+      {topoDaPergunta}
       <header className="familia-titulo">
         <h1 className="header-large">{titulo}</h1>
       </header>
