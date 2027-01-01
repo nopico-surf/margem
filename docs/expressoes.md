@@ -95,7 +95,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 - Botões da página /prumo: "Entrar no Prumo grátis" (principal) e "Mapear meu uso" (secundário). Para a pessoa, as perguntas do começo levam ao "mapa do seu uso"; a palavra "diagnóstico" não aparece em texto do Prumo (01/01/2027), só em "não dá diagnóstico nem orientação médica".
 - Tela antes das perguntas de segurança da semana 1: "Antes de ler a semana 1" e "Responda umas perguntas rápidas. Com isso, o texto da semana mostra os riscos e os cuidados para o seu caso.", com o botão "Responder perguntas".
 
-**Um nome por ferramenta** (o da tela Ferramentas): Meu plano para a vontade · Se eu escorregar · Meu combinado · Minha meta · Cuidado da semana · Frases para dizer não · Arrumar o ambiente · Meu plano para os próximos meses · Diário · Check-in da semana · Mapa do meu uso · Resolver um problema · Meus pensamentos · Cuidados com o uso · Misturar substâncias · O que me faz bem · Meus motivos · Plano para o dinheiro · Levar ao serviço de saúde · Quem me apoia.
+**Um nome por ferramenta** (o da tela Ferramentas): Se eu escorregar · Meu combinado · Minha meta · Cuidado da semana · Frases para dizer não · Arrumar o ambiente · Meu plano para os próximos meses · Diário · Check-in da semana · Mapa do meu uso · Resolver um problema · Meus pensamentos · Cuidados com o uso · Misturar substâncias · O que me faz bem · Meus motivos · Plano para o dinheiro · Levar ao serviço de saúde · Quem me apoia.
 
 **Mapa do meu uso.** Sem o mapa: "Responda o que falta para ver o seu mapa. As perguntas que você já respondeu não aparecem de novo." + "Montar meu mapa". Antes da semana 2: "O seu mapa completo abre na semana 2." Botão da última vez: "Pensar no último uso". Ao terminar: "Mapa pronto", "Ele fica em Ferramentas para você consultar quando quiser.", "Ver meu mapa".
 
@@ -117,7 +117,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 - "Toque num exemplo ou escreva o seu."
 - "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
 - Contato de pessoa: o nome em cima e os botões só "Mandar WhatsApp" e "Ligar".
-- "Para mudar, abra Meu plano para a vontade, em Ferramentas."
+- "Para mudar quem chamar, toque em Vontade, na barra de baixo, e depois em Editar plano."
 - Fichas de texto ficam em `lib/prumo/fichas.ts`. Os 7 dias contam do começo da semana 1, no Prumo e no Fôlego.
 
 ## Grupo no WhatsApp

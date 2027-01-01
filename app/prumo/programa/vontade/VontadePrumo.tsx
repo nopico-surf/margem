@@ -212,6 +212,12 @@ export function VontadePrumo() {
           <ActionButton tamanho="medium" larguraTotal label={T.ligar192} icon="phone" href="tel:192" />
           <ActionButton tamanho="medium" larguraTotal label={T.ligar188} icon="phone" href="tel:188" />
         </div>
+        {/* O único caminho para editar o plano: o item das Ferramentas saiu (01/01/2027). */}
+        <div>
+          <Button variante="transparent" tamanho="medium" semPadding href={`${HREF_VONTADE}?forma=editar`}>
+            {T.editar}
+          </Button>
+        </div>
       </section>
     );
   }

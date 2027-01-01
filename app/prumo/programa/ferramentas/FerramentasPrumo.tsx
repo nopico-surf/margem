@@ -20,7 +20,6 @@ const GRUPOS: { titulo: string; itens: { rotulo: string; apoio: string; href: st
   {
     titulo: "Quando a vontade aperta",
     itens: [
-      { rotulo: "Meu plano para a vontade", apoio: "Veja e mude os passos que aparecem na hora da vontade", href: `${HREFS_PAINEL_PRUMO.vontade}?forma=editar`, chave: "vontade" },
       { rotulo: "Se eu escorregar", apoio: "Usou quando não queria? Veja o que fazer agora", href: HREFS_PAINEL_PRUMO.escorregar },
     ],
   },

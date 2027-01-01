@@ -391,8 +391,8 @@ export const TEXTOS_VONTADE_PRUMO = {
   cadastrarGatilho: "Montar plano",
   quemChamar: "Quem você pode chamar agora",
   quemDoPlano: "Quem chamar",
-  mudarNoPlano: "Para mudar, abra Meu plano para a vontade, em Ferramentas.",
-  escolherNoPlano: "Você ainda não escolheu ninguém. Escolha em Meu plano para a vontade, em Ferramentas.",
+  mudarNoPlano: "Para mudar quem chamar, toque em Vontade, na barra de baixo, e depois em Editar plano.",
+  escolherNoPlano: "Você ainda não escolheu ninguém. Para escolher quem chamar, toque em Vontade, na barra de baixo, e depois em Editar plano.",
   // Uma lista só de pessoas: a do plano. Sem número, o nome não vira botão, e a tela avisa.
   semNumero: (nome: string) => `Falta o número de ${nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui.`,
 };
