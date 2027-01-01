@@ -219,6 +219,9 @@ function guardarPasso(modulo: number, id: string | null) {
   }
 }
 
+// O passo com o ":::escolha id=meta" só segue depois de a pessoa tocar em uma opção.
+const pedeMeta = (passo: { blocos: BlocoMarkdown[] }) => passo.blocos.some((bloco) => bloco.tipo === "escolha" && bloco.id === "meta");
+
 // Troca o passo no endereço sem empilhar no histórico (o Next acompanha o replaceState no useSearchParams).
 function escreverPassoNaUrl(passo: number, lista: boolean) {
   const url = new URL(window.location.href);
@@ -308,7 +311,10 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const daLista = parametros.get("lista") === "1";
   const posicaoGuardada = passos.findIndex((item) => item.id === passoGuardado);
   // Sem pular: só dá para voltar, ou ir ao próximo do mais adiante já aberto. Com o módulo concluído, abre todos.
-  const alcance = concluidoEm ? Math.max(0, passos.length - 1) : Math.min(Math.max(0, passos.length - 1), Math.max(maisLonge, posicaoGuardada, 0) + 1);
+  // Sem meta escolhida, também não passa do passo dela, nem pela lista nem pelo endereço.
+  const passoDaMeta = meta ? -1 : passos.findIndex(pedeMeta);
+  const alcancado = Math.min(Math.max(0, passos.length - 1), Math.max(maisLonge, posicaoGuardada, 0) + 1);
+  const alcance = concluidoEm ? Math.max(0, passos.length - 1) : passoDaMeta < 0 ? alcancado : Math.min(alcancado, passoDaMeta);
   const indice = Math.min(alcance, Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada));
 
   // Semana 1 sem saber o que a pessoa usa: antes do exercício, as perguntas de segurança; depois, volta aqui.
@@ -618,7 +624,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
               {TEXTOS.concluirModulo}
             </Button>
           ) : (
-            <Button tamanho="medium" larguraTotal onClick={() => ir(indice + 1)}>
+            <Button tamanho="medium" larguraTotal disabled={!meta && pedeMeta(passo)} onClick={() => ir(indice + 1)}>
               {TEXTOS.continuar}
             </Button>
           )}

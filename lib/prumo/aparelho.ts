@@ -1,12 +1,17 @@
 "use client";
 
+import { COOKIE_SESSAO } from "../sessao-client";
 import { apagarRespostasPrumo, CHAVE_RESPOSTAS_NOVAS_PRUMO, CHAVES_DAS_RESPOSTAS_PRUMO } from "./respostas-cliente";
 
 // O que o Prumo guarda neste aparelho: as respostas do diagnóstico, o plano para a vontade com os desfechos que
 // ainda não foram (margem-prumo-plano), a data da última abertura do painel (margem-prumo-painel-visto) e
-// qualquer outra chave margem-prumo-. Sai em "Apagar deste aparelho" e ao apagar a conta. "Sair da conta" não
-// apaga nada. O modo discreto (folego_modo_discreto) é do aparelho, das duas áreas, e fica.
-const PREFIXO = "margem-prumo-";
+// qualquer outra chave margem-prumo- ou prumo-modulo- (o passo em que parou em cada semana). Sai em "Apagar
+// deste aparelho" e ao apagar a conta, junto com o que está em TAMBEM_SAEM. "Sair da conta" não apaga nada. O
+// modo discreto (folego_modo_discreto) é do aparelho, das duas áreas, e fica.
+const PREFIXOS = ["margem-prumo-", "prumo-modulo-"];
+// Fora do prefixo: o que as telas de agendar e pagar lembram, os dias sugeridos para a sessão (só os do Prumo),
+// a origem do anúncio e o código anônimo de sessão. O aceite de "Dados e cookies" fica.
+const TAMBEM_SAEM = ["margem-agendar-", "margem-pagar-paciente", "margem-sessao-dias:/api/prumo/", "margem-origem", "margem-anuncio", COOKIE_SESSAO];
 
 // De qual conta são os dados que estão no aparelho (só o user_id).
 const CHAVE_DONO = "margem-prumo-dono";
@@ -21,7 +26,7 @@ function apagarChaves(ficam: string[]) {
     try {
       const armazenamento = window[nome];
       for (const chave of Object.keys(armazenamento)) {
-        if (!chave.startsWith(PREFIXO)) continue;
+        if (!PREFIXOS.some((prefixo) => chave.startsWith(prefixo))) continue;
         if (chave.startsWith(CHAVE_SESSAO) || ficam.includes(chave)) continue;
         armazenamento.removeItem(chave);
       }
@@ -32,6 +37,13 @@ function apagarChaves(ficam: string[]) {
 export function limparAparelhoPrumo() {
   apagarRespostasPrumo();
   apagarChaves([]);
+  try {
+    for (const chave of Object.keys(window.localStorage)) {
+      if (TAMBEM_SAEM.some((inicio) => chave.startsWith(inicio))) window.localStorage.removeItem(chave);
+    }
+    // O código de sessão também pode estar num cookie antigo, que o traria de volta.
+    document.cookie = `${COOKIE_SESSAO}=; path=/; max-age=0`;
+  } catch {}
 }
 
 // Chamada a cada sessão com login. Se os dados são de outra conta, saem antes que qualquer tela os mande para
