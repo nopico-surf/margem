@@ -1360,9 +1360,9 @@ button.prumo-item:focus-visible {
   margin: 0;
 }
 
-/* "Não iniciado" em amarelo (warning-900, o mesmo texto do Badge warning, passa AA sobre o fundo do item). */
+/* "Toque para começar" em verde: é convite, não alerta (01/01/2027). */
 .prumo-nao-iniciado {
-  color: var(--colors-status-warning-900);
+  color: var(--colors-brand-primary-800);
 }
 
 /* Selo do que vale continuar fazendo: o Badge não estica na coluna. */

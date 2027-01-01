@@ -40,7 +40,7 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, abaixo, 
         <span className="label-medium-medium">{titulo}</span>
         {apoio && <span className="text-small-regular familia-texto-suave">{apoio}</span>}
         {naoIniciado && !feito && <span className="text-small-regular prumo-nao-iniciado">{TEXTOS_PAINEL_PRUMO.naoIniciado}</span>}
-        {aviso && <span className="text-small-regular prumo-nao-iniciado">{aviso}</span>}
+        {aviso && <span className={`text-small-regular ${bloqueado ? "familia-texto-suave" : "prumo-nao-iniciado"}`}>{aviso}</span>}
         {selo && <Badge>{selo}</Badge>}
         {acao && (
           <span className="prumo-item-acao">

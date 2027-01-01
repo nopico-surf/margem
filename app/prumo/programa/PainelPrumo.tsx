@@ -33,6 +33,7 @@ import {
   PASSOS_DA_SEMANA,
   proximoPasso,
   publicadosDosModulos,
+  seloDeFeito,
   seloDoRegistro,
   semanasDoPrograma,
   TOTAL_MODULOS_PRUMO,
@@ -71,6 +72,7 @@ type Dados = {
   concluidos: Concluidos;
   inicioSemana1?: string | null;
   passos?: PassosFeitos;
+  passosEm?: Record<number, Record<number, string> | undefined>;
   exercicios?: ExerciciosDasSemanas;
   iniciados?: Iniciados;
   combinado: Combinado | null;
@@ -510,7 +512,13 @@ export function PainelPrumo({
                           : T.passoBloqueado
                         : undefined
                     }
-                    selo={passo.numero === 3 && semanaAtual.passosFeitos.includes(3) ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
+                    selo={
+                      !semanaAtual.passosFeitos.includes(passo.numero)
+                        ? null
+                        : passo.numero === 3
+                          ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia())
+                          : seloDeFeito(dados.passosEm?.[semanaAtual.numero]?.[passo.numero], hojeEmBrasilia())
+                    }
                   />
                   );
                 })}

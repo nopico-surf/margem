@@ -135,8 +135,9 @@
     background: var(--escuro-fundo-aviso);
   }
 
+  /* No escuro o verde 800 não inverte no texto: usa o claro. */
   .prumo-nao-iniciado {
-    color: var(--colors-status-warning-200);
+    color: var(--colors-brand-primary-300);
   }
 
   .familia-aviso-ia {

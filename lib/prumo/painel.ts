@@ -449,11 +449,47 @@ export const HREFS_PAINEL_PRUMO = {
 // (a sugestão do diagnóstico não conta), frases, rede, lista do que faz bem, problema resolvido, um registro no
 // diário e um check-in. "Ver o que fazer" é só consulta e não entra: nunca ganha selo. `null` na entrada é
 // "a leitura falhou": a chave sai do resultado e a tela não mostra selo, para não afirmar o que não sabe.
-export type FerramentaComSelo = "vontade" | "mapa" | "combinado" | "meta" | "frases" | "diario" | "checkin" | "rede" | "gosta" | "problema";
+export type FerramentaComSelo = "vontade" | "mapa" | "combinado" | "meta" | "frases" | "diario" | "checkin" | "rede" | "gosta" | "problema" | "pensamento" | "cuidado" | FichaNoPainel;
+export type FichaNoPainel = "motivos" | "decisao" | "dia_bom" | "pedido" | "escorregar" | "ambiente" | "saude" | "dividas" | "continuidade";
+export const FICHAS_NO_PAINEL: FichaNoPainel[] = ["motivos", "decisao", "dia_bom", "pedido", "escorregar", "ambiente", "saude", "dividas", "continuidade"];
 export type FerramentasIniciadas = Partial<Record<FerramentaComSelo, boolean>>;
 
 type Linha = Record<string, unknown> | null | undefined;
-export type LeiturasDasFerramentas = Record<FerramentaComSelo, { falhou: boolean; dado: Linha | boolean }>;
+// `em` é a data da última gravação, para o selo "Feito hoje / ontem / dia X".
+export type LeiturasDasFerramentas = Record<FerramentaComSelo, { falhou: boolean; dado: Linha | boolean; em?: string | null }>;
+
+// Ação de um ":::exercicio" para a ferramenta que ela abre (01/01/2027): "Toque para começar" só nas da semana.
+const FERRAMENTA_DA_ACAO: Record<string, FerramentaComSelo> = {
+  escala: "cuidado", refazer_escala: "cuidado", meta_pequena: "cuidado", meta_programa: "meta",
+  diario: "diario", combinado: "combinado", frases: "frases", problema: "problema", pensamento: "pensamento",
+  gosta: "gosta", rede: "rede", ultima_vez: "mapa", mapa: "mapa", plano_gatilho: "mapa", escorregar: "escorregar",
+  ...Object.fromEntries(FICHAS_NO_PAINEL.map((ficha) => [`ficha_${ficha}`, ficha])),
+};
+
+export function ferramentasDasAcoes(acoes: string[]): FerramentaComSelo[] {
+  return [...new Set(acoes.flatMap((acao) => FERRAMENTA_DA_ACAO[acao] ?? []))];
+}
+
+// "Feito hoje", "Feito ontem" ou "Feito dia 28/12", pelo dia de Brasília.
+export function seloDeFeito(iso: string | null | undefined, hoje: string): string | null {
+  if (!iso) return null;
+  const dia = new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  const passados = Math.round((Date.parse(hoje) - Date.parse(dia)) / (24 * 60 * 60 * 1000));
+  return passados <= 0 ? "Feito hoje" : passados === 1 ? "Feito ontem" : `Feito dia ${dia.slice(8, 10)}/${dia.slice(5, 7)}`;
+}
+
+// A data de cada ferramenta já usada. Leitura que falhou ou ferramenta vazia não entra.
+export function ferramentasFeitasEm(leituras: LeiturasDasFerramentas): Partial<Record<FerramentaComSelo, string>> {
+  const iniciadas = ferramentasIniciadas(leituras);
+  return Object.fromEntries((Object.keys(iniciadas) as FerramentaComSelo[]).flatMap((chave) => (iniciadas[chave] && leituras[chave].em ? [[chave, leituras[chave].em]] : [])));
+}
+
+// A semana mais adiantada que já abriu: é dela o convite.
+export function semanaDoConvite(concluidos: Concluidos, passos: PassosFeitos, inicio: string | null): number {
+  let semana = 1;
+  while (semana < TOTAL_MODULOS_PRUMO && liberacaoDaSemana(semana + 1, undefined, concluidos, passos, inicio, false).abre) semana++;
+  return semana;
+}
 
 const preenchido = (valor: unknown) => (typeof valor === "string" ? valor.trim().length > 0 : Array.isArray(valor) ? valor.length > 0 : false);
 

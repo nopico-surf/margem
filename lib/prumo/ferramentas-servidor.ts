@@ -161,6 +161,14 @@ function exerciciosDoModulo(modulo: NonNullable<Awaited<ReturnType<typeof lerMod
   return modulo.blocos.flatMap((bloco) => (bloco.tipo === "exercicio" && condicoesBatem(bloco.condicoes, contexto) ? [bloco] : []));
 }
 
+// Ações dos exercícios que a pessoa vê numa semana (o hub de ferramentas convida para elas).
+export async function acoesDaSemana(numero: number, contexto: ReturnType<typeof contextoDosExercicios>) {
+  const modulo = await lerModulo(numero);
+  const acoes = modulo ? exerciciosDoModulo(modulo, contexto).flatMap((bloco) => bloco.acoes) : [];
+  // A meta do programa é escolhida dentro da leitura da semana 1, não num exercício.
+  return numero === 1 ? [...acoes, "meta_programa"] : acoes;
+}
+
 // Exercícios feitos de cada semana que já tem algum (painel do programa).
 export async function exerciciosDasSemanas(supabase: Supabase, userId: string, contexto: ReturnType<typeof contextoDosExercicios>) {
   const { data, error } = await supabase.from("prumo_exercicios").select("modulo, item").eq("user_id", userId);

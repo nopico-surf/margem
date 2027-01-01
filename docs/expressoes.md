@@ -111,6 +111,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | Editar cuidado | alterar, mudar o cuidado |
 | Toque para começar (item aberto que a pessoa nunca usou) | Ainda não começou (parece ferramenta indisponível) |
 | Meus pensamentos | histórico de pensamentos |
+| Feito hoje, Feito ontem, Feito dia 28/12 (selo de ferramenta ou passo já feito) | Concluído, Usado em |
 
 - "Salvo. Fica em Ferramentas."
 - Avisos do plano para a vontade: item novo diz "Passo adicionado", "Pessoa adicionada" ou "Pessoas adicionadas"; edição diz "Passo salvo" ou "Salvo".
