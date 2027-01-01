@@ -102,6 +102,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | Use | Não use |
 |---|---|
 | toque em "Se eu escorregar", em Ferramentas | Contar que usei (presume que a pessoa usou) |
+| Contar minha semana abre em 8 de janeiro. | Contar a semana antes de 7 dias |
 | escreva no exercício "Nome do exercício" | anote no celular, anote num papel |
 | A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. | A próxima semana abre 7 dias depois, quando você termina |
 | Testou? Como foi? Ajudou, Ajudou em parte, Não ajudou | avalie o seu plano |

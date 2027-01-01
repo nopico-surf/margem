@@ -400,7 +400,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   disponivel: "Aberta",
   emBreve: "Ainda não abriu",
   liberaEm: (data: string) => `Abre em ${data}`,
-  contarAbreEm: (data: string) => `Você pode contar como foi a semana a partir de ${data}.`,
+  contarAbreEm: (data: string) => `Contar minha semana abre em ${data}.`,
   liberaDepois: (numero: number) => `Abre quando você terminar a semana ${numero}`,
   passoBloqueado: "Abre depois do passo anterior",
   passosDaSemana: "O que fazer na semana",
