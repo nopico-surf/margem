@@ -1,5 +1,6 @@
 import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { conferirFerramentaDoModulo, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { MAXIMO_GOSTA_PRUMO, SEMANA_DA_LISTA_MAIOR } from "@/lib/prumo/gosta";
 import { liberacaoDaSemana, type Concluidos, type PassosFeitos } from "@/lib/prumo/painel";
 
@@ -17,7 +18,14 @@ export async function GET(request: Request) {
   if ("erro" in conferido) return conferido.erro;
   const { data, error } = await conferido.supabase.from("prumo_lista_gosta").select("itens").eq("user_id", conferido.user.id).maybeSingle();
   if (error) console.error("[prumo] ler lista falhou:", error.message);
-  return Response.json({ gosta: data ?? null, maximo: maximoDaConta(conferido) }, { headers: { "Cache-Control": "no-store" } });
+  // O que ela escreveu em "Meus motivos" que o uso dá: aqui é onde procura outro jeito de ter isso.
+  const motivos = await conferido.supabase.from("prumo_fichas").select("dados").eq("user_id", conferido.user.id).eq("ficha", "motivos").maybeSingle();
+  if (motivos.error) console.error("[prumo] lista: ler motivos falhou:", motivos.error.message);
+  const da = sanitizarFicha("motivos", motivos.data?.dados)?.da;
+  return Response.json(
+    { gosta: data ?? null, maximo: maximoDaConta(conferido), usoDa: typeof da === "string" ? da : "" },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: Request) {

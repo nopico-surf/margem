@@ -83,7 +83,7 @@ No exercício "Meus motivos", você escreve o que o uso te dá, como relaxar ou 
 
 Usar também pode tirar coisas de você: saúde, dinheiro, trabalho ou a convivência com quem você gosta.
 
-No mesmo exercício, você escreve o que quer proteger. Quando der vontade de usar, toque em "Vontade": a sua resposta aparece na tela, para você lembrar.
+No exercício "Meus motivos", você também escreve o que o uso tira de você e o que quer proteger, como a saúde ou uma pessoa. Quando der vontade de usar, toque em "Vontade", na barra de baixo: o que você escreveu aparece na tela, para você lembrar.
 
 ## A sua meta
 
@@ -315,6 +315,38 @@ Responda se você usou. Se usou, diga quanto e como estava a vontade antes: são
 Essas respostas entram no seu mapa, na semana 2. Se esquecer um dia, tudo bem.
 :::
 
+:::exercicio id=profissional acao=ficha_saude,marcar familia=alcool,calmante,remedio_indefinido,opioide,estimulante,nicotina,outra
+**Falar com um profissional (opcional)**
+:::se familia=alcool
+Sobre a bebida: pergunte sobre remédios que ajudam a beber menos ou a parar.
+:::
+:::se familia=calmante
+Antes de parar ou diminuir o calmante, converse com um médico: a redução precisa ser aos poucos.
+:::
+:::se familia=remedio_indefinido
+Sobre o remédio: leve a caixa ou a receita, para saber o que é.
+:::
+:::se familia=opioide
+Sobre os opioides: pergunte sobre o tratamento com remédio.
+:::
+:::se familia=estimulante
+Sobre a cocaína, o crack ou outro estimulante: procure acompanhamento já nesta semana.
+:::
+:::se familia=nicotina
+Sobre o cigarro: peça ajuda para parar. Se você toma remédio psiquiátrico, converse antes de parar.
+:::
+:::se familia=outra
+Sobre o que você usa: conte o que é e peça orientação.
+:::
+Pode ser um psiquiatra parceiro da Margem, que atende online com valor social, ou um médico de graça no posto de saúde (UBS) ou no CAPS AD, que também é do SUS. Toque em "Preencher a ficha" para anotar o que contar na consulta. Quando a consulta estiver marcada, toque em "Marcar como feito".
+:::
+:::exercicio id=profissional_apostas acao=marcar familia=apostas
+**Fazer o teste de apostas do SUS (opcional)**
+No aplicativo Meu SUS Digital tem um teste curto e de graça sobre apostas. Conforme o resultado, o SUS convida você para uma conversa por vídeo com um profissional. Depois de fazer o teste, toque em "Marcar como feito".
+:::
+:::se familia=alcool,calmante,remedio_indefinido,opioide,estimulante,nicotina,outra alerta=!abstinencia
+@profissionais psiquiatra
+:::
 ## Onde pedir ajuda
 
 - **Psicólogos e psiquiatras:** os parceiros da Margem atendem online, com valor social.

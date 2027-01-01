@@ -127,6 +127,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [notas, setNotas] = useState<Notas>({});
   // Escala anterior, pro "módulo 1 → agora" do módulo 7.
   const [anterior, setAnterior] = useState<Notas | null>(null);
+  const [umAno, setUmAno] = useState("");
   const [salvandoEscala, setSalvandoEscala] = useState(false);
 
   // Meta
@@ -160,7 +161,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       const { origem: origemDaUrl, etapa: etapaDaUrl } = lerParametros();
       const resposta = await abrirFerramenta(router, `/prumo/programa/escala${window.location.search}`, ROTA_ESCALA);
       if (!resposta) return;
-      const { escalas } = (await resposta.json()) as { escalas: Escala[] };
+      const { escalas, umAno } = (await resposta.json()) as { escalas: Escala[]; umAno?: string };
+      setUmAno(umAno ?? "");
       const meta = await chamarApi(ROTA_META).then(async (r) => (r?.ok ? ((await r.json()) as { meta: Meta | null }).meta : null));
       const guardado = (await rascunho.ler())?.dados;
       if (!ativo) return;
@@ -369,6 +371,12 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           <h1 className="header-large">{TEXTOS_ESCALA.resultadoTitulo}</h1>
           <p className="text-large">{textoResultado}</p>
         </header>
+
+        {origem === "modulo7" && umAno && (
+          <p className="text-large">
+            Na semana 1, você escreveu como achava que estaria em um ano se nada mudasse: “{umAno}”. Compare com como está hoje.
+          </p>
+        )}
 
         {sugerida && (
           <div className="familia-cartao familia-cartao-destaque">

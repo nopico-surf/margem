@@ -70,7 +70,8 @@ export async function GET(request: Request) {
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
   const plano = salvo.data ? semFraseInventada(sanitizarPlano(salvo.data), respostas, blocos) : planoInicial(respostas, blocos);
   // O que ela quer proteger, escrito em "Meus motivos", já entra como motivo: não se pede duas vezes.
-  const proteger = sanitizarFicha("motivos", motivos.data?.dados)?.proteger;
+  const ficha = sanitizarFicha("motivos", motivos.data?.dados);
+  const proteger = ficha?.proteger;
   if (!plano.motivo && typeof proteger === "string") plano.motivo = proteger;
   const textoDoGatilho = typeof gatilho.data?.gatilho === "string" ? gatilho.data.gatilho : "";
   const planoDoGatilho = typeof gatilho.data?.plano === "string" ? gatilho.data.plano.trim() : "";
@@ -80,6 +81,11 @@ export async function GET(request: Request) {
       plano,
       salvo: Boolean(salvo.data),
       respondeuQuando: respondeuQuando(respostas),
+      // O resto de "Meus motivos" que ajuda na hora: aparece junto do motivo.
+      motivos: {
+        tira: typeof ficha?.tira === "string" ? ficha.tira : "",
+        melhor: typeof ficha?.melhor === "string" ? ficha.melhor : "",
+      },
       gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaSituacao(textoDoGatilho)), plano: planoDoGatilho } : null,
       opcoes: opcoesNaHora(blocos),
       gosta: sanitizarGosta({ itens: gosta.data?.itens }, MAXIMO_GOSTA_PRUMO)?.itens ?? [],

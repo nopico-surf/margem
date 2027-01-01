@@ -2,7 +2,7 @@ import { condicoesBatem } from "@/lib/familia/markdown";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { metaDoPrograma } from "@/lib/prumo/painel";
-import { contarExercicios, exercicioFeito } from "./passos-modulo";
+import { contarExercicios, exercicioFeito, exercicioOpcional } from "./passos-modulo";
 import { naoAutorizado } from "@/lib/familia/auth-servidor";
 import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
@@ -128,7 +128,7 @@ export async function marcarItensPorAcao(supabase: Supabase, userId: string, aco
   for (const { modulo: numero } of data ?? []) {
     const modulo = await lerModulo(Number(numero));
     for (const bloco of modulo?.blocos ?? []) {
-      if (bloco.tipo === "exercicio" && bloco.id && bloco.acoes.some((acao) => acoes.includes(acao))) linhas.push({ user_id: userId, modulo: Number(numero), item: bloco.id });
+      if (bloco.tipo === "exercicio" && bloco.id && !exercicioOpcional(bloco.id) && bloco.acoes.some((acao) => acoes.includes(acao))) linhas.push({ user_id: userId, modulo: Number(numero), item: bloco.id });
     }
   }
   if (!linhas.length) return;

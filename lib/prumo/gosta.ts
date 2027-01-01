@@ -7,6 +7,7 @@ import type { BuscaId } from "../familia/valorizar";
 export const TEXTOS_GOSTA_PRUMO = {
   titulo: "O que te faz bem",
   intro: (maximo: number) => `Escolha até ${maximo} coisas que você gosta de fazer sem usar. Elas aparecem para você na hora da vontade. Se não vier nada, pense no que você curtia antes.`,
+  usoDa: (texto: string) => `Na semana 1, você escreveu o que busca quando usa: “${texto}”. Escolha outra coisa que também te traga isso.`,
   sugestoes: "Toque numa ideia ou escreva a sua.",
   campoRotulo: "Primeira coisa",
   campoRotulo2: "Segunda coisa (opcional)",

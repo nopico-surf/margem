@@ -12,7 +12,11 @@ export const PALAVRAS_POR_PASSO = 150;
 // (usa IA, pede aceite e tem limite por dia: exigir travaria a semana seguinte) e o que só tem diário (é o passo 3).
 const NAO_SEGURAM_O_PASSO = new Set(["simulador", "diario"]);
 
-const seguraOPasso = (item: { acoes: string[] }) => !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao));
+// Opcional (01/01/2027): falar com um profissional não depende só da pessoa, então não trava a semana e só
+// conta como feito quando ela marca.
+export const exercicioOpcional = (id: string) => id.startsWith("profissional");
+
+const seguraOPasso = (item: { id: string; acoes: string[] }) => !exercicioOpcional(item.id) && !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao));
 
 export function exercicioFeito(itens: { id: string; acoes: string[] }[], feitos: Record<string, unknown>) {
   return itens.filter(seguraOPasso).every((item) => Boolean(feitos[item.id]));

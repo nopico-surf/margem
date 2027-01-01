@@ -1,4 +1,5 @@
 import { sanitizarNotas, type OrigemEscala } from "@/lib/familia/escala";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { conferirFerramenta, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 
 // Escala "Como está a sua vida" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T07), em prumo_escala_vida.
@@ -21,7 +22,11 @@ export async function GET(request: Request) {
     console.error("[prumo] ler escala falhou:", error.message);
     return Response.json({ error: "falha_ao_ler" }, { status: 500 });
   }
-  return Response.json({ escalas: data ?? [] }, { headers: { "Cache-Control": "no-store" } });
+  // "Daqui a um ano, se nada mudar", de "Meus motivos": volta quando ela dá as notas de novo.
+  const motivos = await supabase.from("prumo_fichas").select("dados").eq("user_id", user.id).eq("ficha", "motivos").maybeSingle();
+  if (motivos.error) console.error("[prumo] escala: ler motivos falhou:", motivos.error.message);
+  const umAno = sanitizarFicha("motivos", motivos.data?.dados)?.um_ano;
+  return Response.json({ escalas: data ?? [], umAno: typeof umAno === "string" ? umAno : "" }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {

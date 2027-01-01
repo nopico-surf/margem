@@ -32,6 +32,7 @@ export function GostaPrumo() {
   const [lido, setLido] = useState(false);
   const [itens, setItens] = useState(["", ""]);
   const [maximo, setMaximo] = useState(2);
+  const [usoDa, setUsoDa] = useState("");
   const [salvando, setSalvando] = useState(false);
   const [falhou, setFalhou] = useState(false);
   const [verTodos, setVerTodos] = useState(false);
@@ -44,9 +45,10 @@ export function GostaPrumo() {
     (async () => {
       const resposta = await abrirFerramenta(router, `${HREF_PAINEL_PRUMO}/gosta`, ROTA);
       if (!resposta || !ativo) return;
-      const { gosta, maximo } = (await resposta.json()) as { gosta: { itens: string[] } | null; maximo: number };
+      const { gosta, maximo, usoDa } = (await resposta.json()) as { gosta: { itens: string[] } | null; maximo: number; usoDa?: string };
       if (!ativo) return;
       setMaximo(maximo);
+      setUsoDa(usoDa ?? "");
       if (gosta) setItens(gosta.itens.length > 1 ? gosta.itens : [gosta.itens[0] ?? "", ""]);
       setLido(true);
     })();
@@ -114,6 +116,7 @@ export function GostaPrumo() {
       <header className="familia-titulo">
         <h1 className="header-large">{T.titulo}</h1>
         <p className="text-large">{T.intro(maximo)}</p>
+        {usoDa && <p className="text-large">{T.usoDa(usoDa)}</p>}
       </header>
 
       <p className="text-medium-regular familia-texto-suave">{T.sugestoes}</p>

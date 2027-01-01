@@ -26,6 +26,7 @@ export const FICHAS = {
     apoio: "Escreva o que o uso te dá, o que ele tira de você e o que te ajuda. Preencha só o que fizer sentido.",
     campos: [
       { id: "da", tipo: "texto", rotulo: "O que o uso dá para você?", exemplos: ["Relaxar", "Dormir", "Esquecer um problema", "Me soltar com as pessoas", "Aguentar o ritmo", "Esperança de ganhar"] },
+      { id: "tira", tipo: "texto", rotulo: "O que o uso tira de você?", exemplos: ["Saúde", "Dinheiro", "Trabalho", "Convivência com quem gosto"] },
       { id: "melhor", tipo: "texto", rotulo: "O que ficaria melhor se você usasse menos?" },
       { id: "proteger", tipo: "texto", rotulo: "O que você quer proteger?", exemplos: ["Uma pessoa", "A saúde", "O dinheiro", "O trabalho"] },
       { id: "um_ano", tipo: "texto", rotulo: "Se nada mudar, como você vai estar daqui a um ano?" },

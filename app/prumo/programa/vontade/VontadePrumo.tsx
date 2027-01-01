@@ -214,6 +214,18 @@ export function VontadePrumo() {
   // O que a pessoa já cadastrou para este passo: com conteúdo, ele vem em destaque (rotulo + conteudo) e a sugestão da
   // Margem fica abaixo como referência. Sem nada cadastrado, vale a sugestão e um botão para cadastrar (acao).
   type Detalhe = { rotulo: string | null; conteudo?: React.ReactNode; acao?: React.ReactNode; ligacao?: boolean };
+  // De "Meus motivos": o que o uso tira e o que fica melhor usando menos.
+  const extras = [
+    { rotulo: "Você escreveu que o uso tira de você", texto: guardado.motivos?.tira },
+    { rotulo: "Você escreveu que, usando menos, fica melhor", texto: guardado.motivos?.melhor },
+  ].filter((item) => item.texto);
+  const Extras = () =>
+    extras.map((item) => (
+      <p key={item.rotulo} className="text-large">
+        <strong>{item.rotulo}:</strong> {item.texto}
+      </p>
+    ));
+
   function detalheDoPasso(classe: PassoClassificado): Detalhe {
     const cadastrar = (rotulo: string, href: string, ligacao = false): Detalhe => ({
       rotulo: null,
@@ -232,7 +244,7 @@ export function VontadePrumo() {
       ),
     });
     if (classe.tipo === "motivo") {
-      return plano.motivo ? { rotulo: T.seuMotivo, conteudo: plano.motivo } : cadastrar(T.cadastrarMotivo, hrefCadastrar("motivo"));
+      return plano.motivo ? { rotulo: T.seuMotivo, conteudo: <>{plano.motivo}<Extras /></> } : cadastrar(T.cadastrarMotivo, hrefCadastrar("motivo"));
     }
     if (classe.tipo === "frase") {
       return plano.frase ? { rotulo: T.suaFrase, conteudo: <span className="familia-fala">{plano.frase}</span> } : cadastrar(T.cadastrarFrase, hrefCadastrar("frase"));
@@ -338,6 +350,8 @@ export function VontadePrumo() {
           <strong>{T.motivo}</strong> {plano.motivo}
         </p>
       )}
+
+      {!cobertos("motivo") && <Extras />}
 
       {plano.frase && !cobertos("frase") && <p className="familia-fala text-large">{plano.frase}</p>}
 

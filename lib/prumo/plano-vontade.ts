@@ -169,6 +169,8 @@ export type GuardadoNoAparelho = {
   // A pessoa respondeu quando a vontade aparece: só então a tela diz que o campo veio das respostas dela.
   respondeuQuando?: boolean;
   opcoes: string[];
+  // De "Meus motivos": o que o uso tira e o que fica melhor usando menos.
+  motivos?: { tira: string; melhor: string };
   // "O que me faz bem" (até 6 itens), para mostrar na crise sem depender da rede.
   gosta?: string[];
   pendentes: Array<{ desfecho: Desfecho; quando: string }>;
@@ -187,6 +189,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
           ? { titulo: textoCurto(gatilho.titulo, 200), plano: textoCurto(gatilho.plano, MAXIMO_TEXTO_PLANO) }
           : null,
       respondeuQuando: lido.respondeuQuando === true,
+      motivos: { tira: textoCurto((lido.motivos as Record<string, unknown> | undefined)?.tira, MAXIMO_TEXTO_PLANO), melhor: textoCurto((lido.motivos as Record<string, unknown> | undefined)?.melhor, MAXIMO_TEXTO_PLANO) },
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
       gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)
