@@ -147,3 +147,9 @@ Coisas que custaram tempo antes e vão custar de novo.
 5. **Até 18/09/2026, havia um único `:root` de 20 variáveis contra 260 no Figma**, minificado em uma linha de `app/globals.css`, mais 13 arquivos de override, sem fonte única de token. Resolvido nesse mesmo dia: `app/tokens.css` gera as 259 variáveis do Figma como fonte única, e os 13 arquivos de override viraram 10, um por tela. Ver `spec-visual.md` seção 10.
 6. **Na API do Figma, o estilo da Inter é `"Semi Bold"` com espaço**, não `"SemiBold"`.
 7. **Em 18/09/2026, todo onboarding e toda a parte de proteção de dados existiam só no código**, sem componente no Figma.
+
+## Tela que abre direto
+
+Decidido em 01/01/2027. Ficha ou ferramenta que abre também pela tela Ferramentas se entende sem o texto do exercício: o texto de cima diz sobre o que preencher e para quê, e cada rótulo de campo se entende sozinho.
+
+Pergunta que pode soar como investigação (ex.: onde a pessoa consegue o que usa) leva embaixo do campo uma frase curta dizendo para que serve e que não precisa dizer nomes ou endereços (01/01/2027).

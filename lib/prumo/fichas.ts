@@ -7,7 +7,7 @@
 export type Opcao = { valor: string; rotulo: string };
 
 export type CampoDaFicha =
-  | { id: string; tipo: "texto"; rotulo: string; exemplos?: string[] }
+  | { id: string; tipo: "texto"; rotulo: string; exemplos?: string[]; explicacao?: string }
   | { id: string; tipo: "chips"; rotulo: string; opcoes: Opcao[] }
   // Linhas que a pessoa preenche: começa com `linhas` e cresce até MAXIMO_LINHAS.
   | { id: string; tipo: "linhas"; rotulo: string; linhas: number; colunas: { id: string; rotulo: string }[]; exemplos?: string[] };
@@ -43,15 +43,21 @@ export const FICHAS = {
   },
   saude: {
     titulo: "Levar ao serviço de saúde",
-    apoio: "Preencha e mostre na UBS ou no CAPS AD, junto com a receita, se tiver.",
+    apoio: "Para mostrar a um psicólogo ou psiquiatra parceiro, ou levar à UBS ou ao CAPS AD, preencha o que você souber sobre o que usa.",
     campos: [
-      { id: "nome", tipo: "texto", rotulo: "Nome na caixa ou como chamam" },
-      { id: "origem", tipo: "texto", rotulo: "De onde vem" },
-      { id: "quando", tipo: "texto", rotulo: "Que horas você usa" },
-      { id: "antes", tipo: "texto", rotulo: "O que você sente antes" },
-      { id: "mistura", tipo: "texto", rotulo: "Com o que você mistura" },
-      { id: "depois", tipo: "texto", rotulo: "O que o corpo sente depois" },
-      { id: "perguntar", tipo: "texto", rotulo: "O que você quer perguntar" },
+      { id: "nome", tipo: "texto", rotulo: "Qual substância ou remédio você usa" },
+      {
+        id: "origem",
+        tipo: "texto",
+        rotulo: "Onde você consegue o que usa",
+        exemplos: ["Farmácia", "Internet", "Outra pessoa"],
+        explicacao: "Isso ajuda o profissional a te orientar. Não precisa dizer nomes ou endereços.",
+      },
+      { id: "quando", tipo: "texto", rotulo: "Que horas você costuma usar" },
+      { id: "antes", tipo: "texto", rotulo: "O que você sente antes de usar" },
+      { id: "mistura", tipo: "texto", rotulo: "O que você usa junto com isso" },
+      { id: "depois", tipo: "texto", rotulo: "Como o corpo fica depois que você usa" },
+      { id: "perguntar", tipo: "texto", rotulo: "O que você quer perguntar sobre isso" },
     ],
   },
   dividas: {

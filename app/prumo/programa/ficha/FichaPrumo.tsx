@@ -202,6 +202,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
             onEscolher={(exemplo) => mudar(campo.id, exemplo)}
           />
           {entrada}
+          {campo.explicacao && <p className="text-medium-regular familia-texto-suave">{campo.explicacao}</p>}
         </div>
       );
     }
