@@ -35,7 +35,7 @@ async function conferir(request: Request) {
   const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
-  const acesso = await acessoAoPrograma(supabase, user);
+  const acesso = await acessoAoPrograma(supabase, user, { crise: true });
   if (!acesso.ok) return { erro: Response.json({ error: acesso.erro }, { status: 403 }) };
   const { data: perfil, error } = await supabase.from("prumo_perfis").select("consentimento_dados_em, respostas").eq("user_id", user.id).maybeSingle();
   if (error) {

@@ -11,11 +11,11 @@ type Supabase = NonNullable<Awaited<ReturnType<typeof usuarioDoPrograma>>>["supa
 
 // Ferramenta fora da trava semanal: confere o acesso e o aceite, nunca a semana.
 // Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil".
-export async function conferirFerramenta(request: Request) {
+export async function conferirFerramenta(request: Request, { crise = false } = {}) {
   const sessao = await usuarioDoPrograma(request);
   if (!sessao) return { erro: naoAutorizado() };
   const { user, supabase } = sessao;
-  const acesso = await acessoAoPrograma(supabase, user);
+  const acesso = await acessoAoPrograma(supabase, user, { crise });
   if (!acesso.ok) return { erro: Response.json({ error: acesso.erro }, { status: 403 }) };
   const { data: perfil, error } = await supabase
     .from("prumo_perfis")

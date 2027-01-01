@@ -35,7 +35,7 @@ const falhaAoSalvar = (mensagem: string) => {
 };
 
 export async function GET(request: Request) {
-  const conferido = await conferirFerramenta(request);
+  const conferido = await conferirFerramenta(request, { crise: true });
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase, perfil } = conferido;
 
@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const conferido = await conferirFerramenta(request);
+  const conferido = await conferirFerramenta(request, { crise: true });
   if ("erro" in conferido) return conferido.erro;
   const { user, supabase } = conferido;
   const corpo = (await request.json().catch(() => null)) as { acao?: unknown; id?: unknown; estado?: unknown; antes?: unknown; combinado?: unknown } | null;

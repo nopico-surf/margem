@@ -84,7 +84,10 @@ test("acesso ao programa: conta com login entra quando deixou o contato", async 
   process.env.PRUMO_TESTADORES = " Teste@Exemplo.com ,outra@exemplo.com";
   try {
     const conta = { id: "u1", email: "pessoa@exemplo.com" };
-    assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }), conta), { ok: true, testador: false });
+    assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }, [], [{ user_id: "u1" }]), conta), { ok: true, testador: false });
+    // Acesso já liberado sem contato: pede o cadastro, menos no plano da vontade e no "Se escorregar".
+    assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }), conta), { ok: false, erro: "sem_contato" });
+    assert.deepEqual(await acessoAoPrograma(banco({ user_id: "u1" }), conta, { crise: true }), { ok: true, testador: false });
     const gravadas = [];
     assert.deepEqual(await acessoAoPrograma(banco(null, gravadas), conta), { ok: false, erro: "sem_contato" });
     assert.deepEqual(gravadas, []);
