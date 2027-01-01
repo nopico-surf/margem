@@ -18,6 +18,8 @@ type ItemPrumoProps = {
   aside?: ReactNode;
   // Ação de editar, adicionar ou cadastrar: botão transparente sem padding lateral, abaixo do texto (22/12/2026).
   acao?: string;
+  // O que a pessoa preenche para este item, dentro do mesmo cartão (só em item com `acao`).
+  abaixo?: ReactNode;
   feito?: boolean;
   atual?: boolean;
   bloqueado?: boolean;
@@ -29,7 +31,7 @@ type ItemPrumoProps = {
   onClick?: () => void;
 };
 
-export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, atual, bloqueado, naoIniciado, selo, aviso, href, onClick }: ItemPrumoProps) {
+export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, abaixo, feito, atual, bloqueado, naoIniciado, selo, aviso, href, onClick }: ItemPrumoProps) {
   const conteudo = (
     <>
       {numero !== undefined && <span className="prumo-item-n label-medium-medium">{feito ? <IconeFeito /> : numero}</span>}
@@ -47,6 +49,7 @@ export function ItemPrumo({ titulo, rotulo, apoio, numero, aside, acao, feito, a
             </Button>
           </span>
         )}
+        {abaixo && <span className="prumo-item-abaixo">{abaixo}</span>}
       </span>
       {aside && <span className="prumo-item-aside label-small-medium">{aside}</span>}
     </>

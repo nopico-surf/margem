@@ -48,8 +48,14 @@ export const BLOCOS_NA_HORA = [
 // Opções a mais do campo "O que fazer nos primeiros 15 minutos".
 export const OPCOES_NA_HORA_EXTRA = ["Comer alguma coisa", "Tomar um banho", "Sair do lugar onde estou", "Ligar para alguém"];
 
+// No resultado não há campo para o motivo, e o bloco manda anotar no celular. No plano o campo existe, então o passo
+// perde essa parte (01/01/2027). Planos já salvos com a frase antiga são trocados na leitura.
+const MOTIVO_NO_RESULTADO = "Lembre do seu motivo. Vale deixar escrito no celular, com as suas palavras, o que você quer proteger.";
+export const MOTIVO_NO_PLANO = "Lembre do seu motivo para parar ou diminuir.";
+const passoDoPlano = (passo: string) => (passo === MOTIVO_NO_RESULTADO ? MOTIVO_NO_PLANO : passo);
+
 export function opcoesNaHora(blocos: Blocos) {
-  const doResultado = BLOCOS_NA_HORA.map((id) => (blocos.get(id) ?? []).join(" ")).filter(Boolean);
+  const doResultado = BLOCOS_NA_HORA.map((id) => passoDoPlano((blocos.get(id) ?? []).join(" "))).filter(Boolean);
   return [...doResultado, ...OPCOES_NA_HORA_EXTRA];
 }
 
@@ -77,6 +83,17 @@ export function tipoDoPasso(passo: string, opcoes: string[]): PassoClassificado 
   return { tipo: "texto" };
 }
 
+// A sequência da hora da vontade, igual na crise e na edição (01/01/2027): os passos do plano e, depois, o que a
+// pessoa preenche e nenhum passo mostra, cada um como um passo. A frase e quem chamar entram sempre; o motivo, só
+// se já foi escrito. `indice` é a posição em na_hora, e null nesses passos fixos. Eles não contam no limite de 5.
+export type PassoDaHora = PassoClassificado & { indice: number | null };
+
+export function passosDaHora(plano: PlanoVontade, opcoes: string[]): PassoDaHora[] {
+  const doPlano: PassoDaHora[] = plano.na_hora.map((passo, indice) => ({ ...tipoDoPasso(passo, opcoes), indice }));
+  const fixos: TipoPasso[] = [...(plano.motivo ? ["motivo" as const] : []), "frase", "contatos"];
+  return [...doPlano, ...fixos.filter((tipo) => !doPlano.some((passo) => passo.tipo === tipo)).map((tipo) => ({ tipo, indice: null }))];
+}
+
 function textoCurto(valor: unknown, maximo: number) {
   return typeof valor === "string" ? valor.replace(/\s+/g, " ").trim().slice(0, maximo) : "";
 }
@@ -101,7 +118,7 @@ export function semFraseInventada(plano: PlanoVontade, respostas: Respostas | nu
 export function sanitizarPlano(entrada: unknown): PlanoVontade {
   const bruto = (entrada && typeof entrada === "object" ? entrada : {}) as Record<string, unknown>;
   const naHora = Array.isArray(bruto.na_hora)
-    ? [...new Set(bruto.na_hora.map((item) => textoCurto(item, MAXIMO_TEXTO_PLANO)).filter(Boolean))].slice(0, MAXIMO_NA_HORA)
+    ? [...new Set(bruto.na_hora.map((item) => passoDoPlano(textoCurto(item, MAXIMO_TEXTO_PLANO))).filter(Boolean))].slice(0, MAXIMO_NA_HORA)
     : [];
   const contatos = Array.isArray(bruto.contatos)
     ? bruto.contatos
@@ -197,7 +214,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
             typeof item?.rotulo === "string" && typeof item.texto === "string" ? [{ rotulo: textoCurto(item.rotulo, 80), texto: textoCurto(item.texto, 600) }] : [],
           )
         : [],
-      opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
+      opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string").map(passoDoPlano) : [],
       gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)
         ? lido.pendentes.flatMap((item) => {
@@ -240,7 +257,6 @@ export const TEXTOS_VONTADE_PRUMO = {
   criseEmergencia: AVISO_TELEFONES,
   proximoPasso: "Próximo passo",
   irParaOFim: "Terminar os passos",
-  verMaisPassos: (quantos: number) => `Ver mais passos (${quantos})`,
   // [O que me faz bem] Os itens que a pessoa escreveu na lista, lembrados na crise e depois de escorregar.
   gostaLembrete: (itens: string[]) => `Você contou que isto te faz bem: ${itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}` : itens[0]}.`,
   // Espera de 15 minutos (módulo 3): só uma contagem na tela, sem aviso nem notificação.
@@ -255,7 +271,7 @@ export const TEXTOS_VONTADE_PRUMO = {
   falhaAoSalvar: "Não deu para salvar agora. Tente de novo.",
   // Edição do plano.
   planoTitulo: "Meu plano para a vontade",
-  planoApoio: "Na hora da vontade, estes passos aparecem um por vez. Dá para ter até 5: os nossos ou os seus.",
+  planoApoio: "Na hora da vontade, estes passos aparecem um por vez.",
   passosDoPlano: "Seus passos, nesta ordem",
   sugestaoDaMargem: "Sugestão da Margem",
   escritoPorVoce: "Escrito por você",
@@ -266,6 +282,9 @@ export const TEXTOS_VONTADE_PRUMO = {
   escreverOMeu: "Escrever meu passo",
   planoCheio: `Você já tem ${MAXIMO_NA_HORA} passos. Para trocar, toque em um deles e tire do plano.`,
   verComoFica: "Ver como fica",
+  salvarPlano: "Salvar plano",
+  adicionarPasso: "Adicionar passo",
+  motivoNoPasso: (motivo: string) => `Seu motivo: ${motivo || "ainda em branco"}`,
   passoSalvo: "Passo salvo",
   planoSalvoCurto: "Salvo",
   passoTirado: "Passo tirado do plano",
@@ -278,7 +297,6 @@ export const TEXTOS_VONTADE_PRUMO = {
   cancelar: "Cancelar",
   tirarDoPlano: "Tirar passo",
   voltarAoPlano: "Voltar ao plano",
-  outrosCampos: "O que mais entra no plano",
   ainda_nao_escrito: "Ainda em branco",
   cadastrar: "Preencher",
   // Passos que mostram o que a pessoa já cadastrou.

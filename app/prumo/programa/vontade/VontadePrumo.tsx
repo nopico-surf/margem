@@ -21,10 +21,9 @@ import { rotuloDaSituacao } from "@/lib/prumo/diario";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import {
   DESFECHOS,
-  PASSOS_POR_VEZ,
+  passosDaHora,
   semNumero,
   TEXTOS_VONTADE_PRUMO as T,
-  tipoDoPasso,
   tituloAntigoDoGatilho,
   tituloDoGatilho,
   type Desfecho,
@@ -85,7 +84,6 @@ export function VontadePrumo() {
   const { etapa, irPara, trocar, concluir, voltar: voltarEtapa, podeVoltar } = useEtapaNaUrl(-1, () => null, true);
   const setEtapa = irPara;
   const etapaAnterior = () => (podeVoltar ? voltarEtapa() : trocar(etapa - 1));
-  const [visiveis, setVisiveis] = useState(PASSOS_POR_VEZ);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -139,7 +137,7 @@ export function VontadePrumo() {
   const plano = guardado.plano;
   const contatos = plano.contatos.filter((contato) => contato.telefone);
   const passos = plano.na_hora;
-  const classificados = passos.map((passo) => tipoDoPasso(passo, guardado.opcoes));
+  const classificados = passosDaHora(plano, guardado.opcoes);
   // O plano salvo para a situação do passo (pelo título, no jeito de hoje ou no antigo que ficou no aparelho).
   const gatilhoDoPasso = (classe: PassoClassificado) => {
     if (!classe.gatilho || !guardado.gatilho) return null;
@@ -148,7 +146,7 @@ export function VontadePrumo() {
   };
   const gatilhoCoberto = classificados.some((classe) => gatilhoDoPasso(classe));
   const cobertos = (tipo: PassoClassificado["tipo"]) => classificados.some((classe) => classe.tipo === tipo);
-  const naTela = Math.min(visiveis, passos.length);
+  const naTela = classificados.length;
   const restanteDaEspera = esperaDesde === null ? 0 : Math.max(0, Math.ceil((esperaDesde + 15 * 60 * 1000 - agora) / 1000));
   const noFim = etapa >= naTela;
 
@@ -263,6 +261,9 @@ export function VontadePrumo() {
     return { rotulo: null };
   }
 
+  // O título dos passos fixos (motivo, frase e quem chamar), que não vêm do texto do plano.
+  const tituloDoFixo = (tipo: PassoClassificado["tipo"]) => (tipo === "motivo" ? T.seuMotivo : tipo === "frase" ? T.suaFrase : T.quemChamar);
+
   function AvisoSemNumero() {
     return semNumero(plano.contatos).map((contato) => (
       <p key={contato.nome} className="text-medium-regular familia-texto-suave">
@@ -291,7 +292,6 @@ export function VontadePrumo() {
   // ===== Crise: um passo por tela =====
   if (!noFim) {
     const ultimoNaTela = etapa === naTela - 1;
-    const restantes = passos.length - naTela;
     const detalhe = detalheDoPasso(classificados[etapa]);
     return (
       <section className="familia-pergunta prumo-fluxo">
@@ -300,13 +300,15 @@ export function VontadePrumo() {
           <>
             <h1 className="header-large">{detalhe.rotulo}</h1>
             <div className="familia-cartao text-large">{detalhe.conteudo}</div>
-            <p className="text-medium-regular familia-texto-suave">
-              {T.sugestaoEditada}: {passos[etapa]}
-            </p>
+            {classificados[etapa].indice !== null && (
+              <p className="text-medium-regular familia-texto-suave">
+                {T.sugestaoEditada}: {passos[etapa]}
+              </p>
+            )}
           </>
         ) : (
           <>
-            <h1 className="header-large">{passos[etapa]}</h1>
+            <h1 className="header-large">{passos[etapa] ?? tituloDoFixo(classificados[etapa].tipo)}</h1>
             {detalhe.acao}
           </>
         )}
@@ -314,21 +316,6 @@ export function VontadePrumo() {
           <Button variante={detalhe.ligacao ? "secondary" : "primary"} tamanho="medium" larguraTotal onClick={() => setEtapa(etapa + 1)}>
             {ultimoNaTela ? T.irParaOFim : T.proximoPasso}
           </Button>
-          {ultimoNaTela && restantes > 0 && (
-            <div>
-              <Button
-                variante="transparent"
-                tamanho="medium"
-                semPadding
-                onClick={() => {
-                  setVisiveis(naTela + PASSOS_POR_VEZ);
-                  setEtapa(etapa + 1);
-                }}
-              >
-                {T.verMaisPassos(restantes)}
-              </Button>
-            </div>
-          )}
         </div>
       </section>
     );

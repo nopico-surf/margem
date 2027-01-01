@@ -21,6 +21,8 @@ registerHooks({
 const { lerBlocos, PALAVRAS_PROIBIDAS } = await import("../lib/familia/resultado.ts");
 const {
   lerGuardado,
+  MOTIVO_NO_PLANO,
+  passosDaHora,
   MAXIMO_CONTATOS,
   MAXIMO_NA_HORA,
   OPCOES_NA_HORA_EXTRA,
@@ -43,7 +45,7 @@ const bloco = (id) => blocos.get(id).join(" ");
 test("planoInicial: o plano do resultado, pelo gatilho principal e pelo estágio", () => {
   const plano = planoInicial({ gatilhos: ["estresse", "pessoas"], estagio: "QUER_PARAR", substancias: ["alcool"] }, blocos);
   assert.equal(plano.quando, bloco("QUANDO_ESTRESSE"));
-  assert.deepEqual(plano.na_hora, [bloco("NA_HORA_ESPERAR"), bloco("NA_HORA_MOTIVO"), bloco("NA_HORA_ESTRESSE")]);
+  assert.deepEqual(plano.na_hora, [bloco("NA_HORA_ESPERAR"), MOTIVO_NO_PLANO, bloco("NA_HORA_ESTRESSE")]);
   assert.equal(plano.frase, bloco("FRASE_QUER_PARAR"));
   assert.deepEqual(plano.contatos, []);
   assert.equal(plano.motivo, "");
@@ -53,7 +55,7 @@ test("planoInicial: sem diagnóstico, as regras do resultado com respostas vazia
   const plano = planoInicial(null, blocos);
   assert.equal(plano.quando, "");
   assert.equal(planoInicial({ gatilhos: ["nao_sei"] }, blocos).quando, bloco("QUANDO_NAO_SEI"));
-  assert.deepEqual(plano.na_hora, [bloco("NA_HORA_ESPERAR"), bloco("NA_HORA_MOTIVO"), bloco("NA_HORA_NAO_SEI")]);
+  assert.deepEqual(plano.na_hora, [bloco("NA_HORA_ESPERAR"), MOTIVO_NO_PLANO, bloco("NA_HORA_NAO_SEI")]);
   assert.equal(plano.frase, bloco("FRASE_AINDA_NAO_SEI"));
 });
 
@@ -150,7 +152,7 @@ test("textos: contatos de emergência como na fila, sem travessão e sem palavra
 
 test("tipoDoPasso: reconhece pelo bloco NA_HORA_*, e o que a pessoa escreveu é só texto", () => {
   const opcoes = opcoesNaHora(blocos);
-  assert.deepEqual(tipoDoPasso(bloco("NA_HORA_MOTIVO"), opcoes), { tipo: "motivo" });
+  assert.deepEqual(tipoDoPasso(MOTIVO_NO_PLANO, opcoes), { tipo: "motivo" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_TRISTEZA"), opcoes), { tipo: "contatos" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_PESSOAS"), opcoes), { tipo: "frase" });
   assert.deepEqual(tipoDoPasso(bloco("NA_HORA_ESTRESSE"), opcoes), { tipo: "gatilho", gatilho: "estresse" });
@@ -173,4 +175,16 @@ test("semFraseInventada: plano salvo com a frase de não sei só a mantém para 
   assert.equal(semFraseInventada(salvo, { gatilhos: ["nao_sei"] }, blocos).quando, salvo.quando);
   const proprio = sanitizarPlano({ quando: "De noite" });
   assert.equal(semFraseInventada(proprio, null, blocos).quando, "De noite");
+});
+
+test("o passo do motivo não manda anotar no celular, também no plano já salvo", () => {
+  assert.deepEqual(sanitizarPlano({ na_hora: [bloco("NA_HORA_MOTIVO")] }).na_hora, [MOTIVO_NO_PLANO]);
+});
+
+test("passosDaHora: frase e quem chamar viram passos, o motivo só se escrito, e nada repete", () => {
+  const opcoes = opcoesNaHora(blocos);
+  const tipos = (plano) => passosDaHora(sanitizarPlano(plano), opcoes).map((passo) => passo.tipo);
+  assert.deepEqual(tipos({ na_hora: ["Tomar um banho"] }), ["texto", "frase", "contatos"]);
+  assert.deepEqual(tipos({ na_hora: ["Tomar um banho"], motivo: "Minha filha" }), ["texto", "motivo", "frase", "contatos"]);
+  assert.deepEqual(tipos({ na_hora: [MOTIVO_NO_PLANO, bloco("NA_HORA_PESSOAS"), bloco("NA_HORA_TRISTEZA")], motivo: "Minha filha" }), ["motivo", "frase", "contatos"]);
 });

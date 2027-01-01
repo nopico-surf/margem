@@ -6,17 +6,22 @@ import { useRouter } from "next/navigation";
 import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { PERGUNTAS } from "@/lib/prumo/diagnostico";
 import { InputText } from "@/components/ui/InputText";
 import { mascararTelefone } from "@/lib/mascaras";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import {
   MAXIMO_CONTATOS,
   MAXIMO_NA_HORA,
   MAXIMO_TEXTO_PLANO,
   PASSOS_POR_VEZ,
+  passosDaHora,
   sanitizarPlano,
   semNumero,
   TEXTOS_VONTADE_PRUMO as T,
@@ -34,7 +39,9 @@ import { voltarTela } from "@/lib/voltar";
 // você". Sugestão nunca é obrigação: nada some por causa do que a pessoa escolhe.
 
 type Campo = "quando" | "motivo" | "frase" | "contatos";
-type Tela = { tipo: "lista" } | { tipo: "passo"; indice: number | null } | { tipo: "campo"; campo: Campo };
+type Tela = { tipo: "lista" } | { tipo: "adicionar" } | { tipo: "passo"; indice: number | null } | { tipo: "campo"; campo: Campo };
+
+type CampoDoPlano = Exclude<Campo, "quando">;
 
 const CONTATO_VAZIO = { nome: "", telefone: "" };
 const ROTULO_DO_CAMPO: Record<Campo, string> = {
@@ -72,6 +79,7 @@ export function EditarPlanoVontade({
   const [risco, setRisco] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const volta = useVoltaExercicio(aviso !== null);
+  const concluido = useAbaConcluida();
 
   const plano = dados.plano;
 
@@ -85,8 +93,7 @@ export function EditarPlanoVontade({
   }, []);
 
   // O que está salvo em cada parte, para a lista mostrar o valor e não só o nome.
-  const valorDoCampo: Record<Campo, string> = {
-    quando: plano.quando,
+  const valorDoCampo = {
     motivo: plano.motivo,
     frase: plano.frase,
     contatos: plano.contatos.map((contato) => [contato.nome, contato.telefone].filter(Boolean).join(", ")).join(" e "),
@@ -95,7 +102,7 @@ export function EditarPlanoVontade({
   const cheio = plano.na_hora.length >= MAXIMO_NA_HORA;
 
   // Grava o plano inteiro. Devolve se gravou; sem rede ou com erro a tela fica onde está, com o aviso de falha.
-  async function gravar(novo: PlanoVontade, mensagem: string) {
+  async function gravar(novo: PlanoVontade, mensagem: string | null) {
     const limpo = sanitizarPlano(novo);
     setSalvando(true);
     setFalhou(false);
@@ -117,6 +124,8 @@ export function EditarPlanoVontade({
     setRisco(temRisco);
     setAviso(mensagem);
     setTela({ tipo: "lista" });
+    // "Salvar plano" (sem mensagem) é o fim: abre o concluído, mesmo sem nada ter mudado.
+    if (mensagem === null && !temRisco) concluido.abrir();
     return true;
   }
 
@@ -170,16 +179,14 @@ export function EditarPlanoVontade({
             {T.cancelar}
           </Button>
           {indice !== null && plano.na_hora.length > 1 && (
-            <div>
-              <Button
-                variante="transparent"
-                tamanho="medium"
-                semPadding
-                onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
-              >
-                {T.tirarDoPlano}
-              </Button>
-            </div>
+            <Button
+              variante="transparent"
+              tamanho="medium"
+              larguraTotal
+              onClick={() => void gravar({ ...plano, na_hora: plano.na_hora.filter((_, i) => i !== indice) }, T.passoTirado)}
+            >
+              {T.tirarDoPlano}
+            </Button>
           )}
         </div>
       </section>
@@ -275,7 +282,65 @@ export function EditarPlanoVontade({
     );
   }
 
-  // ===== A lista =====
+  // ===== Sugestões e o passo escrito pela pessoa =====
+  if (tela.tipo === "adicionar") {
+    return (
+      <section className="familia-pergunta prumo-fluxo">
+        {voltar(() => setTela({ tipo: "lista" }), T.voltarAoPlano)}
+        <header className="familia-titulo">
+          <h1 className="header-large">{T.adicionarPasso}</h1>
+          <p className="text-medium-regular familia-texto-suave">{T.sugestoesTitulo(plano.na_hora.length)}</p>
+        </header>
+        {falhou && (
+          <p className="familia-erro" role="alert">
+            {T.falhaAoSalvar}
+          </p>
+        )}
+        <div className="prumo-itens">
+          {sugestoes.slice(0, sugestoesVistas).map((sugestao) => (
+            <ItemPrumo
+              key={sugestao}
+              numero="+"
+              titulo={sugestao}
+              acao={T.adicionar}
+              onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoSalvo)}
+            />
+          ))}
+        </div>
+        <div className="familia-acoes">
+          {sugestoes.length > sugestoesVistas && (
+            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setSugestoesVistas(sugestoesVistas + PASSOS_POR_VEZ)}>
+              {T.verMaisSugestoes}
+            </Button>
+          )}
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirPasso(null)}>
+            {T.escreverOMeu}
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  // ===== A lista: a mesma ordem da hora da vontade =====
+  const rotuloDoBotao = (campo: CampoDoPlano) => {
+    if (valorDoCampo[campo]) return "Editar";
+    return campo === "contatos" ? T.cadastrarContatos : campo === "motivo" ? T.cadastrarMotivo : T.cadastrarFrase;
+  };
+  // O que a pessoa preenche para um passo, dentro do cartão dele.
+  const doPasso = (campo: CampoDoPlano) => (
+    <>
+      <span className="text-small-regular familia-texto-suave">
+        {campo === "motivo" ? T.motivoNoPasso(plano.motivo) : valorDoCampo[campo] || T.ainda_nao_escrito}
+      </span>
+      <span className="prumo-item-acao">
+        <Button variante="transparent" tamanho="medium" semPadding onClick={() => abrirCampo(campo)}>
+          {rotuloDoBotao(campo)}
+        </Button>
+      </span>
+    </>
+  );
+  const TITULO_DO_FIXO: Record<CampoDoPlano, string> = { motivo: T.seuMotivo, frase: T.suaFrase, contatos: T.quemChamar };
+
   return (
     <section className="familia-pergunta prumo-fluxo">
       {voltar(() => voltarTela(router, "/prumo/programa/ferramentas"), "Voltar às ferramentas")}
@@ -300,62 +365,59 @@ export function EditarPlanoVontade({
 
       <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosDoPlano}</h3>
       <div className="prumo-itens">
-        {plano.na_hora.map((item, indice) => (
-          <ItemPrumo
-            key={item}
-            numero={indice + 1}
-            titulo={item}
-            apoio={dados.opcoes.includes(item) ? T.sugestaoDaMargem : T.escritoPorVoce}
-            acao="Editar"
-            onClick={() => abrirPasso(indice)}
-          />
-        ))}
-      </div>
-
-      <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.outrosCampos}</h3>
-      <div className="prumo-itens">
-        {(["motivo", "contatos", "frase", "quando"] as const).map((campo) => (
-          <ItemPrumo
-            key={campo}
-            titulo={ROTULO_DO_CAMPO[campo]}
-            apoio={valorDoCampo[campo] || T.ainda_nao_escrito}
-            acao={valorDoCampo[campo] ? "Editar" : T.cadastrar}
-            onClick={() => abrirCampo(campo)}
-          />
-        ))}
-      </div>
-
-      {cheio ? (
-        <p className="text-medium-regular familia-texto-suave">{T.planoCheio}</p>
-      ) : (
-        <>
-          <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.sugestoesTitulo(plano.na_hora.length)}</h3>
-          <div className="prumo-itens">
-            {sugestoes.slice(0, sugestoesVistas).map((sugestao) => (
+        {passosDaHora(plano, dados.opcoes).map((passo, posicao) => {
+          const campo = passo.tipo === "motivo" || passo.tipo === "frase" || passo.tipo === "contatos" ? passo.tipo : null;
+          if (passo.indice === null) {
+            const fixo = campo as CampoDoPlano;
+            return (
               <ItemPrumo
-                key={sugestao}
-                numero="+"
-                titulo={sugestao}
-                acao={T.adicionar}
-                onClick={() => void gravar({ ...plano, na_hora: [...plano.na_hora, sugestao] }, T.passoSalvo)}
+                key={fixo}
+                numero={posicao + 1}
+                titulo={TITULO_DO_FIXO[fixo]}
+                apoio={valorDoCampo[fixo] || T.ainda_nao_escrito}
+                acao={rotuloDoBotao(fixo)}
+                onClick={() => abrirCampo(fixo)}
               />
-            ))}
-          </div>
-          {sugestoes.length > sugestoesVistas && (
-            <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setSugestoesVistas(sugestoesVistas + PASSOS_POR_VEZ)}>
-              {T.verMaisSugestoes}
-            </Button>
-          )}
-          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirPasso(null)}>
-            {T.escreverOMeu}
-          </Button>
-        </>
+            );
+          }
+          const indice = passo.indice;
+          const item = plano.na_hora[indice];
+          return (
+            <ItemPrumo
+              key={item}
+              numero={posicao + 1}
+              titulo={item}
+              apoio={dados.opcoes.includes(item) ? T.sugestaoDaMargem : T.escritoPorVoce}
+              acao="Editar"
+              onClick={() => abrirPasso(indice)}
+              abaixo={campo ? doPasso(campo) : undefined}
+            />
+          );
+        })}
+      </div>
+
+      {cheio && <p className="text-medium-regular familia-texto-suave">{T.planoCheio}</p>}
+      {falhou && (
+        <p className="familia-erro" role="alert">
+          {T.falhaAoSalvar}
+        </p>
       )}
 
-      <Button tamanho="medium" larguraTotal onClick={aoVerComoFica}>
-        {T.verComoFica}
-      </Button>
+      <div className="familia-acoes">
+        {!cheio && (
+          <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => setTela({ tipo: "adicionar" })}>
+            {T.adicionarPasso}
+          </Button>
+        )}
+        <Button tamanho="medium" larguraTotal carregando={salvando} onClick={() => void gravar(plano, null)}>
+          {T.salvarPlano}
+        </Button>
+        <Button variante="secondary" tamanho="medium" larguraTotal onClick={aoVerComoFica}>
+          {T.verComoFica}
+        </Button>
+      </div>
       {volta?.(true)}
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={concluido.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={concluido.fechar} />
     </section>
   );
 }

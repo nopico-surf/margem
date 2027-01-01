@@ -1375,6 +1375,16 @@ button.prumo-item:focus-visible {
   justify-content: flex-start;
 }
 
+/* O que a pessoa preenche para o item, separado por um fio dentro do mesmo cartão. */
+.prumo-item-abaixo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+  padding-top: var(--spacing-12);
+  border-top: var(--border-width-hairline) solid var(--colors-alpha-4);
+}
+
 .prumo-item-aside {
   flex: none;
   white-space: nowrap;
