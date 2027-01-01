@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -34,6 +37,7 @@ export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinenci
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salva, setSalva] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -60,8 +64,9 @@ export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinenci
     setNaoSalvou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ meta }) }).catch(() => null);
     setSalvando(false);
-    if (resposta?.ok) setSalva(true);
-    else setNaoSalvou(true);
+    if (!resposta?.ok) return setNaoSalvou(true);
+    setSalva(true);
+    aba.abrir();
   }
 
   const avisar = dados.abstinenciaAlerta && (meta === "parar" || meta === "diminuir");
@@ -125,6 +130,7 @@ export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinenci
           {T.salva}
         </p>
       )}
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.meta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

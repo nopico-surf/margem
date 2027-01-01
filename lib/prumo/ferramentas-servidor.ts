@@ -1,3 +1,8 @@
+import { condicoesBatem } from "@/lib/familia/markdown";
+import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { familiasDasRespostas } from "@/lib/prumo/familias";
+import { metaDoPrograma } from "@/lib/prumo/painel";
+import { exercicioFeito } from "./passos-modulo";
 import { naoAutorizado } from "@/lib/familia/auth-servidor";
 import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
@@ -127,5 +132,39 @@ export async function marcarItensPorAcao(supabase: Supabase, userId: string, aco
   }
   if (!linhas.length) return;
   const { error: erroItens } = await supabase.from("prumo_exercicios").upsert(linhas, { onConflict: "user_id,modulo,item", ignoreDuplicates: true });
-  if (erroItens) console.error("[prumo] marcar itens falhou:", erroItens.message);
+  if (erroItens) return console.error("[prumo] marcar itens falhou:", erroItens.message);
+  for (const numero of new Set(linhas.map((linha) => linha.modulo))) await marcarPassoDoExercicio(supabase, userId, numero);
+}
+
+// Passo 2 da semana: a mesma regra da página do módulo (leitura concluída e exercícios feitos), para quem faz o
+// último exercício numa ferramenta e não volta à semana.
+async function marcarPassoDoExercicio(supabase: Supabase, userId: string, numero: number) {
+  const [situacao, modulo, perfil, feitos] = await Promise.all([
+    situacaoDasSemanas(supabase, userId),
+    lerModulo(numero),
+    supabase.from("prumo_perfis").select("respostas, meta, autolesao_alerta, abstinencia_alerta, passou_mal_alerta").eq("user_id", userId).maybeSingle(),
+    supabase.from("prumo_exercicios").select("item").eq("user_id", userId).eq("modulo", numero),
+  ]);
+  if (!situacao || !modulo || perfil.error || feitos.error || !situacao.concluidos[numero]) return;
+  if (!liberacaoDaSemana(numero, undefined, situacao.concluidos, situacao.passos, situacao.inicio, false).abre) return;
+  const respostas = perfil.data?.respostas ? sanitizarRespostas(perfil.data.respostas) : null;
+  const contexto = {
+    principal: "",
+    problemas: [],
+    seguranca: false,
+    cautela: false,
+    reacao: "",
+    escolhas: {},
+    familias: familiasDasRespostas(respostas),
+    meta: metaDoPrograma(perfil.data?.meta, respostas) ?? undefined,
+    alertas: [
+      perfil.data?.autolesao_alerta === true && "autolesao",
+      perfil.data?.abstinencia_alerta === true && "abstinencia",
+      perfil.data?.passou_mal_alerta === true && "passou_mal",
+    ].filter((alerta): alerta is string => Boolean(alerta)),
+  };
+  const itens = modulo.blocos.flatMap((bloco) => (bloco.tipo === "exercicio" && condicoesBatem(bloco.condicoes, contexto) ? [bloco] : []));
+  if (!itens.length || !exercicioFeito(itens, Object.fromEntries((feitos.data ?? []).map((linha) => [linha.item, "feito"])))) return;
+  const { error } = await supabase.from("prumo_passos").upsert({ user_id: userId, modulo: numero, passo: 2 }, { onConflict: "user_id,modulo,passo", ignoreDuplicates: true });
+  if (error) console.error("[prumo] marcar passo dos exercícios falhou:", error.message);
 }

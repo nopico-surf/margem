@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
@@ -136,6 +139,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [obstaculo, setObstaculo] = useState("");
   const [seAcontecer, setSeAcontecer] = useState("");
   const [salvandoMeta, setSalvandoMeta] = useState(false);
+  const aba = useAbaConcluida();
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   // Veio do "Editar" da conferência: o Continuar volta pra ela.
@@ -278,6 +282,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     setSalvandoMeta(false);
     if (!resposta?.ok) return setNaoSalvou(true);
     setMetaSalva(((await resposta.json()) as { meta: Meta | null }).meta);
+    aba.abrir();
     concluir({ tela: "salva" });
   }
 
@@ -705,6 +710,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
           </div>
         </>
       )}
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/modulo/${moduloDeVolta}`} onFechar={aba.fechar} />
     </section>
   );
 }

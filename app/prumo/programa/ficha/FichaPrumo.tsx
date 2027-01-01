@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -48,6 +51,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const [telefone, setTelefone] = useState("");
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
+  const aba = useAbaConcluida();
   const [falhou, setFalhou] = useState(false);
   const [risco, setRisco] = useState(false);
 
@@ -101,7 +105,8 @@ function Formulario({ id }: { id: IdDaFicha }) {
     if (!preenchida) return;
     setSalvando(true);
     setFalhou(false);
-    setRisco(textosDaFicha(preenchida).some(temTermoDeRisco));
+    const comRisco = textosDaFicha(preenchida).some(temTermoDeRisco);
+    setRisco(comRisco);
     if (!(await guardarPessoa())) {
       setSalvando(false);
       return setFalhou(true);
@@ -110,6 +115,8 @@ function Formulario({ id }: { id: IdDaFicha }) {
     setSalvando(false);
     if (!resposta?.ok) return setFalhou(true);
     setSalvo(true);
+    // Com os telefones de ajuda na tela, não comemora por cima.
+    if (!comRisco) aba.abrir();
   }
 
   // Embaixo do campo do cartão: escolher alguém da lista, completar o telefone e chamar no WhatsApp.
@@ -346,6 +353,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
           Salvar
         </Button>
       )}
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.ficha} rotuloIr="Voltar" hrefIr={FERRAMENTAS} onFechar={aba.fechar} />
     </section>
   );
 }

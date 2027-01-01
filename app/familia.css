@@ -247,6 +247,11 @@ html[data-treino-teclado="provisorio"] .familia-simulador-conversa {
     max-width: 20rem;
   }
 
+  /* Na aba de concluído o conteúdo é centrado, e o botão também. */
+  .familia.prumo .painel-inferior .btn[data-largura="total"] {
+    margin-inline: auto;
+  }
+
   .familia .familia-opcoes .btn[data-largura="total"],
   .familia .familia-chips .btn[data-largura="total"],
   .familia .familia-login-botoes .btn[data-largura="total"],

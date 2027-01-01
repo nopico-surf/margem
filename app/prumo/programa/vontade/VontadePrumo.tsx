@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { Fragment, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -9,7 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { GlifoPhone } from "@/components/icons/glifos";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { hrefTelefone, hrefWhatsappContato } from "@/lib/familia/plano-seguranca";
-import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { guardarVolta } from "@/lib/prumo/conta-cliente";
 import { clienteAuth } from "@/lib/prumo/auth-cliente";
 import { diagnosticoAbreResultado, rotuloDaOpcao } from "@/lib/prumo/diagnostico";
@@ -63,6 +66,7 @@ export function VontadePrumo() {
   const editar = parametros.get("forma") === "editar";
   const [dados, setDados] = useState<GuardadoNoAparelho | null>(null);
   const [desfecho, setDesfecho] = useState<Desfecho | null>(null);
+  const aba = useAbaConcluida();
   // Início da espera de 15 minutos (horário do aparelho). Não é guardada: fechar a tela zera.
   const [esperaDesde, setEsperaDesde] = useState<number | null>(null);
   const [agora, setAgora] = useState(0);
@@ -134,6 +138,7 @@ export function VontadePrumo() {
 
   async function responder(escolhido: Desfecho) {
     setDesfecho(escolhido);
+    if (escolhido === "passou") aba.abrir();
     const pendente = { desfecho: escolhido, quando: new Date().toISOString() };
     const resposta = await chamar(ROTA, { method: "POST", body: JSON.stringify({ acao: "desfecho", desfechos: [pendente] }) });
     if (resposta === "sem_rede" || (resposta && resposta.status >= 500)) {
@@ -363,6 +368,7 @@ export function VontadePrumo() {
           {T.editar}
         </Button>
       </div>
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.vontade} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

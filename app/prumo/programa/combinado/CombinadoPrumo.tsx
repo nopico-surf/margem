@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -107,6 +110,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
   const [marcacoesPerdidas, setMarcacoesPerdidas] = useState(0);
   const [falhouAoMarcar, setFalhouAoMarcar] = useState(false);
   const [psiquiatras, setPsiquiatras] = useState(false);
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -199,6 +203,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         : anterior,
     );
     setSalvo(true);
+    aba.abrir();
     window.scrollTo({ top: 0 });
   }
 
@@ -269,6 +274,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
         <Button tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
           {TN.voltarInicio}
         </Button>
+        <PainelInferior variante="concluido" visivel={aba.aberta} {...(tipo === "medico" ? TEXTOS_CONCLUIDO_PRUMO.combinadoMedico : TEXTOS_CONCLUIDO_PRUMO.combinado)} rotuloIr={TN.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
       </section>
     );
   }

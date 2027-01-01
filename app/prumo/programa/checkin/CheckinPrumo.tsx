@@ -1,5 +1,7 @@
 "use client";
 
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { UM_DIA, useRascunho } from "@/lib/prumo/rascunho";
 import { voltarTela } from "@/lib/voltar";
@@ -110,6 +112,7 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
   const [psiquiatras, setPsiquiatras] = useState(false);
   // Número da semana que o check-in completou: abre a aba de conclusão sobre a devolutiva.
   const [semanaConcluida, setSemanaConcluida] = useState<number | null>(null);
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -216,7 +219,10 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
     // Com alerta de segurança na devolutiva, não comemora por cima do pedido de ajuda.
     const alerta = devolutiva().some((frase) => ["autolesao", "corpo", "passou_mal", "phq"].includes(frase.sinal));
     void marcarPassoDaSemanaNaUrl(4).then((passo) => {
-      if (!alerta && passo?.completa) setSemanaConcluida(passo.semana);
+      if (alerta) return;
+      // A semana só se comemora na primeira vez que o passo entra.
+      setSemanaConcluida(passo?.nova && passo.completa ? passo.semana : null);
+      aba.abrir();
     });
     concluir("devolutiva");
   }
@@ -299,12 +305,12 @@ export function CheckinPrumo({ profissionais }: { profissionais: ProfissionalCad
         </Button>
         <PainelInferior
           variante="concluido"
-          visivel={semanaConcluida !== null}
-          titulo={T.semanaConcluida(semanaConcluida ?? 0)}
-          apoio={T.semanaConcluidaApoio}
+          visivel={aba.aberta}
+          titulo={semanaConcluida ? T.semanaConcluida(semanaConcluida) : TEXTOS_CONCLUIDO_PRUMO.checkin.titulo}
+          apoio={semanaConcluida ? T.semanaConcluidaApoio : TEXTOS_CONCLUIDO_PRUMO.checkin.apoio}
           rotuloIr={T.voltarAoPainel}
           hrefIr={HREF_PAINEL_PRUMO}
-          onFechar={() => setSemanaConcluida(null)}
+          onFechar={aba.fechar}
         />
       </section>
     );

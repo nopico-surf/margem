@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { useRascunho } from "@/lib/prumo/rascunho";
 import { voltarTela } from "@/lib/voltar";
@@ -109,6 +112,7 @@ function Passos() {
   const [dia, setDia] = useState<number | null>(null);
   const [hora, setHora] = useState<number | null>(null);
   const [salvo, setSalvo] = useState<Problema | null>(null);
+  const aba = useAbaConcluida();
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
 
@@ -185,6 +189,7 @@ function Passos() {
     setSalvando(false);
     if (!resposta?.ok) return setNaoSalvou(true);
     setSalvo(dados);
+    aba.abrir();
     concluir("salvo");
   }
 
@@ -284,6 +289,7 @@ function Passos() {
             {TEXTOS_PROBLEMA.resolverOutro}
           </Button>
         </div>
+        <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.problema} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
       </section>
     );
   }
@@ -506,6 +512,7 @@ function Pensamento() {
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState(false);
   const [salvos, setSalvos] = useState<PensamentoSalvo[]>([]);
+  const aba = useAbaConcluida();
 
   async function lerSalvos(resposta: Response | null) {
     if (resposta?.ok) setSalvos(((await resposta.json()) as { pensamentos: PensamentoSalvo[] }).pensamentos);
@@ -537,6 +544,7 @@ function Pensamento() {
     setSalvando(false);
     if (!gravado?.ok) return setNaoSalvou(true);
     setSalvo(true);
+    if (![pensamento, resposta].some(temTermoDeRisco)) aba.abrir();
     await lerSalvos(await chamarApi(ROTA).catch(() => null));
   }
 
@@ -639,6 +647,7 @@ function Pensamento() {
           ))}
         </>
       )}
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.pensamento} rotuloIr={TEXTOS_PROBLEMA.confirmacaoVoltar} hrefIr={VOLTA} onFechar={aba.fechar} />
     </section>
   );
 }

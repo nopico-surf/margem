@@ -35,6 +35,7 @@ import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { marcarPassoDaSemanaNaUrl, semanaDaUrl } from "../useDadosDoPrograma";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 
 // Diário de uso do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T06): um registro por dia, em até 3 toques. A mesma
 // peça abre na tela /prumo/programa/diario e em linha no painel (cartão 8). No painel, os dados
@@ -116,9 +117,9 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salvo, setSalvo] = useState<Uso | null>(null);
-  // Aba de conclusão do passo 3 (só na tela aberta pela semana). Fica com o último conteúdo enquanto desce.
+  // Aba de conclusão. Com o passo 3 novo, fala da semana; senão, só do dia. Fica com o último conteúdo enquanto desce.
   const [conclusao, setConclusao] = useState<{ semana: number; completa: boolean } | null>(null);
-  const [abaAberta, setAbaAberta] = useState(false);
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (inicial || recarregarSemGtm()) return;
@@ -184,10 +185,10 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
     if (!resposta?.ok) return setNaoSalvou(true);
     trackPrumo("prumo_diario_registrado");
     void marcarPassoDaSemanaNaUrl(3).then((passo) => {
-      // Só na primeira vez que o passo entra, e sem comemorar por cima do aviso de quem passou mal.
-      if (!passo?.nova || usoEscolhido === "passou_mal") return;
-      setConclusao(passo);
-      setAbaAberta(true);
+      // Sem comemorar por cima do aviso de quem passou mal, nem no cartão do painel.
+      if (usoEscolhido === "passou_mal" || emLinha) return;
+      setConclusao(passo?.nova ? passo : null);
+      aba.abrir();
     });
     const diaSalvo = dia;
     setDados((atual) => (atual && !atual.registrados.includes(diaSalvo) ? { ...atual, registrados: [...atual.registrados, diaSalvo] } : atual));
@@ -327,12 +328,12 @@ export function DiarioPrumo({ inicial, emLinha = false }: { inicial?: DadosDiari
       {conteudo}
       <PainelInferior
         variante="concluido"
-        visivel={abaAberta}
+        visivel={aba.aberta}
         titulo={conclusao?.completa ? TN.semanaConcluida(conclusao.semana) : TN.diaRegistrado}
-        apoio={conclusao?.completa ? TN.fezOs4 : TN.faltaCheckin}
+        apoio={conclusao ? (conclusao.completa ? TN.fezOs4 : TN.faltaCheckin) : TN.ondeAchar}
         rotuloIr={conclusao && !conclusao.completa ? TN.verSemana(conclusao.semana) : TN.voltarInicio}
         hrefIr={conclusao && !conclusao.completa ? HREFS_PAINEL_PRUMO.semana(conclusao.semana) : HREF_PAINEL_PRUMO}
-        onFechar={() => setAbaAberta(false)}
+        onFechar={aba.fechar}
       />
     </section>
   );

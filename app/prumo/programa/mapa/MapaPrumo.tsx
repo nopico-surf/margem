@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -151,6 +154,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
   const [texto, setTexto] = useState("");
   const [dificuldade, setDificuldade] = useState<number | null>(null);
   const [salvo, setSalvo] = useState(false);
+  const aba = useAbaConcluida();
   const [risco, setRisco] = useState(false);
 
   useEffect(() => {
@@ -393,6 +397,8 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
     if (!resposta?.ok) return setNaoSalvou(true);
     levarAoPlanoDaVontade(plano);
     setSalvo(true);
+    // Com os telefones de ajuda na tela, não comemora por cima.
+    if (!temTermoDeRisco(plano.plano)) aba.abrir();
   }
 
   const passoDoPlano = etapa.indice;
@@ -510,6 +516,7 @@ export function MapaPrumo({ blocos, profissionais }: { blocos: Record<string, st
           </Button>
         )}
       </div>
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.plano} rotuloIr={T.voltarInicio} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

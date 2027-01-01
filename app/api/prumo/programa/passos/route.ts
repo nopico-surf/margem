@@ -2,22 +2,24 @@ import { naoAutorizado } from "@/lib/familia/auth-servidor";
 import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { conferirSemanaDoPasso, situacaoDasSemanas } from "@/lib/prumo/ferramentas-servidor";
-import { PASSOS_DA_SEMANA, passosFeitosDaSemana, semanaCompleta, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
+import { PASSOS_DA_SEMANA, passoLiberado, passosFeitosDaSemana, semanaCompleta, TOTAL_MODULOS_PRUMO } from "@/lib/prumo/painel";
 
 // Passos de cada semana do programa do Prumo (redesenho do painel, etapa 1). Só tabela prumo_passos.
-// POST { modulo, passo, feito }: marca (feito true) ou desmarca (feito false) um dos 4 passos da semana.
+// POST { modulo, passo, feito }: marca (feito true) ou desmarca (feito false) um dos 4 passos da semana. Marcando
+// com modulo null (diário e check-in abertos fora da semana), vale a semana atual.
 // A regra de liberação é a da semana (liberacaoDaSemana, lib/prumo/painel.ts): sem ser conta de teste, o módulo precisa
 // estar publicado e ter chegado, a semana anterior com os 4 passos feitos e, para marcar o passo P, o P-1 feito.
 // Respostas: 401 sem sessão; 403 com o erro do acesso, "sem_perfil", "modulo_nao_chegou", "semana_anterior_pendente"
 // ou "passo_anterior_pendente"; 404 "modulo_invalido"; 400 corpo inválido.
-// 200 { ok, completa, nova }: `completa` diz se a semana ficou com os 4 passos feitos; `nova`, se o passo foi marcado
+// 200 { ok, semana, completa, nova }: `completa` diz se a semana ficou com os 4 passos feitos; `nova`, se o passo foi marcado
 // agora (e não já estava).
 
 const semCache = { headers: { "Cache-Control": "no-store" } };
 
 export async function POST(request: Request) {
   const corpo = (await request.json().catch(() => null)) as { modulo?: unknown; passo?: unknown; feito?: unknown } | null;
-  const modulo = Number(corpo?.modulo);
+  const semanaAtual = corpo?.modulo === null && corpo.feito === true;
+  let modulo = semanaAtual ? 1 : Number(corpo?.modulo);
   const passo = Number(corpo?.passo);
   if (
     !Number.isInteger(modulo) ||
@@ -44,6 +46,16 @@ export async function POST(request: Request) {
   }
   if (!perfil.data?.consentimento_dados_em) return Response.json({ error: "sem_perfil" }, { status: 403, ...semCache });
 
+  if (semanaAtual) {
+    const antes = await situacaoDasSemanas(supabase, user.id);
+    if (!antes) return Response.json({ error: "falha_ao_ler" }, { status: 500, ...semCache });
+    while (modulo < TOTAL_MODULOS_PRUMO && semanaCompleta(passosFeitosDaSemana(modulo, antes.concluidos, antes.passos))) modulo += 1;
+    // Conta de teste passa por qualquer trava, mas aqui a ordem dos passos vale para todos.
+    if (!passoLiberado(passosFeitosDaSemana(modulo, antes.concluidos, antes.passos), passo)) {
+      return Response.json({ error: "passo_anterior_pendente" }, { status: 403, ...semCache });
+    }
+  }
+
   // Desmarcar não exige o passo anterior; marcar exige.
   const recusa = await conferirSemanaDoPasso(supabase, user.id, acesso.testador, modulo, corpo.feito ? passo : undefined);
   if (recusa) return recusa;
@@ -60,5 +72,5 @@ export async function POST(request: Request) {
   const completa = !!situacao && semanaCompleta(passosFeitosDaSemana(modulo, situacao.concluidos, situacao.passos));
   // Com ignoreDuplicates, o banco só devolve a linha que entrou agora.
   const nova = corpo.feito && !!resultado.data?.length;
-  return Response.json({ ok: true, completa, nova }, semCache);
+  return Response.json({ ok: true, semana: modulo, completa, nova }, semCache);
 }
