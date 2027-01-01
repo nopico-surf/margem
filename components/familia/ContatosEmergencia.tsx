@@ -25,7 +25,7 @@ export const CONTATOS_EMERGENCIA: Contato[] = [
     numero: "180",
     nome: "Central de Atendimento à Mulher",
     descricao: ["Violência contra a mulher. Também orienta sobre medida protetiva."],
-    acoes: [telefone("180"), { kind: "whatsapp", label: "WhatsApp", value: "61996100180" }],
+    acoes: [telefone("180"), { kind: "whatsapp", label: "WhatsApp", value: "5561996100180" }],
   },
   {
     numero: "100",
@@ -33,7 +33,7 @@ export const CONTATOS_EMERGENCIA: Contato[] = [
     descricao: ["Violência contra criança, adolescente, pessoa idosa ou pessoa com deficiência."],
     acoes: [
       telefone("100"),
-      { kind: "whatsapp", label: "WhatsApp", value: "61996110100" },
+      { kind: "whatsapp", label: "WhatsApp", value: "5561996110100" },
       { kind: "telegram", label: "Telegram", value: "https://t.me/Direitoshumanosbrasilbot" },
       { kind: "libras", label: "Libras", value: "https://atendelibras.mdh.gov.br/acesso" },
       { kind: "site", label: "Site", value: "https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos" },
