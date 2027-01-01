@@ -143,6 +143,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [seAcontecer, setSeAcontecer] = useState("");
   const [salvandoMeta, setSalvandoMeta] = useState(false);
   const aba = useAbaConcluida();
+  // A aba de concluído abre ao salvar o cuidado e, de novo, a cada dia marcado como feito.
+  const [marcouDia, setMarcouDia] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   // Veio do "Editar notas": salvar corrige as últimas notas em vez de criar outras.
   const [corrigindo, setCorrigindo] = useState(false);
@@ -156,6 +158,8 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const [metaSalva, setMetaSalva] = useState<Meta | null>(null);
   // Aberta por "Cuidado da semana" com um cuidado já salvo: mostra os dias para marcar, sem o texto de "salvo".
   const [vendo, setVendo] = useState(false);
+  // Aberta pelo painel ou por Ferramentas (?etapa=editar): não há semana para voltar.
+  const [peloInicio, setPeloInicio] = useState(false);
   // Meta ativa ao abrir a tela: ao escolher a mesma área, "Ver e editar" parte dela em vez de um campo vazio.
   const [metaAtiva, setMetaAtiva] = useState<Meta | null>(null);
 
@@ -173,6 +177,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
       if (!ativo) return;
       const ultima = escalas[0]?.notas ?? null;
       setOrigem(origemDaUrl);
+      setPeloInicio(etapaDaUrl === "editar");
       // Notas já dadas nesta parte do programa: abre salvo, não do zero. Na semana 7, só valem as dadas nela.
       const jaDadas = Boolean(ultima) && (origemDaUrl !== "modulo7" || escalas[0].origem === "modulo7");
       // Refazendo, a anterior é a última; abrindo uma escala já feita, é a de antes dela.
@@ -293,6 +298,7 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
     setSalvandoMeta(false);
     if (!resposta?.ok) return setNaoSalvou(true);
     setMetaSalva(((await resposta.json()) as { meta: Meta | null }).meta);
+    setMarcouDia(false);
     aba.abrir();
     concluir({ tela: "salva" });
   }
@@ -677,6 +683,9 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
   const semana = segundaDaSemana(hoje);
   // Cuidado de uma semana que já passou: os dias mostrados são os desta, ainda em branco.
   const destaSemana = metaSalva?.semana_inicio === semana;
+  const saida = peloInicio
+    ? { rotuloIr: "Voltar ao início", hrefIr: HREF_PAINEL_PRUMO }
+    : { rotuloIr: "Voltar à semana", hrefIr: `/prumo/programa/semana/${moduloDeVolta}` };
   return (
     <section className="familia-pergunta">
       {vendo && <VoltarPrumo href="/prumo/programa/ferramentas" rotulo="Voltar" />}
@@ -700,7 +709,15 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
             onAlternar={async (data) => {
               setNaoSalvou(false);
               const resposta = await chamarApi(ROTA_META, { method: "PATCH", body: JSON.stringify({ data, hoje }) }).catch(() => null);
-              if (resposta?.ok) return setMetaSalva(((await resposta.json()) as { meta: Meta }).meta);
+              if (resposta?.ok) {
+                const { meta } = (await resposta.json()) as { meta: Meta };
+                setMetaSalva(meta);
+                if (meta.dias_feitos.includes(data)) {
+                  setMarcouDia(true);
+                  aba.abrir();
+                }
+                return;
+              }
               setMarcacoesPerdidas((total) => total + 1);
               setNaoSalvou(true);
             }}
@@ -713,34 +730,42 @@ export function EscalaPrumo({ profissionais }: { profissionais: ProfissionalCada
         </div>
       )}
       {vendo ? (
-        <Button
-          variante="secondary"
-          tamanho="medium"
-          larguraTotal
-          onClick={() => {
-            setVendo(false);
-            irPara({ tela: "meta", passo: 0 });
-          }}
-        >
-          Editar cuidado
-        </Button>
+        <>
+          {volta?.() ?? (
+            <Button tamanho="medium" larguraTotal href={saida.hrefIr}>
+              {saida.rotuloIr}
+            </Button>
+          )}
+          <Button
+            variante="transparent"
+            tamanho="medium"
+            larguraTotal
+            onClick={() => {
+              setVendo(false);
+              irPara({ tela: "meta", passo: 0 });
+            }}
+          >
+            Editar cuidado
+          </Button>
+        </>
       ) : (
         <>
           <p className="text-large">{TEXTOS_META.ondeAchar}</p>
           {volta?.() ?? (
             <div className="familia-acoes">
-              <Button tamanho="medium" larguraTotal href={`/prumo/programa/semana/${moduloDeVolta}`}>
-                Voltar à semana
+              <Button tamanho="medium" larguraTotal href={saida.hrefIr}>
+                {saida.rotuloIr}
               </Button>
-              <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
-                Voltar ao início
-              </Button>
+              {!peloInicio && (
+                <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_PAINEL_PRUMO}>
+                  Voltar ao início
+                </Button>
+              )}
             </div>
           )}
         </>
       )}
-      {vendo && volta?.(true)}
-      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.cuidado} rotuloIr="Voltar à semana" hrefIr={`/prumo/programa/semana/${moduloDeVolta}`} onFechar={aba.fechar} />
+      <PainelInferior botoes={volta?.()} variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO[marcouDia ? "cuidadoFeito" : "cuidado"]} {...saida} onFechar={aba.fechar} />
     </section>
   );
 }

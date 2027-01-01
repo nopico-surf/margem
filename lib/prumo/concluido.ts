@@ -8,6 +8,7 @@ export const TEXTOS_CONCLUIDO_PRUMO = {
   problema: { titulo: "Plano salvo", apoio: "Fica em Ferramentas." },
   pensamento: { titulo: "Resposta salva", apoio: "Fica em Ferramentas." },
   cuidado: { titulo: "Cuidado salvo", apoio: "Se já fez hoje, toque no dia para marcar." },
+  cuidadoFeito: { titulo: "Boa", apoio: "Isso é você se cuidando." },
   vontade: { titulo: "Que bom que passou", apoio: "Essa vez entra no seu mapa." },
   checkin: { titulo: "Check-in feito", apoio: "Obrigado por contar. O próximo check-in é na semana que vem." },
   gosta: { titulo: "Lista salva", apoio: "Quando bater a vontade de usar, veja a lista na aba Vontade." },
