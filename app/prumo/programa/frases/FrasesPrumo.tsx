@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
@@ -28,6 +31,7 @@ export function FrasesPrumo() {
   const [salvas, setSalvas] = useState<FraseSalvaPrumo[] | null>(null);
   const [propria, setPropria] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const aba = useAbaConcluida();
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [escolhidas, setEscolhidas] = useState<string[]>([]);
   const [copiada, setCopiada] = useState<string | null>(null);
@@ -65,6 +69,7 @@ export function FrasesPrumo() {
     if (!falhou) {
       setEscolhidas([]);
       setPropria("");
+      aba.abrir();
     }
     setNaoSalvou(falhou);
     setSalvando(false);
@@ -139,6 +144,7 @@ export function FrasesPrumo() {
           ))}
         </>
       )}
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.frases} rotuloIr="Voltar" hrefIr={voltarPara} onFechar={aba.fechar} />
     </section>
   );
 }

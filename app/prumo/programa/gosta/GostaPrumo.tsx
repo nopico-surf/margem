@@ -1,5 +1,7 @@
 "use client";
 
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlifoArrowBack } from "@/components/icons/glifos";
@@ -34,6 +36,7 @@ export function GostaPrumo() {
   const [falhou, setFalhou] = useState(false);
   const [verTodos, setVerTodos] = useState(false);
   const [tocouComTudoCheio, setTocouComTudoCheio] = useState(false);
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -83,7 +86,7 @@ export function GostaPrumo() {
     setFalhou(false);
     const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ dados: { itens } }) }).catch(() => null);
     setSalvando(false);
-    if (resposta?.ok) voltar();
+    if (resposta?.ok) aba.abrir();
     else setFalhou(true);
   }
 
@@ -171,6 +174,7 @@ export function GostaPrumo() {
         erro={falhou ? TEXTOS_PAINEL_PRUMO.falhaAoSalvar : undefined}
         onContinuar={salvar}
       />
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...TEXTOS_CONCLUIDO_PRUMO.gosta} rotuloIr="Voltar ao início" hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }

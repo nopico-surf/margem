@@ -1,5 +1,8 @@
 "use client";
 
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { TEXTOS_CONCLUIDO_PRUMO } from "@/lib/prumo/concluido";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ActionRow } from "@/components/conversa/ActionRow";
@@ -56,6 +59,8 @@ export function RedePrumoTela() {
   const [ver, setVer] = useState(false);
   const [salvando, setSalvando] = useState<string | null>(null);
   const [naoSalvou, setNaoSalvou] = useState(false);
+  const aba = useAbaConcluida();
+  const [textoDaAba, setTextoDaAba] = useState(TEXTOS_CONCLUIDO_PRUMO.redeMensagem);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -93,6 +98,8 @@ export function RedePrumoTela() {
     setSalvando(null);
     if (!resposta?.ok) return setNaoSalvou(true);
     setRede(((await resposta.json()) as { rede: RedePrumo }).rede);
+    setTextoDaAba(passo.tipo === "grupo" ? TEXTOS_CONCLUIDO_PRUMO.redeGrupo : TEXTOS_CONCLUIDO_PRUMO.redeMensagem);
+    aba.abrir();
     if (passo.tipo === "mensagem") {
       setMandarOutra(false);
       setCopiada(false);
@@ -318,6 +325,7 @@ export function RedePrumoTela() {
       </div>
 
       <div className="familia-acoes">{rodape}</div>
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...textoDaAba} rotuloIr={T.voltar} hrefIr={VOLTA} onFechar={aba.fechar} />
     </section>
   );
 }
