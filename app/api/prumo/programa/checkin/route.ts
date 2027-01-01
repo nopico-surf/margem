@@ -8,7 +8,8 @@ import {
   sanitizarCheckinPrumo,
   type CombinadoDoCheckin,
 } from "@/lib/prumo/checkin";
-import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { sanitizarRespostas, segurancaRespondida } from "@/lib/prumo/diagnostico";
+import { ID_VISITANTE } from "@/lib/prumo/entrada";
 import { hojeEmBrasilia } from "@/lib/prumo/diario";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { conferirFerramenta, conferirPassoDoPedido } from "@/lib/prumo/ferramentas-servidor";
@@ -61,6 +62,10 @@ export async function GET(request: Request) {
   }
 
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
+  // Sem saber o que a pessoa usa, o check-in deixaria de perguntar se o corpo reagiu. Quem não tem conta só vê.
+  if (user.id !== ID_VISITANTE && !segurancaRespondida(respostas ?? {})) {
+    return Response.json({ perguntarSeguranca: "checkin" }, { headers: { "Cache-Control": "no-store" } });
+  }
   const linhas = diario.data ?? [];
   const ultimo = anterior.data;
   const diaDoAnterior = ultimo ? hojeEmBrasilia(new Date(String(ultimo.criado_em))) : null;

@@ -1,6 +1,7 @@
 import { alternarDiaFeito, dataValida, IDS_DIAS, segundaDaSemana } from "@/lib/familia/escala";
 import { opcoesDoCombinado, sanitizarCombinado } from "@/lib/prumo/combinado";
-import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
+import { sanitizarRespostas, segurancaRespondida } from "@/lib/prumo/diagnostico";
+import { ID_VISITANTE } from "@/lib/prumo/entrada";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { conferirFerramentaDoModulo, marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 
@@ -39,6 +40,10 @@ export async function GET(request: Request) {
   const { user, supabase, perfil } = conferido;
   const hoje = new URL(request.url).searchParams.get("hoje");
   if (!dataValida(hoje)) return Response.json({ error: "data_invalida" }, { status: 400 });
+  // Sem saber o que a pessoa usa, não há aviso de risco antes dos dias sem usar. Quem não tem conta só vê.
+  if (user.id !== ID_VISITANTE && !segurancaRespondida(perfil.respostas ? sanitizarRespostas(perfil.respostas) : {})) {
+    return Response.json({ perguntarSeguranca: "combinado" }, { headers: { "Cache-Control": "no-store" } });
+  }
 
   const { data, error } = await supabase.from("prumo_combinado").select(CAMPOS).eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle();
   if (error) return falhaAoLer(error.message);

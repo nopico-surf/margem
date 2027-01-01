@@ -29,5 +29,13 @@ export async function abrirFerramenta(router: { replace: (href: string) => void 
     router.replace(error === "sem_perfil" ? "/prumo/programa/comecar" : diagnosticoAbreResultado(lerRespostasPrumo()) ? "/prumo/resultado" : HREF_LP_PRUMO);
     return null;
   }
-  return resposta.ok ? resposta : null;
+  if (!resposta.ok) return null;
+  // Ferramenta que precisa saber o que a pessoa usa: as perguntas de segurança vêm antes de abrir.
+  const { perguntarSeguranca } = ((await resposta.clone().json().catch(() => null)) ?? {}) as { perguntarSeguranca?: string };
+  if (perguntarSeguranca) {
+    const semana = new URLSearchParams(window.location.search).get("semana");
+    router.replace(`/prumo/diagnostico?volta=${perguntarSeguranca}${semana ? `&semana=${encodeURIComponent(semana)}` : ""}`);
+    return null;
+  }
+  return resposta;
 }

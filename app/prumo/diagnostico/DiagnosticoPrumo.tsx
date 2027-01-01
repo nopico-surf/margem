@@ -9,7 +9,7 @@ import { PainelInferior } from "@/components/ui/PainelInferior";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
-import { HREF_LP_PRUMO } from "@/lib/prumo/config";
+import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { HREFS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { diagnosticoAbreResultado, sanitizarRespostas, limparDependentes, nivelAutolesao, perguntasDeSeguranca, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { montarAlertaAutolesao } from "@/lib/prumo/resultado";
@@ -25,16 +25,36 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 // Quem responde que pensou em se machucar vê na hora o alerta do resultado (188 e 192) e segue no "Continuar": a
 // tela não avança sozinha nesse caso, para o alerta não passar sem ser visto. Isso não gera evento nem envio.
-// Vindo do programa (semana 1, antes do texto): uma tela diz para que servem as perguntas, e vêm só as de segurança,
-// que vão para o perfil. Não conta como diagnóstico nas medições nem na estatística.
-const VOLTA_DA_SEGURANCA = "/prumo/programa/modulo/1?passo=1";
-const ABERTURA = {
-  titulo: "Antes de ler a semana 1",
-  apoio: "Responda umas perguntas rápidas. Com isso, o texto da semana mostra os riscos e os cuidados para o seu caso.",
-  botao: "Responder perguntas",
+// Vindo do programa (semana 1 antes do texto, check-in e combinado antes de abrir): uma tela diz para que servem as
+// perguntas, e vêm só as de segurança, que vão para o perfil. Não conta como diagnóstico nas medições nem na estatística.
+const VOLTAS_DA_SEGURANCA = {
+  programa: {
+    href: "/prumo/programa/modulo/1?passo=1",
+    voltar: HREFS_PAINEL_PRUMO.semana(1),
+    titulo: "Antes de ler a semana 1",
+    apoio: "Responda umas perguntas rápidas. Com isso, o texto da semana mostra os riscos e os cuidados para o seu caso.",
+  },
+  checkin: {
+    href: "/prumo/programa/checkin",
+    voltar: HREF_PAINEL_PRUMO,
+    titulo: "Antes de contar como foi a semana",
+    apoio: "Responda umas perguntas rápidas. Com isso, a gente pergunta só o que importa para o seu caso.",
+  },
+  combinado: {
+    href: "/prumo/programa/combinado",
+    voltar: HREF_PAINEL_PRUMO,
+    titulo: "Antes de escolher os dias",
+    apoio: "Responda umas perguntas rápidas. Com isso, você vê os cuidados para o seu caso antes de escolher.",
+  },
 };
+type VoltaDaSeguranca = keyof typeof VOLTAS_DA_SEGURANCA;
+const BOTAO_DA_ABERTURA = "Responder perguntas";
 const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
-const veioDoPrograma = () => new URLSearchParams(window.location.search).get("volta") === "programa";
+const voltaDaSeguranca = () => {
+  const volta = new URLSearchParams(window.location.search).get("volta") ?? "";
+  return Object.hasOwn(VOLTAS_DA_SEGURANCA, volta) ? (volta as VoltaDaSeguranca) : null;
+};
+const veioDoPrograma = () => voltaDaSeguranca() !== null;
 // Vindo do Mapa do meu uso: só as perguntas que faltam no perfil.
 const HREF_MAPA = "/prumo/programa/mapa";
 const MAPA_PRONTO = { titulo: "Mapa pronto", apoio: "Ele fica em Ferramentas para você consultar quando quiser.", botao: "Ver meu mapa" };
@@ -43,7 +63,9 @@ const deFora = () => !veioDoPrograma() && !veioDoMapa();
 
 export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
-  const [doPrograma, setDoPrograma] = useState(false);
+  const [volta, setVolta] = useState<VoltaDaSeguranca | null>(null);
+  const doPrograma = volta !== null;
+  const abertura = VOLTAS_DA_SEGURANCA[volta ?? "programa"];
   const [comecou, setComecou] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [doMapa, setDoMapa] = useState(false);
@@ -77,7 +99,7 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   // Antes de pintar, para a primeira pergunta não piscar no lugar da abertura. A tela sai mas fica guardada: a
   // limpeza faz a abertura voltar na próxima vez.
   useLayoutEffect(() => {
-    if (veioDoPrograma()) setDoPrograma(true);
+    setVolta(voltaDaSeguranca());
     if (veioDoMapa()) setDoMapa(true);
     return () => {
       setComecou(false);
@@ -158,7 +180,9 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
     setNaoSalvou(false);
     const resposta = await chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ seguranca: atuais }) }).catch(() => null);
     if (!resposta?.ok) return setNaoSalvou(true);
-    router.replace(VOLTA_DA_SEGURANCA);
+    // Aberto pelo passo de uma semana (?semana=N), a ferramenta volta sabendo de qual.
+    const semana = new URLSearchParams(window.location.search).get("semana");
+    router.replace(semana ? `${abertura.href}?semana=${encodeURIComponent(semana)}` : abertura.href);
   }
 
   async function salvarMapa(atuais: Respostas) {
@@ -192,10 +216,10 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   if (doPrograma && !comecou && indice === 0) {
     return (
       <section className="familia-pergunta" ref={secao}>
-        <TopoComProgresso onVoltar={() => voltarTela(router, HREFS_PAINEL_PRUMO.semana(1))} rotuloVoltar="Voltar" />
-        <CardHeader as="h1" title={ABERTURA.titulo} description={ABERTURA.apoio} />
+        <TopoComProgresso onVoltar={() => voltarTela(router, abertura.voltar)} rotuloVoltar="Voltar" />
+        <CardHeader as="h1" title={abertura.titulo} description={abertura.apoio} />
         <Button tamanho="medium" larguraTotal onClick={() => setComecou(true)}>
-          {ABERTURA.botao}
+          {BOTAO_DA_ABERTURA}
         </Button>
       </section>
     );
