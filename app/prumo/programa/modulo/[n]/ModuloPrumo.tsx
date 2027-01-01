@@ -17,6 +17,9 @@ import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { LinkProfissional, rolarAoCarrossel } from "@/components/prumo/LinkProfissional";
 import { dataLocal, diaMes, segundaDaSemana, type Dia } from "@/lib/familia/escala";
 import { itensDoExercicio, type EstadoExercicio } from "@/lib/familia/exercicio-cliente";
+import type { Problema } from "@/lib/familia/problema";
+import { FICHAS, type CampoDaFicha, type DadosDaFicha } from "@/lib/prumo/fichas";
+import { rotuloQuando, TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA } from "@/lib/prumo/problema";
 import { condicoesBatem, opcoesDaEscolha, type BlocoMarkdown, type Contexto, type Trecho } from "@/lib/familia/markdown";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
@@ -50,6 +53,10 @@ type Dados = {
   passos: number[];
   feitos: EstadoExercicio;
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
+  // Só no módulo 8, para o resumo.
+  problema: Problema | null;
+  pedido: DadosDaFicha | null;
+  continuidade: DadosDaFicha | null;
   perguntarSeguranca?: boolean;
 };
 
@@ -157,9 +164,52 @@ function Blocos({ blocos, contexto, onEscolher, exercicio, resumo, carrossel, ao
   );
 }
 
-// Resumo do módulo 8: a meta, o plano da vontade e o combinado desta semana. "Quando buscar mais ajuda", com
-// CAPS AD, UBS e profissionais, já está no texto do módulo.
-function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Dados["combinado"] }) {
+// Uma resposta no resumo, com o rótulo do campo. Rótulo que é pergunta não leva dois-pontos.
+function Resposta({ rotulo, valor }: { rotulo: string; valor: string }) {
+  return (
+    <p className="text-large">
+      <strong>{rotulo.endsWith("?") ? rotulo : `${rotulo}:`}</strong> {valor}
+    </p>
+  );
+}
+
+// O que a pessoa escreveu numa ficha, na ordem dos campos dela. Campo sem resposta não aparece.
+function FichaNoResumo({ id, dados }: { id: "pedido" | "continuidade"; dados: DadosDaFicha }) {
+  const ficha = FICHAS[id];
+  const acao = `ficha_${id}`;
+  return (
+    <>
+      <h3 className="header-small">{ficha.titulo}</h3>
+      {(ficha.campos as CampoDaFicha[]).map((campo) => {
+        const valor = dados[campo.id];
+        if (!valor) return null;
+        if (typeof valor === "string") return <Resposta key={campo.id} rotulo={campo.rotulo} valor={valor} />;
+        return (
+          <Fragment key={campo.id}>
+            <p className="text-large">
+              <strong>{campo.rotulo}:</strong>
+            </p>
+            <ul className="familia-lista text-large">
+              {valor.map((linha, indice) => (
+                <li key={indice}>{typeof linha === "string" ? linha : Object.values(linha).filter(Boolean).join(", ")}</li>
+              ))}
+            </ul>
+          </Fragment>
+        );
+      })}
+      <div className="familia-exercicio-acoes">
+        <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_ACAO_PRUMO[acao]}>
+          {ROTULO_ACAO_PRUMO[acao]}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+// Resumo do módulo 8: a meta, o plano da vontade, o combinado desta semana e o que a pessoa escreveu no pedido de
+// ajuda, no problema e no plano para os próximos meses. "Quando buscar mais ajuda", com CAPS AD, UBS e
+// profissionais, já está no texto do módulo.
+function ResumoDoPrumo({ meta, combinado, problema, pedido, continuidade }: { meta: string | null } & Pick<Dados, "combinado" | "problema" | "pedido" | "continuidade">) {
   const hoje = dataLocal();
   const atual = combinado && combinado.semanaInicio === segundaDaSemana(hoje) ? combinado : null;
   return (
@@ -181,6 +231,22 @@ function ResumoDoPrumo({ meta, combinado }: { meta: string | null; combinado: Da
           </div>
         </>
       )}
+      {pedido && <FichaNoResumo id="pedido" dados={pedido} />}
+      {problema && (
+        <>
+          <h3 className="header-small">{TEXTOS_PROBLEMA.planoTitulo}</h3>
+          {problema.problema && <Resposta rotulo={TEXTOS_PROBLEMA.planoProblema} valor={problema.problema} />}
+          {problema.escolhida && <Resposta rotulo={TEXTOS_PROBLEMA.planoIdeia} valor={problema.escolhida} />}
+          {problema.plano_b && <Resposta rotulo={TEXTOS_PROBLEMA.planoB} valor={problema.plano_b} />}
+          {problema.quando && <Resposta rotulo={TEXTOS_PROBLEMA.planoQuando} valor={rotuloQuando(problema.quando)} />}
+          <div className="familia-exercicio-acoes">
+            <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_ACAO_PRUMO.problema}>
+              {ROTULO_ACAO_PRUMO.problema}
+            </Button>
+          </div>
+        </>
+      )}
+      {continuidade && <FichaNoResumo id="continuidade" dados={continuidade} />}
     </div>
   );
 }
@@ -580,6 +646,8 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
               // Marca de qual semana o exercício foi aberto, para ele terminar voltando para cá.
               <div
                 className="familia-secao"
+                // Palavra muito longa quebra dentro do cartão.
+                style={{ overflowWrap: "anywhere" }}
                 onClickCapture={(evento) => {
                   const href = (evento.target as Element).closest("a")?.getAttribute("href");
                   if (href?.startsWith("/prumo/programa/")) marcarExercicio(numero, href);
@@ -601,7 +669,18 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
               </div>
             )
           }
-          resumo={<ResumoDoPrumo meta={meta} combinado={dados.combinado} />}
+          resumo={
+            // A mesma marca do exercício: a ferramenta aberta daqui termina voltando para esta semana.
+            <div
+              className="familia-secao"
+              onClickCapture={(evento) => {
+                const href = (evento.target as Element).closest("a")?.getAttribute("href");
+                if (href?.startsWith("/prumo/programa/")) marcarExercicio(numero, href);
+              }}
+            >
+              <ResumoDoPrumo meta={meta} combinado={dados.combinado} problema={dados.problema} pedido={dados.pedido} continuidade={dados.continuidade} />
+            </div>
+          }
           carrossel={carrossel}
           aoAbrirProfissional={abrirProfissional}
         />

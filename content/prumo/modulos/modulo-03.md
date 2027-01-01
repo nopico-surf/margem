@@ -188,7 +188,7 @@ Ligue 192 se vier sonolência forte ou respiração lenta.
 
 ## Se você pensar em se machucar
 
-Ligue 188 para conversar com o CVV, de graça e a qualquer hora. Se sentir que pode se machucar agora, ligue 192 e chame alguém de confiança para ficar com você.
+{{aviso_telefones}}
 
 @botao [Ver contatos de ajuda](/prumo/ajuda-agora)
 

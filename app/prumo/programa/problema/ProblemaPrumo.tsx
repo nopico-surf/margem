@@ -37,6 +37,7 @@ import {
   PASSOS_PROBLEMA_PRUMO,
   PENSAMENTOS_COMUNS_PRUMO,
   PROBLEMAS_EXEMPLO_PRUMO,
+  rotuloQuando,
   TEXTOS_PENSAMENTO_PRUMO as P,
   TEXTOS_PROBLEMA_PRUMO as TEXTOS_PROBLEMA,
   type PensamentoSalvo,
@@ -73,11 +74,6 @@ function proximosDias() {
     const nome = indice === 0 ? "Hoje" : indice === 1 ? "Amanhã" : dia.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
     return { data: dia, rotulo: nome };
   });
-}
-
-function rotuloQuando(iso: string | null) {
-  if (!iso) return "";
-  return new Date(iso).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 
 type Rascunho = {

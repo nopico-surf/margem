@@ -210,7 +210,7 @@ Para cuidar das apostas, você também pode falar com um [psicólogo](#profissio
 :::
 
 :::se familia=outra
-## Se o que você usa não estava na lista do diagnóstico
+## Se você usa outra substância
 
 Pense no que o uso te dava e procure outra coisa que dê um pouco disso, mesmo pequena.
 
@@ -237,6 +237,34 @@ Um [psiquiatra parceiro](#profissionais:psiquiatra), o CAPS AD e a UBS atendem q
 
 :::exercicio id=dinheiro acao=ficha_dividas familia=apostas
 **Um plano para o dinheiro:** Liste as dívidas e escolha quem pode cuidar do cartão ou da conta por um tempo.
+:::
+
+:::exercicio id=opcional_consulta acao=marcar familia=remedio_indefinido
+**Descobrir que remédio você toma (opcional)**
+Mostre a caixa ou a receita do remédio numa consulta online com um psiquiatra parceiro da Margem. Se preferir, leve à UBS. Depois de saber o nome, toque em "Marcar como feito".
+:::
+
+:::exercicio id=opcional_dor acao=marcar familia=opioide
+**Falar com um médico sobre a dor (opcional)**
+Se você começou a usar por causa de uma dor, conte isso a um médico e pergunte que tratamento existe para essa dor. Pode ser um psiquiatra parceiro da Margem ou um médico da UBS. Depois da conversa, toque em "Marcar como feito".
+:::
+
+:::exercicio id=opcional_encontro acao=marcar familia=alcool
+**Marcar um encontro fora do bar (opcional)**
+Combine com alguém um encontro em um lugar que não seja um bar. Depois de combinar, toque em "Marcar como feito".
+:::
+
+:::exercicio id=opcional_contas acao=marcar familia=estimulante
+**Separar o dinheiro das contas (opcional)**
+Se o dinheiro na mão dá vontade de usar, pague as contas assim que receber ou deixe o dinheiro delas com alguém de confiança. Depois de fazer isso, toque em "Marcar como feito".
+:::
+
+:::exercicio id=opcional_pausa acao=marcar familia=nicotina
+**Mudar a pausa do cigarro (opcional)**
+Se você costuma fumar com o café ou numa pausa, experimente ficar sem o cigarro nessa hora: tome outra bebida, vá para outro lugar ou faça uma caminhada curta. Depois de fazer isso uma vez, toque em "Marcar como feito".
+:::
+:::se familia=remedio_indefinido,opioide
+@profissionais psiquiatra
 :::
 
 ## Onde buscar ajuda
