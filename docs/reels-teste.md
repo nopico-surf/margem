@@ -291,3 +291,8 @@ Pasta `C:\Users\vitor\margem-reels\out`. A rotina acrescenta uma linha quando co
 - Com capa própria (imagens enviadas pelo dono). Feed desligado e Reel de Teste ligado, conferido reabrindo o editor. Mesma legenda nas três.
 - Vídeos originais na pasta Downloads do dono.
 - Resultado (7 dias): a preencher em 08/01
+
+### 2027-01-01 (extra, pedido na hora; Habla mesmo, cogumelo, versão nova)
+- 20h47 "O lado obscuro da microdose de cogumelo", post 2014070 (grupo 958838, mídia 4391395), publicado na hora pelo Flux com `trial_graduation_strategy: "MANUAL"` e a capa do 2007001. https://www.instagram.com/reel/DhrBDikAe17/
+- Legenda das três versões das 18h15 às 19h15, com "online e gratuito" no parágrafo do Prumo.
+- Resultado (7 dias): a preencher em 08/01
