@@ -24,7 +24,8 @@ import { sanitizarPlano } from "@/lib/prumo/plano-vontade";
 // id, troca o estado dela. "Estou passando mal" liga passou_mal_alerta; "Estou pensando em me machucar" liga
 // autolesao_alerta (com a data, se ainda não estava ligado) e autolesao_historico.
 // POST { acao: "antes", id, antes }: o passo 4. Grava os gatilhos (lista vazia: "Prefiro não contar agora") e
-// registra hoje no diário como uso "sim", só se ainda não houver registro do dia.
+// registra hoje no diário como uso "sim", se ainda não houver registro do dia. Se já houver um com uso, os gatilhos
+// se juntam a ele; um dia marcado sem uso não muda.
 // POST { acao: "combinado", id, combinado }: o passo 5 ("menos" ou "manter").
 // Respostas: 401 sem sessão; 403 com o erro do acesso ou "sem_perfil" (a tela leva para a primeira entrada).
 
@@ -109,17 +110,20 @@ export async function POST(request: Request) {
     const antes = sanitizarAntes(corpo.antes);
     const { error } = await supabase.from("prumo_escorregadas").update({ antes: antes.length ? antes : null }).eq("id", id).eq("user_id", user.id);
     if (error) return falhaAoSalvar(error.message);
-    // Só se o dia ainda não tiver registro: o que já estava no diário não muda.
-    const { error: erroDiario } = await supabase.from("prumo_diario").upsert(
-      {
-        user_id: user.id,
-        dia: hojeEmBrasilia(),
-        uso: "sim",
-        contexto: antes.length ? { com_quem: [], onde: [], antes, resolveu: [] } : null,
-      },
-      { onConflict: "user_id,dia", ignoreDuplicates: true },
-    );
-    if (erroDiario) console.error("[prumo] se escorregar: registrar o dia falhou:", erroDiario.message);
+    const dia = hojeEmBrasilia();
+    const { data: registro, error: erroLeitura } = await supabase.from("prumo_diario").select("uso, contexto").eq("user_id", user.id).eq("dia", dia).maybeSingle();
+    if (erroLeitura) return falhaAoSalvar(erroLeitura.message);
+    const contexto = (registro?.contexto ?? { com_quem: [], onde: [], antes: [], resolveu: [] }) as { antes?: string[] };
+    const juntos = { ...contexto, antes: [...new Set([...(contexto.antes ?? []), ...antes])] };
+    if (!registro) {
+      const { error: erroDiario } = await supabase
+        .from("prumo_diario")
+        .upsert({ user_id: user.id, dia, uso: "sim", contexto: antes.length ? juntos : null }, { onConflict: "user_id,dia", ignoreDuplicates: true });
+      if (erroDiario) return falhaAoSalvar(erroDiario.message);
+    } else if (registro.uso !== "nao" && antes.length) {
+      const { error: erroDiario } = await supabase.from("prumo_diario").update({ contexto: juntos }).eq("user_id", user.id).eq("dia", dia);
+      if (erroDiario) return falhaAoSalvar(erroDiario.message);
+    }
     return Response.json({ ok: true });
   }
 

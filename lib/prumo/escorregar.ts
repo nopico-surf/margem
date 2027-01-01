@@ -112,4 +112,6 @@ export const TEXTOS_ESCORREGAR_PRUMO = {
   // Passo 6.
   conversar: "Se quiser conversar com alguém sobre isso, os [psicólogos parceiros](#profissionais:psicologo) da Margem atendem online, no valor social.",
   voltarAoPainel: "Voltar ao início",
+  // Aba de concluído do passo 6, só quando gravou de verdade.
+  salvo: { titulo: "Ficou salvo", apoio: "Você pode rever quando quiser no Mapa do meu uso, em Ferramentas." },
 };

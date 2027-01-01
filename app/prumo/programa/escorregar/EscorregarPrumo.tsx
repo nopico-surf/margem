@@ -8,6 +8,8 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
+import { PainelInferior } from "@/components/ui/PainelInferior";
+import { useAbaConcluida } from "@/lib/prumo/use-aba-concluida";
 import { hrefTelefone, hrefWhatsappContato, type ContatoDoPlano } from "@/lib/familia/plano-seguranca";
 import { useEtapaNaUrl } from "@/lib/familia/useEtapaNaUrl";
 import { chamarApi, clienteAuth } from "@/lib/prumo/auth-cliente";
@@ -44,7 +46,8 @@ import { Chips } from "../diario/DiarioPrumo";
 //
 // É a ferramenta de um momento difícil: o passo 1 e os contatos de emergência não dependem do servidor. Sem rede,
 // os contatos saem do plano para a vontade guardado no aparelho e os avisos, do diagnóstico do aparelho.
-// O que não chega ao servidor sem rede não volta a ser mandado.
+// O que não chega ao servidor sem rede não volta a ser mandado. Sem conta (ou sem perfil) nada é gravado, e a
+// tela não mostra erro nem "salvo" (01/01/2027).
 // Interpretações, a confirmar: o passo 4 é um toque (o gatilho escolhido ou "Prefiro não contar agora") e grava o
 // dia no diário nos dois casos; o passo 5 só aparece com combinado nesta semana; "Mudar meu combinado" abre o
 // combinado (P3-T09) sem passar pelo passo 6.
@@ -55,6 +58,9 @@ const HREF_PLANO_VONTADE = "/prumo/programa/vontade";
 const HREF_COMBINADO = "/prumo/programa/combinado";
 const HREF_FICHA = "/prumo/programa/ficha";
 const HREF_MODULO_1 = "/prumo/programa/semana/1";
+
+// "nada": sem conta ou sem perfil, não havia o que gravar.
+type Gravacao = "salvo" | "falhou" | "nada";
 
 type Etapa = "1" | "passou_mal" | "autolesao" | "2" | "3" | "4" | "5" | "6";
 
@@ -112,8 +118,14 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   const [salvando, setSalvando] = useState(false);
   // O passo 1 não avisa: os contatos de emergência não dividem a tela com um erro de gravação.
   const [naoSalvou, setNaoSalvou] = useState(false);
+  // O passo 4 gravou: vale para a aba de concluído depois do passo 5.
+  const [gravou, setGravou] = useState(false);
   // A linha de prumo_escorregadas desta vez (criada no passo 1).
   const id = useRef<string | null>(null);
+  // O passo 1 ainda indo para o servidor: os passos seguintes esperam por ele.
+  const primeiro = useRef<Promise<Gravacao> | null>(null);
+  const estadoAtual = useRef<EstadoEscorregada>("bem");
+  const aba = useAbaConcluida();
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -168,41 +180,67 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
   const contatos = dados.contatos.filter((contato) => contato.telefone);
   const destinoDeSaida = curta ? HREF_MODULO_1 : origem === "plano" ? HREF_PLANO_VONTADE : HREF_PAINEL_PRUMO;
 
-  async function enviar(corpo: Record<string, unknown>) {
-    return chamarApi(ROTA, { method: "POST", body: JSON.stringify({ ...corpo, id: id.current }) }).catch(() => null);
+  async function enviar(corpo: Record<string, unknown>): Promise<Gravacao> {
+    const { data } = (await clienteAuth()
+      ?.auth.getSession()
+      .catch(() => null)) ?? { data: { session: null } };
+    if (!data.session || data.session.user.is_anonymous === true) return "nada";
+    const resposta = await chamarApi(ROTA, { method: "POST", body: JSON.stringify({ ...corpo, id: id.current }) }).catch(() => null);
+    if (!resposta) return "falhou";
+    const lido = ((await resposta.json().catch(() => null)) ?? {}) as { id?: string; error?: string };
+    if (lido.error === "sem_perfil") return "nada";
+    if (!resposta.ok) return "falhou";
+    if (lido.id) {
+      id.current = lido.id;
+      guardarEmAberto(lido.id);
+    }
+    return "salvo";
+  }
+
+  // Passos 4 e 5: só mandam depois de a linha desta vez existir. Se o passo 1 falhou, ele vai de novo.
+  async function enviarDepoisDoPrimeiro(corpo: Record<string, unknown>) {
+    await primeiro.current;
+    if (!id.current) {
+      const resultado = await enviar({ acao: "estado", estado: estadoAtual.current });
+      if (!id.current) return resultado;
+    }
+    return enviar(corpo);
   }
 
   async function escolherEstado(valor: string) {
     const estado = valor as EstadoEscorregada;
     // A tela segue na hora: os contatos de emergência não esperam o servidor.
     irPara(estado === "bem" ? "2" : estado);
-    const resposta = await enviar({ acao: "estado", estado });
-    if (resposta?.ok) {
-      const { id: gravado } = ((await resposta.json().catch(() => null)) ?? {}) as { id?: string };
-      if (gravado) {
-        id.current = gravado;
-        guardarEmAberto(gravado);
-      }
-    }
+    estadoAtual.current = estado;
+    primeiro.current = enviar({ acao: "estado", estado });
+    await primeiro.current;
   }
 
   async function contarAntes(valor: string) {
     setSalvando(true);
-    const resposta = id.current ? await enviar({ acao: "antes", antes: valor === PREFIRO_NAO_CONTAR ? [] : [valor] }) : null;
+    const resultado = await enviarDepoisDoPrimeiro({ acao: "antes", antes: valor === PREFIRO_NAO_CONTAR ? [] : [valor] });
     // Segue mesmo sem gravar; o aviso aparece na tela seguinte.
-    setNaoSalvou(!resposta?.ok);
+    setNaoSalvou(resultado === "falhou");
+    setGravou(resultado === "salvo");
     setSalvando(false);
-    irPara(dados?.combinado ? "5" : "6");
+    if (dados?.combinado) irPara("5");
+    else {
+      irPara("6");
+      if (resultado === "salvo") aba.abrir();
+    }
   }
 
   async function escolherCombinado(valor: string) {
     const combinado = valor as CombinadoEscorregada;
     setSalvando(true);
-    const resposta = id.current ? await enviar({ acao: "combinado", combinado }) : null;
-    setNaoSalvou(!resposta?.ok);
+    const resultado = await enviarDepoisDoPrimeiro({ acao: "combinado", combinado });
+    setNaoSalvou(resultado === "falhou");
     setSalvando(false);
     if (combinado === "menos") router.push(HREF_COMBINADO);
-    else irPara("6");
+    else {
+      irPara("6");
+      if (gravou && resultado === "salvo") aba.abrir();
+    }
   }
 
   // Os passos numerados têm contagem. Sem combinado, o 5 é pulado; a versão curta vai até o 3. "Passando mal" e
@@ -420,6 +458,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
           {T.voltarAoPainel}
         </Button>
       </div>
+      <PainelInferior variante="concluido" visivel={aba.aberta} {...T.salvo} rotuloIr={T.voltarAoPainel} hrefIr={HREF_PAINEL_PRUMO} onFechar={aba.fechar} />
     </section>
   );
 }
