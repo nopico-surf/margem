@@ -8,7 +8,6 @@ import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { diaDeSaoPaulo, formatarWhatsapp } from "@/lib/pacientes/admin";
 import { montarPrumo, type DadosPrumoAdmin, type NumeroPrumo } from "@/lib/prumo/admin";
 import { sair } from "../sair";
 import "../pacientes/pacientes.css";
@@ -21,11 +20,9 @@ type Props = DadosPrumoAdmin & {
   hoje: string;
 };
 
-const data = (instante: string | null) => (instante ? diaDeSaoPaulo(instante).split("-").reverse().slice(0, 2).join("/") : "");
-
 export function PrumoCliente({ hoje, ...dados }: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
-  const { pessoas, cadastros, entraram, viraramPaciente, funil, porDia } = montarPrumo(dados, hoje);
+  const { cadastros, entraram, viraramPaciente, funil, porDia } = montarPrumo(dados, hoje);
 
   return (
     <main className="figma-result-page admin-pagina">
@@ -66,38 +63,6 @@ export function PrumoCliente({ hoje, ...dados }: Props) {
           <CardHeader title="Cadastros por dia, últimos 30 dias" />
           <GraficoPorDia dias={porDia} rotulo="Cadastros por dia nos últimos 30 dias" />
         </div>
-
-        <div className="admin-grupo">
-          <CardHeader title="Pessoas" />
-          {pessoas.length === 0 ? (
-            <p className="painel-detalhe">Ninguém se cadastrou ainda.</p>
-          ) : (
-            <table className="admin-tabela">
-              <thead>
-                <tr>
-                  <th scope="col">Nome</th>
-                  <th scope="col">WhatsApp</th>
-                  <th scope="col">Cadastro</th>
-                  <th scope="col">Veio de</th>
-                  <th scope="col">Programa</th>
-                  <th scope="col">Pagou consulta</th>
-                </tr>
-              </thead>
-              {pessoas.map((pessoa) => (
-                <tbody key={pessoa.chave}>
-                  <tr>
-                    <td className="admin-nome">{pessoa.nome}</td>
-                    <Celula rotulo="WhatsApp" valor={pessoa.whatsapp ? formatarWhatsapp(pessoa.whatsapp) : ""} />
-                    <Celula rotulo="Cadastro" valor={data(pessoa.cadastroEm)} />
-                    <Celula rotulo="Veio de" valor={pessoa.origem} />
-                    <Celula rotulo="Programa" valor={pessoa.entrouEm ? pessoa.semana ? `Semana ${pessoa.semana}` : "Entrou" : "Não entrou"} />
-                    <Celula rotulo="Pagou consulta" valor={pessoa.pacienteEm ? `Desde ${data(pessoa.pacienteEm)}` : ""} />
-                  </tr>
-                </tbody>
-              ))}
-            </table>
-          )}
-        </div>
       </ContainerConteudo>
     </main>
   );
@@ -112,19 +77,5 @@ function Numero({ rotulo, numero }: { rotulo: string; numero: NumeroPrumo }) {
         <MarcaTendencia atual={numero.atual} anterior={numero.anterior} />
       </dd>
     </div>
-  );
-}
-
-// Célula vazia some no celular (pacientes.css), então o rótulo só existe quando há valor.
-function Celula({ rotulo, valor }: { rotulo: string; valor: string }) {
-  return (
-    <td>
-      {valor && (
-        <>
-          <span className="admin-rotulo">{rotulo}</span>
-          {valor}
-        </>
-      )}
-    </td>
   );
 }

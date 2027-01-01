@@ -86,3 +86,7 @@ Não editar nenhuma delas. Mudança nova vai em migração nova.
 - Executa `select public.atualizar_status_pacientes();`.
 - Para conferir: `select * from cron.job where jobname = 'atualizar_status_pacientes';` e o histórico de execuções em `cron.job_run_details`.
 - Reagendar com o mesmo nome atualiza o job existente, não cria outro.
+
+## Pessoas e campanhas (01/01/2027)
+
+`/admin/pessoas` junta os cadastros do Prumo e os pacientes (pelo WhatsApp). O admin cria campanhas de contato (público e serviço) e marca quem chamou, quem aceitou e uma anotação. Tabelas `campanhas` e `campanha_contatos` (migração 0091), só pela service role. Apagar a conta do Prumo apaga as anotações da pessoa.

@@ -1,0 +1,298 @@
+"use client";
+
+import { useState } from "react";
+import { CardHeader } from "@/components/conversa/CardHeader";
+import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
+import { FiltroEspecialidade } from "@/components/conversa/FiltroEspecialidade";
+import { IconeWhatsappBotao } from "@/components/icons";
+import { Header } from "@/components/layout/Header";
+import { SideMenu } from "@/components/layout/SideMenu";
+import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { InputText } from "@/components/ui/InputText";
+import {
+  ORIGENS,
+  PUBLICOS,
+  daOrigem,
+  montarPessoas,
+  pessoasDaCampanha,
+  ultimoContato,
+  type AcoesPessoas,
+  type Campanha,
+  type MudancaDeContato,
+  type Origem,
+  type Pessoa,
+  type Publico,
+  type Registro,
+  type DadosPrumoAdmin,
+} from "@/lib/prumo/admin";
+import { diaDeSaoPaulo, formatarWhatsapp, linkDoWhatsapp } from "@/lib/pacientes/admin";
+import { OBSERVACAO_MAX } from "@/lib/pacientes/regras";
+import { sair } from "../sair";
+import "../pacientes/pacientes.css";
+import "./pessoas.css";
+
+// Tela /admin/pessoas. Os dados e as ações chegam por props, pra a tela poder ser desenhada com exemplos.
+type Props = {
+  // "AAAA-MM-DD" em São Paulo.
+  hoje: string;
+  dados: DadosPrumoAdmin;
+  campanhas: Campanha[];
+  registros: Registro[];
+  acoes: AcoesPessoas;
+};
+
+const TODAS = "todas";
+const QUEM: Record<Publico, string> = {
+  nao_entrou: "quem não entrou no programa",
+  nao_concluiu: "quem entrou no programa e não concluiu",
+  nao_pagou: "quem nunca pagou consulta",
+  todos: "todo mundo",
+};
+const DE_ONDE: Record<Origem, string> = { todas: "", prumo: " Só quem é do Prumo.", terapia: " Só quem é da terapia." };
+const ERRO = "Não salvou. Tente de novo.";
+
+// "AAAA-MM-DD" vira "31/12".
+const diaCurto = (dia: string) => dia.split("-").reverse().slice(0, 2).join("/");
+const data = (instante: string | null) => (instante ? diaCurto(diaDeSaoPaulo(instante)) : "");
+const origemDaPessoa = (p: Pessoa) => (p.prumo && p.terapia ? "Prumo e terapia" : p.prumo ? "Prumo" : "Terapia");
+const programa = (p: Pessoa) => (p.entrouEm ? (p.semana ? `Semana ${p.semana}` : "Entrou") : "Não entrou");
+
+export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Props) {
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [vista, setVista] = useState(TODAS);
+  const [origem, setOrigem] = useState<Origem>("todas");
+  const [soFalta, setSoFalta] = useState(false);
+  const [criando, setCriando] = useState(false);
+  const [aviso, setAviso] = useState("");
+
+  const pessoas = montarPessoas(dados, hoje);
+  const campanha = campanhas.find((c) => c.id === vista);
+  const daCampanha = campanha ? pessoasDaCampanha(pessoas, campanha, registros) : [];
+  const registro = (chave: string) => registros.find((r) => r.campanhaId === campanha?.id && r.pessoa === chave);
+  const chamadas = daCampanha.filter((p) => registro(p.chave)?.contatadoEm).length;
+  const visiveis = campanha
+    ? daCampanha.filter((p) => !soFalta || !registro(p.chave)?.contatadoEm)
+    : pessoas.filter((p) => daOrigem(p, origem));
+
+  async function salvar(chave: string, mudanca: MudancaDeContato) {
+    if (!campanha) return;
+    const { ok } = await acoes.salvarContato(campanha.id, chave, mudanca);
+    setAviso(ok ? "" : ERRO);
+  }
+
+  return (
+    <main className="figma-result-page admin-pagina">
+      <Header onOpenMenu={() => setMenuAberto(true)} mostrarProfissionais={false} />
+      <SideMenu open={menuAberto} onClose={() => setMenuAberto(false)} rota="/admin/pessoas" admin onSair={() => void sair()} />
+
+      <ContainerConteudo id="admin-pessoas">
+        <CardHeader as="h1" title="Pessoas" />
+
+        <p className="label-small-medium">Listas</p>
+        <FiltroEspecialidade
+          opcoes={[{ valor: TODAS, rotulo: "Todas as pessoas" }, ...campanhas.map((c) => ({ valor: c.id, rotulo: c.nome }))]}
+          selecionada={vista}
+          onChange={(valor) => {
+            setVista(valor);
+            setAviso("");
+          }}
+        />
+
+        {criando ? (
+          <NovaCampanha
+            acoes={acoes}
+            onFechar={() => setCriando(false)}
+            onCriada={(id) => {
+              setCriando(false);
+              setVista(id);
+            }}
+          />
+        ) : (
+          <div className="admin-botoes">
+            <Button tamanho="small" variante="secondary" onClick={() => setCriando(true)}>
+              Criar campanha
+            </Button>
+          </div>
+        )}
+
+        {campanha ? (
+          <div className="admin-grupo">
+            <p>
+              Nesta lista: {QUEM[campanha.publico]}.{DE_ONDE[campanha.origem]} Chamei {chamadas} de {daCampanha.length}.
+            </p>
+            <FiltroEspecialidade
+              opcoes={[
+                { valor: "todas", rotulo: "Todas" },
+                { valor: "falta", rotulo: "Ainda não chamei" },
+              ]}
+              selecionada={soFalta ? "falta" : "todas"}
+              onChange={(valor) => setSoFalta(valor === "falta")}
+            />
+          </div>
+        ) : (
+          <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
+        )}
+
+        <p className="admin-aviso" role="status">
+          {aviso}
+        </p>
+
+        {visiveis.length === 0 ? (
+          <p>Ninguém nesta lista.</p>
+        ) : (
+          <table className="admin-tabela">
+            <thead>
+              <tr>
+                {(campanha
+                  ? ["Nome", "Serviço", "Etapa do programa", "WhatsApp", "Contato", "Resposta", "Anotação"]
+                  : ["Nome", "WhatsApp", "Cadastrou em", "Serviço", "De onde veio", "Etapa do programa", "Pagou consulta", "Quando chamei"]
+                ).map((titulo) => (
+                  <th key={titulo} scope="col">
+                    {titulo}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {visiveis.map((pessoa) => {
+              if (!campanha) {
+                const ultimo = ultimoContato(pessoa.chave, campanhas, registros);
+                return (
+                  <tbody key={pessoa.chave}>
+                    <tr>
+                      <td className="admin-nome">{pessoa.nome}</td>
+                      <Celula rotulo="WhatsApp" valor={pessoa.whatsapp ? formatarWhatsapp(pessoa.whatsapp) : ""} />
+                      <Celula rotulo="Cadastrou em" valor={data(pessoa.cadastroEm)} />
+                      <Celula rotulo="Serviço" valor={origemDaPessoa(pessoa)} />
+                      <Celula rotulo="De onde veio" valor={pessoa.chegouPor} />
+                      <Celula rotulo="Etapa do programa" valor={programa(pessoa)} />
+                      <Celula rotulo="Pagou consulta" valor={pessoa.pacienteEm ? `Desde ${data(pessoa.pacienteEm)}` : ""} />
+                      <Celula rotulo="Quando chamei" valor={ultimo ? `${ultimo.campanha}, ${diaCurto(ultimo.dia)}` : ""} />
+                    </tr>
+                  </tbody>
+                );
+              }
+              const marcado = registro(pessoa.chave);
+              return (
+                <tbody key={`${campanha.id}-${pessoa.chave}`}>
+                  <tr>
+                    <td className="admin-nome">{pessoa.nome}</td>
+                    <Celula rotulo="Serviço" valor={origemDaPessoa(pessoa)} />
+                    <Celula rotulo="Etapa do programa" valor={programa(pessoa)} />
+                    <td>
+                      {pessoa.whatsapp && (
+                        <Button
+                          tamanho="x-small"
+                          variante="secondary"
+                          href={linkDoWhatsapp(pessoa.whatsapp)}
+                          alvoExterno
+                          aria-label={`Abrir WhatsApp de ${pessoa.nome}`}
+                        >
+                          <IconeWhatsappBotao /> Abrir WhatsApp
+                        </Button>
+                      )}
+                    </td>
+                    <td>
+                      <div className="figma-checklist">
+                        <label>
+                          <Checkbox selected={Boolean(marcado?.contatadoEm)} onChange={(contatado) => void salvar(pessoa.chave, { contatado })} />
+                          <span className="figma-checklist-copy">
+                            {marcado?.contatadoEm ? `Chamei em ${diaCurto(marcado.contatadoEm)}` : "Já chamei"}
+                          </span>
+                        </label>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="figma-checklist">
+                        <label>
+                          <Checkbox selected={marcado?.aceitou ?? false} onChange={(aceitou) => void salvar(pessoa.chave, { aceitou })} />
+                          <span className="figma-checklist-copy">Aceitou o convite</span>
+                        </label>
+                      </div>
+                    </td>
+                    <td>
+                      <Anotacao
+                        id={`anotacao-${campanha.id}-${pessoa.chave}`}
+                        inicial={marcado?.anotacao ?? ""}
+                        onSalvar={(anotacao) => void salvar(pessoa.chave, { anotacao })}
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              );
+            })}
+          </table>
+        )}
+      </ContainerConteudo>
+    </main>
+  );
+}
+
+// Salva ao sair do campo, só se mudou.
+function Anotacao({ id, inicial, onSalvar }: { id: string; inicial: string; onSalvar: (texto: string) => void }) {
+  const [texto, setTexto] = useState(inicial);
+  return (
+    <InputText
+      id={id}
+      rotulo="Anotação"
+      value={texto}
+      onChange={setTexto}
+      onBlur={() => texto !== inicial && onSalvar(texto)}
+      maxLength={OBSERVACAO_MAX}
+      autoComplete="off"
+    />
+  );
+}
+
+function NovaCampanha({ acoes, onFechar, onCriada }: { acoes: AcoesPessoas; onFechar: () => void; onCriada: (id: string) => void }) {
+  const [nome, setNome] = useState("");
+  const [publico, setPublico] = useState<Publico>("nao_entrou");
+  const [origem, setOrigem] = useState<Origem>("todas");
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+
+  async function salvar() {
+    setEnviando(true);
+    const { ok, id } = await acoes.criarCampanha(nome, publico, origem);
+    setEnviando(false);
+    if (ok && id) onCriada(id);
+    else setErro(ERRO);
+  }
+
+  return (
+    <div className="admin-painel">
+      <InputText id="campanha-nome" rotulo="Nome da campanha" value={nome} onChange={setNome} maxLength={80} autoComplete="off" />
+      <div className="admin-grupo">
+        <p className="label-small-medium">Quem entra</p>
+        <FiltroEspecialidade opcoes={[...PUBLICOS]} selecionada={publico} onChange={setPublico} />
+      </div>
+      <div className="admin-grupo">
+        <p className="label-small-medium">Serviço</p>
+        <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
+      </div>
+      {erro && <p className="admin-aviso">{erro}</p>}
+      <div className="admin-botoes">
+        <Button tamanho="small" carregando={enviando} disabled={nome.trim() === ""} onClick={() => void salvar()}>
+          Salvar campanha
+        </Button>
+        <Button tamanho="small" variante="transparent" onClick={onFechar}>
+          Voltar
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+// Célula vazia some no celular (pacientes.css), então o rótulo só existe quando há valor.
+function Celula({ rotulo, valor }: { rotulo: string; valor: string }) {
+  return (
+    <td>
+      {valor && (
+        <>
+          <span className="admin-rotulo">{rotulo}</span>
+          {valor}
+        </>
+      )}
+    </td>
+  );
+}

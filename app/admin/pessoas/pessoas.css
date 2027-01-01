@@ -1,0 +1,4 @@
+/* Tela /admin/pessoas. O resto vem de ../pacientes/pacientes.css. */
+#admin-pessoas .admin-tabela .btn {
+  white-space: nowrap;
+}

@@ -93,6 +93,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
       router.prefetch("/admin/pacientes");
       router.prefetch("/admin/painel");
       router.prefetch("/admin/prumo");
+      router.prefetch("/admin/pessoas");
       return;
     }
     router.prefetch(urlDaEspecialidade("psicologo"));
@@ -166,6 +167,7 @@ export function SideMenu({ open, onClose, rota, onSelecionarEspecialidade, onSel
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/pacientes")}>Pacientes</button>
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/painel")}>Painel</button>
             <button type="button" onClick={() => irParaTelaDoAdmin("/admin/prumo")}>Prumo</button>
+            <button type="button" onClick={() => irParaTelaDoAdmin("/admin/pessoas")}>Pessoas</button>
             {botaoSair}
           </div>
         ) : (

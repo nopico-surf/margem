@@ -11,7 +11,7 @@ export type ContatoPrumo = {
 };
 export type PerfilPrumo = { userId: string; nome: string | null; email: string | null; whatsapp: string | null; criadoEm: string };
 export type ModuloPrumo = { userId: string; modulo: number; concluidoEm: string | null };
-export type PacientePrumo = { whatsapp: string; primeiroPagamentoEm: string | null };
+export type PacientePrumo = { whatsapp: string; primeiroPagamentoEm: string | null; nome?: string; email?: string | null; criadoEm?: string };
 
 export type DadosPrumoAdmin = {
   contatos: ContatoPrumo[];
@@ -31,6 +31,7 @@ export type PessoaPrumo = {
   entrouEm: string | null;
   semana: number | null;
   fezSemana1: boolean;
+  concluiu: boolean;
   pacienteEm: string | null;
 };
 
@@ -63,15 +64,23 @@ function origemDe(contato: ContatoPrumo | undefined): string {
   return [anuncio, entrada ? (ENTRADA[entrada] ?? entrada) : ""].filter(Boolean).join(" · ");
 }
 
-export function montarPrumo(dados: DadosPrumoAdmin, hoje: string) {
+// Admin, contas de teste e profissionais, pelo e-mail ou pelo WhatsApp.
+export function quemFicaDeFora(dados: DadosPrumoAdmin) {
   const fora = new Set(dados.foraDaConta.map(limpar));
   const ehFora = (email: string) => fora.has(email) || email.endsWith(".test");
   // Quem usa o mesmo WhatsApp de uma conta de fora também fica de fora (os outros e-mails do admin).
   const numerosFora = new Set(
     [...dados.contatos, ...dados.perfis].filter((linha) => ehFora(limpar(linha.email))).map((linha) => digitos(linha.whatsapp)).filter(Boolean),
   );
-  const conta = (linha: { email: string | null; whatsapp: string | null }) =>
-    limpar(linha.email) !== "" && !ehFora(limpar(linha.email)) && !numerosFora.has(digitos(linha.whatsapp));
+  const conta = (linha: { email?: string | null; whatsapp: string | null }) =>
+    !ehFora(limpar(linha.email ?? null)) && !numerosFora.has(digitos(linha.whatsapp));
+  return { conta };
+}
+
+export function montarPrumo(dados: DadosPrumoAdmin, hoje: string) {
+  const { conta: deDentro } = quemFicaDeFora(dados);
+  // No Prumo, sem e-mail não há como saber quem é.
+  const conta = (linha: { email: string | null; whatsapp: string | null }) => limpar(linha.email) !== "" && deDentro(linha);
 
   // Uma pessoa por e-mail, com o contato mais antigo.
   const contatos = new Map<string, ContatoPrumo>();
@@ -98,6 +107,7 @@ export function montarPrumo(dados: DadosPrumoAdmin, hoje: string) {
       entrouEm: perfil?.criadoEm ?? null,
       semana: modulos.length > 0 ? Math.max(...modulos.map((linha) => linha.modulo)) : null,
       fezSemana1: modulos.some((linha) => linha.modulo === 1 && linha.concluidoEm !== null),
+      concluiu: modulos.some((linha) => linha.modulo === 8 && linha.concluidoEm !== null),
       pacienteEm: pagou.get(whatsapp) ?? null,
     };
   });
@@ -134,4 +144,118 @@ export function montarPrumo(dados: DadosPrumoAdmin, hoje: string) {
       return { dia: data, quantidade: pessoas.filter((pessoa) => dia(pessoa.cadastroEm) === data).length };
     }),
   };
+}
+
+// ---------- /admin/pessoas: Prumo e terapia numa lista só, e as campanhas de contato ----------
+
+export const PUBLICOS = [
+  { valor: "nao_entrou", rotulo: "Não entrou no programa" },
+  { valor: "nao_concluiu", rotulo: "Entrou e não concluiu" },
+  { valor: "nao_pagou", rotulo: "Nunca pagou consulta" },
+  { valor: "todos", rotulo: "Todo mundo" },
+] as const;
+
+export const ORIGENS = [
+  { valor: "todas", rotulo: "Todos" },
+  { valor: "prumo", rotulo: "Prumo" },
+  { valor: "terapia", rotulo: "Terapia" },
+] as const;
+
+export type Publico = (typeof PUBLICOS)[number]["valor"];
+export type Origem = (typeof ORIGENS)[number]["valor"];
+
+export type Campanha = { id: string; nome: string; publico: Publico; origem: Origem };
+export type Registro = { campanhaId: string; pessoa: string; contatadoEm: string | null; aceitou: boolean; anotacao: string | null };
+export type MudancaDeContato = { contatado?: boolean; aceitou?: boolean; anotacao?: string };
+
+export type AcoesPessoas = {
+  criarCampanha: (nome: string, publico: Publico, origem: Origem) => Promise<{ ok: boolean; id?: string }>;
+  salvarContato: (campanhaId: string, pessoa: string, mudanca: MudancaDeContato) => Promise<{ ok: boolean }>;
+};
+
+export type Pessoa = {
+  // WhatsApp só com números, ou o e-mail quando não há número.
+  chave: string;
+  nome: string;
+  whatsapp: string;
+  cadastroEm: string;
+  prumo: boolean;
+  terapia: boolean;
+  chegouPor: string;
+  entrouEm: string | null;
+  semana: number | null;
+  concluiu: boolean;
+  pacienteEm: string | null;
+};
+
+export function montarPessoas(dados: DadosPrumoAdmin, hoje: string): Pessoa[] {
+  const pessoas = new Map<string, Pessoa>();
+
+  // Da mais recente para a mais antiga: dois e-mails no mesmo número viram uma pessoa só.
+  for (const p of montarPrumo(dados, hoje).pessoas) {
+    const chave = p.whatsapp || p.chave;
+    const antes = pessoas.get(chave);
+    pessoas.set(chave, {
+      chave,
+      nome: antes?.nome ?? p.nome,
+      whatsapp: p.whatsapp,
+      cadastroEm: p.cadastroEm,
+      prumo: true,
+      terapia: false,
+      chegouPor: antes?.chegouPor || p.origem,
+      entrouEm: antes?.entrouEm ?? p.entrouEm,
+      semana: antes?.semana ?? p.semana,
+      concluiu: (antes?.concluiu ?? false) || p.concluiu,
+      pacienteEm: antes?.pacienteEm ?? p.pacienteEm,
+    });
+  }
+
+  const { conta } = quemFicaDeFora(dados);
+  for (const paciente of dados.pacientes) {
+    if (!conta(paciente)) continue;
+    const chave = paciente.whatsapp.replace(/\D/g, "");
+    const antes = pessoas.get(chave);
+    const cadastroEm = paciente.criadoEm ?? "";
+    const pagou = paciente.primeiroPagamentoEm;
+    pessoas.set(chave, {
+      chave,
+      nome: antes?.nome ?? paciente.nome ?? chave,
+      whatsapp: chave,
+      cadastroEm: antes && antes.cadastroEm < cadastroEm ? antes.cadastroEm : cadastroEm,
+      prumo: antes?.prumo ?? false,
+      terapia: true,
+      chegouPor: antes?.chegouPor ?? "",
+      entrouEm: antes?.entrouEm ?? null,
+      semana: antes?.semana ?? null,
+      concluiu: antes?.concluiu ?? false,
+      pacienteEm: antes?.pacienteEm && (!pagou || antes.pacienteEm < pagou) ? antes.pacienteEm : pagou,
+    });
+  }
+
+  return [...pessoas.values()].sort((a, b) => b.cadastroEm.localeCompare(a.cadastroEm));
+}
+
+export const daOrigem = (pessoa: Pessoa, origem: Origem) => origem === "todas" || pessoa[origem];
+
+const NO_PUBLICO: Record<Publico, (pessoa: Pessoa) => boolean> = {
+  nao_entrou: (pessoa) => !pessoa.entrouEm,
+  nao_concluiu: (pessoa) => Boolean(pessoa.entrouEm) && !pessoa.concluiu,
+  nao_pagou: (pessoa) => !pessoa.pacienteEm,
+  todos: () => true,
+};
+
+// Quem já tem anotação na campanha fica nela mesmo depois de sair do público (ex.: chamei e a pessoa entrou).
+export function pessoasDaCampanha(pessoas: Pessoa[], campanha: Campanha, registros: Registro[]): Pessoa[] {
+  const marcadas = new Set(registros.filter((r) => r.campanhaId === campanha.id).map((r) => r.pessoa));
+  return pessoas.filter(
+    (pessoa) => marcadas.has(pessoa.chave) || (daOrigem(pessoa, campanha.origem) && NO_PUBLICO[campanha.publico](pessoa)),
+  );
+}
+
+export function ultimoContato(chave: string, campanhas: Campanha[], registros: Registro[]) {
+  const ultimo = registros
+    .filter((r) => r.pessoa === chave && r.contatadoEm)
+    .sort((a, b) => (b.contatadoEm as string).localeCompare(a.contatadoEm as string))[0];
+  if (!ultimo) return null;
+  return { campanha: campanhas.find((c) => c.id === ultimo.campanhaId)?.nome ?? "", dia: ultimo.contatadoEm as string };
 }
