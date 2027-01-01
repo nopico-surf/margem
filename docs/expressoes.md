@@ -109,6 +109,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | Meus pensamentos | histórico de pensamentos |
 
 - "Salvo. Fica em Ferramentas."
+- Aviso de concluído (textos em `lib/prumo/concluido.ts`). Lista do que faz bem: "Lista salva", "Quando bater a vontade de usar, veja a lista na aba Vontade." Frases: "Frases salvas", "Elas ficam em Ferramentas, em Frases para dizer não."
 - "Toque num exemplo ou escreva o seu."
 - "Falta o número de {nome}. Sem ele, não dá para ligar nem mandar mensagem por aqui."
 - "Mandar WhatsApp para {nome}"
