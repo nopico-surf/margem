@@ -34,7 +34,7 @@ FONTES
 
 CONTRATO: fila P3, P3-T05. Condições: familia (vírgula = "ou") e meta. Ações (tabela da P3-T05): ultima_vez
 (etapa "Pense na última vez" da P3-T08; o mapa usa o diário junto quando houver registro), gosta (P3-T13; a lista
-continua no módulo 7) e plano_gatilho (P3-T08: gatilho, um dos 3 jeitos e a nota de dificuldade de 1 a 10).
+continua no módulo 7) e plano_gatilho (P3-T08: gatilho, e a nota de dificuldade de 1 a 10).
 -->
 
 ## Por que olhar para a última vez?
@@ -75,7 +75,7 @@ Pense em duas coisas pequenas, como um banho demorado ou ligar para alguém. Voc
 
 ## Um plano para uma situação
 
-Escolha uma situação que deve acontecer nesta semana, como a sexta à noite ou o dia do pagamento. Depois, escolha um destes três jeitos de lidar com ela:
+Escolha uma situação que deve acontecer nesta semana, como a sexta à noite ou o dia do pagamento. Três jeitos de lidar com ela podem ajudar:
 
 - **Evitar:** resolver antes. Exemplo: não ir, mudar de caminho, silenciar um grupo.
 - **Mudar o ambiente:** sair do lugar quando a vontade vier. Exemplo: ir para a rua ou para outro cômodo.

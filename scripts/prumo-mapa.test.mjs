@@ -33,7 +33,6 @@ const {
   sanitizarUltimaVez,
   TEXTOS_MAPA_PRUMO,
   ULTIMA_VEZ_VAZIA,
-  JEITOS,
   SUGESTOES_PLANO,
   sugestoesDoPlano,
 } = await import("../lib/prumo/mapa.ts");
@@ -130,10 +129,10 @@ test("última vez: os chips de pesou são os de custos mais Nada pesou, que fica
 });
 
 test("plano do gatilho: só completo, e o título no plano da vontade é Plano para + rótulo em minúscula", () => {
-  const completo = { gatilho: "dinheiro", jeito: "ambiente", plano: "  Deixar o cartão   em casa ", dificuldade: 8 };
+  const completo = { gatilho: "dinheiro", plano: "  Deixar o cartão   em casa ", dificuldade: 8 };
   assert.deepEqual(sanitizarPlanoGatilho(completo), { ...completo, plano: "Deixar o cartão em casa" });
   assert.equal(tituloDoGatilho(rotuloDaSituacao(completo.gatilho)), "Plano para: dinheiro na mão");
-  for (const falha of [{ gatilho: "nao_sei" }, { jeito: "outro" }, { plano: " " }, { dificuldade: 0 }, { dificuldade: 11 }, { dificuldade: 2.5 }]) {
+  for (const falha of [{ gatilho: "nao_sei" }, { plano: " " }, { dificuldade: 0 }, { dificuldade: 11 }, { dificuldade: 2.5 }]) {
     assert.equal(sanitizarPlanoGatilho({ ...completo, ...falha }), null);
   }
   assert.equal(sanitizarPlanoGatilho(null), null);
@@ -158,22 +157,19 @@ test("textos: sem porcentagem, sequência, travessão nem palavra proibida", () 
   assert.equal(juntar(["a", "b", "c"]), "a, b e c");
 });
 
-test("sugestões do plano: 3 a 4 por gatilho e jeito, curtas, sem travessão nem promessa", () => {
+test("sugestões do plano: 4 por gatilho, curtas, sem travessão nem promessa", () => {
   for (const gatilho of ANTES.filter((valor) => valor !== "nao_sei")) {
-    for (const { valor } of JEITOS) {
-      const lista = sugestoesDoPlano(gatilho, valor);
-      assert.ok(lista.length >= 3 && lista.length <= 4, `${gatilho}/${valor}`);
-      assert.equal(new Set(lista).size, lista.length);
-      for (const texto of lista) {
-        assert.ok(texto.length <= 120 && texto.length <= 280, texto);
-        assert.doesNotMatch(texto, /—|garant|cura|sempre funciona/i);
-      }
+    const lista = sugestoesDoPlano(gatilho);
+    assert.equal(lista.length, 4, gatilho);
+    assert.equal(new Set(lista).size, lista.length);
+    for (const texto of lista) {
+      assert.ok(texto.length <= 120, texto);
+      assert.doesNotMatch(texto, /—|garant|cura|sempre funciona/i);
     }
   }
-  assert.deepEqual(sugestoesDoPlano("nao_sei", "evitar"), []);
-  assert.deepEqual(sugestoesDoPlano("estresse", null), []);
+  assert.deepEqual(sugestoesDoPlano("nao_sei"), []);
+  assert.deepEqual(sugestoesDoPlano(null), []);
   assert.equal(Object.keys(SUGESTOES_PLANO).length, 6);
-  for (const jeito of JEITOS) assert.ok(jeito.descricao && !jeito.descricao.includes("—"));
 });
 
 test("resumoDeVontades: conta o que passou, ignora o resto e não mostra zero", () => {

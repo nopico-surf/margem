@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   const { user, supabase } = conferido;
   const [mapa, plano, exemplos, vontades] = await Promise.all([
     lerMapa(conferido),
-    supabase.from("prumo_plano_gatilho").select("gatilho, jeito, plano, dificuldade").eq("user_id", user.id).maybeSingle(),
+    supabase.from("prumo_plano_gatilho").select("gatilho, plano, dificuldade").eq("user_id", user.id).maybeSingle(),
     exemplosPorGatilho(),
     // Os desfechos do "Como foi?" do plano da vontade, dos últimos 30 dias.
     supabase.from("prumo_vontades").select("desfecho").eq("user_id", user.id).gte("quando", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()),
@@ -86,7 +86,8 @@ export async function POST(request: Request) {
     if (!plano) return Response.json({ error: "plano_invalido" }, { status: 400 });
     const { error } = await supabase
       .from("prumo_plano_gatilho")
-      .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+      // `jeito` saiu da tela em 01/01/2027: a coluna fica vazia.
+      .upsert({ user_id: user.id, ...plano, jeito: null, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
     if (error) return falhaAoSalvar(error.message);
     await marcarItensPorAcao(supabase, user.id, ["plano_gatilho"]);
     return Response.json({ ok: true, plano });

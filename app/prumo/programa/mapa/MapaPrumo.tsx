@@ -23,7 +23,6 @@ import {
   alternarUltimaVez,
   DIFICULDADE_ALTA,
   gatilhosDoPlano,
-  JEITOS,
   MAXIMO_PLANO_GATILHO,
   noMeioDaFrase,
   PERGUNTAS_ULTIMA_VEZ,
@@ -32,7 +31,6 @@ import {
   TEXTOS_MAPA_PRUMO as T,
   ULTIMA_VEZ_VAZIA,
   type CampoUltimaVez,
-  type Jeito,
   type Mapa,
   type PlanoGatilho,
   type ResumoDeVontades,
@@ -63,8 +61,8 @@ type Etapa =
   | { tela: "mapa" }
   | { tela: "plano"; indice: number };
 
-// As quatro perguntas do plano, na ordem da tela.
-const TOTAL_PLANO = 4;
+// As três perguntas do plano, na ordem da tela.
+const TOTAL_PLANO = 3;
 
 // [TEXTOS NOVOS, a aprovar] Do protótipo aprovado (docs/prumo/prototipo-perguntas.html).
 const NOVOS = {
@@ -89,7 +87,6 @@ type Rascunho = {
   etapa: Etapa;
   ultima: UltimaVez;
   gatilho: Gatilho | null;
-  jeito: Jeito | null;
   texto: string;
   dificuldade: number | null;
   salvo: boolean;
@@ -102,7 +99,7 @@ function caminhoAte(etapa: Etapa): Etapa[] {
   const perguntas = (total: number) => ate(total).map((indice) => ({ tela: "ultima" as const, indice }));
   if (etapa.tela === "ultima") return etapa.editando ? [...perguntas(PERGUNTAS_ULTIMA_VEZ.length), { tela: "resumo" }, etapa] : perguntas(etapa.indice + 1);
   if (etapa.tela === "resumo") return [...perguntas(PERGUNTAS_ULTIMA_VEZ.length), etapa];
-  if (etapa.tela === "plano") return [{ tela: "mapa" }, ...ate(etapa.indice + 1).map((indice) => ({ tela: "plano" as const, indice }))];
+  if (etapa.tela === "plano") return [{ tela: "mapa" }, ...ate(Math.min(etapa.indice + 1, TOTAL_PLANO)).map((indice) => ({ tela: "plano" as const, indice }))];
   return [etapa];
 }
 
@@ -133,7 +130,6 @@ export function MapaPrumo() {
   const [naoSalvou, setNaoSalvou] = useState(false);
   // O plano em preenchimento.
   const [gatilho, setGatilho] = useState<Gatilho | null>(null);
-  const [jeito, setJeito] = useState<Jeito | null>(null);
   const [texto, setTexto] = useState("");
   const [dificuldade, setDificuldade] = useState<number | null>(null);
   const [salvo, setSalvo] = useState(false);
@@ -152,7 +148,6 @@ export function MapaPrumo() {
       if (guardado) {
         setUltima(guardado.ultima);
         setGatilho(guardado.gatilho);
-        setJeito(guardado.jeito);
         setTexto(guardado.texto);
         setDificuldade(guardado.dificuldade);
         setSalvo(guardado.salvo);
@@ -162,7 +157,6 @@ export function MapaPrumo() {
       }
       if (lidos.plano) {
         setGatilho(lidos.plano.gatilho);
-        setJeito(lidos.plano.jeito);
         setTexto(lidos.plano.plano);
         setDificuldade(lidos.plano.dificuldade);
       }
@@ -179,7 +173,7 @@ export function MapaPrumo() {
 
   useEffect(() => {
     if (!dados) return;
-    const rascunhoAtual: Rascunho = { etapa, ultima, gatilho, jeito, texto, dificuldade, salvo, risco };
+    const rascunhoAtual: Rascunho = { etapa, ultima, gatilho, texto, dificuldade, salvo, risco };
     if (salvo && etapa.tela === "plano") rascunho.encerrar(rascunhoAtual);
     else rascunho.guardar(rascunhoAtual);
   });
@@ -343,13 +337,12 @@ export function MapaPrumo() {
   const gatilhos = gatilhosDoPlano(mapa);
   // O do plano salvo continua à vista, mesmo que o mapa tenha mudado.
   const opcoesDeGatilho = gatilho && !gatilhos.includes(gatilho) ? [...gatilhos, gatilho] : gatilhos;
-  const sugestoes = sugestoesDoPlano(gatilho, jeito);
-  const descricaoDoJeito = JEITOS.find((opcao) => opcao.valor === jeito)?.descricao;
-  const completo = Boolean(gatilho && jeito && texto.trim() && dificuldade);
+  const sugestoes = sugestoesDoPlano(gatilho);
+  const completo = Boolean(gatilho && texto.trim() && dificuldade);
 
   async function salvar() {
-    if (!gatilho || !jeito || !dificuldade || !texto.trim()) return;
-    const plano: PlanoGatilho = { gatilho, jeito, plano: texto.trim(), dificuldade };
+    if (!gatilho || !dificuldade || !texto.trim()) return;
+    const plano: PlanoGatilho = { gatilho, plano: texto.trim(), dificuldade };
     // O alerta aparece mesmo se o salvar falhar, e o plano é salvo mesmo com ele.
     setRisco(temTermoDeRisco(plano.plano));
     setSalvando(true);
@@ -363,8 +356,8 @@ export function MapaPrumo() {
 
   const passoDoPlano = etapa.indice;
   const ultimoDoPlano = passoDoPlano === TOTAL_PLANO - 1;
-  const pronto = [Boolean(gatilho), Boolean(jeito), Boolean(texto.trim()), Boolean(dificuldade)][passoDoPlano];
-  const perguntaDoPlano = [T.qualPreparar, T.qualJeito, T.oQueFazer, T.quaoDificil][passoDoPlano];
+  const pronto = [Boolean(gatilho), Boolean(texto.trim()), Boolean(dificuldade)][passoDoPlano];
+  const perguntaDoPlano = [T.qualPreparar, T.oQueFazer, T.quaoDificil][passoDoPlano];
 
   return (
     <section className="familia-pergunta">
@@ -389,19 +382,6 @@ export function MapaPrumo() {
       )}
 
       {passoDoPlano === 1 && (
-        <Chips
-          rotulo={T.qualJeito}
-          opcoes={JEITOS.map(({ valor, rotulo }) => ({ valor, rotulo }))}
-          marcado={(valor) => valor === jeito}
-          onEscolher={(valor) => {
-            setJeito(valor as Jeito);
-            setSalvo(false);
-          }}
-        />
-      )}
-      {passoDoPlano === 1 && descricaoDoJeito && <p className="text-medium-regular familia-texto-suave">{descricaoDoJeito}</p>}
-
-      {passoDoPlano === 2 && (
         <>
           {sugestoes.length > 0 && (
             <>
@@ -432,7 +412,7 @@ export function MapaPrumo() {
         </>
       )}
 
-      {passoDoPlano === 3 && (
+      {passoDoPlano === 2 && (
         <>
           <EscalaNota
             minimo={1}
