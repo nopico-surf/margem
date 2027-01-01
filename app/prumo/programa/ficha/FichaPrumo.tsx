@@ -9,6 +9,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
+import { mascararTelefone } from "@/lib/mascaras";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { ehFicha, FICHAS, MAXIMO_LINHAS, MAXIMO_TEXTO_FICHA, sanitizarFicha, textosDaFicha, type CampoDaFicha, type DadosDaFicha, type IdDaFicha } from "@/lib/prumo/fichas";
@@ -143,7 +144,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
             inputMode="tel"
             autoComplete="off"
             onChange={(valor) => {
-              setTelefone(valor);
+              setTelefone(mascararTelefone(valor));
               setSalvo(false);
             }}
           />

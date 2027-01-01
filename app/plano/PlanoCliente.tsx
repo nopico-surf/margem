@@ -740,6 +740,7 @@ export function PlanoCliente() {
 
       {etapa === "dados" && (
         <FormularioDadosPix
+          comMascara
           id="plano-dados"
           campos={["nome", "cpfCnpj", "email"]}
           valores={{ nome, cpfCnpj, email }}

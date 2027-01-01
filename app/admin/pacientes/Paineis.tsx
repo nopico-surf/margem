@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiltroEspecialidade } from "@/components/conversa/FiltroEspecialidade";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { mascararReais, mascararTelefone } from "@/lib/mascaras";
 import {
   ABAS,
   ROTULO_CONSULTA,
@@ -119,8 +120,8 @@ export function CamposDoCadastro({
         id={`${id}-valor`}
         rotulo="Valor da sessão"
         inputMode="decimal"
-        value={rascunho.valorSessao}
-        onChange={(valorSessao) => mudar({ valorSessao })}
+        value={mascararReais(rascunho.valorSessao)}
+        onChange={(valorSessao) => mudar({ valorSessao: mascararReais(valorSessao) })}
         maxLength={12}
         autoComplete="off"
       />
@@ -183,7 +184,7 @@ export function FormularioContato({
         rotulo="WhatsApp com DDD"
         inputMode="tel"
         value={whatsapp}
-        onChange={setWhatsapp}
+        onChange={(valor) => setWhatsapp(mascararTelefone(valor))}
         onBlur={() => setSaiuDoWhatsapp(true)}
         erro={saiuDoWhatsapp && !valido ? ERRO_WHATSAPP : undefined}
         maxLength={25}

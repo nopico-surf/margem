@@ -14,6 +14,7 @@ import { TelaPix } from "@/components/apoio/TelaPix";
 import { IconeConfirmado } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { mascararReais } from "@/lib/mascaras";
 import { LoaderTela } from "@/components/ui/LoaderTela";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import {
@@ -316,14 +317,14 @@ export function PagarCliente({ slug, profissional, agendamento }: { slug: string
             <InputText
               id="pagar-outro-valor"
               rotulo="Outro valor"
-              value={outroValor}
+              value={mascararReais(outroValor)}
               onChange={mudarOutroValor}
               onBlur={conferirOutroValor}
               erro={erroOutroValor || undefined}
               descricao={`De R$ ${minimo} a R$ ${maximo}`}
               inputMode="numeric"
               autoComplete="off"
-              maxLength={3}
+              maxLength={6}
             />
           )}
           <Button tamanho="medium" larguraTotal disabled={valor === null} onClick={() => setEtapa("dados")}>
@@ -334,6 +335,7 @@ export function PagarCliente({ slug, profissional, agendamento }: { slug: string
 
       {etapa === "dados" && (
         <FormularioDadosPix
+          comMascara
           id="pagar-dados"
           campos={["nome", "cpfCnpj", "whatsapp"]}
           valores={{ nome, cpfCnpj, whatsapp, email: "" }}

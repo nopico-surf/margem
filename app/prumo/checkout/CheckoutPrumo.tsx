@@ -15,6 +15,7 @@ import { GlifoArrowBack } from "@/components/icons/glifos";
 import { IconeConfirmado } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { mascararReais } from "@/lib/mascaras";
 import { Loader } from "@/components/ui/Loader";
 import { PainelInferior } from "@/components/ui/PainelInferior";
 import {
@@ -465,14 +466,14 @@ export function CheckoutPrumo() {
             <InputText
               id="prumo-outro-valor"
               rotulo="Outro valor"
-              value={outroValor}
+              value={mascararReais(outroValor)}
               onChange={mudarOutroValor}
               onBlur={conferirOutroValor}
               erro={erroOutroValor || undefined}
               descricao={`De R$ ${SESSAO_MINIMA} a R$ ${SESSAO_MAXIMA}`}
               inputMode="numeric"
               autoComplete="off"
-              maxLength={3}
+              maxLength={6}
             />
           )}
           {sessao !== null && <p className="text-medium-semibold">{textoDoValor}</p>}
@@ -486,6 +487,7 @@ export function CheckoutPrumo() {
 
       {etapa === "dados" && (
         <FormularioDadosPix
+          comMascara
           id="prumo-dados"
           titulo="Dados para o Pix"
           campos={campos}

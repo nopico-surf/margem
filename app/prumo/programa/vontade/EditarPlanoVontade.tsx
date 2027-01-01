@@ -7,6 +7,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
 import { InputText } from "@/components/ui/InputText";
+import { mascararTelefone } from "@/lib/mascaras";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { TEXTOS_PLANO } from "@/lib/familia/plano-seguranca";
 import {
@@ -199,7 +200,7 @@ export function EditarPlanoVontade({
                   maxLength={20}
                   inputMode="tel"
                   autoComplete="off"
-                  onChange={(valor) => setContatos(contatos.map((item, i) => (i === indice ? { ...item, telefone: valor } : item)))}
+                  onChange={(valor) => setContatos(contatos.map((item, i) => (i === indice ? { ...item, telefone: mascararTelefone(valor) } : item)))}
                 />
               </div>
             ))}

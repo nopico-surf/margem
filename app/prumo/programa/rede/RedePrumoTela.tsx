@@ -8,6 +8,7 @@ import { IconeDeAcao } from "@/components/icons";
 import { GlifoCheckCircle, GlifoWhatsapp } from "@/components/icons/glifos";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { mascararTelefone } from "@/lib/mascaras";
 import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { diaMes } from "@/lib/familia/escala";
@@ -217,7 +218,7 @@ export function RedePrumoTela() {
             inputMode="tel"
             autoComplete="off"
             onBlur={() => void guardarContatos()}
-            onChange={(valor) => mudarContato(indice, "telefone", valor)}
+            onChange={(valor) => mudarContato(indice, "telefone", mascararTelefone(valor))}
           />
         </div>
       ))}

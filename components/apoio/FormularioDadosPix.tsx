@@ -5,6 +5,7 @@ import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
+import { mascararCpfCnpj, mascararTelefone } from "@/lib/mascaras";
 import type { Campo } from "@/lib/apoio/pix-cliente";
 
 // Figma: Experiência do produto, dados para o Pix (1537:36437). A tela de dados do /plano, usada também
@@ -30,9 +31,11 @@ type FormularioDadosPixProps = {
   children?: ReactNode;
   // Título da tela. Sem ele, "Seus dados para o Pix" (o checkout do Prumo usa "Dados para o Pix").
   titulo?: string;
+  // CPF/CNPJ e WhatsApp montados enquanto a pessoa digita. O Fôlego fica sem, por enquanto.
+  comMascara?: boolean;
 };
 
-export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota, children, titulo = "Seus dados para o Pix" }: FormularioDadosPixProps) {
+export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, textoDoValor, onMudar, onConferir, onGerar, onPorQue, nota, children, titulo = "Seus dados para o Pix", comMascara = false }: FormularioDadosPixProps) {
   return (
     <ContainerConteudo id={id}>
       <CardHeader as="h1" title={titulo} />
@@ -52,14 +55,14 @@ export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, text
         <InputText
           id={`${id}-cpf-cnpj`}
           rotulo="CPF ou CNPJ"
-          value={valores.cpfCnpj}
-          onChange={(valor) => onMudar("cpfCnpj", valor)}
+          value={comMascara ? mascararCpfCnpj(valores.cpfCnpj) : valores.cpfCnpj}
+          onChange={(valor) => onMudar("cpfCnpj", comMascara ? mascararCpfCnpj(valor) : valor)}
           onBlur={() => onConferir("cpfCnpj")}
           erro={erros.cpfCnpj}
           descricao="Digite apenas números"
           inputMode="numeric"
           autoComplete="off"
-          maxLength={14}
+          maxLength={comMascara ? 18 : 14}
         />
       )}
       {campos.includes("whatsapp") && (
@@ -67,7 +70,7 @@ export function FormularioDadosPix({ id, campos, valores, erros, erroGeral, text
           id={`${id}-whatsapp`}
           rotulo="WhatsApp com DDD"
           value={valores.whatsapp ?? ""}
-          onChange={(valor) => onMudar("whatsapp", valor)}
+          onChange={(valor) => onMudar("whatsapp", comMascara ? mascararTelefone(valor) : valor)}
           onBlur={() => onConferir("whatsapp")}
           erro={erros.whatsapp}
           inputMode="tel"
