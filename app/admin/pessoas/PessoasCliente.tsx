@@ -68,7 +68,8 @@ const programa = (p: Pessoa) => (p.entrouEm ? (p.semana ? `Semana ${p.semana}` :
 export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
   const [vista, setVista] = useState(TODAS);
-  const [origem, setOrigem] = useState<Origem>("todas");
+  // Serviços marcados no filtro da lista. Nenhum marcado é "Todos".
+  const [origens, setOrigens] = useState<Origem[]>([]);
   const [soFalta, setSoFalta] = useState(false);
   const [prazo, setPrazo] = useState(String(PRAZO_PADRAO));
   const [criando, setCriando] = useState(false);
@@ -82,7 +83,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const chamadas = daCampanha.filter((p) => registro(p.chave)?.contatadoEm).length;
   const visiveis = campanha
     ? daCampanha.filter((p) => !soFalta || podeChamar(p.chave))
-    : pessoas.filter((p) => daOrigem(p, origem));
+    : pessoas.filter((p) => origens.length === 0 || origens.some((o) => daOrigem(p, o)));
 
   // Fora quem já foi chamado nesta campanha e quem foi chamado em outra dentro do prazo escolhido.
   function podeChamar(chave: string) {
@@ -161,7 +162,16 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
             )}
           </div>
         ) : (
-          <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
+          <FiltroEspecialidade
+            opcoes={[...ORIGENS]}
+            selecionada={origens.length === 0 ? "todas" : origens}
+            // Os serviços somam: tocar liga ou desliga, e "Todos" limpa.
+            onChange={(valor) =>
+              setOrigens((atuais) =>
+                valor === "todas" ? [] : atuais.includes(valor) ? atuais.filter((o) => o !== valor) : [...atuais, valor],
+              )
+            }
+          />
         )}
 
         {visiveis.length === 0 ? (

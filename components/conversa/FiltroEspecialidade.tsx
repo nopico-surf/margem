@@ -33,7 +33,8 @@ export function especialidadeDaUrl(valor: string | null): Especialidade {
 
 type FiltroEspecialidadeProps<T extends string> = {
   opcoes: OpcaoDoFiltro<T>[];
-  selecionada: T;
+  // Lista quando o filtro soma opções (/admin/pessoas).
+  selecionada: T | T[];
   onChange: (valor: T) => void;
 };
 
@@ -47,7 +48,7 @@ export function FiltroEspecialidade<T extends string>({ opcoes, selecionada, onC
           key={valor}
           tamanho="x-small"
           redondo
-          variante={selecionada === valor ? "primary" : "secondary"}
+          variante={[selecionada].flat().includes(valor) ? "primary" : "secondary"}
           onClick={() => onChange(valor)}
         >
           {rotulo}
