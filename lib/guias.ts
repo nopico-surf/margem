@@ -9864,6 +9864,207 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "sintomas de ansiedade" (01/01/2027, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/sintomas-de-ansiedade.md). Formato dos títulos: afirmativo (o anterior, como controlar a
+  // ansiedade, usou perguntas). É o guia dos sintomas: o que fazer no dia a dia fica em como-controlar-a-ansiedade e a
+  // crise em crise-de-ansiedade, aqui só em resumo, com link. Fatos conferidos contra o Einstein, a Amil, o Tua Saúde,
+  // o MSD (seis meses para o transtorno de ansiedade generalizada) e os guias crise-de-ansiedade, como-controlar-a-ansiedade
+  // e ansiedade-e-alcool. Sem doses e sem teste de diagnóstico. Passou pelo Gemini (respondeu o Helium, com o Neon em
+  // alta demanda); as trocas de "sintomas de ansiedade" por pronome ou "sinais" foram desfeitas. Mesma exceção de copy
+  // dos outros guias.
+  {
+    slug: "sintomas-de-ansiedade",
+    publicadoEm: "2027-01-01",
+    atualizadoEm: "2027-01-01",
+    title: "Sintomas de ansiedade: no corpo, na cabeça e quando buscar ajuda | Margem",
+    descricao:
+      "Sintomas de ansiedade físicos, emocionais e no comportamento, quando deixam de ser normais, sinais de crise, quando ir ao hospital e onde buscar ajuda, inclusive pelo SUS.",
+    h1: "Sintomas de ansiedade: como reconhecer no corpo e na cabeça",
+    abertura:
+      "O coração acelera sem motivo, os ombros não relaxam, o sono não vem e a cabeça insiste em repassar a mesma preocupação. Muita gente convive com sintomas de ansiedade por meses sem perceber o que está acontecendo, justamente porque eles aparecem tanto no corpo quanto nos pensamentos.\n\nNeste guia, a gente explica quais são os sintomas de ansiedade físicos, emocionais e no comportamento, quando eles deixam de ser uma reação normal, como reconhecer uma crise, quais sinais pedem atendimento na hora e onde buscar ajuda, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "Os sintomas de ansiedade mais comuns",
+        blocos: [
+          p("Os sintomas de ansiedade mais comuns são preocupação que não desliga, tensão muscular, coração acelerado, sono ruim, irritação e dificuldade para se concentrar. Tudo isso acontece porque o corpo entra em modo de alerta, como se estivesse se preparando para um perigo, mesmo quando não há ameaça nenhuma por perto."),
+          p("Na prática, os sintomas de ansiedade costumam aparecer em três frentes ao mesmo tempo: no corpo, na cabeça e no jeito de agir. Nem todo mundo sente todos os sintomas, e a intensidade varia de pessoa para pessoa e de um dia para o outro."),
+        ],
+      },
+      {
+        titulo: "Sintomas físicos de ansiedade",
+        blocos: [
+          p("Os sintomas físicos de ansiedade são os que mais confundem, porque muitas vezes lembram outros problemas de saúde:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Coração acelerado ou batendo forte",
+              "Respiração curta, sensação de falta de ar ou aperto no peito",
+              "Músculos tensos, principalmente nos ombros, no pescoço e na mandíbula",
+              "Tremor nas mãos ou nas pernas",
+              "Suor, mesmo sem calor, ou ondas de calor e frio",
+              "Formigamento ou dormência nas mãos, nos pés ou no rosto",
+              "Tontura ou sensação de cabeça leve",
+              "Dor de cabeça",
+              "Nó no estômago, enjoo, dor de barriga ou diarreia",
+              "Boca seca",
+              "Cansaço que não passa, mesmo depois de dormir",
+            ],
+          },
+          p("Vários desses sintomas também aparecem em problemas do coração, da tireoide, do pulmão e em outras condições. Se forem novos, fortes ou não passarem, vale marcar uma consulta para entender o que está acontecendo."),
+        ],
+      },
+      {
+        titulo: "Sintomas emocionais e de pensamento",
+        blocos: [
+          p("Na cabeça, os sintomas de ansiedade costumam ser estes:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Preocupação difícil de desligar, muitas vezes com coisas pequenas",
+              "Sensação de que algo ruim vai acontecer",
+              "Nervosismo, agitação e impressão de estar sempre no limite",
+              "Irritação e impaciência com as pessoas",
+              "Dificuldade para se concentrar, esquecimentos e sensação de cabeça em branco",
+              "Dificuldade para tomar decisões simples",
+              "Medo de perder o controle",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Sintomas de ansiedade no comportamento e no sono",
+        blocos: [
+          p("A ansiedade também mexe com o sono e com as atitudes do dia a dia, e esses sinais passam despercebidos com facilidade:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Demorar para dormir, acordar de madrugada com a cabeça a mil ou já levantar cansado",
+              "Evitar lugares, conversas ou tarefas que deixam você ansioso",
+              "Adiar o que precisa ser feito e, depois, se cobrar por isso",
+              "Conferir várias vezes a mesma coisa ou pedir confirmação o tempo todo",
+              "Comer muito mais ou muito menos do que o normal",
+              "Beber, fumar ou usar outras substâncias para tentar relaxar",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Quando os sintomas de ansiedade deixam de ser normais",
+        blocos: [
+          p("Sentir ansiedade é normal. Ela aparece antes de uma prova, de uma entrevista ou de uma conversa difícil, e vai embora depois que a situação passa."),
+          p("Os sintomas de ansiedade deixam de ser uma reação normal quando ficam fortes demais para a situação, aparecem sem motivo claro, duram semanas ou meses, ou começam a atrapalhar o sono, o trabalho, os estudos e as relações. Nesses casos, pode ser um transtorno de ansiedade. No transtorno de ansiedade generalizada, por exemplo, a preocupação aparece na maioria dos dias por seis meses ou mais."),
+          p("Quem confirma se é um transtorno é um profissional de saúde mental, em consulta. E você não precisa ter certeza do nome nem esperar seis meses para procurar ajuda."),
+        ],
+      },
+      {
+        titulo: "Sintomas de uma crise de ansiedade",
+        blocos: [
+          p("Em uma crise de ansiedade, os sintomas chegam de uma vez e com muita força: coração disparado, falta de ar, aperto no peito, tremor, suor, tontura e um medo intenso, às vezes de morrer ou de enlouquecer. Em geral, a crise atinge o pico em alguns minutos e depois vai baixando aos poucos."),
+          p("Para saber o que fazer na hora e como ajudar alguém, você encontra um guia só sobre isso. [Ler sobre crise de ansiedade](/blog/crise-de-ansiedade) [Ler sobre crise de pânico](/blog/crise-de-panico)"),
+        ],
+      },
+      {
+        titulo: "Sintomas de ansiedade que pedem atendimento na hora",
+        blocos: [
+          p("Alguns sintomas de ansiedade se parecem com os de problemas no coração ou no pulmão. Procure um pronto-socorro ou ligue para o SAMU no 192, que atende situações de risco à saúde física, se:"),
+          {
+            tipo: "lista",
+            itens: [
+              "For a primeira vez que você sente algo assim",
+              "A dor no peito for forte, diferente do habitual ou se espalhar para o braço, as costas ou a mandíbula",
+              "A falta de ar não melhorar",
+              "Houver desmaio, confusão, fala enrolada ou fraqueza de um lado do corpo",
+              "Você tiver usado álcool ou outra substância e estiver passando mal",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Sintomas de ansiedade e depressão juntos",
+        blocos: [
+          p("Ansiedade e depressão costumam andar juntas. Se, além da preocupação e da tensão, surgirem desânimo, tristeza que não passa, perda de interesse pelo que antes dava prazer e um cansaço constante, pode ser que as duas estejam presentes."),
+          p("Vale contar tudo na consulta, mesmo o que parece não ter relação com a ansiedade, porque o tratamento cuida das duas. [Ler sobre sintomas de depressão](/blog/sintomas-de-depressao) [Ler sobre burnout](/blog/burnout)"),
+        ],
+      },
+      {
+        titulo: "Sintomas de ansiedade depois de beber",
+        blocos: [
+          p("No começo, o álcool traz sensação de relaxamento, e é por isso que muita gente bebe para aliviar a ansiedade. Quando o efeito passa, porém, o corpo fica mais agitado, e no dia seguinte a ansiedade costuma voltar mais forte, com coração acelerado, tremor e culpa. Com o tempo, fica fácil entrar no ciclo de beber para tentar aliviar a ansiedade que a própria bebida aumentou. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Para quem bebe muito todos os dias, tremor, suor, coração acelerado e agitação ao ficar sem beber podem ser sintomas de abstinência, e não apenas de ansiedade. Como a abstinência de álcool pode ser perigosa, não pare de uma vez por conta própria e procure orientação médica. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "O que fazer quando os sintomas de ansiedade aparecem",
+        blocos: [
+          p("Quando os sintomas de ansiedade aparecem, o primeiro passo é ajudar o corpo a sair do modo de alerta:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Soltar o ar mais devagar do que puxa, por alguns minutos",
+              "Apoiar os pés no chão e relaxar os ombros, a mandíbula e as mãos",
+              "Dar um nome ao que está acontecendo: \"é ansiedade, ela vai baixar\"",
+              "Reduzir café, energético, cigarro e álcool nas fases mais difíceis",
+              "Anotar quando os sintomas surgem e o que estava acontecendo, para levar na consulta",
+            ],
+          },
+          p("Tomar calmante por conta própria, ou usar o de outra pessoa, não é recomendado: além de dar sonolência, o uso frequente pode levar à dependência. Qualquer remédio para ansiedade precisa de indicação e acompanhamento médico. [Ler como controlar a ansiedade no dia a dia](/blog/como-controlar-a-ansiedade)"),
+        ],
+      },
+      {
+        titulo: "Onde buscar ajuda para os sintomas de ansiedade",
+        blocos: [
+          p("Você não precisa esperar os sintomas ficarem insuportáveis para procurar ajuda. Se a ansiedade já está mexendo com o seu sono, a sua rotina ou as suas relações, vale conversar com alguém. Ansiedade tem tratamento, com psicoterapia e, quando necessário, remédio indicado por um psiquiatra."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. O atendimento é todo online, você escolhe o valor dentro da faixa e tudo o que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e orientar o caminho. Já os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se a angústia ficar pesada demais, o CVV (Centro de Valorização da Vida) oferece apoio emocional gratuito, 24 horas por dia, pelo 188. Se você se machucou, está passando mal ou em perigo agora, ligue para o SAMU no 192."),
+          p("E, se quiser entender melhor o seu momento antes de falar com alguém, dá para receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Qual é o primeiro sinal da ansiedade?",
+        resposta:
+          "O primeiro sinal da ansiedade muda de pessoa para pessoa. Em muitos casos, começa com uma preocupação que não desliga, o sono que piora ou algum sintoma no corpo, como tensão nos ombros, coração acelerado ou nó no estômago. Observar o que surge primeiro em você ajuda a procurar cuidado mais cedo.",
+      },
+      {
+        pergunta: "Qual parte do corpo a ansiedade mais afeta?",
+        resposta:
+          "A ansiedade costuma afetar mais o peito, com coração acelerado e sensação de aperto, os músculos dos ombros, do pescoço e da mandíbula, e o estômago, com enjoo e dor de barriga. Ainda assim, ela pode atingir o corpo inteiro, porque o modo de alerta mexe com vários sistemas ao mesmo tempo.",
+      },
+      {
+        pergunta: "Quais são as dores causadas pela ansiedade?",
+        resposta:
+          "As dores causadas pela ansiedade mais comuns são dor de cabeça, dor nos ombros e no pescoço, dor na mandíbula, dor de barriga e aperto no peito. Mas atenção: se a dor no peito for forte, diferente do habitual ou se espalhar para o braço, as costas ou a mandíbula, busque atendimento na hora pelo SAMU no 192.",
+      },
+      {
+        pergunta: "Quais são os sintomas de ansiedade no corpo feminino?",
+        resposta:
+          "No corpo feminino, os sintomas de ansiedade são os mesmos: coração acelerado, tensão, tremor, falta de ar, sono ruim e desconforto no estômago. Mudanças hormonais, como na TPM, na gravidez, depois do parto e na menopausa, podem deixar os sintomas mais fortes em algumas fases. Vale contar isso na consulta.",
+      },
+      {
+        pergunta: "Quais são os sintomas de ansiedade grave?",
+        resposta:
+          "Os sintomas de ansiedade grave são os que não dão trégua ou passam a atrapalhar bastante a rotina: crises frequentes, medo de sair de casa, dificuldade para trabalhar ou estudar e sono muito prejudicado por semanas. Nesses casos, vale procurar um psicólogo ou um psiquiatra logo, sem esperar piorar.",
+      },
+      {
+        pergunta: "Quais são os tipos de ansiedade?",
+        resposta:
+          "Os manuais de diagnóstico descrevem diferentes tipos de transtorno de ansiedade, entre eles o transtorno de ansiedade generalizada, o transtorno de pânico, a ansiedade social, as fobias específicas e a agorafobia. Quem confirma se é um transtorno, e qual deles, é um profissional de saúde mental em consulta.",
+      },
+      {
+        pergunta: "Teste online serve para saber se tenho ansiedade?",
+        resposta:
+          "Um teste online pode ajudar você a perceber sintomas de ansiedade, mas não dá diagnóstico. Se o resultado ou os sintomas preocuparem, leve isso para uma consulta com um psicólogo ou um psiquiatra.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
