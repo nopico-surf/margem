@@ -6,6 +6,7 @@ import { lerModulo } from "@/lib/prumo/conteudo";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
 import { textoDeAbstinencia } from "@/lib/prumo/resultado";
+import { ID_VISITANTE } from "@/lib/prumo/entrada";
 import { ACAO_MARCA_PRUMO } from "@/lib/prumo/modulo";
 import { liberacaoDaSemana, metaDoPrograma, type PassosFeitos } from "@/lib/prumo/painel";
 
@@ -96,6 +97,8 @@ export async function GET(request: Request, contexto: Contexto) {
       familias: familiasDasRespostas(respostas),
       meta: metaDoPrograma(perfil.meta, respostas),
       alertas,
+      // Semana 1 sem saber o que a pessoa usa: a tela pergunta antes do exercício. Visitante não.
+      perguntarSeguranca: modulo.numero === 1 && user.id !== ID_VISITANTE && !respostas?.substancias?.length,
       concluidos,
       inicioSemana1: inicio,
       // Passos feitos desta semana: com os 4, a aba de semana concluída abre ao concluir.

@@ -8,7 +8,7 @@ import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { chamarApi } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
-import { limparDependentes, nivelAutolesao, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
+import { limparDependentes, nivelAutolesao, perguntasDeSeguranca, perguntasVisiveis, respondida, type Respostas } from "@/lib/prumo/diagnostico";
 import { montarAlertaAutolesao } from "@/lib/prumo/resultado";
 import { AlertaAutolesao } from "../resultado/AlertaAutolesao";
 import { guardarPerguntaPrumo, enviarEstatisticaPrumo, lerRespostasPrumo, salvarRespostasPrumo, lerPerguntaPrumo } from "@/lib/prumo/respostas-cliente";
@@ -22,8 +22,16 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Escolha única avança sozinha; múltipla tem botão. Os eventos do Mixpanel vão sem propriedade nenhuma.
 // Quem responde que pensou em se machucar vê na hora o alerta do resultado (188 e 192) e segue no "Continuar": a
 // tela não avança sozinha nesse caso, para o alerta não passar sem ser visto. Isso não gera evento nem envio.
+// Vindo do programa (semana 1, antes do exercício): só as perguntas de segurança, que vão para o perfil. Não conta
+// como diagnóstico nas medições nem na estatística.
+const VOLTA_DA_SEGURANCA = "/prumo/programa/modulo/1?passo=exercicio";
+const ERRO_SALVAR = "Não deu para salvar agora. Confira a conexão e tente de novo.";
+const veioDoPrograma = () => new URLSearchParams(window.location.search).get("volta") === "programa";
+
 export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string, string[]> }) {
   const router = useRouter();
+  const [doPrograma, setDoPrograma] = useState(false);
+  const [naoSalvou, setNaoSalvou] = useState(false);
   const [respostas, setRespostas] = useState<Respostas>({});
   // Voltar volta uma pergunta, mas o número dela não vai pro endereço: o total muda conforme a resposta.
   const { etapa: indice, irPara, trocar, voltar, podeVoltar, retomar } = useEtapaNaUrl(0, () => null, true);
@@ -45,13 +53,14 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
 
   // Onde a pessoa para: só o número da tela, nunca a pergunta nem a resposta.
   useEffect(() => {
-    trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
+    if (!veioDoPrograma()) trackPrumo("prumo_pergunta_vista", { posicao: indice + 1 });
   }, [indice]);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
     const salvas = lerRespostasPrumo();
     setRespostas(salvas);
+    if (veioDoPrograma()) return setDoPrograma(true);
     const parou = Math.min(lerPerguntaPrumo(), perguntasVisiveis(salvas).length - 1);
     if (parou > 0) retomar(Array.from({ length: parou + 1 }, (_, numero) => numero));
   }, []);
@@ -60,12 +69,13 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   const andou = useRef(false);
   useEffect(() => {
     if (indice > 0) andou.current = true;
-    if (andou.current) guardarPerguntaPrumo(indice);
+    if (andou.current && !veioDoPrograma()) guardarPerguntaPrumo(indice);
   }, [indice]);
 
   // Só as perguntas que valem pra estas respostas: as de abstinência e de passar mal só entram com
   // alguma substância marcada (apostas sozinha não conta).
-  const visiveis = perguntasVisiveis(respostas);
+  const listar = doPrograma ? perguntasDeSeguranca : perguntasVisiveis;
+  const visiveis = listar(respostas);
   const total = visiveis.length;
   const pergunta = visiveis[Math.min(indice, total - 1)];
 
@@ -83,29 +93,29 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   function atualizar(novas: Respostas) {
     setRespostas(novas);
     salvarRespostasPrumo(novas);
-    if (!iniciou.current) {
+    if (!iniciou.current && !doPrograma) {
       iniciou.current = true;
       trackPrumo("prumo_diagnostico_iniciado");
     }
   }
 
   function avancar(atuais: Respostas) {
-    if (indice < perguntasVisiveis(atuais).length - 1) {
+    if (indice < listar(atuais).length - 1) {
       irPara(indice + 1);
       return;
     }
+    if (doPrograma) return void salvarSeguranca(atuais);
     trackPrumo("prumo_diagnostico_concluido");
     guardarPerguntaPrumo(0);
     enviarEstatisticaPrumo(atuais);
-    // Vindo do programa (?volta=programa, depois do aceite em /prumo/programa/comecar): as respostas vão para o
-    // perfil, já cobertas pelo aceite, e o fim volta para o painel em vez do contato (fila P3, T03).
-    if (new URLSearchParams(window.location.search).get("volta") === "programa") {
-      void chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ respostas: atuais }) })
-        .catch(() => null)
-        .finally(() => router.push(HREF_PAINEL_PRUMO));
-      return;
-    }
     router.push("/prumo/entrar");
+  }
+
+  async function salvarSeguranca(atuais: Respostas) {
+    setNaoSalvou(false);
+    const resposta = await chamarApi("/api/prumo/perfil", { method: "POST", body: JSON.stringify({ seguranca: atuais }) }).catch(() => null);
+    if (!resposta?.ok) return setNaoSalvou(true);
+    router.replace(VOLTA_DA_SEGURANCA);
   }
 
   function escolher(valor: string) {
@@ -130,7 +140,7 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
   return (
     <section className="familia-pergunta" ref={secao}>
       <TopoComProgresso
-        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarTela(router, HREF_LP_PRUMO))}
+        onVoltar={() => (podeVoltar ? voltar() : indice > 0 ? trocar(indice - 1) : voltarTela(router, doPrograma ? HREF_PAINEL_PRUMO : HREF_LP_PRUMO))}
         rotuloVoltar={indice > 0 ? "Voltar para a pergunta anterior" : "Voltar para o início"}
         atual={indice + 1}
         total={total}
@@ -165,6 +175,11 @@ export function DiagnosticoPrumo({ blocosAlerta }: { blocosAlerta: Record<string
         <Button tamanho="medium" larguraTotal disabled={!respondida(pergunta, respostas)} onClick={() => avancar(respostas)}>
           Continuar
         </Button>
+      )}
+      {naoSalvou && (
+        <p className="text-small-regular familia-erro" role="alert">
+          {ERRO_SALVAR}
+        </p>
       )}
     </section>
   );

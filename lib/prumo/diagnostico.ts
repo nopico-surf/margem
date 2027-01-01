@@ -376,6 +376,18 @@ export const PERGUNTAS: Pergunta[] = [
   },
 ];
 
+// Quem entra no programa sem o diagnóstico responde só estas, na semana 1, antes do exercício (01/01/2027): o que
+// usa e o que liga os avisos de risco. O resto, cada ferramenta pergunta quando precisa.
+const CHAVES_DE_SEGURANCA = new Set<ChaveResposta>(["substancias", "tipo_remedio", "qual_droga", "frequencia", "abstinencia", "passou_mal", "precisou_reanimar", "autolesao"]);
+
+export function perguntasDeSeguranca(respostas: Respostas): Pergunta[] {
+  return perguntasVisiveis(respostas).filter((pergunta) => CHAVES_DE_SEGURANCA.has(pergunta.chave));
+}
+
+export function segurancaRespondida(respostas: Respostas) {
+  return perguntasDeSeguranca(respostas).every((pergunta) => pergunta.chave === "precisou_reanimar" || respondida(pergunta, respostas));
+}
+
 // Pensamento de se machucar nas últimas duas semanas. Alerta no topo do resultado.
 export function nivelAutolesao(r: Respostas): "frequente" | "as_vezes" | null {
   if (r.autolesao === "frequente") return "frequente";

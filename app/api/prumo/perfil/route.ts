@@ -9,6 +9,7 @@ import {
   TEXTO_CONSENTIMENTO_IA_PRUMO,
 } from "@/lib/prumo/config";
 import { mudancaDaPreferencia } from "@/lib/prumo/configuracoes";
+import { diagnosticoAbreResultado, sanitizarRespostas, segurancaRespondida } from "@/lib/prumo/diagnostico";
 import { alertasDasRespostas, alertasParaLigar, respostasDoAparelho } from "@/lib/prumo/perfil";
 
 // Perfil do programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03), no padrão de /api/familia/perfil. Nasce
@@ -83,6 +84,7 @@ export async function POST(request: Request) {
     avisosWhatsapp?: unknown;
     whatsapp?: unknown;
     respostas?: unknown;
+    seguranca?: unknown;
   } | null;
   const respostas = corpo?.respostas === undefined ? null : respostasDoAparelho(corpo.respostas);
   const agora = new Date().toISOString();
@@ -97,15 +99,30 @@ export async function POST(request: Request) {
     return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
   }
 
-  // Perfil que já existe: só recebe as respostas do diagnóstico feito depois do aceite (/prumo/diagnostico?volta=programa),
-  // e só se ainda não tem. O aceite já cobre as respostas. Os alertas só ligam.
+  const salvas = existente?.respostas ? sanitizarRespostas(existente.respostas) : null;
+
+  // Só as perguntas de segurança da semana 1 (/prumo/diagnostico?volta=programa): juntam com o que já houver.
+  // O aceite já cobre as respostas. Os alertas só ligam.
+  if (corpo?.seguranca !== undefined) {
+    if (!existente) return Response.json({ error: "sem_perfil" }, { status: 403 });
+    const novas = sanitizarRespostas(corpo.seguranca);
+    if (!segurancaRespondida(novas)) return Response.json({ error: "respostas_incompletas" }, { status: 400 });
+    const juntas = { ...salvas, ...novas };
+    const { error } = await supabase.from("prumo_perfis").update({ respostas: juntas, ...alertasParaLigar(juntas, agora) }).eq("user_id", user.id);
+    if (error) {
+      console.error("[prumo] gravar respostas falhou:", error.message);
+      return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
+    }
+    return Response.json({ ok: true });
+  }
+
+  // Perfil que já existe: só recebe o diagnóstico completo, e só se ainda não tem um.
   if (existente) {
-    if (respostas && !existente.respostas) {
+    if (respostas && !(salvas && diagnosticoAbreResultado(salvas))) {
       const { error } = await supabase
         .from("prumo_perfis")
         .update({ respostas, ...alertasParaLigar(respostas, agora) })
-        .eq("user_id", user.id)
-        .is("respostas", null);
+        .eq("user_id", user.id);
       if (error) {
         console.error("[prumo] gravar respostas falhou:", error.message);
         return Response.json({ error: "falha_ao_salvar" }, { status: 500 });

@@ -30,8 +30,8 @@ import { recarregarSemGtm } from "@/lib/sem-medicao";
 // Primeira entrada no programa do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T03): aparece para quem tem acesso e
 // ainda não tem perfil (o perfil nasce com o aceite de dados). Uma tela só, rolável. As caixas 2 e 3 vêm
 // desmarcadas, o aviso por WhatsApp e o modo discreto vêm desligados. Com o diagnóstico no aparelho, as respostas
-// vão junto, cobertas pela caixa 1; sem ele, a pessoa faz o diagnóstico depois do aceite, e o fim dele volta para
-// o painel. A caixa 4 (contato humano breve, P3-T15) só aparece com PRUMO_CONTATO_HUMANO_LIGADO.
+// vão junto, cobertas pela caixa 1; sem ele, vai direto para o painel, e as perguntas de segurança aparecem na
+// semana 1, antes do exercício. A caixa 4 (contato humano breve, P3-T15) só aparece com PRUMO_CONTATO_HUMANO_LIGADO.
 const TITULO = "Antes de começar";
 const PARAGRAFO_1 = "São 8 semanas. Em cada uma, você lê um texto, faz um exercício, anota como foi o dia e conta como foi a semana. Leva de 15 a 20 minutos. A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual.";
 const PARAGRAFO_2 =
@@ -136,7 +136,7 @@ export function ComecarPrumo() {
       return;
     }
     trackPrumo("prumo_aceite_concluido", { ia, comunicacoes });
-    router.replace(comDiagnostico ? HREF_PAINEL_PRUMO : "/prumo/diagnostico?volta=programa");
+    router.replace(HREF_PAINEL_PRUMO);
   }
 
   async function sair() {

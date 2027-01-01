@@ -49,6 +49,7 @@ type Dados = {
   passos: number[];
   feitos: EstadoExercicio;
   combinado: { semanaInicio: string; dias: Dia[]; diasFeitos: string[] } | null;
+  perguntarSeguranca?: boolean;
 };
 
 function Trechos({ trechos, aoAbrirProfissional }: { trechos: Trecho[]; aoAbrirProfissional: (especialidade: Especialidade) => void }) {
@@ -310,6 +311,12 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
   const alcance = concluidoEm ? Math.max(0, passos.length - 1) : Math.min(Math.max(0, passos.length - 1), Math.max(maisLonge, posicaoGuardada, 0) + 1);
   const indice = Math.min(alcance, Math.max(0, posicaoDoPassoPedido(pedido, passos) ?? posicaoGuardada));
 
+  // Semana 1 sem saber o que a pessoa usa: antes do exercício, as perguntas de segurança; depois, volta aqui.
+  const pedirSeguranca = !!dados?.perguntarSeguranca && !!passos[indice]?.exercicio;
+  useEffect(() => {
+    if (pedirSeguranca) router.replace("/prumo/diagnostico?volta=programa");
+  }, [pedirSeguranca]);
+
   // O passo aberto conta como visto, venha do botão, da lista ou do endereço.
   useEffect(() => {
     setMaisLonge((atual) => Math.max(atual, indice));
@@ -367,7 +374,7 @@ export function ModuloPrumo({ cabecalho, profissionais }: { cabecalho: Cabecalho
       </article>
     );
   }
-  if (!dados || !contexto || !montados) return <EsqueletoFamilia variante="modulo" cabecalho={topo} />;
+  if (!dados || !contexto || !montados || pedirSeguranca) return <EsqueletoFamilia variante="modulo" cabecalho={topo} />;
 
   const { modulo } = dados;
   const { links, especialidades } = montados;

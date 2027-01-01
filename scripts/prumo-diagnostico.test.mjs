@@ -463,3 +463,12 @@ test("T05, meta: quer parar ou dar um tempo vale pelo objetivo, nos valores de p
   assert.equal(querParar({ estagio: "QUER_PARAR" }), false);
   assert.equal(querParar({}), false);
 });
+
+test("perguntas de segurança da semana 1: só o que usa e o que liga os avisos", async () => {
+  const { perguntasDeSeguranca, segurancaRespondida } = await import("../lib/prumo/diagnostico.ts");
+  assert.deepEqual(perguntasDeSeguranca({}).map((p) => p.chave), ["substancias", "frequencia", "autolesao"]);
+  const alcool = { substancias: ["alcool"], frequencia: "diario", abstinencia: "nao", passou_mal: "nao", autolesao: "nao" };
+  assert.deepEqual(perguntasDeSeguranca(alcool).map((p) => p.chave), ["substancias", "frequencia", "abstinencia", "passou_mal", "autolesao"]);
+  assert.equal(segurancaRespondida(alcool), true);
+  assert.equal(segurancaRespondida({ substancias: ["alcool"], frequencia: "diario", autolesao: "nao" }), false);
+});
