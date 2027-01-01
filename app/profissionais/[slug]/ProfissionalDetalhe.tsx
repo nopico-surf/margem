@@ -7,7 +7,7 @@ import { SideMenu } from "@/components/layout/SideMenu";
 import { Footer } from "@/components/layout/Footer";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { CardFormacoes } from "@/components/conversa/CardFormacoes";
-import { hrefAgendarPeloSite, hrefWhatsappProfissional, registroLabel, rotuloEspecialidade, veioDoPrograma } from "@/components/conversa/CardProfissionaisCompleto";
+import { hrefAgendarPeloSite, hrefWhatsappProfissional, registroLabel, rotuloEspecialidade, veioDoPrograma, veioDoPrumo } from "@/components/conversa/CardProfissionaisCompleto";
 import { Avatar } from "@/components/ui/Avatar";
 import { ValorSessaoPsicologos } from "@/components/ui/ValorSessaoPsicologos";
 import { BotaoAgendar } from "@/components/ui/BotaoAgendar";
@@ -123,7 +123,7 @@ export function ProfissionalDetalhe({ profissional, rota, anoAtual, children }: 
   const [origem, setOrigem] = useState<string | null>(null);
   useEffect(() => {
     const valor = new URLSearchParams(window.location.search).get("origem");
-    if (veioDoPrograma(valor)) setOrigem(valor);
+    if (veioDoPrograma(valor) || veioDoPrumo(valor)) setOrigem(valor);
   }, []);
 
   const whatsappHref = hrefWhatsappProfissional(profissional, origem);

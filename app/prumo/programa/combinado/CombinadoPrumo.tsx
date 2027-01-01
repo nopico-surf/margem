@@ -336,7 +336,7 @@ export function CombinadoPrumo({ avisoAbstinencia, profissionais }: { avisoAbsti
             {tipo === "medico" ? (
               <div className="familia-cartao">
                 <div className="familia-acoes">
-                  <Button variante="secondary" tamanho="medium" larguraTotal onClick={() => abrirProfissionais("psiquiatra")}>
+                  <Button variante="secondary" tamanho="medium" larguraTotal redondo onClick={() => abrirProfissionais("psiquiatra")}>
                     {T.verPsiquiatra}
                   </Button>
                   <Button variante="secondary" tamanho="medium" larguraTotal href={HREF_UBS_COMBINADO} alvoExterno>

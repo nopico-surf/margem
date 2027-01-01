@@ -18,6 +18,9 @@ import { embaralharComSeed } from "@/lib/embaralhar";
 import { getOrCreateSessaoId } from "@/lib/sessao-client";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
 
+// Pedido de fora para abrir uma aba do carrossel e rolar até ele (links da página de ajuda do Prumo).
+export const EVENTO_ABRIR_ESPECIALIDADE = "margem:abrir-especialidade";
+
 // `variante="home"` é o card-profissionais da home (Figma 1434:302136): sem a descrição, com a faixa de
 // preço numa caixa cinza e sem o botão de serviços públicos, que só faz sentido no resultado.
 //
@@ -52,6 +55,17 @@ export function CardProfissionais({
   const noGuia = variante === "guia";
   const [especialidadeSelecionada, setEspecialidadeSelecionada] = useState<Especialidade>("psicologo");
   const [fotosCarregadas, setFotosCarregadas] = useState<string[]>([]);
+
+  useEffect(() => {
+    const abrir = (evento: Event) => {
+      const pedido = (evento as CustomEvent<{ id: string; especialidade: Especialidade }>).detail;
+      if (pedido.id !== id) return;
+      setEspecialidadeSelecionada(pedido.especialidade);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => rolarAteSecao(id)));
+    };
+    window.addEventListener(EVENTO_ABRIR_ESPECIALIDADE, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR_ESPECIALIDADE, abrir);
+  }, [id]);
 
   // Guia com as duas especialidades (álcool e outras drogas): o seletor da home volta, e a faixa de
   // preço e os cards seguem a aba escolhida. Com uma só, fica a faixa dela, sem seletor.

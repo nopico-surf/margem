@@ -11,7 +11,9 @@ import { TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { HREF_PAINEL_PRUMO } from "@/lib/prumo/config";
 import { ROTULOS_META_PRUMO } from "@/lib/prumo/configuracoes";
 import { OPCOES_META_PRUMO, TEXTOS_TELA_META_PRUMO as T } from "@/lib/prumo/escala";
-import { TextoComLinks } from "@/components/prumo/LinkProfissional";
+import { CardProfissionais } from "@/components/conversa/CardProfissionais";
+import { idProfissionaisPrumo, rolarAoCarrossel, TextoComLinks } from "@/components/prumo/LinkProfissional";
+import type { ProfissionalCadastrado } from "@/lib/supabase";
 import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import type { MetaPrumo as Meta } from "@/lib/prumo/painel";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
@@ -24,13 +26,14 @@ import { voltarTela } from "@/lib/voltar";
 
 const ROTA = "/api/prumo/programa/meta";
 
-export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
+export function MetaPrumo({ avisoAbstinencia, profissionais }: { avisoAbstinencia: string; profissionais: ProfissionalCadastrado[] }) {
   const router = useRouter();
   const [dados, setDados] = useState<{ abstinenciaAlerta: boolean; familias: string[] } | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [naoSalvou, setNaoSalvou] = useState(false);
   const [salva, setSalva] = useState(false);
+  const [psiquiatras, setPsiquiatras] = useState(false);
 
   useEffect(() => {
     if (recarregarSemGtm()) return;
@@ -95,9 +98,18 @@ export function MetaPrumo({ avisoAbstinencia }: { avisoAbstinencia: string }) {
       {avisar && (
         <div className="familia-cartao familia-cartao-alerta">
           <p className="text-large">
-            <TextoComLinks texto={textoDeAbstinencia(avisoAbstinencia, dados.familias)} />
+            <TextoComLinks
+              texto={textoDeAbstinencia(avisoAbstinencia, dados.familias)}
+              aoAbrir={(especialidade) => {
+                setPsiquiatras(true);
+                rolarAoCarrossel(idProfissionaisPrumo(especialidade));
+              }}
+            />
           </p>
         </div>
+      )}
+      {psiquiatras && (
+        <CardProfissionais profissionais={profissionais} variante="home" especialidades={["psiquiatra"]} id={idProfissionaisPrumo("psiquiatra")} origem="prumo-meta" />
       )}
 
       {naoSalvou && (

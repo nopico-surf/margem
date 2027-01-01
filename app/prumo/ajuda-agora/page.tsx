@@ -3,7 +3,7 @@ import { ContatosEmergencia } from "@/components/familia/ContatosEmergencia";
 import { CuidadosAjudaAgora } from "@/components/prumo/CuidadosAjudaAgora";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { ActionButton } from "@/components/ui/ActionButton";
-import { CONTATOS_PRUMO } from "@/lib/prumo/ajuda";
+import { CONTATOS_PRUMO, ID_PROFISSIONAIS_AJUDA } from "@/lib/prumo/ajuda";
 import { buscarTodosProfissionaisAtivos } from "@/lib/supabase";
 
 const SINAIS_192 = [
@@ -46,6 +46,12 @@ export default function AjudaAgoraPage() {
 
 async function Contatos() {
   return (
-    <ContatosEmergencia contatos={CONTATOS_PRUMO} tipoRecurso="emergencia_prumo" profissionais={await buscarTodosProfissionaisAtivos()} />
+    <ContatosEmergencia
+      contatos={CONTATOS_PRUMO}
+      tipoRecurso="emergencia_prumo"
+      profissionais={await buscarTodosProfissionaisAtivos()}
+      idDosProfissionais={ID_PROFISSIONAIS_AJUDA}
+      origemDosProfissionais="prumo-ajuda"
+    />
   );
 }

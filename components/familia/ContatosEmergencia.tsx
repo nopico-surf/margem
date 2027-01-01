@@ -68,10 +68,14 @@ export function ContatosEmergencia({
   profissionais,
   contatos = CONTATOS_EMERGENCIA,
   tipoRecurso = "emergencia_familia",
+  idDosProfissionais,
+  origemDosProfissionais = "familia-emergencia",
 }: {
   profissionais?: ProfissionalCadastrado[];
   contatos?: Contato[];
   tipoRecurso?: string;
+  idDosProfissionais?: string;
+  origemDosProfissionais?: string;
 }) {
   const id = useId();
   return (
@@ -113,7 +117,7 @@ export function ContatosEmergencia({
         })}
       </div>
       {profissionais && (
-        <CardProfissionais profissionais={profissionais} variante="home" id={`familia-profissionais-emergencia${id}`} origem="familia-emergencia" />
+        <CardProfissionais profissionais={profissionais} variante="home" id={idDosProfissionais ?? `familia-profissionais-emergencia${id}`} origem={origemDosProfissionais} />
       )}
     </div>
   );

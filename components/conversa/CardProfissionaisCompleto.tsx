@@ -44,6 +44,11 @@ export function veioDoPrograma(origem?: string | null): origem is string {
 
 // Quem vem do programa é familiar e a sessão é pra essa pessoa (briefing M56, item 3). Sem substância
 // nem detalhe da situação: a mensagem sai do número da própria pessoa.
+// Quem vem do Prumo: só para contar o agendamento. A mensagem do WhatsApp não muda.
+export function veioDoPrumo(origem?: string | null): origem is string {
+  return origem === "prumo" || Boolean(origem?.startsWith("prumo-"));
+}
+
 export function hrefWhatsappProfissional(profissional: ProfissionalCadastrado, origem?: string | null) {
   const digitos = profissional.whatsapp_link?.replace(/\D/g, "");
   if (!digitos) return undefined;
@@ -109,7 +114,7 @@ export function CardProfissionaisCompleto({ profissional, estado = "default", po
   const whatsappHref = hrefWhatsappProfissional(profissional, origem);
   const hrefSite = hrefAgendarPeloSite(profissional, origem);
   // A página do perfil precisa saber que a pessoa veio do programa, pra mensagem do WhatsApp de lá.
-  const hrefPerfil = `/profissionais/${slugDoNome(profissional.nome)}${veioDoPrograma(origem) ? `?origem=${origem}` : ""}`;
+  const hrefPerfil = `/profissionais/${slugDoNome(profissional.nome)}${veioDoPrograma(origem) ? `?origem=${origem}` : veioDoPrumo(origem) ? "?origem=prumo" : ""}`;
 
   return (
     <article className="figma-professional-card">

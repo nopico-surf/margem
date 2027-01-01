@@ -2,6 +2,9 @@
 // As ações do CVV repetem as de CONTATOS_EMERGENCIA (components/familia/ContatosEmergencia.tsx): aquele
 // arquivo é de cliente, e a página, que é de servidor, não consegue ler a lista dele. Só o tipo vem de lá.
 import type { Contato } from "@/components/familia/ContatosEmergencia";
+
+// O carrossel do fim da /prumo/ajuda-agora, para os links "médico" do texto descerem até ele.
+export const ID_PROFISSIONAIS_AJUDA = "prumo-profissionais-ajuda";
 import type { Familia } from "./diagnostico";
 
 // Os dois textos acrescentados à página (fila docs/prumo/P1b-fila.md, T08), palavra por palavra. Cada um é um

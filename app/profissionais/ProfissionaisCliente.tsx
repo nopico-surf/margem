@@ -174,7 +174,7 @@ export function ProfissionaisCliente({ profissionais, especialidadeInicial, anoA
         ) : (
           <div className="profissionais-grid">
             {profissionaisFiltrados.map((profissional, index) => (
-              <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} anoAtual={anoAtual} key={profissional.id} />
+              <CardProfissionaisCompleto profissional={profissional} posicao={index + 1} anoAtual={anoAtual} origem={doPrumo ? "prumo" : undefined} key={profissional.id} />
             ))}
           </div>
         )}
