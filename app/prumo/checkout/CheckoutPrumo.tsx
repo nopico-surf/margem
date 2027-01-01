@@ -253,7 +253,9 @@ export function CheckoutPrumo() {
   }
 
   function mudarOutroValor(texto: string) {
-    const numeros = texto.replace(/\D/g, "").slice(0, 3);
+    // Quem digita acima da faixa para no teto dela.
+    const digitos = texto.replace(/\D/g, "").slice(0, 3);
+    const numeros = Number(digitos) > SESSAO_MAXIMA ? String(SESSAO_MAXIMA) : digitos;
     setOutroValor(numeros);
     setErroOutroValor("");
     const numero = Number(numeros);
