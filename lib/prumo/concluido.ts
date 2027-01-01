@@ -12,6 +12,6 @@ export const TEXTOS_CONCLUIDO_PRUMO = {
   checkin: { titulo: "Check-in feito", apoio: "Obrigado por contar. O próximo check-in é na semana que vem." },
   gosta: { titulo: "Lista salva", apoio: "Quando bater a vontade de usar, veja a lista na aba Vontade." },
   frases: { titulo: "Frases salvas", apoio: "Elas ficam em Ferramentas, em Frases para dizer não." },
-  redeMensagem: { titulo: "Anotado", apoio: "A data da sua mensagem fica na Rede de apoio, em Ferramentas." },
-  redeGrupo: { titulo: "Anotado", apoio: "A data da sua ida ao grupo fica na Rede de apoio, em Ferramentas." },
+  redeMensagem: { titulo: "Anotado", apoio: "A data da sua mensagem fica em Quem me apoia, em Ferramentas." },
+  redeGrupo: { titulo: "Anotado", apoio: "A data da sua ida ao grupo fica em Quem me apoia, em Ferramentas." },
 };
