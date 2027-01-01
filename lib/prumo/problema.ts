@@ -62,6 +62,12 @@ export const TEXTOS_PROBLEMA_PRUMO = {
   confirmacaoVoltar: "Voltar à semana",
 };
 
+// O "Quando" do plano salvo, por extenso.
+export function rotuloQuando(iso: string | null) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
 // Registro de pensamento (módulo 6). Os exemplos são os do texto do módulo.
 export const TEXTOS_PENSAMENTO_PRUMO = {
   titulo: "Responder a um pensamento",

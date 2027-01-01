@@ -1,4 +1,6 @@
 import { naoAutorizado } from "@/lib/familia/auth-servidor";
+import type { Problema } from "@/lib/familia/problema";
+import { sanitizarFicha } from "@/lib/prumo/fichas";
 import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { dataDoModulo } from "@/lib/familia/oferta";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
@@ -74,15 +76,24 @@ export async function GET(request: Request, contexto: Contexto) {
   const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
 
   const temResumo = modulo.blocos.some((bloco) => bloco.tipo === "resumo");
-  const [exercicios, combinado] = await Promise.all([
+  const [exercicios, combinado, problema, fichas] = await Promise.all([
     supabase.from("prumo_exercicios").select("item, feito_em").eq("user_id", user.id).eq("modulo", modulo.numero).order("feito_em"),
     // O resumo do módulo 8 mostra o combinado atual.
     temResumo
       ? supabase.from("prumo_combinado").select("semana_inicio, dias, dias_feitos").eq("user_id", user.id).order("semana_inicio", { ascending: false }).limit(1).maybeSingle()
       : null,
+    // E o que a pessoa escreveu que, fora daqui, só aparece em Ferramentas: o problema resolvido e as duas fichas.
+    temResumo
+      ? supabase.from("prumo_problemas").select("problema, escolhida, plano_b, quando").eq("user_id", user.id).not("problema", "is", null).order("criado_em", { ascending: false }).limit(1).maybeSingle()
+      : null,
+    temResumo ? supabase.from("prumo_fichas").select("ficha, dados").eq("user_id", user.id).in("ficha", ["pedido", "continuidade"]) : null,
   ]);
   if (exercicios.error) console.error("[prumo] módulo: ler exercícios falhou:", exercicios.error.message);
   if (combinado?.error) console.error("[prumo] módulo: ler combinado falhou:", combinado.error.message);
+
+  if (problema?.error) console.error("[prumo] módulo: ler problema falhou:", problema.error.message);
+  if (fichas?.error) console.error("[prumo] módulo: ler fichas falhou:", fichas.error.message);
+  const ficha = (id: "pedido" | "continuidade") => sanitizarFicha(id, fichas?.data?.find((linha) => linha.ficha === id)?.dados);
 
   const alertas = [
     perfil.autolesao_alerta === true && "autolesao",
@@ -107,6 +118,9 @@ export async function GET(request: Request, contexto: Contexto) {
       combinado: combinado?.data
         ? { semanaInicio: String(combinado.data.semana_inicio), dias: combinado.data.dias ?? [], diasFeitos: combinado.data.dias_feitos ?? [] }
         : null,
+      problema: (problema?.data as Problema | null | undefined) ?? null,
+      pedido: ficha("pedido"),
+      continuidade: ficha("continuidade"),
     },
     semCache,
   );

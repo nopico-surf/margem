@@ -245,7 +245,7 @@ O convite vem de muitos lados: o bolão do trabalho, o grupo de palpites, a prop
 :::
 
 :::se familia=outra
-## Se o que você usa não estava na lista do diagnóstico
+## Se você usa outra substância
 
 Até um profissional dizer o que é, não misture, principalmente com álcool, e tenha alguém por perto se usar. A substância pode deixar a respiração lenta ou fazer o corpo passar mal quando a pessoa para de uma vez.
 
