@@ -92,6 +92,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 
 - Descrição: "O Prumo é um programa online e gratuito de 8 semanas para quem bebe, usa outras drogas ou aposta e quer mudar isso."
 - "gratuito". Sem preço, Pix, devolução nem valor antigo.
+- Botões da página /prumo: "Entrar no Prumo grátis" (principal) e "Mapear meu uso" (o diagnóstico, secundário).
 
 **Um nome por ferramenta** (o da tela Ferramentas): Meu plano para a vontade · Se eu escorregar · Meu combinado · Minha meta · Cuidado da semana · Frases para dizer não · Arrumar o ambiente · Meu plano para os próximos meses · Diário · Check-in da semana · Mapa do meu uso · Resolver um problema · Meus pensamentos · Cuidados com o uso · Misturar substâncias · O que me faz bem · Meus motivos · Plano para o dinheiro · Levar ao serviço de saúde · Quem me apoia.
 

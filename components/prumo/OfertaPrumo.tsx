@@ -107,11 +107,11 @@ export function OfertaPrumo({ variante, modulos = [], seguranca = false, profiss
           <div className="oferta-programa-fim">
             <div className="oferta-programa-acoes">
               <Button tamanho="medium" larguraTotal href={hrefComecar(variante === "lp" ? "pagina_valor" : "resultado")} onClick={clicar("comecar")}>
-                Começar o programa
+                {variante === "lp" ? "Entrar no Prumo grátis" : "Começar o programa"}
               </Button>
               {variante === "lp" && (
                 <Button variante="secondary" tamanho="medium" larguraTotal href="/prumo/diagnostico" className="familia-lp-so-desktop">
-                  Fazer diagnóstico grátis
+                  Mapear meu uso
                 </Button>
               )}
             </div>

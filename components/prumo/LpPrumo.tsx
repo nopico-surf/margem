@@ -53,9 +53,9 @@ const ORDENS_MARQUEE = [
   [3, 4, 0, 1, 2],
 ];
 
-const CTA = "Fazer diagnóstico grátis";
+const CTA = "Mapear meu uso";
 const HREF_DIAGNOSTICO = "/prumo/diagnostico";
-const CTA_COMECAR = "Começar o programa";
+const CTA_COMECAR = "Entrar no Prumo grátis";
 // Mesma cor dos ícones dos cards de caminho da home (IconeCaminho).
 const COR_DO_ICONE = "var(--colors-brand-primary-700)";
 
@@ -308,26 +308,26 @@ const GRUPOS_FAQ: Array<{ titulo: string; perguntas: Pergunta[] }> = [
 ];
 
 export function LpPrumo() {
-  // Com as vagas abertas, o primário é o diagnóstico e o "Começar o programa" vira secundário, só no desktop
-  // (no celular o botão fixo no rodapé já é o diagnóstico).
+  // Com as vagas abertas, o primário é entrar no Prumo e o diagnóstico vira secundário, só no desktop
+  // (no celular o botão fixo no rodapé é o de entrar).
   const botoesAbertas = (
     <>
-      <Button tamanho="medium" href={HREF_DIAGNOSTICO}>
-        {CTA}
-      </Button>
-      <Button variante="secondary" tamanho="medium" href={hrefComecar("pagina_rodape")} className="familia-lp-so-desktop">
+      <Button tamanho="medium" href={hrefComecar("pagina_rodape")}>
         {CTA_COMECAR}
+      </Button>
+      <Button variante="secondary" tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
+        {CTA}
       </Button>
     </>
   );
-  // Fora da barra fixa, no celular, só o "Começar o programa" (o diagnóstico já está na barra).
+  // Fora da barra fixa, no celular, só o diagnóstico (o de entrar já está na barra).
   const botoesAbertasBloco = (de: "pagina_topo" | "pagina_meio") => (
     <>
-      <Button tamanho="medium" href={HREF_DIAGNOSTICO} className="familia-lp-so-desktop">
-        {CTA}
-      </Button>
-      <Button variante="secondary" tamanho="medium" href={hrefComecar(de)}>
+      <Button tamanho="medium" href={hrefComecar(de)} className="familia-lp-so-desktop">
         {CTA_COMECAR}
+      </Button>
+      <Button variante="secondary" tamanho="medium" href={HREF_DIAGNOSTICO}>
+        {CTA}
       </Button>
     </>
   );
@@ -375,7 +375,7 @@ export function LpPrumo() {
               descricao={caminho.texto}
               icone={caminho.icone}
               href={caminho.href}
-              acao="Fazer diagnóstico grátis"
+              acao={CTA}
             />
           ))}
         </ActionRow>
