@@ -28,6 +28,7 @@ const {
   planoInicial,
   sanitizarDesfecho,
   sanitizarPlano,
+  semFraseInventada,
   TEXTOS_VONTADE_PRUMO,
   textosLivres,
   tipoDoPasso,
@@ -50,7 +51,8 @@ test("planoInicial: o plano do resultado, pelo gatilho principal e pelo estágio
 
 test("planoInicial: sem diagnóstico, as regras do resultado com respostas vazias", () => {
   const plano = planoInicial(null, blocos);
-  assert.equal(plano.quando, bloco("QUANDO_NAO_SEI"));
+  assert.equal(plano.quando, "");
+  assert.equal(planoInicial({ gatilhos: ["nao_sei"] }, blocos).quando, bloco("QUANDO_NAO_SEI"));
   assert.deepEqual(plano.na_hora, [bloco("NA_HORA_ESPERAR"), bloco("NA_HORA_MOTIVO"), bloco("NA_HORA_NAO_SEI")]);
   assert.equal(plano.frase, bloco("FRASE_AINDA_NAO_SEI"));
 });
@@ -163,4 +165,12 @@ test("lerGuardado: a lista do que faz bem vem com até 6 itens, e sem ela fica v
   assert.deepEqual(base.gosta, []);
   const com = lerGuardado(JSON.stringify({ plano: {}, gatilho: null, opcoes: [], pendentes: [], gosta: ["Caminhar", "", 3, "Ligar para minha irmã", "terceiro", "4", "5", "6", "sétimo"] }));
   assert.deepEqual(com.gosta, ["Caminhar", "Ligar para minha irmã", "terceiro", "4", "5", "6"]);
+});
+
+test("semFraseInventada: plano salvo com a frase de não sei só a mantém para quem respondeu", () => {
+  const salvo = sanitizarPlano({ quando: bloco("QUANDO_NAO_SEI") });
+  assert.equal(semFraseInventada(salvo, null, blocos).quando, "");
+  assert.equal(semFraseInventada(salvo, { gatilhos: ["nao_sei"] }, blocos).quando, salvo.quando);
+  const proprio = sanitizarPlano({ quando: "De noite" });
+  assert.equal(semFraseInventada(proprio, null, blocos).quando, "De noite");
 });

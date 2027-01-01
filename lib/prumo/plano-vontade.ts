@@ -82,10 +82,19 @@ function textoCurto(valor: unknown, maximo: number) {
 }
 
 // O plano a partir do resultado: o mesmo `quando`, `naHora` e `frase` que a pessoa viu ao fechar o diagnóstico.
-// Sem diagnóstico, as regras do resultado com respostas vazias (gatilho "não sei", estágio "ainda não sei").
+// Sem a pergunta "Quando a vontade costuma aparecer?", o campo fica vazio: sem resposta não é resposta.
 export function planoInicial(respostas: Respostas | null | undefined, blocos: Blocos): PlanoVontade {
   const { plano } = montarResultadoPrumo(respostas ?? {}, blocos);
-  return sanitizarPlano({ quando: plano.quando, na_hora: plano.naHora, contatos: [], motivo: "", frase: plano.frase });
+  const quando = respondeuQuando(respostas) ? plano.quando : "";
+  return sanitizarPlano({ quando, na_hora: plano.naHora, contatos: [], motivo: "", frase: plano.frase });
+}
+
+export const respondeuQuando = (respostas: Respostas | null | undefined) => Boolean(respostas?.gatilhos?.length);
+
+// Plano salvo antes de 01/01/2027 por quem não respondeu traz a frase automática de "não sei": sai na leitura.
+export function semFraseInventada(plano: PlanoVontade, respostas: Respostas | null | undefined, blocos: Blocos): PlanoVontade {
+  if (respondeuQuando(respostas) || plano.quando !== textoCurto((blocos.get("QUANDO_NAO_SEI") ?? []).join(" "), MAXIMO_TEXTO_PLANO)) return plano;
+  return { ...plano, quando: "" };
 }
 
 // Confere o que chega do navegador antes de gravar: só as chaves conhecidas, com tamanho máximo.
@@ -157,6 +166,8 @@ export const CHAVE_PLANO_VONTADE_PRUMO = "margem-prumo-plano";
 export type GuardadoNoAparelho = {
   plano: PlanoVontade;
   gatilho: GatilhoDoPlano | null;
+  // A pessoa respondeu quando a vontade aparece: só então a tela diz que o campo veio das respostas dela.
+  respondeuQuando?: boolean;
   opcoes: string[];
   // "O que me faz bem" (até 6 itens), para mostrar na crise sem depender da rede.
   gosta?: string[];
@@ -175,6 +186,7 @@ export function lerGuardado(bruto: string | null): GuardadoNoAparelho | null {
         gatilho && typeof gatilho.titulo === "string" && typeof gatilho.plano === "string" && gatilho.plano
           ? { titulo: textoCurto(gatilho.titulo, 200), plano: textoCurto(gatilho.plano, MAXIMO_TEXTO_PLANO) }
           : null,
+      respondeuQuando: lido.respondeuQuando === true,
       opcoes: Array.isArray(lido.opcoes) ? lido.opcoes.filter((item): item is string => typeof item === "string") : [],
       gosta: Array.isArray(lido.gosta) ? lido.gosta.flatMap((item) => (typeof item === "string" && item.trim() ? [textoCurto(item, 80)] : [])).slice(0, 6) : [],
       pendentes: Array.isArray(lido.pendentes)

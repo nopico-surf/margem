@@ -6,6 +6,7 @@ import { ItemPrumo } from "@/components/prumo/ItemPrumo";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { Button } from "@/components/ui/Button";
 import { ExemplosTocaveis } from "@/components/ui/ExemplosTocaveis";
+import { PERGUNTAS } from "@/lib/prumo/diagnostico";
 import { InputText } from "@/components/ui/InputText";
 import { mascararTelefone } from "@/lib/mascaras";
 import { TopoComProgresso } from "@/components/prumo/TopoComProgresso";
@@ -41,6 +42,10 @@ const ROTULO_DO_CAMPO: Record<Campo, string> = {
   frase: T.fraseRotulo,
   contatos: T.contatosRotulo,
 };
+
+const SITUACOES_DA_VONTADE = (PERGUNTAS.find((pergunta) => pergunta.chave === "gatilhos")?.opcoes ?? [])
+  .filter((opcao) => opcao.valor !== "nao_sei")
+  .map((opcao) => opcao.rotulo);
 
 export function EditarPlanoVontade({
   dados,
@@ -190,7 +195,7 @@ export function EditarPlanoVontade({
         <header className="familia-titulo">
           <h1 className="header-large">{ROTULO_DO_CAMPO[campo]}</h1>
           {campo === "contatos" && <p className="text-medium-regular familia-texto-suave">{T.contatosAjuda}</p>}
-          {campo === "quando" && <p className="text-medium-regular familia-texto-suave">{T.quandoAjuda}</p>}
+          {campo === "quando" && dados.respondeuQuando && <p className="text-medium-regular familia-texto-suave">{T.quandoAjuda}</p>}
           {campo === "motivo" && <p className="text-medium-regular familia-texto-suave">{T.motivoAjuda}</p>}
           {campo === "frase" && <p className="text-medium-regular familia-texto-suave">{T.fraseAjuda}</p>}
         </header>
@@ -232,6 +237,19 @@ export function EditarPlanoVontade({
           </>
         ) : (
           <>
+            {/* As mesmas opções da pergunta do questionário, e como lá dá para marcar mais de uma. */}
+            {campo === "quando" && (
+              <ExemplosTocaveis
+                exemplos={SITUACOES_DA_VONTADE}
+                valor={texto.split(", ")}
+                idCampo="vontade-campo"
+                rotulo={ROTULO_DO_CAMPO[campo]}
+                onEscolher={(opcao) => {
+                  const partes = texto.split(", ").filter(Boolean);
+                  setTexto((partes.includes(opcao) ? partes.filter((parte) => parte !== opcao) : [...partes, opcao]).join(", "));
+                }}
+              />
+            )}
             {campo === "motivo" && (
               <ExemplosTocaveis exemplos={T.motivoExemplos} valor={texto} idCampo="vontade-campo" rotulo={ROTULO_DO_CAMPO[campo]} onEscolher={setTexto} />
             )}

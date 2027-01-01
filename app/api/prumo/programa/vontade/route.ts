@@ -11,7 +11,7 @@ import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { rotuloDaSituacao } from "@/lib/prumo/diario";
 import { marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
-import { opcoesNaHora, planoInicial, sanitizarDesfecho, sanitizarPlano, tituloDoGatilho } from "@/lib/prumo/plano-vontade";
+import { opcoesNaHora, planoInicial, respondeuQuando, sanitizarDesfecho, sanitizarPlano, semFraseInventada, tituloDoGatilho } from "@/lib/prumo/plano-vontade";
 
 // Plano para a vontade forte do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T10). Sempre liberado: confere só o
 // acesso ao programa e o aceite, nunca a semana (P3-T05, item 6).
@@ -67,9 +67,8 @@ export async function GET(request: Request) {
   }
   if (gatilho.error) console.error("[prumo] plano da vontade: ler plano do gatilho falhou:", gatilho.error.message);
 
-  const plano = salvo.data
-    ? sanitizarPlano(salvo.data)
-    : planoInicial(perfil.respostas ? sanitizarRespostas(perfil.respostas) : null, blocos);
+  const respostas = perfil.respostas ? sanitizarRespostas(perfil.respostas) : null;
+  const plano = salvo.data ? semFraseInventada(sanitizarPlano(salvo.data), respostas, blocos) : planoInicial(respostas, blocos);
   // O que ela quer proteger, escrito em "Meus motivos", já entra como motivo: não se pede duas vezes.
   const proteger = sanitizarFicha("motivos", motivos.data?.dados)?.proteger;
   if (!plano.motivo && typeof proteger === "string") plano.motivo = proteger;
@@ -80,6 +79,7 @@ export async function GET(request: Request) {
     {
       plano,
       salvo: Boolean(salvo.data),
+      respondeuQuando: respondeuQuando(respostas),
       gatilho: planoDoGatilho && textoDoGatilho ? { titulo: tituloDoGatilho(rotuloDaSituacao(textoDoGatilho)), plano: planoDoGatilho } : null,
       opcoes: opcoesNaHora(blocos),
       gosta: sanitizarGosta({ itens: gosta.data?.itens }, MAXIMO_GOSTA_PRUMO)?.itens ?? [],
