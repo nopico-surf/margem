@@ -281,6 +281,11 @@ export function pessoasDaCampanha(pessoas: Pessoa[], campanha: Campanha, registr
   );
 }
 
+// Quantos dias sem repetir mensagem para a mesma pessoa, seja qual for a campanha.
+export const DIAS_SEM_REPETIR = 7;
+
+export const chamadaHaPouco = (dia: string, hoje: string) => dia > somarDiasPrumo(hoje, -DIAS_SEM_REPETIR);
+
 export function ultimoContato(chave: string, campanhas: Campanha[], registros: Registro[]) {
   const ultimo = registros
     .filter((r) => r.pessoa === chave && r.contatadoEm)

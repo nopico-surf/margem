@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const { montarPessoas, pessoasDaCampanha, ultimoContato } = await import("../lib/prumo/admin.ts");
+const { chamadaHaPouco, montarPessoas, pessoasDaCampanha, ultimoContato } = await import("../lib/prumo/admin.ts");
 
 const contato = (email, whatsapp) => ({ nome: email, email, whatsapp, criadoEm: "2026-12-30T15:00:00Z", origem: null, entrada: null });
 const paciente = (nome, whatsapp, pagou = null) => ({
@@ -59,4 +59,9 @@ test("campanha filtra por público e origem, e mantém quem já foi marcado", ()
   const registros = [{ campanhaId: "c1", pessoa: "5511911111111", contatadoEm: "2026-12-31", aceitou: true, anotacao: null }];
   assert.deepEqual(nomes(pessoasDaCampanha(pessoas, campanha, registros)), ["5511911111111", "5511922222222"]);
   assert.deepEqual(ultimoContato("5511911111111", [campanha], registros), { campanha: "Entrar", dia: "2026-12-31" });
+});
+
+test("não repete mensagem para quem foi chamado nos últimos 7 dias", () => {
+  assert.equal(chamadaHaPouco("2026-12-26", "2027-01-01"), true);
+  assert.equal(chamadaHaPouco("2026-12-25", "2027-01-01"), false);
 });

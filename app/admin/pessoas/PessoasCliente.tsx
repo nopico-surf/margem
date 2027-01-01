@@ -11,8 +11,10 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { InputText } from "@/components/ui/InputText";
 import {
+  DIAS_SEM_REPETIR,
   ORIGENS,
   PUBLICOS,
+  chamadaHaPouco,
   daOrigem,
   montarPessoas,
   pessoasDaCampanha,
@@ -77,8 +79,15 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const registro = (chave: string) => registros.find((r) => r.campanhaId === campanha?.id && r.pessoa === chave);
   const chamadas = daCampanha.filter((p) => registro(p.chave)?.contatadoEm).length;
   const visiveis = campanha
-    ? daCampanha.filter((p) => !soFalta || !registro(p.chave)?.contatadoEm)
+    ? daCampanha.filter((p) => !soFalta || podeChamar(p.chave))
     : pessoas.filter((p) => daOrigem(p, origem));
+
+  // Fora quem já foi chamado nesta campanha e quem foi chamado há pouco em qualquer outra.
+  function podeChamar(chave: string) {
+    if (registro(chave)?.contatadoEm) return false;
+    const ultimo = ultimoContato(chave, campanhas, registros);
+    return !ultimo || !chamadaHaPouco(ultimo.dia, hoje);
+  }
 
   // A ação também pode estourar (sem internet, site publicado com a aba aberta): conta como não salvo.
   async function salvar(chave: string, mudanca: MudancaDeContato) {
@@ -133,11 +142,12 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
             <FiltroEspecialidade
               opcoes={[
                 { valor: "todas", rotulo: "Todas" },
-                { valor: "falta", rotulo: "Ainda não chamei" },
+                { valor: "falta", rotulo: "Falta chamar" },
               ]}
               selecionada={soFalta ? "falta" : "todas"}
               onChange={(valor) => setSoFalta(valor === "falta")}
             />
+            {soFalta && <p>Aqui não aparece quem já chamei nesta campanha. Também não aparece quem chamei em outra campanha nos últimos {DIAS_SEM_REPETIR} dias.</p>}
           </div>
         ) : (
           <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
@@ -179,6 +189,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
               }
               const marcado = registro(pessoa.chave);
               const falha = falhas[`${campanha.id}-${pessoa.chave}`];
+              const emOutra = marcado?.contatadoEm ? null : ultimoContato(pessoa.chave, campanhas, registros);
               return (
                 <tbody key={`${campanha.id}-${pessoa.chave}`}>
                   <tr>
@@ -194,6 +205,8 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                           href={linkDoWhatsapp(pessoa.whatsapp)}
                           alvoExterno
                           aria-label={`Abrir WhatsApp de ${pessoa.nome}`}
+                          // Abrir a conversa já marca; quem não mandar desmarca. A data de quem já estava marcado não muda.
+                          onClick={() => !marcado?.contatadoEm && void salvar(pessoa.chave, { contatado: true })}
                         >
                           <IconeWhatsappBotao /> {formatarWhatsapp(pessoa.whatsapp)}
                         </Button>
@@ -202,12 +215,17 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                     <td>
                       <div className="figma-checklist">
                         <label>
-                          <Checkbox key={falha?.vezes ?? 0} selected={Boolean(marcado?.contatadoEm)} onChange={(contatado) => void salvar(pessoa.chave, { contatado })} />
+                          <Checkbox key={`${falha?.vezes ?? 0}-${marcado?.contatadoEm}`} selected={Boolean(marcado?.contatadoEm)} onChange={(contatado) => void salvar(pessoa.chave, { contatado })} />
                           <span className="figma-checklist-copy">
                             {marcado?.contatadoEm ? `Chamei em ${diaCurto(marcado.contatadoEm)}` : "Já chamei"}
                           </span>
                         </label>
                       </div>
+                      {emOutra && (
+                        <p className="label-small-medium">
+                          Chamei em {diaCurto(emOutra.dia)} na campanha {emOutra.campanha}
+                        </p>
+                      )}
                       {falha?.falhou && (
                         <p className="admin-aviso" role="alert">
                           {ERRO}
