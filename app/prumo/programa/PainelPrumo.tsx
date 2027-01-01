@@ -38,6 +38,7 @@ import {
   TEXTOS_PAINEL_PRUMO as T,
   voltouDepoisDeTempo,
   type Concluidos,
+  type ExerciciosDasSemanas,
   type MetaPrumo,
   type PassosFeitos,
 } from "@/lib/prumo/painel";
@@ -68,6 +69,7 @@ type Dados = {
   concluidos: Concluidos;
   inicioSemana1?: string | null;
   passos?: PassosFeitos;
+  exercicios?: ExerciciosDasSemanas;
   combinado: Combinado | null;
   metaSemana: Pick<Meta, "area" | "texto" | "dias" | "semana_inicio" | "dias_feitos"> | null;
   diario: DadosDiarioPrumo;
@@ -470,14 +472,18 @@ export function PainelPrumo({
             <>
               <h3 className="label-small-medium familia-texto-suave prumo-grupo-titulo">{T.passosTitulo}</h3>
               <div className="prumo-itens">
-                {PASSOS_DA_SEMANA.map((passo) => (
+                {PASSOS_DA_SEMANA.map((passo) => {
+                  const exercicios =
+                    passo.numero === 2 && !semanaAtual.passosFeitos.includes(2) && !semanaAtual.aparencia.passosBloqueados.includes(2) ? dados.exercicios?.[semanaAtual.numero] : undefined;
+                  return (
                   <ItemPrumo
                     key={passo.numero}
                     numero={passo.numero}
                     feito={semanaAtual.passosFeitos.includes(passo.numero)}
                     atual={passo.numero === proximoPasso(semanaAtual.passosFeitos)}
                     bloqueado={semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)}
-                    naoIniciado={!(semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero))}
+                    naoIniciado={!exercicios && !(semanaAtual.aparencia.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero))}
+                    aviso={exercicios ? T.exerciciosFeitos(exercicios.feitos, exercicios.total) : null}
                     href={
                       semanaAtual.passosBloqueados.includes(passo.numero) && !semanaAtual.passosFeitos.includes(passo.numero)
                         ? undefined
@@ -489,7 +495,8 @@ export function PainelPrumo({
                     }
                     selo={passo.numero === 3 && semanaAtual.passosFeitos.includes(3) ? seloDoRegistro(dados.ultimoRegistro, hojeEmBrasilia()) : null}
                   />
-                ))}
+                  );
+                })}
               </div>
             </>
           )}

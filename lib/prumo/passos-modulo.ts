@@ -12,8 +12,16 @@ export const PALAVRAS_POR_PASSO = 150;
 // (usa IA, pede aceite e tem limite por dia: exigir travaria a semana seguinte) e o que só tem diário (é o passo 3).
 const NAO_SEGURAM_O_PASSO = new Set(["simulador", "diario"]);
 
+const seguraOPasso = (item: { acoes: string[] }) => !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao));
+
 export function exercicioFeito(itens: { id: string; acoes: string[] }[], feitos: Record<string, unknown>) {
-  return itens.filter((item) => !item.acoes.every((acao) => NAO_SEGURAM_O_PASSO.has(acao))).every((item) => Boolean(feitos[item.id]));
+  return itens.filter(seguraOPasso).every((item) => Boolean(feitos[item.id]));
+}
+
+// Quantos dos exercícios que seguram o passo já foram feitos, para o "1 de 3 feitos".
+export function contarExercicios(itens: { id: string; acoes: string[] }[], feitos: Record<string, unknown>) {
+  const contam = itens.filter(seguraOPasso);
+  return { feitos: contam.filter((item) => Boolean(feitos[item.id])).length, total: contam.length };
 }
 
 export type Passo = { id: string; titulo: string; blocos: BlocoMarkdown[]; condicoes?: Record<string, string>; exercicio: boolean };

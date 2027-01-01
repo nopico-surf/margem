@@ -105,6 +105,7 @@ Texto único em `lib/prumo/telefones.ts`; a tela importa, não reescreve. **Quem
 | escreva no exercício "Nome do exercício" | anote no celular, anote num papel |
 | A próxima semana abre a cada 7 dias, contando do dia em que você começou. Para abrir, termine os 4 passos da atual. | A próxima semana abre 7 dias depois, quando você termina |
 | Testou? Como foi? Ajudou, Ajudou em parte, Não ajudou | avalie o seu plano |
+| 1 de 3 feitos (no item dos exercícios), 2 de 4 passos feitos (na lista das semanas) | Ainda não começou (quando já há algo feito) |
 | Editar cuidado | alterar, mudar o cuidado |
 | Meus pensamentos | histórico de pensamentos |
 

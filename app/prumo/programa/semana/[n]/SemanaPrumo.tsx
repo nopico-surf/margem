@@ -57,6 +57,7 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
           const bloqueado = !feito && semana.aparencia.passosBloqueados.includes(passo.numero);
           const fechadoDeVerdade = !feito && semana.passosBloqueados.includes(passo.numero);
           const selo = feito && passo.numero === 3 ? seloDoRegistro(dados?.ultimoRegistro, hojeEmBrasilia()) : null;
+          const exercicios = !feito && !bloqueado && passo.numero === 2 ? dados?.exercicios[numero] : undefined;
           return (
             <ItemPrumo
               key={passo.numero}
@@ -64,7 +65,8 @@ export function SemanaPrumo({ numero, modulos }: { numero: number; modulos: Modu
               feito={feito}
               atual={passo.numero === passoAtual}
               bloqueado={bloqueado}
-              naoIniciado={!bloqueado}
+              naoIniciado={!bloqueado && !exercicios}
+              aviso={exercicios ? T.exerciciosFeitos(exercicios.feitos, exercicios.total) : null}
               href={fechadoDeVerdade ? undefined : destinoDoPasso(numero, passo.numero)}
               titulo={`${passo.nome} (${passo.minutos} min)`}
               apoio={selo ? undefined : feito ? T.passoFeito : bloqueado ? T.passoBloqueado : undefined}

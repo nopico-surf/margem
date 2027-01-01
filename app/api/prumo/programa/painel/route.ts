@@ -3,6 +3,7 @@ import { usuarioDoPrograma } from "@/lib/prumo/visitante";
 import { checkinPendente } from "@/lib/familia/checkin";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import { sessaoPendenteDoPrumo } from "@/lib/prumo/compra-servidor";
+import { contextoDosExercicios, exerciciosDasSemanas } from "@/lib/prumo/ferramentas-servidor";
 import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { diasRegistraveis, hojeEmBrasilia, tipoDeQuantidade } from "@/lib/prumo/diario";
 import { familiasDasRespostas } from "@/lib/prumo/familias";
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
 
   const { data: perfil, error } = await supabase
     .from("prumo_perfis")
-    .select("consentimento_dados_em, respostas, inicio_em, meta, autolesao_alerta, abstinencia_alerta")
+    .select("consentimento_dados_em, respostas, inicio_em, meta, autolesao_alerta, abstinencia_alerta, passou_mal_alerta")
     .eq("user_id", user.id)
     .maybeSingle();
   if (error) {
@@ -129,6 +130,7 @@ export async function GET(request: Request) {
       checkinPendente: !ultimoCheckin.error && checkinPendente(inicioEm, (ultimoCheckin.data?.criado_em as string | null) ?? null),
       concluidos,
       passos,
+      exercicios: await exerciciosDasSemanas(supabase, user.id, contextoDosExercicios(perfil)),
       iniciadas,
       // O dia mais recente do diário, para o selo "Feito hoje / ontem / dia X".
       ultimoRegistro: algumDiario.data?.[0] ? String(algumDiario.data[0].dia) : null,

@@ -28,7 +28,7 @@ function rotuloDoEstado(semana: SemanaDoPrograma) {
 
 export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
   const router = useRouter();
-  const { semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
+  const { dados, semanas, falhou } = useDadosDoPrograma(publicadosDosModulos(modulos));
   if (falhou) return (
     <div className="familia-secao">
       <p className="text-medium-regular" role="alert">{ERRO_DO_PROGRAMA}</p>
@@ -53,6 +53,8 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
         {semanas.map((semana) => {
           const modulo = modulos.find((item) => item.numero === semana.numero);
           const descricao = modulo?.descricao ?? null;
+          const aberta = !semana.aparencia.fechada && semana.estado !== "concluida";
+          const passos = semana.passosFeitos.length;
           return (
             <ItemPrumo
               key={semana.numero}
@@ -60,7 +62,8 @@ export function SemanasPrumo({ modulos }: { modulos: ModuloDoPainelPrumo[] }) {
               feito={semana.estado === "concluida"}
               atual={semana.aparencia.estado === "atual"}
               bloqueado={semana.aparencia.fechada && semana.estado !== "concluida"}
-              naoIniciado={!semana.aparencia.fechada && semana.estado !== "concluida" && semana.passosFeitos.length === 0}
+              naoIniciado={aberta && passos === 0 && !dados?.exercicios[semana.numero]}
+              aviso={aberta && passos > 0 ? T.passosFeitos(passos) : null}
               href={semana.abre ? HREFS_PAINEL_PRUMO.semana(semana.numero) : undefined}
               rotulo={rotuloDoEstado(semana)}
               titulo={modulo?.titulo ?? T.semana(semana.numero)}

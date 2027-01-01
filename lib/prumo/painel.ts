@@ -143,6 +143,9 @@ export type SemanaDoPrograma = {
   };
 };
 
+// Exercícios de cada semana com ao menos um feito, como a API do painel devolve.
+export type ExerciciosDasSemanas = Record<number, { feitos: number; total: number } | undefined>;
+
 // Passos de cada módulo, como a API devolve: número do módulo para a lista de passos feitos.
 export type PassosFeitos = Record<number, number[] | undefined>;
 
@@ -340,7 +343,7 @@ export const TEXTOS_PAINEL_PRUMO = {
   leitura: (minutos: number) => `Leitura de ${minutos} minutos`,
   lerModulo: (numero: number) => `Ler módulo ${numero}`,
   moduloChega: (numero: number, dia: string) => `A semana ${numero} abre em ${dia}.`,
-  terminou: "Você terminou as 8 semanas. Dá para rever tudo quando quiser.",
+  terminou: "Você terminou as 8 semanas. Dá para rever tudo quando quiser. Mesmo depois de terminar o programa, e mesmo quando estiver tudo bem, vale a pena abrir as ferramentas no mínimo uma vez por semana ou quando precisar. Isso ajuda a manter o cuidado no dia a dia. O acesso fica liberado para sempre.",
   // Cartão 7.
   combinadoTitulo: "Seu combinado desta semana",
   combinadoBotao: "Rever meu combinado",
@@ -372,6 +375,8 @@ export const TEXTOS_PAINEL_PRUMO = {
   apoioFutura: "Ainda não abriu. Enquanto isso, dá para rever as anteriores.",
   concluida: "Concluída",
   naoIniciado: "Ainda não começou",
+  exerciciosFeitos: (feitos: number, total: number) => `${feitos} de ${total} ${total === 1 ? "feito" : "feitos"}`,
+  passosFeitos: (feitos: number) => `${feitos} de ${PASSOS_DA_SEMANA.length} passos feitos`,
   disponivel: "Aberta",
   emBreve: "Ainda não abriu",
   liberaEm: (data: string) => `Abre em ${data}`,

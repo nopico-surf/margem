@@ -141,3 +141,14 @@ test("exercicioFeito: o passo 2 só vale com os itens feitos; treino e diário s
   assert.equal(exercicioFeito(itens, { frases: "2026-12-29" }), false);
   assert.equal(exercicioFeito(itens, { frases: "2026-12-29", pedido: "2026-12-29" }), true);
 });
+
+test("conta os exercícios que seguram o passo, sem treino nem diário", async () => {
+  const { contarExercicios } = await import("../lib/prumo/passos-modulo.ts");
+  const itens = [
+    { id: "a", acoes: ["escolher"] },
+    { id: "b", acoes: ["plano"] },
+    { id: "c", acoes: ["simulador"] },
+    { id: "d", acoes: ["diario"] },
+  ];
+  assert.deepEqual(contarExercicios(itens, { a: "x", c: "x" }), { feitos: 1, total: 2 });
+});
