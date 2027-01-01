@@ -174,7 +174,9 @@ export function GlifoDoubleArrowDown({ className, color = "currentColor", opacit
 export function GlifoCheckBox({ className, color = "currentColor", opacity = 1, size = 24 }: GlifoProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={traco(size)} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 3.500h10a3.500 3.500 0 0 1 3.500 3.500v10a3.500 3.500 0 0 1-3.500 3.500H7A3.500 3.500 0 0 1 3.500 17V7A3.500 3.500 0 0 1 7 3.500zM8 12.200l2.800 2.800L16 9.500" />
+      {/* Marcado: quadrado preenchido, e o check em outra cor (a do fundo, nos dois temas). */}
+      <path d="M7 3.500h10a3.500 3.500 0 0 1 3.500 3.500v10a3.500 3.500 0 0 1-3.500 3.500H7A3.500 3.500 0 0 1 3.500 17V7A3.500 3.500 0 0 1 7 3.500z" fill={color} fillOpacity={opacity} />
+      <path d="M8 12.200l2.800 2.800L16 9.500" stroke="var(--colors-neutral-0)" />
     </svg>
   );
 }
