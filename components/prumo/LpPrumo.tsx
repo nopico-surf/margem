@@ -83,7 +83,7 @@ const CAMINHOS: Array<{ titulo: string; texto: string; href: string; icone: Reac
 const PASSOS: Array<{ titulo: string; texto: string; icone: ReactNode }> = [
   {
     titulo: "Comece grátis",
-    texto: "No primeiro acesso, você responde a perguntas sobre o seu uso de álcool, outras drogas ou apostas. Leva uns 3 minutos.",
+    texto: "No primeiro acesso, você responde umas perguntas rápidas para o programa se ajustar a você.",
     icone: <GlifoFactCheck className="pathway-icon" size={28} color={COR_DO_ICONE} />,
   },
   {

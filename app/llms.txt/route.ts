@@ -36,7 +36,7 @@ export function GET() {
           "",
           "#### Como funciona o Prumo",
           "",
-          "- Comece grátis: no primeiro acesso, a pessoa responde a perguntas sobre o seu uso de álcool, outras drogas ou apostas. Leva uns 3 minutos. Quem quiser pode responder antes e ver um mapa do seu uso e um plano para a hora da vontade.",
+          "- Comece grátis: no primeiro acesso, a pessoa responde umas perguntas rápidas para o programa se ajustar a ela.",
           "- Uma semana por vez: cada semana tem um texto, um exercício e perguntas curtas sobre como foi. Leva de 15 a 20 minutos.",
           "- Plano para a hora da vontade, que abre a qualquer momento: o que fazer, quem chamar e o que lembrar quando a vontade vier forte.",
           "- Treino de conversa: a pessoa ensaia por texto, com uma inteligência artificial, como recusar uma oferta ou contar a alguém o que está vivendo.",
