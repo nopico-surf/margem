@@ -75,6 +75,18 @@ export function PainelInferior(props: PainelInferiorProps) {
     return () => window.removeEventListener("keydown", aoApertar);
   }, [visivel, onFechar]);
 
+  // No aviso da abertura, tocar fora vale como "Entendi". O toque segue para onde foi (captura sem barrar);
+  // rolar a tela não é toque.
+  const onEntendi = props.variante === "cookies" && props.momento === "abertura" ? props.onEntendi : undefined;
+  useEffect(() => {
+    if (!visivel || !onEntendi) return;
+    const aoTocar = (evento: MouseEvent) => {
+      if (evento.target instanceof Element && !evento.target.closest(".painel-inferior")) onEntendi();
+    };
+    document.addEventListener("click", aoTocar, true);
+    return () => document.removeEventListener("click", aoTocar, true);
+  }, [visivel, onEntendi]);
+
   if (props.variante === "concluido") {
     return (
       <>
