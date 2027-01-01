@@ -61,7 +61,9 @@ test("campanha filtra por público e origem, e mantém quem já foi marcado", ()
   assert.deepEqual(ultimoContato("5511911111111", [campanha], registros), { campanha: "Entrar", dia: "2026-12-31" });
 });
 
-test("não repete mensagem para quem foi chamado nos últimos 7 dias", () => {
-  assert.equal(chamadaHaPouco("2026-12-26", "2027-01-01"), true);
-  assert.equal(chamadaHaPouco("2026-12-25", "2027-01-01"), false);
+test("não repete mensagem para quem foi chamado dentro do prazo escolhido", () => {
+  assert.equal(chamadaHaPouco("2026-12-26", "2027-01-01", 7), true);
+  assert.equal(chamadaHaPouco("2026-12-25", "2027-01-01", 7), false);
+  assert.equal(chamadaHaPouco("2026-12-25", "2027-01-01", 15), true);
+  assert.equal(chamadaHaPouco("2027-01-01", "2027-01-01", 0), false);
 });

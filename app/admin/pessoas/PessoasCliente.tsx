@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { InputText } from "@/components/ui/InputText";
 import {
-  DIAS_SEM_REPETIR,
   ORIGENS,
+  PRAZOS_SEM_REPETIR,
+  PRAZO_PADRAO,
   PUBLICOS,
   chamadaHaPouco,
   daOrigem,
@@ -46,16 +47,16 @@ type Props = {
 
 const TODAS = "todas";
 const QUEM: Record<Publico, string> = {
-  nao_entrou: "quem não entrou no programa",
-  nao_concluiu: "quem entrou no programa e não concluiu",
-  nao_pagou: "quem nunca pagou consulta",
+  nao_entrou: "não entrou no programa",
+  nao_concluiu: "entrou e não concluiu",
+  nao_pagou: "nunca pagou consulta",
   todos: "todo mundo",
 };
 const DE_ONDE: Record<Origem, string> = {
   todas: "",
-  prumo: " Só quem é do Prumo.",
-  terapia: " Só quem é da terapia.",
-  psiquiatria: " Só quem é da psiquiatria.",
+  prumo: " Só do Prumo.",
+  terapia: " Só da terapia.",
+  psiquiatria: " Só da psiquiatria.",
 };
 const ERRO = "Não salvou. Tente de novo.";
 
@@ -69,6 +70,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
   const [vista, setVista] = useState(TODAS);
   const [origem, setOrigem] = useState<Origem>("todas");
   const [soFalta, setSoFalta] = useState(false);
+  const [prazo, setPrazo] = useState(String(PRAZO_PADRAO));
   const [criando, setCriando] = useState(false);
   // Por linha da lista: quantas vezes não salvou e se o último toque falhou.
   const [falhas, setFalhas] = useState<Record<string, { vezes: number; falhou: boolean }>>({});
@@ -82,11 +84,11 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
     ? daCampanha.filter((p) => !soFalta || podeChamar(p.chave))
     : pessoas.filter((p) => daOrigem(p, origem));
 
-  // Fora quem já foi chamado nesta campanha e quem foi chamado há pouco em qualquer outra.
+  // Fora quem já foi chamado nesta campanha e quem foi chamado em outra dentro do prazo escolhido.
   function podeChamar(chave: string) {
     if (registro(chave)?.contatadoEm) return false;
     const ultimo = ultimoContato(chave, campanhas, registros);
-    return !ultimo || !chamadaHaPouco(ultimo.dia, hoje);
+    return !ultimo || !chamadaHaPouco(ultimo.dia, hoje, Number(prazo));
   }
 
   // A ação também pode estourar (sem internet, site publicado com a aba aberta): conta como não salvo.
@@ -137,7 +139,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
         {campanha ? (
           <div className="admin-grupo">
             <p>
-              Nesta lista: {QUEM[campanha.publico]}.{DE_ONDE[campanha.origem]} Chamei {chamadas} de {daCampanha.length}.
+              Lista: {QUEM[campanha.publico]}.{DE_ONDE[campanha.origem]} Chamei {chamadas} de {daCampanha.length}.
             </p>
             <FiltroEspecialidade
               opcoes={[
@@ -147,7 +149,16 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
               selecionada={soFalta ? "falta" : "todas"}
               onChange={(valor) => setSoFalta(valor === "falta")}
             />
-            {soFalta && <p>Aqui não aparece quem já chamei nesta campanha. Também não aparece quem chamei em outra campanha nos últimos {DIAS_SEM_REPETIR} dias.</p>}
+            {soFalta && (
+              <>
+                <p>Não repetir antes de:</p>
+                <FiltroEspecialidade
+                  opcoes={PRAZOS_SEM_REPETIR.map((dias) => ({ valor: String(dias), rotulo: `${dias} dias` }))}
+                  selecionada={prazo}
+                  onChange={setPrazo}
+                />
+              </>
+            )}
           </div>
         ) : (
           <FiltroEspecialidade opcoes={[...ORIGENS]} selecionada={origem} onChange={setOrigem} />
@@ -223,7 +234,7 @@ export function PessoasCliente({ hoje, dados, campanhas, registros, acoes }: Pro
                       </div>
                       {emOutra && (
                         <p className="label-small-medium">
-                          Chamei em {diaCurto(emOutra.dia)} na campanha {emOutra.campanha}
+                          Chamei {diaCurto(emOutra.dia)}, campanha {emOutra.campanha}
                         </p>
                       )}
                       {falha?.falhou && (

@@ -281,10 +281,11 @@ export function pessoasDaCampanha(pessoas: Pessoa[], campanha: Campanha, registr
   );
 }
 
-// Quantos dias sem repetir mensagem para a mesma pessoa, seja qual for a campanha.
-export const DIAS_SEM_REPETIR = 7;
+// Prazos do filtro das campanhas: esconder quem foi chamado em outra campanha há menos de N dias. 0 não esconde.
+export const PRAZOS_SEM_REPETIR = [3, 7, 15, 30, 0];
+export const PRAZO_PADRAO = 7;
 
-export const chamadaHaPouco = (dia: string, hoje: string) => dia > somarDiasPrumo(hoje, -DIAS_SEM_REPETIR);
+export const chamadaHaPouco = (dia: string, hoje: string, dias: number) => dia > somarDiasPrumo(hoje, -dias);
 
 export function ultimoContato(chave: string, campanhas: Campanha[], registros: Registro[]) {
   const ultimo = registros
