@@ -1,4 +1,5 @@
 import { telefoneLimpo, type ContatoDoPlano } from "../familia/plano-seguranca";
+import { mascararTelefone } from "../mascaras";
 import type { Gatilho, Respostas } from "./diagnostico";
 import { FRASES_PRONTAS_PRUMO } from "./frases";
 import { AVISO_CVV, AVISO_TELEFONES } from "./telefones";
@@ -192,7 +193,8 @@ export function sanitizarPlano(entrada: unknown): PlanoVontade {
     ? bruto.contatos
         .map((item): ContatoDoPlano => {
           const contato = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
-          return { nome: textoCurto(contato.nome, 60), telefone: telefoneLimpo(contato.telefone) };
+          const telefone = telefoneLimpo(contato.telefone);
+          return { nome: textoCurto(contato.nome, 60), telefone: telefone.startsWith("+55") ? mascararTelefone(telefone) : telefone };
         })
         .filter((contato) => contato.nome || contato.telefone)
         .slice(0, MAXIMO_CONTATOS)

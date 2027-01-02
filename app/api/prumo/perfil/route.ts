@@ -1,6 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { naoAutorizado, semLogin, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
-import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { celularBrasileiro } from "@/lib/telefone";
 import { acessoAoPrograma } from "@/lib/prumo/acesso";
 import {
   PRUMO_CONTATO_HUMANO_LIGADO,
@@ -136,7 +136,7 @@ export async function POST(request: Request) {
 
   // O WhatsApp só entra se a pessoa ligar o aviso por WhatsApp. Ligado, o número é obrigatório.
   const avisosWhatsapp = corpo.avisosWhatsapp === true;
-  const whatsapp = avisosWhatsapp ? normalizarWhatsapp(corpo.whatsapp) : null;
+  const whatsapp = avisosWhatsapp ? celularBrasileiro(corpo.whatsapp) : null;
   if (avisosWhatsapp && !whatsapp) return Response.json({ error: "whatsapp_invalido" }, { status: 400 });
 
   const ia = corpo.consentimentoIa === true;

@@ -8,7 +8,8 @@ import { EsqueletoFamilia } from "@/components/familia/EsqueletoFamilia";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
-import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { mascararTelefone } from "@/lib/mascaras";
+import { celularBrasileiro } from "@/lib/telefone";
 import { chamarApi, clienteAuth, sairLocal } from "@/lib/prumo/auth-cliente";
 import {
   HREF_LP_PRUMO,
@@ -59,7 +60,7 @@ export function ComecarPrumo() {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState(false);
 
-  const whatsappValido = normalizarWhatsapp(whatsapp) !== null;
+  const whatsappValido = celularBrasileiro(whatsapp) !== null;
   const liberado = dados && (!avisoWhatsapp || whatsappValido);
 
   useEffect(() => {
@@ -178,7 +179,7 @@ export function ComecarPrumo() {
           autoComplete="tel-national"
           placeholder={TEXTOS_AVISOS_PRUMO.whatsappExemplo}
           value={whatsapp}
-          onChange={(valor) => setWhatsapp(mascararWhatsapp(valor))}
+          onChange={(valor) => setWhatsapp(mascararTelefone(valor))}
           onBlur={() => setWhatsappTocado(true)}
           erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? TEXTOS_AVISOS_PRUMO.whatsappErro : undefined}
         />

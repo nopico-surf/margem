@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { PROVEDORES, type Provedor } from "@/lib/familia/config";
 import { ativarDev, MODO_DEV_DISPONIVEL } from "@/lib/familia/dev";
-import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { mascararTelefone } from "@/lib/mascaras";
+import { celularBrasileiro } from "@/lib/telefone";
 import { trackPrumo } from "@/lib/prumo/eventos";
 import { chamarApi, clienteAuth, entrarCom, entrarSemLogin, temSessaoPrumo } from "@/lib/prumo/auth-cliente";
 import { depoisDeEntrar, guardarVolta, linkEnviado, pedirLinkPorEmail } from "@/lib/prumo/conta-cliente";
@@ -69,7 +70,7 @@ export function EntrarPrumo() {
   const [paraPrograma, setParaPrograma] = useState(false);
   const [linkPara, setLinkPara] = useState<string | null>(null);
 
-  const whatsappValido = normalizarWhatsapp(whatsapp) !== null;
+  const whatsappValido = celularBrasileiro(whatsapp) !== null;
   const completo = nome.trim() !== "" && EMAIL_VALIDO.test(email.trim()) && whatsappValido;
 
   useEffect(() => {
@@ -94,7 +95,7 @@ export function EntrarPrumo() {
     const guardado = lerContatoPrumo();
     setNome(guardado?.nome ?? "");
     setEmail(guardado?.email ?? "");
-    setWhatsapp(guardado?.whatsapp ?? "");
+    setWhatsapp(mascararTelefone(guardado?.whatsapp ?? ""));
     if (!programa && !diagnosticoAbreResultado(lerRespostasPrumo())) {
       router.replace("/prumo/diagnostico");
       return;
@@ -193,7 +194,7 @@ export function EntrarPrumo() {
             autoComplete="tel-national"
             placeholder={WHATSAPP_EXEMPLO}
             value={whatsapp}
-            onChange={(valor) => setWhatsapp(mascararWhatsapp(valor))}
+            onChange={(valor) => setWhatsapp(mascararTelefone(valor))}
             onBlur={() => setWhatsappTocado(true)}
             erro={whatsappTocado && whatsapp !== "" && !whatsappValido ? WHATSAPP_ERRO : undefined}
           />

@@ -1,4 +1,5 @@
 import { ehPlanoBase, ehPlanoOpcional, type PlanoBase, type PlanoOpcional } from "./planos";
+import { normalizarWhatsapp } from "../pacientes/whatsapp";
 
 // Cadastro de profissional ("Quero fazer parte", docs/apoio-telas.md). As listas são as da tela; o
 // servidor confere contra elas, e "Outra" exige o texto digitado. Os nomes batem com os que já estão
@@ -61,13 +62,10 @@ function escolhaDaLista(escolha: unknown, outra: unknown, lista: readonly string
   return typeof escolha === "string" && lista.includes(escolha) ? escolha : null;
 }
 
-// WhatsApp brasileiro: DDD + número (10 ou 11 dígitos), com ou sem o 55 na frente. Grava com o 55.
+// WhatsApp brasileiro, gravado com o código do país (regra de lib/telefone.ts).
 function whatsapp(valor: unknown) {
-  if (typeof valor !== "string") return null;
-  const digitos = valor.replace(/\D/g, "");
-  if (digitos.length === 10 || digitos.length === 11) return `55${digitos}`;
-  if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith("55")) return digitos;
-  return null;
+  const numero = normalizarWhatsapp(valor);
+  return numero && `+${numero}`;
 }
 
 export function validarCadastro(entrada: unknown): ResultadoCadastro {

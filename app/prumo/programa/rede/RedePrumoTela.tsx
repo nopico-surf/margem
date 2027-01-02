@@ -28,6 +28,7 @@ import { abrirFerramenta } from "@/lib/prumo/ferramentas-cliente";
 import { HREFS_PAINEL_PRUMO, TEXTOS_PAINEL_PRUMO } from "@/lib/prumo/painel";
 import { gruposDaRede, nomeDoGrupo, TEXTOS_REDE_PRUMO as T, type GrupoPrumoId, type RedePrumo } from "@/lib/prumo/rede";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
+import { temWhatsapp } from "@/lib/telefone";
 
 // "Quem me apoia" (fila docs/prumo/P2-P4-fila.md, P3-T13, item 4), cópia de RedeCliente do Fôlego com os
 // grupos de quem usa (lib/prumo/rede.ts). As pessoas são as do plano para a vontade: editar aqui muda lá.
@@ -259,7 +260,7 @@ export function RedePrumoTela() {
             {copiada ? T.copiado : T.copiar}
           </Button>
           {salvos
-            .filter((contato) => contato.telefone)
+            .filter((contato) => temWhatsapp(contato.telefone))
             .map((contato, indice) => (
               <Fragment key={indice}>
                 <p className="header-small">{contato.nome || contato.telefone}</p>

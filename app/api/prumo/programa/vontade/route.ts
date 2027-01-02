@@ -1,3 +1,4 @@
+import { telefoneParaGravar } from "@/lib/telefone";
 import { comTelefones } from "@/lib/prumo/telefones";
 import { sanitizarGosta } from "@/lib/familia/valorizar";
 import { sanitizarFicha } from "@/lib/prumo/fichas";
@@ -12,6 +13,8 @@ import { sanitizarRespostas } from "@/lib/prumo/diagnostico";
 import { rotuloDaSituacao } from "@/lib/prumo/diario";
 import { marcarItensPorAcao } from "@/lib/prumo/ferramentas-servidor";
 import { opcoesNaHora, planoInicial, respondeuQuando, sanitizarDesfecho, sanitizarPlano, semFraseInventada, tituloDoGatilho } from "@/lib/prumo/plano-vontade";
+
+const paraOBanco = (contatos: { nome: string; telefone: string }[]) => contatos.map((contato) => ({ ...contato, telefone: telefoneParaGravar(contato.telefone) }));
 
 // Plano para a vontade forte do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T10). Sempre liberado: confere só o
 // acesso ao programa e o aceite, nunca a semana (P3-T05, item 6).
@@ -124,7 +127,7 @@ export async function POST(request: Request) {
     const plano = sanitizarPlano(corpo.plano);
     const { error } = await supabase
       .from("prumo_plano_vontade")
-      .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+      .upsert({ user_id: user.id, ...plano, contatos: paraOBanco(plano.contatos), atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
     if (error) {
       console.error("[prumo] plano da vontade: gravar falhou:", error.message);
       return Response.json({ error: "falha_ao_salvar" }, { status: 500 });
@@ -147,7 +150,7 @@ export async function POST(request: Request) {
     const plano = sanitizarPlano({ ...atual, ...(corpo.acao === "contatos" ? { contatos } : { escolhas }) });
     const { error } = await supabase
       .from("prumo_plano_vontade")
-      .upsert({ user_id: user.id, ...plano, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+      .upsert({ user_id: user.id, ...plano, contatos: paraOBanco(plano.contatos), atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
     if (error) {
       console.error("[prumo] plano da vontade: gravar parte do plano falhou:", error.message);
       return Response.json({ error: "falha_ao_salvar" }, { status: 500 });

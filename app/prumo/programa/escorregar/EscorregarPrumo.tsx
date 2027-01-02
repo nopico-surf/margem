@@ -36,6 +36,7 @@ import { CHAVE_PLANO_VONTADE_PRUMO, lerGuardado, semNumero, TEXTOS_VONTADE_PRUMO
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import type { ProfissionalCadastrado } from "@/lib/supabase";
+import { temWhatsapp } from "@/lib/telefone";
 import { Chips } from "../diario/DiarioPrumo";
 
 // "Se escorregar" do Prumo (fila docs/prumo/P2-P4-fila.md, P3-T11). Sempre liberado, desde o primeiro dia, fora
@@ -378,7 +379,7 @@ export function EscorregarPrumo({ profissionais }: { profissionais: Profissional
             return (
               <Fragment key={indice}>
                 <p className="header-small">{nome}</p>
-                <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.mandarWhatsapp} icon="whatsapp" href={dados.mensagem ? `${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(dados.mensagem)}` : hrefWhatsappContato(contato.telefone)} />
+                {temWhatsapp(contato.telefone) && <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.mandarWhatsapp} icon="whatsapp" href={dados.mensagem ? `${hrefWhatsappContato(contato.telefone)}?text=${encodeURIComponent(dados.mensagem)}` : hrefWhatsappContato(contato.telefone)} />}
                 <ActionButton tamanho="medium" larguraTotal label={TEXTOS_VONTADE_PRUMO.ligar} icon="phone" href={hrefTelefone(contato.telefone)} />
               </Fragment>
             );

@@ -1,6 +1,6 @@
 import { naoAutorizado, usuarioDaRequisicao } from "@/lib/familia/auth-servidor";
 import { emailValido } from "@/lib/familia/dados";
-import { normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { celularBrasileiro } from "@/lib/telefone";
 import { ehEntradaPrumo } from "@/lib/prumo/entrada";
 import { avisarLead, lerAnuncio } from "@/lib/prumo/meta-eventos";
 import { respostasDoAparelho } from "@/lib/prumo/perfil";
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const corpo = (await request.json().catch(() => null)) as { nome?: unknown; email?: unknown; whatsapp?: unknown; origem?: unknown; meta?: unknown; respostas?: unknown; entrada?: unknown } | null;
   const nome = typeof corpo?.nome === "string" ? corpo.nome.trim().replace(/\s+/g, " ").slice(0, 100) : "";
   const email = emailValido(corpo?.email) ? corpo.email.trim().toLowerCase() : null;
-  const whatsapp = normalizarWhatsapp(corpo?.whatsapp);
+  const whatsapp = celularBrasileiro(corpo?.whatsapp);
 
   if (!nome) return Response.json({ error: "nome_invalido" }, { status: 400 });
   if (!email) return Response.json({ error: "email_invalido" }, { status: 400 });

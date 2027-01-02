@@ -24,6 +24,7 @@ import { hrefWhatsappContato, TEXTOS_PLANO, type ContatoDoPlano } from "@/lib/fa
 import { temTermoDeRisco } from "@/lib/prumo/risco";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { voltarTela } from "@/lib/voltar";
+import { temWhatsapp } from "@/lib/telefone";
 import { guardarNoAparelho, lerDoAparelho, ROTA_VONTADE } from "../vontade/armazenamento";
 
 // Uma tela para todas as fichas de lib/prumo/fichas.ts (?id=). O texto fica só na conta da pessoa.
@@ -99,7 +100,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
   const nomeDaPessoa = campoDePessoa ? ((dados[campoDePessoa] as string | undefined) ?? "").trim() : "";
   const pessoa = campoDePessoa ? contatos?.find((contato) => contato.nome === nomeDaPessoa) : undefined;
   const telefone = digitado ?? pessoa?.telefone ?? "";
-  const numeroDaPessoa = telefone.trim() && telefoneValido(telefone) ? telefone : "";
+  const numeroDaPessoa = temWhatsapp(telefone) && telefoneValido(telefone) ? telefone : "";
 
   async function guardarPessoa() {
     if (!campoDePessoa || !contatos) return true;
@@ -321,7 +322,7 @@ function Formulario({ id }: { id: IdDaFicha }) {
       ? numeroDaPessoa
         ? [{ nome: nomeDaPessoa, telefone: numeroDaPessoa }]
         : []
-      : (contatos ?? []).filter((contato) => contato.telefone);
+      : (contatos ?? []).filter((contato) => temWhatsapp(contato.telefone));
 
   return (
     <section className="familia-pergunta">

@@ -8,8 +8,9 @@
 // começar com 55. "(11) 98765-4321" e "+55 11 98765-4321" viram "5511987654321". O DDD 55 (RS) não
 // confunde: "55 99123-4567" tem 11 dígitos e ganha o 55 do país.
 export function normalizarWhatsapp(valor: unknown): string | null {
-  if (typeof valor !== "string") return null;
+  if (typeof valor !== "string" || /^\s*\+(?!55)/.test(valor)) return null;
   const digitos = valor.replace(/\D/g, "");
+  if (digitos.startsWith("0")) return null;
   if (digitos.length === 10 || digitos.length === 11) return `55${digitos}`;
   if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith("55")) return digitos;
   return null;

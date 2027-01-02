@@ -9,7 +9,8 @@ import { VoltarPrumo } from "@/components/prumo/VoltarPrumo";
 import { Button } from "@/components/ui/Button";
 import { InputText } from "@/components/ui/InputText";
 import { guardarModoDiscreto, modoDiscretoLigado } from "@/lib/familia/modo-discreto";
-import { mascararWhatsapp, normalizarWhatsapp } from "@/lib/familia/whatsapp";
+import { mascararTelefone } from "@/lib/mascaras";
+import { celularBrasileiro } from "@/lib/telefone";
 import { limparAparelhoPrumo } from "@/lib/prumo/aparelho";
 import { chamarApi, clienteAuth, sairLocal } from "@/lib/prumo/auth-cliente";
 import { HREF_LP_PRUMO, HREF_PAINEL_PRUMO, PRUMO_CONTATO_HUMANO_LIGADO, TEXTO_CONSENTIMENTO_IA_PRUMO } from "@/lib/prumo/config";
@@ -113,10 +114,10 @@ export function ConfiguracoesPrumo() {
   }
 
   function digitarNumero(valor: string) {
-    const novo = mascararWhatsapp(valor);
+    const novo = mascararTelefone(valor);
     setNumero(novo);
-    const normalizado = normalizarWhatsapp(novo);
-    if (normalizado && normalizado !== normalizarWhatsapp(numero)) void mudar("avisos_whatsapp", true, novo);
+    const normalizado = celularBrasileiro(novo);
+    if (normalizado && normalizado !== celularBrasileiro(numero)) void mudar("avisos_whatsapp", true, novo);
   }
 
   // Sair da conta: só encerra a sessão aqui. Apagar deste aparelho é outro botão.
@@ -151,7 +152,7 @@ export function ConfiguracoesPrumo() {
       {texto}
     </p>
   );
-  const numeroInvalido = numeroTocado && numero !== "" && normalizarWhatsapp(numero) === null;
+  const numeroInvalido = numeroTocado && numero !== "" && celularBrasileiro(numero) === null;
 
   return (
     <section className="familia-pergunta">

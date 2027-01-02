@@ -1,4 +1,4 @@
-import { normalizarWhatsapp } from "../familia/whatsapp";
+import { celularBrasileiro } from "../telefone";
 import { TEXTO_CONSENTIMENTO_COMUNICACOES_PRUMO, TEXTO_CONSENTIMENTO_IA_PRUMO } from "./config";
 import type { MetaPrumo } from "./painel";
 
@@ -87,7 +87,7 @@ export function mudancaDaPreferencia(corpo: unknown, agora: string, contatoHuman
       return mudanca({ avisos_email: ligado });
     case "avisos_whatsapp": {
       if (!ligado || whatsapp === undefined) return mudanca({ avisos_whatsapp: ligado }, ligado);
-      const numero = normalizarWhatsapp(whatsapp);
+      const numero = celularBrasileiro(whatsapp);
       return numero ? mudanca({ avisos_whatsapp: true, whatsapp: numero }) : { ok: false, erro: "whatsapp_invalido" };
     }
     case "contato_humano":

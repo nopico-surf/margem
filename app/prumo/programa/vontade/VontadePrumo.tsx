@@ -41,6 +41,7 @@ import {
 import { lerRespostasPrumo } from "@/lib/prumo/respostas-cliente";
 import { recarregarSemGtm } from "@/lib/sem-medicao";
 import { temTermoDeRisco } from "@/lib/prumo/risco";
+import { temWhatsapp } from "@/lib/telefone";
 import { chamar, guardarNoAparelho, lerDoAparelho, ROTA_VONTADE as ROTA } from "./armazenamento";
 import { CamposDoPasso } from "./CamposDoPasso";
 import { EditarPlanoVontade } from "./EditarPlanoVontade";
@@ -331,7 +332,7 @@ export function VontadePrumo() {
           return (
             <Fragment key={indice}>
               <p className="header-small">{nome}</p>
-              <ActionButton tamanho="medium" larguraTotal label={T.mandarWhatsapp} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />
+              {temWhatsapp(contato.telefone) && <ActionButton tamanho="medium" larguraTotal label={T.mandarWhatsapp} icon="whatsapp" href={hrefWhatsappContato(contato.telefone)} />}
               <ActionButton tamanho="medium" larguraTotal label={T.ligar} icon="phone" href={hrefTelefone(contato.telefone)} />
             </Fragment>
           );
