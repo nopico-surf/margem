@@ -141,7 +141,13 @@ export function montarPrumo(dados: DadosPrumoAdmin, hoje: string) {
     ],
     porDia: Array.from({ length: 30 }, (_, i) => {
       const data = somarDiasPrumo(hoje, i - 29);
-      return { dia: data, quantidade: pessoas.filter((pessoa) => dia(pessoa.cadastroEm) === data).length };
+      const noDia = (instante: string | null) => instante !== null && dia(instante) === data;
+      return {
+        dia: data,
+        cadastros: pessoas.filter((pessoa) => noDia(pessoa.cadastroEm)).length,
+        entraram: pessoas.filter((pessoa) => noDia(pessoa.entrouEm)).length,
+        consultas: pessoas.filter((pessoa) => noDia(pessoa.pacienteEm)).length,
+      };
     }),
   };
 }

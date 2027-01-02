@@ -215,8 +215,9 @@ export default async function GaleriaDeComponentes() {
         <MarcaTendencia atual={9} anterior={4} />
         <MarcaTendencia atual={2} anterior={6} />
         <MarcaTendencia atual={3} anterior={3} />
-        <GraficoPorDia rotulo="Exemplo" dias={[1, 0, 3, 2, 5, 0, 4].map((quantidade, i) => ({ dia: `2026-12-2${i}`, quantidade }))} />
-        <GraficoPorDia rotulo="Sem nenhum" dias={[0, 0, 0].map((quantidade, i) => ({ dia: `2026-12-2${i}`, quantidade }))} />
+        <GraficoPorDia rotulo="Exemplo" series={["cadastros"]} dias={[1, 0, 3, 2, 5, 0, 4].map((cadastros, i) => ({ dia: `2026-12-2${i}`, cadastros }))} />
+        <GraficoPorDia rotulo="Três séries" series={["cadastros", "entraram", "consultas"]} dias={[3, 0, 5, 2, 8, 0, 4].map((cadastros, i) => ({ dia: `2026-12-2${i}`, cadastros, entraram: Math.floor(cadastros / 2), consultas: Math.floor(cadastros / 4) }))} />
+        <GraficoPorDia rotulo="Sem nenhum" series={["consultas"]} dias={[0, 0, 0].map((consultas, i) => ({ dia: `2026-12-2${i}`, consultas }))} />
       </section>
 
       <section className="galeria-secao">

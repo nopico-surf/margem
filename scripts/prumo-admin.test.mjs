@@ -30,5 +30,5 @@ test("compara os últimos 7 dias com os 7 anteriores e soma 30 dias", () => {
   const { cadastros, porDia } = montarPrumo(dados, "2027-01-01");
   assert.deepEqual(cadastros, { total: 2, atual: 1, anterior: 1 });
   assert.equal(porDia.length, 30);
-  assert.equal(porDia.reduce((s, d) => s + d.quantidade, 0), 2);
+  assert.equal(porDia.reduce((s, d) => s + d.cadastros, 0), 2);
 });

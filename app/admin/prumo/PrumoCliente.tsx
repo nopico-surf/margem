@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { GraficoPorDia } from "@/components/admin/GraficoPorDia";
+import { GraficoPorDia, SERIES, type Serie } from "@/components/admin/GraficoPorDia";
 import { MarcaTendencia } from "@/components/admin/MarcaTendencia";
 import { CardHeader } from "@/components/conversa/CardHeader";
 import { ContainerConteudo } from "@/components/conversa/ContainerConteudo";
+import { FiltroEspecialidade, type OpcaoDoFiltro } from "@/components/conversa/FiltroEspecialidade";
 import { Header } from "@/components/layout/Header";
 import { SideMenu } from "@/components/layout/SideMenu";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -14,6 +15,12 @@ import "../pacientes/pacientes.css";
 import "../painel/painel.css";
 import "./prumo.css";
 
+const TODAS_AS_SERIES = Object.keys(SERIES) as Serie[];
+const FILTRO_POR_DIA: OpcaoDoFiltro<Serie | "todos">[] = [
+  { valor: "todos", rotulo: "Todos" },
+  ...TODAS_AS_SERIES.map((serie) => ({ valor: serie, rotulo: SERIES[serie] })),
+];
+
 // Tela /admin/prumo. Os dados chegam por props, pra a tela poder ser desenhada com dados de exemplo.
 type Props = DadosPrumoAdmin & {
   // "AAAA-MM-DD" em São Paulo.
@@ -22,6 +29,7 @@ type Props = DadosPrumoAdmin & {
 
 export function PrumoCliente({ hoje, ...dados }: Props) {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [serie, setSerie] = useState<Serie | "todos">("todos");
   const { cadastros, entraram, viraramPaciente, funil, porDia } = montarPrumo(dados, hoje);
 
   return (
@@ -60,8 +68,13 @@ export function PrumoCliente({ hoje, ...dados }: Props) {
         </div>
 
         <div className="admin-grupo">
-          <CardHeader title="Cadastros por dia, últimos 30 dias" />
-          <GraficoPorDia dias={porDia} rotulo="Cadastros por dia nos últimos 30 dias" />
+          <CardHeader title="Por dia, últimos 30 dias" />
+          <FiltroEspecialidade opcoes={FILTRO_POR_DIA} selecionada={serie} onChange={setSerie} />
+          <GraficoPorDia
+            dias={porDia}
+            series={serie === "todos" ? TODAS_AS_SERIES : [serie]}
+            rotulo={`${serie === "todos" ? "Cadastros, entradas e consultas" : SERIES[serie]} por dia nos últimos 30 dias`}
+          />
         </div>
       </ContainerConteudo>
     </main>

@@ -52,15 +52,59 @@
   justify-items: stretch;
 }
 
+.grafico-dia-grupo {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
 .grafico-dia-valor {
   font-size: var(--font-size-xs);
   text-align: center;
 }
 
 .grafico-dia-coluna {
+  flex: 1;
   min-height: var(--spacing-2);
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.grafico-dia-coluna[data-serie="cadastros"],
+.grafico-dia-legenda li[data-serie="cadastros"]::before {
   background: var(--colors-status-success-500);
+}
+
+.grafico-dia-coluna[data-serie="entraram"],
+.grafico-dia-legenda li[data-serie="entraram"]::before {
+  background: var(--colors-status-warning-500);
+}
+
+.grafico-dia-coluna[data-serie="consultas"],
+.grafico-dia-legenda li[data-serie="consultas"]::before {
+  background: var(--colors-status-error-500);
+}
+
+.grafico-dia-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+}
+
+.grafico-dia-legenda li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.grafico-dia-legenda li::before {
+  content: "";
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--radius-sm);
 }
 
 .grafico-dia-eixo {
@@ -69,4 +113,11 @@
   margin-top: var(--spacing-8);
   color: var(--colors-alpha-64);
   font-size: var(--font-size-xs);
+}
+
+/* Tela larga: mais vão entre os dias, para as três cores de um dia se lerem juntas. */
+@media (min-width: 48rem) {
+  .grafico-dia-colunas {
+    gap: var(--spacing-8);
+  }
 }
