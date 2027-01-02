@@ -10065,6 +10065,204 @@ export const GUIAS: Guia[] = [
     imagem: false,
     imagemAlt: "",
   },
+  // Guia "ansiedade crônica" (02/01/2027, tarefa diária), escrito depois da pesquisa dos 10 primeiros do Google
+  // (docs/pesquisas-blog/ansiedade-cronica.md). Formato dos títulos: perguntas (o anterior, sintomas de ansiedade,
+  // usou afirmativos). É o guia da ansiedade que dura: os sintomas em geral ficam em sintomas-de-ansiedade, o dia a
+  // dia em como-controlar-a-ansiedade e a crise em crise-de-ansiedade, aqui só em resumo, com link. Fatos conferidos
+  // contra o MSD (seis meses, cerca de 2% dos adultos, mulheres com o dobro de chance, curso de anos com pioras no
+  // estresse, junto com uso de álcool, depressão e pânico), a visão de IA do Google e os guias sintomas-de-ansiedade,
+  // como-controlar-a-ansiedade, ansiedade-e-alcool, clonazepam, sertralina e escitalopram. Sem doses e sem riscos de
+  // longo prazo que não dá para afirmar com segurança. Passou pelo Gemini (respondeu o Helium, com o Neon em alta
+  // demanda); a descrição, que ficou mais longa, voltou à original. Mesma exceção de copy dos outros guias.
+  {
+    slug: "ansiedade-cronica",
+    publicadoEm: "2027-01-02",
+    atualizadoEm: "2027-01-02",
+    title: "Ansiedade crônica: o que é, sintomas, tratamento e onde buscar ajuda | Margem",
+    descricao:
+      "Ansiedade crônica: o que é, a diferença para a ansiedade generalizada, sintomas físicos e emocionais, causas, se tem cura, como é o tratamento e onde buscar ajuda.",
+    h1: "Ansiedade crônica: o que é, sintomas e tratamento",
+    abertura:
+      "A preocupação não vai embora, o corpo vive em estado de tensão e o cansaço não passa nem depois de dormir. Quando a ansiedade fica alta por meses, muita gente até para de perceber o quanto ela pesa e começa a achar que aquele é só o seu jeito de ser. É a esse quadro que normalmente se dá o nome de ansiedade crônica.\n\nNeste guia, a gente explica de um jeito direto o que é ansiedade crônica, qual a diferença para a ansiedade generalizada e quais são os sintomas. Também mostramos o que pode causar esse quadro, se tem cura, como é o tratamento, o que ajuda no dia a dia e onde buscar ajuda, inclusive pelo SUS.",
+    carrossel: ["psicologo", "psiquiatra"],
+    carrosselTopo: true,
+    carrosselAposSecoes: 3,
+    secoes: [
+      {
+        titulo: "O que é ansiedade crônica?",
+        blocos: [
+          p("Ansiedade crônica é aquela ansiedade que dura meses ou anos e não vai embora mesmo depois que a situação que preocupava se resolve. Quem vive assim costuma ficar em alerta quase todos os dias, com preocupações difíceis de controlar e sintomas no corpo, como tensão e cansaço."),
+          p("Vale saber que \"ansiedade crônica\" não é o nome de um diagnóstico formal, mas o jeito comum de falar de uma ansiedade que não dá trégua. O quadro mais ligado a ela é o transtorno de ansiedade generalizada, o TAG, embora outros transtornos de ansiedade também possam durar bastante tempo. Quem confirma o que está acontecendo é um profissional de saúde mental, em consulta."),
+        ],
+      },
+      {
+        titulo: "Qual a diferença entre ansiedade crônica e ansiedade generalizada?",
+        blocos: [
+          p("A diferença entre ansiedade crônica e ansiedade generalizada é que a primeira fala de duração, enquanto a segunda é um diagnóstico. Ansiedade crônica descreve uma ansiedade que persiste por muito tempo. Já a ansiedade generalizada corresponde ao transtorno de ansiedade generalizada, em que a preocupação excessiva envolve várias áreas do dia a dia, como trabalho, dinheiro, saúde e família."),
+          p("Segundo o Manual MSD, no transtorno de ansiedade generalizada a ansiedade aparece na maioria dos dias por seis meses ou mais, acompanhada de outros sintomas, como cansaço fácil, dificuldade de concentração e tensão muscular. O transtorno atinge cerca de 2% dos adultos no mundo a cada ano, e as mulheres têm o dobro de chance de desenvolvê-lo."),
+          p("Nem toda ansiedade crônica é ansiedade generalizada, mas é comum que as duas andem juntas. E o mais importante: você não precisa esperar seis meses nem saber o nome certo do que sente para procurar ajuda."),
+        ],
+      },
+      {
+        titulo: "Quais são os sintomas da ansiedade crônica?",
+        blocos: [
+          p("Os sintomas da ansiedade crônica aparecem tanto na mente quanto no corpo, quase todos os dias, e variam de uma pessoa para outra. Nem todo mundo sente todos, mas os sinais mais comuns incluem:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Preocupação que não desliga, muitas vezes ligada a coisas pequenas",
+              "Pensamentos do tipo \"e se der errado?\" que não param de rodar",
+              "Inquietação e sensação constante de estar no limite",
+              "Irritação e impaciência no dia a dia",
+              "Dificuldade para se concentrar e para tomar decisões simples",
+              "Dificuldade para relaxar, mesmo no tempo livre",
+              "Músculos tensos, principalmente nos ombros, no pescoço e na mandíbula",
+              "Cansaço que não melhora com o sono",
+              "Sono ruim, seja demorando para dormir ou acordando de madrugada com a cabeça a mil",
+              "Nó no estômago, enjoo ou dor de barriga",
+            ],
+          },
+          p("Como muitos desses sintomas também aparecem em problemas da tireoide, do coração e em outras condições de saúde, vale passar por uma consulta se eles forem novos ou fortes. Assim, dá para entender com calma o que está acontecendo. [Ler sobre sintomas de ansiedade](/blog/sintomas-de-ansiedade)"),
+        ],
+      },
+      {
+        titulo: "Qual a diferença entre ansiedade crônica, ansiedade comum e crise de ansiedade?",
+        blocos: [
+          p("Enquanto a ansiedade comum é passageira e a crise de ansiedade é um pico forte e rápido, a ansiedade crônica continua alta por meses, às vezes sem motivo claro."),
+          p("A ansiedade comum é uma reação natural diante de algo que preocupa, como uma prova ou uma entrevista, e vai embora quando a situação passa. Já a crise de ansiedade chega de uma vez, com coração disparado, falta de ar e medo intenso, mas tende a baixar em alguns minutos."),
+          p("Quem tem ansiedade crônica pode até ter crises, embora isso nem sempre aconteça. Quando as crises voltam de repente, sem aviso, podem ser sinal de transtorno de pânico. [Ler sobre crise de ansiedade](/blog/crise-de-ansiedade) [Ler sobre crise de pânico](/blog/crise-de-panico)"),
+        ],
+      },
+      {
+        titulo: "O que causa a ansiedade crônica?",
+        blocos: [
+          p("A ansiedade crônica não tem uma causa única e costuma surgir da soma de vários fatores. Entre os mais comuns estão:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Histórico de ansiedade na família",
+              "Jeito mais preocupado ou perfeccionista de lidar com as coisas",
+              "Estresse que dura muito tempo, como dívida, trabalho exaustivo ou cuidar de alguém doente",
+              "Situações difíceis na vida, como perdas, violência e grandes mudanças",
+              "Outros problemas de saúde, físicos ou mentais",
+              "Uso de álcool, outras drogas ou apostas na tentativa de aliviar a tensão",
+            ],
+          },
+          p("Ter ansiedade crônica não é fraqueza nem falta de força de vontade. E nem tudo depende só de você: condições de vida difíceis também mantêm a ansiedade lá em cima."),
+        ],
+      },
+      {
+        titulo: "O que acontece se a ansiedade crônica não for tratada?",
+        blocos: [
+          p("Quando não é tratada, a ansiedade crônica costuma seguir por anos, alternando fases melhores e piores e piorando nos períodos de mais estresse. Com o tempo, esse desgaste constante cansa e atrapalha o sono, o trabalho, os estudos e as relações."),
+          p("Também é comum que a ansiedade crônica venha junto com outros problemas, como depressão, crises de pânico e uso de álcool para tentar relaxar. Se, além da preocupação, surgirem desânimo, tristeza que não passa ou perda de interesse pelo que antes dava prazer, conte isso na consulta. [Ler sobre sintomas de depressão](/blog/sintomas-de-depressao) [Ler sobre burnout](/blog/burnout)"),
+        ],
+      },
+      {
+        titulo: "Ansiedade crônica tem cura?",
+        blocos: [
+          p("A ansiedade crônica tem tratamento e, com acompanhamento, muita gente melhora bastante. Ela costuma ficar bem mais baixa e sob controle, e algumas pessoas chegam até a deixar de ter sintomas."),
+          p("Ainda assim, a ansiedade pode voltar em fases difíceis da vida. Por isso, o tratamento também ensina a perceber os primeiros sinais e a procurar ajuda cedo, se ela voltar a subir."),
+        ],
+      },
+      {
+        titulo: "Como é o tratamento da ansiedade crônica?",
+        blocos: [
+          p("O tratamento da ansiedade crônica costuma combinar psicoterapia e, quando necessário, remédio indicado por um psiquiatra."),
+          p("Na psicoterapia, uma das abordagens mais usadas é a terapia cognitivo-comportamental, conhecida como TCC. Nesse espaço, você entende como a preocupação funciona, aprende a lidar com os pensamentos que alimentam a ansiedade e treina formas de enfrentar o que vinha evitando. [Entender o que é terapia e como funciona](/blog/o-que-e-terapia)"),
+          p("Quando a ansiedade é muito forte ou atrapalha demais a vida, o psiquiatra pode indicar um remédio junto com a terapia. Os mais usados no tratamento contínuo são alguns antidepressivos, como a sertralina e o escitalopram, que levam algumas semanas para fazer efeito. [Ler sobre sertralina](/blog/sertralina) [Ler sobre escitalopram](/blog/escitalopram)"),
+          p("Calmantes como o clonazepam às vezes entram por pouco tempo e com acompanhamento. Tomar calmante por conta própria, ou usar o de outra pessoa, não é recomendado, porque ele pode dar sonolência e o uso frequente pode levar à dependência. [Ler sobre clonazepam](/blog/clonazepam)"),
+        ],
+      },
+      {
+        titulo: "Como lidar com a ansiedade crônica no dia a dia?",
+        blocos: [
+          p("Para lidar com a ansiedade crônica no dia a dia, o que mais ajuda é a soma de pequenos hábitos repetidos com constância. Eles não substituem o tratamento, mas deixam o corpo menos em alerta:"),
+          {
+            tipo: "lista",
+            itens: [
+              "Respirar devagar algumas vezes por dia, soltando o ar mais devagar do que puxa",
+              "Mexer o corpo do jeito que couber na rotina, lembrando que caminhar já conta",
+              "Manter horários parecidos para dormir e acordar, com o celular longe da cama",
+              "Diminuir café, energético, cigarro e álcool, principalmente nas fases mais difíceis",
+              "Colocar no papel o que preocupa e separar o que dá para resolver do que não dá",
+              "Reservar um horário do dia para pensar nas preocupações, em vez de pensar nelas o tempo todo",
+              "Conversar com alguém de confiança sobre o que está pesando",
+            ],
+          },
+          p("Não precisa fazer tudo de uma vez. Escolha uma ou duas práticas e vá encaixando aos poucos. [Ler como controlar a ansiedade no dia a dia](/blog/como-controlar-a-ansiedade)"),
+        ],
+      },
+      {
+        titulo: "Álcool e outras substâncias pioram a ansiedade crônica?",
+        blocos: [
+          p("Álcool e outras substâncias costumam piorar a ansiedade crônica, mesmo quando dão uma sensação passageira de alívio. O álcool até relaxa no começo, mas, quando o efeito passa, o corpo fica mais agitado, o sono piora e a ansiedade do dia seguinte costuma vir maior. Com o tempo, fica fácil entrar num ciclo de beber para aliviar a ansiedade que a própria bebida aumentou. [Ler sobre ansiedade e álcool](/blog/ansiedade-e-alcool)"),
+          p("Se você usa alguma substância ou aposta para lidar com a ansiedade, vale contar isso na consulta, sem vergonha. Essa conversa ajuda o profissional a entender o que está acontecendo, e você não precisa parar tudo antes de procurar ajuda."),
+          p("Um cuidado importante: se você bebe muito todos os dias, não pare de uma vez por conta própria. A abstinência pode ser perigosa e fica mais segura com orientação médica. [Ler sobre sintomas de abstinência](/blog/sintomas-de-abstinencia)"),
+        ],
+      },
+      {
+        titulo: "Quando a ansiedade crônica pede atendimento na hora?",
+        blocos: [
+          p("A ansiedade crônica pede atendimento na hora quando surgem sintomas parecidos com os de problemas no coração ou no pulmão, ou outros sinais de alerta no corpo. Procure um pronto-socorro ou ligue para o SAMU no 192, que atende situações de risco à saúde física, se:"),
+          {
+            tipo: "lista",
+            itens: [
+              "A dor no peito for forte, diferente do habitual ou se espalhar para o braço, as costas ou a mandíbula",
+              "A falta de ar não melhorar",
+              "Houver desmaio, confusão, fala enrolada ou fraqueza de um lado do corpo",
+              "Você tiver usado álcool ou outra substância e estiver passando mal",
+            ],
+          },
+        ],
+      },
+      {
+        titulo: "Onde buscar ajuda para ansiedade crônica?",
+        blocos: [
+          p("Você pode buscar ajuda para ansiedade crônica na Margem, na rede pública pelo SUS ou, em momentos de angústia intensa, pelo CVV. E você não precisa esperar a ansiedade ficar insuportável para dar esse passo: se ela já dura meses e está mexendo com o seu sono, a sua rotina ou as suas relações, vale conversar com alguém."),
+          p("Na Margem, a sessão com psicólogo custa de R$ 75 a R$ 250, e a consulta com psiquiatra, de R$ 130 a R$ 320. O atendimento é todo online, você escolhe o valor dentro da faixa e tudo o que você conta fica em sigilo. [Ver como funciona a terapia a valor social](/blog/terapia-barata) [Ver como funciona a consulta com psiquiatra a valor social](/blog/psiquiatra-barato)"),
+          p("Pelo SUS, a Unidade Básica de Saúde pode fazer o primeiro acolhimento e orientar o caminho. Já os Centros de Atenção Psicossocial, os CAPS, atendem quem está em sofrimento mais intenso. [Ver serviços públicos presenciais e online](/redes-de-apoio)"),
+          p("Se a angústia ficar pesada demais, o CVV (Centro de Valorização da Vida) oferece apoio emocional gratuito, 24 horas por dia, pelo 188. E se você se machucou, está passando mal ou em perigo agora, ligue para o SAMU no 192."),
+          p("Se quiser entender melhor o seu momento antes de falar com alguém, também dá para receber orientação gratuita na Margem."),
+          { tipo: "botoes", botoes: [{ texto: "Receber orientação gratuita", href: "/inicio" }] },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        pergunta: "Ansiedade crônica tem cura?",
+        resposta:
+          "A ansiedade crônica tem tratamento, feito com psicoterapia e, quando necessário, remédio indicado por um psiquiatra. Com acompanhamento, muita gente vê a ansiedade ficar bem mais baixa e sob controle, e algumas pessoas deixam até de ter sintomas. Como ela pode voltar em fases difíceis, procurar ajuda cedo faz diferença.",
+      },
+      {
+        pergunta: "Como controlar a ansiedade crônica?",
+        resposta:
+          "Para controlar a ansiedade crônica, o caminho mais seguro é o tratamento com psicólogo e, quando necessário, psiquiatra. No dia a dia, hábitos simples também ajudam, como respiração lenta, atividade física, sono com horários regulares, menos café e álcool e o costume de escrever o que preocupa.",
+      },
+      {
+        pergunta: "Ansiedade generalizada é grave?",
+        resposta:
+          "A ansiedade generalizada, ou transtorno de ansiedade generalizada, pode atrapalhar bastante a vida quando não é tratada, já que a preocupação e a tensão aparecem quase todos os dias por meses. Ela tem tratamento, e muita gente melhora bastante com psicoterapia e, quando necessário, remédio.",
+      },
+      {
+        pergunta: "Qual a diferença entre ansiedade aguda e ansiedade crônica?",
+        resposta:
+          "A diferença entre ansiedade aguda e ansiedade crônica está no tempo que cada uma dura: a ansiedade aguda é intensa e passageira, surgindo diante de uma situação ou numa crise antes de baixar, enquanto a ansiedade crônica se estende por meses ou anos, com preocupação e tensão quase todos os dias, mesmo sem motivo claro.",
+      },
+      {
+        pergunta: "Quais são os tipos de ansiedade?",
+        resposta:
+          "Entre os tipos de transtorno de ansiedade descritos nos manuais de diagnóstico estão o transtorno de ansiedade generalizada, o transtorno de pânico, a ansiedade social, as fobias específicas e a agorafobia. Quem confirma se é um transtorno, e qual deles, é um profissional de saúde mental em consulta.",
+      },
+      {
+        pergunta: "Qual o grau mais alto de ansiedade?",
+        resposta:
+          "Não existe uma escala única para definir qual é o grau mais alto de ansiedade. Os profissionais avaliam a intensidade observando o quanto os sintomas atrapalham a vida: a ansiedade é considerada grave quando não dá trégua, traz crises frequentes ou impede de trabalhar, estudar ou sair de casa. Quando chega a esse ponto, vale procurar um psicólogo ou um psiquiatra logo.",
+      },
+    ],
+    imagem: false,
+    imagemAlt: "",
+  },
 ];
 
 export function caminhoDaImagem(guia: Guia) {
